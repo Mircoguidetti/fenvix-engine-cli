@@ -1,0 +1,96 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Atelflo%2Ftelflo+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [
+"services/otelcol-testing/tests/test_security_fixes.py",
+"services/otelcol-validator/tests/test_security_fixes.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atelflo%2Ftelflo+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [
+"services/otelcol-testing/tests/test_security_fixes.py",
+"services/otelcol-validator/tests/test_security_fixes.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atelflo%2Ftelflo+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atelflo%2Ftelflo+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atelflo%2Ftelflo+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atelflo%2Ftelflo+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atelflo%2Ftelflo+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "services/otelcol-testing/tests/test_security_fixes.py",
+"url": "https://raw.githubusercontent.com/telflo/telflo/49d46d5ad8d90b93b3a9ff3cd0a12f4c71ed4dc6/services/otelcol-testing/tests/test_security_fixes.py"
+},
+{
+"term": "openai",
+"path": "services/otelcol-validator/tests/test_security_fixes.py",
+"url": "https://raw.githubusercontent.com/telflo/telflo/49d46d5ad8d90b93b3a9ff3cd0a12f4c71ed4dc6/services/otelcol-validator/tests/test_security_fixes.py"
+},
+{
+"term": "anthropic",
+"path": "services/otelcol-testing/tests/test_security_fixes.py",
+"url": "https://raw.githubusercontent.com/telflo/telflo/49d46d5ad8d90b93b3a9ff3cd0a12f4c71ed4dc6/services/otelcol-testing/tests/test_security_fixes.py"
+},
+{
+"term": "anthropic",
+"path": "services/otelcol-validator/tests/test_security_fixes.py",
+"url": "https://raw.githubusercontent.com/telflo/telflo/49d46d5ad8d90b93b3a9ff3cd0a12f4c71ed4dc6/services/otelcol-validator/tests/test_security_fixes.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T21:45:03Z"
+}

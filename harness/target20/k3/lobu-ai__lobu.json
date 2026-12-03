@@ -1,0 +1,962 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Alobu-ai%2Flobu+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 195,
+"n_paths": 195,
+"test_paths": [
+"packages/server/src/gateway/__tests__/bedrock-openai-service.test.ts",
+"charts/lobu/tests/embeddings-secrets.sh",
+"packages/core/src/__tests__/sdk-compat.test.ts",
+"packages/core/src/__tests__/secret-refs.test.ts",
+"packages/embeddings/src/__tests__/server.test.ts",
+"packages/core/src/__tests__/classify-error.test.ts",
+"packages/server/src/__tests__/unit/live-failure.test.ts",
+"packages/server/src/gateway/__tests__/grant-store.test.ts",
+"packages/server/src/gateway/__tests__/secret-store.test.ts",
+"packages/server/src/gateway/__tests__/secret-proxy.test.ts",
+"packages/core/src/__tests__/network-domains.test.ts",
+"packages/server/src/gateway/auth/oauth/__tests__/fixtures.ts",
+"packages/server/src/gateway/__tests__/model-selection.test.ts",
+"packages/server/src/utils/__tests__/render-agent-error.test.ts",
+"packages/server/src/gateway/__tests__/enqueue-model-gate.test.ts",
+"packages/server/src/lobu/__tests__/client-routes-identity.test.ts",
+"packages/server/src/__tests__/embedded-embeddings-service.test.ts",
+"packages/server/src/__tests__/live-providers/provider-protocol.ts",
+"packages/server/src/__tests__/unit/mcp-file-input-contract.test.ts",
+"packages/server/src/gateway/__tests__/agent-model-defaults.test.ts",
+"packages/server/src/gateway/__tests__/transcription-service.test.ts",
+"packages/server/src/__tests__/live-providers/provider-smoke.test.ts",
+"packages/server/src/__tests__/unit/mcp-conversation-context.test.ts",
+"packages/connector-worker/src/__tests__/agent-turn-per-input.test.ts",
+"packages/server/src/gateway/__tests__/inference-url-invariant.test.ts",
+"packages/connector-worker/src/__tests__/native-session-compat.test.ts",
+"packages/server/src/gateway/__tests__/declared-agent-registry.test.ts",
+"packages/server/src/lobu/__tests__/agent-routes-manage-access.test.ts",
+"packages/server/src/gateway/__tests__/user-auth-profile-store.test.ts",
+"packages/server/src/auth/__tests__/system-provider-resolution.test.ts",
+"packages/connector-worker/src/__tests__/agent-turn-tool-images.test.ts",
+"packages/server/src/lobu/stores/__tests__/postgres-secret-store.test.ts",
+"packages/server/src/gateway/__tests__/agent-settings-store.test.ts",
+"packages/server/src/gateway/__tests__/provider-registry-contract.test.ts",
+"packages/connector-worker/src/__tests__/native-session-completion.test.ts",
+"packages/server/src/gateway/auth/chatgpt/__tests__/model-metadata.test.ts",
+"packages/server/src/gateway/__tests__/provider-base-url-collision.test.ts",
+"packages/server/src/gateway/__tests__/chatgpt-session-credentials.test.ts",
+"packages/server/src/gateway/__tests__/secret-proxy-org-upstream.test.ts",
+"packages/server/src/lobu/stores/__tests__/inference-provider-store.test.ts",
+"packages/server/src/__tests__/integration/provider-alias-isolation.test.ts",
+"packages/server/src/__tests__/live-providers/follow-up-suggestions.test.ts",
+"packages/server/src/gateway/__tests__/provider-health-status.test.ts",
+"packages/server/src/__tests__/integration/gateway-completion-resolve.test.ts",
+"packages/server/src/gateway/auth/chatgpt/__tests__/device-code-client.test.ts",
+"packages/server/src/lobu/__tests__/inference-provider-set-default-route.test.ts",
+"packages/server/src/gateway/__tests__/platform-helpers-model-resolution.test.ts",
+"packages/connector-worker/src/__tests__/agent-turn-empty-response.test.ts",
+"packages/connector-worker/src/__tests__/agent-turn-memory.test.ts",
+"packages/server/src/__tests__/unit/gateway-completion.test.ts",
+"scripts/__tests__/check-gateway-llm-calls.test.ts",
+"packages/server/src/gateway/__tests__/multi-tenant-isolation-reproducers.test.ts",
+"packages/cli/src/__tests__/chat.integration.test.ts",
+"packages/server/src/gateway/auth/oauth/__tests__/rfc-device-code-client.test.ts",
+"packages/cli/src/__tests__/runtime-components.test.ts",
+"packages/server/src/__tests__/integration/automations/automation-model-namespace.test.ts",
+"packages/connector-worker/src/__tests__/fixtures/agent-tool-images-isolate.fixture.ts",
+"packages/connector-sdk/src/__tests__/extension-network.test.ts",
+"packages/server/src/lobu/__tests__/agent-routes-models-config.test.ts",
+"packages/server/src/__tests__/integration/inference-provider-default.test.ts",
+"packages/server/src/lobu/__tests__/agent-routes-models-validation.test.ts",
+"packages/server/src/gateway/auth/oauth/__tests__/oauth-registry.test.ts",
+"packages/server/src/__tests__/integration/events/get-content-query-rewrite.test.ts",
+"packages/connectors/src/__tests__/linkedin.test.ts",
+"packages/server/src/gateway/__tests__/message-handler-bridge.test.ts",
+"packages/server/src/__tests__/unit/manage-conversations-contract.test.ts",
+"packages/cli/src/commands/_lib/apply/__tests__/map-config.test.ts",
+"packages/server/src/gateway/auth/__tests__/provider-catalog-org-inference.test.ts",
+"packages/server/src/gateway/__tests__/enqueue-nix-config.test.ts",
+"packages/server/src/__tests__/integration/agent-model-runnability.test.ts",
+"packages/cli/src/commands/_lib/apply/__tests__/diff.test.ts",
+"packages/server/src/lobu/__tests__/inference-provider-create-seeds-model.test.ts",
+"packages/server/src/gateway/__tests__/agent-config-org-scope.test.ts",
+"packages/cli/src/commands/_lib/apply/__tests__/apply-cmd.test.ts",
+"packages/server/src/scheduled/__tests__/wake-agent-delivery.test.ts",
+"packages/server/src/__tests__/integration/agent-turn-capture.test.ts",
+"packages/server/src/__tests__/integration/mcp/mcp-app-resources.test.ts",
+"packages/server/src/lobu/__tests__/agent-routes-guardrail-trips.test.ts",
+"packages/server/src/gateway/__tests__/secret-proxy-harden.test.ts",
+"packages/server/src/__tests__/integration/mcp/mcp-media-resources.test.ts",
+"packages/server/src/tools/admin/__tests__/manage-schedules-delivery.test.ts",
+"packages/server/src/__tests__/integration/mcp/member-write-access.test.ts",
+"packages/server/src/__tests__/integration/views/views-resources.test.ts",
+"packages/server/src/__tests__/integration/agent-turn-producer.test.ts",
+"packages/server/src/gateway/__tests__/secret-proxy-provider-health.test.ts",
+"packages/server/src/gateway/auth/__tests__/base-provider-module-credentials.test.ts",
+"packages/cli/src/commands/_lib/init-from-org/__tests__/init-from-org.test.ts",
+"packages/server/src/__tests__/integration/sandbox/isolate-agent-turn.test.ts",
+"packages/server/src/__tests__/integration/tools/manage-agents-e2e.test.ts",
+"packages/server/src/__tests__/integration/tools/manage-agents-create-provisioning.test.ts",
+"packages/server/src/__tests__/integration/authz/connector-policy-collection.test.ts",
+"packages/server/src/__tests__/integration/db/workspace-guardrails-reader-cutover-migration.test.ts",
+"packages/server/src/gateway/channels/__tests__/automation-subscription-service-org-scope.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Alobu-ai%2Flobu+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Alobu-ai%2Flobu+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 118,
+"n_paths": 118,
+"test_paths": [
+"packages/core/src/__tests__/sdk-compat.test.ts",
+"scripts/__tests__/check-gateway-llm-calls.test.ts",
+"packages/server/src/__tests__/unit/gateway-completion.test.ts",
+"packages/server/src/utils/__tests__/render-agent-error.test.ts",
+"packages/connector-sdk/src/__tests__/identity-namespaces.test.ts",
+"packages/server/src/__tests__/unit/secret-proxy-lifecycle.test.ts",
+"packages/server/src/__tests__/live-providers/provider-protocol.ts",
+"packages/server/src/gateway/__tests__/secret-proxy.test.ts",
+"packages/server/src/__tests__/live-providers/provider-smoke.test.ts",
+"packages/server/src/gateway/__tests__/agent-config-org-scope.test.ts",
+"packages/server/src/gateway/__tests__/declared-agent-registry.test.ts",
+"packages/server/src/auth/__tests__/system-provider-resolution.test.ts",
+"packages/server/src/__tests__/integration/metrics/metric-tools.test.ts",
+"packages/connector-worker/src/__tests__/native-session-compat.test.ts",
+"packages/connector-worker/src/__tests__/agent-turn-tool-images.test.ts",
+"packages/server/src/__tests__/integration/metrics/compiler-golden.test.ts",
+"packages/server/src/__tests__/unit/manage-agents-contract.test.ts",
+"packages/server/src/__tests__/integration/gateway-completion-resolve.test.ts",
+"packages/server/src/gateway/auth/oauth/__tests__/client-token-format.test.ts",
+"scripts/__tests__/sandbox.test.ts",
+"packages/server/src/__tests__/integration/metrics/metric-asof.test.ts",
+"packages/core/src/__tests__/classify-error.test.ts",
+"packages/server/src/gateway/auth/claude/__tests__/oauth-module-model-options.test.ts",
+"packages/server/src/__tests__/unit/live-failure.test.ts",
+"packages/cli/src/__tests__/opencode-plugin.test.ts",
+"packages/server/src/__tests__/integration/tools/manage-agents-create-provisioning.test.ts",
+"packages/cli/src/__tests__/example-config-provider-slug.test.ts",
+"packages/cli/src/config/__tests__/define.test.ts",
+"packages/server/src/lobu/__tests__/inference-providers-oauth.test.ts",
+"packages/cli/src/commands/_lib/apply/__tests__/deployment.test.ts",
+"packages/server/src/__tests__/integration/agent-turn-capture.test.ts",
+"packages/cli/src/commands/_lib/apply/__tests__/apply-cmd.test.ts",
+"packages/server/src/__tests__/integration/agent-turn-retry.test.ts",
+"packages/cli/src/commands/_lib/apply/__tests__/map-config.test.ts",
+"packages/server/src/__tests__/integration/mcp/turn-write-dedupe.test.ts",
+"packages/connector-worker/src/__tests__/agent-turn-arm.test.ts",
+"packages/server/src/utils/__tests__/config-redaction.test.ts",
+"packages/server/src/__tests__/unit/agent-turn-attachments.test.ts",
+"packages/cli/src/commands/_lib/apply/__tests__/diff.test.ts",
+"packages/server/src/lobu/__tests__/inference-provider-create-seeds-model.test.ts",
+"packages/cli/src/commands/_lib/apply/__tests__/rollback-cmd.test.ts",
+"packages/server/src/lobu/stores/__tests__/inference-provider-store.test.ts",
+"packages/server/src/gateway/auth/__tests__/provider-catalog-org-inference.test.ts",
+"packages/server/src/__tests__/integration/inference-provider-default.test.ts",
+"packages/cli/src/commands/_lib/init-from-org/__tests__/init-from-org.test.ts",
+"packages/server/src/gateway/__tests__/provider-registry-contract.test.ts",
+"packages/server/src/__tests__/integration/agent-turn-per-input-responses.test.ts",
+"packages/connector-worker/src/__tests__/isolate-prelude.test.ts",
+"packages/server/src/gateway/__tests__/secret-proxy-harden.test.ts",
+"packages/server/src/tools/admin/__tests__/manage-schedules-delivery.test.ts",
+"packages/server/src/__tests__/integration/sandbox/isolate-agent-turn.test.ts",
+"packages/server/src/__tests__/integration/agent-turn-producer.test.ts",
+"packages/server/src/gateway/__tests__/agent-transcript-snapshot.test.ts",
+"packages/server/src/gateway/channels/__tests__/automation-subscription-service-org-scope.test.ts",
+"packages/server/src/lobu/__tests__/helpers/real-claude-auth-stack.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Alobu-ai%2Flobu+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Alobu-ai%2Flobu+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Alobu-ai%2Flobu+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Alobu-ai%2Flobu+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Alobu-ai%2Flobu+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Alobu-ai%2Flobu+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/bedrock-openai-service.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/bedrock-openai-service.test.ts"
+},
+{
+"term": "openai",
+"path": "charts/lobu/tests/embeddings-secrets.sh",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/charts/lobu/tests/embeddings-secrets.sh"
+},
+{
+"term": "openai",
+"path": "packages/core/src/__tests__/sdk-compat.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/core/src/__tests__/sdk-compat.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/src/__tests__/secret-refs.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/core/src/__tests__/secret-refs.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/embeddings/src/__tests__/server.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/embeddings/src/__tests__/server.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/src/__tests__/classify-error.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/core/src/__tests__/classify-error.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/unit/live-failure.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/unit/live-failure.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/grant-store.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/grant-store.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/secret-store.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/secret-store.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/secret-proxy.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/secret-proxy.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/src/__tests__/network-domains.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/core/src/__tests__/network-domains.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/auth/oauth/__tests__/fixtures.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/auth/oauth/__tests__/fixtures.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/model-selection.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/model-selection.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/utils/__tests__/render-agent-error.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/utils/__tests__/render-agent-error.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/enqueue-model-gate.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/enqueue-model-gate.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/lobu/__tests__/client-routes-identity.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/lobu/__tests__/client-routes-identity.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/embedded-embeddings-service.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/embedded-embeddings-service.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/live-providers/provider-protocol.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/live-providers/provider-protocol.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/unit/mcp-file-input-contract.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/unit/mcp-file-input-contract.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/agent-model-defaults.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/agent-model-defaults.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/transcription-service.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/transcription-service.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/live-providers/provider-smoke.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/live-providers/provider-smoke.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/unit/mcp-conversation-context.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/unit/mcp-conversation-context.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/connector-worker/src/__tests__/agent-turn-per-input.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connector-worker/src/__tests__/agent-turn-per-input.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/inference-url-invariant.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/inference-url-invariant.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/connector-worker/src/__tests__/native-session-compat.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connector-worker/src/__tests__/native-session-compat.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/declared-agent-registry.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/declared-agent-registry.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/lobu/__tests__/agent-routes-manage-access.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/lobu/__tests__/agent-routes-manage-access.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/user-auth-profile-store.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/user-auth-profile-store.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/auth/__tests__/system-provider-resolution.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/auth/__tests__/system-provider-resolution.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/connector-worker/src/__tests__/agent-turn-tool-images.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connector-worker/src/__tests__/agent-turn-tool-images.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/lobu/stores/__tests__/postgres-secret-store.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/lobu/stores/__tests__/postgres-secret-store.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/agent-settings-store.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/agent-settings-store.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/provider-registry-contract.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/provider-registry-contract.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/connector-worker/src/__tests__/native-session-completion.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connector-worker/src/__tests__/native-session-completion.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/auth/chatgpt/__tests__/model-metadata.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/auth/chatgpt/__tests__/model-metadata.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/provider-base-url-collision.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/provider-base-url-collision.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/chatgpt-session-credentials.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/chatgpt-session-credentials.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/secret-proxy-org-upstream.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/secret-proxy-org-upstream.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/lobu/stores/__tests__/inference-provider-store.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/lobu/stores/__tests__/inference-provider-store.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/provider-alias-isolation.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/provider-alias-isolation.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/live-providers/follow-up-suggestions.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/live-providers/follow-up-suggestions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/provider-health-status.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/provider-health-status.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/gateway-completion-resolve.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/gateway-completion-resolve.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/auth/chatgpt/__tests__/device-code-client.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/auth/chatgpt/__tests__/device-code-client.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/lobu/__tests__/inference-provider-set-default-route.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/lobu/__tests__/inference-provider-set-default-route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/platform-helpers-model-resolution.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/platform-helpers-model-resolution.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/connector-worker/src/__tests__/agent-turn-empty-response.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connector-worker/src/__tests__/agent-turn-empty-response.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/connector-worker/src/__tests__/agent-turn-memory.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connector-worker/src/__tests__/agent-turn-memory.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/unit/gateway-completion.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/unit/gateway-completion.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/__tests__/check-gateway-llm-calls.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/scripts/__tests__/check-gateway-llm-calls.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/multi-tenant-isolation-reproducers.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/multi-tenant-isolation-reproducers.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/src/__tests__/chat.integration.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/__tests__/chat.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/auth/oauth/__tests__/rfc-device-code-client.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/auth/oauth/__tests__/rfc-device-code-client.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/src/__tests__/runtime-components.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/__tests__/runtime-components.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/automations/automation-model-namespace.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/automations/automation-model-namespace.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/connector-worker/src/__tests__/fixtures/agent-tool-images-isolate.fixture.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connector-worker/src/__tests__/fixtures/agent-tool-images-isolate.fixture.ts"
+},
+{
+"term": "openai",
+"path": "packages/connector-sdk/src/__tests__/extension-network.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connector-sdk/src/__tests__/extension-network.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/lobu/__tests__/agent-routes-models-config.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/lobu/__tests__/agent-routes-models-config.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/inference-provider-default.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/inference-provider-default.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/lobu/__tests__/agent-routes-models-validation.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/lobu/__tests__/agent-routes-models-validation.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/auth/oauth/__tests__/oauth-registry.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/auth/oauth/__tests__/oauth-registry.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/events/get-content-query-rewrite.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/events/get-content-query-rewrite.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/connectors/src/__tests__/linkedin.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connectors/src/__tests__/linkedin.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/message-handler-bridge.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/message-handler-bridge.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/unit/manage-conversations-contract.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/unit/manage-conversations-contract.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/src/commands/_lib/apply/__tests__/map-config.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/commands/_lib/apply/__tests__/map-config.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/auth/__tests__/provider-catalog-org-inference.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/auth/__tests__/provider-catalog-org-inference.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/enqueue-nix-config.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/enqueue-nix-config.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/agent-model-runnability.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/agent-model-runnability.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/src/commands/_lib/apply/__tests__/diff.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/commands/_lib/apply/__tests__/diff.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/lobu/__tests__/inference-provider-create-seeds-model.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/lobu/__tests__/inference-provider-create-seeds-model.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/agent-config-org-scope.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/agent-config-org-scope.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/src/commands/_lib/apply/__tests__/apply-cmd.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/commands/_lib/apply/__tests__/apply-cmd.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/scheduled/__tests__/wake-agent-delivery.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/scheduled/__tests__/wake-agent-delivery.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/agent-turn-capture.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/agent-turn-capture.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/mcp/mcp-app-resources.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/mcp/mcp-app-resources.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/lobu/__tests__/agent-routes-guardrail-trips.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/lobu/__tests__/agent-routes-guardrail-trips.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/secret-proxy-harden.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/secret-proxy-harden.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/mcp/mcp-media-resources.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/mcp/mcp-media-resources.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/tools/admin/__tests__/manage-schedules-delivery.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/tools/admin/__tests__/manage-schedules-delivery.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/mcp/member-write-access.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/mcp/member-write-access.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/views/views-resources.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/views/views-resources.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/agent-turn-producer.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/agent-turn-producer.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/__tests__/secret-proxy-provider-health.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/secret-proxy-provider-health.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/auth/__tests__/base-provider-module-credentials.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/auth/__tests__/base-provider-module-credentials.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/src/commands/_lib/init-from-org/__tests__/init-from-org.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/commands/_lib/init-from-org/__tests__/init-from-org.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/sandbox/isolate-agent-turn.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/sandbox/isolate-agent-turn.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/tools/manage-agents-e2e.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/tools/manage-agents-e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/tools/manage-agents-create-provisioning.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/tools/manage-agents-create-provisioning.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/authz/connector-policy-collection.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/authz/connector-policy-collection.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/__tests__/integration/db/workspace-guardrails-reader-cutover-migration.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/db/workspace-guardrails-reader-cutover-migration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/src/gateway/channels/__tests__/automation-subscription-service-org-scope.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/channels/__tests__/automation-subscription-service-org-scope.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/src/__tests__/sdk-compat.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/core/src/__tests__/sdk-compat.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/__tests__/check-gateway-llm-calls.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/scripts/__tests__/check-gateway-llm-calls.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/unit/gateway-completion.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/unit/gateway-completion.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/utils/__tests__/render-agent-error.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/utils/__tests__/render-agent-error.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/connector-sdk/src/__tests__/identity-namespaces.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connector-sdk/src/__tests__/identity-namespaces.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/unit/secret-proxy-lifecycle.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/unit/secret-proxy-lifecycle.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/live-providers/provider-protocol.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/live-providers/provider-protocol.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/gateway/__tests__/secret-proxy.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/secret-proxy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/live-providers/provider-smoke.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/live-providers/provider-smoke.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/gateway/__tests__/agent-config-org-scope.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/agent-config-org-scope.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/gateway/__tests__/declared-agent-registry.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/declared-agent-registry.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/auth/__tests__/system-provider-resolution.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/auth/__tests__/system-provider-resolution.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/integration/metrics/metric-tools.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/metrics/metric-tools.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/connector-worker/src/__tests__/native-session-compat.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connector-worker/src/__tests__/native-session-compat.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/connector-worker/src/__tests__/agent-turn-tool-images.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connector-worker/src/__tests__/agent-turn-tool-images.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/integration/metrics/compiler-golden.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/metrics/compiler-golden.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/unit/manage-agents-contract.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/unit/manage-agents-contract.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/integration/gateway-completion-resolve.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/gateway-completion-resolve.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/gateway/auth/oauth/__tests__/client-token-format.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/auth/oauth/__tests__/client-token-format.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/__tests__/sandbox.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/scripts/__tests__/sandbox.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/integration/metrics/metric-asof.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/metrics/metric-asof.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/src/__tests__/classify-error.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/core/src/__tests__/classify-error.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/gateway/auth/claude/__tests__/oauth-module-model-options.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/auth/claude/__tests__/oauth-module-model-options.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/unit/live-failure.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/unit/live-failure.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/src/__tests__/opencode-plugin.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/__tests__/opencode-plugin.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/integration/tools/manage-agents-create-provisioning.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/tools/manage-agents-create-provisioning.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/src/__tests__/example-config-provider-slug.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/__tests__/example-config-provider-slug.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/src/config/__tests__/define.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/config/__tests__/define.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/lobu/__tests__/inference-providers-oauth.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/lobu/__tests__/inference-providers-oauth.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/src/commands/_lib/apply/__tests__/deployment.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/commands/_lib/apply/__tests__/deployment.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/integration/agent-turn-capture.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/agent-turn-capture.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/src/commands/_lib/apply/__tests__/apply-cmd.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/commands/_lib/apply/__tests__/apply-cmd.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/integration/agent-turn-retry.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/agent-turn-retry.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/src/commands/_lib/apply/__tests__/map-config.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/commands/_lib/apply/__tests__/map-config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/integration/mcp/turn-write-dedupe.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/mcp/turn-write-dedupe.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/connector-worker/src/__tests__/agent-turn-arm.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connector-worker/src/__tests__/agent-turn-arm.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/utils/__tests__/config-redaction.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/utils/__tests__/config-redaction.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/unit/agent-turn-attachments.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/unit/agent-turn-attachments.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/src/commands/_lib/apply/__tests__/diff.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/commands/_lib/apply/__tests__/diff.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/lobu/__tests__/inference-provider-create-seeds-model.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/lobu/__tests__/inference-provider-create-seeds-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/src/commands/_lib/apply/__tests__/rollback-cmd.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/commands/_lib/apply/__tests__/rollback-cmd.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/lobu/stores/__tests__/inference-provider-store.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/lobu/stores/__tests__/inference-provider-store.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/gateway/auth/__tests__/provider-catalog-org-inference.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/auth/__tests__/provider-catalog-org-inference.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/integration/inference-provider-default.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/inference-provider-default.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/src/commands/_lib/init-from-org/__tests__/init-from-org.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/cli/src/commands/_lib/init-from-org/__tests__/init-from-org.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/gateway/__tests__/provider-registry-contract.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/provider-registry-contract.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/integration/agent-turn-per-input-responses.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/agent-turn-per-input-responses.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/connector-worker/src/__tests__/isolate-prelude.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/connector-worker/src/__tests__/isolate-prelude.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/gateway/__tests__/secret-proxy-harden.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/secret-proxy-harden.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/tools/admin/__tests__/manage-schedules-delivery.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/tools/admin/__tests__/manage-schedules-delivery.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/integration/sandbox/isolate-agent-turn.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/sandbox/isolate-agent-turn.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/__tests__/integration/agent-turn-producer.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/__tests__/integration/agent-turn-producer.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/gateway/__tests__/agent-transcript-snapshot.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/__tests__/agent-transcript-snapshot.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/gateway/channels/__tests__/automation-subscription-service-org-scope.test.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/gateway/channels/__tests__/automation-subscription-service-org-scope.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/src/lobu/__tests__/helpers/real-claude-auth-stack.ts",
+"url": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/src/lobu/__tests__/helpers/real-claude-auth-stack.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T21:41:29Z"
+}

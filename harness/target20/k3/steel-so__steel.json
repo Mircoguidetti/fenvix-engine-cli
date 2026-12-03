@@ -1,0 +1,1027 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Asteel-so%2Fsteel+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 185,
+"n_paths": 185,
+"test_paths": [
+"src/lib/__tests__/ai-openai-provider.test.ts",
+"src/lib/__tests__/voice-agent-openai-realtime.test.ts",
+"src/lib/__tests__/ai-quota.test.ts",
+"src/lib/__tests__/ai-usage-period.test.ts",
+"src/lib/__tests__/ai-transcription.test.ts",
+"src/lib/__tests__/ai-provider-stream.test.ts",
+"src/lib/__tests__/ai-provider-factory.test.ts",
+"src/lib/__tests__/ai-guarded-provider.test.ts",
+"src/schemas/__tests__/steel-ai.schema.test.ts",
+"src/__tests__/factories/ai-settings.factory.ts",
+"app/api/mcp/__tests__/governance.e2e.test.ts",
+"src/lib/__tests__/ai-guardrails-failover.test.ts",
+"src/mappers/__tests__/ai-settings.mapper.test.ts",
+"src/lib/__tests__/ai-provider-edge-cases.test.ts",
+"src/schemas/__tests__/ai-settings.schema.test.ts",
+"src/services/__tests__/ai-settings.service.test.ts",
+"src/mappers/__tests__/crm-competitor.mapper.test.ts",
+"src/lib/__tests__/ai-provider-document-part.test.ts",
+"src/repositories/__tests__/ai-eval.repository.test.ts",
+"src/services/__tests__/phone-call-ai.service.test.ts",
+"src/mappers/__tests__/ai-quality.mapper.test.ts",
+"src/services/__tests__/wiki-ai.service.test.ts",
+"src/lib/__tests__/ai-provider-factory-anthropic.test.ts",
+"src/mappers/__tests__/ai-usage-analytics.mapper.test.ts",
+"src/lib/__tests__/ai-guardrails-circuit-breaker.test.ts",
+"src/schemas/__tests__/site-ai-inspiration.schema.test.ts",
+"src/services/__tests__/ai-usage.service.test.ts",
+"src/services/__tests__/whatsapp-ai-config.service.test.ts",
+"src/schemas/__tests__/platform-ai-settings.schema.test.ts",
+"src/repositories/__tests__/ai-settings.repository.test.ts",
+"src/__tests__/factories/nov-t2-qa.factory.ts",
+"src/services/__tests__/ai-eval-runner.test.ts",
+"app/_components/steel-ai/__tests__/steel-ai-test-utils.tsx",
+"src/mappers/__tests__/steel-agent-simulation.mapper.test.ts",
+"src/repositories/__tests__/ai-usage-recost-migration.test.ts",
+"app/api/workspaces/[id]/ai/__tests__/ai-insights.e2e.test.ts",
+"src/services/__tests__/ai-feedback.service.test.ts",
+"src/repositories/__tests__/ai-conversation.repository.test.ts",
+"app/api/workspaces/[id]/ai/memories/__tests__/route.e2e.test.ts",
+"app/api/workspaces/[id]/ai-settings/__tests__/route.e2e.test.ts",
+"src/services/__tests__/ai-quality.service.test.ts",
+"src/__tests__/factories/nov-s9-ai-vs-technician.factory.ts",
+"app/api/workspaces/[id]/ai/__tests__/steel-ai-2.e2e.test.ts",
+"src/lib/__tests__/ai-knowledge-search.integration.test.ts",
+"src/lib/__tests__/whatsapp-ai-reply-processor.test.ts",
+"app/api/workspaces/[id]/ai/knowledge/search/__tests__/route.e2e.test.ts",
+"src/mappers/__tests__/whatsapp-phone-call.mapper.test.ts",
+"src/repositories/__tests__/ai-feedback.repository.test.ts",
+"src/repositories/__tests__/ai-knowledge-source.repository.test.ts",
+"app/_components/settings/__tests__/ai-settings-section.component.test.tsx",
+"app/_components/steel-ai/__tests__/steel-ai-welcome.component.test.tsx",
+"src/services/__tests__/ai-digest.service.test.ts",
+"app/_components/admin/__tests__/admin-ai-settings-panel.component.test.tsx",
+"src/lib/__tests__/document-ai.test.ts",
+"src/services/__tests__/ai-usage-analytics.service.test.ts",
+"src/services/__tests__/whatsapp-ai-reply-context.service.test.ts",
+"src/services/__tests__/ai-conversation.service.test.ts",
+"src/lib/__tests__/mcp-client-trust.test.ts",
+"src/mappers/__tests__/steel-ai.mapper.test.ts",
+"src/repositories/__tests__/crm-competitor-analysis.repository.test.ts",
+"src/lib/queue/processors/__tests__/whatsapp-sentiment.integration.test.ts",
+"app/_components/crm/sites/__tests__/site-ai-inspiration.component.test.tsx",
+"src/services/__tests__/site-ai.service.test.ts",
+"src/services/__tests__/platform-ai-settings.service.test.ts",
+"src/__tests__/factories/ai-quality.factory.ts",
+"src/services/__tests__/whatsapp-sentiment.service.test.ts",
+"src/schemas/__tests__/ai-quality.schema.test.ts",
+"src/lib/__tests__/whatsapp-sentiment-processor.test.ts",
+"app/_components/whatsapp/settings/__tests__/whatsapp-settings-ai.component.test.tsx",
+"src/services/__tests__/sd-kb-draft.service.test.ts",
+"src/lib/__tests__/steel-ai-runtime.test.ts",
+"src/services/__tests__/steel-ai-chat.service.test.ts",
+"app/api/workspaces/[id]/ai/__tests__/ai-quality.e2e.test.ts",
+"src/lib/__tests__/ai-anthropic-provider.test.ts",
+"src/services/__tests__/whatsapp-ai-reply-campaign.service.test.ts",
+"src/lib/queue/processors/__tests__/whatsapp-ai-reply.integration.test.ts",
+"src/services/__tests__/sd-ai-copilot.service.test.ts",
+"src/repositories/__tests__/ai-quality.repository.test.ts",
+"src/services/__tests__/whatsapp-copilot.service.test.ts",
+"src/services/__tests__/sd-ai-jobs.service.test.ts",
+"src/services/__tests__/steel-agent-runner.test.ts",
+"src/services/__tests__/ai-eval.service.test.ts",
+"src/repositories/__tests__/ai-knowledge-chunk.repository.test.ts",
+"src/mappers/__tests__/ai-usage-weekly-email.mapper.test.ts",
+"src/services/__tests__/qa-review.service.test.ts",
+"src/services/__tests__/voice-agent.service.test.ts",
+"src/services/__tests__/sd-ai-pre-service.service.test.ts",
+"src/services/__tests__/whatsapp-ai-reply.service.test.ts",
+"src/repositories/__tests__/ai-attachment.repository.test.ts",
+"src/services/__tests__/steel-agent-simulation-runner.test.ts",
+"src/services/__tests__/voice-agent-session.service.test.ts",
+"app/_components/phone-calls/__tests__/phone-call-card-voice.component.test.tsx",
+"src/services/__tests__/steel-agent-simulation.service.test.ts",
+"src/repositories/__tests__/ai-usage-analytics.repository.test.ts",
+"app/_components/steel-ai/__tests__/steel-ai-2.component.test.tsx",
+"src/services/__tests__/ai-knowledge-embedding.service.test.ts",
+"src/services/__tests__/ai-usage-weekly-email.service.test.ts",
+"src/services/__tests__/document-import.service.test.ts",
+"app/_components/crm/__tests__/crm-record-timeline.component.test.tsx",
+"app/_components/steel-ai/__tests__/steel-ai-test-mode.component.test.tsx"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asteel-so%2Fsteel+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Asteel-so%2Fsteel+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 98,
+"n_paths": 98,
+"test_paths": [
+"src/lib/__tests__/ai-anthropic-provider.test.ts",
+"src/lib/__tests__/ai-provider-factory-anthropic.test.ts",
+"src/lib/__tests__/ai-provider-stream.test.ts",
+"src/lib/__tests__/ai-provider-factory.test.ts",
+"src/lib/__tests__/ai-guarded-provider.test.ts",
+"src/__tests__/factories/ai-settings.factory.ts",
+"src/lib/__tests__/ai-guardrails-failover.test.ts",
+"src/mappers/__tests__/ai-settings.mapper.test.ts",
+"src/lib/__tests__/ai-provider-edge-cases.test.ts",
+"src/schemas/__tests__/ai-settings.schema.test.ts",
+"src/services/__tests__/ai-settings.service.test.ts",
+"src/lib/__tests__/ai-provider-document-part.test.ts",
+"src/lib/__tests__/ai-guardrails-circuit-breaker.test.ts",
+"src/services/__tests__/ai-usage.service.test.ts",
+"src/mappers/__tests__/platform-ai-settings.mapper.test.ts",
+"src/repositories/__tests__/ai-settings.repository.test.ts",
+"app/_components/steel-ai/__tests__/steel-ai-test-utils.tsx",
+"src/services/__tests__/platform-ai-settings.service.test.ts",
+"src/lib/__tests__/ai-quota.test.ts",
+"src/lib/__tests__/site-ai-run.test.ts",
+"src/services/__tests__/crm-banner.service.test.ts",
+"src/services/__tests__/crm-text-ai.service.test.ts",
+"src/lib/queue/processors/__tests__/whatsapp-sentiment.integration.test.ts",
+"src/services/__tests__/site-blog-ai.service.test.ts",
+"src/repositories/__tests__/document-import.repository.test.ts",
+"src/lib/queue/processors/__tests__/whatsapp-ai-reply.integration.test.ts",
+"src/services/__tests__/site-search-ai.service.test.ts",
+"src/services/__tests__/crm-email-ai.service.test.ts",
+"src/services/__tests__/ai-eval-runner.test.ts",
+"app/_components/settings/__tests__/ai-settings-section.component.test.tsx",
+"src/lib/__tests__/steel-ai-runtime.test.ts",
+"src/services/__tests__/site-ai.service.test.ts",
+"src/services/__tests__/crm-nl-search.service.test.ts",
+"src/lib/__tests__/document-ai.test.ts",
+"app/_components/steel-ai/__tests__/steel-ai-2.component.test.tsx",
+"src/services/__tests__/crm-competitor-analysis.service.test.ts",
+"src/repositories/__tests__/ai-usage-recost-migration.test.ts",
+"src/services/__tests__/ai-eval.service.test.ts",
+"src/services/__tests__/ai-feedback.service.test.ts",
+"src/services/__tests__/sd-nl-config.service.test.ts",
+"src/lib/__tests__/site-ai-fidelity-spec.test.ts",
+"src/mappers/__tests__/ai-usage-weekly-email.mapper.test.ts",
+"src/services/__tests__/ai-conversation.service.test.ts",
+"src/services/__tests__/document-import.service.test.ts",
+"src/mappers/__tests__/ai-usage-analytics.mapper.test.ts",
+"src/services/__tests__/steel-ai-chat.service.test.ts",
+"src/lib/__tests__/site-ai-fidelity-refine.test.ts",
+"src/lib/__tests__/site-ai-fidelity-pipeline.test.ts",
+"app/api/workspaces/[id]/ai/__tests__/steel-ai-2.e2e.test.ts",
+"src/services/__tests__/newsletter2-digest-ai-ai.service.test.ts",
+"src/repositories/__tests__/ai-usage-analytics.repository.test.ts",
+"app/_components/crm/sites/__tests__/site-ai.component.test.tsx",
+"app/_components/crm/sites/__tests__/site-ai-inspiration.component.test.tsx",
+"app/_components/steel-ai-usage/__tests__/ai-usage.component.test.tsx"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asteel-so%2Fsteel+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asteel-so%2Fsteel+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asteel-so%2Fsteel+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asteel-so%2Fsteel+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asteel-so%2Fsteel+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-openai-provider.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-openai-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/voice-agent-openai-realtime.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/voice-agent-openai-realtime.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-quota.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-quota.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-usage-period.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-usage-period.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-transcription.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-transcription.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-provider-stream.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-provider-stream.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-provider-factory.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-provider-factory.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-guarded-provider.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-guarded-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "src/schemas/__tests__/steel-ai.schema.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/schemas/__tests__/steel-ai.schema.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/factories/ai-settings.factory.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/__tests__/factories/ai-settings.factory.ts"
+},
+{
+"term": "openai",
+"path": "app/api/mcp/__tests__/governance.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/api/mcp/__tests__/governance.e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-guardrails-failover.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-guardrails-failover.test.ts"
+},
+{
+"term": "openai",
+"path": "src/mappers/__tests__/ai-settings.mapper.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/mappers/__tests__/ai-settings.mapper.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-provider-edge-cases.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-provider-edge-cases.test.ts"
+},
+{
+"term": "openai",
+"path": "src/schemas/__tests__/ai-settings.schema.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/schemas/__tests__/ai-settings.schema.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/ai-settings.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-settings.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/mappers/__tests__/crm-competitor.mapper.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/mappers/__tests__/crm-competitor.mapper.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-provider-document-part.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-provider-document-part.test.ts"
+},
+{
+"term": "openai",
+"path": "src/repositories/__tests__/ai-eval.repository.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/ai-eval.repository.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/phone-call-ai.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/phone-call-ai.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/mappers/__tests__/ai-quality.mapper.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/mappers/__tests__/ai-quality.mapper.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/wiki-ai.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/wiki-ai.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-provider-factory-anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-provider-factory-anthropic.test.ts"
+},
+{
+"term": "openai",
+"path": "src/mappers/__tests__/ai-usage-analytics.mapper.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/mappers/__tests__/ai-usage-analytics.mapper.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-guardrails-circuit-breaker.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-guardrails-circuit-breaker.test.ts"
+},
+{
+"term": "openai",
+"path": "src/schemas/__tests__/site-ai-inspiration.schema.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/schemas/__tests__/site-ai-inspiration.schema.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/ai-usage.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-usage.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/whatsapp-ai-config.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/whatsapp-ai-config.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/schemas/__tests__/platform-ai-settings.schema.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/schemas/__tests__/platform-ai-settings.schema.test.ts"
+},
+{
+"term": "openai",
+"path": "src/repositories/__tests__/ai-settings.repository.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/ai-settings.repository.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/factories/nov-t2-qa.factory.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/__tests__/factories/nov-t2-qa.factory.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/ai-eval-runner.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-eval-runner.test.ts"
+},
+{
+"term": "openai",
+"path": "app/_components/steel-ai/__tests__/steel-ai-test-utils.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/steel-ai/__tests__/steel-ai-test-utils.tsx"
+},
+{
+"term": "openai",
+"path": "src/mappers/__tests__/steel-agent-simulation.mapper.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/mappers/__tests__/steel-agent-simulation.mapper.test.ts"
+},
+{
+"term": "openai",
+"path": "src/repositories/__tests__/ai-usage-recost-migration.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/ai-usage-recost-migration.test.ts"
+},
+{
+"term": "openai",
+"path": "app/api/workspaces/[id]/ai/__tests__/ai-insights.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/api/workspaces/[id]/ai/__tests__/ai-insights.e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/ai-feedback.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-feedback.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/repositories/__tests__/ai-conversation.repository.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/ai-conversation.repository.test.ts"
+},
+{
+"term": "openai",
+"path": "app/api/workspaces/[id]/ai/memories/__tests__/route.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/api/workspaces/[id]/ai/memories/__tests__/route.e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "app/api/workspaces/[id]/ai-settings/__tests__/route.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/api/workspaces/[id]/ai-settings/__tests__/route.e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/ai-quality.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-quality.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/factories/nov-s9-ai-vs-technician.factory.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/__tests__/factories/nov-s9-ai-vs-technician.factory.ts"
+},
+{
+"term": "openai",
+"path": "app/api/workspaces/[id]/ai/__tests__/steel-ai-2.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/api/workspaces/[id]/ai/__tests__/steel-ai-2.e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-knowledge-search.integration.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-knowledge-search.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/whatsapp-ai-reply-processor.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/whatsapp-ai-reply-processor.test.ts"
+},
+{
+"term": "openai",
+"path": "app/api/workspaces/[id]/ai/knowledge/search/__tests__/route.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/api/workspaces/[id]/ai/knowledge/search/__tests__/route.e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "src/mappers/__tests__/whatsapp-phone-call.mapper.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/mappers/__tests__/whatsapp-phone-call.mapper.test.ts"
+},
+{
+"term": "openai",
+"path": "src/repositories/__tests__/ai-feedback.repository.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/ai-feedback.repository.test.ts"
+},
+{
+"term": "openai",
+"path": "src/repositories/__tests__/ai-knowledge-source.repository.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/ai-knowledge-source.repository.test.ts"
+},
+{
+"term": "openai",
+"path": "app/_components/settings/__tests__/ai-settings-section.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/settings/__tests__/ai-settings-section.component.test.tsx"
+},
+{
+"term": "openai",
+"path": "app/_components/steel-ai/__tests__/steel-ai-welcome.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/steel-ai/__tests__/steel-ai-welcome.component.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/ai-digest.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-digest.service.test.ts"
+},
+{
+"term": "openai",
+"path": "app/_components/admin/__tests__/admin-ai-settings-panel.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/admin/__tests__/admin-ai-settings-panel.component.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/document-ai.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/document-ai.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/ai-usage-analytics.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-usage-analytics.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/whatsapp-ai-reply-context.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/whatsapp-ai-reply-context.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/ai-conversation.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-conversation.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/mcp-client-trust.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/mcp-client-trust.test.ts"
+},
+{
+"term": "openai",
+"path": "src/mappers/__tests__/steel-ai.mapper.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/mappers/__tests__/steel-ai.mapper.test.ts"
+},
+{
+"term": "openai",
+"path": "src/repositories/__tests__/crm-competitor-analysis.repository.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/crm-competitor-analysis.repository.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/queue/processors/__tests__/whatsapp-sentiment.integration.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/queue/processors/__tests__/whatsapp-sentiment.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "app/_components/crm/sites/__tests__/site-ai-inspiration.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/crm/sites/__tests__/site-ai-inspiration.component.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/site-ai.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/site-ai.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/platform-ai-settings.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/platform-ai-settings.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/factories/ai-quality.factory.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/__tests__/factories/ai-quality.factory.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/whatsapp-sentiment.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/whatsapp-sentiment.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/schemas/__tests__/ai-quality.schema.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/schemas/__tests__/ai-quality.schema.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/whatsapp-sentiment-processor.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/whatsapp-sentiment-processor.test.ts"
+},
+{
+"term": "openai",
+"path": "app/_components/whatsapp/settings/__tests__/whatsapp-settings-ai.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/whatsapp/settings/__tests__/whatsapp-settings-ai.component.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/sd-kb-draft.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/sd-kb-draft.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/steel-ai-runtime.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/steel-ai-runtime.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/steel-ai-chat.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/steel-ai-chat.service.test.ts"
+},
+{
+"term": "openai",
+"path": "app/api/workspaces/[id]/ai/__tests__/ai-quality.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/api/workspaces/[id]/ai/__tests__/ai-quality.e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-anthropic-provider.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-anthropic-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/whatsapp-ai-reply-campaign.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/whatsapp-ai-reply-campaign.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/queue/processors/__tests__/whatsapp-ai-reply.integration.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/queue/processors/__tests__/whatsapp-ai-reply.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/sd-ai-copilot.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/sd-ai-copilot.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/repositories/__tests__/ai-quality.repository.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/ai-quality.repository.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/whatsapp-copilot.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/whatsapp-copilot.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/sd-ai-jobs.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/sd-ai-jobs.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/steel-agent-runner.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/steel-agent-runner.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/ai-eval.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-eval.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/repositories/__tests__/ai-knowledge-chunk.repository.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/ai-knowledge-chunk.repository.test.ts"
+},
+{
+"term": "openai",
+"path": "src/mappers/__tests__/ai-usage-weekly-email.mapper.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/mappers/__tests__/ai-usage-weekly-email.mapper.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/qa-review.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/qa-review.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/voice-agent.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/voice-agent.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/sd-ai-pre-service.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/sd-ai-pre-service.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/whatsapp-ai-reply.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/whatsapp-ai-reply.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/repositories/__tests__/ai-attachment.repository.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/ai-attachment.repository.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/steel-agent-simulation-runner.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/steel-agent-simulation-runner.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/voice-agent-session.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/voice-agent-session.service.test.ts"
+},
+{
+"term": "openai",
+"path": "app/_components/phone-calls/__tests__/phone-call-card-voice.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/phone-calls/__tests__/phone-call-card-voice.component.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/steel-agent-simulation.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/steel-agent-simulation.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/repositories/__tests__/ai-usage-analytics.repository.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/ai-usage-analytics.repository.test.ts"
+},
+{
+"term": "openai",
+"path": "app/_components/steel-ai/__tests__/steel-ai-2.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/steel-ai/__tests__/steel-ai-2.component.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/ai-knowledge-embedding.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-knowledge-embedding.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/ai-usage-weekly-email.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-usage-weekly-email.service.test.ts"
+},
+{
+"term": "openai",
+"path": "src/services/__tests__/document-import.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/document-import.service.test.ts"
+},
+{
+"term": "openai",
+"path": "app/_components/crm/__tests__/crm-record-timeline.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/crm/__tests__/crm-record-timeline.component.test.tsx"
+},
+{
+"term": "openai",
+"path": "app/_components/steel-ai/__tests__/steel-ai-test-mode.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/steel-ai/__tests__/steel-ai-test-mode.component.test.tsx"
+},
+{
+"term": "openai",
+"path": "app/_components/steel-agents/__tests__/steel-agent-simulation.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/steel-agents/__tests__/steel-agent-simulation.component.test.tsx"
+},
+{
+"term": "openai",
+"path": "app/_components/whatsapp/__tests__/whatsapp-conversation-view.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/whatsapp/__tests__/whatsapp-conversation-view.component.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/schemas/__tests__/whatsapp-ai-config.schema.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/schemas/__tests__/whatsapp-ai-config.schema.test.ts"
+},
+{
+"term": "openai",
+"path": "src/mappers/__tests__/whatsapp-ai-config.mapper.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/mappers/__tests__/whatsapp-ai-config.mapper.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/ai-knowledge-embeddings.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-knowledge-embeddings.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/factories/whatsapp-ai-config.factory.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/__tests__/factories/whatsapp-ai-config.factory.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/ai-anthropic-provider.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-anthropic-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/ai-provider-factory-anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-provider-factory-anthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/ai-provider-stream.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-provider-stream.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/ai-provider-factory.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-provider-factory.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/ai-guarded-provider.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-guarded-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/factories/ai-settings.factory.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/__tests__/factories/ai-settings.factory.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/ai-guardrails-failover.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-guardrails-failover.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/mappers/__tests__/ai-settings.mapper.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/mappers/__tests__/ai-settings.mapper.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/ai-provider-edge-cases.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-provider-edge-cases.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/schemas/__tests__/ai-settings.schema.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/schemas/__tests__/ai-settings.schema.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/ai-settings.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-settings.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/ai-provider-document-part.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-provider-document-part.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/ai-guardrails-circuit-breaker.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-guardrails-circuit-breaker.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/ai-usage.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-usage.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/mappers/__tests__/platform-ai-settings.mapper.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/mappers/__tests__/platform-ai-settings.mapper.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/repositories/__tests__/ai-settings.repository.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/ai-settings.repository.test.ts"
+},
+{
+"term": "anthropic",
+"path": "app/_components/steel-ai/__tests__/steel-ai-test-utils.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/steel-ai/__tests__/steel-ai-test-utils.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/platform-ai-settings.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/platform-ai-settings.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/ai-quota.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/ai-quota.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/site-ai-run.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/site-ai-run.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/crm-banner.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/crm-banner.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/crm-text-ai.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/crm-text-ai.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/queue/processors/__tests__/whatsapp-sentiment.integration.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/queue/processors/__tests__/whatsapp-sentiment.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/site-blog-ai.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/site-blog-ai.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/repositories/__tests__/document-import.repository.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/document-import.repository.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/queue/processors/__tests__/whatsapp-ai-reply.integration.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/queue/processors/__tests__/whatsapp-ai-reply.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/site-search-ai.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/site-search-ai.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/crm-email-ai.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/crm-email-ai.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/ai-eval-runner.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-eval-runner.test.ts"
+},
+{
+"term": "anthropic",
+"path": "app/_components/settings/__tests__/ai-settings-section.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/settings/__tests__/ai-settings-section.component.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/steel-ai-runtime.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/steel-ai-runtime.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/site-ai.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/site-ai.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/crm-nl-search.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/crm-nl-search.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/document-ai.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/document-ai.test.ts"
+},
+{
+"term": "anthropic",
+"path": "app/_components/steel-ai/__tests__/steel-ai-2.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/steel-ai/__tests__/steel-ai-2.component.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/crm-competitor-analysis.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/crm-competitor-analysis.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/repositories/__tests__/ai-usage-recost-migration.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/ai-usage-recost-migration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/ai-eval.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-eval.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/ai-feedback.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-feedback.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/sd-nl-config.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/sd-nl-config.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/site-ai-fidelity-spec.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/site-ai-fidelity-spec.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/mappers/__tests__/ai-usage-weekly-email.mapper.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/mappers/__tests__/ai-usage-weekly-email.mapper.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/ai-conversation.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/ai-conversation.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/document-import.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/document-import.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/mappers/__tests__/ai-usage-analytics.mapper.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/mappers/__tests__/ai-usage-analytics.mapper.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/steel-ai-chat.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/steel-ai-chat.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/site-ai-fidelity-refine.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/site-ai-fidelity-refine.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/site-ai-fidelity-pipeline.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/lib/__tests__/site-ai-fidelity-pipeline.test.ts"
+},
+{
+"term": "anthropic",
+"path": "app/api/workspaces/[id]/ai/__tests__/steel-ai-2.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/api/workspaces/[id]/ai/__tests__/steel-ai-2.e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/services/__tests__/newsletter2-digest-ai-ai.service.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/services/__tests__/newsletter2-digest-ai-ai.service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/repositories/__tests__/ai-usage-analytics.repository.test.ts",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/src/repositories/__tests__/ai-usage-analytics.repository.test.ts"
+},
+{
+"term": "anthropic",
+"path": "app/_components/crm/sites/__tests__/site-ai.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/crm/sites/__tests__/site-ai.component.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "app/_components/crm/sites/__tests__/site-ai-inspiration.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/crm/sites/__tests__/site-ai-inspiration.component.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "app/_components/steel-ai-usage/__tests__/ai-usage.component.test.tsx",
+"url": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/app/_components/steel-ai-usage/__tests__/ai-usage.component.test.tsx"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T21:55:01Z"
+}

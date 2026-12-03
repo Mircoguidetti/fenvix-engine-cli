@@ -1,0 +1,971 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aerp-mafia%2Faccounted+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 105,
+"n_paths": 105,
+"test_paths": [
+"src/lib/ai/__tests__/openai-compatible.test.ts",
+"src/lib/ai/__tests__/config.test.ts",
+"src/lib/inkorg/__tests__/names.test.ts",
+"src/lib/inkorg/__tests__/missing.test.ts",
+"src/lib/inkorg/__tests__/portals.test.ts",
+"src/lib/parties/__tests__/ledger-key.test.ts",
+"src/lib/vendor-marks/__tests__/match.test.ts",
+"src/lib/__tests__/heavy-libraries-on-demand.test.ts",
+"src/lib/arkiv/__tests__/list-records.test.ts",
+"src/lib/ai/__tests__/provider.test.ts",
+"src/lib/import/__tests__/sie-import-commit-actor.test.ts",
+"src/lib/receipt-hunt/__tests__/portal-directory.test.ts",
+"src/extensions/general/invoice-inbox/__tests__/slice-pdf.test.ts",
+"src/app/(public)/privacy/__tests__/ai-and-replay-disclosures.test.ts",
+"src/extensions/general/invoice-inbox/__tests__/purchases-route.test.ts",
+"src/lib/documents/bank-match/__tests__/decide.test.ts",
+"src/lib/attribution/__tests__/format-actor.test.ts",
+"src/lib/inkorg/__tests__/items.test.ts",
+"src/app/api/agent/ask/__tests__/route.test.ts",
+"src/lib/auth/__tests__/api-keys.test.ts",
+"src/app/api/agent/__tests__/invoke.test.ts",
+"src/lib/receipt-hunt/__tests__/select.test.ts",
+"src/lib/agent/intents/__tests__/route-mapping.test.ts",
+"src/lib/documents/__tests__/core-receipt-matcher.test.ts",
+"src/lib/vat/__tests__/rc-basis-supplier-default.test.ts",
+"src/lib/agent-context/__tests__/agent-cards.test.ts",
+"src/extensions/general/mcp-server/__tests__/client-label.test.ts",
+"src/lib/receipt-hunt/__tests__/agent-worklist.test.ts",
+"src/lib/documents/bank-match/__tests__/refresh.test.ts",
+"src/lib/transactions/__tests__/propose-box-dispute.test.ts",
+"src/lib/agent-context/__tests__/agent-picture.test.ts",
+"src/lib/documents/inbox-extraction/__tests__/extraction-failure.test.ts",
+"src/lib/bookkeeping/__tests__/booking-templates.test.ts",
+"src/app/api/mcp-oauth/authorize/__tests__/route.test.ts",
+"src/extensions/general/mcp-server/__tests__/telemetry.test.ts",
+"src/extensions/general/mcp-server/__tests__/oauth-commit-actor.test.ts",
+"src/lib/onboarding/__tests__/ai-clients.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aerp-mafia%2Faccounted+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aerp-mafia%2Faccounted+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 209,
+"n_paths": 209,
+"test_paths": [
+"src/lib/ai/__tests__/anthropic-family-progress.test.ts",
+"src/lib/ai/__tests__/anthropic-family.test.ts",
+"src/lib/ai/__tests__/meter.test.ts",
+"src/lib/ai/__tests__/config.test.ts",
+"src/lib/ai/__tests__/provider.test.ts",
+"src/lib/parties/__tests__/list.test.ts",
+"tests/pg/counterparty-aliases.pg.test.ts",
+"src/lib/receipt-hunt/__tests__/fx.test.ts",
+"src/lib/agent/ask/__tests__/errors.test.ts",
+"tests/pg/sie-import-commit-actor.pg.test.ts",
+"src/lib/parties/__tests__/ledger-key.test.ts",
+"src/lib/parties/__tests__/name-extract.test.ts",
+"src/lib/parties/resolver/__tests__/run.test.ts",
+"src/lib/parties/resolver/__tests__/plan.test.ts",
+"tests/pg/ai-usage-events.pg.test.ts",
+"src/lib/reports/__tests__/supplier-ledger.test.ts",
+"src/lib/parties/__tests__/registry-search.test.ts",
+"src/lib/attribution/__tests__/format-actor.test.ts",
+"src/lib/arkiv/graph/__tests__/merchant-key.test.ts",
+"src/lib/agent-context/__tests__/agent-work.test.ts",
+"src/lib/agent-context/__tests__/agent-cards.test.ts",
+"src/lib/__tests__/heavy-libraries-on-demand.test.ts",
+"src/lib/bookkeeping/__tests__/proposal-lines.test.ts",
+"src/lib/parties/__tests__/classify.test.ts",
+"src/lib/arkiv/graph/__tests__/build.test.ts",
+"src/lib/receipt-hunt/__tests__/mail-intelligence.test.ts",
+"src/lib/parties/resolver/__tests__/model-reading.test.ts",
+"tests/pg/audit-actor-from-request.pg.test.ts",
+"src/lib/pending-operations/__tests__/api-approval.test.ts",
+"src/lib/supabase/__tests__/actor-header.test.ts",
+"src/lib/import/__tests__/sie-import-commit-actor.test.ts",
+"src/lib/transactions/__tests__/category-suggestions.test.ts",
+"src/lib/operations/__tests__/inbox-purchase-category.test.ts",
+"src/lib/receipt-hunt/__tests__/portal-directory.test.ts",
+"src/lib/receipt-hunt/__tests__/select.test.ts",
+"tests/tool-pg/audit-actor-header.tool.test.ts",
+"src/extensions/general/mcp-server/__tests__/commit-actor.test.ts",
+"src/lib/parties/resolver/__tests__/preclean.test.ts",
+"src/lib/arkiv/__tests__/history.test.ts",
+"src/app/(public)/privacy/__tests__/ai-and-replay-disclosures.test.ts",
+"tests/pg/ledger-usage-stats-rpc.pg.test.ts",
+"src/lib/agent/chat/__tests__/run-turn-thinking.test.ts",
+"src/lib/bookkeeping/__tests__/commit-actor.pg.test.ts",
+"src/lib/vendor-marks/__tests__/match.test.ts",
+"src/lib/operations/__tests__/inbox-pair-guard.test.ts",
+"src/extensions/general/mcp-server/__tests__/oauth-commit-actor.test.ts",
+"src/extensions/general/mcp-server/__tests__/article-staging.test.ts",
+"src/app/api/parties/__tests__/counterparts.test.ts",
+"src/lib/transactions/__tests__/transaction-method.test.ts",
+"src/extensions/general/mail/lib/__tests__/gmail-query.test.ts",
+"tests/pg/employee-pay-basis-audit.pg.test.ts",
+"src/app/api/support/ask/__tests__/route.test.ts",
+"src/lib/pending-operations/__tests__/reject.test.ts",
+"src/lib/parties/__tests__/suggest.test.ts",
+"tests/pg/skattekonto-link-audit.pg.test.ts",
+"src/lib/agent/chat/__tests__/run-turn-stream-retry.test.ts",
+"src/lib/ai/__tests__/call-limit.test.ts",
+"src/extensions/general/document-extraction/__tests__/handler.test.ts",
+"src/lib/agent/chat/__tests__/run-turn-memory.test.ts",
+"src/lib/intake/__tests__/arrivals.test.ts",
+"src/extensions/general/invoice-inbox/__tests__/slice-pdf.test.ts",
+"src/lib/agent/support/__tests__/service.test.ts",
+"src/lib/suggestion-log/__tests__/operation.test.ts",
+"src/lib/auth/__tests__/api-keys.test.ts",
+"src/lib/observability/__tests__/redact.test.ts",
+"src/lib/ai/__tests__/openai-compatible.test.ts",
+"src/lib/suggestion-log/__tests__/receipt-display.test.ts",
+"src/lib/agent-context/__tests__/ledger-context.test.ts",
+"src/lib/grants/__tests__/actions-and-review.test.ts",
+"src/lib/operations/__tests__/v1-stage.test.ts",
+"src/lib/bookkeeping/__tests__/engine.test.ts",
+"src/lib/webhooks/__tests__/verification.test.ts",
+"src/app/api/mcp-oauth/authorize/__tests__/route.allowlist.test.ts",
+"src/lib/agent-context/__tests__/agent-picture.test.ts",
+"src/lib/vat/__tests__/rc-basis-supplier-default.test.ts",
+"src/extensions/general/mcp-server/__tests__/set-inbox-extracted-data-mirror.test.ts",
+"src/lib/reports/__tests__/vat-declaration.test.ts",
+"src/lib/pending-operations/__tests__/grant-executors.test.ts",
+"src/lib/documents/__tests__/core-receipt-matcher.test.ts",
+"src/lib/reports/__tests__/behandlingshistorik-filter.test.ts",
+"src/lib/reports/__tests__/behandlingshistorik.test.ts",
+"src/extensions/general/mcp-server/__tests__/credential-actor-doors.test.ts",
+"src/lib/documents/inbox-extraction/__tests__/own-share.test.ts",
+"src/lib/documents/inbox-extraction/__tests__/extraction-failure.test.ts",
+"src/app/api/mcp-oauth/authorize/__tests__/route.test.ts",
+"src/lib/bookkeeping/__tests__/booking-templates.test.ts",
+"src/lib/bookkeeping/__tests__/counterparty-templates.test.ts",
+"src/lib/documents/inbox-extraction/__tests__/extract-invoice-fields.test.ts",
+"src/extensions/general/mcp-server/__tests__/approve-from-view.test.ts",
+"src/extensions/general/mcp-server/__tests__/set-inbox-extracted-data.test.ts",
+"src/extensions/general/mcp-server/__tests__/attention.test.ts",
+"src/extensions/general/mcp-server/__tests__/pending-operations-tools.test.ts",
+"src/extensions/general/mcp-server/__tests__/staging-approval-path.test.ts",
+"src/lib/pending-operations/__tests__/voucher-executors.test.ts",
+"src/app/api/v1/companies/[companyId]/webhooks/__tests__/route.test.ts",
+"src/lib/bookkeeping/__tests__/counterparty-template-follows-vat.test.ts",
+"src/extensions/general/mcp-server/__tests__/purchase-category-tools.test.ts",
+"src/lib/pending-operations/__tests__/create-supplier-invoice-from-inbox.test.ts",
+"src/extensions/general/mcp-server/__tests__/create-supplier-invoice-from-inbox.test.ts",
+"src/extensions/general/whatsapp-inbox/__tests__/interpret-answer.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aerp-mafia%2Faccounted+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aerp-mafia%2Faccounted+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aerp-mafia%2Faccounted+anthropic&per_page=100&page=3"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aerp-mafia%2Faccounted+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 7,
+"n_paths": 7,
+"test_paths": [
+"src/lib/__tests__/heavy-libraries-on-demand.test.ts",
+"src/lib/ai/__tests__/openai-compatible.test.ts",
+"src/app/(public)/privacy/__tests__/ai-and-replay-disclosures.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aerp-mafia%2Faccounted+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aerp-mafia%2Faccounted+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aerp-mafia%2Faccounted+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "src/lib/ai/__tests__/openai-compatible.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/ai/__tests__/openai-compatible.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/ai/__tests__/config.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/ai/__tests__/config.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/inkorg/__tests__/names.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/inkorg/__tests__/names.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/inkorg/__tests__/missing.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/inkorg/__tests__/missing.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/inkorg/__tests__/portals.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/inkorg/__tests__/portals.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/parties/__tests__/ledger-key.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/parties/__tests__/ledger-key.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/vendor-marks/__tests__/match.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/vendor-marks/__tests__/match.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/__tests__/heavy-libraries-on-demand.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/__tests__/heavy-libraries-on-demand.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/arkiv/__tests__/list-records.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/arkiv/__tests__/list-records.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/ai/__tests__/provider.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/ai/__tests__/provider.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/import/__tests__/sie-import-commit-actor.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/import/__tests__/sie-import-commit-actor.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/receipt-hunt/__tests__/portal-directory.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/receipt-hunt/__tests__/portal-directory.test.ts"
+},
+{
+"term": "openai",
+"path": "src/extensions/general/invoice-inbox/__tests__/slice-pdf.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/invoice-inbox/__tests__/slice-pdf.test.ts"
+},
+{
+"term": "openai",
+"path": "src/app/(public)/privacy/__tests__/ai-and-replay-disclosures.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/app/(public)/privacy/__tests__/ai-and-replay-disclosures.test.ts"
+},
+{
+"term": "openai",
+"path": "src/extensions/general/invoice-inbox/__tests__/purchases-route.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/invoice-inbox/__tests__/purchases-route.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/documents/bank-match/__tests__/decide.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/documents/bank-match/__tests__/decide.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/attribution/__tests__/format-actor.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/attribution/__tests__/format-actor.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/inkorg/__tests__/items.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/inkorg/__tests__/items.test.ts"
+},
+{
+"term": "openai",
+"path": "src/app/api/agent/ask/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/app/api/agent/ask/__tests__/route.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/auth/__tests__/api-keys.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/auth/__tests__/api-keys.test.ts"
+},
+{
+"term": "openai",
+"path": "src/app/api/agent/__tests__/invoke.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/app/api/agent/__tests__/invoke.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/receipt-hunt/__tests__/select.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/receipt-hunt/__tests__/select.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/agent/intents/__tests__/route-mapping.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent/intents/__tests__/route-mapping.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/documents/__tests__/core-receipt-matcher.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/documents/__tests__/core-receipt-matcher.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/vat/__tests__/rc-basis-supplier-default.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/vat/__tests__/rc-basis-supplier-default.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/agent-context/__tests__/agent-cards.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent-context/__tests__/agent-cards.test.ts"
+},
+{
+"term": "openai",
+"path": "src/extensions/general/mcp-server/__tests__/client-label.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/client-label.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/receipt-hunt/__tests__/agent-worklist.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/receipt-hunt/__tests__/agent-worklist.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/documents/bank-match/__tests__/refresh.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/documents/bank-match/__tests__/refresh.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/transactions/__tests__/propose-box-dispute.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/transactions/__tests__/propose-box-dispute.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/agent-context/__tests__/agent-picture.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent-context/__tests__/agent-picture.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/documents/inbox-extraction/__tests__/extraction-failure.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/documents/inbox-extraction/__tests__/extraction-failure.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/bookkeeping/__tests__/booking-templates.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/bookkeeping/__tests__/booking-templates.test.ts"
+},
+{
+"term": "openai",
+"path": "src/app/api/mcp-oauth/authorize/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/app/api/mcp-oauth/authorize/__tests__/route.test.ts"
+},
+{
+"term": "openai",
+"path": "src/extensions/general/mcp-server/__tests__/telemetry.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/telemetry.test.ts"
+},
+{
+"term": "openai",
+"path": "src/extensions/general/mcp-server/__tests__/oauth-commit-actor.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/oauth-commit-actor.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/onboarding/__tests__/ai-clients.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/onboarding/__tests__/ai-clients.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/ai/__tests__/anthropic-family-progress.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/ai/__tests__/anthropic-family-progress.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/ai/__tests__/anthropic-family.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/ai/__tests__/anthropic-family.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/ai/__tests__/meter.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/ai/__tests__/meter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/ai/__tests__/config.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/ai/__tests__/config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/ai/__tests__/provider.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/ai/__tests__/provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/parties/__tests__/list.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/parties/__tests__/list.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/pg/counterparty-aliases.pg.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/tests/pg/counterparty-aliases.pg.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/receipt-hunt/__tests__/fx.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/receipt-hunt/__tests__/fx.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/agent/ask/__tests__/errors.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent/ask/__tests__/errors.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/pg/sie-import-commit-actor.pg.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/tests/pg/sie-import-commit-actor.pg.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/parties/__tests__/ledger-key.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/parties/__tests__/ledger-key.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/parties/__tests__/name-extract.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/parties/__tests__/name-extract.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/parties/resolver/__tests__/run.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/parties/resolver/__tests__/run.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/parties/resolver/__tests__/plan.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/parties/resolver/__tests__/plan.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/pg/ai-usage-events.pg.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/tests/pg/ai-usage-events.pg.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/reports/__tests__/supplier-ledger.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/reports/__tests__/supplier-ledger.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/parties/__tests__/registry-search.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/parties/__tests__/registry-search.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/attribution/__tests__/format-actor.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/attribution/__tests__/format-actor.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/arkiv/graph/__tests__/merchant-key.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/arkiv/graph/__tests__/merchant-key.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/agent-context/__tests__/agent-work.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent-context/__tests__/agent-work.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/agent-context/__tests__/agent-cards.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent-context/__tests__/agent-cards.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/__tests__/heavy-libraries-on-demand.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/__tests__/heavy-libraries-on-demand.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/bookkeeping/__tests__/proposal-lines.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/bookkeeping/__tests__/proposal-lines.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/parties/__tests__/classify.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/parties/__tests__/classify.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/arkiv/graph/__tests__/build.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/arkiv/graph/__tests__/build.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/receipt-hunt/__tests__/mail-intelligence.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/receipt-hunt/__tests__/mail-intelligence.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/parties/resolver/__tests__/model-reading.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/parties/resolver/__tests__/model-reading.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/pg/audit-actor-from-request.pg.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/tests/pg/audit-actor-from-request.pg.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/pending-operations/__tests__/api-approval.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/pending-operations/__tests__/api-approval.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/supabase/__tests__/actor-header.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/supabase/__tests__/actor-header.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/import/__tests__/sie-import-commit-actor.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/import/__tests__/sie-import-commit-actor.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/transactions/__tests__/category-suggestions.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/transactions/__tests__/category-suggestions.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/operations/__tests__/inbox-purchase-category.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/operations/__tests__/inbox-purchase-category.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/receipt-hunt/__tests__/portal-directory.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/receipt-hunt/__tests__/portal-directory.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/receipt-hunt/__tests__/select.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/receipt-hunt/__tests__/select.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/tool-pg/audit-actor-header.tool.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/tests/tool-pg/audit-actor-header.tool.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/mcp-server/__tests__/commit-actor.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/commit-actor.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/parties/resolver/__tests__/preclean.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/parties/resolver/__tests__/preclean.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/arkiv/__tests__/history.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/arkiv/__tests__/history.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/app/(public)/privacy/__tests__/ai-and-replay-disclosures.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/app/(public)/privacy/__tests__/ai-and-replay-disclosures.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/pg/ledger-usage-stats-rpc.pg.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/tests/pg/ledger-usage-stats-rpc.pg.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/agent/chat/__tests__/run-turn-thinking.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent/chat/__tests__/run-turn-thinking.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/bookkeeping/__tests__/commit-actor.pg.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/bookkeeping/__tests__/commit-actor.pg.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/vendor-marks/__tests__/match.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/vendor-marks/__tests__/match.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/operations/__tests__/inbox-pair-guard.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/operations/__tests__/inbox-pair-guard.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/mcp-server/__tests__/oauth-commit-actor.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/oauth-commit-actor.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/mcp-server/__tests__/article-staging.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/article-staging.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/app/api/parties/__tests__/counterparts.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/app/api/parties/__tests__/counterparts.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/transactions/__tests__/transaction-method.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/transactions/__tests__/transaction-method.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/mail/lib/__tests__/gmail-query.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mail/lib/__tests__/gmail-query.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/pg/employee-pay-basis-audit.pg.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/tests/pg/employee-pay-basis-audit.pg.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/app/api/support/ask/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/app/api/support/ask/__tests__/route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/pending-operations/__tests__/reject.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/pending-operations/__tests__/reject.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/parties/__tests__/suggest.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/parties/__tests__/suggest.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/pg/skattekonto-link-audit.pg.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/tests/pg/skattekonto-link-audit.pg.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/agent/chat/__tests__/run-turn-stream-retry.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent/chat/__tests__/run-turn-stream-retry.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/ai/__tests__/call-limit.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/ai/__tests__/call-limit.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/document-extraction/__tests__/handler.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/document-extraction/__tests__/handler.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/agent/chat/__tests__/run-turn-memory.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent/chat/__tests__/run-turn-memory.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/intake/__tests__/arrivals.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/intake/__tests__/arrivals.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/invoice-inbox/__tests__/slice-pdf.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/invoice-inbox/__tests__/slice-pdf.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/agent/support/__tests__/service.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent/support/__tests__/service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/suggestion-log/__tests__/operation.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/suggestion-log/__tests__/operation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/auth/__tests__/api-keys.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/auth/__tests__/api-keys.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/observability/__tests__/redact.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/observability/__tests__/redact.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/ai/__tests__/openai-compatible.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/ai/__tests__/openai-compatible.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/suggestion-log/__tests__/receipt-display.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/suggestion-log/__tests__/receipt-display.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/agent-context/__tests__/ledger-context.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent-context/__tests__/ledger-context.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/grants/__tests__/actions-and-review.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/grants/__tests__/actions-and-review.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/operations/__tests__/v1-stage.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/operations/__tests__/v1-stage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/bookkeeping/__tests__/engine.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/bookkeeping/__tests__/engine.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/webhooks/__tests__/verification.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/webhooks/__tests__/verification.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/app/api/mcp-oauth/authorize/__tests__/route.allowlist.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/app/api/mcp-oauth/authorize/__tests__/route.allowlist.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/agent-context/__tests__/agent-picture.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent-context/__tests__/agent-picture.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/vat/__tests__/rc-basis-supplier-default.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/vat/__tests__/rc-basis-supplier-default.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/mcp-server/__tests__/set-inbox-extracted-data-mirror.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/set-inbox-extracted-data-mirror.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/reports/__tests__/vat-declaration.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/reports/__tests__/vat-declaration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/pending-operations/__tests__/grant-executors.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/pending-operations/__tests__/grant-executors.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/documents/__tests__/core-receipt-matcher.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/documents/__tests__/core-receipt-matcher.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/reports/__tests__/behandlingshistorik-filter.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/reports/__tests__/behandlingshistorik-filter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/reports/__tests__/behandlingshistorik.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/reports/__tests__/behandlingshistorik.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/mcp-server/__tests__/credential-actor-doors.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/credential-actor-doors.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/documents/inbox-extraction/__tests__/own-share.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/documents/inbox-extraction/__tests__/own-share.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/documents/inbox-extraction/__tests__/extraction-failure.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/documents/inbox-extraction/__tests__/extraction-failure.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/app/api/mcp-oauth/authorize/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/app/api/mcp-oauth/authorize/__tests__/route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/bookkeeping/__tests__/booking-templates.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/bookkeeping/__tests__/booking-templates.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/bookkeeping/__tests__/counterparty-templates.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/bookkeeping/__tests__/counterparty-templates.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/documents/inbox-extraction/__tests__/extract-invoice-fields.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/documents/inbox-extraction/__tests__/extract-invoice-fields.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/mcp-server/__tests__/approve-from-view.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/approve-from-view.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/mcp-server/__tests__/set-inbox-extracted-data.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/set-inbox-extracted-data.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/mcp-server/__tests__/attention.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/attention.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/mcp-server/__tests__/pending-operations-tools.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/pending-operations-tools.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/mcp-server/__tests__/staging-approval-path.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/staging-approval-path.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/pending-operations/__tests__/voucher-executors.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/pending-operations/__tests__/voucher-executors.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/app/api/v1/companies/[companyId]/webhooks/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/app/api/v1/companies/[companyId]/webhooks/__tests__/route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/bookkeeping/__tests__/counterparty-template-follows-vat.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/bookkeeping/__tests__/counterparty-template-follows-vat.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/mcp-server/__tests__/purchase-category-tools.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/purchase-category-tools.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/pending-operations/__tests__/create-supplier-invoice-from-inbox.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/pending-operations/__tests__/create-supplier-invoice-from-inbox.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/mcp-server/__tests__/create-supplier-invoice-from-inbox.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/mcp-server/__tests__/create-supplier-invoice-from-inbox.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/extensions/general/whatsapp-inbox/__tests__/interpret-answer.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/extensions/general/whatsapp-inbox/__tests__/interpret-answer.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/agent/chat/__tests__/run-turn-offered-tools.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent/chat/__tests__/run-turn-offered-tools.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/agent/chat/__tests__/run-turn-empty-max-tokens.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent/chat/__tests__/run-turn-empty-max-tokens.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/transactions/__tests__/booking-screen-fill.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/transactions/__tests__/booking-screen-fill.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/pg/invoice-due-date-audit.pg.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/tests/pg/invoice-due-date-audit.pg.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/events/handlers/__tests__/agent-feedback-relay-handler.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/events/handlers/__tests__/agent-feedback-relay-handler.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/transactions/__tests__/counterparty-refund-direction.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/transactions/__tests__/counterparty-refund-direction.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/pg/transactions-transaction-method.pg.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/tests/pg/transactions-transaction-method.pg.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/pending-operations/__tests__/identical-proposal.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/pending-operations/__tests__/identical-proposal.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/receipt-hunt/__tests__/agent-worklist.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/receipt-hunt/__tests__/agent-worklist.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/app/api/settings/counterparty-templates/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/app/api/settings/counterparty-templates/__tests__/route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/agent/chat/__tests__/run-turn-shadow.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/agent/chat/__tests__/run-turn-shadow.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "src/lib/__tests__/heavy-libraries-on-demand.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/__tests__/heavy-libraries-on-demand.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "src/lib/ai/__tests__/openai-compatible.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/lib/ai/__tests__/openai-compatible.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "src/app/(public)/privacy/__tests__/ai-and-replay-disclosures.test.ts",
+"url": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/src/app/(public)/privacy/__tests__/ai-and-replay-disclosures.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T21:40:30Z"
+}
