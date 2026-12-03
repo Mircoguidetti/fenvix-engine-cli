@@ -1,0 +1,69 @@
+{
+ "workflow_file": "warehouse-containers.yml",
+ "workflow_path": ".github/workflows/warehouse-containers.yml",
+ "test_workflow_file": ".github/workflows/warehouse-containers.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Real\\ Postgres,\\ MySQL\\ \\&\\ ClickHouse"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "warehouse-containers",
+   "name": "Real Postgres, MySQL & ClickHouse",
+   "postgres": "https://raw.githubusercontent.com/Small-Web-Co/tinypivot/497099d414d788cb580effc782df34946acb5854/.github/workflows/warehouse-containers.yml#L30 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Small-Web-Co/tinypivot/497099d414d788cb580effc782df34946acb5854/.github/workflows/warehouse-containers.yml#L95 step: pnpm test:live",
+     "https://raw.githubusercontent.com/Small-Web-Co/tinypivot/497099d414d788cb580effc782df34946acb5854/package.json#L73 test:live: TINYPIVOT_LIVE=1 vitest run tests/live"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:live",
+   "library": null,
+   "app_test": "test target: `pnpm test:live` in .",
+   "step_env": {
+    "TINYPIVOT_LIVE": "1",
+    "TINYPIVOT_LIVE_PG_URL": "postgres://postgres:tp_test@127.0.0.1:5432/acme",
+    "TINYPIVOT_LIVE_MYSQL_URL": "mysql://root:tp_test@127.0.0.1:3306/acme",
+    "TINYPIVOT_LIVE_CH_URL": "http://default:tp_test@127.0.0.1:8123/acme"
+   },
+   "env": {
+    "TINYPIVOT_LIVE_PG_URL": "postgres://postgres:tp_test@127.0.0.1:5432/acme",
+    "TINYPIVOT_LIVE_MYSQL_URL": "mysql://root:tp_test@127.0.0.1:3306/acme",
+    "TINYPIVOT_LIVE_CH_URL": "http://default:tp_test@127.0.0.1:8123/acme",
+    "TINYPIVOT_LIVE": "1"
+   },
+   "regex": "Real\\ Postgres,\\ MySQL\\ \\&\\ ClickHouse",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Small-Web-Co/tinypivot/497099d414d788cb580effc782df34946acb5854/package.json#L73",
+  "https://raw.githubusercontent.com/Small-Web-Co/tinypivot/497099d414d788cb580effc782df34946acb5854/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

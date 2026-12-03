@@ -1,0 +1,60 @@
+{
+ "workflow_file": "publish-dev-image.yaml",
+ "workflow_path": ".github/workflows/publish-dev-image.yaml",
+ "test_workflow_file": ".github/workflows/publish-dev-image.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "publish"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "publish",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/openkubes/ok-console/5d36863f1784eab5194c76e53573f78a961116f1/.github/workflows/publish-dev-image.yaml#L29 services.postgres.image postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openkubes/ok-console/5d36863f1784eab5194c76e53573f78a961116f1/.github/workflows/publish-dev-image.yaml#L70 step: pnpm test:non-postgres",
+     "https://raw.githubusercontent.com/openkubes/ok-console/5d36863f1784eab5194c76e53573f78a961116f1/package.json#L14 test:non-postgres: vitest run --exclude bff/security/postgresSessionStore.integration.test.ts --exclude bff/security/localIdentity.integration.test.mjs --exclude deploy/kubernetes"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:non-postgres",
+   "library": null,
+   "app_test": "test target: `pnpm test:non-postgres` in .",
+   "step_env": {},
+   "env": {
+    "OK_CONSOLE_TEST_POSTGRES_URL": "postgresql://postgres:ok_console_test_only@127.0.0.1:5432/ok_console_test",
+    "DIGEST": "${{ steps.build.outputs.digest }}"
+   },
+   "regex": "publish",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "verify.yaml",
+   ".github/workflows/verify.yaml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/openkubes/ok-console/5d36863f1784eab5194c76e53573f78a961116f1/package.json#L14",
+  "https://raw.githubusercontent.com/openkubes/ok-console/5d36863f1784eab5194c76e53573f78a961116f1/vite.config.ts",
+  "config without a serial key"
+ ]
+}

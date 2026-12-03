@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "stores"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "stores",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bside-tech/sermon-js/178ca3519278af5d4dd06da9b569e9ecc28df70f/.github/workflows/ci.yml#L43 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bside-tech/sermon-js/178ca3519278af5d4dd06da9b569e9ecc28df70f/.github/workflows/ci.yml#L66 step: pnpm vitest --run test/redis-stores.test.ts test/sql-mongo-stores.test.ts test/aws-pusher-databases.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest --run test/redis-stores.test.ts test/sql-mongo-stores.test.ts test/aws-pusher-databases.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm vitest --run test/redis-stores.test.ts test/sql-mongo-stores.test.ts test/aws-pusher-databases.test.ts` in .",
+   "step_env": {
+    "SERMON_TEST_REDIS_URL": "redis://localhost:6379",
+    "SERMON_TEST_UPSTASH_URL": "http://localhost:8079",
+    "SERMON_TEST_UPSTASH_TOKEN": "test_token",
+    "SERMON_TEST_POSTGRES_URL": "postgres://postgres:test@localhost:5432/postgres",
+    "SERMON_TEST_MYSQL_URL": "mysql://root:test@localhost:3306/sermon",
+    "SERMON_TEST_MONGODB_URL": "mongodb://localhost:27017"
+   },
+   "env": {
+    "SERMON_TEST_REDIS_URL": "redis://localhost:6379",
+    "SERMON_TEST_UPSTASH_URL": "http://localhost:8079",
+    "SERMON_TEST_UPSTASH_TOKEN": "test_token",
+    "SERMON_TEST_POSTGRES_URL": "postgres://postgres:test@localhost:5432/postgres",
+    "SERMON_TEST_MYSQL_URL": "mysql://root:test@localhost:3306/sermon",
+    "SERMON_TEST_MONGODB_URL": "mongodb://localhost:27017"
+   },
+   "regex": "stores",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/bside-tech/sermon-js/178ca3519278af5d4dd06da9b569e9ecc28df70f/.github/workflows/ci.yml#L66",
+  "https://raw.githubusercontent.com/bside-tech/sermon-js/178ca3519278af5d4dd06da9b569e9ecc28df70f/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

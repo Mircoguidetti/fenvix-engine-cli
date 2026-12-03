@@ -1,0 +1,58 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-core"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-core",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mctlhq/mctl-telegram/06ec958021f75fc065caa9fbec9be8fb18c08e0a/.github/workflows/build.yml#L54 services.postgres.image postgres@sha256:3267c505060a0052e5aa6e5175a7b41ab6b04da2f8c4540fc6e98a37210aa2d3",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mctlhq/mctl-telegram/06ec958021f75fc065caa9fbec9be8fb18c08e0a/.github/workflows/build.yml#L127 step: node --test internal/mcpui/testdata/workspace_handshake.test.mjs internal/mcpui/testdata/audience_view.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test internal/mcpui/testdata/workspace_handshake.test.mjs internal/mcpui/testdata/audience_view.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test internal/mcpui/testdata/workspace_handshake.test.mjs internal/mcpui/testdata/audience_view.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/mctl_test?sslmode=disable",
+    "PA_S1_GATE_CLOSING": "1"
+   },
+   "regex": "test\\-core",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/mctlhq/mctl-telegram/06ec958021f75fc065caa9fbec9be8fb18c08e0a/.github/workflows/build.yml#L127",
+  "",
+  ""
+ ]
+}

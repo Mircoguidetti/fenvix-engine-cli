@@ -1,0 +1,98 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test",
+  "schema\\-compat"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Kitalon-Labs-LLC/neogold/118e2775f88a99484991fbe1c4e5e486d390343a/.github/workflows/backend-ci.yml#L16 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kitalon-Labs-LLC/neogold/118e2775f88a99484991fbe1c4e5e486d390343a/.github/workflows/backend-ci.yml#L41 step: pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q",
+   "library": null,
+   "app_test": "test target: `pytest -q` in backend",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:test@localhost:5432/postgres",
+    "IMAGE_STORE_DIR": "${{ runner.temp }}/images",
+    "NEOGOLD_SKIP_BACKUP_CHECK": "1"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:test@localhost:5432/postgres",
+    "IMAGE_STORE_DIR": "${{ runner.temp }}/images",
+    "NEOGOLD_SKIP_BACKUP_CHECK": "1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "schema-compat",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Kitalon-Labs-LLC/neogold/118e2775f88a99484991fbe1c4e5e486d390343a/.github/workflows/backend-ci.yml#L16 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kitalon-Labs-LLC/neogold/118e2775f88a99484991fbe1c4e5e486d390343a/.github/workflows/backend-ci.yml#L86 step: pytest -q --no-migrate    # previous code, current schema"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q --no-migrate    # previous code, current schema",
+   "library": null,
+   "app_test": "test target: `pytest -q --no-migrate    # previous code, current schema` in .",
+   "step_env": {
+    "IMAGE_STORE_DIR": "${{ runner.temp }}/images",
+    "NEOGOLD_SKIP_BACKUP_CHECK": "1"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:test@localhost:5432/postgres",
+    "IMAGE_STORE_DIR": "${{ runner.temp }}/images",
+    "NEOGOLD_SKIP_BACKUP_CHECK": "1"
+   },
+   "regex": "schema\\-compat",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Kitalon-Labs-LLC/neogold/118e2775f88a99484991fbe1c4e5e486d390343a/.github/workflows/backend-ci.yml#L41",
+  "",
+  ""
+ ]
+}

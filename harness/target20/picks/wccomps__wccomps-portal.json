@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": "lint-and-test",
+ "test_job_names": [
+  "lint\\-and\\-test / lint\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/wccomps/wccomps-portal/1802ea1dcb0b9093ff8180e9e2039f73d178cda0/.github/workflows/tests.yml#L46 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wccomps/wccomps-portal/1802ea1dcb0b9093ff8180e9e2039f73d178cda0/.github/workflows/tests.yml#L127 step: uv run pytest -m \"not browser\" --junitxml=test-results.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -m \"not browser\" --junitxml=test-results.xml",
+   "library": null,
+   "app_test": "test target: `uv run pytest -m \"not browser\" --junitxml=test-results.xml` in .",
+   "step_env": {
+    "PYTHONPATH": "${{ github.workspace }}/web:${{ github.workspace }}",
+    "DJANGO_SECRET_KEY": "test-only-django-secret-key-for-ci-runs-not-a-real-secret-0123456789"
+   },
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "wccomps",
+    "DB_PASSWORD": "wccomps",
+    "DB_NAME": "wccomps_test",
+    "HYPOTHESIS_PROFILE": "${{ inputs.profile }}",
+    "DJANGO_SECRET_KEY": "test-only-django-secret-key-for-ci-runs-not-a-real-secret-0123456789",
+    "PYTHONPATH": "${{ github.workspace }}/web:${{ github.workspace }}"
+   },
+   "regex": "lint\\-and\\-test / lint\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "nightly.yml",
+   ".github/workflows/tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n 6 https://raw.githubusercontent.com/wccomps/wccomps-portal/1802ea1dcb0b9093ff8180e9e2039f73d178cda0/pyproject.toml#L115",
+  "https://raw.githubusercontent.com/wccomps/wccomps-portal/1802ea1dcb0b9093ff8180e9e2039f73d178cda0/pyproject.toml#L115",
+  ""
+ ]
+}

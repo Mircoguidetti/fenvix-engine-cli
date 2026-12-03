@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database\\-migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-migrations",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/hzense/tech-intelligence-hub/1e2500516f3a5e9978af6f2d624212530fd340c8/.github/workflows/ci.yml#L133 services.postgres.image mirror.gcr.io/pgvector/pgvector:0.8.6-pg18-bookworm@sha256:2ba9ca5f2e7daa0f0e7723cba1ee9167bab54efd3640516a44ac1a928dd67e7a",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hzense/tech-intelligence-hub/1e2500516f3a5e9978af6f2d624212530fd340c8/.github/workflows/ci.yml#L171 step: node --test apps/web/test/candidate-review-confirmation.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test apps/web/test/candidate-review-confirmation.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test apps/web/test/candidate-review-confirmation.test.mjs` in .",
+   "step_env": {
+    "HZENSE_CANDIDATE_REVIEW_SQL_TEST_URL": "postgresql://postgres:postgres@127.0.0.1:5432/postgres",
+    "RUNTIME_READER_TEST_ISOLATED_CLUSTER": "1"
+   },
+   "env": {
+    "MIGRATION_TEST_ADMIN_URL": "postgresql://postgres:postgres@127.0.0.1:5432/postgres",
+    "RUNTIME_READER_TEST_ISOLATED_CLUSTER": "1",
+    "HZENSE_CANDIDATE_REVIEW_SQL_TEST_URL": "postgresql://postgres:postgres@127.0.0.1:5432/postgres",
+    "AI_USAGE_COSTS_TEST_ADMIN_URL": "postgresql://postgres:postgres@127.0.0.1:5432/postgres",
+    "HZENSE_AI_GUIDANCE_BROWSER_TEST": "1",
+    "HZENSE_AI_BROWSER_PG_TEST": "1",
+    "JOB_STATUS": "${{ job.status }}"
+   },
+   "regex": "database\\-migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/hzense/tech-intelligence-hub/1e2500516f3a5e9978af6f2d624212530fd340c8/.github/workflows/ci.yml#L171",
+  "",
+  ""
+ ]
+}

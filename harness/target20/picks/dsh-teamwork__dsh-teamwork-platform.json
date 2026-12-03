@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dsh-teamwork/dsh-teamwork-platform/2c420a338dcced5f44d74f38b726985ce4d02010/.github/workflows/ci.yaml#L30 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dsh-teamwork/dsh-teamwork-platform/2c420a338dcced5f44d74f38b726985ce4d02010/.github/workflows/ci.yaml#L131 step: pnpm test $OPEN_SUITES",
+     "https://raw.githubusercontent.com/dsh-teamwork/dsh-teamwork-platform/2c420a338dcced5f44d74f38b726985ce4d02010/package.json#L19 test: turbo run test",
+     "https://raw.githubusercontent.com/dsh-teamwork/dsh-teamwork-platform/2c420a338dcced5f44d74f38b726985ce4d02010/apps/manage/package.json#L10 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test $OPEN_SUITES",
+   "library": null,
+   "app_test": "test target: `pnpm test $OPEN_SUITES` in .",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_URL": "postgres://postgres:postgres_password@localhost:5432/postgres?sslmode=disable",
+    "TEST_MYSQL_URL": "mysql://root:mysql_password@localhost:3306/mysql",
+    "MIGRATE_DEV_POSTGRES": "postgres://postgres:postgres_password@localhost:5432/go_drift?sslmode=disable",
+    "MIGRATE_DEV_MYSQL": "mysql://root:mysql_password@localhost:3306/go_drift",
+    "TURBO_RUN_SUMMARY": "true",
+    "DSH_TEAMWORK_PLUGIN": "${{ github.workspace }}/_plugin"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/dsh-teamwork/dsh-teamwork-platform/2c420a338dcced5f44d74f38b726985ce4d02010/apps/manage/package.json#L10",
+  "https://raw.githubusercontent.com/dsh-teamwork/dsh-teamwork-platform/2c420a338dcced5f44d74f38b726985ce4d02010/apps/manage/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ migrations\\ and\\ RLS",
+  "JS\\ tests\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "Postgres migrations and RLS",
+   "postgres": "https://raw.githubusercontent.com/agiworkforce/agiworkforce/b55e0153ccc7ed795af7504692fceeee9e991adc/.github/workflows/ci.yml#L186 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agiworkforce/agiworkforce/b55e0153ccc7ed795af7504692fceeee9e991adc/.github/workflows/ci.yml#L232 step: pnpm test:db-migrate",
+     "https://raw.githubusercontent.com/agiworkforce/agiworkforce/b55e0153ccc7ed795af7504692fceeee9e991adc/package.json#L213 test:db-migrate: node --test scripts/neon-migrate.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:db-migrate",
+   "library": null,
+   "app_test": "test target: `pnpm test:db-migrate` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Postgres\\ migrations\\ and\\ RLS",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "js-verify",
+   "name": "JS tests (${{ matrix.label }})",
+   "postgres": "https://raw.githubusercontent.com/agiworkforce/agiworkforce/b55e0153ccc7ed795af7504692fceeee9e991adc/.github/workflows/ci.yml#L186 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agiworkforce/agiworkforce/b55e0153ccc7ed795af7504692fceeee9e991adc/.github/workflows/ci.yml#L439 step: pnpm --filter @agiworkforce/data-layer exec vitest run src/__tests__/adapter-contract.test.ts --reporter=json --outputFile=\"$contract_result\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/agiworkforce/agiworkforce/b55e0153ccc7ed795af7504692fceeee9e991adc/.github/workflows/ci.yml#L419 step `Verify both database driver contracts`: node scripts/dev-db-ws-proxy.mjs &",
+   "cmd": "pnpm --filter @agiworkforce/data-layer exec vitest run src/__tests__/adapter-contract.test.ts --reporter=json --outputFile=\"$contract_result\"",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @agiworkforce/data-layer exec vitest run src/__tests__/adapter-contract.test.ts --reporter=json --outputFile=\"$contract_result\"` in .",
+   "step_env": {
+    "AGI_DATABASE_CONTRACT_TEST_URL": "postgres://postgres:postgres@127.0.0.1:5432/agiworkforce_test?sslmode=disable",
+    "AGI_DATABASE_WS_PROXY": "127.0.0.1:5433",
+    "AGI_DATABASE_WS_PROXY_PORT": "5433"
+   },
+   "env": {
+    "AGI_SWAP_GIB": "${{ inputs.swap-gib }}",
+    "AGI_MIN_FREE_GIB": "${{ inputs.minimum-free-gib }}",
+    "AGI_DATABASE_CONTRACT_TEST_URL": "postgres://postgres:postgres@127.0.0.1:5432/agiworkforce_test?sslmode=disable",
+    "AGI_DATABASE_WS_PROXY": "127.0.0.1:5433",
+    "AGI_DATABASE_WS_PROXY_PORT": "5433",
+    "AGI_LIVE_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/agiworkforce_test",
+    "AGI_TEST_LIVE_BILLING_LEDGER": "1",
+    "AGI_TEST_LIVE_CONVERSATION_DRAFTS": "1",
+    "NODE_OPTIONS": "--max-old-space-size=8192",
+    "TURBO_LOG_ORDER": "stream",
+    "TEST_LANE": "${{ matrix.lane }}",
+    "TEST_SHARD": "${{ matrix.shard }}",
+    "TEST_SHARDS": "${{ matrix.shards }}",
+    "TEST_BASE": "${{ matrix.base }}"
+   },
+   "regex": "JS\\ tests\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/agiworkforce/agiworkforce/b55e0153ccc7ed795af7504692fceeee9e991adc/package.json#L213",
+  "",
+  ""
+ ]
+}

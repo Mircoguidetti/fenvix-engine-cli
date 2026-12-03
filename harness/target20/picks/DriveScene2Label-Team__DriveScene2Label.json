@@ -1,0 +1,66 @@
+{
+ "workflow_file": "deploy-ecs.yml",
+ "workflow_path": ".github/workflows/deploy-ecs.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / verify"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DriveScene2Label-Team/DriveScene2Label/ee2bdb18fa71ac05fb78a38d0f984a0207d23615/.github/workflows/ci.yml#L33 services.postgres.image pgvector/pgvector:pg16-trixie",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DriveScene2Label-Team/DriveScene2Label/ee2bdb18fa71ac05fb78a38d0f984a0207d23615/.github/workflows/ci.yml#L85 step: npm test",
+     "https://raw.githubusercontent.com/DriveScene2Label-Team/DriveScene2Label/ee2bdb18fa71ac05fb78a38d0f984a0207d23615/frontend/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in frontend",
+   "step_env": {
+    "VITE_UPLOAD_BACKEND": "spring"
+   },
+   "env": {
+    "TEST_DB_URL": "jdbc:postgresql://localhost:55432/drivescene_test",
+    "TEST_DB_USERNAME": "drivescene",
+    "TEST_DB_PASSWORD": "ci-only-password",
+    "RUN_GATEWAY_INTEGRATION": "1",
+    "VITE_UPLOAD_BACKEND": "spring",
+    "DS2L_TEST_REDIS_URL": "redis://localhost:6379/0",
+    "DB_URL": "jdbc:postgresql://localhost:55432/drivescene_test",
+    "DB_USERNAME": "drivescene",
+    "DB_PASSWORD": "ci-only-password",
+    "SERVER_PORT": "18080",
+    "AUTO_LABEL_WORKER_ENABLED": "false",
+    "RECORDING_WORKER_ENABLED": "false",
+    "NUSCENES_IMPORT_ENABLED": "false",
+    "DS2L_API": "http://127.0.0.1:18080",
+    "DS2L_LIVE_ALLOW_LABEL_UPLOAD": "1"
+   },
+   "regex": "checks / verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/DriveScene2Label-Team/DriveScene2Label/ee2bdb18fa71ac05fb78a38d0f984a0207d23615/frontend/package.json#L14",
+  "https://raw.githubusercontent.com/DriveScene2Label-Team/DriveScene2Label/ee2bdb18fa71ac05fb78a38d0f984a0207d23615/frontend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "mail-service-ci.yml",
+ "workflow_path": ".github/workflows/mail-service-ci.yml",
+ "test_workflow_file": ".github/workflows/mail-service-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/formstr-hq/nail/f3dcf1d2774c80e277d8cac8145602543fc81b16/.github/workflows/mail-service-ci.yml#L21 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/formstr-hq/nail/f3dcf1d2774c80e277d8cac8145602543fc81b16/.github/workflows/mail-service-ci.yml#L45 step: pnpm test",
+     "https://raw.githubusercontent.com/formstr-hq/nail/f3dcf1d2774c80e277d8cac8145602543fc81b16/mail-service/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in mail-service",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:ci@localhost:5432/mailsvc_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:ci@localhost:5432/mailsvc_test"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/formstr-hq/nail/f3dcf1d2774c80e277d8cac8145602543fc81b16/mail-service/vitest.config.ts#L9",
+  "https://raw.githubusercontent.com/formstr-hq/nail/f3dcf1d2774c80e277d8cac8145602543fc81b16/mail-service/vitest.config.ts#L9",
+  ""
+ ]
+}

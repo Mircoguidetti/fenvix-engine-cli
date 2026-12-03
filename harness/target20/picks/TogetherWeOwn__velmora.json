@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "alerts\\ worker\\ tests\\ \\(node\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "alerts-test",
+   "name": "alerts worker tests (node)",
+   "postgres": "https://raw.githubusercontent.com/TogetherWeOwn/velmora/b3eeb724b4a05507e758cb1faf82ad68708f4964/.github/workflows/ci.yml#L412 services.postgres.image postgres:18@sha256:eece53c7c4410fb9c6556a19b8e0f2d61708a5893e2aa0a1e3c716661374ab18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TogetherWeOwn/velmora/b3eeb724b4a05507e758cb1faf82ad68708f4964/.github/workflows/ci.yml#L791 step: node --test test/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test test/*.test.js",
+   "library": null,
+   "app_test": "test target: `node --test test/*.test.js` in workers/alerts",
+   "step_env": {
+    "ALERTS_TEST_PG_URL": "postgresql://postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/velmora_test"
+   },
+   "env": {
+    "ALERTS_TEST_PG_URL": "postgresql://postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/velmora_test"
+   },
+   "regex": "alerts\\ worker\\ tests\\ \\(node\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/TogetherWeOwn/velmora/b3eeb724b4a05507e758cb1faf82ad68708f4964/.github/workflows/ci.yml#L791",
+  "",
+  ""
+ ]
+}

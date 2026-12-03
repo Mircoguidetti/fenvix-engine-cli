@@ -1,0 +1,18 @@
+{
+ "repo": "Allerac/allerac-one",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright Release Smoke",
+   "file": ".github/workflows/prerelease.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/Allerac/allerac-one/9fcfcd82d8bc1c7fb7f7630669c8cb58cc27ec76/playwright.config.ts",
+   "regex": "Playwright\\ Release\\ Smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

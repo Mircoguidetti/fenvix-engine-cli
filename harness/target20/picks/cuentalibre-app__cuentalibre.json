@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cuentalibre-app/cuentalibre/ac9819e26374b97ec6c52505cb23fd593283bebb/.github/workflows/ci.yml#L22 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cuentalibre-app/cuentalibre/ac9819e26374b97ec6c52505cb23fd593283bebb/.github/workflows/ci.yml#L51 step: pnpm test",
+     "https://raw.githubusercontent.com/cuentalibre-app/cuentalibre/ac9819e26374b97ec6c52505cb23fd593283bebb/package.json#L13 test: turbo run test",
+     "https://raw.githubusercontent.com/cuentalibre-app/cuentalibre/ac9819e26374b97ec6c52505cb23fd593283bebb/apps/api/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://cuentalibre:cuentalibre@localhost:5432/cuentalibre_test",
+    "SITE_URL": "https://cuentalibre.es",
+    "PUBLIC_APP_URL": "https://app.cuentalibre.es",
+    "VITE_API_URL": "https://api.cuentalibre.es",
+    "VITE_SITE_URL": "https://cuentalibre.es",
+    "PUBLIC_OWNER_NAME": "${{ secrets.OWNER_NAME }}",
+    "PUBLIC_OWNER_TAX_ID": "${{ secrets.OWNER_TAX_ID }}",
+    "PUBLIC_OWNER_ADDRESS": "${{ secrets.OWNER_ADDRESS }}",
+    "PUBLIC_OWNER_EMAIL": "${{ secrets.OWNER_EMAIL }}",
+    "TURBO_SCM_BASE": "${{ github.event.before }}"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/cuentalibre-app/cuentalibre/ac9819e26374b97ec6c52505cb23fd593283bebb/apps/api/vitest.config.ts#L7",
+  "https://raw.githubusercontent.com/cuentalibre-app/cuentalibre/ac9819e26374b97ec6c52505cb23fd593283bebb/apps/api/vitest.config.ts#L7",
+  ""
+ ]
+}

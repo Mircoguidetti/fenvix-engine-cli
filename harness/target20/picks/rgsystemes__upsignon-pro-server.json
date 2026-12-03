@@ -1,0 +1,73 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/rgsystemes/upsignon-pro-server/6bbd1bfcf390fc10d7c38b13c1523616c9554c3d/.github/workflows/test.yml#L16 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rgsystemes/upsignon-pro-server/6bbd1bfcf390fc10d7c38b13c1523616c9554c3d/.github/workflows/test.yml#L55 step: yarn test --coverage --maxWorkers=1",
+     "https://raw.githubusercontent.com/rgsystemes/upsignon-pro-server/6bbd1bfcf390fc10d7c38b13c1523616c9554c3d/package.json#L13 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test --coverage --maxWorkers=1",
+   "library": null,
+   "app_test": "test target: `yarn test --coverage --maxWorkers=1` in .",
+   "step_env": {
+    "NODE_ENV": "test",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "postgres",
+    "DB_PASS": "postgres",
+    "DB_NAME": "postgres"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "postgres",
+    "DB_PASS": "postgres",
+    "DB_NAME": "postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/rgsystemes/upsignon-pro-server/6bbd1bfcf390fc10d7c38b13c1523616c9554c3d/package.json#L13",
+  "",
+  ""
+ ]
+}

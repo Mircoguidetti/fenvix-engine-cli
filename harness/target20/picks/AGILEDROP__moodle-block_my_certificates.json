@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(MOODLE_405_STABLE, 8\\.1, mariadb\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AGILEDROP/moodle-block_my_certificates/ec8413d7bd93f0e72c634e3635fb3c85fb412ff4/.github/workflows/ci.yml#L13 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AGILEDROP/moodle-block_my_certificates/ec8413d7bd93f0e72c634e3635fb3c85fb412ff4/.github/workflows/ci.yml#L121 step: node --test tests/pdf_preview_test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/pdf_preview_test.cjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/pdf_preview_test.cjs` in .",
+   "step_env": {},
+   "env": {
+    "MOODLE_DIR": "../moodle",
+    "MOODLEDATA_DIR": "../moodledata",
+    "MOODLE_BRANCH": "${{ matrix.moodle-branch }}",
+    "DB": "${{ matrix.database }}"
+   },
+   "regex": "test \\(MOODLE_405_STABLE, 8\\.1, mariadb\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "moodle-branch": "MOODLE_405_STABLE",
+     "php": "8.1",
+     "database": "mariadb"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/AGILEDROP/moodle-block_my_certificates/ec8413d7bd93f0e72c634e3635fb3c85fb412ff4/.github/workflows/ci.yml#L121",
+  "",
+  ""
+ ]
+}

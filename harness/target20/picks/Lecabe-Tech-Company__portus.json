@@ -1,0 +1,69 @@
+{
+ "workflow_file": "baseline.yml",
+ "workflow_path": ".github/workflows/baseline.yml",
+ "test_workflow_file": ".github/workflows/baseline.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "baseline"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "baseline",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Lecabe-Tech-Company/portus/f89b9465854c1040f297434b66ceb753ca2d3ace/.github/workflows/baseline.yml#L19 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Lecabe-Tech-Company/portus/f89b9465854c1040f297434b66ceb753ca2d3ace/.github/workflows/baseline.yml#L69 step: npm test",
+     "https://raw.githubusercontent.com/Lecabe-Tech-Company/portus/f89b9465854c1040f297434b66ceb753ca2d3ace/package.json#L14 test: node --test --test-concurrency=1 --test-timeout=30000 tests/baseline.test.cjs tests/migrations.test.cjs tests/egress.test.cjs tests/rest-bounds.test.cjs tests/s"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://plugway_test:plugway_test@127.0.0.1:55432/plugway_test",
+    "REDIS_URL": "redis://127.0.0.1:56379",
+    "PLUGWAY_TEST_DISPOSABLE": "1",
+    "ONNXRUNTIME_NODE_INSTALL_CUDA": "skip",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "SEMANTIC_SEARCH": "off",
+    "NODE_ENV": "test"
+   },
+   "regex": "baseline",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Lecabe-Tech-Company/portus/f89b9465854c1040f297434b66ceb753ca2d3ace/package.json#L14",
+  "",
+  ""
+ ]
+}

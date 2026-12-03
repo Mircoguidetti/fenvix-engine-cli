@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "web\\ /\\ integration\\ tests\\ \\(Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web-integration",
+   "name": "web / integration tests (Postgres)",
+   "postgres": "https://raw.githubusercontent.com/glichin/HR-Management-System/1b63103f61e001278c7ec55be9da28397ff6d177/.github/workflows/ci.yml#L77 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/glichin/HR-Management-System/1b63103f61e001278c7ec55be9da28397ff6d177/.github/workflows/ci.yml#L100 step: npm run test:integration",
+     "https://raw.githubusercontent.com/glichin/HR-Management-System/1b63103f61e001278c7ec55be9da28397ff6d177/web/package.json#L18 test:integration: vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in web",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://hruser:ci_password@localhost:5432/hr_web_test",
+    "BETTER_AUTH_SECRET": "ci-only-secret-0123456789abcdef0123456789abcdef",
+    "BETTER_AUTH_URL": "http://localhost:3000"
+   },
+   "regex": "web\\ /\\ integration\\ tests\\ \\(Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/glichin/HR-Management-System/1b63103f61e001278c7ec55be9da28397ff6d177/web/vitest.config.mts#L44",
+  "https://raw.githubusercontent.com/glichin/HR-Management-System/1b63103f61e001278c7ec55be9da28397ff6d177/web/vitest.config.mts#L44",
+  ""
+ ]
+}

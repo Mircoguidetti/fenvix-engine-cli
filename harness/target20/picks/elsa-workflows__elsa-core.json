@@ -1,0 +1,61 @@
+{
+ "workflow_file": "pr.yml",
+ "workflow_path": ".github/workflows/pr.yml",
+ "test_workflow_file": ".github/workflows/pr.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "frontend\\-and\\-host"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "frontend-and-host",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/elsa-workflows/elsa-core/f800c764ce1ca22ecd77b1679f3c75b3d2ee7bb4/.github/workflows/pr.yml#L1826 compose step: docker compose -p react-studio-ci -f studio/react/compose.yaml up (postgres image in docker/docker-compose-datadog+otel-collector.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/elsa-workflows/elsa-core/f800c764ce1ca22ecd77b1679f3c75b3d2ee7bb4/.github/workflows/pr.yml#L1758 step: pnpm test",
+     "https://raw.githubusercontent.com/elsa-workflows/elsa-core/f800c764ce1ca22ecd77b1679f3c75b3d2ee7bb4/studio/react/package.json#L12 test: pnpm build:packages && vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in studio/react",
+   "step_env": {},
+   "env": {
+    "ELSA_SERVER_PORT": "5203",
+    "ELSA_STUDIO_PORT": "5204",
+    "ELSA_REACT_STUDIO_IMAGE": "elsa-react-studio:ci"
+   },
+   "regex": "frontend\\-and\\-host",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/elsa-workflows/elsa-core/f800c764ce1ca22ecd77b1679f3c75b3d2ee7bb4/studio/react/package.json#L12",
+  "https://raw.githubusercontent.com/elsa-workflows/elsa-core/f800c764ce1ca22ecd77b1679f3c75b3d2ee7bb4/studio/react/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

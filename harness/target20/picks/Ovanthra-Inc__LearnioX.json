@@ -1,0 +1,74 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Alembic\\ Migrations\\ \\(PostgreSQL\\ 16\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "alembic-postgres",
+   "name": "Alembic Migrations (PostgreSQL 16)",
+   "postgres": "https://raw.githubusercontent.com/Ovanthra-Inc/LearnioX/4d274760545ffde64546387c46544fc51feb6838/.github/workflows/ci.yml#L104 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ovanthra-Inc/LearnioX/4d274760545ffde64546387c46544fc51feb6838/.github/workflows/ci.yml#L141 step: INTEGRATION_DATABASE_URL=\"$DATABASE_URL\" pytest -q -m integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "INTEGRATION_DATABASE_URL=\"$DATABASE_URL\" pytest -q -m integration",
+   "library": null,
+   "app_test": "test target: `INTEGRATION_DATABASE_URL=\"$DATABASE_URL\" pytest -q -m integration` in apps/server-service",
+   "step_env": {
+    "ENVIRONMENT": "test",
+    "SECRET_KEY": "ci_test_secret_key_with_sufficient_length_for_validation_123456",
+    "INTERNAL_API_KEY": "ci_test_internal_key_with_sufficient_length_for_validation_123",
+    "POSTGRES_PASSWORD": "ci_postgres_password",
+    "DATABASE_URL": "postgresql+asyncpg://postgres:ci_postgres_password@localhost:5432/learniox_ci",
+    "DIRECT_DATABASE_URL": "postgresql+asyncpg://postgres:ci_postgres_password@localhost:5432/learniox_ci",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "env": {
+    "ENVIRONMENT": "test",
+    "SECRET_KEY": "ci_test_secret_key_with_sufficient_length_for_validation_123456",
+    "INTERNAL_API_KEY": "ci_test_internal_key_with_sufficient_length_for_validation_123",
+    "POSTGRES_PASSWORD": "ci_postgres_password",
+    "DATABASE_URL": "postgresql+asyncpg://postgres:ci_postgres_password@localhost:5432/learniox_ci",
+    "DIRECT_DATABASE_URL": "postgresql+asyncpg://postgres:ci_postgres_password@localhost:5432/learniox_ci",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Alembic\\ Migrations\\ \\(PostgreSQL\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Ovanthra-Inc/LearnioX/4d274760545ffde64546387c46544fc51feb6838/.github/workflows/ci.yml#L141",
+  "https://raw.githubusercontent.com/Ovanthra-Inc/LearnioX/4d274760545ffde64546387c46544fc51feb6838/apps/server-service/pytest.ini",
+  "config without -n"
+ ]
+}

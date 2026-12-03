@@ -1,0 +1,18 @@
+{
+ "repo": "female-pressure/female-pressure",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/check.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/female-pressure/female-pressure/197b31b6233d7ee9670c0ec870c22b805ff9983e/.github/workflows/check.yml",
+   "regex": "check / e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "AdvanceUCT/unify-admin-portal",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "integration-browser",
+   "name": "integration-browser",
+   "file": ".github/workflows/integration-browser.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/AdvanceUCT/unify-admin-portal/ddd69ef27a79561d6b1849ef41bf1bbdbe21eee8/.github/workflows/integration-browser.yml",
+   "regex": "integration\\-browser( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

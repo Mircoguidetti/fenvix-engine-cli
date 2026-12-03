@@ -1,0 +1,63 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "Required\\ checks / Integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests",
+   "postgres": "https://raw.githubusercontent.com/LucknowAI/Bridge/a8dcf996209ba2fb673f01030d0ce460855d28f4/.github/workflows/ci.yml#L90 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LucknowAI/Bridge/a8dcf996209ba2fb673f01030d0ce460855d28f4/.github/workflows/ci.yml#L103 step: npx vitest run tests/integration --reporter=default --reporter=json --outputFile=vitest-report.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run tests/integration --reporter=default --reporter=json --outputFile=vitest-report.json",
+   "library": null,
+   "app_test": "test target: `npx vitest run tests/integration --reporter=default --reporter=json --outputFile=vitest-report.json` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://matchmaker:matchmaker@localhost:5432/matchmaker",
+    "DATABASE_SSL": "disable",
+    "SESSION_SECRET": "ci-session-secret-long-enough-for-validation-x",
+    "KEYCLOAK_ISSUER": "http://localhost:8080/realms/match-maker",
+    "KEYCLOAK_PUBLIC_URL": "http://localhost:8080",
+    "KEYCLOAK_ADMIN": "admin",
+    "KEYCLOAK_ADMIN_PASSWORD": "admin",
+    "KEYCLOAK_CLIENT_ID": "match-maker-web",
+    "KEYCLOAK_CLIENT_SECRET": "ci-client-secret",
+    "APP_BASE_URL": "http://localhost:3000",
+    "REQUIRE_SERVICES": "db,keycloak"
+   },
+   "regex": "Required\\ checks / Integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/LucknowAI/Bridge/a8dcf996209ba2fb673f01030d0ce460855d28f4/.github/workflows/ci.yml#L103",
+  "https://raw.githubusercontent.com/LucknowAI/Bridge/a8dcf996209ba2fb673f01030d0ce460855d28f4/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

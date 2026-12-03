@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check \\(24\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/neurouter/core/92150b055be778041b98ee2af53d4f7fb8bba193/.github/workflows/ci.yml#L17 services.postgres.image pgvector/pgvector:0.8.7-pg18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/neurouter/core/92150b055be778041b98ee2af53d4f7fb8bba193/.github/workflows/ci.yml#L33 step: npm test",
+     "https://raw.githubusercontent.com/neurouter/core/92150b055be778041b98ee2af53d4f7fb8bba193/package.json#L25 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "EMBEDDINGS_ENABLED": "false",
+    "NEUROUTER_TEST_PG_URL": "postgres://neurouter:neurouter@127.0.0.1:5432/neurouter"
+   },
+   "env": {
+    "EMBEDDINGS_ENABLED": "false",
+    "NEUROUTER_TEST_PG_URL": "postgres://neurouter:neurouter@127.0.0.1:5432/neurouter"
+   },
+   "regex": "check \\(24\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": "24"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/neurouter/core/92150b055be778041b98ee2af53d4f7fb8bba193/package.json#L25",
+  "https://raw.githubusercontent.com/neurouter/core/92150b055be778041b98ee2af53d4f7fb8bba193/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

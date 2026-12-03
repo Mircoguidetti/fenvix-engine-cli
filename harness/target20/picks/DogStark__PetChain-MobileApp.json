@@ -1,0 +1,59 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests\\ \\&\\ Coverage"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": "Backend Tests & Coverage",
+   "postgres": "https://raw.githubusercontent.com/DogStark/PetChain-MobileApp/63aaa49ebcf9f4f716077fa9b36ef33c03d5baec/.github/workflows/backend-ci.yml#L43 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DogStark/PetChain-MobileApp/63aaa49ebcf9f4f716077fa9b36ef33c03d5baec/.github/workflows/backend-ci.yml step: npm run test:ci --    --testPathPattern=\"backend/\"    --coverageDirectory=coverage/backend    --coverageThreshold='{\"global\":{\"lines\":70,\"functions\":70,\"branche",
+     "https://raw.githubusercontent.com/DogStark/PetChain-MobileApp/63aaa49ebcf9f4f716077fa9b36ef33c03d5baec/package.json#L35 test:ci: NODE_OPTIONS=--experimental-vm-modules jest --runInBand --ci --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:ci --    --testPathPattern=\"backend/\"    --coverageDirectory=coverage/backend    --coverageThreshold='{\"global\":{\"lines\":70,\"functions\":70,\"branches\":70,\"statements\":70}}'    2>&1 | tee test-output.txt",
+   "library": null,
+   "app_test": "test target: `npm run test:ci --    --testPathPattern=\"backend/\"    --coverageDirectory=coverage/backend    --coverageThreshold='{\"global\":{\"lines\":70,\"functions\":70,\"branche` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/petchain_test",
+    "NODE_ENV": "test"
+   },
+   "regex": "Backend\\ Tests\\ \\&\\ Coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/DogStark/PetChain-MobileApp/63aaa49ebcf9f4f716077fa9b36ef33c03d5baec/package.json#L35",
+  "",
+  ""
+ ]
+}

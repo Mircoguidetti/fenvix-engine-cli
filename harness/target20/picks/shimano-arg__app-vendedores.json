@@ -1,0 +1,105 @@
+{
+ "workflow_file": "modern-pg-assertions.yml",
+ "workflow_path": ".github/workflows/modern-pg-assertions.yml",
+ "test_workflow_file": ".github/workflows/modern-pg-assertions.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pg\\-assertions",
+  "pg\\-sap\\-outbox"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pg-assertions",
+   "name": "pg-assertions",
+   "postgres": "https://raw.githubusercontent.com/shimano-arg/app-vendedores/8ae9746bfe396c0e42c290a046f8332295c03721/.github/workflows/modern-pg-assertions.yml#L71 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/shimano-arg/app-vendedores/8ae9746bfe396c0e42c290a046f8332295c03721/.github/workflows/modern-pg-assertions.yml step: pnpm exec vitest run __tests__/pg-assertions/    --reporter=default    --reporter=junit    --outputFile.junit=../../pg-assertions-junit.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run __tests__/pg-assertions/    --reporter=default    --reporter=junit    --outputFile.junit=../../pg-assertions-junit.xml",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run __tests__/pg-assertions/    --reporter=default    --reporter=junit    --outputFile.junit=../../pg-assertions-junit.xml` in modern/packages/db",
+   "step_env": {},
+   "env": {
+    "REQUIRE_PG": "1",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "shimano_test",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "TEST_DB_AUTHORIZED": "1",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/shimano_test",
+    "EXPECTED_TEST_DB_NAME": "shimano_test",
+    "NODE_ENV": "test"
+   },
+   "regex": "pg\\-assertions",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pg-sap-outbox",
+   "name": "pg-sap-outbox",
+   "postgres": "https://raw.githubusercontent.com/shimano-arg/app-vendedores/8ae9746bfe396c0e42c290a046f8332295c03721/.github/workflows/modern-pg-assertions.yml#L71 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/shimano-arg/app-vendedores/8ae9746bfe396c0e42c290a046f8332295c03721/.github/workflows/modern-pg-assertions.yml#L242 step: pnpm exec vitest run __tests__/behavior/sap-outbox-real.behavior.test.ts    --reporter=default    --reporter=junit    --outputFile.junit=../../pg-sap-outbox-jun"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run __tests__/behavior/sap-outbox-real.behavior.test.ts    --reporter=default    --reporter=junit    --outputFile.junit=../../pg-sap-outbox-junit.xml",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run __tests__/behavior/sap-outbox-real.behavior.test.ts    --reporter=default    --reporter=junit    --outputFile.junit=../../pg-sap-outbox-jun` in modern/apps/api",
+   "step_env": {},
+   "env": {
+    "REQUIRE_PG": "1",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "shimano_test",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/shimano_test",
+    "TEST_DB_AUTHORIZED": "1",
+    "EXPECTED_TEST_DB_NAME": "shimano_test",
+    "NODE_ENV": "test"
+   },
+   "regex": "pg\\-sap\\-outbox",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/shimano-arg/app-vendedores/8ae9746bfe396c0e42c290a046f8332295c03721/.github/workflows/modern-pg-assertions.yml",
+  "https://raw.githubusercontent.com/shimano-arg/app-vendedores/8ae9746bfe396c0e42c290a046f8332295c03721/modern/packages/db/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

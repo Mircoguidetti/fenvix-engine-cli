@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "older\\-releases"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "older-releases",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mendari-hq/mendari/4c3138a5daf6777882c6981d4d92e5db16de08e8/.github/workflows/ci.yml#L58 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mendari-hq/mendari/4c3138a5daf6777882c6981d4d92e5db16de08e8/.github/workflows/ci.yml#L923 step: uv run pytest -m older -n auto"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -m older -n auto",
+   "library": null,
+   "app_test": "test target: `uv run pytest -m older -n auto` in .",
+   "step_env": {},
+   "env": {
+    "MENDARI_TEST_DATABASE_URL": "postgresql://postgres:mendari-test@localhost:5432/mendari_test"
+   },
+   "regex": "older\\-releases",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/mendari-hq/mendari/4c3138a5daf6777882c6981d4d92e5db16de08e8/.github/workflows/ci.yml#L923",
+  "",
+  ""
+ ]
+}

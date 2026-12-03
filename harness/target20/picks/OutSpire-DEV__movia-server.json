@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OutSpire-DEV/movia-server/3f2b8f5b26956db8a98819593b3e202fb21e98ba/.github/workflows/ci.yml#L15 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OutSpire-DEV/movia-server/3f2b8f5b26956db8a98819593b3e202fb21e98ba/.github/workflows/ci.yml#L37 step: npm test",
+     "https://raw.githubusercontent.com/OutSpire-DEV/movia-server/3f2b8f5b26956db8a98819593b3e202fb21e98ba/apps/api/package.json#L14 test: jest --runInBand --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in apps/api",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:movia@localhost:5432/movia_test?schema=public",
+    "TEST_DATABASE_URL": "postgresql://postgres:movia@localhost:5432/movia_test"
+   },
+   "regex": "api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/OutSpire-DEV/movia-server/3f2b8f5b26956db8a98819593b3e202fb21e98ba/apps/api/package.json#L14",
+  "",
+  ""
+ ]
+}

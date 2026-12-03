@@ -1,0 +1,96 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api\\-web",
+  "worker"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-web",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pock-sh/pock-drive/1925043f8c869b8ecf8637cd2910a8c5bf8095bf/.github/workflows/ci.yml#L13 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pock-sh/pock-drive/1925043f8c869b8ecf8637cd2910a8c5bf8095bf/.github/workflows/ci.yml#L57 step: npm test -- --run",
+     "https://raw.githubusercontent.com/pock-sh/pock-drive/1925043f8c869b8ecf8637cd2910a8c5bf8095bf/web/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --run",
+   "library": null,
+   "app_test": "test target: `npm test -- --run` in web",
+   "step_env": {},
+   "env": {
+    "CGO_ENABLED": "0",
+    "DRIVE_TEST_DATABASE_URL": "postgres://drive:drive-local@127.0.0.1:5432/drive?sslmode=disable",
+    "DRIVE_TEST_S3_ENDPOINT": "http://127.0.0.1:9000"
+   },
+   "regex": "api\\-web",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "worker",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pock-sh/pock-drive/1925043f8c869b8ecf8637cd2910a8c5bf8095bf/.github/workflows/ci.yml#L13 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pock-sh/pock-drive/1925043f8c869b8ecf8637cd2910a8c5bf8095bf/.github/workflows/ci.yml#L136 step: uv run pytest -q tests/test_disk_storage.py tests/test_sqlite_worker.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q tests/test_disk_storage.py tests/test_sqlite_worker.py",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q tests/test_disk_storage.py tests/test_sqlite_worker.py` in worker",
+   "step_env": {},
+   "env": {
+    "DRIVE_DB": "postgres",
+    "DRIVE_DATABASE_URL": "postgres://drive:drive-local@127.0.0.1:5432/drive?sslmode=disable",
+    "DRIVE_STORAGE": "s3",
+    "DRIVE_S3_ENDPOINT": "http://127.0.0.1:9000",
+    "DRIVE_S3_BUCKET": "drive",
+    "DRIVE_S3_ACCESS_KEY": "drive-local",
+    "DRIVE_S3_SECRET_KEY": "drive-local-secret-change-me"
+   },
+   "regex": "worker",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/pock-sh/pock-drive/1925043f8c869b8ecf8637cd2910a8c5bf8095bf/web/package.json#L12",
+  "https://raw.githubusercontent.com/pock-sh/pock-drive/1925043f8c869b8ecf8637cd2910a8c5bf8095bf/web/vite.config.ts",
+  "config without a serial key"
+ ]
+}

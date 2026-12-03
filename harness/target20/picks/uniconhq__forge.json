@@ -1,0 +1,54 @@
+{
+ "workflow_file": "release.yaml",
+ "workflow_path": ".github/workflows/release.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/uniconhq/forge/51002d491b7820e7c9106460a966597fb8f212af/.github/workflows/ci.yaml#L20 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/uniconhq/forge/51002d491b7820e7c9106460a966597fb8f212af/.github/workflows/ci.yaml#L97 step: uv run pytest -n 4"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -n 4",
+   "library": null,
+   "app_test": "test target: `uv run pytest -n 4` in forge",
+   "step_env": {},
+   "env": {
+    "UNICON_TEST_DATABASE_URL": "postgresql+psycopg://postgres:test@localhost:5432/postgres",
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "checks / checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/uniconhq/forge/51002d491b7820e7c9106460a966597fb8f212af/.github/workflows/ci.yaml#L97",
+  "",
+  ""
+ ]
+}

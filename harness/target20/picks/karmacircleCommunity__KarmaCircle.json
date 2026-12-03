@@ -1,0 +1,69 @@
+{
+ "workflow_file": "api-production.yml",
+ "workflow_path": ".github/workflows/api-production.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "Validate",
+ "test_job_names": [
+  "Validate / validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "validate",
+   "postgres": "https://raw.githubusercontent.com/karmacircleCommunity/KarmaCircle/0f437a5c85bcc400db8952e77553b5646d156e1e/.github/workflows/ci.yml#L33 services.postgres.image postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/karmacircleCommunity/KarmaCircle/0f437a5c85bcc400db8952e77553b5646d156e1e/.github/workflows/ci.yml#L92 step: pnpm test",
+     "https://raw.githubusercontent.com/karmacircleCommunity/KarmaCircle/0f437a5c85bcc400db8952e77553b5646d156e1e/package.json#L12 test: turbo run test",
+     "https://raw.githubusercontent.com/karmacircleCommunity/KarmaCircle/0f437a5c85bcc400db8952e77553b5646d156e1e/apps/api/package.json#L18 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://karmacircle:karmacircle@localhost:5432/karmacircle_test",
+    "E2E_DATABASE_URL": "postgresql://karmacircle:karmacircle@localhost:5432/karmacircle_e2e"
+   },
+   "regex": "Validate / validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "web-prodtest.yml",
+   ".github/workflows/ci.yml"
+  ],
+  [
+   "api-production-dev.yml",
+   ".github/workflows/ci.yml"
+  ],
+  [
+   "web-production-dev.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "jest config https://raw.githubusercontent.com/karmacircleCommunity/KarmaCircle/0f437a5c85bcc400db8952e77553b5646d156e1e/apps/api/jest.config.js#L17",
+  "https://raw.githubusercontent.com/karmacircleCommunity/KarmaCircle/0f437a5c85bcc400db8952e77553b5646d156e1e/apps/api/jest.config.js#L17",
+  ""
+ ]
+}

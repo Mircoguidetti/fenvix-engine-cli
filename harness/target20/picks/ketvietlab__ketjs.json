@@ -1,0 +1,65 @@
+{
+ "workflow_file": "verify.yml",
+ "workflow_path": ".github/workflows/verify.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Linux\\ tests\\ \\(Node\\.js\\ 24\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "linux-tests",
+   "name": "Linux tests (Node.js ${{ matrix.node }})",
+   "postgres": "https://raw.githubusercontent.com/ketvietlab/ketjs/2159094633037b0fa4964dab70d4d4b466861528/.github/workflows/verify.yml#L77 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ketvietlab/ketjs/2159094633037b0fa4964dab70d4d4b466861528/.github/workflows/verify.yml#L100 step: npm run test:built",
+     "https://raw.githubusercontent.com/ketvietlab/ketjs/2159094633037b0fa4964dab70d4d4b466861528/package.json#L22 test:built: node --test --test-timeout=120000 --test-force-exit \".build/test/*.test.js\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:built",
+   "library": null,
+   "app_test": "test target: `npm run test:built` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://dev:devpassword@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/ketjs_ci"
+   },
+   "env": {
+    "BUILD_CACHE_HIT": "${{ steps.cache.outputs.cache-hit }}",
+    "BUILD_CACHE_KEY": "${{ steps.fingerprint.outputs.key }}",
+    "DATABASE_URL": "postgres://dev:devpassword@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/ketjs_ci"
+   },
+   "regex": "Linux\\ tests\\ \\(Node\\.js\\ 24\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": "24"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ketvietlab/ketjs/2159094633037b0fa4964dab70d4d4b466861528/package.json#L22",
+  "",
+  ""
+ ]
+}

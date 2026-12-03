@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Test (Postgres)",
+   "postgres": "https://raw.githubusercontent.com/xtr-dev/payload-billing/21a6a71dd7ca02aa2dacb8f16228810664ba2e25/.github/workflows/ci.yml#L70 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/xtr-dev/payload-billing/21a6a71dd7ca02aa2dacb8f16228810664ba2e25/.github/workflows/ci.yml#L98 step: pnpm test:postgres",
+     "https://raw.githubusercontent.com/xtr-dev/payload-billing/21a6a71dd7ca02aa2dacb8f16228810664ba2e25/package.json#L46 test:postgres: cross-env DATABASE_ADAPTER=postgres vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:postgres",
+   "library": null,
+   "app_test": "test target: `pnpm test:postgres` in .",
+   "step_env": {
+    "DATABASE_URI": "postgres://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "DATABASE_URI": "postgres://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "Test\\ \\(Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/xtr-dev/payload-billing/21a6a71dd7ca02aa2dacb8f16228810664ba2e25/package.json#L46",
+  "https://raw.githubusercontent.com/xtr-dev/payload-billing/21a6a71dd7ca02aa2dacb8f16228810664ba2e25/vitest.config.js",
+  "config without a serial key"
+ ]
+}

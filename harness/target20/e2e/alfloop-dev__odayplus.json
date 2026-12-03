@@ -1,0 +1,31 @@
+{
+ "repo": "alfloop-dev/odayplus",
+ "jobs": [
+  {
+   "job_id": "product-e2e-gate",
+   "name": "product-e2e-gate",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/alfloop-dev/odayplus/574dde52b56992b5088aedc74332e2e90fb40b44/playwright.config.ts",
+   "regex": "product\\-e2e\\-gate( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "e2e-operational-evidence",
+   "name": "e2e-operational-evidence",
+   "file": ".github/workflows/deploy-dev.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/alfloop-dev/odayplus/574dde52b56992b5088aedc74332e2e90fb40b44/.github/workflows/deploy-dev.yml",
+   "regex": "e2e\\-operational\\-evidence( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

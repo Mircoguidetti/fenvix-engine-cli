@@ -1,0 +1,93 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci\\-payment\\-wallet\\-postgres",
+  "ci\\-verification\\-billing\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "payment-wallet-postgres",
+   "name": "ci-payment-wallet-postgres",
+   "postgres": "https://raw.githubusercontent.com/AdvanceUCT/unify-admin-portal/ddd69ef27a79561d6b1849ef41bf1bbdbe21eee8/.github/workflows/ci.yml#L83 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AdvanceUCT/unify-admin-portal/ddd69ef27a79561d6b1849ef41bf1bbdbe21eee8/.github/workflows/ci.yml#L119 step: npm run test:payments:db",
+     "https://raw.githubusercontent.com/AdvanceUCT/unify-admin-portal/ddd69ef27a79561d6b1849ef41bf1bbdbe21eee8/package.json#L35 test:payments:db: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:payments:db",
+   "library": null,
+   "app_test": "test target: `npm run test:payments:db` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/unify_wallet_test?schema=public",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/unify_wallet_test?schema=public",
+    "NODE_ENV": "test"
+   },
+   "regex": "ci\\-payment\\-wallet\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "verification-billing-postgres",
+   "name": "ci-verification-billing-postgres",
+   "postgres": "https://raw.githubusercontent.com/AdvanceUCT/unify-admin-portal/ddd69ef27a79561d6b1849ef41bf1bbdbe21eee8/.github/workflows/ci.yml#L83 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AdvanceUCT/unify-admin-portal/ddd69ef27a79561d6b1849ef41bf1bbdbe21eee8/.github/workflows/ci.yml#L167 step: npm run test:billing:db",
+     "https://raw.githubusercontent.com/AdvanceUCT/unify-admin-portal/ddd69ef27a79561d6b1849ef41bf1bbdbe21eee8/package.json#L37 test:billing:db: vitest run --config vitest.billing-integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:billing:db",
+   "library": null,
+   "app_test": "test target: `npm run test:billing:db` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/unify_billing_test?schema=public",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/unify_billing_test?schema=public",
+    "NODE_ENV": "test",
+    "BETTER_AUTH_SECRET": "ci-only-verification-billing-secret",
+    "BOOTSTRAP_ADMIN_EMAIL": "billing-ci@example.test",
+    "BOOTSTRAP_ADMIN_NAME": "Billing CI",
+    "BOOTSTRAP_ADMIN_PASSWORD": "ci-only-billing-password",
+    "AUTH_EMAIL_FROM": "billing-ci@example.test"
+   },
+   "regex": "ci\\-verification\\-billing\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/AdvanceUCT/unify-admin-portal/ddd69ef27a79561d6b1849ef41bf1bbdbe21eee8/vitest.integration.config.ts#L13",
+  "https://raw.githubusercontent.com/AdvanceUCT/unify-admin-portal/ddd69ef27a79561d6b1849ef41bf1bbdbe21eee8/vitest.integration.config.ts#L13",
+  ""
+ ]
+}

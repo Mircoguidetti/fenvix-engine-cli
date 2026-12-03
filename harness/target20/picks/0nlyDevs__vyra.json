@@ -1,0 +1,59 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Contr\u00f4les\\ et\\ build\\ web\\ avec\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": "Contr\u00f4les et build web avec PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/0nlyDevs/vyra/fc12039d8f4455cd4e160873079fbfc453ffc60f/.github/workflows/check.yml#L45 services.db.image pgvector/pgvector:pg17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/0nlyDevs/vyra/fc12039d8f4455cd4e160873079fbfc453ffc60f/.github/workflows/check.yml#L78 step: npm test",
+     "https://raw.githubusercontent.com/0nlyDevs/vyra/fc12039d8f4455cd4e160873079fbfc453ffc60f/web/package.json#L14 test: tsx --test \"src/**/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/0nlyDevs/vyra/fc12039d8f4455cd4e160873079fbfc453ffc60f/.github/workflows/check.yml#L95 step `V\u00e9rifier que l\u2019accueil et une page pr\u00e9-rendue r\u00e9pondent`: npm run start -- --hostname 127.0.0.1 --port 3000 > \"$RUNNER_TEMP/vyra-web.log\" 2>&1 &",
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in web",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://vyra:vyra@127.0.0.1:5432/vyra",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "Contr\u00f4les\\ et\\ build\\ web\\ avec\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/0nlyDevs/vyra/fc12039d8f4455cd4e160873079fbfc453ffc60f/web/package.json#L14",
+  "",
+  ""
+ ]
+}

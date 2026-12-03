@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api\\-build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/is-fri-2026/project-wakebuddy/ac11e1daaa278a45f86e9ff320afb60cf3bf12fb/.github/workflows/ci.yml#L13 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/is-fri-2026/project-wakebuddy/ac11e1daaa278a45f86e9ff320afb60cf3bf12fb/.github/workflows/ci.yml#L47 step: npm test",
+     "https://raw.githubusercontent.com/is-fri-2026/project-wakebuddy/ac11e1daaa278a45f86e9ff320afb60cf3bf12fb/src/api/package.json#L7 test: jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in src/api",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://wakebuddy:ci-only-password@localhost:5432/wakebuddy_test",
+    "JWT_SECRET": "ci-only-secret-0123456789abcdef0123456789"
+   },
+   "regex": "api\\-build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/is-fri-2026/project-wakebuddy/ac11e1daaa278a45f86e9ff320afb60cf3bf12fb/src/api/package.json#L7",
+  "",
+  ""
+ ]
+}

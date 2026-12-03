@@ -1,0 +1,35 @@
+{
+ "value": "unknown",
+ "kind": "expression",
+ "label": "${{ needs.changes.outputs.local_unit == 'true' && fromJSON('[\"self-hosted\", \"ow-linux\"]') || 'ubuntu-latest' }}",
+ "runs_on": "${{ needs.changes.outputs.local_unit == 'true' && fromJSON('[\"self-hosted\", \"ow-linux\"]') || 'ubuntu-latest' }}",
+ "job_id": "unit",
+ "evidence": "https://raw.githubusercontent.com/dream-num/open-workspace/c406615afe139d6e71a093d14d32e2204564108f/.github/workflows/ci.yml#L195",
+ "jobs": [
+  {
+   "value": "no",
+   "kind": "github-hosted",
+   "label": "ubuntu-latest",
+   "runs_on": "ubuntu-latest",
+   "job_id": "static",
+   "evidence": "https://raw.githubusercontent.com/dream-num/open-workspace/c406615afe139d6e71a093d14d32e2204564108f/.github/workflows/ci.yml#L137"
+  },
+  {
+   "value": "unknown",
+   "kind": "expression",
+   "label": "${{ needs.changes.outputs.local_unit == 'true' && fromJSON('[\"self-hosted\", \"ow-linux\"]') || 'ubuntu-latest' }}",
+   "runs_on": "${{ needs.changes.outputs.local_unit == 'true' && fromJSON('[\"self-hosted\", \"ow-linux\"]') || 'ubuntu-latest' }}",
+   "job_id": "unit",
+   "evidence": "https://raw.githubusercontent.com/dream-num/open-workspace/c406615afe139d6e71a093d14d32e2204564108f/.github/workflows/ci.yml#L195"
+  },
+  {
+   "value": "no",
+   "kind": "github-hosted",
+   "label": "ubuntu-latest",
+   "runs_on": "ubuntu-latest",
+   "job_id": "native-mail",
+   "evidence": "https://raw.githubusercontent.com/dream-num/open-workspace/c406615afe139d6e71a093d14d32e2204564108f/.github/workflows/ci.yml#L268"
+  }
+ ],
+ "repo": "dream-num/open-workspace"
+}

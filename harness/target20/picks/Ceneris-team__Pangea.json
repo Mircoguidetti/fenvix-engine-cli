@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(pytest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "jareth",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests (pytest)",
+   "postgres": "https://raw.githubusercontent.com/Ceneris-team/Pangea/f854a210f2319b862ac1657e7dc6066db956e65a/.github/workflows/ci.yml#L69 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ceneris-team/Pangea/f854a210f2319b862ac1657e7dc6066db956e65a/.github/workflows/ci.yml#L117 step: python -m pytest -v -k \"not test_mes_completo_por_minuto_con_memoria_acotada\" -o faulthandler_timeout=120"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -v -k \"not test_mes_completo_por_minuto_con_memoria_acotada\" -o faulthandler_timeout=120",
+   "library": null,
+   "app_test": "test target: `python -m pytest -v -k \"not test_mes_completo_por_minuto_con_memoria_acotada\" -o faulthandler_timeout=120` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}"
+   },
+   "regex": "Tests\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Ceneris-team/Pangea/f854a210f2319b862ac1657e7dc6066db956e65a/.github/workflows/ci.yml#L117",
+  "",
+  ""
+ ]
+}

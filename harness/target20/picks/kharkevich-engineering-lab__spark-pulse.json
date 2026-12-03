@@ -1,0 +1,56 @@
+{
+ "workflow_file": "unit-tests.yml",
+ "workflow_path": ".github/workflows/unit-tests.yml",
+ "test_workflow_file": ".github/workflows/unit-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Python\\ unit\\ tests\\ against\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-unit-tests-postgres",
+   "name": "Run Python unit tests against PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/kharkevich-engineering-lab/spark-pulse/e79a064861cd88efe0932e9d37053fad4cbf393b/.github/workflows/unit-tests.yml#L74 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kharkevich-engineering-lab/spark-pulse/e79a064861cd88efe0932e9d37053fad4cbf393b/.github/workflows/unit-tests.yml#L53 step: pytest --tb=short -v tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --tb=short -v tests/",
+   "library": null,
+   "app_test": "test target: `pytest --tb=short -v tests/` in .",
+   "step_env": {},
+   "env": {
+    "SPARK_PULSE_DATABASE_URL": "postgresql+psycopg://pulse:pulse@127.0.0.1:5432/spark_pulse",
+    "SIMULATION_MODE": "1"
+   },
+   "regex": "Run\\ Python\\ unit\\ tests\\ against\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/kharkevich-engineering-lab/spark-pulse/e79a064861cd88efe0932e9d37053fad4cbf393b/.github/workflows/unit-tests.yml#L53",
+  "https://raw.githubusercontent.com/kharkevich-engineering-lab/spark-pulse/e79a064861cd88efe0932e9d37053fad4cbf393b/pyproject.toml",
+  "config without -n"
+ ]
+}

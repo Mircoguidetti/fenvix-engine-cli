@@ -1,0 +1,52 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "Test / Unit\\ tests\\ \\(Vitest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": "Unit tests (Vitest)",
+   "postgres": "https://raw.githubusercontent.com/alphagov/gds-hub/d59c58dcab58d48fec3570f91ccf864bae2f4757/.github/workflows/test.yml#L78 services.db.image postgres:18-alpine@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/alphagov/gds-hub/d59c58dcab58d48fec3570f91ccf864bae2f4757/.github/workflows/test.yml#L102 step: npm test",
+     "https://raw.githubusercontent.com/alphagov/gds-hub/d59c58dcab58d48fec3570f91ccf864bae2f4757/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Test / Unit\\ tests\\ \\(Vitest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/alphagov/gds-hub/d59c58dcab58d48fec3570f91ccf864bae2f4757/package.json#L18",
+  "https://raw.githubusercontent.com/alphagov/gds-hub/d59c58dcab58d48fec3570f91ccf864bae2f4757/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

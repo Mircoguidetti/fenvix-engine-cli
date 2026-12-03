@@ -1,0 +1,59 @@
+{
+ "workflow_file": "portal-ci.yml",
+ "workflow_path": ".github/workflows/portal-ci.yml",
+ "test_workflow_file": ".github/workflows/portal-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/monashautomation/macs/2e08ec983d424d73a07bffeb74684a1977bbf4da/.github/workflows/portal-ci.yml#L22 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/monashautomation/macs/2e08ec983d424d73a07bffeb74684a1977bbf4da/.github/workflows/portal-ci.yml#L41 step: pnpm test",
+     "https://raw.githubusercontent.com/monashautomation/macs/2e08ec983d424d73a07bffeb74684a1977bbf4da/portal/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in portal",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:dev@localhost:5432/macs_test"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/monashautomation/macs/2e08ec983d424d73a07bffeb74684a1977bbf4da/portal/vitest.config.ts#L12",
+  "https://raw.githubusercontent.com/monashautomation/macs/2e08ec983d424d73a07bffeb74684a1977bbf4da/portal/vitest.config.ts#L12",
+  ""
+ ]
+}

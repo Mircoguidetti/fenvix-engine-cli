@@ -1,0 +1,58 @@
+{
+ "workflow_file": "check.yaml",
+ "workflow_path": ".github/workflows/check.yaml",
+ "test_workflow_file": ".github/workflows/check.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/oss-apps/split-pro-cloud/fe8bc5afc3117dadb4c32bcc4828aff76b5cf1c7/.github/workflows/check.yaml#L21 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/oss-apps/split-pro-cloud/fe8bc5afc3117dadb4c32bcc4828aff76b5cf1c7/.github/workflows/check.yaml#L62 step: pnpm test",
+     "https://raw.githubusercontent.com/oss-apps/split-pro-cloud/fe8bc5afc3117dadb4c32bcc4828aff76b5cf1c7/package.json#L21 test: tsx --test src/tests/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "SKIP_ENV_VALIDATION": "1",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/splitpro_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/splitpro_test"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/oss-apps/split-pro-cloud/fe8bc5afc3117dadb4c32bcc4828aff76b5cf1c7/package.json#L21",
+  "",
+  ""
+ ]
+}

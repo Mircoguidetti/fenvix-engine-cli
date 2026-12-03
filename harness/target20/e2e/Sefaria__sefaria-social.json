@@ -1,0 +1,18 @@
+{
+ "repo": "Sefaria/sefaria-social",
+ "jobs": [
+  {
+   "job_id": "e2e-harness",
+   "name": "e2e-harness",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/Sefaria/sefaria-social/ffabd54aab39b1e6e4be999cd371ebc255c3d6be/playwright.config.ts",
+   "regex": "e2e\\-harness( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

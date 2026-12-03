@@ -1,0 +1,18 @@
+{
+ "repo": "iqb-berlin/coding-box",
+ "jobs": [
+  {
+   "job_id": "live-e2e",
+   "name": "Live E2E (${{ matrix.suite }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "cypress",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/iqb-berlin/coding-box/41caa824894581cc0d94f40cb03938653095cc3b/.github/workflows/ci.yml",
+   "regex": "Live\\ E2E\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ],
+ "other_workflows": []
+}

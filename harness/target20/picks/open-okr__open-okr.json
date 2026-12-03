@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migrations\\ and\\ retrieval\\ on\\ pgvector"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pgvector",
+   "name": "Migrations and retrieval on pgvector",
+   "postgres": "https://raw.githubusercontent.com/open-okr/open-okr/466fb17e1fd109a3d4876a9d0b52326abff54124/.github/workflows/ci.yml#L213 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/open-okr/open-okr/466fb17e1fd109a3d4876a9d0b52326abff54124/.github/workflows/ci.yml step: pnpm exec vitest run --config vitest.ci.config.ts packages/db/test/migrate.test.ts packages/db/test/pgvector.test.ts packages/core/test/embeddings-pgvector.test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --config vitest.ci.config.ts packages/db/test/migrate.test.ts packages/db/test/pgvector.test.ts packages/core/test/embeddings-pgvector.test.ts packages/core/test/embeddings-retrieval.test.ts packages/core/test/embeddings-worker.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --config vitest.ci.config.ts packages/db/test/migrate.test.ts packages/db/test/pgvector.test.ts packages/core/test/embeddings-pgvector.test` in .",
+   "step_env": {
+    "TEST_DB_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "TEST_PGVECTOR": "1"
+   },
+   "env": {
+    "TEST_DB_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "TEST_PGVECTOR": "1"
+   },
+   "regex": "Migrations\\ and\\ retrieval\\ on\\ pgvector",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/open-okr/open-okr/466fb17e1fd109a3d4876a9d0b52326abff54124/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/open-okr/open-okr/466fb17e1fd109a3d4876a9d0b52326abff54124/vitest.ci.config.ts",
+  "config without a serial key"
+ ]
+}

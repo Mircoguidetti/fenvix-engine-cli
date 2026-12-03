@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migrations,\\ startup\\ and\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Migrations, startup and tests",
+   "postgres": "https://raw.githubusercontent.com/Growth-Hub-Tech/careerline-api/e177ef0b01601dc468729bf0057f01ea08c2b41e/.github/workflows/ci.yml#L69 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Growth-Hub-Tech/careerline-api/e177ef0b01601dc468729bf0057f01ea08c2b41e/.github/workflows/ci.yml#L129 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Growth-Hub-Tech/careerline-api/e177ef0b01601dc468729bf0057f01ea08c2b41e/.github/workflows/ci.yml#L116 step `App starts on the migrated database`: PORT=8000 WEB_CONCURRENCY=1 bash scripts/start.sh > server.log 2>&1 &",
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/careerline_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/careerline_integration_test",
+    "SECRET_KEY": "ci-only-secret-key-not-used-anywhere-else",
+    "APP_ENV": "test",
+    "LOG_JSON": "true"
+   },
+   "regex": "Migrations,\\ startup\\ and\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Growth-Hub-Tech/careerline-api/e177ef0b01601dc468729bf0057f01ea08c2b41e/.github/workflows/ci.yml#L129",
+  "https://raw.githubusercontent.com/Growth-Hub-Tech/careerline-api/e177ef0b01601dc468729bf0057f01ea08c2b41e/pyproject.toml",
+  "config without -n"
+ ]
+}

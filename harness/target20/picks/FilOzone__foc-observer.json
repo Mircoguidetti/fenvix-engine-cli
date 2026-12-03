@@ -1,0 +1,63 @@
+{
+ "workflow_file": "indexer-image.yml",
+ "workflow_path": ".github/workflows/indexer-image.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": "server",
+   "postgres": "https://raw.githubusercontent.com/FilOzone/foc-observer/504561cb9fbc85f5e04b8b652b481f4d13e4e309/.github/workflows/test.yml#L39 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FilOzone/foc-observer/504561cb9fbc85f5e04b8b652b481f4d13e4e309/.github/workflows/test.yml#L28 step: npm test",
+     "https://raw.githubusercontent.com/FilOzone/foc-observer/504561cb9fbc85f5e04b8b652b481f4d13e4e309/server/package.json#L11 test: vitest run --exclude test/bootstrap-publication.db.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in server",
+   "step_env": {
+    "ROLE_CHECK_DATABASE_URL": "postgres://postgres:role-check-admin@localhost:5432/postgres",
+    "PROVING_QUERY_DATABASE_URL": "postgres://postgres:role-check-admin@localhost:5432/postgres"
+   },
+   "env": {
+    "ROLE_CHECK_DATABASE_URL": "postgres://postgres:role-check-admin@localhost:5432/postgres",
+    "PROVING_QUERY_DATABASE_URL": "postgres://postgres:role-check-admin@localhost:5432/postgres"
+   },
+   "regex": "test / server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/FilOzone/foc-observer/504561cb9fbc85f5e04b8b652b481f4d13e4e309/server/package.json#L11",
+  "",
+  ""
+ ]
+}

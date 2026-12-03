@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ubeeq-inc/ubeeq/9ed30218019692d7022030342dd8dd6b5f11a427/.github/workflows/ci.yml#L26 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ubeeq-inc/ubeeq/9ed30218019692d7022030342dd8dd6b5f11a427/.github/workflows/ci.yml#L55 step: npm run test:managed-retained-sources",
+     "https://raw.githubusercontent.com/ubeeq-inc/ubeeq/9ed30218019692d7022030342dd8dd6b5f11a427/package.json#L49 test:managed-retained-sources: node adapters/aws/scripts/wait-for-dynamodb-local.mjs && node --test adapters/aws/test/retained-sources.dynamodb.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:managed-retained-sources",
+   "library": null,
+   "app_test": "test target: `npm run test:managed-retained-sources` in .",
+   "step_env": {},
+   "env": {
+    "TEST_FFMPEG_PATH": "/usr/bin/ffmpeg",
+    "TEST_FFPROBE_PATH": "/usr/bin/ffprobe",
+    "TEST_DYNAMODB_ENDPOINT": "http://127.0.0.1:8000",
+    "UBEEQ_POSTGRES_TEST_URL": "postgresql://ubeeq:ubeeq@localhost:5432/ubeeq_contract"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ubeeq-inc/ubeeq/9ed30218019692d7022030342dd8dd6b5f11a427/package.json#L49",
+  "",
+  ""
+ ]
+}

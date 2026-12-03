@@ -1,0 +1,18 @@
+{
+ "repo": "cy-pca/txwtf",
+ "jobs": [
+  {
+   "job_id": "frontend-tests",
+   "name": "Frontend Tests (Playwright)",
+   "file": ".github/workflows/ci.yaml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ github.event.repository.private && fromJSON('[\"self-hosted\", \"Linux\", \"X64\", \"txwtf-ci\"]') || 'ubuntu-24.04' }}",
+   "why": "playwright.config.js workers: 4",
+   "evidence": "https://raw.githubusercontent.com/cy-pca/txwtf/fc01938a66c7888de55efbebd9773db1b1226a17/playwright.config.js",
+   "regex": "Frontend\\ Tests\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

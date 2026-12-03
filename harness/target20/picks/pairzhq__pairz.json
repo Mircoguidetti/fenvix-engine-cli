@@ -1,0 +1,56 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "deno"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "${{ matrix.runtime }}",
+   "postgres": "https://raw.githubusercontent.com/pairzhq/pairz/dba028be207eddd2b17fd224085d74f87f752801/.github/workflows/test.yml#L33 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pairzhq/pairz/dba028be207eddd2b17fd224085d74f87f752801/.github/workflows/test.yml#L66 step: npm test",
+     "https://raw.githubusercontent.com/pairzhq/pairz/dba028be207eddd2b17fd224085d74f87f752801/package.json#L79 test: node --test --test-concurrency=1 \"**/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "COPILOTZ_TEST_POSTGRES_URL": "postgres://postgres:postgres@localhost:5432/copilotz_test"
+   },
+   "regex": "deno",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "runtime": "deno"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/pairzhq/pairz/dba028be207eddd2b17fd224085d74f87f752801/package.json#L79",
+  "",
+  ""
+ ]
+}

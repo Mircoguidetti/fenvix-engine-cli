@@ -1,0 +1,59 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": "validate",
+ "test_job_names": [
+  "validate / candidate"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "candidate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/kernscale/Kernscale-Trading/97568283ddb2620547c3339a98daf282f6966988/.github/workflows/tests.yml#L17 services.postgres.image postgres:17@sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kernscale/Kernscale-Trading/97568283ddb2620547c3339a98daf282f6966988/.github/workflows/tests.yml#L69 step: node --test tests/Frontend/session-read.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/Frontend/session-read.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/Frontend/session-read.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "testing",
+    "DB_CONNECTION": "pgsql",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_DATABASE": "trading_test",
+    "DB_USERNAME": "trading_test",
+    "DB_PASSWORD": "synthetic-ci-only",
+    "CACHE_STORE": "array",
+    "SESSION_DRIVER": "array",
+    "QUEUE_CONNECTION": "sync",
+    "MAIL_MAILER": "array"
+   },
+   "regex": "validate / candidate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/kernscale/Kernscale-Trading/97568283ddb2620547c3339a98daf282f6966988/.github/workflows/tests.yml#L69",
+  "",
+  ""
+ ]
+}

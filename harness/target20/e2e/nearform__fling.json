@@ -1,0 +1,18 @@
+{
+ "repo": "nearform/fling",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e (${{ matrix.runtime }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/nearform/fling/1b7b8dbe7611fe2b27f02e0528fc2b35579e51da/.github/workflows/ci.yml",
+   "regex": "CI / e2e\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ],
+ "other_workflows": []
+}

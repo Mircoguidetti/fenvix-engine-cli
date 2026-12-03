@@ -1,0 +1,57 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/piccolecose/allgood/e4c6e0fa945563959e448390547baca83a719585/.github/workflows/main.yml#L34 services.postgres.image postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/piccolecose/allgood/e4c6e0fa945563959e448390547baca83a719585/.github/workflows/main.yml#L75 step: pnpm run test:integration",
+     "https://raw.githubusercontent.com/piccolecose/allgood/e4c6e0fa945563959e448390547baca83a719585/package.json#L33 test:integration: jest --config jest.integration.config.js --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm run test:integration` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/piccolecose/allgood/e4c6e0fa945563959e448390547baca83a719585/package.json#L33",
+  "",
+  ""
+ ]
+}

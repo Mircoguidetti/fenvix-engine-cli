@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Better-Compute/better-compute/1d475e87c2e1430de02ae697c4931f08e4cfca30/.github/workflows/ci.yml#L46 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Better-Compute/better-compute/1d475e87c2e1430de02ae697c4931f08e4cfca30/.github/workflows/ci.yml#L67 step: pnpm test:postgres",
+     "https://raw.githubusercontent.com/Better-Compute/better-compute/1d475e87c2e1430de02ae697c4931f08e4cfca30/package.json#L14 test:postgres: vitest run tests/postgres-conformance.test.ts tests/postgres-schema.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:postgres",
+   "library": null,
+   "app_test": "test target: `pnpm test:postgres` in .",
+   "step_env": {},
+   "env": {
+    "BETTER_COMPUTE_POSTGRES_URL": "postgres://postgres:better-compute-ci@localhost:5432/better_compute_test"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Better-Compute/better-compute/1d475e87c2e1430de02ae697c4931f08e4cfca30/vitest.config.ts#L84",
+  "https://raw.githubusercontent.com/Better-Compute/better-compute/1d475e87c2e1430de02ae697c4931f08e4cfca30/vitest.config.ts#L84",
+  ""
+ ]
+}

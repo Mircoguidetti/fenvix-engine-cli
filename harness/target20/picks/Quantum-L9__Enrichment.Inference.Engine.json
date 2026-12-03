@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pg-integration",
+   "name": "PostgreSQL Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/Quantum-L9/Enrichment.Inference.Engine/1a639d173e5815e9d55bbf76c4cb07e2225eb298/.github/workflows/ci.yml#L304 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Quantum-L9/Enrichment.Inference.Engine/1a639d173e5815e9d55bbf76c4cb07e2225eb298/.github/workflows/ci.yml step: PYTHONPATH=. python -m pytest tests/integration/*_pg.py    -p no:xdist    --timeout=300    --tb=short    -rfEs    -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "PYTHONPATH=. python -m pytest tests/integration/*_pg.py    -p no:xdist    --timeout=300    --tb=short    -rfEs    -v",
+   "library": null,
+   "app_test": "test target: `PYTHONPATH=. python -m pytest tests/integration/*_pg.py    -p no:xdist    --timeout=300    --tb=short    -rfEs    -v` in .",
+   "step_env": {
+    "EIE_REQUIRE_INTEGRATION": "1",
+    "TESTING": "true",
+    "EIE_TEST_DATABASE_URL": "postgresql+asyncpg://postgres:eie-test-password@localhost:5432/postgres"
+   },
+   "env": {
+    "SDK_TOKEN": "${{ secrets.SDK_TOKEN }}",
+    "EIE_REQUIRE_INTEGRATION": "1",
+    "TESTING": "true",
+    "EIE_TEST_DATABASE_URL": "postgresql+asyncpg://postgres:eie-test-password@localhost:5432/postgres"
+   },
+   "regex": "PostgreSQL\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Quantum-L9/Enrichment.Inference.Engine/1a639d173e5815e9d55bbf76c4cb07e2225eb298/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/Quantum-L9/Enrichment.Inference.Engine/1a639d173e5815e9d55bbf76c4cb07e2225eb298/pytest.ini",
+  "config without -n"
+ ]
+}

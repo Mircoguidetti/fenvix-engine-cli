@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "make\\ check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "make check",
+   "postgres": "https://raw.githubusercontent.com/Venture-CO-Group/venttask/9f3ead38e09703ed3c4f7471701e233d71f62a16/.github/workflows/ci.yml#L22 services.postgres.image postgres:17.12",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Venture-CO-Group/venttask/9f3ead38e09703ed3c4f7471701e233d71f62a16/.github/workflows/ci.yml#L113 step: npx vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run",
+   "library": null,
+   "app_test": "test target: `npx vitest run` in .",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "127.0.0.1",
+    "REDIS_HOST": "127.0.0.1",
+    "MEILISEARCH_HOST": "http://127.0.0.1:7700",
+    "MEILISEARCH_KEY": "venttask-meili-master-key",
+    "CRYPTO_CORE_LIBRARY": "${{ github.workspace }}/storage/crypto-core/libventure_crypto_core.so",
+    "PGPASSWORD": "postgres",
+    "TOKEN": "${{ secrets.VENTURE_PACKAGES_TOKEN }}",
+    "COMPOSER_AUTH": "{\"github-oauth\":{\"github.com\":\"${{ secrets.VENTURE_PACKAGES_TOKEN }}\"}}",
+    "GITHUB_TOKEN": "${{ secrets.VENTURE_PACKAGES_TOKEN }}",
+    "NODE_AUTH_TOKEN": "${{ github.token }}",
+    "DB_DATABASE": "venttask_test",
+    "FILES_S3_TEST_ENDPOINT": "http://localhost:8333"
+   },
+   "regex": "make\\ check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Venture-CO-Group/venttask/9f3ead38e09703ed3c4f7471701e233d71f62a16/.github/workflows/ci.yml#L113",
+  "https://raw.githubusercontent.com/Venture-CO-Group/venttask/9f3ead38e09703ed3c4f7471701e233d71f62a16/vite.config.ts",
+  "config without a serial key"
+ ]
+}

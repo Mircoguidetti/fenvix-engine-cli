@@ -1,0 +1,105 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests",
+  "sonarqube"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DenariusData/API-6SEM-BACKEND/3705e390024e173513aa5d07af2d1f5921e22b83/.github/workflows/ci.yml#L49 services.postgres.image pgvector/pgvector:0.8.6-pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DenariusData/API-6SEM-BACKEND/3705e390024e173513aa5d07af2d1f5921e22b83/.github/workflows/ci.yml#L83 step: pytest tests/integration --cov --cov-report=term"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/integration --cov --cov-report=term",
+   "library": null,
+   "app_test": "test target: `pytest tests/integration --cov --cov-report=term` in .",
+   "step_env": {},
+   "env": {
+    "DEFAULT_DB_ENGINE": "django.db.backends.postgresql",
+    "DEFAULT_DB_NAME": "rag",
+    "DEFAULT_DB_USER": "rag",
+    "DEFAULT_DB_PASSWORD": "rag",
+    "DEFAULT_DB_HOST": "localhost",
+    "DEFAULT_DB_PORT": "5432",
+    "CREDENCIAIS_DB_USER": "credenciais",
+    "CREDENCIAIS_DB_PASSWORD": "credenciais"
+   },
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "sonarqube",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DenariusData/API-6SEM-BACKEND/3705e390024e173513aa5d07af2d1f5921e22b83/.github/workflows/ci.yml#L49 services.postgres.image pgvector/pgvector:0.8.6-pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DenariusData/API-6SEM-BACKEND/3705e390024e173513aa5d07af2d1f5921e22b83/.github/workflows/ci.yml step: pytest tests --cov --cov-report=term --cov-report=xml:coverage.xml --junitxml=test-results.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests --cov --cov-report=term --cov-report=xml:coverage.xml --junitxml=test-results.xml",
+   "library": null,
+   "app_test": "test target: `pytest tests --cov --cov-report=term --cov-report=xml:coverage.xml --junitxml=test-results.xml` in .",
+   "step_env": {},
+   "env": {
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}",
+    "DEFAULT_DB_ENGINE": "django.db.backends.postgresql",
+    "DEFAULT_DB_NAME": "rag",
+    "DEFAULT_DB_USER": "rag",
+    "DEFAULT_DB_PASSWORD": "rag",
+    "DEFAULT_DB_HOST": "localhost",
+    "DEFAULT_DB_PORT": "5432",
+    "CREDENCIAIS_DB_USER": "credenciais",
+    "CREDENCIAIS_DB_PASSWORD": "credenciais"
+   },
+   "regex": "sonarqube",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DenariusData/API-6SEM-BACKEND/3705e390024e173513aa5d07af2d1f5921e22b83/.github/workflows/ci.yml#L83",
+  "https://raw.githubusercontent.com/DenariusData/API-6SEM-BACKEND/3705e390024e173513aa5d07af2d1f5921e22b83/pyproject.toml",
+  "config without -n"
+ ]
+}

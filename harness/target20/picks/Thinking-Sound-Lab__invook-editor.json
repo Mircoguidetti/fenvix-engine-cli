@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "services"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "services",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Thinking-Sound-Lab/invook-editor/bfd94fd3389735b9642a5d48cb81acf2cecafa5a/.github/workflows/ci.yml#L86 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Thinking-Sound-Lab/invook-editor/bfd94fd3389735b9642a5d48cb81acf2cecafa5a/.github/workflows/ci.yml#L143 step: pnpm test:services",
+     "https://raw.githubusercontent.com/Thinking-Sound-Lab/invook-editor/bfd94fd3389735b9642a5d48cb81acf2cecafa5a/package.json#L22 test:services: vitest run --config vitest.services.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Thinking-Sound-Lab/invook-editor/bfd94fd3389735b9642a5d48cb81acf2cecafa5a/.github/workflows/ci.yml#L126 step `MinIO`: MINIO_ROOT_USER=invook MINIO_ROOT_PASSWORD=invooksecret /tmp/minio server /tmp/minio-data --address 127.0.0.1:9000 > /tmp/minio.log 2>&1 &",
+   "cmd": "pnpm test:services",
+   "library": null,
+   "app_test": "test target: `pnpm test:services` in .",
+   "step_env": {
+    "INVOOK_DATABASE_ADMIN_URL": "postgres://postgres:postgres@127.0.0.1:5432/invook",
+    "INVOOK_DATABASE_URL": "postgres://invook_login:invook@127.0.0.1:5432/invook",
+    "S3_ENDPOINT": "http://127.0.0.1:9000",
+    "INVOOK_BUCKET": "invook",
+    "AWS_ACCESS_KEY_ID": "invook",
+    "AWS_SECRET_ACCESS_KEY": "invooksecret",
+    "AWS_REGION": "us-east-1"
+   },
+   "env": {
+    "INVOOK_DATABASE_ADMIN_URL": "postgres://postgres:postgres@127.0.0.1:5432/invook",
+    "INVOOK_DATABASE_URL": "postgres://invook_login:invook@127.0.0.1:5432/invook",
+    "S3_ENDPOINT": "http://127.0.0.1:9000",
+    "INVOOK_BUCKET": "invook",
+    "AWS_ACCESS_KEY_ID": "invook",
+    "AWS_SECRET_ACCESS_KEY": "invooksecret",
+    "AWS_REGION": "us-east-1"
+   },
+   "regex": "services",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Thinking-Sound-Lab/invook-editor/bfd94fd3389735b9642a5d48cb81acf2cecafa5a/vitest.services.config.ts#L9",
+  "https://raw.githubusercontent.com/Thinking-Sound-Lab/invook-editor/bfd94fd3389735b9642a5d48cb81acf2cecafa5a/vitest.services.config.ts#L9",
+  ""
+ ]
+}

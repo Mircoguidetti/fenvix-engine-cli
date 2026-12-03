@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "scope\\-two\\-tenant"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "active-dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "scope-two-tenant",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/stallforge/runtime/89224544546d5a6a39d814d223877ea1b8c78f8b/.github/workflows/ci.yml#L167 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/stallforge/runtime/89224544546d5a6a39d814d223877ea1b8c78f8b/.github/workflows/ci.yml#L266 step: node --test test/tenancy/two-tenant.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test test/tenancy/two-tenant.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test test/tenancy/two-tenant.test.mjs` in runtime",
+   "step_env": {
+    "PG_TEST_URL": "postgres://postgres@127.0.0.1:5432/postgres",
+    "PG_PLUGIN_BUNDLE": "${{ github.workspace }}/database-postgres/dist/database-postgres-0.1.0/index.mjs"
+   },
+   "env": {
+    "READ_TOKEN": "${{ secrets.CROSS_REPO_READ_TOKEN || github.token }}",
+    "OWNER": "${{ github.repository_owner }}",
+    "PG_TEST_URL": "postgres://postgres@127.0.0.1:5432/postgres",
+    "PG_PLUGIN_BUNDLE": "${{ github.workspace }}/database-postgres/dist/database-postgres-0.1.0/index.mjs"
+   },
+   "regex": "scope\\-two\\-tenant",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/stallforge/runtime/89224544546d5a6a39d814d223877ea1b8c78f8b/.github/workflows/ci.yml#L266",
+  "",
+  ""
+ ]
+}

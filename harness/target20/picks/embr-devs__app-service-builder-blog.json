@@ -1,0 +1,73 @@
+{
+ "workflow_file": "validate.yml",
+ "workflow_path": ".github/workflows/validate.yml",
+ "test_workflow_file": ".github/workflows/validate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Blog\\ validation"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Blog validation",
+   "postgres": "https://raw.githubusercontent.com/embr-devs/app-service-builder-blog/73484861e13e152ca553598f83b56f0e40bcd61f/.github/workflows/validate.yml#L24 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/embr-devs/app-service-builder-blog/73484861e13e152ca553598f83b56f0e40bcd61f/.github/workflows/validate.yml#L79 step: npm test",
+     "https://raw.githubusercontent.com/embr-devs/app-service-builder-blog/73484861e13e152ca553598f83b56f0e40bcd61f/package.json#L21 test: node --experimental-strip-types --test tests/*.test.ts tests/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "GITLEAKS_VERSION": "8.30.1",
+    "GITLEAKS_SHA256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+    "EVENT_NAME": "${{ github.event_name }}",
+    "PR_BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "PR_HEAD_SHA": "${{ github.event.pull_request.head.sha }}",
+    "PUSH_BEFORE_SHA": "${{ github.event.before }}",
+    "PUSH_AFTER_SHA": "${{ github.sha }}",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "blog_api_test",
+    "PGUSER": "blog_test_admin",
+    "PGPASSWORD": "local-ci-only",
+    "BLOG_PREVIEW_DRAFTS": "1"
+   },
+   "regex": "Blog\\ validation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/embr-devs/app-service-builder-blog/73484861e13e152ca553598f83b56f0e40bcd61f/package.json#L21",
+  "",
+  ""
+ ]
+}

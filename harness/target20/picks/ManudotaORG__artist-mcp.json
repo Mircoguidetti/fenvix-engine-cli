@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ privileges"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "staging",
+    "release"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "Database privileges",
+   "postgres": "https://raw.githubusercontent.com/ManudotaORG/artist-mcp/672556d27d1b27bd1c89ee96331533198e254920/.github/workflows/ci.yml#L56 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ManudotaORG/artist-mcp/672556d27d1b27bd1c89ee96331533198e254920/.github/workflows/ci.yml#L78 step: node --test scripts/db-privileges.test.mjs scripts/sealed-storage.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/db-privileges.test.mjs scripts/sealed-storage.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/db-privileges.test.mjs scripts/sealed-storage.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "ARTIST_MCP_TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "Database\\ privileges",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ManudotaORG/artist-mcp/672556d27d1b27bd1c89ee96331533198e254920/.github/workflows/ci.yml#L78",
+  "",
+  ""
+ ]
+}

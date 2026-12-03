@@ -1,0 +1,73 @@
+{
+ "workflow_file": "driver-tests.yml",
+ "workflow_path": ".github/workflows/driver-tests.yml",
+ "test_workflow_file": ".github/workflows/driver-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ADBC\\ driver\\ tests\\ \\(Linux\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "driver-tests",
+   "name": "ADBC driver tests (Linux)",
+   "postgres": "https://raw.githubusercontent.com/Query-farm/adbc_scanner/ec1f2c2c060599f746e8838da59ec17760fc3e5e/.github/workflows/driver-tests.yml#L25 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Query-farm/adbc_scanner/ec1f2c2c060599f746e8838da59ec17760fc3e5e/.github/workflows/driver-tests.yml#L120 step: .runtime-tests/bin/python -m pip install \"duckdb==${DUCKDB_VERSION#v}\" adbc-driver-sqlite==1.13.0 pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": ".runtime-tests/bin/python -m pip install \"duckdb==${DUCKDB_VERSION#v}\" adbc-driver-sqlite==1.13.0 pytest",
+   "library": null,
+   "app_test": "test target: `.runtime-tests/bin/python -m pip install \"duckdb==${DUCKDB_VERSION#v}\" adbc-driver-sqlite==1.13.0 pytest` in .",
+   "step_env": {},
+   "env": {
+    "DUCKDB_VERSION": "v2.0.1",
+    "VCPKG_COMMIT": "84bab45d415d22042bd0b9081aea57f362da3f35",
+    "VCPKG_TARGET_TRIPLET": "x64-linux",
+    "VCPKG_BINARY_SOURCES": "clear;http,https://vcpkg-cache.duckdb.org,read",
+    "GEN": "ninja",
+    "VCPKG_TOOLCHAIN_PATH": "${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake",
+    "VCPKG_OVERLAY_PORTS": "${{ github.workspace }}/extension-ci-tools/vcpkg_ports",
+    "ADBC_SCANNER_EXTENSION": "${{ github.workspace }}/build/release/extension/adbc_scanner/adbc_scanner.duckdb_extension",
+    "HAS_ADBC_SQLITE_DRIVER": "1",
+    "ADBC_POSTGRES_TEST_AVAILABLE": "1",
+    "ADBC_MYSQL_TEST_AVAILABLE": "1",
+    "ADBC_FLIGHTSQL_TEST_AVAILABLE": "1",
+    "ADBC_DATAFUSION_TEST_AVAILABLE": "1",
+    "ADBC_CHDB_TEST_AVAILABLE": "1",
+    "ADBC_TRINO_TEST_AVAILABLE": "1",
+    "ADBC_MSSQL_TEST_AVAILABLE": "1"
+   },
+   "regex": "ADBC\\ driver\\ tests\\ \\(Linux\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Query-farm/adbc_scanner/ec1f2c2c060599f746e8838da59ec17760fc3e5e/.github/workflows/driver-tests.yml#L120",
+  "",
+  ""
+ ]
+}

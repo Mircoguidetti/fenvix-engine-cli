@@ -1,0 +1,108 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "quality",
+  "PostgreSQL\\ migration\\ and\\ bootstrap\\ acceptance"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "quality",
+   "postgres": "https://raw.githubusercontent.com/ChiNetPulse/ChiNeScan/1bf8d6db06cbb58e7a2ffd0492a5150475eb1522/.github/workflows/ci.yml#L75 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ChiNetPulse/ChiNeScan/1bf8d6db06cbb58e7a2ffd0492a5150475eb1522/.github/workflows/ci.yml#L129 step: uv run --locked --extra dev --extra postgres pytest --basetemp \"${RUNNER_TEMP}/c6\" --cov=chinescan --cov-report=term-missing --cov-fail-under=80"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --locked --extra dev --extra postgres pytest --basetemp \"${RUNNER_TEMP}/c6\" --cov=chinescan --cov-report=term-missing --cov-fail-under=80",
+   "library": null,
+   "app_test": "test target: `uv run --locked --extra dev --extra postgres pytest --basetemp \"${RUNNER_TEMP}/c6\" --cov=chinescan --cov-report=term-missing --cov-fail-under=80` in .",
+   "step_env": {
+    "CHINESCAN_TEST_POSTGRES_BOOTSTRAP": "1",
+    "CHINESCAN_TEST_POSTGRES_BOOTSTRAP_URL": "postgresql+psycopg://chinescan_backend:ci-only-backend-password@127.0.0.1:5432/postgres",
+    "CHINESCAN_TEST_POSTGRES_URL": "postgresql+psycopg://chinescan_backend:ci-only-backend-password@127.0.0.1:5432/postgres",
+    "CHINESCAN_TEST_POSTGRES_ADMIN_URL": "postgresql+psycopg://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "PGPASSWORD": "postgres",
+    "PYO3_PYTHON": "${{ github.workspace }}/.venv/bin/python",
+    "CHINESCAN_TEST_POSTGRES_BOOTSTRAP": "1",
+    "CHINESCAN_TEST_POSTGRES_BOOTSTRAP_URL": "postgresql+psycopg://chinescan_backend:ci-only-backend-password@127.0.0.1:5432/postgres",
+    "CHINESCAN_TEST_POSTGRES_URL": "postgresql+psycopg://chinescan_backend:ci-only-backend-password@127.0.0.1:5432/postgres",
+    "CHINESCAN_TEST_POSTGRES_ADMIN_URL": "postgresql+psycopg://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres-acceptance",
+   "name": "PostgreSQL migration and bootstrap acceptance",
+   "postgres": "https://raw.githubusercontent.com/ChiNetPulse/ChiNeScan/1bf8d6db06cbb58e7a2ffd0492a5150475eb1522/.github/workflows/ci.yml#L75 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ChiNetPulse/ChiNeScan/1bf8d6db06cbb58e7a2ffd0492a5150475eb1522/.github/workflows/ci.yml#L190 step: uv run --locked --extra dev --extra postgres pytest tests/integration/test_first_superuser.py tests/integration/test_postgres_backend.py tests/integration/test_"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --locked --extra dev --extra postgres pytest tests/integration/test_first_superuser.py tests/integration/test_postgres_backend.py tests/integration/test_postgres_web_rls.py -v -rs --junitxml=\"${RUNNER_TEMP}/pg-acceptance.xml\"",
+   "library": null,
+   "app_test": "test target: `uv run --locked --extra dev --extra postgres pytest tests/integration/test_first_superuser.py tests/integration/test_postgres_backend.py tests/integration/test_` in .",
+   "step_env": {
+    "CHINESCAN_TEST_POSTGRES_BOOTSTRAP": "1",
+    "CHINESCAN_TEST_POSTGRES_BOOTSTRAP_URL": "postgresql+psycopg://chinescan_backend:ci-only-backend-password@127.0.0.1:5432/postgres",
+    "CHINESCAN_TEST_POSTGRES_URL": "postgresql+psycopg://chinescan_backend:ci-only-backend-password@127.0.0.1:5432/postgres",
+    "CHINESCAN_TEST_POSTGRES_ADMIN_URL": "postgresql+psycopg://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "PGPASSWORD": "ci-only-backend-password",
+    "CHINESCAN_TEST_POSTGRES_BOOTSTRAP": "1",
+    "CHINESCAN_TEST_POSTGRES_BOOTSTRAP_URL": "postgresql+psycopg://chinescan_backend:ci-only-backend-password@127.0.0.1:5432/postgres",
+    "CHINESCAN_TEST_POSTGRES_URL": "postgresql+psycopg://chinescan_backend:ci-only-backend-password@127.0.0.1:5432/postgres",
+    "CHINESCAN_TEST_POSTGRES_ADMIN_URL": "postgresql+psycopg://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "PostgreSQL\\ migration\\ and\\ bootstrap\\ acceptance",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ChiNetPulse/ChiNeScan/1bf8d6db06cbb58e7a2ffd0492a5150475eb1522/.github/workflows/ci.yml#L129",
+  "https://raw.githubusercontent.com/ChiNetPulse/ChiNeScan/1bf8d6db06cbb58e7a2ffd0492a5150475eb1522/pyproject.toml",
+  "config without -n"
+ ]
+}

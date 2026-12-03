@@ -1,0 +1,18 @@
+{
+ "repo": "glichin/HR-Management-System",
+ "jobs": [
+  {
+   "job_id": "web-e2e",
+   "name": "web / e2e (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "web/playwright.config.ts workers: isCI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/glichin/HR-Management-System/1b63103f61e001278c7ec55be9da28397ff6d177/web/playwright.config.ts",
+   "regex": "web\\ /\\ e2e\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

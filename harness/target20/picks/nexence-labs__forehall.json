@@ -1,0 +1,67 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nexence-labs/forehall/553fab432f457fca1ee13234252f717c392b270e/.github/workflows/ci.yml#L131 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nexence-labs/forehall/553fab432f457fca1ee13234252f717c392b270e/.github/workflows/ci.yml#L192 step: pnpm test",
+     "https://raw.githubusercontent.com/nexence-labs/forehall/553fab432f457fca1ee13234252f717c392b270e/package.json#L18 test: vitest run --maxWorkers=1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/nexence-labs/forehall/553fab432f457fca1ee13234252f717c392b270e/.github/workflows/ci.yml#L334 step `Boot test (starter)`: php artisan serve --port=8123 > /tmp/serve.log 2>&1 &",
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DB_CONNECTION": "pgsql",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_DATABASE": "boot",
+    "DB_USERNAME": "forehall",
+    "DB_PASSWORD": "forehall",
+    "PGPASSWORD": "forehall"
+   },
+   "regex": "checks / ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/nexence-labs/forehall/553fab432f457fca1ee13234252f717c392b270e/package.json#L18",
+  "",
+  ""
+ ]
+}

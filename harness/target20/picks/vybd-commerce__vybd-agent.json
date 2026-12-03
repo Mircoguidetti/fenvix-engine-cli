@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "app"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "app",
+   "name": "app",
+   "postgres": "https://raw.githubusercontent.com/vybd-commerce/vybd-agent/c999b85614e0105ccbf1b5c8de62b3477dcd309d/.github/workflows/ci.yml#L23 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vybd-commerce/vybd-agent/c999b85614e0105ccbf1b5c8de62b3477dcd309d/.github/workflows/ci.yml#L55 step: pnpm test",
+     "https://raw.githubusercontent.com/vybd-commerce/vybd-agent/c999b85614e0105ccbf1b5c8de62b3477dcd309d/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/vybd_agent_test",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/vybd_agent_test",
+    "AUTH_SECRET": "ci-only-not-a-secret",
+    "APP_URL": "http://localhost:3000",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "app",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/vybd-commerce/vybd-agent/c999b85614e0105ccbf1b5c8de62b3477dcd309d/vitest.config.ts#L12",
+  "https://raw.githubusercontent.com/vybd-commerce/vybd-agent/c999b85614e0105ccbf1b5c8de62b3477dcd309d/vitest.config.ts#L12",
+  ""
+ ]
+}

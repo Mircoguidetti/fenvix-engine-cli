@@ -1,0 +1,68 @@
+{
+ "workflow_file": "app-validation.yml",
+ "workflow_path": ".github/workflows/app-validation.yml",
+ "test_workflow_file": ".github/workflows/app-validation.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "development"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Vertex-Systems-Network/vsn-metafields/369b807ea1a502da86672697aa1652539ad13166/.github/workflows/app-validation.yml#L65 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vertex-Systems-Network/vsn-metafields/369b807ea1a502da86672697aa1652539ad13166/.github/workflows/app-validation.yml#L116 step: npm run test:contracts",
+     "https://raw.githubusercontent.com/Vertex-Systems-Network/vsn-metafields/369b807ea1a502da86672697aa1652539ad13166/package.json#L22 test:contracts: node --test tests/app-contracts.test.mjs tests/active-plan.test.mjs tests/definition-removal.test.mjs tests/definition-update.test.mjs tests/standard-definition"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:contracts",
+   "library": null,
+   "app_test": "test target: `npm run test:contracts` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/vsn_metafields_ci",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/vsn_metafields_ci",
+    "SHOPIFY_API_KEY": "ci-placeholder",
+    "SHOPIFY_API_SECRET": "ci-placeholder",
+    "SHOPIFY_APP_URL": "https://example.invalid",
+    "SCOPES": "read_products,write_products"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Vertex-Systems-Network/vsn-metafields/369b807ea1a502da86672697aa1652539ad13166/package.json#L22",
+  "",
+  ""
+ ]
+}

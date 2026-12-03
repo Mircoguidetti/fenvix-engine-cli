@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\-\\ an\u00e1lisis\\ est\u00e1tico\\ y\\ pruebas"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend - an\u00e1lisis est\u00e1tico y pruebas",
+   "postgres": "https://raw.githubusercontent.com/Legado-Origen/Legado_Origen_Calidad_Software/83bb52ca045196e09f2ae8acfdb25ef76365ea24/.github/workflows/ci.yml#L18 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Legado-Origen/Legado_Origen_Calidad_Software/83bb52ca045196e09f2ae8acfdb25ef76365ea24/.github/workflows/ci.yml#L60 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/Legado-Origen/Legado_Origen_Calidad_Software/83bb52ca045196e09f2ae8acfdb25ef76365ea24/backend/package.json#L18 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage` in backend",
+   "step_env": {},
+   "env": {},
+   "regex": "Backend\\ \\-\\ an\u00e1lisis\\ est\u00e1tico\\ y\\ pruebas",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Legado-Origen/Legado_Origen_Calidad_Software/83bb52ca045196e09f2ae8acfdb25ef76365ea24/backend/vitest.config.ts#L8",
+  "https://raw.githubusercontent.com/Legado-Origen/Legado_Origen_Calidad_Software/83bb52ca045196e09f2ae8acfdb25ef76365ea24/backend/vitest.config.ts#L8",
+  ""
+ ]
+}

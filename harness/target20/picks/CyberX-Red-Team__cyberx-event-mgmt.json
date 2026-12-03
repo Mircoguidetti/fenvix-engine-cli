@@ -1,0 +1,118 @@
+{
+ "workflow_file": "deploy-cloudflare-production.yml",
+ "workflow_path": ".github/workflows/deploy-cloudflare-production.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "Run\\ Tests / Test\\ Python\\ 3\\.12",
+  "Run\\ Tests / Cloudflare\\ Workers\\ \\(Vitest\\)",
+  "Run\\ Tests / Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/CyberX-Red-Team/cyberx-event-mgmt/e1e8a161017d04dd4471935a09d967557a9a1eb1/.github/workflows/test.yml#L29 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CyberX-Red-Team/cyberx-event-mgmt/e1e8a161017d04dd4471935a09d967557a9a1eb1/.github/workflows/test.yml step: pytest    --verbose    --cov=app    --cov-report=term-missing    --cov-report=xml    --cov-report=html    --junit-xml=test-results.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest    --verbose    --cov=app    --cov-report=term-missing    --cov-report=xml    --cov-report=html    --junit-xml=test-results.xml",
+   "library": null,
+   "app_test": "test target: `pytest    --verbose    --cov=app    --cov-report=term-missing    --cov-report=xml    --cov-report=html    --junit-xml=test-results.xml` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Run\\ Tests / Test\\ Python\\ 3\\.12",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "cloudflare",
+   "name": "Cloudflare Workers (Vitest)",
+   "postgres": "https://raw.githubusercontent.com/CyberX-Red-Team/cyberx-event-mgmt/e1e8a161017d04dd4471935a09d967557a9a1eb1/.github/workflows/test.yml#L29 services.postgres.image postgres:15-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CyberX-Red-Team/cyberx-event-mgmt/e1e8a161017d04dd4471935a09d967557a9a1eb1/.github/workflows/test.yml#L195 step: npx vitest run --reporter=default --reporter=junit --outputFile.junit=vitest-results.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --reporter=default --reporter=junit --outputFile.junit=vitest-results.xml",
+   "library": null,
+   "app_test": "test target: `npx vitest run --reporter=default --reporter=junit --outputFile.junit=vitest-results.xml` in cloudflare",
+   "step_env": {
+    "TEST_PG_URL": "postgres://cyberx:testpassword@localhost:5432/cyberx_workers_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://cyberx:testpassword@localhost:5432/cyberx_workers_test",
+    "SECRET_KEY": "test-secret-key-for-ci-cd-testing-only",
+    "TEST_PG_URL": "postgres://cyberx:testpassword@localhost:5432/cyberx_workers_test"
+   },
+   "regex": "Run\\ Tests / Cloudflare\\ Workers\\ \\(Vitest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-integration",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/CyberX-Red-Team/cyberx-event-mgmt/e1e8a161017d04dd4471935a09d967557a9a1eb1/.github/workflows/test.yml#L29 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CyberX-Red-Team/cyberx-event-mgmt/e1e8a161017d04dd4471935a09d967557a9a1eb1/.github/workflows/test.yml#L289 step: pytest tests/integration/ -v --junit-xml=integration-results.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/CyberX-Red-Team/cyberx-event-mgmt/e1e8a161017d04dd4471935a09d967557a9a1eb1/.github/workflows/test.yml#L283 step `Start application`: uvicorn app.main:app --host 0.0.0.0 --port 8000 &",
+   "cmd": "pytest tests/integration/ -v --junit-xml=integration-results.xml",
+   "library": null,
+   "app_test": "test target: `pytest tests/integration/ -v --junit-xml=integration-results.xml` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Run\\ Tests / Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "deploy-cloudflare-staging.yml",
+   ".github/workflows/test.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CyberX-Red-Team/cyberx-event-mgmt/e1e8a161017d04dd4471935a09d967557a9a1eb1/.github/workflows/test.yml",
+  "",
+  ""
+ ]
+}

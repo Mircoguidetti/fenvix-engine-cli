@@ -1,0 +1,159 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "check",
+ "test_job_names": [
+  "check / integration\\ .+?/2",
+  "check / postgres",
+  "check / postgres\\-full",
+  "check / record"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration ${{ matrix.shard }}/2",
+   "postgres": "https://raw.githubusercontent.com/PrototeamHQ/protobase/5796756271f45544b058f3ea6b177bc844f33fa0/.github/workflows/ci.yml#L21 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PrototeamHQ/protobase/5796756271f45544b058f3ea6b177bc844f33fa0/.github/workflows/ci.yml#L183 step: node --run test:smoke",
+     "https://raw.githubusercontent.com/PrototeamHQ/protobase/5796756271f45544b058f3ea6b177bc844f33fa0/package.json#L18 node --run test:smoke: vitest run --project integration tests/smoke"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --run test:smoke",
+   "library": null,
+   "app_test": "test target: `node --run test:smoke` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_ADDRESS": "${{ runner.environment == 'github-hosted' && 'postgres:5432' || format('localhost:{0}', job.services.postgres.ports['5432']) }}",
+    "BEFORE": "${{ github.event.before }}"
+   },
+   "regex": "check / integration\\ .+?/2",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PrototeamHQ/protobase/5796756271f45544b058f3ea6b177bc844f33fa0/.github/workflows/ci.yml#L21 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PrototeamHQ/protobase/5796756271f45544b058f3ea6b177bc844f33fa0/.github/workflows/ci.yml#L270 step: bun run test:postgres",
+     "https://raw.githubusercontent.com/PrototeamHQ/protobase/5796756271f45544b058f3ea6b177bc844f33fa0/package.json#L20 test:postgres: vitest run --project postgres"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:postgres",
+   "library": null,
+   "app_test": "test target: `bun run test:postgres` in .",
+   "step_env": {},
+   "env": {
+    "BEFORE": "${{ github.event.before }}",
+    "POSTGRES_FULL": "false",
+    "RECORDINGS": "${{ steps.recordings.outputs.recordings }}",
+    "POSTGRES_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "POSTGRES_ID": "${{ job.services.postgres.id }}",
+    "NETWORK": "${{ job.services.postgres.network }}",
+    "PGBOUNCER": "pgbouncer-${{ github.run_id }}-${{ github.run_attempt }}"
+   },
+   "regex": "check / postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres-full",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PrototeamHQ/protobase/5796756271f45544b058f3ea6b177bc844f33fa0/.github/workflows/ci.yml#L21 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PrototeamHQ/protobase/5796756271f45544b058f3ea6b177bc844f33fa0/.github/workflows/ci.yml#L270 step: bun run test:postgres",
+     "https://raw.githubusercontent.com/PrototeamHQ/protobase/5796756271f45544b058f3ea6b177bc844f33fa0/package.json#L20 test:postgres: vitest run --project postgres"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:postgres",
+   "library": null,
+   "app_test": "test target: `bun run test:postgres` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_FULL": "true",
+    "POSTGRES_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "POSTGRES_ID": "${{ job.services.postgres.id }}",
+    "NETWORK": "${{ job.services.postgres.network }}",
+    "PGBOUNCER": "pgbouncer-${{ github.run_id }}-${{ github.run_attempt }}"
+   },
+   "regex": "check / postgres\\-full",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "record",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PrototeamHQ/protobase/5796756271f45544b058f3ea6b177bc844f33fa0/.github/workflows/ci.yml#L21 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PrototeamHQ/protobase/5796756271f45544b058f3ea6b177bc844f33fa0/.github/workflows/ci.yml#L459 step: bun run test:record",
+     "https://raw.githubusercontent.com/PrototeamHQ/protobase/5796756271f45544b058f3ea6b177bc844f33fa0/package.json#L16 test:record: bun run test:db snapshots && SQL_SNAPSHOT=record vitest run --project 'snapshot*'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:record",
+   "library": null,
+   "app_test": "test target: `bun run test:record` in .",
+   "step_env": {},
+   "env": {
+    "BEFORE": "${{ github.event.before }}",
+    "POSTGRES_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "SUPABASE_POSTGRES": "supabase-postgres-${{ github.run_id }}-${{ github.run_attempt }}"
+   },
+   "regex": "check / record",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/PrototeamHQ/protobase/5796756271f45544b058f3ea6b177bc844f33fa0/package.json#L18",
+  "",
+  ""
+ ]
+}

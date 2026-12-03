@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-configuration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-configuration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/BalootX/balootx-platform/0c91379eb95dc5a8f0119a18ed50e4e3d88a18de/.github/workflows/ci.yml#L172 services.postgres.image postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BalootX/balootx-platform/0c91379eb95dc5a8f0119a18ed50e4e3d88a18de/.github/workflows/ci.yml#L203 step: python -m pytest -q -s \"$suite\" --deselect \"$sqlite_startup\" &"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/BalootX/balootx-platform/0c91379eb95dc5a8f0119a18ed50e4e3d88a18de/.github/workflows/ci.yml#L203 step `Verify migration, store behavior and previous-release compatibility`: python -m pytest -q -s \"$suite\" --deselect \"$sqlite_startup\" &",
+   "cmd": "python -m pytest -q -s \"$suite\" --deselect \"$sqlite_startup\" &",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q -s \"$suite\" --deselect \"$sqlite_startup\" &` in .",
+   "step_env": {
+    "BALOOT_TEST_POSTGRES_URL": "postgresql://baloot_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/baloot_test",
+    "BALOOT_POSTGRES_SHARD_RECEIPT": "${{ runner.temp }}/postgres-shard-isolation.json",
+    "PREVIOUS_RELEASE": "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}"
+   },
+   "env": {
+    "BALOOT_TEST_POSTGRES_URL": "postgresql://baloot_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/baloot_test",
+    "BALOOT_POSTGRES_SHARD_RECEIPT": "${{ runner.temp }}/postgres-shard-isolation.json",
+    "PREVIOUS_RELEASE": "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}"
+   },
+   "regex": "postgres\\-configuration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/BalootX/balootx-platform/0c91379eb95dc5a8f0119a18ed50e4e3d88a18de/.github/workflows/ci.yml#L203",
+  "https://raw.githubusercontent.com/BalootX/balootx-platform/0c91379eb95dc5a8f0119a18ed50e4e3d88a18de/pyproject.toml",
+  "config without -n"
+ ]
+}

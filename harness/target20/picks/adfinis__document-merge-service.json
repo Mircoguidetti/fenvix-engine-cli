@@ -1,0 +1,61 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Compatibility\\ tests \\(3\\.12, sqlite\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "compatibility-tests",
+   "name": "Compatibility tests",
+   "postgres": "https://raw.githubusercontent.com/adfinis/document-merge-service/94af7b2de92b8f174bf70ca936fae63fcee77be1/.github/workflows/tests.yml#L81 services.postgres.image postgres:alpine@sha256:54451ecb8ab38c24c3ec123f2fd501303a3a1856a5c66e98cecf2460d5e1e9d7",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adfinis/document-merge-service/94af7b2de92b8f174bf70ca936fae63fcee77be1/.github/workflows/tests.yml#L129 step: poetry run pytest --no-cov-on-fail --cov --create-db -vv"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest --no-cov-on-fail --cov --create-db -vv",
+   "library": null,
+   "app_test": "test target: `poetry run pytest --no-cov-on-fail --cov --create-db -vv` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Compatibility\\ tests \\(3\\.12, sqlite\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "version": "3.12",
+     "database": "sqlite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/adfinis/document-merge-service/94af7b2de92b8f174bf70ca936fae63fcee77be1/.github/workflows/tests.yml#L129",
+  "https://raw.githubusercontent.com/adfinis/document-merge-service/94af7b2de92b8f174bf70ca936fae63fcee77be1/pyproject.toml",
+  "config without -n"
+ ]
+}

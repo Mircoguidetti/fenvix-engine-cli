@@ -1,0 +1,55 @@
+{
+ "repo": "BhojanGo/BhojanGo",
+ "jobs": [
+  {
+   "job_id": "e2e-g1",
+   "name": "G1 end to end",
+   "file": ".github/workflows/backend-checks.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/BhojanGo/BhojanGo/e553fb997d2d41ec61997f4cf13df1d1e7e05fd2/.github/workflows/backend-checks.yml",
+   "regex": "Backend\\ checks / G1\\ end\\ to\\ end( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "playwright",
+   "name": "Playwright web + admin",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/BhojanGo/BhojanGo/e553fb997d2d41ec61997f4cf13df1d1e7e05fd2/.github/workflows/e2e.yml",
+   "regex": "Playwright\\ web\\ \\+\\ admin( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "stripe-e2e",
+   "name": "Payments e2e (Stripe test mode)",
+   "file": ".github/workflows/pr-checks.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/BhojanGo/BhojanGo/e553fb997d2d41ec61997f4cf13df1d1e7e05fd2/.github/workflows/pr-checks.yml",
+   "regex": "Payments\\ e2e\\ \\(Stripe\\ test\\ mode\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "backup-job",
+   "name": "Hourly backup job end to end (local S3, no QA)",
+   "file": ".github/workflows/restore-drill.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/BhojanGo/BhojanGo/e553fb997d2d41ec61997f4cf13df1d1e7e05fd2/.github/workflows/restore-drill.yml",
+   "regex": "Hourly\\ backup\\ job\\ end\\ to\\ end\\ \\(local\\ S3,\\ no\\ QA\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

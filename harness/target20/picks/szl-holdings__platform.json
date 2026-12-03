@@ -1,0 +1,62 @@
+{
+ "workflow_file": "db-rebuild.yml",
+ "workflow_path": ".github/workflows/db-rebuild.yml",
+ "test_workflow_file": ".github/workflows/db-rebuild.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Clean\\-database\\ rebuild\\ \\(PostgreSQL\\ 18\\ \\+\\ pgvector\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "rebuild",
+   "name": "Clean-database rebuild (PostgreSQL 18 + pgvector)",
+   "postgres": "https://raw.githubusercontent.com/szl-holdings/platform/ed29bd93949875e9086f3fa48ead81ed104654a7/.github/workflows/db-rebuild.yml#L39 services.postgres.image pgvector/pgvector:0.8.1-pg18-trixie@sha256:2fd905ba95f99a51be207d0ff0b8d5b8538cbce7e9083b3ccfa65b93bb28b938",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/szl-holdings/platform/ed29bd93949875e9086f3fa48ead81ed104654a7/.github/workflows/db-rebuild.yml#L73 step: node --test scripts/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/*.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/*.test.mjs` in lib/db",
+   "step_env": {
+    "SZL_DB_TEST_ADMIN_URL": "postgresql://postgres:throwaway-ci-only@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "SZL_DB_TEST_ADMIN_URL": "postgresql://postgres:throwaway-ci-only@127.0.0.1:5432/postgres"
+   },
+   "regex": "Clean\\-database\\ rebuild\\ \\(PostgreSQL\\ 18\\ \\+\\ pgvector\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/szl-holdings/platform/ed29bd93949875e9086f3fa48ead81ed104654a7/.github/workflows/db-rebuild.yml#L73",
+  "",
+  ""
+ ]
+}

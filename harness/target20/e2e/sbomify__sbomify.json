@@ -1,0 +1,18 @@
+{
+ "repo": "sbomify/sbomify",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Tests (${{ matrix.group }}/6)",
+   "file": ".github/workflows/ci-cd.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/sbomify/sbomify/553af8aaec991085cfea642a2961b19639067430/.github/workflows/ci-cd.yml",
+   "regex": "E2E\\ Tests\\ \\(.*?/6\\)( \\(.*\\))?",
+   "matrix_jobs": 6
+  }
+ ],
+ "other_workflows": []
+}

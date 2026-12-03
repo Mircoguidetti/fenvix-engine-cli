@@ -1,0 +1,89 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/devstitch/healthcare-secure-saas-reference/1101d06afb9444e8b92076f05e4ce0e23e6cac3a/.github/workflows/ci.yml#L59 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/devstitch/healthcare-secure-saas-reference/1101d06afb9444e8b92076f05e4ce0e23e6cac3a/.github/workflows/ci.yml#L166 step: npm test",
+     "https://raw.githubusercontent.com/devstitch/healthcare-secure-saas-reference/1101d06afb9444e8b92076f05e4ce0e23e6cac3a/package.json#L15 test: vitest run --project unit --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "APP_ORIGIN": "http://localhost:3000",
+    "PORT": "3000",
+    "LOG_LEVEL": "info",
+    "POSTGRES_PASSWORD": "ci-postgres-password",
+    "SF_APP_PASSWORD": "ci-app-password",
+    "SF_MIGRATOR_PASSWORD": "ci-migrator-password",
+    "DATABASE_URL": "postgresql://sf_app:ci-app-password@127.0.0.1:5433/secureflow_test",
+    "DATABASE_MIGRATOR_URL": "postgresql://sf_migrator:ci-migrator-password@127.0.0.1:5433/secureflow_test",
+    "FIELD_ENCRYPTION_KEYRING": "{\"v1\":\"BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=\"}",
+    "FIELD_ENCRYPTION_KEY_VERSION": "v1",
+    "MFA_ISSUER": "SecureFlow-CI",
+    "MFA_SECRET_KEY_VERSION": "v1",
+    "STAFF_IDLE_TIMEOUT_MIN": "15",
+    "PATIENT_IDLE_TIMEOUT_MIN": "30",
+    "AUDIT_SEARCH_HMAC_KEY": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+    "RETENTION_POLICY_PATH": "config/retention-policy.json",
+    "VENDOR_AI_ENABLED": "false",
+    "VENDOR_AI_ADAPTER": "mock",
+    "VENDOR_AI_BASE_URL": "",
+    "VENDOR_AI_API_KEY": "",
+    "VENDOR_AI_BAA_REFERENCE": "",
+    "S3_ENDPOINT": "http://127.0.0.1:9002",
+    "S3_BUCKET": "secureflow-documents-test",
+    "S3_ACCESS_KEY_ID": "ci-access-key-id",
+    "S3_SECRET_ACCESS_KEY": "ci-secret-access-key-min16",
+    "COOKIE_SECURE": "true",
+    "TRUST_PROXY": "false",
+    "STANDALONE_OUTPUT": "1",
+    "SEED_PASSWORD": "${{ env.SEED_PASSWORD }}",
+    "PLAYWRIGHT_BASE_URL": "http://localhost:3000"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/devstitch/healthcare-secure-saas-reference/1101d06afb9444e8b92076f05e4ce0e23e6cac3a/vitest.config.ts#L16",
+  "https://raw.githubusercontent.com/devstitch/healthcare-secure-saas-reference/1101d06afb9444e8b92076f05e4ce0e23e6cac3a/vitest.config.ts#L16",
+  ""
+ ]
+}

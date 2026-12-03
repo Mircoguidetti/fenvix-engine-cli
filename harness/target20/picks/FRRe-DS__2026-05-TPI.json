@@ -1,0 +1,60 @@
+{
+ "workflow_file": "m6-viajes.yml",
+ "workflow_path": ".github/workflows/m6-viajes.yml",
+ "test_workflow_file": ".github/workflows/m6-viajes.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tipos,\\ tests\\ y\\ contratos"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verificar",
+   "name": "Tipos, tests y contratos",
+   "postgres": "https://raw.githubusercontent.com/FRRe-DS/2026-05-TPI/a79a5e14b4be53d9e25bafe4a3be0cb3e3424709/.github/workflows/m6-viajes.yml#L41 services.postgres.image postgres:16.15-alpine3.24",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FRRe-DS/2026-05-TPI/a79a5e14b4be53d9e25bafe4a3be0cb3e3424709/.github/workflows/m6-viajes.yml#L101 step: npm exec -- jest --json --outputFile=reports/unitarios.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm exec -- jest --json --outputFile=reports/unitarios.json",
+   "library": null,
+   "app_test": "test target: `npm exec -- jest --json --outputFile=reports/unitarios.json` in .",
+   "step_env": {},
+   "env": {
+    "TEST_BASE_DATOS_URL": "postgres://m6:m6@localhost:5432/m6_viajes_test",
+    "TEST_RABBITMQ_URL": "amqp://m6:m6@localhost:5672",
+    "TEST_REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "Tipos,\\ tests\\ y\\ contratos",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/FRRe-DS/2026-05-TPI/a79a5e14b4be53d9e25bafe4a3be0cb3e3424709/.github/workflows/m6-viajes.yml#L101",
+  "https://raw.githubusercontent.com/FRRe-DS/2026-05-TPI/a79a5e14b4be53d9e25bafe4a3be0cb3e3424709/m6-viajes/package.json",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(ruff\\ \\+\\ pytest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (ruff + pytest)",
+   "postgres": "https://raw.githubusercontent.com/LoonSecIO/LoonInspect/bee4ec0965d90264aa8092302dde41c38d93baa8/.github/workflows/ci.yml#L97 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LoonSecIO/LoonInspect/bee4ec0965d90264aa8092302dde41c38d93baa8/.github/workflows/ci.yml#L150 step: uv run --frozen pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run --frozen pytest -q` in backend",
+   "step_env": {},
+   "env": {
+    "RUN_DB_TESTS": "1",
+    "DATABASE_URL": "postgresql+asyncpg://looninspect_app:looninspect_app@localhost:5432/looninspect_test",
+    "ADMIN_DATABASE_URL": "postgresql+asyncpg://looninspect:looninspect@localhost:5432/looninspect"
+   },
+   "regex": "Backend\\ \\(ruff\\ \\+\\ pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/LoonSecIO/LoonInspect/bee4ec0965d90264aa8092302dde41c38d93baa8/.github/workflows/ci.yml#L150",
+  "https://raw.githubusercontent.com/LoonSecIO/LoonInspect/bee4ec0965d90264aa8092302dde41c38d93baa8/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

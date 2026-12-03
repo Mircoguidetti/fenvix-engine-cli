@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api\\-integracao"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-integracao",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-2-ti5-6904100-ajuda-ai/6dfa3047186a4fe77a9c10f61eefbbed68b9950f/.github/workflows/ci.yml#L81 services.postgres.image postgis/postgis:16-3.5",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-2-ti5-6904100-ajuda-ai/6dfa3047186a4fe77a9c10f61eefbbed68b9950f/.github/workflows/ci.yml#L114 step: npx vitest run test/resgates-xp.integration.spec.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run test/resgates-xp.integration.spec.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run test/resgates-xp.integration.spec.ts` in code/back/api",
+   "step_env": {},
+   "env": {
+    "MAPA_TEST_DB_URL": "postgres://ajudaai:ajudaai@localhost:5432/ajudaai",
+    "F35_TEST_DB_URL": "postgres://ajudaai:ajudaai@localhost:5432/ajudaai",
+    "MATCHING_TEST_DB_URL": "postgres://ajudaai:ajudaai@localhost:5432/ajudaai",
+    "MATCHING_TEST_DB_ISOLATED": "true",
+    "CHAT_TEST_RABBITMQ_URL": "amqp://ajudaai:ajudaai-ci@localhost:5672"
+   },
+   "regex": "api\\-integracao",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-2-ti5-6904100-ajuda-ai/6dfa3047186a4fe77a9c10f61eefbbed68b9950f/.github/workflows/ci.yml#L114",
+  "https://raw.githubusercontent.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-2-ti5-6904100-ajuda-ai/6dfa3047186a4fe77a9c10f61eefbbed68b9950f/code/back/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

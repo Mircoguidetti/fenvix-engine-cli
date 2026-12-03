@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Itqan-community/quran-apps-directory/2e93dc214752a4746f7a35e3429e7d165e244201/.github/workflows/ci.yml#L12 services.db.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Itqan-community/quran-apps-directory/2e93dc214752a4746f7a35e3429e7d165e244201/.github/workflows/ci.yml#L40 step: npm test",
+     "https://raw.githubusercontent.com/Itqan-community/quran-apps-directory/2e93dc214752a4746f7a35e3429e7d165e244201/package.json#L20 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5433/qad_test",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5433/qad_test",
+    "AUTH_SECRET": "ci-secret"
+   },
+   "regex": "lint\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Itqan-community/quran-apps-directory/2e93dc214752a4746f7a35e3429e7d165e244201/vitest.config.ts#L9",
+  "https://raw.githubusercontent.com/Itqan-community/quran-apps-directory/2e93dc214752a4746f7a35e3429e7d165e244201/vitest.config.ts#L9",
+  ""
+ ]
+}

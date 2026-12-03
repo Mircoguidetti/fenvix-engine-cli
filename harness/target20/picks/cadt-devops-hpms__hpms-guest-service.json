@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ type\\-check\\ \\&\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Lint, type-check & test",
+   "postgres": "https://raw.githubusercontent.com/cadt-devops-hpms/hpms-guest-service/87bfb5aa5e85f20836d6f22b42221f98cc54f6fd/.github/workflows/ci.yml#L23 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cadt-devops-hpms/hpms-guest-service/87bfb5aa5e85f20836d6f22b42221f98cc54f6fd/.github/workflows/ci.yml#L59 step: npm test",
+     "https://raw.githubusercontent.com/cadt-devops-hpms/hpms-guest-service/87bfb5aa5e85f20836d6f22b42221f98cc54f6fd/package.json#L15 test: jest test/unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://guest_user:ci-password@localhost:5432/guest_db_test",
+    "SERVICE_NAME": "guest-service",
+    "DOCS_PREFIX": "guests"
+   },
+   "regex": "Lint,\\ type\\-check\\ \\&\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/cadt-devops-hpms/hpms-guest-service/87bfb5aa5e85f20836d6f22b42221f98cc54f6fd/package.json#L15",
+  "https://raw.githubusercontent.com/cadt-devops-hpms/hpms-guest-service/87bfb5aa5e85f20836d6f22b42221f98cc54f6fd/package.json",
+  "config without a serial key"
+ ]
+}

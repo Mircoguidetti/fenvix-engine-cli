@@ -1,0 +1,61 @@
+{
+ "workflow_file": "checks.yml",
+ "workflow_path": ".github/workflows/checks.yml",
+ "test_workflow_file": ".github/workflows/checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "release/*",
+    "hotfix/*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OZ-Coding-School/AI_Healthcare_Final_Guide_template/2c76f4e1b32328024bc602cf5fd34e3f509bb7ae/.github/workflows/checks.yml#L135 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OZ-Coding-School/AI_Healthcare_Final_Guide_template/2c76f4e1b32328024bc602cf5fd34e3f509bb7ae/.github/workflows/checks.yml#L172 step: uv run coverage run -m pytest tests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run coverage run -m pytest tests",
+   "library": null,
+   "app_test": "test target: `uv run coverage run -m pytest tests` in apps/backend",
+   "step_env": {},
+   "env": {},
+   "regex": "backend\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/OZ-Coding-School/AI_Healthcare_Final_Guide_template/2c76f4e1b32328024bc602cf5fd34e3f509bb7ae/.github/workflows/checks.yml#L172",
+  "https://raw.githubusercontent.com/OZ-Coding-School/AI_Healthcare_Final_Guide_template/2c76f4e1b32328024bc602cf5fd34e3f509bb7ae/apps/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

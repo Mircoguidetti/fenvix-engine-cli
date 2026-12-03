@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Registry\\ overlap\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "registry-integration",
+   "name": "Registry overlap integration",
+   "postgres": "https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/ea11253f4574d8a46be6ad16d0763d357cb337c3/.github/workflows/ci.yml#L78 services.registry-db.image pgvector/pgvector:0.8.2-pg16@sha256:00ba258a66dac104fd5171074a0084462a64a1369d8513f3d0a634e2f24d15bc",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/ea11253f4574d8a46be6ad16d0763d357cb337c3/.github/workflows/ci.yml#L106 step: uv run --no-sync pytest -q -m integration tests/registry_overlap"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest -q -m integration tests/registry_overlap",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest -q -m integration tests/registry_overlap` in .",
+   "step_env": {
+    "SKILL_EVAL_TEST_REGISTRY_DSN": "postgresql://postgres@127.0.0.1:${{ job.services.registry-db.ports[5432] }}/registry_overlap"
+   },
+   "env": {
+    "SKILL_EVAL_TEST_REGISTRY_DSN": "postgresql://postgres@127.0.0.1:${{ job.services.registry-db.ports[5432] }}/registry_overlap"
+   },
+   "regex": "Registry\\ overlap\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/ea11253f4574d8a46be6ad16d0763d357cb337c3/.github/workflows/ci.yml#L106",
+  "https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/ea11253f4574d8a46be6ad16d0763d357cb337c3/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "nottoad/dopusk",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "E2E smoke scenarios",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nottoad/dopusk/d0e478a962c88a7d836d5a00dc75d548e47c2ce80191402c3ee5dad86be8a19d/.github/workflows/ci.yml",
+   "regex": "E2E\\ smoke\\ scenarios( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

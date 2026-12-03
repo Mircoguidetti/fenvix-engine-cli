@@ -1,0 +1,86 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Type\\ Check\\ \\&\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release/2026-11",
+    "release/0.2.2"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-check",
+   "name": "Backend Type Check & Test",
+   "postgres": "https://raw.githubusercontent.com/BulletproofSoftwareAI/bulletproof-codehardener/182c86b6d2f3b64acb0424520f8f9b1faf1930b9/.github/workflows/ci.yml#L42 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BulletproofSoftwareAI/bulletproof-codehardener/182c86b6d2f3b64acb0424520f8f9b1faf1930b9/.github/workflows/ci.yml#L91 step: npx vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run",
+   "library": null,
+   "app_test": "test target: `npx vitest run` in backend",
+   "step_env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "codehardener",
+    "DB_USER": "codehardener",
+    "DB_PASSWORD": "test",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "JWT_SECRET": "ci-test-secret",
+    "INTERNAL_API_KEY": "ci-test-key",
+    "N8N_API_KEY": "ci-test-n8n",
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "codehardener",
+    "DB_USER": "codehardener",
+    "DB_PASSWORD": "test",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "JWT_SECRET": "ci-test-secret",
+    "INTERNAL_API_KEY": "ci-test-key",
+    "N8N_API_KEY": "ci-test-n8n",
+    "NODE_ENV": "test",
+    "ACCEPTANCE_FIXTURE_OPTIONAL": "1",
+    "INTEGRATION_DB_REQUIRED": "1"
+   },
+   "regex": "Backend\\ Type\\ Check\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/BulletproofSoftwareAI/bulletproof-codehardener/182c86b6d2f3b64acb0424520f8f9b1faf1930b9/.github/workflows/ci.yml#L91",
+  "https://raw.githubusercontent.com/BulletproofSoftwareAI/bulletproof-codehardener/182c86b6d2f3b64acb0424520f8f9b1faf1930b9/backend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "static",
+  "unit \\(.+?\\)",
+  "native\\-mail"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "static",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dream-num/open-workspace/c406615afe139d6e71a093d14d32e2204564108f/.github/workflows/ci.yml#L141 services.postgres.image ${{ needs.changes.outputs.full == 'true' && 'postgres:15' || '' }}",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dream-num/open-workspace/c406615afe139d6e71a093d14d32e2204564108f/.github/workflows/ci.yml#L158 step: node --test .github/scripts/verified-pr-tree.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test .github/scripts/verified-pr-tree.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test .github/scripts/verified-pr-tree.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "WORKSPACE_TEST_DATABASE_URL": "postgres://workspace:workspace@127.0.0.1:5432/postgres"
+   },
+   "regex": "static",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "unit",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dream-num/open-workspace/c406615afe139d6e71a093d14d32e2204564108f/.github/workflows/ci.yml#L141 services.postgres.image postgres:15",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dream-num/open-workspace/c406615afe139d6e71a093d14d32e2204564108f/.github/workflows/ci.yml#L253 step: node --experimental-strip-types --test --test-concurrency=${{ steps.machine.outputs.workers }} --test-shard=${{ matrix.shard }}/${{ strategy.job-total }} \"platf"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --experimental-strip-types --test --test-concurrency=${{ steps.machine.outputs.workers }} --test-shard=${{ matrix.shard }}/${{ strategy.job-total }} \"platform/**/*.test.ts\" \"modules/**/*.test.ts\" \"protocols/**/*.test.ts\" \"connectors/**/*.test.ts\" \"apps/**/*.test.ts\" \"scripts/*.test.mjs\"",
+   "library": null,
+   "app_test": "test target: `node --experimental-strip-types --test --test-concurrency=${{ steps.machine.outputs.workers }} --test-shard=${{ matrix.shard }}/${{ strategy.job-total }} \"platf` in .",
+   "step_env": {
+    "NODE_COMPILE_CACHE": "${{ runner.temp }}/unit-node-compile-cache",
+    "WORKSPACE_TEST_DATABASE_URL": "postgres://workspace:workspace@127.0.0.1:5432/postgres",
+    "WORKSPACE_TEST_S3_ENDPOINT": "http://127.0.0.1:8333",
+    "WORKSPACE_TEST_S3_BUCKET": "workspace-contract",
+    "WORKSPACE_TEST_S3_ACCESS_KEY_ID": "workspace",
+    "WORKSPACE_TEST_S3_SECRET_ACCESS_KEY": "workspace-test-only",
+    "WORKSPACE_TEST_REDIS_URL": "redis://127.0.0.1:6379"
+   },
+   "env": {
+    "POSTGRES": "${{ job.services.postgres.id }}",
+    "FILE_LIMIT": "${{ runner.environment == 'self-hosted' && 4 || 12 }}",
+    "NODE_COMPILE_CACHE": "${{ runner.temp }}/unit-node-compile-cache",
+    "WORKSPACE_TEST_DATABASE_URL": "postgres://workspace:workspace@127.0.0.1:5432/postgres",
+    "WORKSPACE_TEST_S3_ENDPOINT": "http://127.0.0.1:8333",
+    "WORKSPACE_TEST_S3_BUCKET": "workspace-contract",
+    "WORKSPACE_TEST_S3_ACCESS_KEY_ID": "workspace",
+    "WORKSPACE_TEST_S3_SECRET_ACCESS_KEY": "workspace-test-only",
+    "WORKSPACE_TEST_REDIS_URL": "redis://127.0.0.1:6379"
+   },
+   "regex": "unit \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "native-mail",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dream-num/open-workspace/c406615afe139d6e71a093d14d32e2204564108f/.github/workflows/ci.yml#L141 services.postgres.image postgres:15",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dream-num/open-workspace/c406615afe139d6e71a093d14d32e2204564108f/.github/workflows/ci.yml#L330 step: node --test --test-reporter=tap --test-concurrency=1 apps/server/mail.test.ts services/mail-import/*.test.ts tests/support/mail-vacation-native.ts | tee \"$RUNNE"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test --test-reporter=tap --test-concurrency=1 apps/server/mail.test.ts services/mail-import/*.test.ts tests/support/mail-vacation-native.ts | tee \"$RUNNER_TEMP/native-mail.tap\"",
+   "library": null,
+   "app_test": "test target: `node --test --test-reporter=tap --test-concurrency=1 apps/server/mail.test.ts services/mail-import/*.test.ts tests/support/mail-vacation-native.ts | tee \"$RUNNE` in .",
+   "step_env": {
+    "WORKSPACE_TEST_DATABASE_URL": "postgres://workspace:workspace@127.0.0.1:5432/postgres",
+    "WORKSPACE_TEST_STALWART": "1",
+    "WORKSPACE_TEST_STALWART_ARCHIVE": "${{ steps.mail_archives.outputs.stalwart }}",
+    "WORKSPACE_TEST_VANDELAY_ARCHIVE": "${{ steps.mail_archives.outputs.vandelay }}"
+   },
+   "env": {
+    "NEED_VANDELAY": "${{ needs.changes.outputs.native_mail }}",
+    "WORKSPACE_TEST_DATABASE_URL": "postgres://workspace:workspace@127.0.0.1:5432/postgres",
+    "WORKSPACE_TEST_STALWART": "1",
+    "WORKSPACE_TEST_STALWART_ARCHIVE": "${{ steps.mail_archives.outputs.stalwart }}",
+    "WORKSPACE_TEST_VANDELAY_ARCHIVE": "${{ steps.mail_archives.outputs.vandelay }}",
+    "POSTGRES": "${{ job.services.postgres.id }}"
+   },
+   "regex": "native\\-mail",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "knowledge-reference.yml",
+   ".github/workflows/knowledge-reference.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/dream-num/open-workspace/c406615afe139d6e71a093d14d32e2204564108f/.github/workflows/ci.yml#L158",
+  "",
+  ""
+ ]
+}

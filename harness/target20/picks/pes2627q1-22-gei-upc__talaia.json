@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "${{ matrix.check }}",
+   "postgres": "https://raw.githubusercontent.com/pes2627q1-22-gei-upc/talaia/5be435c5e105cc7d44663b460d9cd478393bfe4d/.github/workflows/ci.yml#L76 step: docker run -d --name talaia-ci-db -e POSTGRES_PASSWORD=prova -p 127.0.0.1:54329:5432 postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pes2627q1-22-gei-upc/talaia/5be435c5e105cc7d44663b460d9cd478393bfe4d/.github/workflows/ci.yml#L65 step: npm run test --workspace apps/mobile -- --ci --coverage --runInBand",
+     "https://raw.githubusercontent.com/pes2627q1-22-gei-upc/talaia/5be435c5e105cc7d44663b460d9cd478393bfe4d/apps/mobile/package.json#L70 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test --workspace apps/mobile -- --ci --coverage --runInBand",
+   "library": null,
+   "app_test": "test target: `npm run test --workspace apps/mobile -- --ci --coverage --runInBand` in .",
+   "step_env": {},
+   "env": {
+    "TG198_TEST_DATABASE_URL": "postgresql://postgres:prova@127.0.0.1:54329/postgres",
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}",
+    "SONAR_PROJECT_KEY": "${{ vars.SONAR_PROJECT_KEY }}",
+    "SONAR_ORGANIZATION": "${{ vars.SONAR_ORGANIZATION }}"
+   },
+   "regex": "lint",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "check": "lint"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/pes2627q1-22-gei-upc/talaia/5be435c5e105cc7d44663b460d9cd478393bfe4d/apps/mobile/package.json#L70",
+  "",
+  ""
+ ]
+}

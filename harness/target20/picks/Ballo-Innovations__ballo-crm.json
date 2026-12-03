@@ -1,0 +1,52 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Ballo-Innovations/ballo-crm/2ddf96659f3e5f0abb4e05182bbdf42306843cc2/.github/workflows/ci.yml#L22 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ballo-Innovations/ballo-crm/2ddf96659f3e5f0abb4e05182bbdf42306843cc2/.github/workflows/ci.yml#L46 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/Ballo-Innovations/ballo-crm/2ddf96659f3e5f0abb4e05182bbdf42306843cc2/package.json#L14 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "checks / check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Ballo-Innovations/ballo-crm/2ddf96659f3e5f0abb4e05182bbdf42306843cc2/package.json#L14",
+  "https://raw.githubusercontent.com/Ballo-Innovations/ballo-crm/2ddf96659f3e5f0abb4e05182bbdf42306843cc2/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ tests\\ \\(.+?/.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-tests",
+   "name": "API tests (${{ matrix.shard }}/${{ strategy.job-total }})",
+   "postgres": "https://raw.githubusercontent.com/wondermoney/wondermoney/9542937ca21a978601bbe624e84eb366546c2300/.github/workflows/ci.yml#L551 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wondermoney/wondermoney/9542937ca21a978601bbe624e84eb366546c2300/.github/workflows/ci.yml#L669 step: pnpm exec vitest run --coverage --shard=\"$SHARD\" --reporter=dot --reporter=blob"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --coverage --shard=\"$SHARD\" --reporter=dot --reporter=blob",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --coverage --shard=\"$SHARD\" --reporter=dot --reporter=blob` in apps/api",
+   "step_env": {
+    "TEST_POSTGRES_URL": "postgres://postgres:ci@localhost:5432/wmdb",
+    "VITEST_COVERAGE_PARTIAL": "1",
+    "SHARD": "${{ matrix.shard }}/${{ strategy.job-total }}"
+   },
+   "env": {
+    "TEST_POSTGRES_URL": "postgres://postgres:ci@localhost:5432/wmdb",
+    "VITEST_COVERAGE_PARTIAL": "1",
+    "SHARD": "${{ matrix.shard }}/${{ strategy.job-total }}"
+   },
+   "regex": "API\\ tests\\ \\(.+?/.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/wondermoney/wondermoney/9542937ca21a978601bbe624e84eb366546c2300/.github/workflows/ci.yml#L669",
+  "",
+  ""
+ ]
+}

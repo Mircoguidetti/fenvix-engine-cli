@@ -1,0 +1,54 @@
+{
+ "repo": "candacelabs/omnigent-copilot-cli",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-ui",
+   "name": "E2E UI Tests (shard ${{ matrix.shard_id }}/${{ matrix.num_shards }})",
+   "file": ".github/workflows/e2e-ui.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/candacelabs/omnigent-copilot-cli/f0d242ed6bdc0bb4c44c4c1e3ed4830a3de6d296/.github/workflows/e2e-ui.yml",
+   "regex": "E2E\\ UI\\ Tests\\ \\(shard\\ .*?/.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "result",
+   "name": "E2E UI result",
+   "file": ".github/workflows/e2e-ui.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/candacelabs/omnigent-copilot-cli/f0d242ed6bdc0bb4c44c4c1e3ed4830a3de6d296/.github/workflows/e2e-ui.yml",
+   "regex": "E2E\\ UI\\ result( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "setup",
+   "name": "E2E coverage scope",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/candacelabs/omnigent-copilot-cli/f0d242ed6bdc0bb4c44c4c1e3ed4830a3de6d296/.github/workflows/e2e.yml",
+   "regex": "E2E\\ coverage\\ scope( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "harness-e2e",
+   "name": "E2E Harness (${{ matrix.harness }})",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/candacelabs/omnigent-copilot-cli/f0d242ed6bdc0bb4c44c4c1e3ed4830a3de6d296/.github/workflows/e2e.yml",
+   "regex": "E2E\\ Harness\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

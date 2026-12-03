@@ -1,0 +1,92 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "web\\ isolation\\ \\(real\\ PostgreSQL\\ 16\\)",
+  "contract\\-f\\ rls\\ \\(ubuntu\\-latest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web-isolation",
+   "name": "web isolation (real PostgreSQL 16)",
+   "postgres": "https://raw.githubusercontent.com/egawilldoit/ega-skills/d0bd785aba40b13d0576acb6d50810b02f206832/.github/workflows/ci.yml#L611 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/egawilldoit/ega-skills/d0bd785aba40b13d0576acb6d50810b02f206832/.github/workflows/ci.yml#L643 step: node --test tests/web/cross-workspace-isolation.rls.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/web/cross-workspace-isolation.rls.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/web/cross-workspace-isolation.rls.mjs` in .",
+   "step_env": {
+    "EGA_RLS_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "EGA_RLS_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "EGA_PGCRON_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "web\\ isolation\\ \\(real\\ PostgreSQL\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "rls",
+   "name": "contract-f rls (ubuntu-latest)",
+   "postgres": "https://raw.githubusercontent.com/egawilldoit/ega-skills/d0bd785aba40b13d0576acb6d50810b02f206832/.github/workflows/ci.yml#L611 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/egawilldoit/ega-skills/d0bd785aba40b13d0576acb6d50810b02f206832/.github/workflows/ci.yml#L722 step: node --test tests/rls/skill-preferences-migration-clean.rls.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/rls/skill-preferences-migration-clean.rls.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/rls/skill-preferences-migration-clean.rls.mjs` in .",
+   "step_env": {
+    "EGA_RLS_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "EGA_RLS_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "contract\\-f\\ rls\\ \\(ubuntu\\-latest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/egawilldoit/ega-skills/d0bd785aba40b13d0576acb6d50810b02f206832/.github/workflows/ci.yml#L643",
+  "",
+  ""
+ ]
+}

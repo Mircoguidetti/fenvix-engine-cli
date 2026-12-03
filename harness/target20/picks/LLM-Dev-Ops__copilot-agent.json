@@ -1,0 +1,62 @@
+{
+ "workflow_file": "compliance-service.yml",
+ "workflow_path": ".github/workflows/compliance-service.yml",
+ "test_workflow_file": ".github/workflows/compliance-service.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Compliance\\ Service\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "compliance-tests",
+   "name": "Compliance Service Tests",
+   "postgres": "https://raw.githubusercontent.com/LLM-Dev-Ops/copilot-agent/756402a87e39419efa90a2accfe34b46083af945/.github/workflows/compliance-service.yml#L29 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LLM-Dev-Ops/copilot-agent/756402a87e39419efa90a2accfe34b46083af945/.github/workflows/compliance-service.yml#L105 step: npx jest --ci --verbose"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx jest --ci --verbose",
+   "library": null,
+   "app_test": "test target: `npx jest --ci --verbose` in services/compliance",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "test_pass",
+    "TEST_DATABASE_URL": "postgres://test_user:test_pass@localhost:5432/llm_copilot_agent"
+   },
+   "regex": "Compliance\\ Service\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/LLM-Dev-Ops/copilot-agent/756402a87e39419efa90a2accfe34b46083af945/.github/workflows/compliance-service.yml#L105",
+  "https://raw.githubusercontent.com/LLM-Dev-Ops/copilot-agent/756402a87e39419efa90a2accfe34b46083af945/services/compliance/jest.config.js",
+  "config without a serial key"
+ ]
+}

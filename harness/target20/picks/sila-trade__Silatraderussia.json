@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "contracts"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "contracts",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sila-trade/Silatraderussia/63f140df025214dbb90f10f4f0c1646c7400201a/.github/workflows/ci.yml#L38 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sila-trade/Silatraderussia/63f140df025214dbb90f10f4f0c1646c7400201a/.github/workflows/ci.yml#L196 step: cd server && npm ci && npx vitest run test/anchor.test.ts test/chain.test.ts test/chain-records.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "cd server && npm ci && npx vitest run test/anchor.test.ts test/chain.test.ts test/chain-records.test.ts",
+   "library": null,
+   "app_test": "test target: `cd server && npm ci && npx vitest run test/anchor.test.ts test/chain.test.ts test/chain-records.test.ts` in .",
+   "step_env": {
+    "ANCHOR_TEST_RPC": "http://127.0.0.1:8545",
+    "TEST_DATABASE_URL": "postgresql://sila:sila@127.0.0.1:5432/sila_test"
+   },
+   "env": {
+    "ANCHOR_TEST_RPC": "http://127.0.0.1:8545",
+    "TEST_DATABASE_URL": "postgresql://sila:sila@127.0.0.1:5432/sila_test"
+   },
+   "regex": "contracts",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/sila-trade/Silatraderussia/63f140df025214dbb90f10f4f0c1646c7400201a/server/vitest.config.ts#L20",
+  "https://raw.githubusercontent.com/sila-trade/Silatraderussia/63f140df025214dbb90f10f4f0c1646c7400201a/server/vitest.config.ts#L20",
+  ""
+ ]
+}

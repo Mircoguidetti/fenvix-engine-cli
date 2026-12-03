@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/First-Helios/First-Helios/0cb18d708aa44b71aa4a93ee885973055a5dec53/.github/workflows/ci.yml#L73 services.postgres.image imresamu/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/First-Helios/First-Helios/0cb18d708aa44b71aa4a93ee885973055a5dec53/.github/workflows/ci.yml#L101 step: uv run pytest --cov=. --cov-report=term-missing --cov-fail-under=88"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --cov=. --cov-report=term-missing --cov-fail-under=88",
+   "library": null,
+   "app_test": "test target: `uv run pytest --cov=. --cov-report=term-missing --cov-fail-under=88` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://helios:helios@localhost:5432/helios_test",
+    "HELIOS_STRICT_DB_TESTS": "1"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://helios:helios@localhost:5432/helios_test",
+    "HELIOS_STRICT_DB_TESTS": "1"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/First-Helios/First-Helios/0cb18d708aa44b71aa4a93ee885973055a5dec53/.github/workflows/ci.yml#L101",
+  "https://raw.githubusercontent.com/First-Helios/First-Helios/0cb18d708aa44b71aa4a93ee885973055a5dec53/pyproject.toml",
+  "config without -n"
+ ]
+}

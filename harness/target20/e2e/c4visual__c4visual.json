@@ -1,0 +1,18 @@
+{
+ "repo": "c4visual/c4visual",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E (Playwright against compose)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ vars.CI_RUNNER == 'self-hosted' && fromJSON('[\"self-hosted\", \"c4visual\"]') || 'ubuntu-latest' }}",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/c4visual/c4visual/453fcfd827e3447317fa9cf45e94a364c00f873d/.github/workflows/ci.yml",
+   "regex": "E2E\\ \\(Playwright\\ against\\ compose\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

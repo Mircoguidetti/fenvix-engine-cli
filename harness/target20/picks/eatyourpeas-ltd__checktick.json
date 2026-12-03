@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/eatyourpeas-ltd/checktick/e143338d464a216230372e3b48968120e8a2f355/.github/workflows/ci.yml#L36 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eatyourpeas-ltd/checktick/e143338d464a216230372e3b48968120e8a2f355/.github/workflows/ci.yml#L89 step: poetry run pytest -n auto -q --junitxml=pytest-report.xml --ignore=tests/test_accessibility.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest -n auto -q --junitxml=pytest-report.xml --ignore=tests/test_accessibility.py",
+   "library": null,
+   "app_test": "test target: `poetry run pytest -n auto -q --junitxml=pytest-report.xml --ignore=tests/test_accessibility.py` in .",
+   "step_env": {},
+   "env": {
+    "DEBUG": "True",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/checktick",
+    "DJANGO_SETTINGS_MODULE": "checktick_app.settings",
+    "PYTHONWARNINGS": "default"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/eatyourpeas-ltd/checktick/e143338d464a216230372e3b48968120e8a2f355/.github/workflows/ci.yml#L89",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "databases"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "databases",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/hatchmark-dev/hatchmark/fd568b907267e2bfc98a849cb61b84801d62f753/.github/workflows/ci.yml#L242 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hatchmark-dev/hatchmark/fd568b907267e2bfc98a849cb61b84801d62f753/.github/workflows/ci.yml#L286 step: pnpm vitest run packages/hatchmark/test/node/database.test.ts packages/hatchmark/test/node/database-adversarial.test.ts packages/hatchmark/test/node/database-co"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run packages/hatchmark/test/node/database.test.ts packages/hatchmark/test/node/database-adversarial.test.ts packages/hatchmark/test/node/database-config.test.ts packages/hatchmark/test/node/pushdown.test.ts packages/hatchmark/test/node/database-lock.test.ts packages/hatchmark/test/node/sql-metric-sources.test.ts packages/hatchmark/test/node/glob-root.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run packages/hatchmark/test/node/database.test.ts packages/hatchmark/test/node/database-adversarial.test.ts packages/hatchmark/test/node/database-co` in .",
+   "step_env": {},
+   "env": {
+    "HM_TEST_POSTGRES_URL": "postgresql://postgres:hatchmark@127.0.0.1:5432/shop",
+    "HM_TEST_MYSQL_URL": "host=127.0.0.1 port=3306 user=root password=hatchmark database=shop",
+    "TZ": "UTC"
+   },
+   "regex": "databases",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/hatchmark-dev/hatchmark/fd568b907267e2bfc98a849cb61b84801d62f753/.github/workflows/ci.yml#L286",
+  "https://raw.githubusercontent.com/hatchmark-dev/hatchmark/fd568b907267e2bfc98a849cb61b84801d62f753/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration",
+  "coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Mieroom/MieRoom/111d4c1c110154f96a05ff8a9f827e93237feabf/.github/workflows/ci.yml#L40 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Mieroom/MieRoom/111d4c1c110154f96a05ff8a9f827e93237feabf/.github/workflows/ci.yml#L61 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Mieroom/MieRoom/111d4c1c110154f96a05ff8a9f827e93237feabf/package.json#L18 test:integration: vitest run --config vitest.integration.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://test:test@localhost:5432/mieroom_test"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "coverage",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Mieroom/MieRoom/111d4c1c110154f96a05ff8a9f827e93237feabf/.github/workflows/ci.yml#L40 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Mieroom/MieRoom/111d4c1c110154f96a05ff8a9f827e93237feabf/.github/workflows/ci.yml#L134 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/Mieroom/MieRoom/111d4c1c110154f96a05ff8a9f827e93237feabf/package.json#L17 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://test:test@localhost:5432/mieroom_test"
+   },
+   "regex": "coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Mieroom/MieRoom/111d4c1c110154f96a05ff8a9f827e93237feabf/vitest.integration.config.mts#L33",
+  "https://raw.githubusercontent.com/Mieroom/MieRoom/111d4c1c110154f96a05ff8a9f827e93237feabf/vitest.integration.config.mts#L33",
+  ""
+ ]
+}

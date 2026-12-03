@@ -1,0 +1,18 @@
+{
+ "repo": "UofT-CSC490-F2026/MoveMint",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "frontend/playwright.config.js workers: CI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/UofT-CSC490-F2026/MoveMint/1640ffa279dba8e1f1a630ed43102fd5ce3f61cf/frontend/playwright.config.js",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

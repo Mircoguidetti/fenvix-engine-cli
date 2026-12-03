@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(repository\\ 1/2\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test (${{ matrix.name }})",
+   "postgres": "https://raw.githubusercontent.com/refracts-systems/tumaata/9ec5fa476c8ced40ad25952ff4823dd42dc73f34/.github/workflows/ci.yml#L106 services.postgres.image postgres:19rc1-bookworm",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/refracts-systems/tumaata/9ec5fa476c8ced40ad25952ff4823dd42dc73f34/.github/workflows/ci.yml#L155 step: pnpm exec varlock run -- vitest run ${{ matrix.args }}"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec varlock run -- vitest run ${{ matrix.args }}",
+   "library": null,
+   "app_test": "test target: `pnpm exec varlock run -- vitest run ${{ matrix.args }}` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/tumaata"
+   },
+   "regex": "test\\ \\(repository\\ 1/2\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "repository 1/2",
+     "args": "--project repository --shard=1/2",
+     "browser": false
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/refracts-systems/tumaata/9ec5fa476c8ced40ad25952ff4823dd42dc73f34/.github/workflows/ci.yml#L155",
+  "https://raw.githubusercontent.com/refracts-systems/tumaata/9ec5fa476c8ced40ad25952ff4823dd42dc73f34/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

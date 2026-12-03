@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build,\\ Lint\\ \\&\\ Verify\\ Contract\\ Safety"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Build, Lint & Verify Contract Safety",
+   "postgres": "https://raw.githubusercontent.com/project-messenger/monorepo-app/8472d7ac4ceb45b30cc022f10509c60c254e2b85/.github/workflows/ci.yml#L28 services.postgres.image postgres:18.7-bookworm",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/project-messenger/monorepo-app/8472d7ac4ceb45b30cc022f10509c60c254e2b85/.github/workflows/ci.yml#L107 step: pnpm test",
+     "https://raw.githubusercontent.com/project-messenger/monorepo-app/8472d7ac4ceb45b30cc022f10509c60c254e2b85/package.json#L10 test: turbo run test",
+     "https://raw.githubusercontent.com/project-messenger/monorepo-app/8472d7ac4ceb45b30cc022f10509c60c254e2b85/apps/api/package.json#L19 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "127.0.0.1",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "messenger",
+    "POSTGRES_USER": "messenger",
+    "POSTGRES_PASSWORD": "messenger_ci"
+   },
+   "regex": "Build,\\ Lint\\ \\&\\ Verify\\ Contract\\ Safety",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/project-messenger/monorepo-app/8472d7ac4ceb45b30cc022f10509c60c254e2b85/apps/api/package.json#L19",
+  "https://raw.githubusercontent.com/project-messenger/monorepo-app/8472d7ac4ceb45b30cc022f10509c60c254e2b85/apps/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

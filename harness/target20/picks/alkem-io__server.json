@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci-tests.yml",
+ "workflow_path": ".github/workflows/ci-tests.yml",
+ "test_workflow_file": ".github/workflows/ci-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "migration\\-whiteboard\\-default\\-tagsets\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migration-whiteboard-default-tagsets-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/alkem-io/server/29f3090c86fad04b6f9e0ddc361acc13328d3626/.github/workflows/ci-tests.yml#L157 services.postgres.image postgres:18.6-trixie@sha256:979bccfde35445db618c65107d27d08c6c21339d8dc3ad4c830c6633947be0e4",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/alkem-io/server/29f3090c86fad04b6f9e0ddc361acc13328d3626/.github/workflows/ci-tests.yml#L189 step: pnpm run test:migration:whiteboard-default-tagsets:postgres",
+     "https://raw.githubusercontent.com/alkem-io/server/29f3090c86fad04b6f9e0ddc361acc13328d3626/package.json#L40 test:migration:whiteboard-default-tagsets:postgres: test -n \"$MIGRATION_TEST_DATABASE_URL\" && vitest run src/migrations/__tests__/backfill-whiteboard-template-default-tagsets.postgres.spec.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test:migration:whiteboard-default-tagsets:postgres",
+   "library": null,
+   "app_test": "test target: `pnpm run test:migration:whiteboard-default-tagsets:postgres` in .",
+   "step_env": {},
+   "env": {
+    "MIGRATION_TEST_DATABASE_URL": "postgres://migration_test:migration_test@localhost:5432/migration_test",
+    "CONVERSATION_MEDIA_TEST_DATABASE_URL": "postgres://migration_test:migration_test@localhost:5432/migration_test",
+    "CALENDAR_SUBSPACE_TEST_DATABASE_URL": "postgres://migration_test:migration_test@localhost:5432/migration_test",
+    "STORAGE_AUTHORIZATION_TEST_DATABASE_URL": "postgres://migration_test:migration_test@localhost:5432/migration_test"
+   },
+   "regex": "migration\\-whiteboard\\-default\\-tagsets\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/alkem-io/server/29f3090c86fad04b6f9e0ddc361acc13328d3626/package.json#L40",
+  "https://raw.githubusercontent.com/alkem-io/server/29f3090c86fad04b6f9e0ddc361acc13328d3626/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

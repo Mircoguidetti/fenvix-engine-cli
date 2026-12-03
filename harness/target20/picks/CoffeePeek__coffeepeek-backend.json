@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build_and_test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "develop",
+    "main",
+    "codex/photo-*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build_and_test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CoffeePeek/coffeepeek-backend/d2e4d3ca35ceedec4f32220660f443ddf239a6ae/.github/workflows/ci-cd.yml#L72 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CoffeePeek/coffeepeek-backend/d2e4d3ca35ceedec4f32220660f443ddf239a6ae/.github/workflows/ci-cd.yml#L91 step: node --test deploy/cloudflare/coffeepeek-proxy.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test deploy/cloudflare/coffeepeek-proxy.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test deploy/cloudflare/coffeepeek-proxy.test.mjs` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "build_and_test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/CoffeePeek/coffeepeek-backend/d2e4d3ca35ceedec4f32220660f443ddf239a6ae/.github/workflows/ci-cd.yml#L91",
+  "",
+  ""
+ ]
+}

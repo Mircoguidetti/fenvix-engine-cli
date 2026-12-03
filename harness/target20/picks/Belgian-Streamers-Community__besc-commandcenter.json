@@ -1,0 +1,581 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "CA03\\ toestemming\\ en\\ intrekking\\ PostgreSQL\\ 17",
+  "CA03\\ gebruikersflow\\ en\\ eigen\\ sessie\\ PostgreSQL\\ 17",
+  "Inboxbediening\\ en\\ ontvangstketen\\ PostgreSQL\\ 17",
+  "Hervatbare\\ inbox\\ en\\ onderbrekingsraces\\ PostgreSQL\\ 17",
+  "Meta\\-leesadapter\\ en\\ ontvangstketen\\ PostgreSQL\\ 17",
+  "Socialinbox\\ en\\ races\\ PostgreSQL\\ 17",
+  "Instagram\\ publicatie\\ en\\ races\\ PostgreSQL\\ 17",
+  "Contacten\\ en\\ communicatie\\ PostgreSQL\\ 17",
+  "Documenten\\ en\\ dossierlinks\\ PostgreSQL\\ 17",
+  "CA02\\ bijdragen\\ en\\ beoordeling\\ PostgreSQL\\ 17",
+  "Socialbeoordeling\\ en\\ races\\ PostgreSQL\\ 17",
+  "F5\\ campagneketen\\ en\\ saldovergelijking\\ PostgreSQL\\ 17",
+  "F3\\ campagneprivacy\\ en\\ races\\ PostgreSQL\\ 17",
+  "F1\\ rechten\\ en\\ concurrency\\ PostgreSQL\\ 17",
+  "Rechten,\\ lint\\ en\\ build",
+  "F2\\ stagingrechten\\ en\\ races\\ PostgreSQL\\ 17"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "creator-youtube-native",
+   "name": "CA03 toestemming en intrekking PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-ca03.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L43 step: node --test tests/creator-youtube-kernel.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/creator-youtube-kernel.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/creator-youtube-kernel.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "CA03\\ toestemming\\ en\\ intrekking\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "creator-youtube-application-native",
+   "name": "CA03 gebruikersflow en eigen sessie PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-ca03-app.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L77 step: node --test tests/creator-youtube-application.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/creator-youtube-application.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/creator-youtube-application.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "CA03\\ gebruikersflow\\ en\\ eigen\\ sessie\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "inbox-controls-native",
+   "name": "Inboxbediening en ontvangstketen PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-inbox-controls.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L109 step: node --test tests/inbox-controls-chain.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/inbox-controls-chain.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/inbox-controls-chain.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "Inboxbediening\\ en\\ ontvangstketen\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "resumable-inbox-native",
+   "name": "Hervatbare inbox en onderbrekingsraces PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-resumable-inbox.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L143 step: node --test tests/resumable-inbox.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/resumable-inbox.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/resumable-inbox.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "Hervatbare\\ inbox\\ en\\ onderbrekingsraces\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "meta-inbox-reader-native",
+   "name": "Meta-leesadapter en ontvangstketen PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-meta-inbox.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L177 step: node --test tests/meta-inbox-chain.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/meta-inbox-chain.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/meta-inbox-chain.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "Meta\\-leesadapter\\ en\\ ontvangstketen\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "social-inbox-native",
+   "name": "Socialinbox en races PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-social-inbox.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L211 step: node --test tests/social-inbox.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/social-inbox.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/social-inbox.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "Socialinbox\\ en\\ races\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "instagram-publication-native",
+   "name": "Instagram publicatie en races PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-instagram.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L245 step: node --test tests/instagram-publication.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/instagram-publication.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/instagram-publication.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "Instagram\\ publicatie\\ en\\ races\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "crm-communication-native",
+   "name": "Contacten en communicatie PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-crm.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L279 step: node --test tests/crm-communication-chain.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/crm-communication-chain.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/crm-communication-chain.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "Contacten\\ en\\ communicatie\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "documents-links-native",
+   "name": "Documenten en dossierlinks PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-documents.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L313 step: node --test tests/documents-links-db.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/documents-links-db.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/documents-links-db.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "Documenten\\ en\\ dossierlinks\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "campaign-contribution-native",
+   "name": "CA02 bijdragen en beoordeling PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-ca02.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L347 step: node --test tests/campaign-contribution-database.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/campaign-contribution-database.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/campaign-contribution-database.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "CA02\\ bijdragen\\ en\\ beoordeling\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "social-review-native",
+   "name": "Socialbeoordeling en races PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-social-review.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L380 step: node --test tests/social-approval.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/social-approval.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/social-approval.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "Socialbeoordeling\\ en\\ races\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "f5-native-campaign-read",
+   "name": "F5 campagneketen en saldovergelijking PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-f5.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L413 step: node --test tests/campaign-bot-database.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/campaign-bot-database.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/campaign-bot-database.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "F5\\ campagneketen\\ en\\ saldovergelijking\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "f3-native-acceptance",
+   "name": "F3 campagneprivacy en races PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-f3.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L446 step: node --test tests/campaign-pilot-database.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/campaign-pilot-database.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/campaign-pilot-database.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "F3\\ campagneprivacy\\ en\\ races\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "f1-native-acceptance",
+   "name": "F1 rechten en concurrency PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L454 services.postgres-f1.image postgres:17.6",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L473 step: node --test tests/f1-database.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/f1-database.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/f1-database.test.mts` in .",
+   "step_env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "F1\\ rechten\\ en\\ concurrency\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "permissions-lint-build",
+   "name": "Rechten, lint en build",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L454 services.postgres-concurrency.image postgres:17.6",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L569 step: pnpm test",
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/package.json#L11 test: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/*.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_concurrency_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only",
+    "NEXT_PUBLIC_SITE_URL": "https://commandcenter.besc.be",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://example.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "test-publishable-key"
+   },
+   "regex": "Rechten,\\ lint\\ en\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "f2-native-acceptance",
+   "name": "F2 stagingrechten en races PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L19 services.postgres-f2.image postgres:17.11",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L725 step: node --test tests/f2-database.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/f2-database.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/f2-database.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "F1_NATIVE_TEST": "1",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "besc_f1_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "F2\\ stagingrechten\\ en\\ races\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Belgian-Streamers-Community/besc-commandcenter/8d49d9c809d0a4cf5dd87c2d83fbf136f3f29a87/.github/workflows/quality.yml#L43",
+  "",
+  ""
+ ]
+}

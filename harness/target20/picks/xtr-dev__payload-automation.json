@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/xtr-dev/payload-automation/5f326dbfab392cf4596b567f6a09e1d995f812c9/.github/workflows/ci.yml#L47 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/xtr-dev/payload-automation/5f326dbfab392cf4596b567f6a09e1d995f812c9/.github/workflows/ci.yml#L34 step: pnpm test:int",
+     "https://raw.githubusercontent.com/xtr-dev/payload-automation/5f326dbfab392cf4596b567f6a09e1d995f812c9/package.json#L69 test:int: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:int",
+   "library": null,
+   "app_test": "test target: `pnpm test:int` in .",
+   "step_env": {
+    "TEST_DATABASE": "postgres",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}",
+    "TEST_DATABASE": "postgres",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/xtr-dev/payload-automation/5f326dbfab392cf4596b567f6a09e1d995f812c9/package.json#L69",
+  "https://raw.githubusercontent.com/xtr-dev/payload-automation/5f326dbfab392cf4596b567f6a09e1d995f812c9/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "web.yml",
+ "workflow_path": ".github/workflows/web.yml",
+ "test_workflow_file": ".github/workflows/web.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "web"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/spcsorg/daylens/242712465ef2f14c3d70f4f66545def2026d74d1/.github/workflows/web.yml#L34 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/spcsorg/daylens/242712465ef2f14c3d70f4f66545def2026d74d1/.github/workflows/web.yml#L67 step: npm test",
+     "https://raw.githubusercontent.com/spcsorg/daylens/242712465ef2f14c3d70f4f66545def2026d74d1/v2/web/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in v2/web",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://daylens:daylens@localhost:5432/daylens"
+   },
+   "regex": "web",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/spcsorg/daylens/242712465ef2f14c3d70f4f66545def2026d74d1/v2/web/vitest.config.ts#L6",
+  "https://raw.githubusercontent.com/spcsorg/daylens/242712465ef2f14c3d70f4f66545def2026d74d1/v2/web/vitest.config.ts#L6",
+  ""
+ ]
+}

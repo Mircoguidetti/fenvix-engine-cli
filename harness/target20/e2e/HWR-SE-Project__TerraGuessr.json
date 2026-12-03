@@ -1,0 +1,18 @@
+{
+ "repo": "HWR-SE-Project/TerraGuessr",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/HWR-SE-Project/TerraGuessr/7486ad20ab8647c964e1543c1e61266f6caab3e9/playwright.config.ts",
+   "regex": "End\\-to\\-end\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

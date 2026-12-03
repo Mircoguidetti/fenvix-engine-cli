@@ -1,0 +1,1265 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Anextcli-dev%2Fnextcli+filename%3Adatabase-regression.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 394,
+"n_paths": 394,
+"test_paths": [
+"packages/openai-adapters/src/test/openai-adapter.vitest.ts",
+"packages/openai-adapters/src/test/catalogGolden.test.ts",
+"packages/openai-adapters/src/modelControls.test.ts",
+"packages/openai-adapters/src/test/customFetch-auth-override.vitest.ts",
+"gui/src/redux/store.test.ts",
+"packages/openai-adapters/src/apis/Anthropic.test.ts",
+"extensions/cli/src/onboarding.test.ts",
+"core/llm/llms/test/supportsFim.test.ts",
+"gui/src/components/FeedbackButtons.test.tsx",
+"extensions/cli/src/e2e/headless-simple.test.ts",
+"extensions/cli/src/util/apiKeyValidation.test.ts",
+"gui/src/pages/gui/chat-tests/ModelMenuInInput.test.tsx",
+"extensions/cli/src/services/ModelService.direct.test.ts",
+"extensions/cli/src/stream/streamChatResponse.context.test.ts",
+"core/llm/index.test.ts",
+"extensions/cli/src/stream/streamChatResponse.cachedTokens.test.ts",
+"extensions/cli/src/stream/streamChatResponse.unknownPrice.test.ts",
+"extensions/cli/src/stream/streamChatResponse.priceRequest.test.ts",
+"extensions/cli/src/util/tokenizer.contextValidation.test.ts",
+"packages/config-yaml/src/__tests__/index.test.ts",
+"extensions/cli/src/context/snapshot.prefix.test.ts",
+"extensions/cli/src/ui/__tests__/mockRemoteServer.ts",
+"extensions/cli/src/services/AgentFileService.test.ts",
+"extensions/cli/src/services/agent-file-integration.test.ts",
+"extensions/cli/src/integration/model-persistence-unauthenticated.test.ts",
+"core/llm/llms/OpenAI.test.ts",
+"packages/openai-adapters/src/modelProfile.test.ts",
+"packages/openai-adapters/src/test/main.test.ts",
+"packages/openai-adapters/src/apis/ClawRouter.test.ts",
+"packages/openai-adapters/src/apis/OneProvider.test.ts",
+"packages/openai-adapters/src/test/adapter-test-utils.ts",
+"packages/openai-adapters/src/apis/AnthropicUtils.test.ts",
+"packages/openai-adapters/src/test/azure-adapter.vitest.ts",
+"packages/openai-adapters/src/test/reasoningContent.test.ts",
+"core/llm/openaiTypeConverters.test.ts",
+"packages/openai-adapters/src/apis/OpenRouter.controls.test.ts",
+"core/llm/llm.test.ts",
+"packages/openai-adapters/src/test/util.ts",
+"packages/openai-adapters/src/apis/OpenRouter.test.ts",
+"extensions/cli/src/config.test.ts",
+"core/llm/toolSupport.test.ts",
+"gui/src/util/interactionCost.test.ts",
+"gui/src/util/errorAnalysis.test.ts",
+"extensions/cli/src/configLoader.test.ts",
+"extensions/cli/src/checkpoint/anchor.test.ts",
+"extensions/cli/src/util/modelSettings.test.ts",
+"extensions/cli/src/ui/__tests__/TUIChat.setup.ts",
+"packages/terminal-security/test/secretEnv.test.ts",
+"extensions/cli/src/util/yamlConfigUpdater.test.ts",
+"packages/config-yaml/src/load/injectBlocks.test.ts",
+"extensions/cli/src/context/snapshot.groups.test.ts",
+"packages/openai-adapters/src/test/anthropic-caching.live.test.ts",
+"gui/src/redux/slices/configSlice.test.ts",
+"gui/src/redux/selectors/selectContextMeasure.test.ts",
+"extensions/cli/src/context/snapshot.traceGate.test.ts",
+"extensions/cli/src/services/ModelService.test.ts",
+"gui/src/pages/AddNewModel/configs/modelCatalog.test.ts",
+"extensions/cli/src/tools/applyToolOverrides.test.ts",
+"extensions/cli/src/e2e/headless-anthropic-api-key.test.ts",
+"extensions/cli/src/util/tokenizer.test.ts",
+"extensions/cli/src/trace/trace.full.test.ts",
+"packages/openai-adapters/src/test/anthropic-caching-scenarios.live.test.ts",
+"extensions/cli/src/stream/streamChatResponse.finalAnswer.test.ts",
+"core/autocomplete/templating/__tests__/templateByEndpoint.vitest.ts",
+"packages/terminal-security/test/secretText.test.ts",
+"gui/src/components/modelSelection/ModelSelect.test.tsx",
+"extensions/cli/src/e2e/pipe-input-tui.test.ts",
+"extensions/cli/src/checkpoint/state.test.ts",
+"gui/src/components/mainInput/belowMainInput/ThinkingBlockPeek.test.tsx",
+"gui/src/util/toolCallState.test.ts",
+"extensions/cli/src/stream/streamChatResponse.interrupt.test.ts",
+"extensions/cli/src/stream/streamChatResponse.autoContinuation.test.ts",
+"extensions/cli/src/ui/ModelMenu.test.tsx",
+"extensions/cli/src/stream/streamChatResponse.noUsage.test.ts",
+"extensions/cli/src/stream/streamChatResponse.traceChain.test.ts",
+"extensions/cli/src/e2e/headless-dynamic-responses.test.ts",
+"extensions/cli/src/ui/hooks/useContextPercentage.test.tsx",
+"packages/openai-adapters/src/apis/OpenAI.reasoning.test.ts",
+"packages/openai-adapters/src/apis/OpenAI.promptCacheKey.test.ts",
+"packages/openai-adapters/src/test/openai-responses.vitest.ts",
+"packages/openai-adapters/src/fimEndpoints.test.ts",
+"packages/openai-adapters/src/apis/DashScopeCaching.test.ts",
+"extensions/cli/src/context/snapshot.test.ts",
+"packages/context/test/compaction/helpers.ts",
+"extensions/cli/src/CLIPlatformClient.test.ts",
+"extensions/cli/src/e2e/headless-minimal.test.ts",
+"packages/config-yaml/src/schemas/models.test.ts",
+"extensions/cli/src/e2e/headless-org-flag.test.ts",
+"extensions/cli/src/utils/modelCapability.test.ts",
+"extensions/cli/src/session.prompts.test.ts",
+"extensions/cli/src/util/envProviderConfig.test.ts",
+"extensions/cli/src/e2e/headless-missing-prompt.test.ts",
+"extensions/cli/src/ui/__tests__/mocks/MockApiClient.ts",
+"extensions/cli/src/projectEnv.test.ts",
+"extensions/cli/src/compaction.trace.test.ts",
+"extensions/cli/src/services/ModelService.workflow-priority.test.ts",
+"extensions/cli/src/integration/model-persistence-e2e.test.ts",
+"extensions/cli/src/stream/streamChatResponse.subagentCompaction.test.ts",
+"extensions/cli/src/slashCommands.info.test.ts",
+"extensions/cli/src/stream/reasoning.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anextcli-dev%2Fnextcli+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Anextcli-dev%2Fnextcli+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Anextcli-dev%2Fnextcli+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Anextcli-dev%2Fnextcli+openai&per_page=100&page=4"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 215,
+"n_paths": 215,
+"test_paths": [
+"extensions/cli/spec/onboarding.md",
+"packages/openai-adapters/src/apis/Anthropic.test.ts",
+"extensions/cli/src/smoke-api/serve-anthropic.test.ts",
+"extensions/cli/src/smoke-api/headless-anthropic.test.ts",
+"extensions/cli/src/e2e/headless-anthropic-api-key.test.ts",
+"packages/openai-adapters/src/apis/Anthropic.reasoning.test.ts",
+"packages/openai-adapters/src/test/anthropic-adapter.vitest.ts",
+"packages/openai-adapters/src/test/anthropic-caching.live.test.ts",
+"packages/openai-adapters/src/test/anthropic-caching-scenarios.live.test.ts",
+"packages/openai-adapters/src/apis/AnthropicUtils.test.ts",
+"packages/openai-adapters/src/apis/anthropicControls.test.ts",
+"core/llm/llm.test.ts",
+"core/llm/llms/Bedrock.test.ts",
+"scripts/ci/sync-models.test.mjs",
+"core/llm/toolSupport.test.ts",
+"core/llm/llms/test/supportsFim.test.ts",
+"core/edit/lazy/streamLazyApply.test.ts",
+"extensions/cli/src/configLoader.test.ts",
+"extensions/cli/src/ui/ModelMenu.test.tsx",
+"gui/src/redux/thunks/modelSettings.test.ts",
+"extensions/cli/src/util/formatError.test.ts",
+"extensions/cli/src/CLIPlatformClient.test.ts",
+"extensions/cli/src/util/modelSettings.test.ts",
+"extensions/cli/src/utils/modelCapability.test.ts",
+"packages/openai-adapters/src/modelProfile.test.ts",
+"extensions/cli/src/util/yamlConfigUpdater.test.ts",
+"packages/config-yaml/src/load/injectBlocks.test.ts",
+"extensions/cli/src/config.test.ts",
+"packages/openai-adapters/src/apis/OpenRouter.test.ts",
+"gui/src/util/errorAnalysis.test.ts",
+"packages/openai-adapters/src/apis/OneProvider.test.ts",
+"extensions/cli/src/messageConversion.reasoning.test.ts",
+"gui/src/pages/AddNewModel/configs/modelCatalog.test.ts",
+"gui/src/components/modelSelection/ModelSelect.test.tsx",
+"packages/openai-adapters/src/test/main.test.ts",
+"packages/config-yaml/src/__tests__/index.test.ts",
+"packages/openai-adapters/src/test/catalogGolden.test.ts",
+"extensions/cli/src/smoke-api/headless-all-tools.test.ts",
+"gui/src/util/contextUsage.test.ts",
+"packages/openai-adapters/src/test/vertex-claude.vitest.ts",
+"gui/src/redux/thunks/streamNormalInput.modelSettings.test.ts",
+"extensions/cli/src/smoke-api/headless-continue-proxy.test.ts",
+"packages/openai-adapters/src/apis/OpenRouter.controls.test.ts",
+"packages/openai-adapters/src/test/bedrock-usage.vitest.ts",
+"extensions/cli/src/integration/model-persistence-user-flow.test.ts",
+"extensions/cli/src/trace/trace.full.test.ts",
+"gui/src/redux/thunks/streamResponse.test.ts",
+"extensions/cli/src/onboarding.test.ts",
+"extensions/cli/src/services/ModelService.test.ts",
+"packages/openai-adapters/src/modelControls.test.ts",
+"extensions/cli/src/services/ModelService.direct.test.ts",
+"extensions/cli/src/stream/streamChatResponse.noUsage.test.ts",
+"extensions/cli/src/integration/model-persistence-unauthenticated.test.ts",
+"packages/terminal-security/test/secretEnv.test.ts",
+"extensions/cli/src/compaction.summaryRequest.test.ts",
+"gui/src/redux/thunks/streamResponse_toolCalls.test.ts",
+"extensions/cli/src/services/ConfigService.test.ts",
+"packages/config-yaml/src/markdown/agentFiles.test.ts",
+"extensions/cli/src/e2e/headless-dynamic-responses.test.ts",
+"packages/config-yaml/src/load/mergeUnrolledAssistants.test.ts",
+"packages/config-yaml/src/__tests__/packages/test-org/claude35sonnet.yaml",
+"extensions/cli/src/util/apiKeyValidation.test.ts",
+"packages/openai-adapters/src/apis/AnthropicCachingStrategies.test.ts",
+"extensions/cli/src/stream/reasoning.test.ts",
+"extensions/cli/src/util/envProviderConfig.test.ts",
+"extensions/cli/src/integration/model-persistence-e2e.test.ts",
+"extensions/cli/src/services/ModelService.workflow-priority.test.ts",
+"extensions/cli/src/slashCommands.info.test.ts",
+"packages/openai-adapters/src/apis/OpenAI.reasoning.test.ts",
+"packages/llm-info/test/catalog.ts",
+"extensions/cli/src/compaction.test.ts",
+"extensions/cli/src/util/exponentialBackoff.test.ts",
+"packages/config-yaml/src/__tests__/packages/test-org/agent.yaml",
+"packages/openai-adapters/src/test/__snapshots__/catalogGolden.test.ts.snap",
+"core/llm/templates/chat.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anextcli-dev%2Fnextcli+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Anextcli-dev%2Fnextcli+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Anextcli-dev%2Fnextcli+anthropic&per_page=100&page=3"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anextcli-dev%2Fnextcli+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 6,
+"n_paths": 6,
+"test_paths": [
+"extensions/cli/src/config.test.ts",
+"packages/config-yaml/src/schemas/models.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anextcli-dev%2Fnextcli+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anextcli-dev%2Fnextcli+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anextcli-dev%2Fnextcli+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/test/openai-adapter.vitest.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/openai-adapter.vitest.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/test/catalogGolden.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/catalogGolden.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/modelControls.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/modelControls.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/test/customFetch-auth-override.vitest.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/customFetch-auth-override.vitest.ts"
+},
+{
+"term": "openai",
+"path": "gui/src/redux/store.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/redux/store.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/apis/Anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/Anthropic.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/onboarding.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/onboarding.test.ts"
+},
+{
+"term": "openai",
+"path": "core/llm/llms/test/supportsFim.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/llm/llms/test/supportsFim.test.ts"
+},
+{
+"term": "openai",
+"path": "gui/src/components/FeedbackButtons.test.tsx",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/components/FeedbackButtons.test.tsx"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/e2e/headless-simple.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/e2e/headless-simple.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/util/apiKeyValidation.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/util/apiKeyValidation.test.ts"
+},
+{
+"term": "openai",
+"path": "gui/src/pages/gui/chat-tests/ModelMenuInInput.test.tsx",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/pages/gui/chat-tests/ModelMenuInInput.test.tsx"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/services/ModelService.direct.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/services/ModelService.direct.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.context.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.context.test.ts"
+},
+{
+"term": "openai",
+"path": "core/llm/index.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/llm/index.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.cachedTokens.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.cachedTokens.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.unknownPrice.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.unknownPrice.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.priceRequest.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.priceRequest.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/util/tokenizer.contextValidation.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/util/tokenizer.contextValidation.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/config-yaml/src/__tests__/index.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/__tests__/index.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/context/snapshot.prefix.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/context/snapshot.prefix.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/ui/__tests__/mockRemoteServer.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/ui/__tests__/mockRemoteServer.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/services/AgentFileService.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/services/AgentFileService.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/services/agent-file-integration.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/services/agent-file-integration.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/integration/model-persistence-unauthenticated.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/integration/model-persistence-unauthenticated.test.ts"
+},
+{
+"term": "openai",
+"path": "core/llm/llms/OpenAI.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/llm/llms/OpenAI.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/modelProfile.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/modelProfile.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/test/main.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/main.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/apis/ClawRouter.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/ClawRouter.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/apis/OneProvider.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/OneProvider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/test/adapter-test-utils.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/adapter-test-utils.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/apis/AnthropicUtils.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/AnthropicUtils.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/test/azure-adapter.vitest.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/azure-adapter.vitest.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/test/reasoningContent.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/reasoningContent.test.ts"
+},
+{
+"term": "openai",
+"path": "core/llm/openaiTypeConverters.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/llm/openaiTypeConverters.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/apis/OpenRouter.controls.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/OpenRouter.controls.test.ts"
+},
+{
+"term": "openai",
+"path": "core/llm/llm.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/llm/llm.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/test/util.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/util.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/apis/OpenRouter.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/OpenRouter.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/config.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/config.test.ts"
+},
+{
+"term": "openai",
+"path": "core/llm/toolSupport.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/llm/toolSupport.test.ts"
+},
+{
+"term": "openai",
+"path": "gui/src/util/interactionCost.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/util/interactionCost.test.ts"
+},
+{
+"term": "openai",
+"path": "gui/src/util/errorAnalysis.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/util/errorAnalysis.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/configLoader.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/configLoader.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/checkpoint/anchor.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/checkpoint/anchor.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/util/modelSettings.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/util/modelSettings.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/ui/__tests__/TUIChat.setup.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/ui/__tests__/TUIChat.setup.ts"
+},
+{
+"term": "openai",
+"path": "packages/terminal-security/test/secretEnv.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/terminal-security/test/secretEnv.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/util/yamlConfigUpdater.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/util/yamlConfigUpdater.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/config-yaml/src/load/injectBlocks.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/load/injectBlocks.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/context/snapshot.groups.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/context/snapshot.groups.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/test/anthropic-caching.live.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/anthropic-caching.live.test.ts"
+},
+{
+"term": "openai",
+"path": "gui/src/redux/slices/configSlice.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/redux/slices/configSlice.test.ts"
+},
+{
+"term": "openai",
+"path": "gui/src/redux/selectors/selectContextMeasure.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/redux/selectors/selectContextMeasure.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/context/snapshot.traceGate.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/context/snapshot.traceGate.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/services/ModelService.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/services/ModelService.test.ts"
+},
+{
+"term": "openai",
+"path": "gui/src/pages/AddNewModel/configs/modelCatalog.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/pages/AddNewModel/configs/modelCatalog.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/tools/applyToolOverrides.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/tools/applyToolOverrides.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/e2e/headless-anthropic-api-key.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/e2e/headless-anthropic-api-key.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/util/tokenizer.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/util/tokenizer.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/trace/trace.full.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/trace/trace.full.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/test/anthropic-caching-scenarios.live.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/anthropic-caching-scenarios.live.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.finalAnswer.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.finalAnswer.test.ts"
+},
+{
+"term": "openai",
+"path": "core/autocomplete/templating/__tests__/templateByEndpoint.vitest.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/autocomplete/templating/__tests__/templateByEndpoint.vitest.ts"
+},
+{
+"term": "openai",
+"path": "packages/terminal-security/test/secretText.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/terminal-security/test/secretText.test.ts"
+},
+{
+"term": "openai",
+"path": "gui/src/components/modelSelection/ModelSelect.test.tsx",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/components/modelSelection/ModelSelect.test.tsx"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/e2e/pipe-input-tui.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/e2e/pipe-input-tui.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/checkpoint/state.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/checkpoint/state.test.ts"
+},
+{
+"term": "openai",
+"path": "gui/src/components/mainInput/belowMainInput/ThinkingBlockPeek.test.tsx",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/components/mainInput/belowMainInput/ThinkingBlockPeek.test.tsx"
+},
+{
+"term": "openai",
+"path": "gui/src/util/toolCallState.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/util/toolCallState.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.interrupt.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.interrupt.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.autoContinuation.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.autoContinuation.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/ui/ModelMenu.test.tsx",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/ui/ModelMenu.test.tsx"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.noUsage.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.noUsage.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.traceChain.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.traceChain.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/e2e/headless-dynamic-responses.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/e2e/headless-dynamic-responses.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/ui/hooks/useContextPercentage.test.tsx",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/ui/hooks/useContextPercentage.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/apis/OpenAI.reasoning.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/OpenAI.reasoning.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/apis/OpenAI.promptCacheKey.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/OpenAI.promptCacheKey.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/test/openai-responses.vitest.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/openai-responses.vitest.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/fimEndpoints.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/fimEndpoints.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/apis/DashScopeCaching.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/DashScopeCaching.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/context/snapshot.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/context/snapshot.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/context/test/compaction/helpers.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/context/test/compaction/helpers.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/CLIPlatformClient.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/CLIPlatformClient.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/e2e/headless-minimal.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/e2e/headless-minimal.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/config-yaml/src/schemas/models.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/schemas/models.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/e2e/headless-org-flag.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/e2e/headless-org-flag.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/utils/modelCapability.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/utils/modelCapability.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/session.prompts.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/session.prompts.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/util/envProviderConfig.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/util/envProviderConfig.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/e2e/headless-missing-prompt.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/e2e/headless-missing-prompt.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/ui/__tests__/mocks/MockApiClient.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/ui/__tests__/mocks/MockApiClient.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/projectEnv.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/projectEnv.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/compaction.trace.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/compaction.trace.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/services/ModelService.workflow-priority.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/services/ModelService.workflow-priority.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/integration/model-persistence-e2e.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/integration/model-persistence-e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.subagentCompaction.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.subagentCompaction.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/slashCommands.info.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/slashCommands.info.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/reasoning.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/reasoning.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai-adapters/src/test/__snapshots__/catalogGolden.test.ts.snap",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/__snapshots__/catalogGolden.test.ts.snap"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.turnPrefix.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.turnPrefix.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/tools/history.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/tools/history.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.checkpointLoop.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.checkpointLoop.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-info/test/catalog.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/llm-info/test/catalog.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/ui/hooks/useChat.clear.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/ui/hooks/useChat.clear.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/compaction.summaryRequest.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/compaction.summaryRequest.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/config-yaml/src/load/mergeUnrolledAssistants.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/load/mergeUnrolledAssistants.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/checkpoint/checkpoint.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/checkpoint/checkpoint.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/compaction.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/compaction.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.loopGuard.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.loopGuard.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/compaction.infiniteLoop.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/compaction.infiniteLoop.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/checkpoint/preparation.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/checkpoint/preparation.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/integration/model-persistence-user-flow.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/integration/model-persistence-user-flow.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/e2e/git-branch-display.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/e2e/git-branch-display.test.ts"
+},
+{
+"term": "openai",
+"path": "gui/src/redux/slices/sessionSlice.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/redux/slices/sessionSlice.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/agentLoopLimits.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/agentLoopLimits.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/context/test/historyStore.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/context/test/historyStore.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.compactionHelpers.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.compactionHelpers.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.systemMessage.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.systemMessage.test.ts"
+},
+{
+"term": "openai",
+"path": "extensions/cli/src/stream/streamChatResponse.autoCompaction.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.autoCompaction.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/config-yaml/src/__tests__/packages/test-org/agent.yaml",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/__tests__/packages/test-org/agent.yaml"
+},
+{
+"term": "openai",
+"path": "packages/config-yaml/src/__tests__/local-files/duplicate-test-agent.yaml",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/__tests__/local-files/duplicate-test-agent.yaml"
+},
+{
+"term": "openai",
+"path": "packages/config-yaml/src/load/unroll.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/load/unroll.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/spec/onboarding.md",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/spec/onboarding.md"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/apis/Anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/Anthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/smoke-api/serve-anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/smoke-api/serve-anthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/smoke-api/headless-anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/smoke-api/headless-anthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/e2e/headless-anthropic-api-key.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/e2e/headless-anthropic-api-key.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/apis/Anthropic.reasoning.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/Anthropic.reasoning.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/test/anthropic-adapter.vitest.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/anthropic-adapter.vitest.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/test/anthropic-caching.live.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/anthropic-caching.live.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/test/anthropic-caching-scenarios.live.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/anthropic-caching-scenarios.live.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/apis/AnthropicUtils.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/AnthropicUtils.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/apis/anthropicControls.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/anthropicControls.test.ts"
+},
+{
+"term": "anthropic",
+"path": "core/llm/llm.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/llm/llm.test.ts"
+},
+{
+"term": "anthropic",
+"path": "core/llm/llms/Bedrock.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/llm/llms/Bedrock.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/ci/sync-models.test.mjs",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/scripts/ci/sync-models.test.mjs"
+},
+{
+"term": "anthropic",
+"path": "core/llm/toolSupport.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/llm/toolSupport.test.ts"
+},
+{
+"term": "anthropic",
+"path": "core/llm/llms/test/supportsFim.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/llm/llms/test/supportsFim.test.ts"
+},
+{
+"term": "anthropic",
+"path": "core/edit/lazy/streamLazyApply.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/edit/lazy/streamLazyApply.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/configLoader.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/configLoader.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/ui/ModelMenu.test.tsx",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/ui/ModelMenu.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "gui/src/redux/thunks/modelSettings.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/redux/thunks/modelSettings.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/util/formatError.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/util/formatError.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/CLIPlatformClient.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/CLIPlatformClient.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/util/modelSettings.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/util/modelSettings.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/utils/modelCapability.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/utils/modelCapability.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/modelProfile.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/modelProfile.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/util/yamlConfigUpdater.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/util/yamlConfigUpdater.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/config-yaml/src/load/injectBlocks.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/load/injectBlocks.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/config.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/apis/OpenRouter.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/OpenRouter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "gui/src/util/errorAnalysis.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/util/errorAnalysis.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/apis/OneProvider.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/OneProvider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/messageConversion.reasoning.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/messageConversion.reasoning.test.ts"
+},
+{
+"term": "anthropic",
+"path": "gui/src/pages/AddNewModel/configs/modelCatalog.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/pages/AddNewModel/configs/modelCatalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "gui/src/components/modelSelection/ModelSelect.test.tsx",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/components/modelSelection/ModelSelect.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/test/main.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/main.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/config-yaml/src/__tests__/index.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/__tests__/index.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/test/catalogGolden.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/catalogGolden.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/smoke-api/headless-all-tools.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/smoke-api/headless-all-tools.test.ts"
+},
+{
+"term": "anthropic",
+"path": "gui/src/util/contextUsage.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/util/contextUsage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/test/vertex-claude.vitest.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/vertex-claude.vitest.ts"
+},
+{
+"term": "anthropic",
+"path": "gui/src/redux/thunks/streamNormalInput.modelSettings.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/redux/thunks/streamNormalInput.modelSettings.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/smoke-api/headless-continue-proxy.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/smoke-api/headless-continue-proxy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/apis/OpenRouter.controls.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/OpenRouter.controls.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/test/bedrock-usage.vitest.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/bedrock-usage.vitest.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/integration/model-persistence-user-flow.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/integration/model-persistence-user-flow.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/trace/trace.full.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/trace/trace.full.test.ts"
+},
+{
+"term": "anthropic",
+"path": "gui/src/redux/thunks/streamResponse.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/redux/thunks/streamResponse.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/onboarding.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/onboarding.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/services/ModelService.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/services/ModelService.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/modelControls.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/modelControls.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/services/ModelService.direct.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/services/ModelService.direct.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/stream/streamChatResponse.noUsage.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/streamChatResponse.noUsage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/integration/model-persistence-unauthenticated.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/integration/model-persistence-unauthenticated.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/terminal-security/test/secretEnv.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/terminal-security/test/secretEnv.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/compaction.summaryRequest.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/compaction.summaryRequest.test.ts"
+},
+{
+"term": "anthropic",
+"path": "gui/src/redux/thunks/streamResponse_toolCalls.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/gui/src/redux/thunks/streamResponse_toolCalls.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/services/ConfigService.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/services/ConfigService.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/config-yaml/src/markdown/agentFiles.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/markdown/agentFiles.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/e2e/headless-dynamic-responses.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/e2e/headless-dynamic-responses.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/config-yaml/src/load/mergeUnrolledAssistants.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/load/mergeUnrolledAssistants.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/config-yaml/src/__tests__/packages/test-org/claude35sonnet.yaml",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/__tests__/packages/test-org/claude35sonnet.yaml"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/util/apiKeyValidation.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/util/apiKeyValidation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/apis/AnthropicCachingStrategies.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/AnthropicCachingStrategies.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/stream/reasoning.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/stream/reasoning.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/util/envProviderConfig.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/util/envProviderConfig.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/integration/model-persistence-e2e.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/integration/model-persistence-e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/services/ModelService.workflow-priority.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/services/ModelService.workflow-priority.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/slashCommands.info.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/slashCommands.info.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/apis/OpenAI.reasoning.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/apis/OpenAI.reasoning.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/llm-info/test/catalog.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/llm-info/test/catalog.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/compaction.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/compaction.test.ts"
+},
+{
+"term": "anthropic",
+"path": "extensions/cli/src/util/exponentialBackoff.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/util/exponentialBackoff.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/config-yaml/src/__tests__/packages/test-org/agent.yaml",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/__tests__/packages/test-org/agent.yaml"
+},
+{
+"term": "anthropic",
+"path": "packages/openai-adapters/src/test/__snapshots__/catalogGolden.test.ts.snap",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/openai-adapters/src/test/__snapshots__/catalogGolden.test.ts.snap"
+},
+{
+"term": "anthropic",
+"path": "core/llm/templates/chat.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/llm/templates/chat.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "extensions/cli/src/config.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/extensions/cli/src/config.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/config-yaml/src/schemas/models.test.ts",
+"url": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/packages/config-yaml/src/schemas/models.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T20:21:35Z"
+}

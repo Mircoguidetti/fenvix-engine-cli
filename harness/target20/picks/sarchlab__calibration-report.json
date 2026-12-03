@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sarchlab/calibration-report/31aca65a5c47b79ebd4975f06c5beedd0ab39556/.github/workflows/ci.yml#L21 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sarchlab/calibration-report/31aca65a5c47b79ebd4975f06c5beedd0ab39556/.github/workflows/ci.yml#L44 step: npm test",
+     "https://raw.githubusercontent.com/sarchlab/calibration-report/31aca65a5c47b79ebd4975f06c5beedd0ab39556/package.json#L10 test: vitest run && python3 -m unittest discover -s tests -p 'test_*.py'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "CR_TEST_DSN": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/sarchlab/calibration-report/31aca65a5c47b79ebd4975f06c5beedd0ab39556/package.json#L10",
+  "https://raw.githubusercontent.com/sarchlab/calibration-report/31aca65a5c47b79ebd4975f06c5beedd0ab39556/vite.config.js",
+  "config without a serial key"
+ ]
+}

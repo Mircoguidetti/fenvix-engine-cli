@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Redis\\ protocol\\ \\(valkey/valkey:9\\-alpine\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "redis-protocol",
+   "name": "Redis protocol (${{ matrix.server }})",
+   "postgres": "https://raw.githubusercontent.com/sbomify/sbomify/553af8aaec991085cfea642a2961b19639067430/.github/workflows/ci-cd.yml#L154 compose step: docker compose -f docker-compose.tests.yml up (postgres image in docker-compose.tests.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sbomify/sbomify/553af8aaec991085cfea642a2961b19639067430/.github/workflows/ci-cd.yml#L316 step: docker compose -f docker-compose.tests.yml exec -T tests uv run pytest --tb=short -v -rs    sbomify/apps/core/tests/test_redis_protocol_compat.py    sbomify/app"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker compose -f docker-compose.tests.yml exec -T tests uv run pytest --tb=short -v -rs    sbomify/apps/core/tests/test_redis_protocol_compat.py    sbomify/apps/core/tests/test_dramatiq_broker.py | tee test_results.txt",
+   "library": null,
+   "app_test": "test target: `docker compose -f docker-compose.tests.yml exec -T tests uv run pytest --tb=short -v -rs    sbomify/apps/core/tests/test_redis_protocol_compat.py    sbomify/app` in .",
+   "step_env": {},
+   "env": {
+    "REDIS_IMAGE": "${{ matrix.server }}"
+   },
+   "regex": "Redis\\ protocol\\ \\(valkey/valkey:9\\-alpine\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "server": "valkey/valkey:9-alpine"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/sbomify/sbomify/553af8aaec991085cfea642a2961b19639067430/.github/workflows/ci-cd.yml#L316",
+  "https://raw.githubusercontent.com/sbomify/sbomify/553af8aaec991085cfea642a2961b19639067430/pyproject.toml",
+  "config without -n"
+ ]
+}

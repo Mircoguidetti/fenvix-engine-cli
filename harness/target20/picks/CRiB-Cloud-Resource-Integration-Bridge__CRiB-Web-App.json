@@ -1,0 +1,64 @@
+{
+ "workflow_file": "alpha.yml",
+ "workflow_path": ".github/workflows/alpha.yml",
+ "test_workflow_file": ".github/workflows/alpha.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CRiB-Cloud-Resource-Integration-Bridge/CRiB-Web-App/74a81ed370ada133f624fcc17417be88f75bcfc1/.github/workflows/alpha.yml#L17 services.db.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CRiB-Cloud-Resource-Integration-Bridge/CRiB-Web-App/74a81ed370ada133f624fcc17417be88f75bcfc1/.github/workflows/alpha.yml#L44 step: npm test",
+     "https://raw.githubusercontent.com/CRiB-Cloud-Resource-Integration-Bridge/CRiB-Web-App/74a81ed370ada133f624fcc17417be88f75bcfc1/backend/package.json#L109 test: node --test test/alpha.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/CRiB-Cloud-Resource-Integration-Bridge/CRiB-Web-App/74a81ed370ada133f624fcc17417be88f75bcfc1/.github/workflows/alpha.yml#L42 step ``: node --require ./test/google-fixture.js server.js > \"$RUNNER_TEMP/crib.log\" 2>&1 &",
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgres://postgres:local-fixture@127.0.0.1:5432/cribDB",
+    "PORT": "18402",
+    "FRONTEND_URL": "http://127.0.0.1:18402",
+    "GOOGLE_REDIRECT_URI": "http://127.0.0.1:18402/auth/google/callback",
+    "GOOGLE_CLIENT_ID": "fixture",
+    "GOOGLE_CLIENT_SECRET": "fixture"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/CRiB-Cloud-Resource-Integration-Bridge/CRiB-Web-App/74a81ed370ada133f624fcc17417be88f75bcfc1/backend/package.json#L109",
+  "",
+  ""
+ ]
+}

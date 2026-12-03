@@ -1,0 +1,18 @@
+{
+ "repo": "wondermoney/wondermoney",
+ "jobs": [
+  {
+   "job_id": "web-e2e",
+   "name": "Web E2E smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/wondermoney/wondermoney/9542937ca21a978601bbe624e84eb366546c2300/.github/workflows/ci.yml",
+   "regex": "Web\\ E2E\\ smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

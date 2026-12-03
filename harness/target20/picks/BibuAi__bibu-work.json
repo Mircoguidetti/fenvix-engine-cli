@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck,\\ Lint,\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Typecheck, Lint, Tests",
+   "postgres": "https://raw.githubusercontent.com/BibuAi/bibu-work/037060c305bab9d4bc0b5e26c7f9f1380039fa30/.github/workflows/ci.yml#L21 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BibuAi/bibu-work/037060c305bab9d4bc0b5e26c7f9f1380039fa30/.github/workflows/ci.yml#L47 step: pnpm test",
+     "https://raw.githubusercontent.com/BibuAi/bibu-work/037060c305bab9d4bc0b5e26c7f9f1380039fa30/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_ADMIN_URL": "postgres://postgres:postgres@localhost:5432/bibu_test"
+   },
+   "regex": "Typecheck,\\ Lint,\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/BibuAi/bibu-work/037060c305bab9d4bc0b5e26c7f9f1380039fa30/vitest.config.ts#L8",
+  "https://raw.githubusercontent.com/BibuAi/bibu-work/037060c305bab9d4bc0b5e26c7f9f1380039fa30/vitest.config.ts#L8",
+  ""
+ ]
+}

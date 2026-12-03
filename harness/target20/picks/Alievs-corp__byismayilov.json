@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/Alievs-corp/byismayilov/0ef0af7360e26ef450c19cd03f794fd0eab22c87/.github/workflows/ci.yml#L56 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Alievs-corp/byismayilov/0ef0af7360e26ef450c19cd03f794fd0eab22c87/.github/workflows/ci.yml#L147 step: pnpm test",
+     "https://raw.githubusercontent.com/Alievs-corp/byismayilov/0ef0af7360e26ef450c19cd03f794fd0eab22c87/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://byismayilov@localhost:5432/byismayilov",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "S3_ENDPOINT": "http://localhost:9000",
+    "S3_REGION": "eu-central",
+    "S3_BUCKET": "byismayilov",
+    "S3_ACCESS_KEY_ID": "byismayilov",
+    "SMTP_HOST": "localhost",
+    "SMTP_PORT": "1025",
+    "SMTP_USER": "byismayilov",
+    "SMTP_FROM": "byismayilov <no-reply@example.com>",
+    "BOOKING_NOTIFY_EMAIL": "salon@example.com",
+    "MAILPIT_URL": "http://localhost:8025"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Alievs-corp/byismayilov/0ef0af7360e26ef450c19cd03f794fd0eab22c87/vitest.config.mts#L16",
+  "https://raw.githubusercontent.com/Alievs-corp/byismayilov/0ef0af7360e26ef450c19cd03f794fd0eab22c87/vitest.config.mts#L16",
+  ""
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "workflow_file": "octavi.yml",
+ "workflow_path": ".github/workflows/octavi.yml",
+ "test_workflow_file": ".github/workflows/octavi.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-sequential \\(24\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-sequential",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/chairemobilite/octavi/4b9f686bd151a4f4465a77fc3335c104146628a0/.github/workflows/octavi.yml#L93 services.postgres.image postgis/postgis",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/chairemobilite/octavi/4b9f686bd151a4f4465a77fc3335c104146628a0/.github/workflows/octavi.yml#L131 step: yarn test:sequential",
+     "https://raw.githubusercontent.com/chairemobilite/octavi/4b9f686bd151a4f4465a77fc3335c104146628a0/package.json#L36 test:sequential: yarn workspace octavi-backend run test:sequential",
+     "https://raw.githubusercontent.com/chairemobilite/octavi/4b9f686bd151a4f4465a77fc3335c104146628a0/packages/octavi-backend/package.json#L25 test:sequential: echo 'NODE_ENV=test jest --config=jest.sequential.config.js --runInBand'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:sequential",
+   "library": null,
+   "app_test": "test target: `yarn test:sequential` in .",
+   "step_env": {},
+   "env": {
+    "PG_CONNECTION_STRING_PREFIX": "postgres://testuser:testpassword@localhost:5432/",
+    "PG_DATABASE_TEST": "testdb"
+   },
+   "regex": "test\\-sequential \\(24\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "24.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/chairemobilite/octavi/4b9f686bd151a4f4465a77fc3335c104146628a0/packages/octavi-backend/package.json#L25",
+  "",
+  ""
+ ]
+}

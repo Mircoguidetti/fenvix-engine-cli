@@ -1,0 +1,76 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/console-api.yml",
+ "caller_job": "console-checks",
+ "test_job_names": [
+  "console\\-checks / server\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ProofVisorAI/proofvisor/db105d692dcfdf9038ebdfb47cb32137d473ade5/.github/workflows/console-api.yml#L75 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ProofVisorAI/proofvisor/db105d692dcfdf9038ebdfb47cb32137d473ade5/.github/workflows/console-api.yml#L136 step: node --test ci/startup-env.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/ProofVisorAI/proofvisor/db105d692dcfdf9038ebdfb47cb32137d473ade5/.github/workflows/console-api.yml#L185 step `Start API`: npx tsx src/index.ts &",
+   "cmd": "node --test ci/startup-env.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test ci/startup-env.test.mjs` in server",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://proofvisor:devpw@127.0.0.1:5432/proofvisor",
+    "JWT_SECRET": "ci_only_secret_at_least_32_bytes_of_entropy_here_ok",
+    "ALLOWED_ORIGINS": "http://127.0.0.1:8787",
+    "PORT": "8985",
+    "TZ": "Asia/Tokyo",
+    "NODE_ENV": "production",
+    "CARGO_BUILD_JOBS": "2",
+    "PG_IMAGE": "postgres:16-alpine",
+    "TMPDIR": "${{ runner.temp }}",
+    "APP_BASE_URL": "https://proofvisor.com",
+    "SMTP_URL": "smtp://ci:ci@127.0.0.1:2525",
+    "CONSOLE_DOCS_ROOT": "/tmp/console-root",
+    "SPA_ORIGIN": "http://127.0.0.1:8787",
+    "API_BASE": "http://127.0.0.1:8985",
+    "ALLOW_INTERNAL_WEBHOOK_TARGETS": "true",
+    "WEBHOOK_SWEEPER_INTERVAL_MS": "1000",
+    "PROOFVISORD": "${{ github.workspace }}/target/debug/proofvisord",
+    "PVCTL": "${{ github.workspace }}/target/debug/pvctl",
+    "PUSH_E2E_CLEANUP": "1"
+   },
+   "regex": "console\\-checks / server\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ProofVisorAI/proofvisor/db105d692dcfdf9038ebdfb47cb32137d473ade5/.github/workflows/console-api.yml#L136",
+  "",
+  ""
+ ]
+}

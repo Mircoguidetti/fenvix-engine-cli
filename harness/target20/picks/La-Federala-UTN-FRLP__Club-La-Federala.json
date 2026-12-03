@@ -1,0 +1,53 @@
+{
+ "workflow_file": "staging-cd.yml",
+ "workflow_path": ".github/workflows/staging-cd.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": "backend-ci",
+ "test_job_names": [
+  "backend\\-ci / Backend\\ \\(typecheck,\\ build,\\ tests\\)"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (typecheck, build, tests)",
+   "postgres": "https://raw.githubusercontent.com/La-Federala-UTN-FRLP/Club-La-Federala/bd8b7250ac4eb28b943599ef3587e51c1b483b44/.github/workflows/backend-ci.yml#L34 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/La-Federala-UTN-FRLP/Club-La-Federala/bd8b7250ac4eb28b943599ef3587e51c1b483b44/.github/workflows/backend-ci.yml#L91 step: npm test",
+     "https://raw.githubusercontent.com/La-Federala-UTN-FRLP/Club-La-Federala/bd8b7250ac4eb28b943599ef3587e51c1b483b44/Backend/package.json#L12 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in Backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://federala_ci:federala_ci@127.0.0.1:5432/federala_ci?schema=public",
+    "CHECKPOINT_DISABLE": "1",
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}",
+    "DIRECT_URL": "${{ env.TEST_DATABASE_URL }}"
+   },
+   "regex": "backend\\-ci / Backend\\ \\(typecheck,\\ build,\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/La-Federala-UTN-FRLP/Club-La-Federala/bd8b7250ac4eb28b943599ef3587e51c1b483b44/Backend/package.json#L12",
+  "https://raw.githubusercontent.com/La-Federala-UTN-FRLP/Club-La-Federala/bd8b7250ac4eb28b943599ef3587e51c1b483b44/Backend/jest.config.js",
+  "config without a serial key"
+ ]
+}

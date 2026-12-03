@@ -1,0 +1,62 @@
+{
+ "workflow_file": "umbod-ci.yml",
+ "workflow_path": ".github/workflows/umbod-ci.yml",
+ "test_workflow_file": ".github/workflows/umbod-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "umbod\\ Backend\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "umbod Backend Tests",
+   "postgres": "https://raw.githubusercontent.com/computerlovetech/umbod/a77d25b79a7b007702ecd2a9c745c98287bf2011/.github/workflows/umbod-ci.yml#L213 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/computerlovetech/umbod/a77d25b79a7b007702ecd2a9c745c98287bf2011/.github/workflows/umbod-ci.yml#L242 step: uv run --locked pytest tests -q -n auto --dist=worksteal --cov --cov-report=xml:coverage.xml --durations=30 --durations-min=0.1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --locked pytest tests -q -n auto --dist=worksteal --cov --cov-report=xml:coverage.xml --durations=30 --durations-min=0.1",
+   "library": null,
+   "app_test": "test target: `uv run --locked pytest tests -q -n auto --dist=worksteal --cov --cov-report=xml:coverage.xml --durations=30 --durations-min=0.1` in umbod/api",
+   "step_env": {
+    "UMBOD_TEST_POSTGRES_DSN": "postgresql://postgres:umbod_contract@127.0.0.1:${{ job.services.postgres.ports[5432] }}/umbod_contract"
+   },
+   "env": {
+    "UMBOD_TEST_POSTGRES_DSN": "postgresql://postgres:umbod_contract@127.0.0.1:${{ job.services.postgres.ports[5432] }}/umbod_contract"
+   },
+   "regex": "umbod\\ Backend\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/computerlovetech/umbod/a77d25b79a7b007702ecd2a9c745c98287bf2011/.github/workflows/umbod-ci.yml#L242",
+  "",
+  ""
+ ]
+}

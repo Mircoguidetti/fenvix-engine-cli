@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint,\\ typecheck,\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "lint, typecheck, test",
+   "postgres": "https://raw.githubusercontent.com/biletflow/biletflow/dc2bb13c4015fe6a80ddb91c4c90f1c9d5e103b0/.github/workflows/ci.yml#L19 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/biletflow/biletflow/dc2bb13c4015fe6a80ddb91c4c90f1c9d5e103b0/.github/workflows/ci.yml#L82 step: RUN_HTTP_INTEGRATION=1 pnpm --filter web exec vitest run src/lib/auth.http.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "RUN_HTTP_INTEGRATION=1 pnpm --filter web exec vitest run src/lib/auth.http.test.ts",
+   "library": null,
+   "app_test": "test target: `RUN_HTTP_INTEGRATION=1 pnpm --filter web exec vitest run src/lib/auth.http.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://biletflow:biletflow@localhost:5432/biletflow_test?schema=public",
+    "BETTER_AUTH_SECRET": "ci-secret-not-used-anywhere-else",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "TICKET_SIGNING_KEY": "ci-ticket-signing-key",
+    "CAMPAIGN_SIGNING_KEY": "ci-campaign-signing-key",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+    "RUN_AUTH_INTEGRATION": "1"
+   },
+   "regex": "lint,\\ typecheck,\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/biletflow/biletflow/dc2bb13c4015fe6a80ddb91c4c90f1c9d5e103b0/.github/workflows/ci.yml#L82",
+  "",
+  ""
+ ]
+}

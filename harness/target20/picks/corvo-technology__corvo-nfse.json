@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Check\\ api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": "Check api",
+   "postgres": "https://raw.githubusercontent.com/corvo-technology/corvo-nfse/c0f0e5e4d9e8930086419b2cd61cec0cb1dc85f1/.github/workflows/ci.yml#L27 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/corvo-technology/corvo-nfse/c0f0e5e4d9e8930086419b2cd61cec0cb1dc85f1/.github/workflows/ci.yml#L92 step: yarn test --runInBand --ci --json --outputFile=jest-results.json",
+     "https://raw.githubusercontent.com/corvo-technology/corvo-nfse/c0f0e5e4d9e8930086419b2cd61cec0cb1dc85f1/api/package.json#L34 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test --runInBand --ci --json --outputFile=jest-results.json",
+   "library": null,
+   "app_test": "test target: `yarn test --runInBand --ci --json --outputFile=jest-results.json` in api",
+   "step_env": {
+    "NODE_ENV": "test",
+    "MIGRATION_TEST_DATABASE_URL": "postgresql://corvo:corvo@localhost:5432/corvo_test",
+    "POSTGRES_POOL_TEST_DATABASE_URL": "postgresql://corvo:corvo@localhost:5432/corvo_test",
+    "PGBOUNCER_TEST_URL": "postgresql://corvo_pgb_runtime:pgb@localhost:6432/corvo_test",
+    "AUTH_TEST_REDIS_URL": "redis://localhost:6379",
+    "RATE_LIMIT_TEST_REDIS_URL": "redis://localhost:6379",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "MIGRATION_TEST_DATABASE_URL": "postgresql://corvo:corvo@localhost:5432/corvo_test",
+    "POSTGRES_POOL_TEST_DATABASE_URL": "postgresql://corvo:corvo@localhost:5432/corvo_test",
+    "PGBOUNCER_TEST_URL": "postgresql://corvo_pgb_runtime:pgb@localhost:6432/corvo_test",
+    "AUTH_TEST_REDIS_URL": "redis://localhost:6379",
+    "RATE_LIMIT_TEST_REDIS_URL": "redis://localhost:6379",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "Check\\ api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/corvo-technology/corvo-nfse/c0f0e5e4d9e8930086419b2cd61cec0cb1dc85f1/api/package.json#L34",
+  "",
+  ""
+ ]
+}

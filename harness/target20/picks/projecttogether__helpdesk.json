@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests\\ \\(PostgreSQL\\ 18,\\ Mailpit\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests (PostgreSQL 18, Mailpit)",
+   "postgres": "https://raw.githubusercontent.com/projecttogether/helpdesk/e66a72665da712d16e13086c24502dcc1e8be1d8/.github/workflows/ci.yaml#L84 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/projecttogether/helpdesk/e66a72665da712d16e13086c24502dcc1e8be1d8/.github/workflows/ci.yaml#L109 step: npm run test:integration",
+     "https://raw.githubusercontent.com/projecttogether/helpdesk/e66a72665da712d16e13086c24502dcc1e8be1d8/package.json#L32 test:integration: npm run test:integration --workspace @helpdesk/server",
+     "https://raw.githubusercontent.com/projecttogether/helpdesk/e66a72665da712d16e13086c24502dcc1e8be1d8/apps/server/package.json#L12 test:integration: vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "MAILPIT_API_URL": "http://localhost:8028",
+    "MAILPIT_SMTP_PORT": "1028"
+   },
+   "regex": "Integration\\ tests\\ \\(PostgreSQL\\ 18,\\ Mailpit\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/projecttogether/helpdesk/e66a72665da712d16e13086c24502dcc1e8be1d8/apps/server/vitest.config.ts#L23",
+  "https://raw.githubusercontent.com/projecttogether/helpdesk/e66a72665da712d16e13086c24502dcc1e8be1d8/apps/server/vitest.config.ts#L23",
+  ""
+ ]
+}

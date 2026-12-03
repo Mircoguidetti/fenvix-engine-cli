@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(lint\\ \\+\\ Vitest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "integration/phase1"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (lint + Vitest)",
+   "postgres": "https://raw.githubusercontent.com/HWR-SE-Project/TerraGuessr/7486ad20ab8647c964e1543c1e61266f6caab3e9/.github/workflows/ci.yml#L173 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HWR-SE-Project/TerraGuessr/7486ad20ab8647c964e1543c1e61266f6caab3e9/.github/workflows/ci.yml#L226 step: npm test --if-present",
+     "https://raw.githubusercontent.com/HWR-SE-Project/TerraGuessr/7486ad20ab8647c964e1543c1e61266f6caab3e9/backend/package.json#L14 test: vitest run --exclude '**/integration/**'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --if-present",
+   "library": null,
+   "app_test": "test target: `npm test --if-present` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://terraguessr:terraguessr@localhost:5432/terraguessr"
+   },
+   "regex": "Backend\\ \\(lint\\ \\+\\ Vitest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/HWR-SE-Project/TerraGuessr/7486ad20ab8647c964e1543c1e61266f6caab3e9/backend/package.json#L14",
+  "",
+  ""
+ ]
+}

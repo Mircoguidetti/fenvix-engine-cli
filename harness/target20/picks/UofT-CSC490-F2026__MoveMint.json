@@ -1,0 +1,67 @@
+{
+ "workflow_file": "coverage.yml",
+ "workflow_path": ".github/workflows/coverage.yml",
+ "test_workflow_file": ".github/workflows/coverage.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/UofT-CSC490-F2026/MoveMint/1640ffa279dba8e1f1a630ed43102fd5ce3f61cf/.github/workflows/coverage.yml#L27 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UofT-CSC490-F2026/MoveMint/1640ffa279dba8e1f1a630ed43102fd5ce3f61cf/.github/workflows/coverage.yml#L71 step: python -m pytest backend -q --cov --cov-report= --junitxml=build/coverage/pytest-backend.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest backend -q --cov --cov-report= --junitxml=build/coverage/pytest-backend.xml",
+   "library": null,
+   "app_test": "test target: `python -m pytest backend -q --cov --cov-report= --junitxml=build/coverage/pytest-backend.xml` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://movemint:movemint@localhost:5432/movemint_test",
+    "AWS_EC2_METADATA_DISABLED": "true"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "tests.yml",
+   ".github/workflows/tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/UofT-CSC490-F2026/MoveMint/1640ffa279dba8e1f1a630ed43102fd5ce3f61cf/.github/workflows/coverage.yml#L71",
+  "",
+  ""
+ ]
+}

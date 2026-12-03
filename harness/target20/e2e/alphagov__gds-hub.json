@@ -1,0 +1,18 @@
+{
+ "repo": "alphagov/gds-hub",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end tests (Playwright)",
+   "file": ".github/workflows/test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04-arm",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/alphagov/gds-hub/d59c58dcab58d48fec3570f91ccf864bae2f4757/.github/workflows/test.yml",
+   "regex": "Test / End\\-to\\-end\\ tests\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

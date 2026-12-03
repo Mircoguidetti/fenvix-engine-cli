@@ -1,0 +1,18 @@
+{
+ "repo": "ReportAId/scribeaid-oss",
+ "jobs": [
+  {
+   "job_id": "app-browser",
+   "name": "App (browser tests)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/ReportAId/scribeaid-oss/881ef5946f4e002d4add97aeed95fa4eca848234/.github/workflows/ci.yml",
+   "regex": "App\\ \\(browser\\ tests\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

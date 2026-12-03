@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PauseAI/pfp-hub/52dfe4cac4cf25e0a5a286d9025a3699a7d5d021/.github/workflows/ci.yml#L41 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PauseAI/pfp-hub/52dfe4cac4cf25e0a5a286d9025a3699a7d5d021/.github/workflows/ci.yml#L61 step: npm test",
+     "https://raw.githubusercontent.com/PauseAI/pfp-hub/52dfe4cac4cf25e0a5a286d9025a3699a7d5d021/package.json#L36 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/PauseAI/pfp-hub/52dfe4cac4cf25e0a5a286d9025a3699a7d5d021/vitest.config.mts#L15",
+  "https://raw.githubusercontent.com/PauseAI/pfp-hub/52dfe4cac4cf25e0a5a286d9025a3699a7d5d021/vitest.config.mts#L15",
+  ""
+ ]
+}

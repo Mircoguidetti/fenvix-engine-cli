@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration",
+   "postgres": "https://raw.githubusercontent.com/Sefaria/sefaria-social/ffabd54aab39b1e6e4be999cd371ebc255c3d6be/.github/workflows/ci.yml#L187 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Sefaria/sefaria-social/ffabd54aab39b1e6e4be999cd371ebc255c3d6be/.github/workflows/ci.yml#L293 step: npx vitest run --project integration --reporter=default --reporter=junit --outputFile.junit=test-results/integration.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --project integration --reporter=default --reporter=junit --outputFile.junit=test-results/integration.xml",
+   "library": null,
+   "app_test": "test target: `npx vitest run --project integration --reporter=default --reporter=junit --outputFile.junit=test-results/integration.xml` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://social:social@localhost:5432/sefaria_social_test",
+    "EVENT": "${{ github.event_name }}",
+    "PR_BASE": "${{ github.event.pull_request.base.sha }}",
+    "MQ_BASE": "${{ github.event.merge_group.base_sha }}",
+    "PUSH_BEFORE": "${{ github.event.before }}",
+    "DATABASE_URL": "postgres://social:social@localhost:5432/sefaria_social_test",
+    "USER_DELETED_WEBHOOK_SECRET": "ci-smoke-only",
+    "LOG_LEVEL": "error"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Sefaria/sefaria-social/ffabd54aab39b1e6e4be999cd371ebc255c3d6be/vitest.config.ts#L64",
+  "https://raw.githubusercontent.com/Sefaria/sefaria-social/ffabd54aab39b1e6e4be999cd371ebc255c3d6be/vitest.config.ts#L64",
+  ""
+ ]
+}

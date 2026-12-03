@@ -1,0 +1,56 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI / Integration\\ \\(SQLite,\\ sql\\.js,\\ libSQL,\\ PGlite,\\ PostgreSQL,\\ MySQL,\\ MariaDB\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration (SQLite, sql.js, libSQL, PGlite, PostgreSQL, MySQL, MariaDB)",
+   "postgres": "https://raw.githubusercontent.com/VSRepository/VSRepoMikroOrmAdapter/d8ebf718891c11a0b1e560a79c09abe424f79517/.github/workflows/ci.yml#L75 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VSRepository/VSRepoMikroOrmAdapter/d8ebf718891c11a0b1e560a79c09abe424f79517/.github/workflows/ci.yml#L138 step: bun run test:integration test/sqlite test/sqljs test/libsql test/pglite test/postgres test/mysql test/mariadb",
+     "https://raw.githubusercontent.com/VSRepository/VSRepoMikroOrmAdapter/d8ebf718891c11a0b1e560a79c09abe424f79517/package.json#L86 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:integration test/sqlite test/sqljs test/libsql test/pglite test/postgres test/mysql test/mariadb",
+   "library": null,
+   "app_test": "test target: `bun run test:integration test/sqlite test/sqljs test/libsql test/pglite test/postgres test/mysql test/mariadb` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_URL": "postgresql://vsrepo:vsrepo@localhost:5432/vsrepo_test",
+    "MYSQL_URL": "mysql://vsrepo:vsrepo@localhost:3306/vsrepo_test",
+    "MARIADB_URL": "mysql://vsrepo:vsrepo@localhost:3307/vsrepo_test"
+   },
+   "regex": "CI / Integration\\ \\(SQLite,\\ sql\\.js,\\ libSQL,\\ PGlite,\\ PostgreSQL,\\ MySQL,\\ MariaDB\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/VSRepository/VSRepoMikroOrmAdapter/d8ebf718891c11a0b1e560a79c09abe424f79517/package.json#L86",
+  "https://raw.githubusercontent.com/VSRepository/VSRepoMikroOrmAdapter/d8ebf718891c11a0b1e560a79c09abe424f79517/vitest.integration.config.ts",
+  "config without a serial key"
+ ]
+}

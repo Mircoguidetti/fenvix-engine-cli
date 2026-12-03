@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci-comandas.yml",
+ "workflow_path": ".github/workflows/ci-comandas.yml",
+ "test_workflow_file": ".github/workflows/ci-comandas.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "feat/comandas-mvp"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Novos-Projetos-SAAS/marmitaria-benedito-backend/13b35785c3e1c939a6e9283a67821cd10c2207eb/.github/workflows/ci-comandas.yml#L12 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Novos-Projetos-SAAS/marmitaria-benedito-backend/13b35785c3e1c939a6e9283a67821cd10c2207eb/.github/workflows/ci-comandas.yml#L43 step: npm test",
+     "https://raw.githubusercontent.com/Novos-Projetos-SAAS/marmitaria-benedito-backend/13b35785c3e1c939a6e9283a67821cd10c2207eb/package.json#L10 test: node --test scripts/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "development",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_NAME": "marmitaria_benedito_dev",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "JWT_SECRET": "ci-only-random-independent-key-32-bytes-minimum",
+    "SEED_ADMIN_EMAIL": "ci-admin@example.invalid",
+    "SEED_ADMIN_PASSWORD": "ci-only-admin-password-1234",
+    "ALLOWED_ORIGINS": "http://localhost:3000",
+    "CI_DB_TEST": "true"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Novos-Projetos-SAAS/marmitaria-benedito-backend/13b35785c3e1c939a6e9283a67821cd10c2207eb/package.json#L10",
+  "",
+  ""
+ ]
+}

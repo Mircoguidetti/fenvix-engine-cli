@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "FILO\\ checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "FILO checks",
+   "postgres": "https://raw.githubusercontent.com/FILO-GPS/C19-FILO/5adb79b3bd515f39aedb3278f4dfe161340a18b3/.github/workflows/ci.yml#L21 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FILO-GPS/C19-FILO/5adb79b3bd515f39aedb3278f4dfe161340a18b3/.github/workflows/ci.yml#L55 step: npm test",
+     "https://raw.githubusercontent.com/FILO-GPS/C19-FILO/5adb79b3bd515f39aedb3278f4dfe161340a18b3/package.json#L27 test: vitest run --config vitest.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://filo:ci_only_password@127.0.0.1:5432/filo_test?schema=public",
+    "LLM_PROVIDER_MODE": "mock",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "NEXT_PUBLIC_API_BASE_URL": "http://localhost:3001/api",
+    "VITE_API_BASE_URL": "http://localhost:3001/api",
+    "HUSKY": "0"
+   },
+   "regex": "FILO\\ checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/FILO-GPS/C19-FILO/5adb79b3bd515f39aedb3278f4dfe161340a18b3/package.json#L27",
+  "https://raw.githubusercontent.com/FILO-GPS/C19-FILO/5adb79b3bd515f39aedb3278f4dfe161340a18b3/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

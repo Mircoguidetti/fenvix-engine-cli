@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ on\\ Node\\ 22"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test on Node ${{ matrix.node }}",
+   "postgres": "https://raw.githubusercontent.com/udibo/migrate-from-oauth2-server/3685ccbb9a0081a988c20d23d1f4565b79482b86/.github/workflows/ci.yml#L23 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/udibo/migrate-from-oauth2-server/3685ccbb9a0081a988c20d23d1f4565b79482b86/.github/workflows/ci.yml#L51 step: npm test",
+     "https://raw.githubusercontent.com/udibo/migrate-from-oauth2-server/3685ccbb9a0081a988c20d23d1f4565b79482b86/package.json#L12 test: node --test --test-concurrency=1 \"test/*.test.js\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "SESSION_SECRET": "ci-only-secret"
+   },
+   "regex": "Test\\ on\\ Node\\ 22",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/udibo/migrate-from-oauth2-server/3685ccbb9a0081a988c20d23d1f4565b79482b86/package.json#L12",
+  "",
+  ""
+ ]
+}

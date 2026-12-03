@@ -1,0 +1,92 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend",
+  "Database\\ backup"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend",
+   "postgres": "https://raw.githubusercontent.com/Vybecode-LTD/Ide_AI/c7759d305440a8049740ed2ee2e4407598cf295c/.github/workflows/ci.yml#L71 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vybecode-LTD/Ide_AI/c7759d305440a8049740ed2ee2e4407598cf295c/.github/workflows/ci.yml#L98 step: poetry run python -m pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run python -m pytest -q",
+   "library": null,
+   "app_test": "test target: `poetry run python -m pytest -q` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/ideai_ci"
+   },
+   "regex": "Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "backup",
+   "name": "Database backup",
+   "postgres": "https://raw.githubusercontent.com/Vybecode-LTD/Ide_AI/c7759d305440a8049740ed2ee2e4407598cf295c/.github/workflows/ci.yml#L71 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vybecode-LTD/Ide_AI/c7759d305440a8049740ed2ee2e4407598cf295c/.github/workflows/ci.yml#L192 step: python -m pytest -q -rs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q -rs",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q -rs` in ops/db-backup",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "ci",
+    "BACKUP_REQUIRE_INTEGRATION": "1",
+    "BACKUP_TEST_DATABASE_URL": "postgresql://ci:ci@localhost:5432/backup_src",
+    "BACKUP_TEST_RESTORE_DATABASE_URL": "postgresql://ci:ci@localhost:5432/backup_restore"
+   },
+   "regex": "Database\\ backup",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Vybecode-LTD/Ide_AI/c7759d305440a8049740ed2ee2e4407598cf295c/.github/workflows/ci.yml#L98",
+  "",
+  ""
+ ]
+}

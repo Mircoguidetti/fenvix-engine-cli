@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "ci",
+   "postgres": "https://raw.githubusercontent.com/BOLT-IF/bolt-club-hq/f83785acf8f19e1cc9f827c7b39fdefbc1510633/.github/workflows/ci.yml#L25 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BOLT-IF/bolt-club-hq/f83785acf8f19e1cc9f827c7b39fdefbc1510633/.github/workflows/ci.yml#L74 step: npm test",
+     "https://raw.githubusercontent.com/BOLT-IF/bolt-club-hq/f83785acf8f19e1cc9f827c7b39fdefbc1510633/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/club_test"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/BOLT-IF/bolt-club-hq/f83785acf8f19e1cc9f827c7b39fdefbc1510633/vitest.config.ts#L59",
+  "https://raw.githubusercontent.com/BOLT-IF/bolt-club-hq/f83785acf8f19e1cc9f827c7b39fdefbc1510633/vitest.config.ts#L59",
+  ""
+ ]
+}

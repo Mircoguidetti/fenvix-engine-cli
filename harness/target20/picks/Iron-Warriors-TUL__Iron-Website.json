@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck,\\ lint,\\ test,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Typecheck, lint, test, build",
+   "postgres": "https://raw.githubusercontent.com/Iron-Warriors-TUL/Iron-Website/bd5ea78db51cd7cb5acd559ba2f2678c5d1a427c/.github/workflows/ci.yml#L23 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Iron-Warriors-TUL/Iron-Website/bd5ea78db51cd7cb5acd559ba2f2678c5d1a427c/.github/workflows/ci.yml#L77 step: pnpm test",
+     "https://raw.githubusercontent.com/Iron-Warriors-TUL/Iron-Website/bd5ea78db51cd7cb5acd559ba2f2678c5d1a427c/package.json#L13 test: node --import tsx --test tests/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://iw_user:iw_dev_password@localhost:55432/ironwarriors",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "Typecheck,\\ lint,\\ test,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Iron-Warriors-TUL/Iron-Website/bd5ea78db51cd7cb5acd559ba2f2678c5d1a427c/package.json#L13",
+  "",
+  ""
+ ]
+}

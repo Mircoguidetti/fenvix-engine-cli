@@ -1,0 +1,71 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Runtime\\ security"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "production",
+   "name": "Runtime security",
+   "postgres": "https://raw.githubusercontent.com/neanderhq/gather/269abf26cab99c44020950cd723a6d93d057e5a9/.github/workflows/check.yml#L48 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/neanderhq/gather/269abf26cab99c44020950cd723a6d93d057e5a9/.github/workflows/check.yml#L108 step: PUBLISH_TEST_DATABASE_URL=postgresql://pages_runtime:pages_runtime_ci_only@127.0.0.1:5432/pages_publish_check node --test tests/publishing-postgres.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "PUBLISH_TEST_DATABASE_URL=postgresql://pages_runtime:pages_runtime_ci_only@127.0.0.1:5432/pages_publish_check node --test tests/publishing-postgres.test.ts",
+   "library": null,
+   "app_test": "test target: `PUBLISH_TEST_DATABASE_URL=postgresql://pages_runtime:pages_runtime_ci_only@127.0.0.1:5432/pages_publish_check node --test tests/publishing-postgres.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://template:template_ci_only@127.0.0.1:5432/template_check",
+    "NEANDER_TEMPLATE_TEST_DATABASE_URL": "postgresql://template:template_ci_only@127.0.0.1:5432/template_check",
+    "NEANDER_TEMPLATE_IMAGE": "pages:security",
+    "NEANDER_TEMPLATE_TEST_ORIGIN": "http://127.0.0.1:8080",
+    "APP_URL": "http://127.0.0.1:8080",
+    "BETTER_AUTH_SECRET": "template-ci-only-pages-BETTER_AUTH_SECRET-32-characters",
+    "DEMO_PASSWORD": "template-ci-only-pages-DEMO_PASSWORD-32-characters",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "template",
+    "PGPASSWORD": "template_ci_only",
+    "PLAYWRIGHT_MODULE": "playwright",
+    "PAGES_TEST_DEVICE": "android",
+    "PLAYWRIGHT_BROWSERS_PATH": "${{ runner.temp }}/pages-image-browser"
+   },
+   "regex": "Runtime\\ security",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/neanderhq/gather/269abf26cab99c44020950cd723a6d93d057e5a9/.github/workflows/check.yml#L108",
+  "",
+  ""
+ ]
+}

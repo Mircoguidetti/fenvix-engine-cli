@@ -1,0 +1,71 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest\\ \\(unit,\\ with\\ services\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": "pytest (unit, with services)",
+   "postgres": "https://raw.githubusercontent.com/mtrnix/metronix-memory/dc5012d153949425660543f3c489a325a20d69e5/.github/workflows/tests.yml#L22 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mtrnix/metronix-memory/dc5012d153949425660543f3c489a325a20d69e5/.github/workflows/tests.yml step: uv run pytest tests/unit -m \"not integration\" -q    --ignore=tests/unit/test_benchmarker_crud.py    --ignore=tests/unit/test_benchmarker_api.py    --ignore=test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/unit -m \"not integration\" -q    --ignore=tests/unit/test_benchmarker_crud.py    --ignore=tests/unit/test_benchmarker_api.py    --ignore=tests/unit/test_raw_documents.py    --tb=line | tee /tmp/pytest-unit.txt",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/unit -m \"not integration\" -q    --ignore=tests/unit/test_benchmarker_crud.py    --ignore=tests/unit/test_benchmarker_api.py    --ignore=test` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "metronix",
+    "POSTGRES_USER": "metronix",
+    "POSTGRES_PASSWORD": "metronix_test",
+    "NEO4J_HOST": "localhost",
+    "NEO4J_PORT": "7687",
+    "NEO4J_USER": "neo4j",
+    "NEO4J_PASSWORD": "metronix_test",
+    "QDRANT_HOST": "localhost",
+    "QDRANT_HTTP_PORT": "6333",
+    "QDRANT_GRPC_PORT": "6334",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "FERNET_KEY": "dqjEdyUEtViP3jqKjEhzRLVSFbFm62uMuVuQfq7_FsM=",
+    "METRONIX_MCP_API_KEY": "ci-test-key",
+    "METRONIX_SECRET_KEY": "ci-test-secret"
+   },
+   "regex": "pytest\\ \\(unit,\\ with\\ services\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/mtrnix/metronix-memory/dc5012d153949425660543f3c489a325a20d69e5/.github/workflows/tests.yml",
+  "https://raw.githubusercontent.com/mtrnix/metronix-memory/dc5012d153949425660543f3c489a325a20d69e5/pyproject.toml",
+  "config without -n"
+ ]
+}

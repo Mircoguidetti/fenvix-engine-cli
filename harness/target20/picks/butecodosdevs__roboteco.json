@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/butecodosdevs/roboteco/3733fb85f93e4d839f3c627d363d305d416104a7/.github/workflows/ci.yml#L88 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/butecodosdevs/roboteco/3733fb85f93e4d839f3c627d363d305d416104a7/.github/workflows/ci.yml#L151 step: pnpm test",
+     "https://raw.githubusercontent.com/butecodosdevs/roboteco/3733fb85f93e4d839f3c627d363d305d416104a7/package.json#L17 test: node --env-file-if-exists=.env --import tsx --test --test-concurrency=1 \"tests/**/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DISCORD_TOKEN": "x",
+    "DISCORD_CLIENT_ID": "x",
+    "DATABASE_URL": "postgres://roboteco:roboteco@localhost:5432/roboteco",
+    "S3_ENDPOINT": "http://localhost:3900",
+    "S3_ACCESS_KEY_ID": "x",
+    "S3_SECRET_ACCESS_KEY": "x",
+    "S3_BUCKET": "roboteco"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/butecodosdevs/roboteco/3733fb85f93e4d839f3c627d363d305d416104a7/package.json#L17",
+  "",
+  ""
+ ]
+}

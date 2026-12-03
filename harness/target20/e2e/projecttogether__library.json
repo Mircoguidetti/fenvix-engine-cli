@@ -1,0 +1,18 @@
+{
+ "repo": "projecttogether/library",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end tests (Keycloak, PostgreSQL 18)",
+   "file": ".github/workflows/ci.yaml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/projecttogether/library/7b6218bd1b331bb1fa7109d0ffbf82133ca614ae/playwright.config.ts",
+   "regex": "End\\-to\\-end\\ tests\\ \\(Keycloak,\\ PostgreSQL\\ 18\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

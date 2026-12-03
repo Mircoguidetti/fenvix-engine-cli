@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/GAHK-org/gahk_intern/0ac72ecd8d447333d62967a7168322fedffd4344/.github/workflows/ci.yml#L54 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GAHK-org/gahk_intern/0ac72ecd8d447333d62967a7168322fedffd4344/.github/workflows/ci.yml#L68 step: uv run python -m pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run python -m pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run python -m pytest -q` in app",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://gahk:gahk@localhost:5432/gahk",
+    "DJANGO_DEBUG": "1",
+    "DJANGO_SECRET_KEY": "ci-secret"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/GAHK-org/gahk_intern/0ac72ecd8d447333d62967a7168322fedffd4344/.github/workflows/ci.yml#L68",
+  "https://raw.githubusercontent.com/GAHK-org/gahk_intern/0ac72ecd8d447333d62967a7168322fedffd4344/app/pytest.ini",
+  "config without -n"
+ ]
+}

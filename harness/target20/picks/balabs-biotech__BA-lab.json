@@ -1,0 +1,61 @@
+{
+ "workflow_file": "product-passport-ci.yml",
+ "workflow_path": ".github/workflows/product-passport-ci.yml",
+ "test_workflow_file": ".github/workflows/product-passport-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "product\\-passport"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "product-passport",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/balabs-biotech/BA-lab/b19b744e949474a3bc9eddabb28c5852f13a921b/.github/workflows/product-passport-ci.yml#L37 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/balabs-biotech/BA-lab/b19b744e949474a3bc9eddabb28c5852f13a921b/.github/workflows/product-passport-ci.yml#L62 step: node --test supabase/tests/product-passport-functions.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test supabase/tests/product-passport-functions.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test supabase/tests/product-passport-functions.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGDATABASE": "postgres"
+   },
+   "regex": "product\\-passport",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/balabs-biotech/BA-lab/b19b744e949474a3bc9eddabb28c5852f13a921b/.github/workflows/product-passport-ci.yml#L62",
+  "",
+  ""
+ ]
+}

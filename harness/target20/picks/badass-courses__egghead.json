@@ -1,0 +1,58 @@
+{
+ "workflow_file": "db-tests.yml",
+ "workflow_path": ".github/workflows/db-tests.yml",
+ "test_workflow_file": ".github/workflows/db-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "progress\\-import"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "progress-import",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/badass-courses/egghead/cdc0b5df1d29638f758ff690ad2eae5b4b4b25ba/.github/workflows/db-tests.yml#L64 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/badass-courses/egghead/cdc0b5df1d29638f758ff690ad2eae5b4b4b25ba/.github/workflows/db-tests.yml#L97 step: pnpm progress:import:test",
+     "https://raw.githubusercontent.com/badass-courses/egghead/cdc0b5df1d29638f758ff690ad2eae5b4b4b25ba/package.json#L38 progress:import:test: pnpm --filter @egghead/web exec vitest run src/progress/import.test.ts src/progress/lesson-progress-sources.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm progress:import:test",
+   "library": null,
+   "app_test": "test target: `pnpm progress:import:test` in .",
+   "step_env": {},
+   "env": {
+    "LEFTHOOK": "0",
+    "PROGRESS_IMPORT_TEST_DATABASE_URL": "mysql://root:root@127.0.0.1:3306/progress_import_test",
+    "PROGRESS_EXPORT_TEST_PG_URL": "postgresql://postgres:postgres@localhost:5432/rails_export_test"
+   },
+   "regex": "progress\\-import",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/badass-courses/egghead/cdc0b5df1d29638f758ff690ad2eae5b4b4b25ba/package.json#L38",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "repo": "szl-holdings/platform",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "a11y-axe",
+   "name": "A11y axe / ${{ matrix.app.name }}",
+   "file": ".github/workflows/a11y.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/szl-holdings/platform/ed29bd93949875e9086f3fa48ead81ed104654a7/.github/workflows/a11y.yml",
+   "regex": "A11y\\ axe\\ /\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 6
+  },
+  {
+   "job_id": "e2e-app",
+   "name": "e2e-app (${{ matrix.app }})",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/szl-holdings/platform/ed29bd93949875e9086f3fa48ead81ed104654a7/.github/workflows/e2e.yml",
+   "regex": "e2e\\-app\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "e2e",
+   "name": "E2E Gate",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/szl-holdings/platform/ed29bd93949875e9086f3fa48ead81ed104654a7/.github/workflows/e2e.yml",
+   "regex": "E2E\\ Gate( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

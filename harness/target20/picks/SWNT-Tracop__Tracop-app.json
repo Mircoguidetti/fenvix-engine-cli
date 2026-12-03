@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SWNT-Tracop/Tracop-app/2067ccf5b4e4069886dc83a6a6c66b505fc4f4f7/.github/workflows/ci.yml#L26 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SWNT-Tracop/Tracop-app/2067ccf5b4e4069886dc83a6a6c66b505fc4f4f7/.github/workflows/ci.yml#L100 step: pnpm test",
+     "https://raw.githubusercontent.com/SWNT-Tracop/Tracop-app/2067ccf5b4e4069886dc83a6a6c66b505fc4f4f7/package.json#L15 test: turbo run test",
+     "https://raw.githubusercontent.com/SWNT-Tracop/Tracop-app/2067ccf5b4e4069886dc83a6a6c66b505fc4f4f7/apps/api/package.json#L12 test: jest --runInBand --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/SWNT-Tracop/Tracop-app/2067ccf5b4e4069886dc83a6a6c66b505fc4f4f7/.github/workflows/ci.yml#L73 step `Start built API and check health`: node apps/api/dist/main.js >/tmp/tracop-api.log 2>&1 &",
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "HUSKY": "0",
+    "REQUIRE_DOCKER": "1",
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://tracop_ci:tracop_ci_password@127.0.0.1:5432/tracop_ci",
+    "JWT_SECRET": "test-jwt-secret-not-for-real-use-000000000000",
+    "OTP_HMAC_SECRET": "test-otp-hmac-secret-not-for-real-use-00000000",
+    "RATE_LIMIT_HMAC_SECRET": "test-rate-limit-hmac-not-for-real-use-0000000",
+    "OTP_SENDER": "console",
+    "TELEGRAM_MODE": "webhook",
+    "TELEGRAM_BOT_TOKEN": "test-bot-token-not-for-real-use",
+    "TELEGRAM_WEBHOOK_SECRET": "test_webhook_secret",
+    "TELEGRAM_BOT_USERNAME": "tracop_test_bot"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/SWNT-Tracop/Tracop-app/2067ccf5b4e4069886dc83a6a6c66b505fc4f4f7/apps/api/package.json#L12",
+  "",
+  ""
+ ]
+}

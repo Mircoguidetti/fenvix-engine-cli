@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Critical\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Critical integration tests",
+   "postgres": "https://raw.githubusercontent.com/iflabx/langset/7d36d074063889ad391065bc80cd5607fdd9728d/.github/workflows/ci.yml#L78 step: docker run -d --name langset-ci-postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/iflabx/langset/7d36d074063889ad391065bc80cd5607fdd9728d/.github/workflows/ci.yml step: npx --no-install vitest run    tests/integration/v2-accounts.test.ts    tests/integration/v2-collaborative-draft.test.ts    tests/integration/confirmed-upload.t"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/iflabx/langset/7d36d074063889ad391065bc80cd5607fdd9728d/.github/workflows/ci.yml#L91 step `Start isolated PostgreSQL and MinIO`: > \"$RUNNER_TEMP/langset-ci-minio.log\" 2>&1 &",
+   "cmd": "npx --no-install vitest run    tests/integration/v2-accounts.test.ts    tests/integration/v2-collaborative-draft.test.ts    tests/integration/confirmed-upload.test.ts    tests/integration/regression-suites.test.ts",
+   "library": null,
+   "app_test": "test target: `npx --no-install vitest run    tests/integration/v2-accounts.test.ts    tests/integration/v2-collaborative-draft.test.ts    tests/integration/confirmed-upload.t` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "POSTGRES_PASSWORD": "synthetic-ci-postgres",
+    "DATABASE_URL": "postgresql://langset:synthetic-ci-postgres@127.0.0.1:1/langset",
+    "MINIO_ACCESS_KEY": "synthetic-ci-access",
+    "MINIO_SECRET_KEY": "synthetic-ci-storage",
+    "MINIO_BUCKET": "langset-ci",
+    "MINIO_ENDPOINT": "127.0.0.1",
+    "MINIO_PORT": "19000"
+   },
+   "regex": "Critical\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/iflabx/langset/7d36d074063889ad391065bc80cd5607fdd9728d/vitest.config.ts#L8",
+  "https://raw.githubusercontent.com/iflabx/langset/7d36d074063889ad391065bc80cd5607fdd9728d/vitest.config.ts#L8",
+  ""
+ ]
+}

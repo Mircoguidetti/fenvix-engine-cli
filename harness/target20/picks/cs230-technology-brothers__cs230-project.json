@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "server\\-db"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server-db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cs230-technology-brothers/cs230-project/da7d77a4916a9fbfd834741de3f4ee803a10b12a/.github/workflows/ci.yaml#L54 services.postgres.image postgres:17-bookworm@sha256:837bed18782820fe967067cb5328b02b0d9992c1be9a37ee0c9c492cfc03af3b",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cs230-technology-brothers/cs230-project/da7d77a4916a9fbfd834741de3f4ee803a10b12a/.github/workflows/ci.yaml#L90 step: uv run --group authorship --group server pytest tests/server -q -rs | tee pytest.log"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --group authorship --group server pytest tests/server -q -rs | tee pytest.log",
+   "library": null,
+   "app_test": "test target: `uv run --group authorship --group server pytest tests/server -q -rs | tee pytest.log` in .",
+   "step_env": {},
+   "env": {
+    "ROGUE_TEST_DATABASE_URL": "postgresql://rogue_test:dev-only-test-password@127.0.0.1:5432/rogue_test"
+   },
+   "regex": "server\\-db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cs230-technology-brothers/cs230-project/da7d77a4916a9fbfd834741de3f4ee803a10b12a/.github/workflows/ci.yaml#L90",
+  "https://raw.githubusercontent.com/cs230-technology-brothers/cs230-project/da7d77a4916a9fbfd834741de3f4ee803a10b12a/pyproject.toml",
+  "config without -n"
+ ]
+}

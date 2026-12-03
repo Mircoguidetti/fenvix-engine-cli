@@ -1,0 +1,102 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ tests\\ \\+\\ lint\\ \\+\\ types",
+  "Live\\-Qdrant\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": "Unit tests + lint + types",
+   "postgres": "https://raw.githubusercontent.com/LegaliteOfficial/legalite-ai/f3fa878defb0f0108db62d97cdeedc7851836f8e/.github/workflows/ci.yml#L47 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LegaliteOfficial/legalite-ai/f3fa878defb0f0108db62d97cdeedc7851836f8e/.github/workflows/ci.yml#L107 step: pytest -q --ignore=tests/integration"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pytest -q --ignore=tests/integration",
+   "library": null,
+   "app_test": "test target: `pytest -q --ignore=tests/integration` in .",
+   "step_env": {},
+   "env": {
+    "OPENAI_API_KEY": "sk-ci-dummy-not-a-real-key",
+    "DATABASE_URL": "postgresql://legalite:legalite_ci@localhost:5432/legalite_ci",
+    "QDRANT_URL": "http://localhost:6333",
+    "QDRANT_API_KEY": "ci-dummy-key",
+    "APP_ENV": "development",
+    "UPLOAD_DIR": "${{ github.workspace }}/.ci-uploads"
+   },
+   "regex": "Unit\\ tests\\ \\+\\ lint\\ \\+\\ types",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration",
+   "name": "Live-Qdrant integration tests",
+   "postgres": "https://raw.githubusercontent.com/LegaliteOfficial/legalite-ai/f3fa878defb0f0108db62d97cdeedc7851836f8e/.github/workflows/ci.yml#L47 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LegaliteOfficial/legalite-ai/f3fa878defb0f0108db62d97cdeedc7851836f8e/.github/workflows/ci.yml#L166 step: pytest -q tests/integration"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pytest -q tests/integration",
+   "library": null,
+   "app_test": "test target: `pytest -q tests/integration` in .",
+   "step_env": {},
+   "env": {
+    "OPENAI_API_KEY": "sk-ci-dummy-not-a-real-key",
+    "DATABASE_URL": "postgresql://legalite:legalite_ci@localhost:5432/legalite_ci",
+    "QDRANT_URL": "http://localhost:6333",
+    "QDRANT_API_KEY": "ci-integration-key",
+    "APP_ENV": "development",
+    "LEGALITE_INTEGRATION_ENABLED": "true",
+    "UPLOAD_DIR": "${{ github.workspace }}/.ci-uploads"
+   },
+   "regex": "Live\\-Qdrant\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/LegaliteOfficial/legalite-ai/f3fa878defb0f0108db62d97cdeedc7851836f8e/.github/workflows/ci.yml#L107",
+  "https://raw.githubusercontent.com/LegaliteOfficial/legalite-ai/f3fa878defb0f0108db62d97cdeedc7851836f8e/pyproject.toml",
+  "config without -n"
+ ]
+}

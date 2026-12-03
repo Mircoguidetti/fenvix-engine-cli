@@ -1,0 +1,74 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \u2014\\ pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test \u2014 pytest",
+   "postgres": "https://raw.githubusercontent.com/Cherry-Karanja/django_starter_template/2b74cd4f414af43f1b0b3256287c6a73e8daf7b5/.github/workflows/ci.yml#L70 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Cherry-Karanja/django_starter_template/2b74cd4f414af43f1b0b3256287c6a73e8daf7b5/.github/workflows/ci.yml#L144 step: uv run pytest --cov --cov-report=xml --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --cov --cov-report=xml --cov-report=term-missing",
+   "library": null,
+   "app_test": "test target: `uv run pytest --cov --cov-report=xml --cov-report=term-missing` in ${{ env.WORKDIR }}",
+   "step_env": {
+    "DJANGO_ENV": "test",
+    "SECRET_KEY": "ci-only-not-a-real-secret",
+    "DATABASE_URL": "postgresql://test_user:test_password@localhost:5432/test_db",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "CELERY_TASK_ALWAYS_EAGER": "True"
+   },
+   "env": {
+    "DJANGO_ENV": "test",
+    "SECRET_KEY": "ci-only-not-a-real-secret",
+    "DATABASE_URL": "postgresql://test_user:test_password@localhost:5432/test_db",
+    "DJANGO_ALLOWED_HOSTS": "example.com",
+    "SECURE_SSL_REDIRECT": "True",
+    "SESSION_COOKIE_SECURE": "True",
+    "CSRF_COOKIE_SECURE": "True",
+    "SECURE_HSTS_SECONDS": "31536000",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "CELERY_TASK_ALWAYS_EAGER": "True",
+    "CODECOV_TOKEN": "${{ secrets.CODECOV_TOKEN }}"
+   },
+   "regex": "Test\\ \u2014\\ pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Cherry-Karanja/django_starter_template/2b74cd4f414af43f1b0b3256287c6a73e8daf7b5/.github/workflows/ci.yml#L144",
+  "",
+  ""
+ ]
+}

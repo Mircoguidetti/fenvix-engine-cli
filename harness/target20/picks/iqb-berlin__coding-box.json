@@ -1,0 +1,104 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-backend",
+  "Backend\\ integration\\ \\(PostgreSQL\\ 14\\.25\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/iqb-berlin/coding-box/41caa824894581cc0d94f40cb03938653095cc3b/.github/workflows/ci.yml#L89 services.postgres.image postgres:14.25-alpine3.24@sha256:e7d9e6aac7fe3232f7661da103aebc0ce38b04105b46af5e9edd5ef6bc343f20",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/iqb-berlin/coding-box/41caa824894581cc0d94f40cb03938653095cc3b/.github/workflows/ci.yml#L110 step: node --test scripts/qa/junit-reporter.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/qa/junit-reporter.test.cjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/qa/junit-reporter.test.cjs` in .",
+   "step_env": {},
+   "env": {
+    "KAPPA_QUERY_TEST_DATABASE_URL": "postgresql://kappa_test:kappa_test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres",
+    "BULLMQ_TEST_REDIS_HOST": "127.0.0.1",
+    "BULLMQ_TEST_REDIS_PORT": "${{ job.services.redis.ports['6379'] }}"
+   },
+   "regex": "test\\-backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-backend-integration",
+   "name": "Backend integration (PostgreSQL ${{ matrix.version }})",
+   "postgres": "https://raw.githubusercontent.com/iqb-berlin/coding-box/41caa824894581cc0d94f40cb03938653095cc3b/.github/workflows/ci.yml#L143 services.postgres.image ${{ matrix.postgres }}",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/iqb-berlin/coding-box/41caa824894581cc0d94f40cb03938653095cc3b/.github/workflows/ci.yml#L170 step: npx --no-install nx run backend:test-integration",
+     "https://raw.githubusercontent.com/iqb-berlin/coding-box/41caa824894581cc0d94f40cb03938653095cc3b/apps/backend/project.json#L202 nx backend:test-integration: {\"executor\": \"nx:run-commands\", \"cache\": false, \"options\": {\"commands\": [\"node --test scripts/qa/run-backend-integration.test.mjs\", \"node scripts/qa/run-backend"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx --no-install nx run backend:test-integration",
+   "library": null,
+   "app_test": "test target: `npx --no-install nx run backend:test-integration` in .",
+   "step_env": {
+    "BACKEND_INTEGRATION_POSTGRES_VERSION": "${{ matrix.version }}",
+    "BACKEND_INTEGRATION_TEST_DATABASE_URL": "postgresql://integration_test:integration_test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres",
+    "BULLMQ_TEST_REDIS_HOST": "127.0.0.1",
+    "BULLMQ_TEST_REDIS_PORT": "${{ job.services.redis.ports['6379'] }}"
+   },
+   "env": {
+    "BACKEND_INTEGRATION_POSTGRES_VERSION": "${{ matrix.version }}",
+    "BACKEND_INTEGRATION_TEST_DATABASE_URL": "postgresql://integration_test:integration_test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres",
+    "BULLMQ_TEST_REDIS_HOST": "127.0.0.1",
+    "BULLMQ_TEST_REDIS_PORT": "${{ job.services.redis.ports['6379'] }}"
+   },
+   "regex": "Backend\\ integration\\ \\(PostgreSQL\\ 14\\.25\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "version": "14.25",
+     "postgres": "postgres:14.25-alpine3.24@sha256:e7d9e6aac7fe3232f7661da103aebc0ce38b04105b46af5e9edd5ef6bc343f20"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/iqb-berlin/coding-box/41caa824894581cc0d94f40cb03938653095cc3b/.github/workflows/ci.yml#L110",
+  "",
+  ""
+ ]
+}

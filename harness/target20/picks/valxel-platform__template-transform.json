@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": "unit",
+   "postgres": "https://raw.githubusercontent.com/valxel-platform/template-transform/b18f0830625708e83f4f66013a007f23e4809e68/.github/workflows/ci.yml#L32 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/valxel-platform/template-transform/b18f0830625708e83f4f66013a007f23e4809e68/.github/workflows/ci.yml#L56 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in .",
+   "step_env": {},
+   "env": {
+    "JOB_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "TRANSFORM_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "TRANSFORM_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "TRANSFORM_TOKENIZE_KEY": "ci-only-key-0123456789abcdef0123456789",
+    "GITHUB_TOKEN": "${{ github.token }}",
+    "BASE_REF": "${{ github.base_ref }}"
+   },
+   "regex": "unit",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/valxel-platform/template-transform/b18f0830625708e83f4f66013a007f23e4809e68/.github/workflows/ci.yml#L56",
+  "https://raw.githubusercontent.com/valxel-platform/template-transform/b18f0830625708e83f4f66013a007f23e4809e68/pyproject.toml",
+  "config without -n"
+ ]
+}

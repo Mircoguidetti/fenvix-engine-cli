@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OxyideHQ/Oxyide-Forge/7452dcee7ccad1124d436254f116c6b0aca1ff96/.github/workflows/ci.yml#L36 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OxyideHQ/Oxyide-Forge/7452dcee7ccad1124d436254f116c6b0aca1ff96/.github/workflows/ci.yml#L92 step: npm test",
+     "https://raw.githubusercontent.com/OxyideHQ/Oxyide-Forge/7452dcee7ccad1124d436254f116c6b0aca1ff96/package.json#L14 test: vitest run --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/OxyideHQ/Oxyide-Forge/7452dcee7ccad1124d436254f116c6b0aca1ff96/vitest.config.ts#L8",
+  "https://raw.githubusercontent.com/OxyideHQ/Oxyide-Forge/7452dcee7ccad1124d436254f116c6b0aca1ff96/vitest.config.ts#L8",
+  ""
+ ]
+}

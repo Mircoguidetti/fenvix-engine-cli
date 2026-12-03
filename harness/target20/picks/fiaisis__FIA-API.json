@@ -1,0 +1,55 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/fiaisis/FIA-API/00b6106445de52fd5fd120d43b4928ae3dd0a0e1/.github/workflows/tests.yml#L45 services.postgres.image postgres:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fiaisis/FIA-API/00b6106445de52fd5fd120d43b4928ae3dd0a0e1/.github/workflows/tests.yml#L80 step: pytest test/core/test_repositories_integration.py --random-order --random-order-bucket=global --cov --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest test/core/test_repositories_integration.py --random-order --random-order-bucket=global --cov --cov-report=xml",
+   "library": null,
+   "app_test": "test target: `pytest test/core/test_repositories_integration.py --random-order --random-order-bucket=global --cov --cov-report=xml` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/test_db"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/test_db"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/fiaisis/FIA-API/00b6106445de52fd5fd120d43b4928ae3dd0a0e1/.github/workflows/tests.yml#L80",
+  "https://raw.githubusercontent.com/fiaisis/FIA-API/00b6106445de52fd5fd120d43b4928ae3dd0a0e1/pyproject.toml",
+  "config without -n"
+ ]
+}

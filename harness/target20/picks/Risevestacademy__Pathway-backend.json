@@ -1,0 +1,77 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/Risevestacademy/Pathway-backend/89fbb202ffd68eab2cd2726ea236a7cd3ea09b3b/.github/workflows/ci.yml#L37 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Risevestacademy/Pathway-backend/89fbb202ffd68eab2cd2726ea236a7cd3ea09b3b/.github/workflows/ci.yml#L78 step: npm test",
+     "https://raw.githubusercontent.com/Risevestacademy/Pathway-backend/89fbb202ffd68eab2cd2726ea236a7cd3ea09b3b/package.json#L18 test: cross-env NODE_OPTIONS=--experimental-vm-modules jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "PORT": "3000",
+    "JWT_ACCESS_SECRET": "access-secret",
+    "JWT_ACCESS_EXPIRY": "15m",
+    "JWT_REFRESH_SECRET": "refresh-secret",
+    "JWT_REFRESH_EXPIRY": "7d",
+    "MAIL_DRIVER": "resend",
+    "RESEND_API_KEY": "test-resend-key",
+    "MAILERSEND_API_KEY": "test-key",
+    "EMAIL_FROM_ADDRESS": "noreply@pathway.dev",
+    "GOOGLE_CLIENT_IDS": "test-client-id.apps.googleusercontent.com",
+    "ADMIN_EMAIL": "admin@pathway.dev",
+    "ADMIN_PASSWORD": "admin-password",
+    "CLOUDINARY_CLOUD_NAME": "test-cloud",
+    "CLOUDINARY_API_KEY": "test-api-key",
+    "CLOUDINARY_API_SECRET": "test-api-secret"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Risevestacademy/Pathway-backend/89fbb202ffd68eab2cd2726ea236a7cd3ea09b3b/package.json#L18",
+  "https://raw.githubusercontent.com/Risevestacademy/Pathway-backend/89fbb202ffd68eab2cd2726ea236a7cd3ea09b3b/jest.config.ts",
+  "config without a serial key"
+ ]
+}

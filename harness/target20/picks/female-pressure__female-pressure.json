@@ -1,0 +1,66 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": "check",
+ "test_job_names": [
+  "check / check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/female-pressure/female-pressure/197b31b6233d7ee9670c0ec870c22b805ff9983e/.github/workflows/check.yml#L17 services.postgres.image postgres:15.19",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/female-pressure/female-pressure/197b31b6233d7ee9670c0ec870c22b805ff9983e/.github/workflows/check.yml#L61 step: yarn test",
+     "https://raw.githubusercontent.com/female-pressure/female-pressure/197b31b6233d7ee9670c0ec870c22b805ff9983e/package.json#L14 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {
+    "DB_TESTS": "1"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "fp_admin",
+    "PGDATABASE": "fp_test",
+    "PGOPTIONS": "-c search_path=fp_admin",
+    "DB_TESTS": "1"
+   },
+   "regex": "check / check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "deploy-staging.yml",
+   ".github/workflows/check.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "jest config https://raw.githubusercontent.com/female-pressure/female-pressure/197b31b6233d7ee9670c0ec870c22b805ff9983e/jest.config.ts#L21",
+  "https://raw.githubusercontent.com/female-pressure/female-pressure/197b31b6233d7ee9670c0ec870c22b805ff9983e/jest.config.ts#L21",
+  ""
+ ]
+}

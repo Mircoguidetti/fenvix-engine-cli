@@ -1,0 +1,58 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/IpaMedia-GymIN/GymIN/85fd6076ef1defb55028dff5711069332544549e/.github/workflows/test.yml#L19 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IpaMedia-GymIN/GymIN/85fd6076ef1defb55028dff5711069332544549e/.github/workflows/test.yml#L34 step: node --test mailer/manual.test.js web/js/qrmail.test.js web/js/mailerHeaders.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test mailer/manual.test.js web/js/qrmail.test.js web/js/mailerHeaders.test.cjs",
+   "library": null,
+   "app_test": "test target: `node --test mailer/manual.test.js web/js/qrmail.test.js web/js/mailerHeaders.test.cjs` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/IpaMedia-GymIN/GymIN/85fd6076ef1defb55028dff5711069332544549e/.github/workflows/test.yml#L34",
+  "",
+  ""
+ ]
+}

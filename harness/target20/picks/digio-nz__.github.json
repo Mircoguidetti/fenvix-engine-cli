@@ -1,0 +1,57 @@
+{
+ "workflow_file": "check-migrate-locked.yml",
+ "workflow_path": ".github/workflows/check-migrate-locked.yml",
+ "test_workflow_file": ".github/workflows/check-migrate-locked.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migrate\\ Locked\\ Self\\-Test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "selftest",
+   "name": "Migrate Locked Self-Test",
+   "postgres": "https://raw.githubusercontent.com/digio-nz/.github/c6adda06d452fb9a85078f3d3b6af21f5383e96a/.github/workflows/check-migrate-locked.yml#L27 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/digio-nz/.github/c6adda06d452fb9a85078f3d3b6af21f5383e96a/.github/workflows/check-migrate-locked.yml#L52 step: node --test '.github/actions/migrate-locked/*.test.mjs' '.github/actions/release-lib/*.test.mjs'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test '.github/actions/migrate-locked/*.test.mjs' '.github/actions/release-lib/*.test.mjs'",
+   "library": null,
+   "app_test": "test target: `node --test '.github/actions/migrate-locked/*.test.mjs' '.github/actions/release-lib/*.test.mjs'` in .",
+   "step_env": {
+    "MIGRATE_LOCKED_TEST_URL": "postgresql://postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "MIGRATE_LOCKED_TEST_URL": "postgresql://postgres@localhost:5432/postgres"
+   },
+   "regex": "Migrate\\ Locked\\ Self\\-Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/digio-nz/.github/c6adda06d452fb9a85078f3d3b6af21f5383e96a/.github/workflows/check-migrate-locked.yml#L52",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "crud\\-api\\ \u2014\\ pruebas\\ de\\ integraci\u00f3n\\ con\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "crud-api-integracion",
+   "name": "crud-api \u2014 pruebas de integraci\u00f3n con PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/Subete-UD/Subete-ServicePyC-TSNode/408685a703e668abf56b06e2af2094a223178ecc/.github/workflows/ci.yml#L52 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Subete-UD/Subete-ServicePyC-TSNode/408685a703e668abf56b06e2af2094a223178ecc/.github/workflows/ci.yml#L42 step: npm test",
+     "https://raw.githubusercontent.com/Subete-UD/Subete-ServicePyC-TSNode/408685a703e668abf56b06e2af2094a223178ecc/services/crud-api/package.json#L15 test: node --import tsx --test \"tests/**/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in services/crud-api",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://prueba:prueba@localhost:5432/subete_pruebas",
+    "GATEWAY_SECRET": "secreto-de-prueba",
+    "PRUEBAS_BD": "1"
+   },
+   "regex": "crud\\-api\\ \u2014\\ pruebas\\ de\\ integraci\u00f3n\\ con\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Subete-UD/Subete-ServicePyC-TSNode/408685a703e668abf56b06e2af2094a223178ecc/services/crud-api/package.json#L15",
+  "",
+  ""
+ ]
+}

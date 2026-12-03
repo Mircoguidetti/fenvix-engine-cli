@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ 18\\ and\\ 100%\\ coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "coverage",
+   "name": "PostgreSQL 18 and 100% coverage",
+   "postgres": "https://raw.githubusercontent.com/jongleberry/agent-learnings/8e47c0c3dcf6db78cbf757e50d9e7d4f9568422a/.github/workflows/ci.yml#L65 services.postgres.image pgvector/pgvector:0.8.7-pg18-trixie@sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jongleberry/agent-learnings/8e47c0c3dcf6db78cbf757e50d9e7d4f9568422a/.github/workflows/ci.yml#L89 step: pnpm test",
+     "https://raw.githubusercontent.com/jongleberry/agent-learnings/8e47c0c3dcf6db78cbf757e50d9e7d4f9568422a/package.json#L18 test: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://agent:local_ci@127.0.0.1:5432/voucha_tmp_agent_learnings_test"
+   },
+   "regex": "PostgreSQL\\ 18\\ and\\ 100%\\ coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/jongleberry/agent-learnings/8e47c0c3dcf6db78cbf757e50d9e7d4f9568422a/package.json#L18",
+  "https://raw.githubusercontent.com/jongleberry/agent-learnings/8e47c0c3dcf6db78cbf757e50d9e7d4f9568422a/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

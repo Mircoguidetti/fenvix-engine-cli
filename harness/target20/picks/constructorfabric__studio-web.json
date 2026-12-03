@@ -1,0 +1,58 @@
+{
+ "workflow_file": "gears-matcher.yml",
+ "workflow_path": ".github/workflows/gears-matcher.yml",
+ "test_workflow_file": ".github/workflows/gears-matcher.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Gates\\ \\(lint,\\ format,\\ types,\\ tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gates",
+   "name": "Gates (lint, format, types, tests)",
+   "postgres": "https://raw.githubusercontent.com/constructorfabric/studio-web/e6033da127312b09604430f5060997aea9b4c7b2/.github/workflows/gears-matcher.yml#L77 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/constructorfabric/studio-web/e6033da127312b09604430f5060997aea9b4c7b2/.github/workflows/gears-matcher.yml#L115 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q` in gears-matcher",
+   "step_env": {},
+   "env": {
+    "GEARS_MATCHER_TEST_PG": "postgresql://postgres:gears-matcher-ci@localhost:5432/postgres"
+   },
+   "regex": "Gates\\ \\(lint,\\ format,\\ types,\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/constructorfabric/studio-web/e6033da127312b09604430f5060997aea9b4c7b2/.github/workflows/gears-matcher.yml#L115",
+  "https://raw.githubusercontent.com/constructorfabric/studio-web/e6033da127312b09604430f5060997aea9b4c7b2/gears-matcher/pyproject.toml",
+  "config without -n"
+ ]
+}

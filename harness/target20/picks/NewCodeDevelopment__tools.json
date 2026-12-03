@@ -1,0 +1,57 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / build \\(ubuntu\\-latest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/NewCodeDevelopment/tools/3a3ca00c53a29002b0f2127881bd4523749242b8/.github/workflows/test.yml#L52 compose step: docker compose up (postgres image in apps/playground/compose.yaml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NewCodeDevelopment/tools/3a3ca00c53a29002b0f2127881bd4523749242b8/.github/workflows/test.yml#L56 step: pnpm test:ci",
+     "https://raw.githubusercontent.com/NewCodeDevelopment/tools/3a3ca00c53a29002b0f2127881bd4523749242b8/package.json#L10 test:ci: turbo run test:ci",
+     "https://raw.githubusercontent.com/NewCodeDevelopment/tools/3a3ca00c53a29002b0f2127881bd4523749242b8/packages/config/package.json#L30 test:ci: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:ci",
+   "library": null,
+   "app_test": "test target: `pnpm test:ci` in .",
+   "step_env": {},
+   "env": {
+    "NEWSYNC_REQUIRE_INTEGRATION": "1"
+   },
+   "regex": "test / build \\(ubuntu\\-latest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-latest"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/NewCodeDevelopment/tools/3a3ca00c53a29002b0f2127881bd4523749242b8/packages/config/package.json#L30",
+  "https://raw.githubusercontent.com/NewCodeDevelopment/tools/3a3ca00c53a29002b0f2127881bd4523749242b8/packages/config/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

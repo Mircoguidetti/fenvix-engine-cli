@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Linter\\ y\\ pruebas\\ \\(Node\\ 20\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "node",
+   "name": "Linter y pruebas (Node 20)",
+   "postgres": "https://raw.githubusercontent.com/Desparcha2-SWNT/festa-payment-service/bc8d4d02509678fad6bef88135b658ec12cf15a5/.github/workflows/ci.yml#L43 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Desparcha2-SWNT/festa-payment-service/bc8d4d02509678fad6bef88135b658ec12cf15a5/.github/workflows/ci.yml#L75 step: npm run test:ci",
+     "https://raw.githubusercontent.com/Desparcha2-SWNT/festa-payment-service/bc8d4d02509678fad6bef88135b658ec12cf15a5/package.json#L16 test:ci: vitest run --reporter=junit --outputFile=test-results/junit.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:ci",
+   "library": null,
+   "app_test": "test target: `npm run test:ci` in .",
+   "step_env": {
+    "FESTA_CONTRACTS_DIR": "${{ github.workspace }}/.festa-infra/contracts",
+    "TEST_DATABASE_URL": "postgres://test:test@localhost:5432/payment_test"
+   },
+   "env": {
+    "FESTA_CONTRACTS_DIR": "${{ github.workspace }}/.festa-infra/contracts",
+    "TEST_DATABASE_URL": "postgres://test:test@localhost:5432/payment_test"
+   },
+   "regex": "Linter\\ y\\ pruebas\\ \\(Node\\ 20\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Desparcha2-SWNT/festa-payment-service/bc8d4d02509678fad6bef88135b658ec12cf15a5/package.json#L16",
+  "https://raw.githubusercontent.com/Desparcha2-SWNT/festa-payment-service/bc8d4d02509678fad6bef88135b658ec12cf15a5/vitest.config.js",
+  "config without a serial key"
+ ]
+}

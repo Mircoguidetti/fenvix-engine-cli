@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build,\\ Unit\\ \\&\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": "Build, Unit & Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/FRRe-DS/2026-08-TPI/abbdd65b6c1f081141055ff9581f55a083c506db/.github/workflows/ci.yml#L19 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FRRe-DS/2026-08-TPI/abbdd65b6c1f081141055ff9581f55a083c506db/.github/workflows/ci.yml#L71 step: npm test -- --coverage",
+     "https://raw.githubusercontent.com/FRRe-DS/2026-08-TPI/abbdd65b6c1f081141055ff9581f55a083c506db/package.json#L10 test: jest --runInBand --detectOpenHandles --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --coverage",
+   "library": null,
+   "app_test": "test target: `npm test -- --coverage` in .",
+   "step_env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/m9_reservas"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/m9_reservas",
+    "NODE_ENV": "test"
+   },
+   "regex": "Build,\\ Unit\\ \\&\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/FRRe-DS/2026-08-TPI/abbdd65b6c1f081141055ff9581f55a083c506db/package.json#L10",
+  "",
+  ""
+ ]
+}

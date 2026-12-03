@@ -1,0 +1,30 @@
+{
+ "repo": "ndnci/relaynest",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/ndnci/relaynest/7c8d8416aec3b079b2250fad8fa3063c484b80db/.github/workflows/ci.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-all-in-one",
+   "name": "e2e-all-in-one",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/ndnci/relaynest/7c8d8416aec3b079b2250fad8fa3063c484b80db/.github/workflows/ci.yml",
+   "regex": "e2e\\-all\\-in\\-one( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

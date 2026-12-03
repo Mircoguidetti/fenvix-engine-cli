@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests\\ \\(postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests (postgres)",
+   "postgres": "https://raw.githubusercontent.com/aicommunity/EvilEye/132431757d98896a308c99324799cbfb5a47b21e/.github/workflows/ci.yml#L102 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aicommunity/EvilEye/132431757d98896a308c99324799cbfb5a47b21e/.github/workflows/ci.yml#L137 step: pytest tests/integration -p no:cacheprovider -n auto -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/integration -p no:cacheprovider -n auto -q",
+   "library": null,
+   "app_test": "test target: `pytest tests/integration -p no:cacheprovider -n auto -q` in .",
+   "step_env": {},
+   "env": {
+    "EVILEYE_TEST_PG_HOST": "localhost",
+    "EVILEYE_TEST_PG_PORT": "5432",
+    "EVILEYE_TEST_PG_PASSWORD": "postgres",
+    "EVILEYE_TEST_PG_DB": "evil_eye_db"
+   },
+   "regex": "Integration\\ tests\\ \\(postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/aicommunity/EvilEye/132431757d98896a308c99324799cbfb5a47b21e/.github/workflows/ci.yml#L137",
+  "",
+  ""
+ ]
+}

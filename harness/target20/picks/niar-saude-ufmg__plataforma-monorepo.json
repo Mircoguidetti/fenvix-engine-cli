@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "quality"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/niar-saude-ufmg/plataforma-monorepo/1e358b76429710c40eae4f0133a3512288195ffa/.github/workflows/ci.yml#L17 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/niar-saude-ufmg/plataforma-monorepo/1e358b76429710c40eae4f0133a3512288195ffa/.github/workflows/ci.yml#L62 step: pnpm test --env-mode=loose",
+     "https://raw.githubusercontent.com/niar-saude-ufmg/plataforma-monorepo/1e358b76429710c40eae4f0133a3512288195ffa/package.json#L36 test: pnpm exec turbo run test --concurrency=1",
+     "https://raw.githubusercontent.com/niar-saude-ufmg/plataforma-monorepo/1e358b76429710c40eae4f0133a3512288195ffa/apps/admin-api/package.json#L9 test: pnpm exec cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test --env-mode=loose",
+   "library": null,
+   "app_test": "test target: `pnpm test --env-mode=loose` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:test@127.0.0.1:5432/niar_test"
+   },
+   "regex": "quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/niar-saude-ufmg/plataforma-monorepo/1e358b76429710c40eae4f0133a3512288195ffa/apps/admin-api/package.json#L9",
+  "",
+  ""
+ ]
+}

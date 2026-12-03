@@ -1,0 +1,58 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ and\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Build and test",
+   "postgres": "https://raw.githubusercontent.com/Jetlag-Europa/Searchlight/55581827b84b825693d5ad3d4c428ee01b0f2051/.github/workflows/test.yml#L29 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Jetlag-Europa/Searchlight/55581827b84b825693d5ad3d4c428ee01b0f2051/.github/workflows/test.yml#L86 step: pnpm --filter @searchlight/web exec vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @searchlight/web exec vitest run",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @searchlight/web exec vitest run` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://searchlight:ci@localhost:5432/searchlight"
+   },
+   "regex": "Build\\ and\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Jetlag-Europa/Searchlight/55581827b84b825693d5ad3d4c428ee01b0f2051/.github/workflows/test.yml#L86",
+  "",
+  ""
+ ]
+}

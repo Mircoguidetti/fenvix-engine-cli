@@ -1,0 +1,58 @@
+{
+ "workflow_file": "sprint91-contracts.yml",
+ "workflow_path": ".github/workflows/sprint91-contracts.yml",
+ "test_workflow_file": ".github/workflows/sprint91-contracts.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "contracts"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "sprint-sprint-9.1"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "contracts",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nubo-educacao/nubo-conecta-admin/fc4af312a56a1644095f93545ac722ca8ce5026d/.github/workflows/sprint91-contracts.yml#L55 step: supabase db start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nubo-educacao/nubo-conecta-admin/fc4af312a56a1644095f93545ac722ca8ce5026d/.github/workflows/sprint91-contracts.yml#L33 step: pnpm exec vitest run --maxWorkers=2"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --maxWorkers=2",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --maxWorkers=2` in .",
+   "step_env": {},
+   "env": {
+    "VITE_SUPABASE_URL": "http://127.0.0.1:54321",
+    "VITE_SUPABASE_PUBLISHABLE_KEY": "ci-placeholder"
+   },
+   "regex": "contracts",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/nubo-educacao/nubo-conecta-admin/fc4af312a56a1644095f93545ac722ca8ce5026d/.github/workflows/sprint91-contracts.yml#L33",
+  "",
+  ""
+ ]
+}

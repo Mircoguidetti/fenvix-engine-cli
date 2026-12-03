@@ -1,0 +1,63 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "run\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/filamentphp/demo/276fb584c64ce58c2adf51a4ed1403140f384627/.github/workflows/tests.yml#L19 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/filamentphp/demo/276fb584c64ce58c2adf51a4ed1403140f384627/.github/workflows/tests.yml#L65 step: node --test tools/theme-preview/tests/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tools/theme-preview/tests/*.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tools/theme-preview/tests/*.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DB_CONNECTION": "pgsql",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_DATABASE": "demo_reset_test",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": ""
+   },
+   "regex": "run\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/filamentphp/demo/276fb584c64ce58c2adf51a4ed1403140f384627/.github/workflows/tests.yml#L65",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ quality\\ gates"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev",
+    "development",
+    "develop",
+    "Truonghoang"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend quality gates",
+   "postgres": "https://raw.githubusercontent.com/FixHome-SEP490/backend/315d4f0242794922d887e1821fabe0eee7d1e92e/.github/workflows/ci.yml#L19 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FixHome-SEP490/backend/315d4f0242794922d887e1821fabe0eee7d1e92e/.github/workflows/ci.yml#L46 step: npm test",
+     "https://raw.githubusercontent.com/FixHome-SEP490/backend/315d4f0242794922d887e1821fabe0eee7d1e92e/package.json#L21 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "VOUCHER_CAMPAIGN_ISOLATED_PG": "1",
+    "CASH_REPUTATION_ISOLATED_PG": "1",
+    "W3_DEV_ISOLATED_PG": "1",
+    "NODE_ENV": "test",
+    "DATABASE_HOST": "127.0.0.1",
+    "DATABASE_PORT": "5432",
+    "DATABASE_USER": "postgres",
+    "DATABASE_PASSWORD": "postgres",
+    "DATABASE_NAME": "fixhome",
+    "JWT_ACCESS_SECRET": "ci-only-access-secret-at-least-32-characters",
+    "JWT_REFRESH_SECRET": "ci-only-refresh-secret-at-least-32-characters",
+    "MAIL_TRANSPORT": "json"
+   },
+   "regex": "Backend\\ quality\\ gates",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/FixHome-SEP490/backend/315d4f0242794922d887e1821fabe0eee7d1e92e/package.json#L21",
+  "https://raw.githubusercontent.com/FixHome-SEP490/backend/315d4f0242794922d887e1821fabe0eee7d1e92e/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

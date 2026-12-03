@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PTIJK/siskop_v3/6cbbe2549402234b7ffe9cd49b6749beb9bc6e1f/.github/workflows/ci.yml#L22 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PTIJK/siskop_v3/6cbbe2549402234b7ffe9cd49b6749beb9bc6e1f/.github/workflows/ci.yml#L62 step: node --test scripts/pre-push.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/pre-push.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/pre-push.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/siskop_test",
+    "JWT_SECRET": "ci-secret",
+    "JWT_REFRESH_SECRET": "ci-refresh-secret",
+    "JWT_EXPIRES_IN": "15m",
+    "SISKOP_TEST_WORKERS": "3"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/PTIJK/siskop_v3/6cbbe2549402234b7ffe9cd49b6749beb9bc6e1f/.github/workflows/ci.yml#L62",
+  "",
+  ""
+ ]
+}

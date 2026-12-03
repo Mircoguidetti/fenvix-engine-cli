@@ -1,0 +1,60 @@
+{
+ "workflow_file": "publish-pypi.yml",
+ "workflow_path": ".github/workflows/publish-pypi.yml",
+ "test_workflow_file": ".github/workflows/publish-pypi.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ready\\-environments\\-check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ready-environments-check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/future-agi/agent-learning-kit/fc38bf93f36eb9db0c26461754509c19381654b1/.github/workflows/publish-pypi.yml#L437 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/future-agi/agent-learning-kit/fc38bf93f36eb9db0c26461754509c19381654b1/.github/workflows/publish-pypi.yml#L456 step: uv run --frozen --python 3.12 --extra harness-stores --with pytest    pytest -q -rs tests/harness/test_ready_environments.py | tee pytest.out"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen --python 3.12 --extra harness-stores --with pytest    pytest -q -rs tests/harness/test_ready_environments.py | tee pytest.out",
+   "library": null,
+   "app_test": "test target: `uv run --frozen --python 3.12 --extra harness-stores --with pytest    pytest -q -rs tests/harness/test_ready_environments.py | tee pytest.out` in .",
+   "step_env": {
+    "ALK_RELEASE_POSTGRES_DSN": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "ALK_RELEASE_POSTGRES_DSN": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "ready\\-environments\\-check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/future-agi/agent-learning-kit/fc38bf93f36eb9db0c26461754509c19381654b1/.github/workflows/publish-pypi.yml#L456",
+  "https://raw.githubusercontent.com/future-agi/agent-learning-kit/fc38bf93f36eb9db0c26461754509c19381654b1/pyproject.toml",
+  "config without -n"
+ ]
+}

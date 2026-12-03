@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-contract"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-contract",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Trigenys/payment-orchestrator/76ea3b3d8f9d083f746dfec25c126d99b0e88abd/.github/workflows/ci.yml#L27 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Trigenys/payment-orchestrator/76ea3b3d8f9d083f746dfec25c126d99b0e88abd/.github/workflows/ci.yml#L50 step: node --test dist/test/postgres-*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test dist/test/postgres-*.test.js",
+   "library": null,
+   "app_test": "test target: `node --test dist/test/postgres-*.test.js` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://trigenys_test:trigenys_test@localhost:5432/payment_test",
+    "POSTGRES_TEST_URL": "postgresql://trigenys_test:trigenys_test@localhost:5432/payment_test"
+   },
+   "regex": "postgres\\-contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Trigenys/payment-orchestrator/76ea3b3d8f9d083f746dfec25c126d99b0e88abd/.github/workflows/ci.yml#L50",
+  "",
+  ""
+ ]
+}

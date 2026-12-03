@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/No-Country-simulation/verita-cms/eef5f37beb8bffcdf115dc4fb534e08672c2daad/.github/workflows/ci.yml#L39 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/No-Country-simulation/verita-cms/eef5f37beb8bffcdf115dc4fb534e08672c2daad/.github/workflows/ci.yml#L109 step: node --test scripts/test-next-eslint-glob.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/test-next-eslint-glob.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/test-next-eslint-glob.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/testimonial_cms_test?schema=public",
+    "TEST_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/testimonial_cms_test?schema=public",
+    "TEST_LOGO_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/testimonial_cms_test?schema=public",
+    "REDIS_URL": "redis://127.0.0.1:6379",
+    "TEST_REDIS_URL": "redis://127.0.0.1:6379",
+    "TEST_BI_SOURCE_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/testimonial_cms_test",
+    "TEST_BI_WAREHOUSE_DATABASE_URL": "postgresql://postgres@127.0.0.1:5433/postgres",
+    "TEST_BI_REDIS_URL": "redis://127.0.0.1:6379/1",
+    "NEXT_PUBLIC_API_URL": "/api/v1",
+    "API_BACKEND_ORIGIN": "http://127.0.0.1:4100",
+    "E2E_ALLOW_DISPOSABLE_MIGRATIONS": "1",
+    "API_SCAN": "${{ steps.scan_api.outcome }}",
+    "WEB_SCAN": "${{ steps.scan_web.outcome }}",
+    "MAINTENANCE_SCAN": "${{ steps.scan_maintenance.outcome }}",
+    "NPM_AUDIT": "${{ steps.npm_audit.outcome }}"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/No-Country-simulation/verita-cms/eef5f37beb8bffcdf115dc4fb534e08672c2daad/.github/workflows/ci.yml#L109",
+  "",
+  ""
+ ]
+}

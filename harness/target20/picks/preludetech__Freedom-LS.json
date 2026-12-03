@@ -1,0 +1,121 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit\\-.+?",
+  "standalone\\-panel_framework",
+  "test\\-verdict"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": "unit-${{ matrix.group }}",
+   "postgres": "https://raw.githubusercontent.com/preludetech/Freedom-LS/2d9c2fb5a98add6eb67c2b39d5265bfa6b40760d/.github/workflows/tests.yml#L73 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/preludetech/Freedom-LS/2d9c2fb5a98add6eb67c2b39d5265bfa6b40760d/.github/workflows/tests.yml#L120 step: .claude/ds/scripts/run_tests.sh uv run pytest -n auto -m \"$UNIT_MARKERS\" --splits ${{ strategy.job-total }} --group ${{ matrix.group }} $SPLIT_FLAGS --randomly-"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": ".claude/ds/scripts/run_tests.sh uv run pytest -n auto -m \"$UNIT_MARKERS\" --splits ${{ strategy.job-total }} --group ${{ matrix.group }} $SPLIT_FLAGS --randomly-seed=${{ github.run_id }} --tb=short --cov",
+   "library": null,
+   "app_test": "test target: `.claude/ds/scripts/run_tests.sh uv run pytest -n auto -m \"$UNIT_MARKERS\" --splits ${{ strategy.job-total }} --group ${{ matrix.group }} $SPLIT_FLAGS --randomly-` in .",
+   "step_env": {
+    "DS_TEST_RECORD_PATH": "${{ runner.temp }}/group-report.jsonl",
+    "COVERAGE_FILE": ".coverage.unit-${{ matrix.group }}"
+   },
+   "env": {
+    "DS_TEST_RECORD_PATH": "${{ runner.temp }}/group-report.jsonl",
+    "COVERAGE_FILE": ".coverage.unit-${{ matrix.group }}"
+   },
+   "regex": "unit\\-.+?",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "standalone-tests",
+   "name": "standalone-${{ matrix.app }}",
+   "postgres": "https://raw.githubusercontent.com/preludetech/Freedom-LS/2d9c2fb5a98add6eb67c2b39d5265bfa6b40760d/.github/workflows/tests.yml#L73 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/preludetech/Freedom-LS/2d9c2fb5a98add6eb67c2b39d5265bfa6b40760d/.github/workflows/tests.yml step: .claude/ds/scripts/run_tests.sh uv run pytest -c freedom_ls/${{ matrix.app }}/tests/standalone_pytest.ini freedom_ls/${{ matrix.app }}/tests --randomly-seed=${{"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": ".claude/ds/scripts/run_tests.sh uv run pytest -c freedom_ls/${{ matrix.app }}/tests/standalone_pytest.ini freedom_ls/${{ matrix.app }}/tests --randomly-seed=${{ github.run_id }} --tb=short",
+   "library": null,
+   "app_test": "test target: `.claude/ds/scripts/run_tests.sh uv run pytest -c freedom_ls/${{ matrix.app }}/tests/standalone_pytest.ini freedom_ls/${{ matrix.app }}/tests --randomly-seed=${{` in .",
+   "step_env": {
+    "DS_TEST_RECORD_PATH": "${{ runner.temp }}/group-report.jsonl"
+   },
+   "env": {
+    "DS_TEST_RECORD_PATH": "${{ runner.temp }}/group-report.jsonl"
+   },
+   "regex": "standalone\\-panel_framework",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "app": "panel_framework"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-verdict",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/preludetech/Freedom-LS/2d9c2fb5a98add6eb67c2b39d5265bfa6b40760d/.github/workflows/tests.yml#L73 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/preludetech/Freedom-LS/2d9c2fb5a98add6eb67c2b39d5265bfa6b40760d/.github/workflows/tests.yml#L399 step: uv run pytest --collect-only -q -m \"$UNIT_MARKERS\" --randomly-seed=${{ github.run_id }} > unit_collection.txt"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --collect-only -q -m \"$UNIT_MARKERS\" --randomly-seed=${{ github.run_id }} > unit_collection.txt",
+   "library": null,
+   "app_test": "test target: `uv run pytest --collect-only -q -m \"$UNIT_MARKERS\" --randomly-seed=${{ github.run_id }} > unit_collection.txt` in .",
+   "step_env": {},
+   "env": {
+    "RESULTS": "${{ toJSON(needs.*.result) }}"
+   },
+   "regex": "test\\-verdict",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/preludetech/Freedom-LS/2d9c2fb5a98add6eb67c2b39d5265bfa6b40760d/.github/workflows/tests.yml#L120",
+  "",
+  ""
+ ]
+}

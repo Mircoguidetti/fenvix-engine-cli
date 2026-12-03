@@ -1,0 +1,61 @@
+{
+ "workflow_file": "verify.yml",
+ "workflow_path": ".github/workflows/verify.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/marwan-workspace/Pearson-Specter/3cc37da88e690e4474ece4a32e4579eb2ca81471/.github/workflows/verify.yml#L8 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/marwan-workspace/Pearson-Specter/3cc37da88e690e4474ece4a32e4579eb2ca81471/.github/workflows/verify.yml#L39 step: npm test",
+     "https://raw.githubusercontent.com/marwan-workspace/Pearson-Specter/3cc37da88e690e4474ece4a32e4579eb2ca81471/backend/package.json#L9 test: node --test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL_TEST": "postgresql://test_user:test_password@localhost:5432/pearson_specter_test",
+    "REQUIRE_DB_TESTS": "1",
+    "PYTHON_BIN": "python"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/marwan-workspace/Pearson-Specter/3cc37da88e690e4474ece4a32e4579eb2ca81471/backend/package.json#L9",
+  "",
+  ""
+ ]
+}

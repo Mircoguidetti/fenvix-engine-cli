@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/periskope-org/waba/290f99190c55aefa88df2fc6c63041bcd5fa7470/.github/workflows/ci.yml#L8 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/periskope-org/waba/290f99190c55aefa88df2fc6c63041bcd5fa7470/.github/workflows/ci.yml#L20 step: npm test",
+     "https://raw.githubusercontent.com/periskope-org/waba/290f99190c55aefa88df2fc6c63041bcd5fa7470/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:pg@localhost:5432/postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/periskope-org/waba/290f99190c55aefa88df2fc6c63041bcd5fa7470/package.json#L18",
+  "https://raw.githubusercontent.com/periskope-org/waba/290f99190c55aefa88df2fc6c63041bcd5fa7470/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

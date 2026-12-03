@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Server\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server-test",
+   "name": "Server tests",
+   "postgres": "https://raw.githubusercontent.com/7003group9/Comp7082Group9/e4d58a43c4fb21b951da87d596311c4ac68e9703/.github/workflows/ci.yml#L35 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/7003group9/Comp7082Group9/e4d58a43c4fb21b951da87d596311c4ac68e9703/.github/workflows/ci.yml#L63 step: npm test",
+     "https://raw.githubusercontent.com/7003group9/Comp7082Group9/e4d58a43c4fb21b951da87d596311c4ac68e9703/server/package.json#L9 test: node --test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in server",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/campus_claim",
+    "JWT_SECRET": "ci-test-secret",
+    "STUDENT_EMAIL_DOMAIN": "my.bcit.ca",
+    "NODE_ENV": "test"
+   },
+   "regex": "Server\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/7003group9/Comp7082Group9/e4d58a43c4fb21b951da87d596311c4ac68e9703/server/package.json#L9",
+  "",
+  ""
+ ]
+}

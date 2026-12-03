@@ -1,0 +1,89 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres",
+  "alpha\\-local"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Blink-Markets/blinkmarket/7524debad0c451b069f52085ce91bf06e640171e/.github/workflows/ci.yml#L46 services.postgres.image postgres:17.6",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Blink-Markets/blinkmarket/7524debad0c451b069f52085ce91bf06e640171e/.github/workflows/ci.yml#L64 step: pnpm test:postgres",
+     "https://raw.githubusercontent.com/Blink-Markets/blinkmarket/7524debad0c451b069f52085ce91bf06e640171e/package.json#L33 test:postgres: node --import tsx --test --test-concurrency=1 tests/postgres/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:postgres",
+   "library": null,
+   "app_test": "test target: `pnpm test:postgres` in .",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_ADMIN_URL": "postgresql://blink_test:local-ci-only@127.0.0.1:5432/postgres"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "alpha-local",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Blink-Markets/blinkmarket/7524debad0c451b069f52085ce91bf06e640171e/.github/workflows/ci.yml#L46 services.postgres.image postgres:17.6",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Blink-Markets/blinkmarket/7524debad0c451b069f52085ce91bf06e640171e/.github/workflows/ci.yml#L90 step: pnpm alpha:local",
+     "https://raw.githubusercontent.com/Blink-Markets/blinkmarket/7524debad0c451b069f52085ce91bf06e640171e/package.json#L38 alpha:local: node scripts/check-contracts.mjs && node --import tsx --test tests/alpha/local-alpha.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm alpha:local",
+   "library": null,
+   "app_test": "test target: `pnpm alpha:local` in .",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_ADMIN_URL": "postgresql://blink_test:local-ci-only@127.0.0.1:5432/postgres"
+   },
+   "regex": "alpha\\-local",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Blink-Markets/blinkmarket/7524debad0c451b069f52085ce91bf06e640171e/package.json#L33",
+  "",
+  ""
+ ]
+}

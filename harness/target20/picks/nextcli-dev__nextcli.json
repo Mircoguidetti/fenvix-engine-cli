@@ -1,0 +1,61 @@
+{
+ "workflow_file": "database-regression.yml",
+ "workflow_path": ".github/workflows/database-regression.yml",
+ "test_workflow_file": ".github/workflows/database-regression.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/.github/workflows/database-regression.yml#L34 services.postgres.image docker.io/library/postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/.github/workflows/database-regression.yml#L71 step: npx vitest run context/providers/database/database.vitest.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run context/providers/database/database.vitest.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run context/providers/database/database.vitest.ts` in core",
+   "step_env": {
+    "NEXTCLI_DB_TESTS": "1",
+    "DBINFOZ_DIR": "${{ runner.temp }}/dbinfoz"
+   },
+   "env": {
+    "NEXTCLI_DB_TESTS": "1",
+    "DBINFOZ_DIR": "${{ runner.temp }}/dbinfoz"
+   },
+   "regex": "database",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/vitest.config.ts#L29",
+  "https://raw.githubusercontent.com/nextcli-dev/nextcli/c89095473bb3e666ae92e88c311ed6b0b53598a4/core/vitest.config.ts#L29",
+  ""
+ ]
+}

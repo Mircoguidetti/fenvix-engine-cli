@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Pruebas\\ automatizadas"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pruebas",
+   "name": "Pruebas automatizadas",
+   "postgres": "https://raw.githubusercontent.com/CharBook-Library/CharBook-Library/d71f05c21424ef215afb9b38de24a392468f98cd/.github/workflows/ci.yml#L63 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CharBook-Library/CharBook-Library/d71f05c21424ef215afb9b38de24a392468f98cd/.github/workflows/ci.yml#L127 step: node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reportes/web-junit.xml tests/*.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reportes/web-junit.xml tests/*.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reportes/web-junit.xml tests/*.test.mts` in apps/web",
+   "step_env": {},
+   "env": {
+    "DB_CONNECTION": "pgsql",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_DATABASE": "charbook_sit",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres"
+   },
+   "regex": "Pruebas\\ automatizadas",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/CharBook-Library/CharBook-Library/d71f05c21424ef215afb9b38de24a392468f98cd/.github/workflows/ci.yml#L127",
+  "",
+  ""
+ ]
+}

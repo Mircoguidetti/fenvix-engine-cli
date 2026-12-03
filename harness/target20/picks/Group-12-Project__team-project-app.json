@@ -1,0 +1,56 @@
+{
+ "workflow_file": "sprint2-checks.yml",
+ "workflow_path": ".github/workflows/sprint2-checks.yml",
+ "test_workflow_file": ".github/workflows/sprint2-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Group-12-Project/team-project-app/1032df7ae3c368eca3d64ef89b1580e9b87df44a/.github/workflows/sprint2-checks.yml#L13 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Group-12-Project/team-project-app/1032df7ae3c368eca3d64ef89b1580e9b87df44a/.github/workflows/sprint2-checks.yml#L34 step: npm test",
+     "https://raw.githubusercontent.com/Group-12-Project/team-project-app/1032df7ae3c368eca3d64ef89b1580e9b87df44a/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://gradpath_ci:fictional_ci_only@127.0.0.1:5432/gradpath_ci_test"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Group-12-Project/team-project-app/1032df7ae3c368eca3d64ef89b1580e9b87df44a/package.json#L12",
+  "https://raw.githubusercontent.com/Group-12-Project/team-project-app/1032df7ae3c368eca3d64ef89b1580e9b87df44a/vite.config.js",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "workflow_file": "create-student.yml",
+ "workflow_path": ".github/workflows/create-student.yml",
+ "test_workflow_file": ".github/workflows/create-student.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "testing",
+   "name": "Python tests",
+   "postgres": "https://raw.githubusercontent.com/Rj-DevOps-Proj/backend/41291c740d0704a5613727aaf0ed68221cf9b8ca/.github/workflows/create-student.yml#L38 services.postgres.image postgres:19-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Rj-DevOps-Proj/backend/41291c740d0704a5613727aaf0ed68221cf9b8ca/.github/workflows/create-student.yml#L61 step: python -m pip install -r requirements.txt -c constraints.txt pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pip install -r requirements.txt -c constraints.txt pytest",
+   "library": null,
+   "app_test": "test target: `python -m pip install -r requirements.txt -c constraints.txt pytest` in ${{ env.WORKING_DIR }}",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://student_test:student_test@localhost:${{ job.services.postgres.ports[5432] }}/student_test"
+   },
+   "regex": "Python\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "delete-student.yml",
+   ".github/workflows/delete-student.yml"
+  ],
+  [
+   "get-all-students.yml",
+   ".github/workflows/get-all-students.yml"
+  ],
+  [
+   "get-one-student.yml",
+   ".github/workflows/get-one-student.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Rj-DevOps-Proj/backend/41291c740d0704a5613727aaf0ed68221cf9b8ca/.github/workflows/create-student.yml#L61",
+  "",
+  ""
+ ]
+}

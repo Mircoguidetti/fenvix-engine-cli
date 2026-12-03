@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Synapse-INE/Backend-synapse/f103d33c98bfe81d949c32d0188fe84a77d8f912/.github/workflows/ci.yml#L15 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Synapse-INE/Backend-synapse/f103d33c98bfe81d949c32d0188fe84a77d8f912/.github/workflows/ci.yml#L44 step: npm test -- --maxWorkers=1",
+     "https://raw.githubusercontent.com/Synapse-INE/Backend-synapse/f103d33c98bfe81d949c32d0188fe84a77d8f912/package.json#L21 test: npm run db:generate && vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --maxWorkers=1",
+   "library": null,
+   "app_test": "test target: `npm test -- --maxWorkers=1` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/portal_precios_test"
+   },
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/Synapse-INE/Backend-synapse/f103d33c98bfe81d949c32d0188fe84a77d8f912/package.json#L21",
+  "",
+  ""
+ ]
+}

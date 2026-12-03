@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend",
+   "postgres": "https://raw.githubusercontent.com/IBE160-2026/G13-dahl-eggen-naess-ring/00786eb8d0cba99128fe5ab0a758985a47fa79ad/.github/workflows/ci.yml#L25 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IBE160-2026/G13-dahl-eggen-naess-ring/00786eb8d0cba99128fe5ab0a758985a47fa79ad/.github/workflows/ci.yml#L81 step: uv run pytest tests/test_boundaries.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/test_boundaries.py",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/test_boundaries.py` in backend",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "ci",
+    "DATABASE_URL": "postgresql://lifemode:lifemode@localhost:5432/lifemode"
+   },
+   "regex": "Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/IBE160-2026/G13-dahl-eggen-naess-ring/00786eb8d0cba99128fe5ab0a758985a47fa79ad/.github/workflows/ci.yml#L81",
+  "https://raw.githubusercontent.com/IBE160-2026/G13-dahl-eggen-naess-ring/00786eb8d0cba99128fe5ab0a758985a47fa79ad/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

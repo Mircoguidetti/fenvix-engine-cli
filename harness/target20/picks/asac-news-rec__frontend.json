@@ -1,0 +1,90 @@
+{
+ "workflow_file": "logging-fastapi.yml",
+ "workflow_path": ".github/workflows/logging-fastapi.yml",
+ "test_workflow_file": ".github/workflows/logging-fastapi.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Logging\\ integration",
+  "Browser\\ regression"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Logging integration",
+   "postgres": "https://raw.githubusercontent.com/asac-news-rec/frontend/29a8687a030f49d8f7a283a130143c4ed272aaf7/.github/workflows/logging-fastapi.yml#L39 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/asac-news-rec/frontend/29a8687a030f49d8f7a283a130143c4ed272aaf7/.github/workflows/logging-fastapi.yml#L70 step: python -m pytest python_tests -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest python_tests -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest python_tests -q` in services/logging-server",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql://logging:ci-integration-only@127.0.0.1:5432/logging",
+    "STORAGE_EMULATOR_HOST": "http://127.0.0.1:4443"
+   },
+   "regex": "Logging\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "browser",
+   "name": "Browser regression",
+   "postgres": "https://raw.githubusercontent.com/asac-news-rec/frontend/29a8687a030f49d8f7a283a130143c4ed272aaf7/.github/workflows/logging-fastapi.yml#L39 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/asac-news-rec/frontend/29a8687a030f49d8f7a283a130143c4ed272aaf7/.github/workflows/logging-fastapi.yml#L113 step: npm run test:browser",
+     "https://raw.githubusercontent.com/asac-news-rec/frontend/29a8687a030f49d8f7a283a130143c4ed272aaf7/package.json#L16 test:browser: npm run build:local && node --test --test-concurrency=2 --test-timeout=120000 tests/browser/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:browser",
+   "library": null,
+   "app_test": "test target: `npm run test:browser` in .",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql://logging:ci-integration-only@127.0.0.1:5432/logging",
+    "STORAGE_EMULATOR_HOST": "http://127.0.0.1:4443"
+   },
+   "regex": "Browser\\ regression",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/asac-news-rec/frontend/29a8687a030f49d8f7a283a130143c4ed272aaf7/.github/workflows/logging-fastapi.yml#L70",
+  "",
+  ""
+ ]
+}

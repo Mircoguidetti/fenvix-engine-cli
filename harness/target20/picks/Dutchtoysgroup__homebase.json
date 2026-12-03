@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck,\\ tests\\ en\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Typecheck, tests en build",
+   "postgres": "https://raw.githubusercontent.com/Dutchtoysgroup/homebase/c5e399686f91db56752427755a2d8c68614a9f7b/.github/workflows/ci.yml#L17 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Dutchtoysgroup/homebase/c5e399686f91db56752427755a2d8c68614a9f7b/.github/workflows/ci.yml#L41 step: npm test",
+     "https://raw.githubusercontent.com/Dutchtoysgroup/homebase/c5e399686f91db56752427755a2d8c68614a9f7b/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://homebase:homebase@localhost:5432/homebase_test",
+    "DATABASE_URL": "postgres://homebase:homebase@localhost:5432/homebase_test",
+    "AUTH_SECRET": "ci-only-not-secret"
+   },
+   "regex": "Typecheck,\\ tests\\ en\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Dutchtoysgroup/homebase/c5e399686f91db56752427755a2d8c68614a9f7b/vitest.config.ts#L22",
+  "https://raw.githubusercontent.com/Dutchtoysgroup/homebase/c5e399686f91db56752427755a2d8c68614a9f7b/vitest.config.ts#L22",
+  ""
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "workflow_file": "publish-cli.yml",
+ "workflow_path": ".github/workflows/publish-cli.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "validate",
+ "test_job_names": [
+  "Validate / Database\\ \\(sqld\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-db",
+   "name": "Database (${{ matrix.dialect }})",
+   "postgres": "https://raw.githubusercontent.com/sovereignfs/sovereign/0a46ddf32248ca2be5945f4fe984c13cc2cdfb04/.github/workflows/ci.yml#L248 step: docker run -d --name postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sovereignfs/sovereign/0a46ddf32248ca2be5945f4fe984c13cc2cdfb04/.github/workflows/ci.yml#L330 step: pnpm test:db",
+     "https://raw.githubusercontent.com/sovereignfs/sovereign/0a46ddf32248ca2be5945f4fe984c13cc2cdfb04/package.json#L23 test:db: vitest run --project db"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:db",
+   "library": null,
+   "app_test": "test target: `pnpm test:db` in .",
+   "step_env": {},
+   "env": {
+    "SV_DB_DIALECT": "${{ matrix.dialect }}",
+    "SV_SQLD_URL": "http://localhost:8080",
+    "SV_SQLD_ADMIN_URL": "http://localhost:8081",
+    "SV_SQLITE_URL": "file:/tmp/sovereign-ci.db",
+    "SV_POSTGRES_URL": "postgres://sovereign:sovereign@localhost:5432/sovereign_test"
+   },
+   "regex": "Validate / Database\\ \\(sqld\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "dialect": "sqld"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "publish-image.yml",
+   ".github/workflows/ci.yml"
+  ],
+  [
+   "publish.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/sovereignfs/sovereign/0a46ddf32248ca2be5945f4fe984c13cc2cdfb04/vitest.config.ts#L117",
+  "https://raw.githubusercontent.com/sovereignfs/sovereign/0a46ddf32248ca2be5945f4fe984c13cc2cdfb04/vitest.config.ts#L117",
+  ""
+ ]
+}

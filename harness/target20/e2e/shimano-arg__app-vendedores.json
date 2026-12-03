@@ -1,0 +1,54 @@
+{
+ "repo": "shimano-arg/app-vendedores",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-emulator",
+   "name": "F8 E2E (emulator + PG)",
+   "file": ".github/workflows/f8-e2e-emulator.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/shimano-arg/app-vendedores/8ae9746bfe396c0e42c290a046f8332295c03721/.github/workflows/f8-e2e-emulator.yml",
+   "regex": "F8\\ E2E\\ \\(emulator\\ \\+\\ PG\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "f8-e2e-aggregator",
+   "name": "F8 E2E Aggregator",
+   "file": ".github/workflows/f8-e2e-emulator.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/shimano-arg/app-vendedores/8ae9746bfe396c0e42c290a046f8332295c03721/.github/workflows/f8-e2e-emulator.yml",
+   "regex": "F8\\ E2E\\ Aggregator( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e-tests",
+   "file": ".github/workflows/test-and-lint.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/shimano-arg/app-vendedores/8ae9746bfe396c0e42c290a046f8332295c03721/.github/workflows/test-and-lint.yml",
+   "regex": "e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "playwright-full",
+   "name": "Playwright full (navigation + API-backed)",
+   "file": ".github/workflows/test-modern.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.js",
+   "evidence": "https://raw.githubusercontent.com/shimano-arg/app-vendedores/8ae9746bfe396c0e42c290a046f8332295c03721/.github/workflows/test-modern.yml",
+   "regex": "Playwright\\ full\\ \\(navigation\\ \\+\\ API\\-backed\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

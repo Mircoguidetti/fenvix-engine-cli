@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Back\\-end\\ \\(testes\\ e\\ fronteiras\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Back-end (testes e fronteiras)",
+   "postgres": "https://raw.githubusercontent.com/connexab/connexab/79326787eca47ddd557cb1a60042a2e10374781e/.github/workflows/ci.yml#L25 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/connexab/connexab/79326787eca47ddd557cb1a60042a2e10374781e/.github/workflows/ci.yml#L53 step: npm test",
+     "https://raw.githubusercontent.com/connexab/connexab/79326787eca47ddd557cb1a60042a2e10374781e/backend/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {},
+   "regex": "Back\\-end\\ \\(testes\\ e\\ fronteiras\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/connexab/connexab/79326787eca47ddd557cb1a60042a2e10374781e/backend/vitest.config.ts#L12",
+  "https://raw.githubusercontent.com/connexab/connexab/79326787eca47ddd557cb1a60042a2e10374781e/backend/vitest.config.ts#L12",
+  ""
+ ]
+}

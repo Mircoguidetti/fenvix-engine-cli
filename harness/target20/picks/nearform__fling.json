@@ -1,0 +1,62 @@
+{
+ "workflow_file": "release-cli.yml",
+ "workflow_path": ".github/workflows/release-cli.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI / Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/nearform/fling/1b7b8dbe7611fe2b27f02e0528fc2b35579e51da/.github/workflows/ci.yml#L101 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nearform/fling/1b7b8dbe7611fe2b27f02e0528fc2b35579e51da/.github/workflows/ci.yml#L64 step: pnpm test",
+     "https://raw.githubusercontent.com/nearform/fling/1b7b8dbe7611fe2b27f02e0528fc2b35579e51da/package.json#L17 test: pnpm -r test && node --test 'scripts/*.test.mjs'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "FLING_TEST_DYNAMODB_ENDPOINT": "http://localhost:8000",
+    "FLING_TEST_S3_ENDPOINT": "http://localhost:9000",
+    "FLING_TEST_S3_ACCESS_KEY": "fling-test",
+    "FLING_TEST_S3_SECRET_KEY": "fling-test-secret",
+    "FLING_TEST_POSTGRES_URL": "postgres://postgres:fling-test@localhost:5432/postgres",
+    "FLING_TEST_FIRESTORE_EMULATOR_HOST": "localhost:8086",
+    "FLING_TEST_GCS_ENDPOINT": "http://localhost:4443",
+    "FLING_TEST_COSMOS_ENDPOINT": "http://localhost:8081",
+    "FLING_TEST_AZURITE_ENDPOINT": "http://127.0.0.1:10000/devstoreaccount1"
+   },
+   "regex": "CI / Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/nearform/fling/1b7b8dbe7611fe2b27f02e0528fc2b35579e51da/package.json#L17",
+  "",
+  ""
+ ]
+}

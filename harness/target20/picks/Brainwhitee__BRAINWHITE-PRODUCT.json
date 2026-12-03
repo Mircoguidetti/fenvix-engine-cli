@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Brainwhitee/BRAINWHITE-PRODUCT/85817d126fb5709d1ac5b8592f5100f3f5d2923f/.github/workflows/ci.yml#L12 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Brainwhitee/BRAINWHITE-PRODUCT/85817d126fb5709d1ac5b8592f5100f3f5d2923f/.github/workflows/ci.yml#L41 step: npm test --if-present",
+     "https://raw.githubusercontent.com/Brainwhitee/BRAINWHITE-PRODUCT/85817d126fb5709d1ac5b8592f5100f3f5d2923f/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --if-present",
+   "library": null,
+   "app_test": "test target: `npm test --if-present` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/brainwhite_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/brainwhite_test",
+    "ENCRYPTION_KEY": "c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1",
+    "APP_URL": "http://localhost:3000",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Brainwhitee/BRAINWHITE-PRODUCT/85817d126fb5709d1ac5b8592f5100f3f5d2923f/package.json#L15",
+  "https://raw.githubusercontent.com/Brainwhitee/BRAINWHITE-PRODUCT/85817d126fb5709d1ac5b8592f5100f3f5d2923f/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

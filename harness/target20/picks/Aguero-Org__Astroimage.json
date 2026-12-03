@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "feature/*",
+    "chore/*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Aguero-Org/Astroimage/1ee3060958250b356a4dc4fcd30467cbe3e193fb/.github/workflows/ci.yml#L48 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Aguero-Org/Astroimage/1ee3060958250b356a4dc4fcd30467cbe3e193fb/.github/workflows/ci.yml#L96 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://astroimage:astroimage@localhost:5432/astroimage",
+    "MINIO_ENDPOINT": "localhost:9000",
+    "MINIO_ACCESS_KEY": "minioadmin",
+    "MINIO_SECRET_KEY": "minioadmin",
+    "MINIO_BUCKET": "astroimage-test",
+    "MINIO_SECURE": "false"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Aguero-Org/Astroimage/1ee3060958250b356a4dc4fcd30467cbe3e193fb/.github/workflows/ci.yml#L96",
+  "https://raw.githubusercontent.com/Aguero-Org/Astroimage/1ee3060958250b356a4dc4fcd30467cbe3e193fb/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

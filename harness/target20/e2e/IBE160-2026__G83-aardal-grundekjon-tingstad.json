@@ -1,0 +1,18 @@
+{
+ "repo": "IBE160-2026/G83-aardal-grundekjon-tingstad",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright against the production build",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/IBE160-2026/G83-aardal-grundekjon-tingstad/3ed7778d4e49d80b0a9d6c976ccddaa115244d2f/playwright.config.ts",
+   "regex": "Playwright\\ against\\ the\\ production\\ build( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

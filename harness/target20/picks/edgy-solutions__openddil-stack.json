@@ -1,0 +1,63 @@
+{
+ "workflow_file": "schema-checks.yml",
+ "workflow_path": ".github/workflows/schema-checks.yml",
+ "test_workflow_file": ".github/workflows/schema-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests\\ \\(postgres\\ 17\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "tests (postgres ${{ matrix.postgres }})",
+   "postgres": "https://raw.githubusercontent.com/edgy-solutions/openddil-stack/2c911865027e609975ebe36de777d39ed929648f/.github/workflows/schema-checks.yml#L64 services.postgres.image postgres:${{ matrix.postgres }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/edgy-solutions/openddil-stack/2c911865027e609975ebe36de777d39ed929648f/.github/workflows/schema-checks.yml#L84 step: pip install pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest",
+   "library": null,
+   "app_test": "test target: `pip install pytest` in .",
+   "step_env": {},
+   "env": {
+    "OPENDDIL_TEST_PG_DSN": "postgresql://ci:ci@localhost:5432/ci",
+    "PG_MAJOR": "${{ matrix.postgres }}"
+   },
+   "regex": "tests\\ \\(postgres\\ 17\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres": "17"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/edgy-solutions/openddil-stack/2c911865027e609975ebe36de777d39ed929648f/.github/workflows/schema-checks.yml#L84",
+  "",
+  ""
+ ]
+}

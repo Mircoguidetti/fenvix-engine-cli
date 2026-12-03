@@ -1,0 +1,103 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "admin\\ authz\\ \\+\\ integration\\ \\(isolated\\ services\\)",
+  "migrations\\ \\(upgrade\\ \\+\\ verify\\)\\ \\+\\ ingest\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "admin authz + integration (isolated services)",
+   "postgres": "https://raw.githubusercontent.com/ArillaSoftOrg/arilla/a9c6dcf37023c94302438aefd7c02007a45be013/.github/workflows/ci.yml#L360 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ArillaSoftOrg/arilla/a9c6dcf37023c94302438aefd7c02007a45be013/.github/workflows/ci.yml#L406 step: pnpm --filter @arilla/web exec vitest run -c vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @arilla/web exec vitest run -c vitest.integration.config.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @arilla/web exec vitest run -c vitest.integration.config.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL_OWNER": "postgresql://arilla:ci_only_owner@localhost:5432/arilla",
+    "APP_DB_PASSWORD": "ci_only_app",
+    "DATABASE_URL": "postgresql://arilla_app:ci_only_app@localhost:5432/arilla",
+    "REDIS_URL": "redis://localhost:6379",
+    "SMTP_HOST": "localhost",
+    "SMTP_PORT": "1025",
+    "EMAIL_FROM": "ci@example.test",
+    "APP_URL": "http://localhost:3000"
+   },
+   "regex": "admin\\ authz\\ \\+\\ integration\\ \\(isolated\\ services\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "migrations-ingest",
+   "name": "migrations (upgrade + verify) + ingest integration",
+   "postgres": "https://raw.githubusercontent.com/ArillaSoftOrg/arilla/a9c6dcf37023c94302438aefd7c02007a45be013/.github/workflows/ci.yml#L360 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ArillaSoftOrg/arilla/a9c6dcf37023c94302438aefd7c02007a45be013/.github/workflows/ci.yml#L527 step: python -m pytest -m integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -m integration",
+   "library": null,
+   "app_test": "test target: `python -m pytest -m integration` in services/ingest",
+   "step_env": {
+    "WAL_LAB_DATABASE_URL": "postgresql://arilla:ci_only_owner@localhost:5432/postgres"
+   },
+   "env": {
+    "DATABASE_URL_OWNER": "postgresql://arilla:ci_only_owner@localhost:5432/arilla",
+    "APP_DB_PASSWORD": "ci_only_app",
+    "DATABASE_URL": "postgresql://arilla_app:ci_only_app@localhost:5432/arilla",
+    "PG_CONTAINER": "${{ job.services.postgres.id }}",
+    "WAL_LAB_DATABASE_URL": "postgresql://arilla:ci_only_owner@localhost:5432/postgres"
+   },
+   "regex": "migrations\\ \\(upgrade\\ \\+\\ verify\\)\\ \\+\\ ingest\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/ArillaSoftOrg/arilla/a9c6dcf37023c94302438aefd7c02007a45be013/.github/workflows/ci.yml#L406",
+  "",
+  ""
+ ]
+}

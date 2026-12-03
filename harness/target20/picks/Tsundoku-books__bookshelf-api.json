@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Tsundoku-books/bookshelf-api/2c1b2cbef2e94f088722f7218bc47e00bcc8f1b7/.github/workflows/ci.yml#L17 services.postgres.image postgres:15-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Tsundoku-books/bookshelf-api/2c1b2cbef2e94f088722f7218bc47e00bcc8f1b7/.github/workflows/ci.yml#L53 step: npm test -- --runInBand",
+     "https://raw.githubusercontent.com/Tsundoku-books/bookshelf-api/2c1b2cbef2e94f088722f7218bc47e00bcc8f1b7/package.json#L14 test: jest --coverage --detectOpenHandles"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --runInBand",
+   "library": null,
+   "app_test": "test target: `npm test -- --runInBand` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "JWT_SECRET": "ci-test-secret-that-is-at-least-32-characters",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_NAME": "bookshelf_test"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Tsundoku-books/bookshelf-api/2c1b2cbef2e94f088722f7218bc47e00bcc8f1b7/package.json#L14",
+  "",
+  ""
+ ]
+}

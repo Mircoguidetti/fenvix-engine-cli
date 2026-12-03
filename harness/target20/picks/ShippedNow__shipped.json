@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ShippedNow/shipped/34e250a56812b3a7956722351ca8107c7f80bd6f/.github/workflows/ci.yml#L16 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ShippedNow/shipped/34e250a56812b3a7956722351ca8107c7f80bd6f/.github/workflows/ci.yml#L37 step: pnpm test",
+     "https://raw.githubusercontent.com/ShippedNow/shipped/34e250a56812b3a7956722351ca8107c7f80bd6f/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://shipped:shipped@localhost:5432/shipped"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/ShippedNow/shipped/34e250a56812b3a7956722351ca8107c7f80bd6f/vitest.config.ts#L7",
+  "https://raw.githubusercontent.com/ShippedNow/shipped/34e250a56812b3a7956722351ca8107c7f80bd6f/vitest.config.ts#L7",
+  ""
+ ]
+}

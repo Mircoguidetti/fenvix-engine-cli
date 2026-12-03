@@ -1,0 +1,59 @@
+{
+ "workflow_file": "image.yml",
+ "workflow_path": ".github/workflows/image.yml",
+ "test_workflow_file": ".github/workflows/image.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build,\\ scan,\\ and\\ verify\\ image"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-verify",
+   "name": "Build, scan, and verify image",
+   "postgres": "https://raw.githubusercontent.com/nottoad/dopusk/d0e478a962c88a7d836d5a00dc75d548e47c2ce80191402c3ee5dad86be8a19d/.github/workflows/image.yml#L28 services.postgres.image postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nottoad/dopusk/d0e478a962c88a7d836d5a00dc75d548e47c2ce80191402c3ee5dad86be8a19d/.github/workflows/image.yml#L109 step: find /app \\( -type d -o -type l \\) \\( -path \"*/node_modules/typescript\" -o -path \"*/node_modules/vite\"      -o -path \"*/node_modules/vitest\" -o -path \"*/node_mo"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "find /app \\( -type d -o -type l \\) \\( -path \"*/node_modules/typescript\" -o -path \"*/node_modules/vite\"      -o -path \"*/node_modules/vitest\" -o -path \"*/node_modules/happy-dom\" -o -path \"*/node_modules/msw\"      -o -path \"*/node_modules/testcontainers\" \\) -print')",
+   "library": null,
+   "app_test": "test target: `find /app \\( -type d -o -type l \\) \\( -path \"*/node_modules/typescript\" -o -path \"*/node_modules/vite\"      -o -path \"*/node_modules/vitest\" -o -path \"*/node_mo` in .",
+   "step_env": {},
+   "env": {
+    "CONTAINER_SUFFIX": "${{ github.run_id }}-${{ github.job }}",
+    "DATABASE_URL": "postgres://dopusk:dopusk_ci_password@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/dopusk"
+   },
+   "regex": "Build,\\ scan,\\ and\\ verify\\ image",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/nottoad/dopusk/d0e478a962c88a7d836d5a00dc75d548e47c2ce80191402c3ee5dad86be8a19d/.github/workflows/image.yml#L109",
+  "",
+  ""
+ ]
+}

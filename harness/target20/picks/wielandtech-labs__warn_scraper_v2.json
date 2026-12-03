@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/wielandtech-labs/warn_scraper_v2/757c7b3e455f2d69d82650f34ed4db0d59e581fd/.github/workflows/ci.yml#L101 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wielandtech-labs/warn_scraper_v2/757c7b3e455f2d69d82650f34ed4db0d59e581fd/.github/workflows/ci.yml#L125 step: uv run python -m pytest tests/test_upsert_postgres.py -v -rs | tee pytest.log"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run python -m pytest tests/test_upsert_postgres.py -v -rs | tee pytest.log",
+   "library": null,
+   "app_test": "test target: `uv run python -m pytest tests/test_upsert_postgres.py -v -rs | tee pytest.log` in .",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql+psycopg://postgres:pw@localhost:5432/postgres"
+   },
+   "regex": "test\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/wielandtech-labs/warn_scraper_v2/757c7b3e455f2d69d82650f34ed4db0d59e581fd/.github/workflows/ci.yml#L125",
+  "https://raw.githubusercontent.com/wielandtech-labs/warn_scraper_v2/757c7b3e455f2d69d82650f34ed4db0d59e581fd/pyproject.toml",
+  "config without -n"
+ ]
+}

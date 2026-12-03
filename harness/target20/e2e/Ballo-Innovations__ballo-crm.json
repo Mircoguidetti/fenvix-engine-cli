@@ -1,0 +1,18 @@
+{
+ "repo": "Ballo-Innovations/ballo-crm",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/Ballo-Innovations/ballo-crm/2ddf96659f3e5f0abb4e05182bbdf42306843cc2/playwright.config.ts",
+   "regex": "checks / e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

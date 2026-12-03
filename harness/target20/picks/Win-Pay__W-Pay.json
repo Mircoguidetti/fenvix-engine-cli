@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "TypeScript\\ workspace"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "javascript",
+   "name": "TypeScript workspace",
+   "postgres": "https://raw.githubusercontent.com/Win-Pay/W-Pay/a7ce6058428c3a58c08d6188a3857e20a5c22662/.github/workflows/ci.yml#L68 services.postgres.image postgres:16-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Win-Pay/W-Pay/a7ce6058428c3a58c08d6188a3857e20a5c22662/.github/workflows/ci.yml#L100 step: pnpm test:scripts",
+     "https://raw.githubusercontent.com/Win-Pay/W-Pay/a7ce6058428c3a58c08d6188a3857e20a5c22662/package.json#L15 test:scripts: node --test scripts/lib/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:scripts",
+   "library": null,
+   "app_test": "test target: `pnpm test:scripts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://wpay:wpay@localhost:5432/wpay?schema=public",
+    "JWT_SECRET": "ci-only-secret-that-is-long-enough-for-validation",
+    "STELLAR_NETWORK": "testnet",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "POSTGRES_USER": "wpay",
+    "POSTGRES_PASSWORD": "ci-only-password",
+    "POSTGRES_DB": "wpay",
+    "REDIS_PASSWORD": "ci-only-redis-password",
+    "API_DOMAIN": "api.ci.invalid"
+   },
+   "regex": "TypeScript\\ workspace",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Win-Pay/W-Pay/a7ce6058428c3a58c08d6188a3857e20a5c22662/package.json#L15",
+  "",
+  ""
+ ]
+}

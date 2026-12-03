@@ -1,0 +1,67 @@
+{
+ "workflow_file": "integration-tests.yml",
+ "workflow_path": ".github/workflows/integration-tests.yml",
+ "test_workflow_file": ".github/workflows/integration-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests\\ \\(Python\\ 3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-test",
+   "name": "Integration Tests (Python ${{ matrix.python-version }})",
+   "postgres": "https://raw.githubusercontent.com/datasophos/NexusLIMS/1ce2effd1491891e0b1e0f0c350ce061711c7baa/.github/workflows/integration-tests.yml#L111 compose step: docker compose \"${COMPOSE_ARGS[@]}\" up (postgres image in tests/integration/docker/docker-compose.ci.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/datasophos/NexusLIMS/1ce2effd1491891e0b1e0f0c350ce061711c7baa/.github/workflows/integration-tests.yml step: uv run pytest tests/integration    -n 4 --dist loadgroup    -v    --override-ini=addopts=    -m \"not slow\"    --ignore=tests/integration/test_labarchives_integr"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/datasophos/NexusLIMS/1ce2effd1491891e0b1e0f0c350ce061711c7baa/.github/workflows/integration-tests.yml#L126 step `Wait for services to be healthy`: timeout 180 bash -c 'until curl -f http://localhost:48000/ > /dev/null 2>&1; do echo -n \".\"; sleep 3; done'",
+   "cmd": "uv run pytest tests/integration    -n 4 --dist loadgroup    -v    --override-ini=addopts=    -m \"not slow\"    --ignore=tests/integration/test_labarchives_integration.py    --ignore=tests/integration/test_fresh_install.py    --mpl    --mpl-baseline-path=tests/unit/files/figs    --cov=nexusLIMS    --cov-report term-missing    --cov-report=xml:coverage-combined.xml    --tb=short    --maxfail=5",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/integration    -n 4 --dist loadgroup    -v    --override-ini=addopts=    -m \"not slow\"    --ignore=tests/integration/test_labarchives_integr` in .",
+   "step_env": {
+    "PYTEST_TIMEOUT": "600"
+   },
+   "env": {
+    "REGISTRY": "${{ env.REGISTRY }}",
+    "IMAGE_OWNER": "${{ github.repository_owner }}",
+    "IMAGE_TAG": "${{ steps.image-tag.outputs.tag }}",
+    "PYTEST_TIMEOUT": "600"
+   },
+   "regex": "Integration\\ Tests\\ \\(Python\\ 3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/datasophos/NexusLIMS/1ce2effd1491891e0b1e0f0c350ce061711c7baa/.github/workflows/integration-tests.yml",
+  "",
+  ""
+ ]
+}

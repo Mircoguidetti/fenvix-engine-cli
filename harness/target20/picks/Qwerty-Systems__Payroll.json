@@ -1,0 +1,77 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Qwerty-Systems/Payroll/fccb07c578f665b1b63246df8b7125d4a8d2e916/.github/workflows/ci.yml#L19 services.postgres.image postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Qwerty-Systems/Payroll/fccb07c578f665b1b63246df8b7125d4a8d2e916/.github/workflows/ci.yml#L91 step: pnpm exec jest --runInBand src/modules/payroll/payroll.integration.spec.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec jest --runInBand src/modules/payroll/payroll.integration.spec.ts",
+   "library": null,
+   "app_test": "test target: `pnpm exec jest --runInBand src/modules/payroll/payroll.integration.spec.ts` in apps/api",
+   "step_env": {
+    "TZ": "Africa/Nairobi",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/jengaflow",
+    "TEST_APP_DATABASE_URL": "postgres://jf_app:ci-app-password@127.0.0.1:5432/jengaflow"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_HOST": "127.0.0.1",
+    "DATABASE_PORT": "5432",
+    "DATABASE_USERNAME": "postgres",
+    "DATABASE_PASSWORD": "postgres",
+    "DATABASE_NAME": "jengaflow",
+    "DATABASE_SSL": "false",
+    "JWT_ACCESS_SECRET": "ci-only-access-secret-do-not-use-in-production-000000000000",
+    "JWT_REFRESH_SECRET": "ci-only-refresh-secret-do-not-use-in-production-000000000000",
+    "GOOGLE_CLIENT_ID": "ci-test-client.apps.googleusercontent.com",
+    "REDIS_URL": "",
+    "SEAWEEDFS_ENDPOINT": "",
+    "PGPASSWORD": "postgres",
+    "TZ": "Africa/Nairobi",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/jengaflow",
+    "TEST_APP_DATABASE_URL": "postgres://jf_app:ci-app-password@127.0.0.1:5432/jengaflow"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Qwerty-Systems/Payroll/fccb07c578f665b1b63246df8b7125d4a8d2e916/.github/workflows/ci.yml#L91",
+  "",
+  ""
+ ]
+}

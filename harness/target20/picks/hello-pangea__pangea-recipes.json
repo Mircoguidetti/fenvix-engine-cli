@@ -1,0 +1,61 @@
+{
+ "workflow_file": "validate.yml",
+ "workflow_path": ".github/workflows/validate.yml",
+ "test_workflow_file": ".github/workflows/validate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration",
+   "postgres": "https://raw.githubusercontent.com/hello-pangea/pangea-recipes/3475b02ae3c19e52cfb80bab94e7035128de200c/.github/workflows/validate.yml#L79 services.postgres.image postgres:18-trixie",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hello-pangea/pangea-recipes/3475b02ae3c19e52cfb80bab94e7035128de200c/.github/workflows/validate.yml#L108 step: pnpm test:integration:coverage",
+     "https://raw.githubusercontent.com/hello-pangea/pangea-recipes/3475b02ae3c19e52cfb80bab94e7035128de200c/package.json#L35 test:integration:coverage: turbo run test:integration:coverage --filter=api",
+     "https://raw.githubusercontent.com/hello-pangea/pangea-recipes/3475b02ae3c19e52cfb80bab94e7035128de200c/apps/api/package.json#L22 test:integration:coverage: vitest run --config vitest.integration.config.ts --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration:coverage` in .",
+   "step_env": {},
+   "env": {
+    "CI": "true",
+    "PG_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/pangearecipes_test"
+   },
+   "regex": "Integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/hello-pangea/pangea-recipes/3475b02ae3c19e52cfb80bab94e7035128de200c/apps/api/vitest.integration.config.ts#L9",
+  "https://raw.githubusercontent.com/hello-pangea/pangea-recipes/3475b02ae3c19e52cfb80bab94e7035128de200c/apps/api/vitest.integration.config.ts#L9",
+  ""
+ ]
+}

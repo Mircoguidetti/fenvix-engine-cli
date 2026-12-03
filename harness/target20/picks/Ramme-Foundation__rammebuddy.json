@@ -1,0 +1,67 @@
+{
+ "workflow_file": "nodejs.yml",
+ "workflow_path": ".github/workflows/nodejs.yml",
+ "test_workflow_file": ".github/workflows/nodejs.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(10\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Ramme-Foundation/rammebuddy/67ad3120ccdbbaf764347a9306b13fb48e963ed5/.github/workflows/nodejs.yml#L16 services.postgres.image postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ramme-Foundation/rammebuddy/67ad3120ccdbbaf764347a9306b13fb48e963ed5/.github/workflows/nodejs.yml#L47 step: yarn test:ci",
+     "https://raw.githubusercontent.com/Ramme-Foundation/rammebuddy/67ad3120ccdbbaf764347a9306b13fb48e963ed5/package.json#L9 test:ci: cross-env CI=true jest --coverage --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:ci",
+   "library": null,
+   "app_test": "test target: `yarn test:ci` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_TEST_URL": "postgres://test:test@localhost:5432/test",
+    "DATABASE_DISABLE_SSL": "True",
+    "CI": "True",
+    "NODE_COVERALLS_DEBUG": "1"
+   },
+   "regex": "build \\(10\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "10.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Ramme-Foundation/rammebuddy/67ad3120ccdbbaf764347a9306b13fb48e963ed5/package.json#L9",
+  "",
+  ""
+ ]
+}

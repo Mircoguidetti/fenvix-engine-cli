@@ -1,0 +1,42 @@
+{
+ "repo": "spcsorg/daylens",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "macos",
+   "name": "test clock, builds and E2E on the test build (macos-15)",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "macos-15",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/spcsorg/daylens/242712465ef2f14c3d70f4f66545def2026d74d1/.github/workflows/e2e.yml",
+   "regex": "test\\ clock,\\ builds\\ and\\ E2E\\ on\\ the\\ test\\ build\\ \\(macos\\-15\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "linux",
+   "name": "E2E from source (ubuntu-24.04)",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/spcsorg/daylens/242712465ef2f14c3d70f4f66545def2026d74d1/.github/workflows/e2e.yml",
+   "regex": "E2E\\ from\\ source\\ \\(ubuntu\\-24\\.04\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "windows",
+   "name": "Windows x64 packages, screens and native capture (windows-2025)",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "windows-2025",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/spcsorg/daylens/242712465ef2f14c3d70f4f66545def2026d74d1/.github/workflows/e2e.yml",
+   "regex": "Windows\\ x64\\ packages,\\ screens\\ and\\ native\\ capture\\ \\(windows\\-2025\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

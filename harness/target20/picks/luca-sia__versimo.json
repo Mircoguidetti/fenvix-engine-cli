@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/luca-sia/versimo/e98ad22ed4d81d5d37a9df10d10d7cb952e9c41e/.github/workflows/ci.yml#L85 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/luca-sia/versimo/e98ad22ed4d81d5d37a9df10d10d7cb952e9c41e/.github/workflows/ci.yml#L75 step: npm test",
+     "https://raw.githubusercontent.com/luca-sia/versimo/e98ad22ed4d81d5d37a9df10d10d7cb952e9c41e/api/package.json#L8 test: node --import tsx --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in api",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/versimo_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/versimo_test"
+   },
+   "regex": "api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/luca-sia/versimo/e98ad22ed4d81d5d37a9df10d10d7cb952e9c41e/api/package.json#L8",
+  "",
+  ""
+ ]
+}

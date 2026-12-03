@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "migration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PKTech-ai/lar-da-bencao/6093eb8f0142dbd23e1016f050b723e43eb9c415/.github/workflows/ci.yml#L44 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PKTech-ai/lar-da-bencao/6093eb8f0142dbd23e1016f050b723e43eb9c415/.github/workflows/ci.yml#L76 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/PKTech-ai/lar-da-bencao/6093eb8f0142dbd23e1016f050b723e43eb9c415/package.json#L18 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://lar_runtime:runtime_ci_password@localhost:5432/lar_test",
+    "TEST_OWNER_URL": "postgresql://postgres:postgres@localhost:5432/lar_test"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGDATABASE": "lar_test",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "RUNTIME_PASSWORD": "runtime_ci_password",
+    "TEST_DATABASE_URL": "postgresql://lar_runtime:runtime_ci_password@localhost:5432/lar_test",
+    "TEST_OWNER_URL": "postgresql://postgres:postgres@localhost:5432/lar_test"
+   },
+   "regex": "migration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/PKTech-ai/lar-da-bencao/6093eb8f0142dbd23e1016f050b723e43eb9c415/vitest.integration.config.ts#L15",
+  "https://raw.githubusercontent.com/PKTech-ai/lar-da-bencao/6093eb8f0142dbd23e1016f050b723e43eb9c415/vitest.integration.config.ts#L15",
+  ""
+ ]
+}

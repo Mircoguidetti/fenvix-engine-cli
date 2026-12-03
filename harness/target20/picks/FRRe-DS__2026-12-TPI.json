@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tipos,\\ unitarios\\ e\\ integraci\u00f3n"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "m6/base-de-datos"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "calidad-y-tests",
+   "name": "Tipos, unitarios e integraci\u00f3n",
+   "postgres": "https://raw.githubusercontent.com/FRRe-DS/2026-12-TPI/af8301e136eb8bfada401b0c60a8d8b730c2d148/.github/workflows/ci.yml#L37 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FRRe-DS/2026-12-TPI/af8301e136eb8bfada401b0c60a8d8b730c2d148/.github/workflows/ci.yml#L85 step: npx vitest run --reporter=default --reporter=junit --outputFile=reports/unit-junit.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --reporter=default --reporter=junit --outputFile=reports/unit-junit.xml",
+   "library": null,
+   "app_test": "test target: `npx vitest run --reporter=default --reporter=junit --outputFile=reports/unit-junit.xml` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://m6user:m6password@localhost:5432/m6_trips?schema=public",
+    "TEST_DATABASE_URL": "postgresql://m6user:m6password@localhost:5432/m6_trips_test?schema=public",
+    "M8_API_URL": "",
+    "TEST_RABBITMQ_URL": "amqp://m6:m6_dev@localhost:5672"
+   },
+   "regex": "Tipos,\\ unitarios\\ e\\ integraci\u00f3n",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/FRRe-DS/2026-12-TPI/af8301e136eb8bfada401b0c60a8d8b730c2d148/.github/workflows/ci.yml#L85",
+  "https://raw.githubusercontent.com/FRRe-DS/2026-12-TPI/af8301e136eb8bfada401b0c60a8d8b730c2d148/backend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

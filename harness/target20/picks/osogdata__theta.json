@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci-backend.yml",
+ "workflow_path": ".github/workflows/ci-backend.yml",
+ "test_workflow_file": ".github/workflows/ci-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(.+?/4\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/osogdata/theta/15945b620a7b20f0322c5113074b7b8a3376c6ee/.github/workflows/ci-backend.yml#L88 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/osogdata/theta/15945b620a7b20f0322c5113074b7b8a3376c6ee/.github/workflows/ci-backend.yml#L188 step: pnpm test --shard=${{ matrix.shard }}/4",
+     "https://raw.githubusercontent.com/osogdata/theta/15945b620a7b20f0322c5113074b7b8a3376c6ee/backend/package.json#L20 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test --shard=${{ matrix.shard }}/4",
+   "library": null,
+   "app_test": "test target: `pnpm test --shard=${{ matrix.shard }}/4` in backend",
+   "step_env": {
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "TEST_PG_HOST": "127.0.0.1",
+    "TEST_PG_PORT": "5432",
+    "TEST_PG_ADMIN_USER": "theta",
+    "TEST_PG_ADMIN_PASSWORD": "theta",
+    "OPENBAO_TEST_ADDR": "http://127.0.0.1:8200",
+    "OPENBAO_TEST_ROOT_TOKEN": "root"
+   },
+   "env": {
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "TEST_PG_HOST": "127.0.0.1",
+    "TEST_PG_PORT": "5432",
+    "TEST_PG_ADMIN_USER": "theta",
+    "TEST_PG_ADMIN_PASSWORD": "theta",
+    "OPENBAO_TEST_ADDR": "http://127.0.0.1:8200",
+    "OPENBAO_TEST_ROOT_TOKEN": "root"
+   },
+   "regex": "Backend\\ \\(.+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/osogdata/theta/15945b620a7b20f0322c5113074b7b8a3376c6ee/backend/package.json#L20",
+  "",
+  ""
+ ]
+}

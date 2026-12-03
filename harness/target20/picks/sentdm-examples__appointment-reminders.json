@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sentdm-examples/appointment-reminders/f3d95372a592cde83dfb57e5232783ac58b383b3/.github/workflows/ci.yml#L16 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sentdm-examples/appointment-reminders/f3d95372a592cde83dfb57e5232783ac58b383b3/.github/workflows/ci.yml#L38 step: npm test",
+     "https://raw.githubusercontent.com/sentdm-examples/appointment-reminders/f3d95372a592cde83dfb57e5232783ac58b383b3/package.json#L16 test: tsx --test --test-concurrency=1 tests/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/appts_test"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/sentdm-examples/appointment-reminders/f3d95372a592cde83dfb57e5232783ac58b383b3/package.json#L16",
+  "",
+  ""
+ ]
+}
