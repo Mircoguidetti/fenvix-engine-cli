@@ -167,3 +167,100 @@ def test_unix_socket_upstream(tmp_path):
     px.p.uh = path
     assert talk(px.port, [(b'*1\r\n$4\r\nPING\r\n', 7)]) == b'+PONG\r\n'
     assert px.mark()[0]['sha256'] == hashlib.sha256(b'+PONG\r\n').hexdigest()
+
+
+# ---- hook interface amendment point 7: SCRAM and md5, the protocol-random fields canonicalised
+
+def startup_msg():
+    return struct.pack('!II', 8 + 4, 196608) + b'\x00\x00\x00\x00'
+
+
+def sasl_initial(cnonce):
+    data = b'n,,n=,r=' + cnonce
+    body = b'SCRAM-SHA-256\x00' + struct.pack('!I', len(data)) + data
+    return b'p' + struct.pack('!I', len(body) + 4) + body
+
+
+def sasl_response(proof=b'c=biws,r=x,p=proof'):
+    return b'p' + struct.pack('!I', len(proof) + 4) + proof
+
+
+def scram_script(cnonce, snonce, salt=b'c2FsdHNhbHRzYWx0', iters=4096, sig=b'c2lnbmF0dXJlc2lnbmF0dXJlc2lnbmF0dXJlc2lnbmE=', refuse=False):
+    first = msg(b'R', struct.pack('!I', 10) + b'SCRAM-SHA-256\x00\x00')
+    cont = msg(b'R', struct.pack('!I', 11) + b'r=' + cnonce + snonce + b',s=' + salt + b',i=' + str(iters).encode())
+    if refuse:
+        tail = msg(b'E', b'SFATAL\x00C28P01\x00Mpassword authentication failed for user "app"\x00\x00')
+    else:
+        tail = msg(b'R', struct.pack('!I', 12) + b'v=' + sig) + msg(b'R', struct.pack('!I', 0)) + \
+            msg(b'K', struct.pack('!II', 7, 8)) + msg(b'Z', b'I')
+    return first, cont, tail
+
+
+def run_scram(cnonce, snonce, **kw):
+    first, cont, tail = scram_script(cnonce, snonce, **kw)
+    a, b, c = startup_msg(), sasl_initial(cnonce), sasl_response()
+    up = Upstream([(len(a), first), (len(b), cont), (len(c), tail)]); up.start()
+    px = Proxy(up.port, 'postgres')
+    got = talk(px.port, [(a, len(first)), (b, len(first) + len(cont)), (c, len(first) + len(cont) + len(tail))])
+    assert got == first + cont + tail          # relayed unchanged: only the HASH is canonicalised
+    return px.mark()[0]['sha256']
+
+
+def test_two_equal_scram_sessions_hash_equal():
+    """card: protects=two SCRAM sessions that differ only in the protocol-random fields (client and server nonce, salt,
+    server signature) hash equal (point 7), while the bytes the client receives are unchanged; fails_when=a random
+    field stays in the hash (every boundary on GitHub's default image fails) or the relay is altered; no_claim=that the
+    client nonce echo is the amendment's literal text (it names the server part only; the echo is replaced only when it
+    equals what the client sent: REPORT-DB)."""
+    h1 = run_scram(b'clientnonceAAAAAAAAAAAAA', b'servernonce111111111111111', salt=b'c2FsdDE=', sig=b'c2lnMQ==')
+    h2 = run_scram(b'clientnonceBBBBBBBBBBBBB', b'servernonce222222222222222', salt=b'c2FsdDI=', sig=b'c2lnMg==')
+    assert h1 == h2
+
+
+def test_scram_refused_versus_accepted_differ():
+    """card: protects=the outcome of authentication stays in the hash: a session whose password is refused hashes
+    differently from one where it is accepted, everything random being equal (point 7's must-fail case); fails_when=the
+    canonicalisation hides the outcome, so a boundary holds across a refusal; no_claim=other error codes (any
+    ErrorResponse is hashed as sent)."""
+    ok = run_scram(b'clientnonceAAAAAAAAAAAAA', b'servernonce111111111111111')
+    bad = run_scram(b'clientnonceAAAAAAAAAAAAA', b'servernonce111111111111111', refuse=True)
+    assert ok != bad
+
+
+def test_scram_iteration_count_stays_hashed():
+    """card: protects=the iteration count is not canonicalised (point 7); fails_when=a changed iteration count hashes
+    equal; no_claim=the mechanism list (hashed as sent, type 10)."""
+    assert run_scram(b'clientnonceAAAAAAAAAAAAA', b'servernonce111111111111111', iters=4096) != \
+        run_scram(b'clientnonceAAAAAAAAAAAAA', b'servernonce111111111111111', iters=8192)
+
+
+def test_scram_echo_that_is_not_the_clients_nonce_stays_hashed():
+    """card: protects=the client-nonce part of the server's first message is replaced only when it is exactly what the
+    client sent; a server that echoes something else is hashed as sent (fail-closed); fails_when=any r= prefix is
+    replaced; no_claim=none."""
+    first, cont, tail = scram_script(b'clientnonceAAAAAAAAAAAAA', b'srv')
+    a, b, c = startup_msg(), sasl_initial(b'clientnonceZZZZZZZZZZZZZ'), sasl_response()
+    def go(cn):
+        up = Upstream([(len(a), first), (len(sasl_initial(cn)), cont), (len(c), tail)]); up.start()
+        px = Proxy(up.port, 'postgres')
+        talk(px.port, [(a, len(first)), (sasl_initial(cn), len(first) + len(cont)), (c, len(first) + len(cont) + len(tail))])
+        return px.mark()[0]['sha256']
+    assert go(b'clientnonceAAAAAAAAAAAAA') != go(b'clientnonceZZZZZZZZZZZZZ')
+
+
+def run_md5(salt, refuse=False):
+    a = startup_msg()
+    first = msg(b'R', struct.pack('!I', 5) + salt)
+    pw = b'p' + struct.pack('!I', 4 + 36) + b'md5' + b'0' * 32 + b'\x00'
+    tail = msg(b'E', b'SFATAL\x00C28P01\x00Mpassword authentication failed\x00\x00') if refuse else msg(b'R', struct.pack('!I', 0)) + msg(b'Z', b'I')
+    up = Upstream([(len(a), first), (len(pw), tail)]); up.start()
+    px = Proxy(up.port, 'postgres')
+    assert talk(px.port, [(a, len(first)), (pw, len(first) + len(tail))]) == first + tail
+    return px.mark()[0]['sha256']
+
+
+def test_md5_salt_canonicalised_outcome_kept():
+    """card: protects=md5's 4-byte salt (R type 5) is canonicalised, so two equal md5 sessions hash equal, and a refused
+    one still hashes differently (point 7); fails_when=the salt stays hashed or the outcome is hidden; no_claim=none."""
+    assert run_md5(b'\x01\x02\x03\x04') == run_md5(b'\xaa\xbb\xcc\xdd')
+    assert run_md5(b'\x01\x02\x03\x04') != run_md5(b'\x01\x02\x03\x04', refuse=True)

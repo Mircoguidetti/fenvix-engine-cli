@@ -186,20 +186,13 @@ def test_only_the_proxy_holds_the_job_ports_and_servers_have_no_tcp(job):
         l1.kill()
 
 
-@pytest.fixture
-def pwjob():
-    j = Job(pgauth='password')   # cleartext password: no random value in the exchange (md5's salt and SCRAM's nonce are)
-    yield j
-    j.rm()
-
-
-def _two_equal_sessions(job):
+def _two_sessions(job, password2='pw'):
     hk = job.hook(); hk.job_start(job.info)
     l1, l2 = Lane(job, 1), Lane(job, 2)
-    for l in (l1, l2):
+    for l, pw in ((l1, 'pw'), (l2, password2)):
         hk.lane_up(job.info, l.info)
         assert hk.hold(l.info, 'pre').fail_closed is None
-        psql_in(l.p.pid, "select v from t order by id")
+        psql_in(l.p.pid, "select v from t order by id", password=pw, check=pw == 'pw')
         resp_in(l.p.pid, 'GET', 'setup')
         hk.fingerprints(l.info)            # engine traffic between holds: must not be hashed
         assert hk.hold(l.info, 'reset').fail_closed is None   # the reset hold's id (hook interface amendment point 2)
@@ -207,30 +200,27 @@ def _two_equal_sessions(job):
 
 
 @needs
-def test_hold_records_byte_hashes_equal_for_equal_sessions(pwjob):
+def test_hold_records_byte_hashes_equal_for_equal_sessions(job):
     """card: protects=at each hold (here 'reset') the hook records, per service and per connection, the hash of the
     bytes the service sent since the previous hold, and two lanes running the same queries record equal hashes although
-    their backends' pid and secret differ; fails_when=per-run values (BackendKeyData) or engine traffic (the
-    fingerprint's own connections) enter the hashes; no_claim=SCRAM authentication (its server nonce is random per
-    connection: see the next test; md5's salt likewise). The service authenticates TCP clients with a cleartext
-    password here (POSTGRES_HOST_AUTH_METHOD=password)."""
-    r1, r2 = _two_equal_sessions(pwjob)
+    their backends' pid and secret, and their SCRAM nonces, salt and server signature differ (the image's default
+    scram-sha-256; hook interface amendment point 7); fails_when=per-run values or engine traffic (the fingerprint's own
+    connections) enter the hashes; no_claim=equality when the job's queries differ in timing-dependent output."""
+    r1, r2 = _two_sessions(job)
     assert set(r1) == {'postgres-5432', 'valkey-6379'}
     assert r1 == r2
     assert all(len(v) == 1 for v in r1.values())   # one job connection per service, none from the engine
 
 
 @needs
-def test_scram_sessions_hash_differently(job):
-    """card: protects=the fact the boundary rule meets on GitHub's image (scram-sha-256 for the job's TCP line): with
-    the lane authenticating as the service does (point 4), two equal Postgres sessions hash differently, because the
-    SCRAM server-first and server-final messages carry a random nonce and signature; the Valkey side stays equal;
-    fails_when=this changes silently (the coordinator decides what the byte hash leaves out: REPORT-DB open item);
-    no_claim=anything about which choice is right."""
-    r1, r2 = _two_equal_sessions(job)
-    assert r1['valkey-6379'] == r2['valkey-6379']
+def test_refused_password_hashes_differently_from_accepted(job):
+    """card: protects=point 7's must-fail case through the real client and server: a lane where the job's password is
+    refused records a different Postgres hash from a lane where it is accepted (the outcome of authentication stays in
+    the hash); fails_when=the canonicalisation hides a refusal, so a boundary would hold across it; no_claim=Valkey
+    (its AUTH reply is hashed as sent)."""
+    r1, r2 = _two_sessions(job, password2='wrong')
     assert r1['postgres-5432'] != r2['postgres-5432']
-    assert [c['bytes'] for c in r1['postgres-5432']] == [c['bytes'] for c in r2['postgres-5432']]
+    assert r1['valkey-6379'] == r2['valkey-6379']
 
 
 @needs

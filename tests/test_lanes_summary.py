@@ -25,6 +25,8 @@ def test_declared_limits_d5_and_relfilenode():
     assert 'relation sizes' in text and 'pg_relation_size' in text
     assert 'ANALYZE' in text and 'autovacuum' in text
     assert any('relfilenode' in l for l in lim)
+    # hook interface amendment point 7: the authentication's protocol-random fields, declared next to D5
+    assert any('SCRAM' in l and 'md5' in l for l in lim)
 
 
 def test_summary_shows_one_lane_reason_and_services(tmp_path):

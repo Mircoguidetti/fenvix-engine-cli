@@ -115,6 +115,11 @@ DECLARED_LIMITS = (
     "S4: planner statistics after ANALYZE or autovacuum are counters, outside the proof",
     "relfilenode: a table's storage number (pg_class.relfilenode, pg_relation_filenode, pg_relation_filepath) is "
     "compared only as 'unchanged since job start' or 'new' (amendment decision 1), not by its value",
+    "authentication: the values the protocol makes random on every connection (SCRAM client and server nonce, salt "
+    "and server signature; the md5 salt) are compared as placeholders of the same length (hook interface amendment "
+    "point 7); the outcome of authentication, its error text and the iteration count are compared",
+    "pg_hba: a line whose address is a host name, samehost or samenet is not matched; when no other line matches the "
+    "job's address, the job runs in one lane (hook interface amendment point 9)",
 )
 
 
