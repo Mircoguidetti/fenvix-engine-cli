@@ -42,18 +42,18 @@ phase index
 sensor_start(){ # OUT ERR NS... : the sensor on up to three mount namespaces
   local o=$1 e=$2; shift 2; [ $# -gt 3 ] && { echo "more than 3 lanes: the probe sensor takes 3 namespaces" >&2; exit 1; }
   BPFTRACE_MAX_STRLEN=200 bpftrace -B line -q $H/sensor2.bt ${1:-0} ${2:-0} ${3:-0} > $o 2>$e &
-  BP=$!; while ! grep -q . $o 2>/dev/null; do sleep 0.2; for n in $LANESET; do nsenter -t $(pgrep -f "run_lane.sh $n " | head -1) -m true 2>/dev/null; done; done; }
+  BP=$!; while ! grep -q . $o 2>/dev/null; do sleep 0.2; for u in $UPIDS; do nsenter -t $(pgrep -P $u | head -1) -m true 2>/dev/null; done; done; }
 sensor_stop(){ sleep 1; kill -INT $BP; for i in $(seq 1 40); do kill -0 $BP 2>/dev/null || break; sleep 0.5; done; kill -9 $BP 2>/dev/null; }
 LANESET=$(seq 1 $L | tr '\n' ' ')
-for n in $LANESET; do unshare -m -p -f -n --propagation private bash $H/run_lane.sh $n lane > /lanes/l$n.log 2>&1 & done
+declare -A LP; for n in $LANESET; do unshare -m -p -f -n --propagation private bash $H/run_lane.sh $n lane > /lanes/l$n.log 2>&1 & LP[$n]=$!; done
 for n in $LANESET; do while [ ! -s /lanes/$n/ns ]; do sleep 0.1; done; done
 NSL=""; for n in $LANESET; do NSL="$NSL $(cat /lanes/$n/ns)"; done
-sensor_start /lanes/trace.out /lanes/trace.err $NSL
+UPIDS="${LP[*]}"; sensor_start /lanes/trace.out /lanes/trace.err $NSL
 for n in $LANESET; do touch /lanes/$n/go; done
 # the assignment, at the pre hold: every lane's runner must compute the same serial order
 for n in $LANESET; do while [ ! -e /lanes/$n/at-pre ] && [ ! -e /lanes/$n/main-exit ]; do sleep 0.1; done; done
 python3 $H/assign.py /lanes $B/apps/api $L > $O/assign.txt 2>&1 || echo "assign failed" >> $O/assign.txt
-for n in $LANESET; do while [ ! -e /lanes/$n/main-exit ] || pgrep -f "run_lane.sh $n " >/dev/null; do sleep 0.3; done; done
+for n in $LANESET; do wait ${LP[$n]}; done
 sensor_stop
 phase lanes
 # --- analysis and decision
@@ -68,13 +68,13 @@ if [ "$NEXT" = psr ] || [ "$NEXT" = wj ]; then
   # PSR and WJ start from the job-start state of the services they use (WJ: the job's real services, untouched by
   # the lanes; PSR: a fresh lane database copy)
   NETNS=""; [ $MODE = psr ] && NETNS=-n   # PSR: a lane network; WJ: the host network and the real services
-  unshare -m -p -f $NETNS --propagation private bash $H/run_lane.sh $P $MODE > /lanes/l$P.log 2>&1 &
+  unshare -m -p -f $NETNS --propagation private bash $H/run_lane.sh $P $MODE > /lanes/l$P.log 2>&1 & PP=$!
   while [ ! -s /lanes/$P/ns ]; do sleep 0.1; done
-  sensor_start /lanes/trace-$MODE.out /lanes/trace-$MODE.err $(cat /lanes/$P/ns)
+  UPIDS=$PP; sensor_start /lanes/trace-$MODE.out /lanes/trace-$MODE.err $(cat /lanes/$P/ns)
   touch /lanes/$P/go
   while [ ! -e /lanes/$P/at-pre ] && [ ! -e /lanes/$P/main-exit ]; do sleep 0.1; done
   python3 $H/assign.py /lanes $B/apps/api 1 $P $( [ $MODE = psr ] && echo $O/next.txt) >> $O/assign.txt 2>&1
-  while [ ! -e /lanes/$P/main-exit ] || pgrep -f "run_lane.sh $P " >/dev/null; do sleep 0.3; done
+  wait $PP
   sensor_stop
   mkdir -p $O/rec/$MODE; (cd /lanes/$P && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$MODE/); cp /lanes/trace-$MODE.err $O/rec/ 2>/dev/null
   phase $MODE

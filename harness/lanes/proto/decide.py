@@ -129,6 +129,13 @@ for l, fs in LANES.items():
 plan = json.load(open(D + '/plan.json'))
 if plan.get('config', {}).get('custom_reporter'): fp.append('FP-2: a reporter that is not built in')
 for t in fp: emit('  ' + t)
+# --- red files (L5: PSR runs the unproven and red files)
+redf = []
+for l, fs in LANES.items():
+    try: res = {r['name']: r for r in json.load(open('%s/%d/results.json' % (D, l))).get('testResults', [])}
+    except (OSError, ValueError): continue
+    redf += [k for k in fs if inv[k] in res and res[inv[k]].get('status') == 'failed']
+emit('files red in their lane: %d' % len(redf))
 # --- B4 and the decision
 unp = [f for f in ORDER if verdict.get(f, ('UNPROVEN',))[0] != 'PROVEN']
 netdoor = [f for f in unp if re.search(r'door: (connect|sendto|sendmsg|bind)|job-start port|LIVE lookup', verdict.get(f, ('', ''))[1])]
@@ -145,8 +152,10 @@ counts = {'analyze7': len(wj7), 'prelude_teardown_red': len(red), 'FP-1a': sum(t
 json.dump({'counts': counts, 'wj': wj, 'unproven': unp, 'verdict': verdict, 'netdoor': netdoor}, open(O + '/decision.json', 'w'), indent=1)
 if wj:
     emit('JOB -> WJ: ' + ' | '.join(wj)); open(O + '/next.txt', 'w').write('wj\n')
-elif unp:
-    emit('JOB -> lanes, PSR for %d files' % len(unp)); open(O + '/next.txt', 'w').write('psr\n' + '\n'.join(unp) + '\n')
+elif unp or redf:
+    chain = [f for f in ORDER if f in set(unp) | set(redf)]
+    emit('JOB -> lanes, PSR for %d files (%d unproven, %d red in a lane)' % (len(chain), len(unp), len(redf)))
+    open(O + '/next.txt', 'w').write('psr\n' + '\n'.join(chain) + '\n')
 else:
     emit('JOB -> lanes, every file PROVEN'); open(O + '/next.txt', 'w').write('none\n')
 emit('trigger counts: ' + json.dumps(counts))
