@@ -1,4 +1,4 @@
-DONE: 6 measured, 3 failed of 15 apps
+DONE: 6 measured, 4 failed of 15 apps
 
 # light-measure report
 
@@ -162,6 +162,18 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 134.154 ESTIMATED [4 x (I + P + Rep)]
 - **flags:** missing in table: runner vCPU, S_E, per-step times
 
+### plur-ai__plur
+
+- **app:** `plur-ai/plur@b3d8337eae33`
+- **runner and version:** vitest UNKNOWN (no serial run)
+- **FAILED:** BLOCKED: serial run (network policy 403) — `Unable to fetch file metadata for "https://huggingface.co/Xenova/bge-small-en-v1.5/resolve/main/tokenizer_config.json": TypeError: fetch failed (proxy: huggingface.co:443 connect_rejected, HTTP 403; 18x, plus 1x Xenova/ms-marco-MiniLM-L-6-v2)`
+- **GitHub duration:** 1189.80 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/plur-ai/plur/actions/runs/46721459172/jobs https://api.github.com/repos/plur-ai/plur/actions/runs/46691057170/jobs https://api.github.com/repos/plur-ai/plur/actions/runs/46678715571/jobs https://api.github.com/repos/plur-ai/plur/actions/runs/46474715700/jobs https://api.github.com/repos/plur-ai/plur/actions/runs/46459728006/jobs); runner ubuntu-latest (UNKNOWN vCPU)
+- **G used:** 1189.80 s (not_sharded); cold install I added on our side
+- **s3 (Vitest):** UNKNOWN (app failed: BLOCKED: serial run (network policy 403)); isolated median - s, no-isolate median - s
+- **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (serial runs missing); R3 UNKNOWN (serial runs missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos)
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
+- **flags:** Node matrix 22/24/26 (ci.yml#L73): only the 22 entry is measured; no Node 26 toolchain here; G unclear: TARGET20 G_s 1189.8 s (19.83 min) with job null; no job has timeout-minutes (GitHub default 360). It plausibly is ONE `test` matrix job (install, build, 2 type-checks, ~1037 test files, examples); a sum of the 3 matrix entries would be ~3x that. smoke-packaged (pack + smoke script, ci.yml#L294-L334), dedup-calibration (path-filtered, usually a skip, ci.yml#L235-L292) and workflow-pins (python checks, ci.yml#L40-L53) are not it; Target-20 line numbers do not match this sha: `pnpm test` is ci.yml#L201 (not #L132; #L132 is a comment); postgres image #L81 and vitest.config.ts#L82 (cli-spawn fileParallelism: false) do match; better-sqlite3 12.11.1 (only onlyBuiltDependencies entry, package.json#L52-L54) fetches its prebuilt binary from GitHub releases; the network policy refuses GitHub downloads of other repositories, so it will fall back to a node-gyp source build (needs nodejs.org headers, g++/make/python) and install time will differ from GitHub; if the build fails the assert step (ci.yml#L186-L188) fails prepare; @openai/codex 0.160.1 global install: if its npm package fetches its native binary from GitHub at install, it will be refused here (not checked; no install was run); Some suites cold-load BGE/MiniLM embedders via @huggingface/transformers (e.g. packages/core/test/reranker.test.ts, hybrid-rerank.test.ts, packages/cli/test/hook-inject-warm.test.ts) and may download models from huggingface.co; whether that host is reachable here is unverified; Postgres service binds host port 5432; it clashes with any other app's Postgres on 5432 running at the same time; missing in table: runner vCPU, S_E, per-step times
+
 ### Unitae__unitae
 
 - **app:** `Unitae/unitae@e610c9606ca6`
@@ -209,9 +221,10 @@ counts: MEASURED 0, ESTIMATED 1, UNKNOWN 0, failed 0
 | app | s3 | R0 | R3 | notes |
 |---|---|---|---|---|
 | rekey-dev__rekey | UNKNOWN (noiso killed at 2x the isolated median) | 1.581 ESTIMATED [S_E=1.89 (P2 median, Node only, old non-Postgres repos); ratio leans low (pessimistic): our cold install included] | UNKNOWN (s3 UNKNOWN) | - |
+| plur-ai__plur | UNKNOWN (app failed: BLOCKED: serial run (network policy 403)) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | Unitae__unitae | UNKNOWN (app failed: BLOCKED: prepare (network policy 403)) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 
-counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 1
+counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 2
 
 <!-- table:end -->
 
@@ -340,3 +353,12 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 1
   environment's network policy. Install (pnpm), prisma generate and the 174 migrations had passed. The driver's
   second prepare attempt stopped earlier, at "ERROR: role \"unitae_app\" already exists" (the first attempt had
   created it in the same Postgres service): a prepare retry is not idempotent for this app; it did not change the outcome.
+- plur-ai/plur (batch 2): BLOCKED in the serial run, not measured, not 0%. Install and prepare passed. The tests load
+  embedding and reranker models from Hugging Face: "Unable to fetch file metadata for
+  \"https://huggingface.co/Xenova/bge-small-en-v1.5/resolve/main/tokenizer_config.json\": TypeError: fetch failed"
+  (19 times; also Xenova/ms-marco-MiniLM-L-6-v2); this session's proxy refuses `huggingface.co:443` (connect_rejected,
+  HTTP 403). Without the models the tests run their fallback deadlines: test/hook-inject-warm.test.ts alone took
+  1633.5 s MEASURED (4 of 8 failed), and serial-1 was killed by its timeout (3569 s) after 1004 test files had reported
+  (1142 *.test.ts files exist in the source tree; include scope not checked), 12262 tests: 12139 passed, 87 skipped,
+  36 failed. Those partial numbers are in runs/plur-ai__plur/STATUS.json and are not used for s3/R0/R3. Not routed
+  around (no model files from other hosts). Unblocked by allowing huggingface.co (and its file CDN) in the network policy.

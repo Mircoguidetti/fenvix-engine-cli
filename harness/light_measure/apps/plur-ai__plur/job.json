@@ -42,21 +42,67 @@
   "npm install -g --no-audit --no-fund @openai/codex@0.160.1"
  ],
  "prepare": [
-  {"run": "git config --global user.email \"ci@plur.ai\"", "name": "git identity (ci.yml#L115; written to GIT_CONFIG_GLOBAL = per-app file, not /root/.gitconfig)"},
-  {"run": "git config --global user.name \"PLUR CI\"", "name": "git identity (ci.yml#L116)"},
-  {"run": "pnpm build", "name": "Build (ci.yml#L117; pnpm -r build, tsup)"},
-  {"run": "pnpm --filter @plur-ai/core exec tsc --noEmit", "name": "Type-check core (ci.yml#L123-L124)"},
-  {"run": "python3 spec/vectors/build.py --check", "name": "Conformance vectors drift check (ci.yml#L151-L152)"},
-  {"run": "python3 spec/vectors/build_capsules.py --check", "name": "Capsule vectors drift check (ci.yml#L153-L154)"},
-  {"run": "python3 spec/vectors/verify.py --index spec/vectors/index.json --capsules spec/vectors/capsules.json", "name": "Conformance vectors verify (ci.yml#L155-L156)"},
-  {"run": "pnpm typecheck:tests", "name": "Type-check test suites (ci.yml#L157-L158)"},
-  {"run": "python3 scripts/test_check_guarantees.py", "name": "Guarantee inventory self-test (ci.yml#L161-L162)"},
-  {"run": "node scripts/check-guarantees.mjs", "name": "Guarantee inventory (ci.yml#L163-L164)"},
-  {"run": "node -e \"const s=require('fs').readFileSync('docs/KNOWN_ISSUES.md','utf8'); if(!/STAGE3B_V2_TRACKING:https:\\/\\/github\\.com\\//.test(s)){console.error('KNOWN_ISSUES sentinel missing'); process.exit(1)}\"", "name": "KNOWN_ISSUES sentinel (ci.yml#L168-L169)"},
-  {"run": "pnpm --filter @plur-ai/core gen:schemas\ngit diff --exit-code spec/", "name": "Spec schemas in sync with Zod (ci.yml#L172-L178)"},
-  {"run": "node -e \"require('better-sqlite3'); console.log('better-sqlite3 present')\"", "cwd": "packages/core", "name": "Assert better-sqlite3 built (ci.yml#L186-L188)"},
-  {"run": "python3 -m pip install --quiet -r spec/examples/requirements.txt", "name": "Install rdflib + prov (ci.yml#L197-L198)"},
-  {"run": "python3 -c \"import rdflib, prov.model; print('rdflib and prov present')\"", "name": "Assert rdflib/prov importable (ci.yml#L199-L200)"}
+  {
+   "run": "git config --global user.email \"ci@plur.ai\"",
+   "name": "git identity (ci.yml#L115; written to GIT_CONFIG_GLOBAL = per-app file, not /root/.gitconfig)"
+  },
+  {
+   "run": "git config --global user.name \"PLUR CI\"",
+   "name": "git identity (ci.yml#L116)"
+  },
+  {
+   "run": "pnpm build",
+   "name": "Build (ci.yml#L117; pnpm -r build, tsup)"
+  },
+  {
+   "run": "pnpm --filter @plur-ai/core exec tsc --noEmit",
+   "name": "Type-check core (ci.yml#L123-L124)"
+  },
+  {
+   "run": "python3 spec/vectors/build.py --check",
+   "name": "Conformance vectors drift check (ci.yml#L151-L152)"
+  },
+  {
+   "run": "python3 spec/vectors/build_capsules.py --check",
+   "name": "Capsule vectors drift check (ci.yml#L153-L154)"
+  },
+  {
+   "run": "python3 spec/vectors/verify.py --index spec/vectors/index.json --capsules spec/vectors/capsules.json",
+   "name": "Conformance vectors verify (ci.yml#L155-L156)"
+  },
+  {
+   "run": "pnpm typecheck:tests",
+   "name": "Type-check test suites (ci.yml#L157-L158)"
+  },
+  {
+   "run": "python3 scripts/test_check_guarantees.py",
+   "name": "Guarantee inventory self-test (ci.yml#L161-L162)"
+  },
+  {
+   "run": "node scripts/check-guarantees.mjs",
+   "name": "Guarantee inventory (ci.yml#L163-L164)"
+  },
+  {
+   "run": "node -e \"const s=require('fs').readFileSync('docs/KNOWN_ISSUES.md','utf8'); if(!/STAGE3B_V2_TRACKING:https:\\/\\/github\\.com\\//.test(s)){console.error('KNOWN_ISSUES sentinel missing'); process.exit(1)}\"",
+   "name": "KNOWN_ISSUES sentinel (ci.yml#L168-L169)"
+  },
+  {
+   "run": "pnpm --filter @plur-ai/core gen:schemas\ngit diff --exit-code spec/",
+   "name": "Spec schemas in sync with Zod (ci.yml#L172-L178)"
+  },
+  {
+   "run": "node -e \"require('better-sqlite3'); console.log('better-sqlite3 present')\"",
+   "cwd": "packages/core",
+   "name": "Assert better-sqlite3 built (ci.yml#L186-L188)"
+  },
+  {
+   "run": "python3 -m pip install --quiet -r spec/examples/requirements.txt",
+   "name": "Install rdflib + prov (ci.yml#L197-L198)"
+  },
+  {
+   "run": "python3 -c \"import rdflib, prov.model; print('rdflib and prov present')\"",
+   "name": "Assert rdflib/prov importable (ci.yml#L199-L200)"
+  }
  ],
  "workflow_test_cmd": "pnpm test (ci.yml#L201-L205, env PLUR_TEST_POSTGRES_URL) = vitest run (package.json#L6) from the repo root with vitest.config.ts (test.projects: 9 package projects + release-scripts + cli-spawn + core-pglite)",
  "pinned_test_cmd": "<src>/node_modules/.bin/vitest run --no-file-parallelism --isolate --config <harness vitest_config.mjs> (LM_APP_CONFIG=<src>/vitest.config.ts) --reporter=default --reporter=<harness reporter>; noiso: --no-isolate",
@@ -87,5 +133,159 @@
   "Some suites cold-load BGE/MiniLM embedders via @huggingface/transformers (e.g. packages/core/test/reranker.test.ts, hybrid-rerank.test.ts, packages/cli/test/hook-inject-warm.test.ts) and may download models from huggingface.co; whether that host is reachable here is unverified",
   "Postgres service binds host port 5432; it clashes with any other app's Postgres on 5432 running at the same time"
  ],
- "notes": "Measured job: `test` (ci.yml#L55-L208), the only job that runs vitest with a Postgres service (pgvector/pgvector:pg16, #L79-L92). There is a single vitest invocation in it, `pnpm test` (#L201) = `vitest run` from the repo root; the other vitest call in the workflow is dedup-calibration's `npx vitest run --project @plur-ai/core <one file>` (#L292), a different job with no Postgres, path-filtered and continue-on-error, not measured. smoke-packaged has Postgres but never runs vitest (scripts/smoke-release.sh). vitest.config.ts: test.projects = packages/core (fully parallel, excludes the PGLite/Postgres suites, setupFiles reset-remote-breaker-setup.ts, testTimeout 30s), packages/mcp, cli (globalSetup test/setup/real-home-guard.ts, setupFiles isolate-home.ts), claw, dsh, opencode, ui, gateway, migrate, plus inline projects release-scripts (scripts/test/*.test.ts), cli-spawn (13 CLI spawn suites, fileParallelism false, #L61-L92) and core-pglite (pglite-*, postgres-*, sync-index-error, embedding-staleness-812, packs-url; fileParallelism false, #L94-L118). No pool/isolate set anywhere, so Vitest defaults (forks, isolate true); vitest_isolate is left for vitest_detect. Postgres users: packages/core/test/postgres-*.test.ts (in core-pglite) plus formal-r2-*, structured-body-search, audit-postgres-lock-loss read PLUR_TEST_POSTGRES_URL and skip without it. No step before the test touches Postgres, so no service_step. Install: pnpm 9 into the per-app prefix (pnpm/action-setup version 9; no packageManager key), pnpm install --frozen-lockfile, then the Codex CLI the hook-health/legacy-migration tests register against (#L113-L114, kept as install since it installs a tool). Prepare: every workflow step between install and `pnpm test` in order (git identity, build, core tsc, 3 conformance-vector python checks, typecheck:tests, guarantee inventory x2, KNOWN_ISSUES sentinel, gen:schemas + git diff, better-sqlite3 assert, pip install rdflib/prov, import assert); provenance-conformance.test.ts skips without rdflib/prov. `git config --global` goes to GIT_CONFIG_GLOBAL=/root/lm/plur-ai__plur/gitconfig so the machine's /root/.gitconfig is untouched (core test/helpers/git-isolation.ts and cli isolate-home save/restore it). packages/migrate/test/method-list.test.ts needs tag v0.15.0 (fetch-depth: 0, #L101): the clone has the tags and reset_tree's git clean/checkout keeps them. The step after the test (Run examples, #L207-L208) is ignored. No secrets or vars: the only test env is the literal throwaway PLUR_TEST_POSTGRES_URL (#L205). No github: / git+ dependencies in pnpm-lock.yaml."
+ "notes": "Measured job: `test` (ci.yml#L55-L208), the only job that runs vitest with a Postgres service (pgvector/pgvector:pg16, #L79-L92). There is a single vitest invocation in it, `pnpm test` (#L201) = `vitest run` from the repo root; the other vitest call in the workflow is dedup-calibration's `npx vitest run --project @plur-ai/core <one file>` (#L292), a different job with no Postgres, path-filtered and continue-on-error, not measured. smoke-packaged has Postgres but never runs vitest (scripts/smoke-release.sh). vitest.config.ts: test.projects = packages/core (fully parallel, excludes the PGLite/Postgres suites, setupFiles reset-remote-breaker-setup.ts, testTimeout 30s), packages/mcp, cli (globalSetup test/setup/real-home-guard.ts, setupFiles isolate-home.ts), claw, dsh, opencode, ui, gateway, migrate, plus inline projects release-scripts (scripts/test/*.test.ts), cli-spawn (13 CLI spawn suites, fileParallelism false, #L61-L92) and core-pglite (pglite-*, postgres-*, sync-index-error, embedding-staleness-812, packs-url; fileParallelism false, #L94-L118). No pool/isolate set anywhere, so Vitest defaults (forks, isolate true); vitest_isolate is left for vitest_detect. Postgres users: packages/core/test/postgres-*.test.ts (in core-pglite) plus formal-r2-*, structured-body-search, audit-postgres-lock-loss read PLUR_TEST_POSTGRES_URL and skip without it. No step before the test touches Postgres, so no service_step. Install: pnpm 9 into the per-app prefix (pnpm/action-setup version 9; no packageManager key), pnpm install --frozen-lockfile, then the Codex CLI the hook-health/legacy-migration tests register against (#L113-L114, kept as install since it installs a tool). Prepare: every workflow step between install and `pnpm test` in order (git identity, build, core tsc, 3 conformance-vector python checks, typecheck:tests, guarantee inventory x2, KNOWN_ISSUES sentinel, gen:schemas + git diff, better-sqlite3 assert, pip install rdflib/prov, import assert); provenance-conformance.test.ts skips without rdflib/prov. `git config --global` goes to GIT_CONFIG_GLOBAL=/root/lm/plur-ai__plur/gitconfig so the machine's /root/.gitconfig is untouched (core test/helpers/git-isolation.ts and cli isolate-home save/restore it). packages/migrate/test/method-list.test.ts needs tag v0.15.0 (fetch-depth: 0, #L101): the clone has the tags and reset_tree's git clean/checkout keeps them. The step after the test (Run examples, #L207-L208) is ignored. No secrets or vars: the only test env is the literal throwaway PLUR_TEST_POSTGRES_URL (#L205). No github: / git+ dependencies in pnpm-lock.yaml.",
+ "vitest_isolate": true,
+ "vitest_isolation_why": null,
+ "lanes": true,
+ "no_lanes_why": null,
+ "vitest_detect": {
+  "exit": 0,
+  "cwd": "/root/lm/plur-ai__plur/src",
+  "projects": [
+   {
+    "test": {
+     "poolOptions": {},
+     "browser": {
+      "enabled": false
+     },
+     "typecheck": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "test": {
+     "poolOptions": {},
+     "browser": {
+      "enabled": false
+     },
+     "typecheck": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "test": {
+     "poolOptions": {},
+     "browser": {
+      "enabled": false
+     },
+     "typecheck": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "test": {
+     "poolOptions": {},
+     "browser": {
+      "enabled": false
+     },
+     "typecheck": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "test": {
+     "poolOptions": {},
+     "browser": {
+      "enabled": false
+     },
+     "typecheck": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "test": {
+     "poolOptions": {},
+     "browser": {
+      "enabled": false
+     },
+     "typecheck": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "test": {
+     "poolOptions": {},
+     "browser": {
+      "enabled": false
+     },
+     "typecheck": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "test": {
+     "poolOptions": {},
+     "browser": {
+      "enabled": false
+     },
+     "typecheck": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "test": {
+     "poolOptions": {},
+     "browser": {
+      "enabled": false
+     },
+     "typecheck": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "test": {
+     "poolOptions": {},
+     "browser": {
+      "enabled": false
+     },
+     "typecheck": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "test": {
+     "poolOptions": {},
+     "browser": {
+      "enabled": false
+     },
+     "typecheck": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "test": {
+     "poolOptions": {},
+     "browser": {
+      "enabled": false
+     },
+     "typecheck": {
+      "enabled": false
+     }
+    }
+   }
+  ],
+  "errors": [],
+  "vitest": "4.1.1",
+  "major": 4,
+  "test": {
+   "poolOptions": {},
+   "browser": {
+    "enabled": false
+   },
+   "typecheck": {
+    "enabled": false
+   }
+  }
+ }
 }
