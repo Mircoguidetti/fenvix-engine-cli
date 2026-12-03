@@ -43,3 +43,4 @@ for db in dbs:
         canon_rows.append('%s %s' % (row, 'jobstart' if js.get((db, o)) == fn else 'new'))
     pgc = 'item %s pg_class %s' % (db, hashlib.md5('|'.join(sorted(canon_rows)).encode()).hexdigest())
     print('canon %s %s' % (db, md5(sorted([x for x in items if not x.startswith('item %s pg_class ' % db)] + [pgc]))))
+    if DETAIL: open(DETAIL, 'a').write('c' + pgc + '\n')   # "citem <db> pg_class <hash>": the canonical pg_class item (readset.py)
