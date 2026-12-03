@@ -4,7 +4,7 @@
 # (a test missing from a run counts as the result "missing"). Tests whose serial results disagree are unstable on their
 # own and are listed, not compared. --lanes compares the raw lane results instead (rec/N/results.json, every file as
 # the lane ran it, PROVEN or not): a diagnostic of what the lanes alone would have reported, never the job's result.
-import json, sys, glob
+import json, sys, glob, os
 a = sys.argv[1:]; S = a[a.index('--serial') + 1:a.index('--proto')]; P = [x for x in a[a.index('--proto') + 1:] if not x.startswith('--')]
 lanes_mode = '--lanes' in a
 def vt(path):
@@ -23,7 +23,8 @@ if lanes_mode:
         for r in glob.glob(d + '/rec/[0-9]*/results.json'): m.update(vt(r))
         pro.append(flat(m))
 else:
-    pro = [flat(json.load(open(d + '/merged.json'))) for d in P]
+    # a dir with merged.json is a prototype run (the job's result); without it, a serial run of another arm (results.json)
+    pro = [flat(json.load(open(d + '/merged.json'))) if os.path.exists(d + '/merged.json') else flat(vt(d + '/results.json')) for d in P]
 allk = set().union(*ser)
 stable = {k for k in allk if len({s.get(k, 'missing') for s in ser}) == 1}
 unstable = sorted(allk - stable)

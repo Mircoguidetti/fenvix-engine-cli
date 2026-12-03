@@ -25,6 +25,7 @@ else:
     for l, ks in plan['lanes'].items():
         lane = tests('%s/rec/%s/results.json' % (O, l)) or {}
         for k in ks.split():
+            if k.startswith('O'): continue   # M2 overlap run: its result is dropped
             f = inv[k]
             if k in unp: merged[f] = psr.get(f, {'(file)': 'missing'}); src[f] = 'psr'
             else: merged[f] = lane.get(f, {'(file)': 'missing'}); src[f] = 'lane %s' % l

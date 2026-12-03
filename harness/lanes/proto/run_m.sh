@@ -1,0 +1,101 @@
+#!/bin/bash
+# run_m.sh OUT [LANES] : one prototype run under the method change (block A step-1 trip, section 5), end to end (run
+# inside `unshare -m --propagation private`, see proto_m.sh). From run.sh (Step 0), with: run_lane_m.sh (M2 services,
+# reset holds, the database copy at each lane's last hold), assign_m.py (M1 slices, M2 overlap), the verification
+# lanes and boundary.py (M2), analyze_m.py and decide_m.py (M3a, M3c, M4, M6: WJ, never PSR).
+# Phases, each timed into OUT/phases.txt (verify: the boundary checks, one verification lane per slice i > 1):
+#   prep     the job-start state (the same as serial.sh: test database recreated, Redis flushed, test:prepare)
+#   pgcopy   the lane database's source from the service (D1)
+#   store    /lanes: a fresh ext4 loop file (disk-backed, plan L1)
+#   index    the job-start hard-link and symlink index of the overlaid trees (L2 record 3, P2), and the listener list
+#   lanes    LANES lanes, recorded by the sensor (r2 sensor2.bt under bpftrace), files assigned at the pre hold
+#   analysis analyze7.py on the records plus the fixed patch FP-1/FP-2 and the L5 decision (decide.py)
+#   psr|wj   the unproven chain in one fresh recorded lane, or the whole job serially in WJ's lane
+# OUT/results.json is the job's per-test result: each file's tests from the lane that ran it if PROVEN, from PSR if
+# it went to PSR, and every file from WJ if the job went to WJ.
+set -u
+H=$(cd $(dirname $0) && pwd); . $H/rekey/testenv.sh
+O=$1; L=${2:-2}; mkdir -p $O; : > $O/phases.txt
+B=/home/runner/rekey
+export VCHUNK=$(readlink -f $B/apps/api/node_modules/vitest)/dist/chunks/resolveConfig.rBxzbVsl.js
+export PGSRC=/srv/s0/pg
+export RCHUNK=$(readlink -f $B/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js)
+now(){ date +%s%N; }; T0=$(now); PT=$T0
+phase(){ local t=$(now); echo "$1 $(( (t-PT)/1000000 ))" >> $O/phases.txt; PT=$t; }
+# --- prep (same job-start state as the serial reference)
+bash $H/rekey/services.sh >&2 || { echo "services down: run refused" >&2; exit 3; }
+PGPASSWORD=rekey psql -h localhost -U rekey -d rekey -qc "DROP DATABASE IF EXISTS rekey_test WITH (FORCE)" -c "CREATE DATABASE rekey_test"
+docker exec rk-redis valkey-cli flushall >/dev/null
+setpriv --reuid=1001 --regid=1001 --init-groups env -i $TESTENV sh -c "cd $B/apps/api && pnpm run test:prepare >/dev/null 2>&1"
+phase prep
+bash $H/pgcopy.sh rk-pg postgres:16-alpine $PGSRC > $O/pgcopy.txt 2>&1; phase pgcopy
+# --- store
+mkdir -p /lanes /srv/lanes-img; rm -f /srv/lanes-img/store.ext4
+truncate -s 40G /srv/lanes-img/store.ext4 && mkfs.ext4 -q -F /srv/lanes-img/store.ext4 && mount -o loop /srv/lanes-img/store.ext4 /lanes
+phase store
+# --- index and listeners (job start)
+i=0; mkdir -p /lanes/idx
+for M in $(findmnt -rn -o TARGET,FSTYPE | awk '$2 ~ /^(ext[234]|xfs|btrfs|tmpfs|squashfs|vfat|overlay)$/ {print $1}') /dev/shm; do
+  case "$M" in /proc|/proc/*|/sys|/sys/*|/dev|/lanes|/lanes/*|/var/lib/docker|/var/lib/docker/*|/run/docker|/run/docker/*) continue;; esac
+  i=$((i+1)); find $M -xdev \( -type f -links +1 -fprintf /lanes/idx/hl.$i '%D %i %p\n' \) -o \( -type l -fprintf /lanes/idx/sl.$i '%p\t%l\n' \) 2>/dev/null
+done
+cat /lanes/idx/hl.* > /lanes/hl.txt; cat /lanes/idx/sl.* > /lanes/sl.txt; rm -rf /lanes/idx
+ss -ltnuH | awk '{print $5}' | sed 's/.*://' | sort -un > /lanes/jobstart-ports.txt
+echo "index: $(wc -l < /lanes/hl.txt) hard-link names, $(wc -l < /lanes/sl.txt) symlinks" > $O/index.txt
+phase index
+# --- lanes
+sensor_start(){ # OUT ERR NS... : the sensor on up to three mount namespaces
+  local o=$1 e=$2; shift 2; [ $# -gt 3 ] && { echo "more than 3 lanes: the probe sensor takes 3 namespaces" >&2; exit 1; }
+  BPFTRACE_MAX_STRLEN=200 bpftrace -B line -q $H/sensor2.bt ${1:-0} ${2:-0} ${3:-0} > $o 2>$e &
+  BP=$!; while ! grep -q . $o 2>/dev/null; do sleep 0.2; for u in $UPIDS; do nsenter -t $(pgrep -P $u | head -1) -m true 2>/dev/null; done; done; }
+sensor_stop(){ sleep 1; kill -INT $BP; for i in $(seq 1 40); do kill -0 $BP 2>/dev/null || break; sleep 0.5; done; kill -9 $BP 2>/dev/null; }
+LANESET=$(seq 1 $L | tr '\n' ' ')
+declare -A LP; for n in $LANESET; do unshare -m -p -f -n --propagation private bash $H/run_lane_m.sh $n lane > /lanes/l$n.log 2>&1 & LP[$n]=$!; done
+for n in $LANESET; do while [ ! -s /lanes/$n/ns ]; do sleep 0.1; done; done
+NSL=""; for n in $LANESET; do NSL="$NSL $(cat /lanes/$n/ns)"; done
+UPIDS="${LP[*]}"; sensor_start /lanes/trace.out /lanes/trace.err $NSL
+for n in $LANESET; do touch /lanes/$n/go; done
+# the assignment, at the pre hold: every lane's runner must compute the same serial order
+for n in $LANESET; do while [ ! -e /lanes/$n/at-pre ] && [ ! -e /lanes/$n/main-exit ]; do sleep 0.1; done; done
+python3 $H/assign_m.py /lanes $B/apps/api $L > $O/assign.txt 2>&1 || echo "assign failed" >> $O/assign.txt
+for n in $LANESET; do wait ${LP[$n]}; done
+sensor_stop
+phase lanes
+# --- M2: the boundary checks, one verification lane per slice i > 1, from lane i-1's database copy at its last hold
+for i in $(python3 -c "import json; print(' '.join(str(s['slice']) for s in json.load(open('/lanes/slices.json'))[1:]))" 2>/dev/null); do
+  V=v$i; mkdir -p /lanes/$V
+  python3 -c "import json,sys; s=json.load(open('/lanes/slices.json'))[int(sys.argv[1])-1]; open('/lanes/'+sys.argv[2]+'/assign','w').write(s['first_path']+'\n')" $i $V
+  VFROM=/lanes/$((i-1))/pg/iu/snap unshare -m -p -f -n --propagation private bash $H/run_lane_m.sh $V verify > /lanes/l$V.log 2>&1 & PP=$!
+  while [ ! -s /lanes/$V/ns ]; do sleep 0.1; done
+  UPIDS=$PP; sensor_start /lanes/trace-$V.out /lanes/trace-$V.err $(cat /lanes/$V/ns)
+  touch /lanes/$V/go; wait $PP; sensor_stop
+done
+python3 $H/boundary.py /lanes $O > $O/boundary.txt 2>&1
+phase verify
+# --- analysis and decision
+mkdir -p $O/rec; cp -a /lanes/plan.json /lanes/slices.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
+for n in $LANESET $(cd /lanes && ls -d v[0-9]* 2>/dev/null); do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/; done
+python3 $H/analyze_m.py /lanes > $O/analyze_m.txt 2>&1
+python3 $H/decide_m.py /lanes $O > $O/decision.txt 2>&1
+phase analysis
+NEXT=$(head -1 $O/next.txt 2>/dev/null || echo wj)
+if [ "$NEXT" = wj ]; then   # M6: no PSR
+  P=9; LANESET=$P; MODE=$NEXT
+  # PSR and WJ start from the job-start state of the services they use (WJ: the job's real services, untouched by
+  # the lanes; PSR: a fresh lane database copy)
+  NETNS=""; [ $MODE = psr ] && NETNS=-n   # PSR: a lane network; WJ: the host network and the real services
+  unshare -m -p -f $NETNS --propagation private bash $H/run_lane_m.sh $P $MODE > /lanes/l$P.log 2>&1 & PP=$!
+  while [ ! -s /lanes/$P/ns ]; do sleep 0.1; done
+  UPIDS=$PP; sensor_start /lanes/trace-$MODE.out /lanes/trace-$MODE.err $(cat /lanes/$P/ns)
+  touch /lanes/$P/go
+  while [ ! -e /lanes/$P/at-pre ] && [ ! -e /lanes/$P/main-exit ]; do sleep 0.1; done
+  cp /lanes/keys.json /lanes/$P/keys.json; : > /lanes/$P/assign   # WJ: no lane file, every file runs
+  wait $PP
+  sensor_stop
+  mkdir -p $O/rec/$MODE; (cd /lanes/$P && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$MODE/); cp /lanes/trace-$MODE.err /lanes/trace-v*.err $O/rec/ 2>/dev/null
+  phase $MODE
+fi
+python3 $H/merge.py $O > $O/merge.txt 2>&1
+echo "total $(( ($(now)-T0)/1000000 ))" >> $O/phases.txt
+for d in /lanes/*/root /lanes/*/pg/img; do umount -R $d 2>/dev/null; done; umount -R /lanes 2>/dev/null
+cat $O/phases.txt

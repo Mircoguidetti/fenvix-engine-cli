@@ -16,8 +16,12 @@
 # - FP-1 third bullet: at the pre hold and at each file start, a sha256 of the worker environment and of the provided
 #   context, minus VITEST_POOL_ID and VITEST_WORKER_ID, to /run/fenvix/out/_handed-<key>.
 # R10-3: the hold code opens, reads and closes by path (no readFileSync, no fstat on an fd).
+# Method change (trip section 5, M5): the per-file arm (forks, isolate, no singleFork; --no-file-parallelism caps the
+# pool at 1) dispatches the same way, one file at a time with the holds; each file gets a fresh fork (isolateWorkers
+# stays on), as in serial. M2's reset hold: patch_runner() below (the worker side).
 import sys, re
 root, chunk = sys.argv[1], sys.argv[2]
+RUNNER = sys.argv[3] if len(sys.argv) > 3 else None
 p = root + chunk
 s = open(p).read()
 if '__fenvixHold' in s:
@@ -73,6 +77,61 @@ s = s[:m.start()] + '''            const filenames = files2.map((f) => f.file);
               files2[0].environment,
               invalidates
             ));''' + s[m.end():]
+# 3. the per-file arm: the isolated multiple-forks dispatch, one file at a time with the holds (fresh fork per file)
+mf_old = '''        if (isolated) {
+          results.push(
+            ...await Promise.allSettled(
+              files.map(
+                ({ file, environment, project }) => runFiles(
+                  project,
+                  getConfig(project),
+                  [file],
+                  environment,
+                  invalidates
+                )
+              )
+            )
+          );
+        }'''
+i = s.index(mf_old, fp)
+s = s[:i] + '''        if (isolated) {
+          const byFile = new Map(files.map((x) => [x.file, x]));
+          await globalThis.__fenvixHold(files.map((x) => x.file), pool, files[0].project, async (one) => {
+            const x = byFile.get(one);
+            try { await runFiles(x.project, getConfig(x.project), [one], x.environment, invalidates); }
+            catch (e) { results.push({ status: "rejected", reason: e }); }
+          });
+        }''' + s[i + len(mf_old):]
 s = s.replace('function createForksPool(', HOLD + '\nfunction createForksPool(', 1)
 open(p, 'w').write(s)
 print('patched', p)
+
+# M2's reset hold, in the worker (@vitest/runner): after the first test's beforeEach hooks and before its body, once
+# per process (one fresh process per file under M5). It writes "R <key>" to the hold FIFO and blocks on the separate
+# ack FIFO /run/fenvix/rack (so the analysis's hold times, the main's acks of /run/fenvix/ack, are unchanged). The key
+# comes from /run/fenvix/keys; without that file (no engine) it does nothing. Opens, reads and closes by path (R10-3).
+RHOLD = r'''
+const __fenvixResetHold = (test) => {
+  if (globalThis.__fenvixResetDone) return; globalThis.__fenvixResetDone = true;
+  const fs = process.getBuiltinModule('node:fs'), C = '/run/fenvix';
+  const rd = (p) => { const fd = fs.openSync(p, 'r'), b = Buffer.alloc(1 << 22); let n = 0, k; while ((k = fs.readSync(fd, b, n, b.length - n)) > 0) n += k; fs.closeSync(fd); return b.subarray(0, n).toString(); };
+  let keys; try { keys = JSON.parse(rd(C + '/keys')); } catch { return; }
+  const k = keys[test.file && test.file.filepath]; if (!k) return;
+  fs.writeFileSync(C + '/hold', 'R ' + k + '\n'); rd(C + '/rack');
+};
+'''
+if RUNNER:
+    rp = root + RUNNER; r = open(rp).read()
+    if '__fenvixResetHold' not in r:
+        anchor = '''        beforeEachCleanups = await callSuiteHook(
+          suite,
+          test,
+          "beforeEach",
+          runner,
+          [test.context, suite]
+        );
+'''
+        assert anchor in r, 'beforeEach call not found'
+        r = r.replace(anchor, anchor + '        __fenvixResetHold(test);\n', 1)
+        r = r.replace('async function callSuiteHook(', RHOLD + '\nasync function callSuiteHook(', 1)
+        open(rp, 'w').write(r); print('patched', rp)

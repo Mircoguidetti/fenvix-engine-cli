@@ -19,6 +19,7 @@ export PGSRC=/srv/s0/pg
 now(){ date +%s%N; }; T0=$(now); PT=$T0
 phase(){ local t=$(now); echo "$1 $(( (t-PT)/1000000 ))" >> $O/phases.txt; PT=$t; }
 # --- prep (same job-start state as the serial reference)
+bash $H/rekey/services.sh >&2 || { echo "services down: run refused" >&2; exit 3; }
 PGPASSWORD=rekey psql -h localhost -U rekey -d rekey -qc "DROP DATABASE IF EXISTS rekey_test WITH (FORCE)" -c "CREATE DATABASE rekey_test"
 docker exec rk-redis valkey-cli flushall >/dev/null
 setpriv --reuid=1001 --regid=1001 --init-groups env -i $TESTENV sh -c "cd $B/apps/api && pnpm run test:prepare >/dev/null 2>&1"

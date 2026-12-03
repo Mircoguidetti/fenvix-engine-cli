@@ -8,5 +8,8 @@ TESTENV="HOME=/home/runner PATH=/opt/node24/bin:/home/runner/.local/bin:/usr/loc
 TEST_DATABASE_URL=postgresql://rekey:rekey@localhost:5432/rekey_test?schema=public REDIS_URL=redis://localhost:6379 \
 SUPER_ADMIN_KEY=test-admin-key-test-admin-key-test-admin-key JWT_SECRET=test-jwt-secret-test-jwt-secret-test-jwt-secret \
 NODE_OPTIONS=--max-old-space-size=6144"
+# ARM=perfile: the trip's per-file arm (main-eng-review-block-a-step1-trip-20261203.md section 7), "rekey, per-file
+# arm", not the customer's job: one fresh fork per file. ARM empty: rekey as configured (singleFork).
+ARMARGS=""; [ "${ARM:-}" = perfile ] && ARMARGS="--pool=forks --poolOptions.forks.singleFork=false --no-file-parallelism"
 # TESTCMD JSONOUT: the vitest command line (identical in the serial run and in every lane, R7-2)
-testcmd(){ echo "pnpm exec vitest run --shard=$SHARD --reporter=default --reporter=json --outputFile.json=$1"; }
+testcmd(){ echo "pnpm exec vitest run --shard=$SHARD $ARMARGS --reporter=default --reporter=json --outputFile.json=$1"; }

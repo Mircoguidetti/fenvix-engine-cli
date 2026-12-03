@@ -29,7 +29,20 @@ def under(pid, roots):
         if pid in roots: return True
         seen.add(pid); pid = procs[pid][0]
     return False
+# the host pid of each lane pid (method change M4: the analysis matches leftovers against the record, which has host
+# pids): the host /proc entries in this lane's pid namespace, by their NSpid
+host = {}
+try:
+    myns = os.readlink('/proc/self/ns/pid')
+    for d in os.listdir('/proc'):
+        if not d.isdigit(): continue
+        try:
+            if os.readlink('/proc/%s/ns/pid' % d) != myns: continue
+            for line in open('/proc/%s/status' % d):
+                if line.startswith('NSpid:'): host[int(line.split()[-1])] = int(d)
+        except OSError: pass
+except OSError: pass
 for pid in sorted(procs):
     ppid, state, comm = procs[pid]
     if pid in skip or state == 'Z' or under(pid, hooks): continue
-    print(pid, ppid, comm)
+    print(pid, ppid, comm, 'host=%s' % host.get(pid, '?'))
