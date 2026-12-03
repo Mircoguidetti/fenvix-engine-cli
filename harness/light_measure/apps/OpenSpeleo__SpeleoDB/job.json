@@ -6,7 +6,7 @@
  "matrix_entry": null,
  "toolchain": {
   "python": "declared 3.14 (setup-uv python-version), used CPython 3.14.6 installed by `uv python install 3.14`",
-  "uv": "the container's uv 0.11.32 (setup-uv version latest-known)",
+  "uv": "setup-uv version latest-known: uv 0.13.12 (latest release, /root/lm/toolchains/uv-0.13.12); the container's uv 0.11.32 is refused by the project (required-version >=0.12.17)",
   "bun": "declared .bun-version 1.4.2, used bun 1.4.2 (github.com/oven-sh/bun release zip)",
   "ffmpeg": "system ffmpeg (the workflow installs Ubuntu's package)"
  },
@@ -68,7 +68,7 @@
   "CI": "true"
  },
  "env_paths": {"UV_PROJECT_ENVIRONMENT": "venv"},
- "path_prepend": ["/root/lm/toolchains/bun-1.4.2/bun-linux-x64"],
+ "path_prepend": ["/root/lm/toolchains/uv-0.13.12/uv-x86_64-unknown-linux-gnu", "/root/lm/toolchains/bun-1.4.2/bun-linux-x64"],
  "flags": ["GitLab secrets not available: GitLab-backed tests run against gitlab.invalid"],
  "notes": "The test command is make test-py (pytest) in the 'Run Tests' step; its three manage.py commands before it are prepare (check_gitlab dropped: it needs the GitLab token). Bun 1.4.2 is first on PATH through path_prepend (the machine's bun 1.4.4 is on PATH too). Tests that create or read GitLab repositories (the workflow's 'audited nine-repository budget' on GitLab.com) cannot reach GitLab here; they fail and are counted by the 10% rule."
 }
