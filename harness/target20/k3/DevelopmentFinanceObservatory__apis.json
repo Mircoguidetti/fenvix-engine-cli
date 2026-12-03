@@ -1,0 +1,96 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ADevelopmentFinanceObservatory%2Fapis+filename%3Amigrations.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [
+"tests/platform/test_caller.py",
+"tests/fixtures/test_no_secrets.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ADevelopmentFinanceObservatory%2Fapis+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [
+"tests/datasets_api/test_delivery.py",
+"tests/platform/test_caller.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ADevelopmentFinanceObservatory%2Fapis+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ADevelopmentFinanceObservatory%2Fapis+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ADevelopmentFinanceObservatory%2Fapis+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ADevelopmentFinanceObservatory%2Fapis+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ADevelopmentFinanceObservatory%2Fapis+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/platform/test_caller.py",
+"url": "https://raw.githubusercontent.com/DevelopmentFinanceObservatory/apis/e8c3b998461865ab863f998c09d90ac7af822887/tests/platform/test_caller.py"
+},
+{
+"term": "openai",
+"path": "tests/fixtures/test_no_secrets.py",
+"url": "https://raw.githubusercontent.com/DevelopmentFinanceObservatory/apis/e8c3b998461865ab863f998c09d90ac7af822887/tests/fixtures/test_no_secrets.py"
+},
+{
+"term": "anthropic",
+"path": "tests/datasets_api/test_delivery.py",
+"url": "https://raw.githubusercontent.com/DevelopmentFinanceObservatory/apis/e8c3b998461865ab863f998c09d90ac7af822887/tests/datasets_api/test_delivery.py"
+},
+{
+"term": "anthropic",
+"path": "tests/platform/test_caller.py",
+"url": "https://raw.githubusercontent.com/DevelopmentFinanceObservatory/apis/e8c3b998461865ab863f998c09d90ac7af822887/tests/platform/test_caller.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T07:27:14Z"
+}
