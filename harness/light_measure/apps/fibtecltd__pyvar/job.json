@@ -1,0 +1,96 @@
+{
+ "repo": "fibtecltd/pyvar",
+ "sha": "f6d2258e74514ee36aa74ab8733d55358bc403bc",
+ "workflow": ".github/workflows/ci.yml",
+ "job": "test",
+ "matrix_entry": {"python-version": "3.11"},
+ "toolchain": {
+  "python": "declared by matrix python-version [\"3.11\", \"3.12\"] (ci.yml#L86-88) through actions/setup-python python-version ${{ matrix.python-version }} with cache: pip (ci.yml#L116-119); one entry measured: 3.11 (also the workflow-level PYTHON_VERSION, ci.yml#L27-28, and mypy python_version in pyproject.toml#L23). Present on this machine as /usr/bin/python3.11 (3.11.18, venv module works); setup-python would resolve the latest 3.11.x on the runner (exact patch UNKNOWN). 3.12 is also present (/usr/bin/python3.12, 3.12.3) if the coordinator wants the other entry.",
+  "pip": "the venv's own pip (ensurepip of /usr/bin/python3.11); the runner's setup-python pip version is UNKNOWN. CI's pip cache (cache: pip, ci.yml#L119) may be warm on GitHub; the harness runs with an empty PIP_CACHE_DIR (cold).",
+  "node": "not declared by the test job (no setup-node in ci.yml#L113-145); some tests run node when it is on PATH and skip otherwise (tests/test_portal_home_snippet.py#L262, tests/test_assistant_widget.py#L182, tests/test_assistant_typed_widget.py#L295, tests/test_portal_home_header.py#L25). ubuntu-latest preinstalls a node (version UNKNOWN); here the machine's /opt/node22/bin/node (v22.23.5) is found on PATH, so node_bin is not set.",
+  "system_packages": "no apt step in the test job (ci.yml#L113-139). pycurl (requirements.txt#L35) installs from a manylinux wheel (pycurl-7.49.0-cp311-cp311-manylinux_2_28_x86_64 resolved by pip download), so libcurl dev headers are not needed (libcurl4-openssl-dev is not installed here). psycopg2-binary (requirements.txt#L46) and QuantLib (requirements-ci.txt#L22) are wheels."
+ },
+ "services": [
+  {
+   "name": "postgres",
+   "kind": "postgres",
+   "image": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+   "env": {
+    "POSTGRES_DB": "pyvar_test",
+    "POSTGRES_USER": "pyvar",
+    "POSTGRES_PASSWORD": "pyvar_test"
+   },
+   "ports": [
+    "5432:5432"
+   ],
+   "options": [
+    ["--health-cmd", "pg_isready"],
+    ["--health-interval", "10s"],
+    ["--health-timeout", "5s"],
+    ["--health-retries", "5"]
+   ]
+  },
+  {
+   "name": "redis",
+   "kind": "redis",
+   "image": "redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+   "ports": [
+    "6379:6379"
+   ],
+   "options": [
+    ["--health-cmd", "redis-cli ping"],
+    ["--health-interval", "10s"],
+    ["--health-timeout", "5s"],
+    ["--health-retries", "5"]
+   ],
+   "wait_s": 2
+  }
+ ],
+ "postgres_mode": "docker",
+ "pg_version": "postgres:16-alpine@sha256:f2f98726... (service image, ci.yml#L100-111; digest of the index as resolved by docker buildx imagetools inspect on 2026-12-03, already present locally)",
+ "env_names": [
+  "APP_ENV",
+  "REDIS_URL",
+  "POSTGRES_DSN",
+  "JWT_SECRET",
+  "CELERY_BROKER_URL"
+ ],
+ "secrets_emptied": [],
+ "install": [
+  "pip install -r requirements-ci.txt",
+  "pip install -r requirements.txt",
+  "pip install pytest pytest-asyncio pytest-cov httpx"
+ ],
+ "prepare": [],
+ "dropped_prepare": [],
+ "workflow_test_cmd": "pytest -v --cov=. --cov-report=term-missing --cov-report=xml --cov-fail-under=80 (ci.yml#L134-139, step 'Run tests with coverage' with env ci.yml#L128-133; pytest.ini#L1-13: asyncio_mode auto, testpaths tests, log_cli true, no addopts)",
+ "pinned_test_cmd": "<venv>/bin/python -m pytest -v --cov=. --cov-report=term-missing --cov-report=xml --cov-fail-under=80 -p light_measure_plugin --durations=0 (no -n: pytest-xdist is in none of requirements-ci.txt, requirements.txt, pytest.ini; par: -n 4)",
+ "dropped_flags": [],
+ "g_scope": "not_sharded",
+ "runner": "pytest",
+ "workdir": "",
+ "python_minor": "3.11",
+ "python_bin": "/usr/bin/python3.11",
+ "xdist_installed": false,
+ "needs_docker": true,
+ "test_args": [
+  "-v",
+  "--cov=.",
+  "--cov-report=term-missing",
+  "--cov-report=xml",
+  "--cov-fail-under=80"
+ ],
+ "env": {
+  "APP_ENV": "test",
+  "REDIS_URL": "redis://localhost:6379/0",
+  "POSTGRES_DSN": "postgresql+asyncpg://pyvar:pyvar_test@localhost:5432/pyvar_test",
+  "JWT_SECRET": "test-jwt-secret-not-for-production",
+  "CELERY_BROKER_URL": "redis://localhost:6379/0",
+  "CI": "true"
+ },
+ "flags": [
+  "G may not be this job's duration: TARGET20 lists job=null; the test job is a 2-entry matrix (3.11, 3.12; ci.yml#L86-88) running in parallel with lint, security, cdk-synth and docker (no `needs:` in ci.yml#L30-214). G=913.2 s could be one matrix entry, the slower of the two, or the workflow wall (the docker build, ci.yml#L182-214, could be the critical path). UNKNOWN which.",
+  "--cov-fail-under=80 (ci.yml#L139) can set a non-zero exit if skipped tests (e.g. node tests if node were missing) lower coverage; per-test outcomes are unaffected."
+ ],
+ "notes": "One matrix entry (python 3.11) measured; the 3.12 entry is identical apart from the interpreter (ci.yml#L113-145). Install mirrors 'Install dependencies' (ci.yml#L121-125) into the per-app venv (first on PATH, so `pip` is the venv's pip); it includes heavy packages (numba, scipy, pandas, pyarrow, polars, statsmodels, arch, QuantLib, aws-cdk-lib, boto3, awscli, locust, requirements-ci.txt#L14-26 and requirements.txt#L9-74). No prepare: no migration step in the job, and the tests that use a DB build in-memory SQLite engines (e.g. tests/test_api_keys.py#L65-68 `sqlite+aiosqlite://`); conftest replaces the Redis-backed limiter with memory:// (tests/conftest.py#L87-91) and patches sentry_sdk.init (tests/conftest.py#L73-84). The postgres and redis services are started anyway as in CI (no test found that connects to them; tests/test_redis_asyncio_retry.py#L108-118 only constructs a client). The job env (ci.yml#L128-133) is copied as is; no secrets reach the test step (Codecov upload at ci.yml#L141-145 comes after the tests and is ignored). External network: none found in tests; URLs in tests (stripe, amazonaws, pyvar.com, 169.254.170.2) are strings or mocked (e.g. urlopen mocked at tests/test_public_data_publisher.py#L170,L181). Only install needs the network (PyPI). numba @njit(cache=True) (engine/portfolio_optimisation.py#L41) writes caches in the tree, removed by git clean between runs. tests/__init__.py exists, so `python -m pytest` vs CI's `pytest` resolve the same rootdir imports. ~3284 `def test_` in 201 test files under tests/. Nothing installed on this machine for this app: python 3.11, docker, postgres:16-alpine (local) are present; redis:7-alpine is not pulled yet and will be pulled on the first run of a boot."
+}
