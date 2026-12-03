@@ -1,0 +1,107 @@
+{
+ "repo": "Unitae/unitae",
+ "sha": "e610c9606ca6edfbe87a44c5f6bcda6fb9c7f467",
+ "workflow": ".github/workflows/continuous-integration.yml",
+ "job": "integration",
+ "job_name": "Integration Tests",
+ "matrix_entry": null,
+ "toolchain": {
+  "node": "declared 22 (actions/setup-node node-version: 22, continuous-integration.yml#L180-L183), used v22.23.5 (/root/lm/toolchains/node-v22.23.5-linux-x64). package.json engines node >=22.22.0 (#L163) is met; package.json devEngines.runtime node >=24.11.0 onFail error (package.json#L193-L197) is NOT met by 22 (see flags)",
+  "pnpm": "declared via packageManager pnpm@10.26.1 (package.json, last line; pnpm/action-setup has no version input, #L177-L178, so it reads packageManager). The machine's /opt/node22/bin/pnpm 10.28.0 switches itself to 10.26.1 from packageManager; no npm install -g step",
+  "vitest": "5.0.5 (pnpm-lock.yaml#L6769), vite 8.3.5",
+  "prisma": "7.10.1 (pnpm-lock.yaml#L5773), @prisma/adapter-pg",
+  "psql": "machine /usr/bin/psql 16.15 client against the postgres:17 service (the workflow uses the runner's psql)"
+ },
+ "services": [
+  {
+   "name": "postgres",
+   "kind": "postgres",
+   "image": "postgres:17-alpine",
+   "env": {
+    "POSTGRES_USER": "unitae",
+    "POSTGRES_PASSWORD": "unitae",
+    "POSTGRES_DB": "unitae_test"
+   },
+   "ports": [
+    "5432:5432"
+   ]
+  },
+  {
+   "name": "redis",
+   "kind": "redis",
+   "image": "redis:7-alpine",
+   "ports": [
+    "6379:6379"
+   ],
+   "wait_s": 2
+  }
+ ],
+ "postgres_mode": "docker",
+ "pg_version": "postgres:17-alpine (service image, continuous-integration.yml#L145)",
+ "pg_major": "17",
+ "env_names": [
+  "DB_URL",
+  "DB_RUNTIME_URL",
+  "UNITAE_SESSION_SECRET",
+  "RESEND_API_KEY",
+  "REDIS_HOST",
+  "REDIS_PORT"
+ ],
+ "secrets_emptied": [],
+ "install": [
+  "pnpm install --frozen-lockfile"
+ ],
+ "prepare": [
+  {
+   "run": "pnpm prisma generate && pnpm react-router typegen",
+   "name": "Generate Prisma client and i18n messages (continuous-integration.yml#L189-L190)"
+  },
+  {
+   "run": "psql \"$DB_URL\" -c \"CREATE ROLE unitae_app LOGIN PASSWORD 'unitae_app' NOSUPERUSER;\"\npsql \"$DB_URL\" -c \"GRANT unitae_app TO unitae;\"",
+   "service_step": true,
+   "name": "Create non-superuser app role for RLS (continuous-integration.yml#L192-L195)"
+  },
+  {
+   "run": "pnpm prisma migrate deploy",
+   "service_step": true,
+   "name": "Apply database migrations (continuous-integration.yml#L197-L198; 174 migrations in app/database/migrations)"
+  },
+  {
+   "run": "pnpm prisma db seed",
+   "service_step": true,
+   "name": "Seed database (continuous-integration.yml#L200-L201; seed = pnpm tsx app/database/seed.ts, prisma.config.ts)"
+  },
+  {
+   "run": "pnpm react-router typegen",
+   "name": "react-router typegen, the part of pnpm test:integration before vitest (package.json#L37)"
+  }
+ ],
+ "workflow_test_cmd": "step 'Run integration tests' (continuous-integration.yml#L203-L204): pnpm test:integration = react-router typegen && vitest run --config app/tests/vitest.config.integration.ts (package.json#L37), cwd repo root",
+ "pinned_test_cmd": "<src>/node_modules/.bin/vitest run --no-file-parallelism --isolate --config <harness vitest_config.mjs> (LM_APP_CONFIG=<src>/app/tests/vitest.config.integration.ts) --reporter=default --reporter=<harness vitest_reporter.mjs>; noiso: --no-isolate",
+ "dropped_flags": [],
+ "g_scope": "not_sharded",
+ "runner": "vitest",
+ "workdir": "",
+ "app_config": "app/tests/vitest.config.integration.ts",
+ "test_args": [],
+ "node_bin": "/root/lm/toolchains/node-v22.23.5-linux-x64/bin",
+ "needs_docker": true,
+ "env": {
+  "DB_URL": "postgresql://unitae:unitae@localhost:5432/unitae_test",
+  "DB_RUNTIME_URL": "postgresql://unitae_app:unitae_app@localhost:5432/unitae_test",
+  "UNITAE_SESSION_SECRET": "ci-test-secret-at-least-32-characters-long",
+  "RESEND_API_KEY": "re_test",
+  "REDIS_HOST": "localhost",
+  "REDIS_PORT": "6379",
+  "GITHUB_SHA": "e610c9606ca6edfbe87a44c5f6bcda6fb9c7f467",
+  "CI": "true"
+ },
+ "env_paths": {},
+ "flags": [
+  "G scope unclear: TARGET20 G_s 1009.8 s (16.83 min, n=5, job null, pull_request). The workflow has 7 jobs, none with timeout-minutes or a matrix: lint, file-sizes, typecheck, test (unit), integration run in parallel; build needs all four (#L209); e2e needs build (#L249). 16.8 min fits either the integration job alone (cold install + 174 migrations + seed + 239 *.integration.test.ts files run serially, fileParallelism false) or the workflow run's critical path (slowest of the 4 parallel jobs + build + e2e). Per-job times from the 5 runs' /jobs URLs would settle it; if G is the workflow run, it is not comparable to the integration job measured here",
+  "devEngines.runtime node >=24.11.0 onFail error (package.json#L193-L197) vs declared Node 22: the workflow passes on 22, so pnpm 10.26.1 apparently does not enforce it on install; if install or pnpm exec refuses Node 22 here, switch node_bin to /root/lm/toolchains/node-v24.23.0-linux-x64/bin and record it",
+  "prisma 7.10.1: @prisma/engines postinstall / migrate deploy may fetch the schema engine from binaries.prisma.sh; if the proxy refuses that host, install or the migrate step fails",
+  "redis service mirrors the workflow; no integration test appears to connect to Redis (data-transfer.integration.test.ts#L591 inlines a helper to avoid redis/bullmq side effects)"
+ ],
+ "notes": "Measured job: 'integration' (Integration Tests, continuous-integration.yml#L140-L204), the only non-e2e job with the Postgres service (#L144-L156, postgres:17-alpine, user/password unitae, db unitae_test; redis:7-alpine #L157-L165). The e2e job (#L239-L327) has the same services but runs Playwright in a container (not vitest) and is not described. The unit job 'test' (#L115-L138) runs pnpm test:unit:coverage with the root vitest.config.ts and no services. Job env (#L166-L172) is all literals; no secrets or vars are read anywhere in the workflow, so secrets_emptied is empty. Install: pnpm install --frozen-lockfile at the repo root (single package; pnpm-workspace.yaml only sets onlyBuiltDependencies); the root `prepare` script (lefthook install || true) writes .git/hooks in the clone. No github: or git tarball dependencies in package.json / pnpm-lock.yaml. Prepare: the 'Generate Prisma client and i18n messages' step (prisma generate into app/database/generated, react-router typegen loads vite.config.ts whose paraglide plugin compiles app/i18n/paraglide, both gitignored and needed by the tests: app/tests/locale-setup.ts imports ~/i18n/paraglide/runtime), then the 3 service steps (RLS role via psql \"$DB_URL\", prisma migrate deploy, prisma db seed), then `pnpm react-router typegen`, the first half of the test script (convention: the part of the test step before vitest is prepare; the workflow runs typegen twice, so does this job). One vitest invocation: vitest run --config app/tests/vitest.config.integration.ts from the repo root (workdir ''). Config (app/tests/vitest.config.integration.ts): environment node, include app/**/*.integration.test.ts (239 files), setupFiles locale-setup.ts + integration-setup.ts (asserts DB_URL / DB_RUNTIME_URL name a *_test database and the same one), testTimeout 30 s, fileParallelism false (#L23, the Target-20 evidence: files run serially because they share one database), no pool / isolate / globalSetup / projects, so Vitest defaults (forks, isolate true); vitest_isolate is left for vitest_detect. The workflow's own run is already serial, so the harness's --no-file-parallelism changes nothing. The noiso extra runs restart the services and re-run prepare, so the CREATE ROLE step sees a fresh database each time."
+}
