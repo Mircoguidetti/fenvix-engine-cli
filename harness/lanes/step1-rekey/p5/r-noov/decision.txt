@@ -1,0 +1,23 @@
+analyze7: 111 files, PROVEN 97, UNPROVEN 14; analyze7 JOB triggers kept: 1
+  analyze7 trigger: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53
+FP-1: processes of the job tree born in a file window (per-file): 3414; lane-persistent forks: 207
+FP-1: lookups by lane-persistent processes after their pre hold: 3178 distinct; network calls: 0
+table writers: 0 files; files with a door: 14
+files red in their lane: 4
+overlap runs: none
+boundary 2: FAILED: service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 1 in the verification); verification lane door before the hold: connect inet 8.8.8.8:53
+unproven files: 14 of 111; with a network or AF_UNIX door (B4): 14
+  reason x10: door: connect 8.8.4.4:53
+  reason x10: door: connect 8.8.8.8:53
+  reason x3: door: connect job-start port 6379
+  reason x1: door: connect loopback 127.0.0.1:33205
+  reason x1: door: connect loopback 127.0.0.1:34933
+  reason x1: door: connect loopback 127.0.0.1:36335
+  reason x1: door: connect loopback 127.0.0.1:38581
+  reason x1: door: connect loopback 127.0.0.1:39535
+  reason x1: door: connect loopback 127.0.0.1:41313
+  reason x1: door: connect loopback 127.0.0.1:42527
+  reason x1: door: connect loopback 127.0.0.1:44311
+  reason x1: door: connect loopback 127.0.0.1:46583
+JOB -> WJ: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53 | boundary of slice 2 failed: service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 1 in the verification); verification lane door before the hold: connect inet 8.8.8.8:53 | M6: 14 files unproven (F3: door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53)
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 1, "analyze_m": 1, "prelude_teardown_red": 1, "FP-1a": 0, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}
