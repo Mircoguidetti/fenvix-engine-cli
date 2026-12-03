@@ -11,6 +11,7 @@
 # (P5's "without relfilenode canonicalised" arm).
 import json, os, sys
 FPKIND = os.environ.get('FP', 'canon')
+READSET = os.environ.get('READSET') == '1'   # Probe Q
 if __name__ == '__main__':
     D, O = sys.argv[1], sys.argv[2]
     slices = json.load(open(D + '/slices.json'))
@@ -78,7 +79,33 @@ for s in (slices[1:] if __name__ == '__main__' else []):
     dr = doors(v); e['verification_doors'] = dr[:5]
     ld = lambda p: json.load(open(p)) if os.path.exists(p) else None
     e['held'], e['why'] = judge(rd('%s/rfp-%s.txt' % (a, F)), rd('%s/rfp-%s.txt' % (b, F)), ld('%s/rbytes-%s.json' % (a, F)), ld('%s/rbytes-%s.json' % (b, F)), dr, FPKIND)
+    if READSET:   # Probe Q: the read-set rule over what differs, with lane i's counters and the files that moved them
+        import readset, re as _re
+        il, iv = (rd('%s/rfp-%s.items' % (a, F)) or '').splitlines(), (rd('%s/rfp-%s.items' % (b, F)) or '').splitlines()
+        base = s.get('overlap') or 'pre'
+        try:
+            before, after, cat = ld('%s/stats-%s.json' % (a, base)), ld('%s/stats-end.json' % a), ld('%s/catalog.json' % a)
+            samples = [(base, before)] + [(k, ld('%s/stats-%s.json' % (a, k))) for k in s['keys']] + [('end', after)]
+            if any(v is None for _, v in samples) or cat is None: raise ValueError('a counter sample is missing')
+        except (OSError, ValueError) as ex:
+            e['readset'] = 'unreadable: %s' % ex; e['why'] += '; read-set unreadable (doubt)'; res.append(e); continue
+        diff = readset.differing(il, iv)
+        log = rd('%s/pg.log' % a) or ''
+        e['readset'] = []
+        for name, kind, r in readset.per_item(diff, 'rekey_test', before, after, cat):
+            files = readset.attribute(name, samples) if kind in ('relation', 'sequence') else []
+            short = name.split('.', 1)[-1]
+            qs = [l for l in log.splitlines() if 'statement:' in l and _re.search(r'\b%s\b' % _re.escape(short), l)]
+            e['readset'].append({'item': name, 'kind': kind, 'proven_unread': r is None, 'why': r, 'files': files,
+                                 'statements': len(qs), 'first_statement': qs[0][:400] if qs else None})
+        e['held'], e['why'] = readset.judge_boundary(e['held'], e['why'], il, iv, before, after, cat, 'rekey_test')
     res.append(e)
 if __name__ == '__main__':
     json.dump(res, open(O + '/boundary.json', 'w'), indent=1)
+    if READSET:   # C1's idempotence check: each lane's database at its pre hold against the prelude's at its pre hold
+        pp = fp(D + '/p/prefp.txt', 'plain')
+        c1 = {'prelude_fp': pp is not None}
+        for n in sorted(x for x in os.listdir(D) if x.isdigit()):
+            c1['lane %s equal to the prelude' % n] = pp is not None and fp('%s/%s/prefp.txt' % (D, n), 'plain') == pp
+        json.dump(c1, open(O + '/c1.json', 'w'), indent=1); print(json.dumps(c1))
     for e in res: print(json.dumps(e))

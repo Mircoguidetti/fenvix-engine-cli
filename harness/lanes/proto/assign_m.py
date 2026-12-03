@@ -44,6 +44,9 @@ bounds = []; j = n
 for k in range(L, 0, -1):
     i = cut[j][k]; bounds.append((i, j)); j = i
 bounds.reverse()
+if os.environ.get('CUTS'):   # Probe Q: P7's split, fixed (the duration cache is gone after the clean checkout)
+    c = [0] + [int(x) for x in os.environ['CUTS'].split(',')] + [n]; bounds = list(zip(c, c[1:]))
+    print('assignment: cuts fixed at %s (CUTS)' % os.environ['CUTS'])
 slices = [order[a:b] for a, b in bounds]
 print('assignment: contiguous slices, linear partition on %s' % ('the job-start Vitest results cache (%d of %d files have a duration)' % (sum(f in dur for f in order), n) if dur else 'equal weights (no results cache at job start)'))
 plan_order = []; lanes = {}; meta = []

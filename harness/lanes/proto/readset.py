@@ -81,39 +81,54 @@ def touched(before, after):
 
 def judge(diff, db, before, after, cat):
     """(proven, reasons): proven only when no differing item is read or reachable from what slice i touched."""
-    why = []
+    items = per_item(diff, db, before, after, cat)
+    why = [r for _, _, r in items if r]
+    return not why, why
+
+
+def per_item(diff, db, before, after, cat):
+    """[(name, kind, reason or None)] for every differing item: None = proven unread by slice i."""
     if before.get('__track_counts') != 'on' or after.get('__track_counts') != 'on':
-        return False, ['track_counts is off: reads cannot be seen (doubt)']
+        return [(n, '?', 'track_counts is off: reads cannot be seen (doubt)') for _, n in diff]
     rels = cat.get('rels') or {}
     t = touched(before, after)
-    # foreign keys, both directions, transitively from what slice i touched
-    adj = {}
+    adj = {}   # foreign keys, both directions, transitively from what slice i touched
     for x, y in cat.get('fks') or []:
         adj.setdefault(x, set()).add(y); adj.setdefault(y, set()).add(x)
     reach, todo = set(t), list(t)
     while todo:
         for y in adj.get(todo.pop(), ()):
             if y not in reach: reach.add(y); todo.append(y)
+    out = []
     for d, name in diff:
-        if d != db: why.append('database %s differs: %s (doubt)' % (d, name)); continue
-        if name not in rels: why.append('%s differs and is not a user relation of %s (catalog or unknown: doubt)' % (name, db)); continue
+        if d != db: out.append((name, '?', 'database %s differs: %s (doubt)' % (d, name))); continue
+        if name not in rels: out.append((name, 'catalog', '%s differs and is not a user relation of %s (catalog or unknown: doubt)' % (name, db))); continue
         full, kind = rels[name]
         short = full.split('.', 1)[1]
         what = 'sequence' if kind == 'S' else 'relation'
-        if full in t: why.append('%s %s differs and slice 2 read or wrote it (counters moved: %s)' % (what, full, _moved(before, after, full))); continue
-        if kind != 'S' and full in reach: why.append('%s %s differs and a foreign key chain links it to what slice 2 touched' % (what, full)); continue
-        if kind == 'S':
+        r = None
+        if full in t: r = '%s %s differs and slice 2 read or wrote it (counters moved: %s)' % (what, full, _moved(before, after, full))
+        elif kind != 'S' and full in reach: r = '%s %s differs and a foreign key chain links it to what slice 2 touched' % (what, full)
+        elif kind == 'S':
             owner = (cat.get('seqowner') or {}).get(full)
-            users = [r for r, e in cat.get('defaults') or [] if r in t and re.search(r'\b%s\b' % re.escape(short), e)]
-            if users: why.append('sequence %s differs and slice 2 touched %s, whose default calls it' % (full, users[0])); continue
-            if owner and owner in t: why.append('sequence %s differs and slice 2 touched its owner %s' % (full, owner)); continue
-        for r, tg, src in cat.get('triggers') or []:
-            if r not in t: continue
-            if re.search(r'\bEXECUTE\b', src or '', re.I):
-                why.append('%s %s differs and trigger %s on %s (touched by slice 2) builds SQL at run time (doubt)' % (what, full, tg, r)); break
-            if re.search(r'\b%s\b' % re.escape(short), src or ''):
-                why.append('%s %s differs and trigger %s on %s (touched by slice 2) names it' % (what, full, tg, r)); break
-    return not why, why
+            users = [x for x, e in cat.get('defaults') or [] if x in t and re.search(r'\b%s\b' % re.escape(short), e)]
+            if users: r = 'sequence %s differs and slice 2 touched %s, whose default calls it' % (full, users[0])
+            elif owner and owner in t: r = 'sequence %s differs and slice 2 touched its owner %s' % (full, owner)
+        if r is None:
+            for x, tg, src in cat.get('triggers') or []:
+                if x not in t: continue
+                if re.search(r'\bEXECUTE\b', src or '', re.I):
+                    r = '%s %s differs and trigger %s on %s (touched by slice 2) builds SQL at run time (doubt)' % (what, full, tg, x); break
+                if re.search(r'\b%s\b' % re.escape(short), src or ''):
+                    r = '%s %s differs and trigger %s on %s (touched by slice 2) names it' % (what, full, tg, x); break
+        out.append((full, what, r))
+    return out
+
+
+def attribute(full, samples):
+    """The files whose interval moved `full`'s counters: samples = [(hold id, stats)] in hold order; the interval that
+    ends at hold k is file k's (the end sample is the slice's last interval: teardown)."""
+    return [b[0] for a, b in zip(samples, samples[1:]) if a[1].get(full) != b[1].get(full)]
 
 
 def _moved(before, after, k):

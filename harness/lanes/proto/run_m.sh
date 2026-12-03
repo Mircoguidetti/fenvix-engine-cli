@@ -47,12 +47,23 @@ python3 -c "import json,subprocess as s; print(json.dumps({'link':json.loads(s.r
 ss -ltnuH | awk '{print $5}' | sed 's/.*://' | sort -un > /lanes/jobstart-ports.txt
 echo "index: $(wc -l < /lanes/hl.txt) hard-link names, $(wc -l < /lanes/sl.txt) symlinks" > $O/index.txt
 phase index
-# --- lanes
 sensor_start(){ # OUT ERR NS... : the sensor on up to three mount namespaces
   local o=$1 e=$2; shift 2; [ $# -gt 3 ] && { echo "more than 3 lanes: the probe sensor takes 3 namespaces" >&2; exit 1; }
   BPFTRACE_MAX_STRLEN=200 bpftrace -B line -q $H/sensor2.bt ${1:-0} ${2:-0} ${3:-0} > $o 2>$e &
   BP=$!; while ! grep -q . $o 2>/dev/null; do sleep 0.2; for u in $UPIDS; do nsenter -t $(pgrep -P $u | head -1) -m true 2>/dev/null; done; done; }
 sensor_stop(){ sleep 1; kill -INT $BP; for i in $(seq 1 40); do kill -0 $BP 2>/dev/null || break; sleep 0.5; done; kill -9 $BP 2>/dev/null; }
+# --- C1 (Probe Q): the prelude once, in its own lane from the job-start copy; the lanes and the verification lanes
+# start from its database copy taken at the pre hold (LFROM; the verification lanes keep VFROM, lane i-1's copy)
+if [ -n "${C1:-}" ]; then
+  unshare -m -p -f -n --propagation private bash $H/run_lane_m.sh p prelude > /lanes/lp.log 2>&1 & PP=$!
+  while [ ! -s /lanes/p/ns ]; do sleep 0.1; done
+  UPIDS=$PP; sensor_start /lanes/trace-p.out /lanes/trace-p.err $(cat /lanes/p/ns)
+  touch /lanes/p/go; wait $PP; sensor_stop
+  export LFROM=/lanes/p/pg/iu/var/lib/postgresql/snap
+  [ -s $LFROM/PG_VERSION ] || { echo "C1: the prelude's database copy is missing" > $O/c1.txt; }
+  phase prelude
+fi
+# --- lanes
 LANESET=$(seq 1 $L | tr '\n' ' ')
 declare -A LP; for n in $LANESET; do unshare -m -p -f -n --propagation private bash $H/run_lane_m.sh $n lane > /lanes/l$n.log 2>&1 & LP[$n]=$!; done
 for n in $LANESET; do while [ ! -s /lanes/$n/ns ]; do sleep 0.1; done; done
@@ -74,11 +85,11 @@ for i in $(python3 -c "import json; print(' '.join(str(s['slice']) for s in json
   UPIDS=$PP; sensor_start /lanes/trace-$V.out /lanes/trace-$V.err $(cat /lanes/$V/ns)
   touch /lanes/$V/go; wait $PP; sensor_stop
 done
-python3 $H/boundary.py /lanes $O > $O/boundary.txt 2>&1
+READSET=${C1:+1} python3 $H/boundary.py /lanes $O > $O/boundary.txt 2>&1
 phase verify
 # --- analysis and decision
 mkdir -p $O/rec; cp -a /lanes/plan.json /lanes/slices.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
-for n in $LANESET $(cd /lanes && ls -d v[0-9]* 2>/dev/null); do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/; done
+for n in $LANESET $(cd /lanes && ls -d v[0-9]* p 2>/dev/null); do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/; done
 python3 $H/analyze_m.py /lanes > $O/analyze_m.txt 2>&1
 python3 $H/decide_m.py /lanes $O > $O/decision.txt 2>&1
 phase analysis

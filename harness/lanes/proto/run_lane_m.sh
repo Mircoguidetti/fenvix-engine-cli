@@ -9,6 +9,13 @@
 #              starts from VFROM (lane i-1's copy at its last hold); its lane file is slice i's first file. At that
 #              file's reset hold it records and the lane is ended (every process of its pid namespace killed).
 # MODE wj:     as run_lane.sh's wj (host network, the job's real services, no proxy).
+# MODE prelude: Probe Q's C1: a lane from the job-start database that runs the job's prelude (globalSetup) once: at
+#              the pre hold its database is fingerprinted (prefp, plain) and copied (pg/iu/var/lib/postgresql/snap), and
+#              every process of the lane is ended. run_m.sh starts the lanes from that copy (LFROM).
+# Probe Q's read-set data (lane mode): the server's per-relation counters at every main hold (stats-<id>.json) and at
+# the end, after the job's backends have exited (stats-end.json, catalog.json); at the pre hold the plain fingerprint
+# (prefp, C1's idempotence check against the prelude's). The lane side's reset-hold fingerprint is taken from a copy
+# (pg_basebackup, then a throwaway server on it), so the fingerprint's own reads never move the lane's counters.
 # Reset holds ("R <key>" on the hold FIFO, from the worker after the first test's beforeEach hooks; ack on rack): for a
 # slice's first file (LANES/slices.json) the engine takes the service fingerprint (svcfp.py: plain and canon) and closes
 # the proxy interval (rbytes-<key>.json); other reset holds are acked at once.
@@ -26,10 +33,20 @@ readlink /proc/self/ns/mnt | tr -dc 0-9 > $S/ns; while [ ! -e $S/go ]; do sleep 
 python3 $H/snap.py $S > $S/snap-0.json
 cat /proc/sys/net/ipv4/ip_local_port_range > $S/portrange.txt
 : > $S/hookpids
+stats(){ [ "$MODE" = lane ] && [ -z "${NODB:-}" ] && PGPASSWORD=rekey python3 $H/readset.py ${2:-stats} 127.0.0.1 15432 rekey rekey_test > $1 2>&1; return 0; }
+copyfp(){ # KEY : the lane's fingerprint at a reset hold, from a copy of its database (no read in the lane's server)
+  local c=/var/lib/postgresql/rsnap-$1; local t=$(date +%s%N)
+  chroot $D/img su-exec postgres pg_basebackup -h /var/run/postgresql -p 15432 -U rekey -D $c -X stream -c fast > $S/rsnap-$1.log 2>&1
+  rm -f $D/img$c/postmaster.pid
+  chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin su-exec postgres postgres -D $c -c listen_addresses=127.0.0.1 -p 15433 -c unix_socket_directories=/tmp >> $S/rsnap-$1.log 2>&1 & local cp=$!
+  for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15433 && break; sleep 0.05; done
+  FP_ITEMS=$S/rfp-$1.items python3 $H/svcfp.py 15433 $S/jobstart-fn.txt > $S/rfp-$1.txt 2>&1
+  kill -INT $cp; wait $cp 2>/dev/null; rm -rf $D/img$c
+  echo "reset fingerprint from a copy: $(( ($(date +%s%N)-t)/1000000 )) ms" >> $S/rsnap-$1.log; }
 mark(){ { [ "$MODE" = wj ] || [ -n "${NODB:-}" ]; } && return 0; python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX);s.connect(sys.argv[1]);s.sendall(b'mark\n');print(s.recv(1<<20).decode().strip())" $S/proxy.sock > $1 2>&1; }
 D=$S/pg
 if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project with no service
-  LOWER=$PG/base; [ "$MODE" = verify ] && LOWER=$VFROM
+  LOWER=${LFROM:-$PG/base}; [ "$MODE" = verify ] && LOWER=$VFROM; [ "$MODE" = prelude ] && LOWER=$PG/base
   mkdir -p $D/iu $D/iw $D/du $D/dw $D/img
   chown $(cat $PG/owner) $D/du; chmod 700 $D/du
   mount -t overlay pgroot$n -o lowerdir=$PG/img,upperdir=$D/iu,workdir=$D/iw $D/img
@@ -38,8 +55,9 @@ if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project w
   for d in null zero random urandom; do touch $D/img/dev/$d; mount --bind /dev/$d $D/img/dev/$d; done
   mkdir -p $D/img/dev/shm; mount -t tmpfs -o mode=1777 pgshm$n $D/img/dev/shm
   rm -f $D/img/var/lib/postgresql/data/postmaster.pid
+  PGLOG=""; [ "$MODE" = lane ] && [ -n "${C1:-}" ] && PGLOG="-c log_statement=all -c log_line_prefix=%m_[%p]_"   # Probe Q: the query that read a differing relation
   chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin PGDATA=/var/lib/postgresql/data \
-    su-exec postgres postgres -D /var/lib/postgresql/data -c listen_addresses=127.0.0.1 -p 15432 > $S/pg.log 2>&1 &
+    su-exec postgres postgres -D /var/lib/postgresql/data -c listen_addresses=127.0.0.1 -p 15432 $PGLOG > $S/pg.log 2>&1 &
   PGPID=$!
   for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15432 && break; sleep 0.05; done
   if ! pg_isready -q -h 127.0.0.1 -p 15432; then   # no database within 60 s: the lane ends, its boundary or file fails
@@ -58,7 +76,9 @@ while :; do
   [ "$id" = __exit ] && break
   if [ "$id" = R ]; then   # a reset hold, key in $rest
     case " $FIRSTS " in *" $rest "*)
-      [ -z "${NODB:-}" ] && FP_ITEMS=$S/rfp-$rest.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/rfp-$rest.txt 2>&1; mark $S/rbytes-$rest.json
+      if [ -z "${NODB:-}" ] && [ "$MODE" = lane ]; then copyfp $rest
+      elif [ -z "${NODB:-}" ]; then FP_ITEMS=$S/rfp-$rest.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/rfp-$rest.txt 2>&1; fi
+      mark $S/rbytes-$rest.json
       python3 $H/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-R$rest.txt;;
     esac
     if [ "$MODE" = verify ]; then echo killed > $S/main-exit; kill -9 -1 2>/dev/null; break; fi
@@ -68,6 +88,15 @@ while :; do
   python3 $H/snap.py $S > $S/snap-$id.json
   ss -tuanpH > $S/ss-$id.txt
   mark $S/bytes-$id.json
+  if [ "$id" = pre ] && [ "$MODE" = prelude ]; then   # C1: the prelude has run; fingerprint and copy, then end the lane
+    FP_ITEMS=$S/prefp.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/prefp.txt 2>&1
+    t=$(date +%s%N); chroot $D/img su-exec postgres pg_basebackup -h /var/run/postgresql -p 15432 -U rekey -D /var/lib/postgresql/snap -X stream -c fast > $S/snap-db.log 2>&1
+    echo "db copy after the prelude: exit $? $(( ($(date +%s%N)-t)/1000000 )) ms" >> $S/snap-db.log
+    rm -f $D/iu/var/lib/postgresql/snap/postmaster.pid
+    echo killed > $S/main-exit; kill -9 -1 2>/dev/null; break
+  fi
+  if [ "$id" = pre ] && [ "$MODE" = lane ] && [ -z "${NODB:-}" ]; then FP_ITEMS=$S/prefp.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/prefp.txt 2>&1; fi
+  stats $S/stats-$id.json
   if [ "$id" = pre ]; then
     cp $C/out/order $S/order; touch $S/at-pre
     while [ ! -e $S/assign ]; do sleep 0.1; done
@@ -84,5 +113,12 @@ while :; do
   echo ok > $C/ack
 done
 while [ ! -e $S/main-exit ]; do sleep 0.1; done
-[ "$MODE" != verify ] && kill -INT $(cat $S/hookpids) 2>/dev/null; sleep 1
+if [ "$MODE" = lane ] && [ -z "${NODB:-}" ]; then   # the end of the slice: wait for the job's backends to exit (their counters flush), then read
+  for i in $(seq 1 300); do
+    n=$(PGPASSWORD=rekey psql -h 127.0.0.1 -p 15432 -U rekey -d rekey -qAtX -c "select count(*) from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid()" 2>/dev/null)
+    [ "$n" = 0 ] && break; sleep 0.1; done
+  echo "client backends left at the end: ${n:-?}" > $S/stats-end.log
+  stats $S/stats-end.json; stats $S/catalog.json catalog
+fi
+[ "$MODE" != verify ] && [ "$MODE" != prelude ] && kill -INT $(cat $S/hookpids) 2>/dev/null; sleep 1
 cp $C/out/* $S/ 2>/dev/null; cp $C/workers $C/main $S/ 2>/dev/null; echo "lane $n done"
