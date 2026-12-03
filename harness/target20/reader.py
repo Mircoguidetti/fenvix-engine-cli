@@ -449,36 +449,67 @@ def mode_e(c, e):
 
 
 def mode_w(c, e):
-    """One workflow's last n successful runs on a branch (coordinator one-off read, W2-5): the named job's duration
-    (completed_at - started_at) per run and the workflow wall (first job start to last job end); medians, DECLARED."""
+    """One workflow's last n successful runs (coordinator one-off reads, W2-5, W2-6), DECLARED from job timestamps.
+
+    Entry: repo, workflow_file, and either job_name (one exact job) or job_regex (every shard of a suite); optional
+    branch and event filters on the run list. A run counts only if at least one matching job succeeded (a run that
+    skipped the suite is passed over). Per run: matching jobs (name, seconds), shards, sum, longest, and the
+    workflow wall (first job start to last job end). Medians over the counted runs."""
     r, n = e["repo"], e.get("n", 10)
-    out = {"repo": r, "workflow_file": e["workflow_file"], "branch": e["branch"], "job_name": e["job_name"],
-           "label": "DECLARED", "list_urls": [], "runs": []}
-    for page, items, st, u in c.pages(f"repos/{r}/actions/workflows/{e['workflow_file']}/runs",
-                                      {"status": "success", "branch": e["branch"], "per_page": n},
-                                      max_pages=1, key="workflow_runs"):
+    rx = re.compile(e["job_regex"]) if e.get("job_regex") else None
+
+    def match(j):
+        return rx.search(j.get("name") or "") if rx else j.get("name") == e["job_name"]
+    out = {"repo": r, "workflow_file": e["workflow_file"], "branch": e.get("branch"), "event": e.get("event"),
+           "job_name": e.get("job_name"), "job_regex": e.get("job_regex"), "label": "DECLARED", "list_urls": [],
+           "runs": [], "passed_over": []}
+    params = {"status": "success"}
+    for k in ("branch", "event"):
+        if e.get(k):
+            params[k] = e[k]
+    params["per_page"] = n if not rx else 100
+    for page, items, st, u in c.pages(f"repos/{r}/actions/workflows/{e['workflow_file']}/runs", params,
+                                      max_pages=e.get("max_pages", 1 if not rx else 3), key="workflow_runs"):
         out["list_urls"].append(u)
         if items is None:
             out["list_status"] = st
-            return out
-        for run in items[:n]:
+            break
+        for run in items:
+            if len(out["runs"]) >= n:
+                break
             jobs, urls = jobs_of(c, r, run["id"])
             x = {"id": run["id"], "html_url": run.get("html_url"), "created_at": run.get("created_at"),
                  "jobs_urls": urls}
             if jobs is None:
                 x["error"] = "jobs read failed"
-            else:
-                named = [dur(j) for j in jobs if j.get("name") == e["job_name"] and dur(j) is not None]
-                x["job_s"] = named[0] if named else None
-                st_ = [iso(j["started_at"]) for j in jobs if j.get("started_at")]
-                en_ = [iso(j["completed_at"]) for j in jobs if j.get("completed_at")]
-                x["wall_s"] = (max(en_) - min(st_)).total_seconds() if st_ and en_ else None
+                out["passed_over"].append(x)
+                continue
+            m = [(j["name"], dur(j)) for j in jobs if match(j) and j.get("conclusion") == "success"
+                 and dur(j) is not None]
+            if not m:
+                out["passed_over"].append({"id": run["id"], "why": "no successful matching job"})
+                continue
+            x["jobs"] = m
+            x["shards"] = len(m)
+            x["job_s"] = m[0][1]
+            x["sum_s"] = sum(d for _, d in m)
+            x["max_s"] = max(d for _, d in m)
+            st_ = [iso(j["started_at"]) for j in jobs if j.get("started_at")]
+            en_ = [iso(j["completed_at"]) for j in jobs if j.get("completed_at")]
+            x["wall_s"] = (max(en_) - min(st_)).total_seconds() if st_ and en_ else None
             out["runs"].append(x)
-    js = [x["job_s"] for x in out["runs"] if x.get("job_s") is not None]
-    ws = [x["wall_s"] for x in out["runs"] if x.get("wall_s") is not None]
-    out["n_job"], out["n_wall"] = len(js), len(ws)
-    out["job_median_min"] = round(statistics.median(js) / 60, 2) if js else None
-    out["wall_median_min"] = round(statistics.median(ws) / 60, 2) if ws else None
+        if len(out["runs"]) >= n:
+            break
+
+    def med(key, xs=None):
+        v = xs if xs is not None else [x[key] for x in out["runs"] if x.get(key) is not None]
+        return round(statistics.median(v) / 60, 2) if v else None
+    out["n_runs"] = len(out["runs"])
+    out["n_job"] = out["n_wall"] = out["n_runs"]
+    out["job_median_min"], out["wall_median_min"] = med("job_s"), med("wall_s")
+    out["sum_median_min"], out["max_median_min"] = med("sum_s"), med("max_s")
+    out["shard_median_min"] = med(None, [d for x in out["runs"] for _, d in x["jobs"]])
+    out["shards"] = sorted({x["shards"] for x in out["runs"]})
     return out
 
 

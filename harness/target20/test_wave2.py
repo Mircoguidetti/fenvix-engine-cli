@@ -791,5 +791,38 @@ class NodeFirstSearch(unittest.TestCase):
         self.assertEqual(Q.TERMS[-2:], ["jest", "pytest"])
 
 
+class WorkflowShards(unittest.TestCase):
+    """T3 extension (coordinator, founder 2026-12-03): sharded serial suites; mode W with job_regex reads every shard."""
+
+    def test_W26_mode_w_job_regex_sums_shards_and_skips_runs_without_them(self):
+        runs = [{"id": i, "html_url": f"h{i}", "created_at": "2026-12-01T00:00:00Z"} for i in (1, 2, 3, 4)]
+        S = "server-integration-test / server-integration-test ({})"
+        jobs = {1: [(S.format(1), 0, 600, "success"), (S.format(2), 0, 300, "success"), ("lint", 0, 60, "success")],
+                2: [(S.format(1), 0, 0, "skipped"), ("lint", 0, 60, "success")],          # suite skipped: not counted
+                3: [(S.format(1), 0, 420, "success"), (S.format(2), 60, 540, "success")],
+                4: [(S.format(1), 0, 120, "success")]}
+
+        def ts(s):
+            return f"2026-12-01T00:{s // 60:02d}:{s % 60:02d}Z"
+
+        class C:
+            def pages(self, path, params=None, **k):
+                if path.endswith("/jobs"):
+                    rid = int(path.split("/runs/")[1].split("/")[0])
+                    yield 1, [{"name": n, "started_at": ts(a), "completed_at": ts(b), "conclusion": c}
+                              for n, a, b, c in jobs[rid]], 200, "uj"
+                else:
+                    assert params == {"status": "success", "event": "merge_group", "per_page": 100}, params
+                    yield 1, runs, 200, "ul"
+        out = R.mode_w(C(), {"repo": "o/r", "workflow_file": "ci.yml", "event": "merge_group",
+                             "job_regex": r"^server-integration-test / server-integration-test \(\d+\)$", "n": 2})
+        self.assertEqual([x["id"] for x in out["runs"]], [1, 3])     # run 2 had no successful shard; n=2 stops
+        self.assertEqual(out["runs"][0]["shards"], 2)
+        self.assertEqual(out["sum_median_min"], 15.0)    # all shards summed per run: 900 s and 900 s
+        self.assertEqual(out["max_median_min"], 9.0)     # longest shard per run: 600 s and 480 s
+        self.assertEqual(out["shard_median_min"], 7.5)   # every shard: 600, 300, 420, 480 s
+        self.assertEqual(out["wall_median_min"], 9.5)    # first job start to last job end: 600 s and 540 s
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
