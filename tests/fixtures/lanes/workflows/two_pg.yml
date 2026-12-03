@@ -1,0 +1,15 @@
+# two Postgres services (E2 no: one Postgres service, as v1's S1)
+name: ci
+on: push
+jobs:
+  test:
+    runs-on: [self-hosted, fenvix]
+    services:
+      pg1:
+        image: postgres:16-alpine
+        ports: ["@PORT@:5432"]
+      pg2:
+        image: postgres:16-alpine
+        ports: ["5433:5432"]
+    steps:
+      - run: fenvix-run node --project .

@@ -57,8 +57,9 @@ def test_contract_fields_are_the_orders():
     assert f(H.LaneUp) == ['pids', 'paths']
     assert f(H.HookHold) == ['leak', 'fail_closed', 'one_lane']
     assert f(H.HookVerdicts) == ['writes', 'lookups', 'one_lane']
-    assert [m for m in ('job_start', 'lane_up', 'hold', 'lane_down', 'verdicts') if hasattr(H.LaneHook, m)] == \
-        ['job_start', 'lane_up', 'hold', 'lane_down', 'verdicts']
+    ms = ('job_start', 'lane_up', 'hold', 'lane_down', 'verdicts', 'fingerprints', 'byte_hashes')
+    assert [m for m in ms if hasattr(H.LaneHook, m)] == list(ms)   # interface amendment point 1
+    assert H.RESET_HOLD == 'reset'                                  # interface amendment point 2
 
 
 def test_no_hook_every_set_empty(tmp_path):
@@ -122,3 +123,69 @@ def test_dbstats_written_and_fail_closed(tmp_path):
     open(p, 'w').write('{"database_files": "2", "table_writers": 1}'); assert H.read_dbstats(j.state_dir) is None
     open(p, 'w').write('{"database_files": true, "table_writers": 1}'); assert H.read_dbstats(j.state_dir) is None
     open(p, 'w').write('not json'); assert H.read_dbstats(j.state_dir) is None
+
+
+class SvcHook(FakeHook):
+    """A hook with the boundary check's two calls (interface amendment point 1)."""
+    name = 'services'
+
+    def __init__(self, fp=None, raise_fp=False, **k):
+        super().__init__(**k); self.fp = fp if fp is not None else {'postgres-5432': 'aa'}; self.raise_fp = raise_fp
+
+    def fingerprints(self, lane):
+        self.calls.append(('fingerprints', lane.n))
+        if self.raise_fp: raise OSError('server gone')
+        return dict(self.fp)
+
+    def byte_hashes(self, lane, hold_id):
+        self.calls.append(('byte_hashes', lane.n, hold_id))
+        return {'postgres-5432': [{'conn': 1, 'sha256': 'h%d' % lane.n, 'bytes': 10}]}
+
+
+def test_boundary_calls_merge_by_hook_name(tmp_path):
+    """protects=interface amendment point 1 (one contract, no side door); fails_when=a hook's fingerprint or byte hash
+    is lost, two hooks' equal service keys collide, or the test hook (no such calls) adds anything; no_claim=the
+    digests' content is the database session's (pgfp, valkeyfp, svcproxy)."""
+    hs = H.HookSet([FakeHook(), SvcHook()])
+    fp, why = hs.fingerprints(lane(2))
+    assert why is None and fp == {'services:postgres-5432': 'aa'}
+    bh, why = hs.byte_hashes(lane(2), H.RESET_HOLD)
+    assert why is None and bh == {'services:postgres-5432': [{'conn': 1, 'sha256': 'h2', 'bytes': 10}]}
+    assert H.HookSet([FakeHook()]).fingerprints(lane(1)) == ({}, None)
+    assert H.HookSet([FakeHook()]).byte_hashes(lane(1), 'reset') == ({}, None)
+    two = H.HookSet([SvcHook(), type('Other', (SvcHook,), {'name': 'other'})()])
+    assert sorted(two.fingerprints(lane(1))[0]) == ['other:postgres-5432', 'services:postgres-5432']
+
+
+def test_boundary_unreadable_fingerprint_fails_closed(tmp_path):
+    """protects=0 false greens from a boundary whose service state cannot be read; fails_when=a hook that raises reads
+    as an empty (equal) fingerprint; no_claim=which errors a real hook raises."""
+    fp, why = H.HookSet([SvcHook(raise_fp=True)]).fingerprints(lane(1))
+    assert why and 'services' in why and 'server gone' in why
+
+
+def test_reset_hold_before_the_boundary_reads(tmp_path):
+    """protects=interface amendment point 2: the engine calls hold(lane, 'reset') at F's reset hold before it reads
+    fingerprints and byte_hashes; fails_when=the reads come first (the byte interval would not end at the reset) or
+    the hold id is not 'reset'; no_claim=where in Vitest the reset hold sits (the runner patch, part D)."""
+    t = SvcHook(); hs = H.HookSet([t])
+    r = hs.reset_hold(lane(2))
+    assert r.hold.one_lane is None and r.fingerprints == {'services:postgres-5432': 'aa'} and r.why is None
+    assert r.byte_hashes == {'services:postgres-5432': [{'conn': 1, 'sha256': 'h2', 'bytes': 10}]}
+    assert t.calls == [('hold', 2, 'reset'), ('fingerprints', 2), ('byte_hashes', 2, 'reset')]
+    bad = H.HookSet([SvcHook(one_lane_at='reset')]).reset_hold(lane(2))
+    assert bad.why and 'fingerprint failed' in bad.why   # a hold that says one_lane: the boundary does not hold
+
+
+def test_boundary_judge():
+    """protects=M2's rule on the hooks' data: equal fingerprints and equal byte hashes, or the boundary fails;
+    fails_when=a different digest, a missing service, a different byte interval or an unreadable side holds;
+    no_claim=the verification lane's door scan (the analysis's)."""
+    a = H.ResetRead(H.HookHold(), {'s:pg': 'aa'}, {'s:pg': [{'conn': 1, 'sha256': 'x', 'bytes': 3}]}, None)
+    same = H.ResetRead(H.HookHold(), {'s:pg': 'aa'}, {'s:pg': [{'conn': 7, 'sha256': 'x', 'bytes': 3}]}, None)
+    assert H.judge_boundary(a, same) == (True, None)    # connection ids are the proxy's numbering, not compared
+    held, why = H.judge_boundary(a, H.ResetRead(H.HookHold(), {'s:pg': 'bb'}, a.byte_hashes, None)); assert not held and 'fingerprint' in why
+    held, why = H.judge_boundary(a, H.ResetRead(H.HookHold(), {}, a.byte_hashes, None)); assert not held and 'fingerprint' in why
+    held, why = H.judge_boundary(a, H.ResetRead(H.HookHold(), a.fingerprints, {'s:pg': [{'conn': 1, 'sha256': 'y', 'bytes': 3}]}, None)); assert not held and 'bytes' in why
+    held, why = H.judge_boundary(a, H.ResetRead(H.HookHold(), a.fingerprints, {'s:pg': []}, None)); assert not held and 'bytes' in why
+    held, why = H.judge_boundary(a, H.ResetRead(H.HookHold(), a.fingerprints, a.byte_hashes, 'unreadable')); assert not held and 'unreadable' in why

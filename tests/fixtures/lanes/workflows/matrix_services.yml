@@ -1,0 +1,15 @@
+# matrix-expanded job whose services read the matrix (E2 no: the services may differ per entry; amendment section 10)
+name: ci
+on: push
+jobs:
+  test:
+    runs-on: [self-hosted, fenvix]
+    strategy:
+      matrix:
+        pg: [16, 17]
+    services:
+      postgres:
+        image: postgres:${{ matrix.pg }}-alpine
+        ports: ["@PORT@:5432"]
+    steps:
+      - run: fenvix-run node --project .

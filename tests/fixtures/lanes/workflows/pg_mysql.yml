@@ -1,0 +1,15 @@
+# Postgres + MySQL (E2 no: a service kind with no copy would stay a door)
+name: ci
+on: push
+jobs:
+  test:
+    runs-on: [self-hosted, fenvix]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        ports: ["@PORT@:5432"]
+      mysql:
+        image: mysql:8
+        ports: ["3306:3306"]
+    steps:
+      - run: fenvix-run node --project .

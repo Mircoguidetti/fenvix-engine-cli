@@ -1,0 +1,25 @@
+# Postgres only (E2 yes): one stateful service, a Postgres image; the host port is the published one (@PORT@)
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: [self-hosted, fenvix]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - "@PORT@:5432"
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+    env:
+      NODE_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: tests
+        run: |
+          fenvix-run node --project .
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:@PORT@/appdb
