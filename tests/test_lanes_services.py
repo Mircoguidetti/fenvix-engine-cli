@@ -75,19 +75,27 @@ class Job:
         self.dir = tempfile.mkdtemp(prefix='fxsvc-', dir='/var/tmp')
         self.info = H.JobInfo(project=self.dir, workdir=os.path.join(self.dir, 'work'), state_dir=os.path.join(self.dir, 'state'),
                               env={}, order=['a', 'b'], lanes=2)
-        self.specs = None
+        self.hooks = []; self.lanes = []
 
     def hook(self):
         from lanes import services
         specs = [services.Service(kind='postgres', container=self.pg, port=5432, user='app', password='pw', database='appdb'),
                  services.Service(kind='valkey', container=self.vk, port=6379)]
-        return services.ServicesHook(specs, cache_dir=os.path.join(self.dir, 'cache'))
+        hk = services.ServicesHook(specs, cache_dir=os.path.join(self.dir, 'cache'))
+        self.hooks.append(hk)
+        return hk
 
     def service_rows(self):
         return subprocess.run(['psql', '-h', '127.0.0.1', '-p', str(self.pgport), '-U', 'app', '-d', 'appdb', '-qAtXc', 'select v from t order by id'],
                               capture_output=True, text=True, env=dict(os.environ, PGPASSWORD='pw')).stdout.split()
 
     def rm(self):
+        # a failing test still leaves nothing behind: every lane it brought up goes down, then the lane inits
+        for hk in self.hooks:
+            for l in self.lanes:
+                hk.lane_down(l.info)
+        for l in self.lanes:
+            l.kill()
         subprocess.run(['docker', 'rm', '-f', self.pg, self.vk], capture_output=True)
         shutil.rmtree(self.dir, ignore_errors=True)
 
@@ -99,9 +107,11 @@ class Lane:
         self.store = os.path.join(job.dir, 'lane%d' % n); os.makedirs(self.store)
         self.root = os.path.join(self.store, 'root'); os.makedirs(self.root)
         self.info = H.LaneInfo(n=n, root=self.root, store=self.store, init_pid=self.p.pid, uid=1001, gid=1001)
+        job.lanes.append(self)
 
     def kill(self):
-        self.p.kill(); self.p.wait()
+        if self.p.poll() is None:
+            self.p.kill(); self.p.wait()
 
 
 @pytest.fixture
