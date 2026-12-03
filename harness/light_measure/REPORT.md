@@ -206,6 +206,10 @@ counts: MEASURED 3, ESTIMATED 0, UNKNOWN 0, failed 2
 - Vitest isolation detector (A2 point 6): `vitest_detect.mjs` runs once after serial-1's install; its raw output and the
   decision go into `job.json`. A workspace/projects glob entry is expanded to matching directories (and files); a
   project directory without a config file counts as Vitest defaults.
+- backenly/backenly: the workflow's PostgREST step pulls `postgrest/postgrest` by digest with `docker pull`. Serial-1
+  pulled it; serial-2's re-pull got Docker Hub "429 Too Many Requests" (anonymous rate limit) twice, and the driver
+  stopped at "prepare fails twice". The step now pulls only when the image is not in the local Docker cache
+  (`docker image inspect "$image" || docker pull`), the same once-per-boot rule as service images; serial-1 is kept.
 
 ## 5. What could not be checked
 
