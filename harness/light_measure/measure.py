@@ -1290,11 +1290,16 @@ def _measure_app(app, job, target, P, have):
         def body(infos):
             ctx["postgres"] = {"mode": job.get("postgres_mode"), "version": job.get("pg_version"), "services": infos}
             ctx["cache"] = "warm (reuses serial-3 environment)"
-            if prepare:
-                _, _, bad = run_steps(job.get("prepare", []), P["src"], ctx["env"], os.path.join(P["logs"], f"{kind}-{k}.log"))
-                if bad:
-                    raise AppFailed("prepare fails", bad["cmd"])
-            rec = test_command_run(job, ctx, kind, k, timeout_s, P["logs"])
+            # the job's own clean-up before and after, as in serial runs (containers a prepare step starts)
+            cleanup(job, P, ctx, f"{kind}-{k}")
+            try:
+                if prepare:
+                    _, _, bad = run_steps(job.get("prepare", []), P["src"], ctx["env"], os.path.join(P["logs"], f"{kind}-{k}.log"))
+                    if bad:
+                        raise AppFailed("prepare fails", bad["cmd"])
+                rec = test_command_run(job, ctx, kind, k, timeout_s, P["logs"])
+            finally:
+                cleanup(job, P, ctx, f"{kind}-{k}")
             rec["started_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             rec["wall_s"] = rec["test_wall_s"]
             return save(P, kind, k, rec, ctx)

@@ -1,0 +1,103 @@
+{
+ "repo": "getyak/capir",
+ "sha": "204497596661b3caaf92a731b10339f229535b40",
+ "workflow": ".github/workflows/ci.yml",
+ "job": "web",
+ "job_name": "Web quality",
+ "matrix_entry": null,
+ "toolchain": {
+  "node": "declared 22 (actions/setup-node node-version: 22, ci.yml:259-262; package.json engines >=22.19.0), used v22.23.5 (/root/lm/toolchains/node-v22.23.5-linux-x64, same as /opt/node22/bin/node)",
+  "pnpm": "declared 11.18.0 (pnpm/action-setup version, ci.yml:254-257; package.json packageManager pnpm@11.18.0). The machine's pnpm is /opt/node22/bin/pnpm -> /opt/node-tools pnpm 10.28.0, which switches itself to 11.18.0 from packageManager (pnpm --version in the clone prints 11.18.0)",
+  "chrome": "the machine's /usr/bin/google-chrome (the password-protocol prepare step requires a Chrome binary, ci.yml:283-290)"
+ },
+ "services": [
+  {
+   "name": "get350-postgres",
+   "kind": "postgres",
+   "image": "postgres:18-alpine",
+   "env": {
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "lab-ci-only",
+    "POSTGRES_DB": "get350_next_protocol_ci"
+   },
+   "ports": [
+    "5432:5432"
+   ]
+  }
+ ],
+ "postgres_mode": "docker",
+ "pg_version": "postgres:18-alpine (service image)",
+ "pg_major": "18",
+ "env_names": [
+  "CI",
+  "NEXT_TELEMETRY_DISABLED",
+  "GITHUB_SHA"
+ ],
+ "secrets_emptied": [],
+ "install": [
+  "pnpm install --frozen-lockfile"
+ ],
+ "prepare": [
+  "pnpm lint",
+  "pnpm typecheck",
+  {
+   "run": "export DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/get350_next_protocol_ci GET350_NEXT_PROTOCOL=1 GET350_NEXT_PROTOCOL_ARTIFACT_DIR=\"$RUNNER_TEMP/get350-next-protocol-evidence\"\nif command -v google-chrome >/dev/null 2>&1; then GET350_CHROME_PATH=\"$(command -v google-chrome)\"; elif command -v google-chrome-stable >/dev/null 2>&1; then GET350_CHROME_PATH=\"$(command -v google-chrome-stable)\"; else echo 'A Chrome binary is required for the password protocol gate' >&2; exit 1; fi\nexport GET350_CHROME_PATH\ntest -x \"$GET350_CHROME_PATH\"\npnpm --filter @talent-signal/backend build\npnpm --filter @talent-signal/backend migrate\npnpm --filter @talent-signal/backend exec tsx src/evaluation/get350NextProtocol.ts",
+   "service_step": true,
+   "name": "Verify staged password recovery in real Next and Chromium (ci.yml:272-293)"
+  }
+ ],
+ "workflow_test_cmd": "step 'Test' (ci.yml:303-304): pnpm test = pnpm --filter @talent-signal/web test = vitest run (cwd apps/web, vitest 5.1.0, apps/web/vitest.config.ts); then step 'Verify native SDK tool context and authority over loopback' (ci.yml:306-310): pnpm --filter @talent-signal/agent exec vitest run src/claudeHarnessToolContext.offline.test.ts --maxWorkers=1 (cwd apps/agent, no config file)",
+ "pinned_test_cmd": "<src>/apps/web/node_modules/.bin/vitest run --no-file-parallelism --isolate --config vitest_config.mjs (LM_APP_CONFIG=apps/web/vitest.config.ts) --reporter=default --reporter=vitest_reporter.mjs; noiso: --no-isolate",
+ "commands": [
+  {
+   "step": "Test (ci.yml:303-304)",
+   "cwd": "apps/web",
+   "run": "vitest run",
+   "from": "pnpm test -> pnpm --filter @talent-signal/web test",
+   "app_config": "vitest.config.ts",
+   "test_args": [],
+   "postgres": false,
+   "timed": true
+  },
+  {
+   "step": "Verify native SDK tool context and authority over loopback (ci.yml:306-310)",
+   "cwd": "apps/agent",
+   "run": "vitest run src/claudeHarnessToolContext.offline.test.ts --maxWorkers=1",
+   "from": "pnpm --filter @talent-signal/agent exec vitest run ...",
+   "app_config": null,
+   "test_args": [
+    "src/claudeHarnessToolContext.offline.test.ts"
+   ],
+   "dropped_flags": [
+    "--maxWorkers=1"
+   ],
+   "env": {
+    "TALENT_SIGNAL_CLAUDE_OFFLINE_TEST": "true",
+    "TALENT_SIGNAL_CLAUDE_OFFLINE_ARTIFACT_DIR": "<RUNNER_TEMP>/claude-tool-context-evidence"
+   },
+   "postgres": false,
+   "timed": false,
+   "why_not_timed": "measure.py runs one vitest command per job from one workdir; subjobs (sub_view, measure.py:932-940) do not carry workdir/app_config, and _measure_multi (measure.py:982-1070) is a full reproduction per sub-job (fresh tree, cold install) followed by pytest-only extra runs (collect, importtime, ensure_xdist), with no Vitest noiso runs. Timing this second call needs a harness change (coordinator decision)."
+  }
+ ],
+ "dropped_flags": [],
+ "g_scope": "not_sharded",
+ "runner": "vitest",
+ "workdir": "apps/web",
+ "app_config": "vitest.config.ts",
+ "test_args": [],
+ "node_bin": "/root/lm/toolchains/node-v22.23.5-linux-x64/bin",
+ "needs_docker": true,
+ "env": {
+  "CI": "true",
+  "NEXT_TELEMETRY_DISABLED": "1",
+  "GITHUB_SHA": "204497596661b3caaf92a731b10339f229535b40"
+ },
+ "env_paths": {},
+ "flags": [
+  "second vitest call of the job (ci.yml:310, the Target-20 evidence step, 1 file) not timed: the harness has no multi-command Vitest job (see commands[1].why_not_timed)",
+  "G unclear: TARGET20 G_s 1593 s with job null; that is above the web job's timeout-minutes 20 (ci.yml:231) and the backend job's 25 (ci.yml:405), so G is not one job's duration (likely the workflow run); G vs the web job cannot be compared as is",
+  "Postgres is used only by the prepare step (password protocol: backend build, migrate, Next + Chrome); no apps/web test reads DATABASE_URL or pg"
+ ],
+ "notes": "Measured job: 'web' (Web quality, ci.yml:226-358), the job holding the Target-20 step ci.yml:310 and the Postgres service ci.yml:232-246 (get350-postgres, postgres:18-alpine). The 'lab...' Postgres service is lab-postgres (ci.yml:406-420) of a different job, 'backend' (Backend quality, ci.yml:400-626), which has about 30 vitest calls in apps/backend (ci.yml:458-587, most with --maxWorkers=1 / --no-file-parallelism, many against Postgres) plus pnpm backend:ci (apps/backend/scripts/ci.sh), node --test and tsx evaluations; it is not described here. Web job: install = pnpm install --frozen-lockfile (ci.yml:264); prepare = Lint (ci.yml:267), Typecheck (ci.yml:270, builds contracts, agent, workspace-ui) and the password-protocol step (ci.yml:272-293; service step: backend build + migrate against Postgres, then a real Next server driven by Chrome); its step env is written inline and runner.temp is RUNNER_TEMP. The upload-artifact step is skipped. The test command is the Test step (pnpm test = vitest run in apps/web, 403 test files, environment node, no pool/isolate/fileParallelism/globalSetup/projects set in apps/web/vitest.config.ts, so Vitest defaults: forks, isolate true). Steps after the tests (Build, directory protocol) are ignored (spec: steps after the test command). The second call (ci.yml:310) is listed in commands but not timed by the current harness. Its test needs no real key: it starts loopback SSE mocks and sets synthetic credentials itself (apps/agent/src/testing/claudeToolContextSSEFixture.mjs:241,259; claudeMemoryCoreFixture.mjs:82-86); the harness drops this session's ANTHROPIC_*/CLAUDE* variables, which suits it; without TALENT_SIGNAL_CLAUDE_OFFLINE_TEST=true its describe is skipped (claudeHarnessToolContext.offline.test.ts:22,41). The web job reads no secrets or vars (ci.yml:226-358). pnpm comes from /opt/node22/bin on the inherited PATH (pnpm 10.28.0 that switches itself to the declared 11.18.0)."
+}

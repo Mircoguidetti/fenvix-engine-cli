@@ -1,0 +1,93 @@
+{
+ "repo": "itambox-community/itambox-webapp",
+ "sha": "8cf7af738f1aaea78f086a701a0375305128578a",
+ "workflow": ".github/workflows/ci.yml",
+ "job": "test",
+ "matrix_entry": {"python-version": "3.12"},
+ "toolchain": {
+  "python": "declared 3.12 (matrix python-version, actions/setup-python; .python-version 3.12; requires-python >=3.12,<3.13), used Python 3.12.3 (/usr/bin/python3.12, same minor)",
+  "uv": "declared setup-uv version 0.13.8 and pyproject [tool.uv] required-version ==0.13.8: uv 0.13.8 from /root/lm/toolchains/uv-0.13.8/uv-x86_64-unknown-linux-gnu (path_prepend; NOT PRESENT YET, to be fetched like uv-0.13.12 for SpeleoDB); the container's uv 0.11.32 is refused by the project",
+  "system_packages": "the workflow apt-installs gcc libmagic1 libldap2-dev libsasl2-dev libssl-dev xmlsec1; present here: gcc, libssl-dev, libmagic.so.1, libldap.so.2, libsasl2.so.2; MISSING: libldap2-dev and libsasl2-dev headers (/usr/include/ldap.h, sasl/sasl.h; python-ldap 3.4.7 is sdist-only in uv.lock, so uv sync builds it) and the xmlsec1 binary"
+ },
+ "services": [
+  {
+   "name": "postgres",
+   "kind": "postgres",
+   "image": "postgres:18@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336",
+   "env": {
+    "POSTGRES_DB": "itambox_ci",
+    "POSTGRES_USER": "itambox_ci",
+    "POSTGRES_PASSWORD": "itambox_ci"
+   },
+   "ports": ["5432:5432"]
+  }
+ ],
+ "postgres_mode": "docker",
+ "pg_version": "postgres:18@sha256:74935e72... (service image, ci.yml#L32)",
+ "env_names": ["ITAMBOX_ENV", "ITAMBOX_DB_NAME", "ITAMBOX_DB_USER", "ITAMBOX_DB_PASSWORD", "ITAMBOX_DB_HOST", "ITAMBOX_DB_PORT", "ITAMBOX_DB_SSLMODE", "COVERAGE_FILE", "UV_PROJECT_ENVIRONMENT"],
+ "secrets_emptied": [],
+ "install": [
+  "uv lock --check",
+  "uv sync --locked --group dev"
+ ],
+ "prepare": [
+  "python -m unittest discover --start-directory scripts/tests --top-level-directory . --pattern 'test_*.py'",
+  "python scripts/migration_audit.py --check",
+  "uv run --locked --no-sync python -c \"import ldap, magic; print(ldap.__version__); print(magic.from_buffer(b'ITAMbox'))\"",
+  "uv run --locked --no-sync python scripts/check_typing_policy.py",
+  "PYTHONPATH= PYTHONHASHSEED=0 uv run --locked --no-sync python scripts/check_openapi_schema.py --schema-output artifacts/openapi/schema.generated.yaml --diagnostics-output artifacts/openapi/diagnostics.generated.json",
+  {"run": "uv run --locked --no-sync python manage.py makemigrations --check --dry-run", "cwd": "itambox", "service_step": true},
+  {"run": "uv run --locked --no-sync python manage.py migrate --noinput", "cwd": "itambox", "service_step": true},
+  {"run": "uv run --locked --no-sync python manage.py migration_baseline_preflight --format=json", "cwd": "itambox", "service_step": true},
+  {"run": "uv run --locked --no-sync python manage.py check", "cwd": "itambox", "service_step": true},
+  {"run": "mkdir -p ../artifacts && uv run --locked --no-sync pytest --collect-only -q -o addopts=\"--tb=short -p no:warnings\" 2>/dev/null | awk -F'::' 'NF >= 2 { sub(/\\.py$/, \"\", $1); gsub(/\\//, \".\", $1); if (NF == 2) { line = $1 \"::\" $2 } else { line = $1 \".\" $2; for (i = 3; i <= NF; i++) line = line \"::\" $i } print line }' > ../artifacts/node-ids.txt && wc -l ../artifacts/node-ids.txt", "cwd": "itambox"}
+ ],
+ "dropped_prepare": [
+  "xmlsec1 --version (second line of 'Verify native runtime bindings'): the xmlsec1 binary is not installed here; the tests patch saml2.sigver.get_xmlsec_binary (itambox/core/tests/test_login_page.py:544, test_multi_tenant_auth.py:63). Put it back if the machine gets xmlsec1."
+ ],
+ "workflow_test_cmd": "two lanes in the same job, one after the other (cwd itambox): [parallel] COVERAGE_FILE=../artifacts/.coverage.parallel uv run --locked --no-sync pytest -o addopts=\"--tb=short -p no:warnings\" --create-db -n auto --dist=loadscope -m 'not serial_only' --cov=. --cov-fail-under=0 --cov-config=../pyproject.toml --cov-report=term-missing:skip-covered --cov-report=json:../artifacts/coverage-parallel.json --junitxml=../artifacts/junit-parallel.xml --durations=25 ; [serial-only] COVERAGE_FILE=../artifacts/.coverage.serial uv run --locked --no-sync pytest <same> -m serial_only (no -n) --cov-report=json:../artifacts/coverage-serial-only.json --junitxml=../artifacts/junit-serial-only.xml",
+ "pinned_test_cmd": "cwd itambox: <venv>/bin/python -m pytest -o 'addopts=--tb=short -p no:warnings' --create-db --cov=. --cov-fail-under=0 --cov-config=../pyproject.toml --cov-report=term-missing:skip-covered --cov-report=json:../artifacts/coverage-parallel.json --junitxml=../artifacts/junit-parallel.xml --durations=25 -n 0 -p light_measure_plugin --durations=0 (both lanes in one serial invocation, no -m; par: -n 4, see flags)",
+ "dropped_flags": ["-n", "auto", "--dist=loadscope", "-m", "not serial_only", "-m", "serial_only"],
+ "g_scope": "not_sharded",
+ "runner": "pytest",
+ "workdir": "itambox",
+ "python_minor": "3.12",
+ "python_bin": "/usr/bin/python3.12",
+ "xdist_installed": true,
+ "needs_docker": true,
+ "env": {
+  "ITAMBOX_ENV": "dev",
+  "ITAMBOX_DB_NAME": "itambox_ci",
+  "ITAMBOX_DB_USER": "itambox_ci",
+  "ITAMBOX_DB_PASSWORD": "itambox_ci",
+  "ITAMBOX_DB_HOST": "localhost",
+  "ITAMBOX_DB_PORT": "5432",
+  "ITAMBOX_DB_SSLMODE": "disable",
+  "COVERAGE_FILE": "../artifacts/.coverage.parallel",
+  "GITHUB_SHA": "8cf7af738f1aaea78f086a701a0375305128578a",
+  "CI": "true"
+ },
+ "env_paths": {"UV_PROJECT_ENVIRONMENT": "venv"},
+ "path_prepend": ["/root/lm/toolchains/uv-0.13.8/uv-x86_64-unknown-linux-gnu"],
+ "subjobs": [
+  {
+   "name": "test",
+   "test_args": [
+    "-o", "addopts=--tb=short -p no:warnings",
+    "--create-db",
+    "--cov=.", "--cov-fail-under=0",
+    "--cov-config=../pyproject.toml",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-report=json:../artifacts/coverage-parallel.json",
+    "--junitxml=../artifacts/junit-parallel.xml",
+    "--durations=25"
+   ]
+  }
+ ],
+ "flags": [
+  "par/trunc runs (-n 4 over the whole suite without -m 'not serial_only') are refused by the app: itambox/conftest.py _validate_xdist_marker_selection raises UsageError \"xdist runs require an explicit -m 'not serial_only' selection\"; pyproject says plain -n auto over the whole suite is banned. Expect par to fail at start-up unless the coordinator sets xdist_incompatible or decides otherwise.",
+  "uv 0.13.8 must be placed at /root/lm/toolchains/uv-0.13.8 before the first run (project required-version ==0.13.8).",
+  "libldap2-dev and libsasl2-dev must be installed on the machine before the first run (python-ldap sdist build in uv sync); xmlsec1 optional (its check is dropped)."
+ ],
+ "notes": "G = the single 'test' job: matrix python-version has one entry ['3.12'] (ci.yml:26-28), so not sharded; migration-qualification is disabled on push (its relevance step emits enabled=false outside pull_request/workflow_dispatch) and the Target-20 G comes from push runs; coverage-gates, lint, docs, frontend etc. run no pytest. The awk pipeline is only the completeness manifest: pytest --collect-only of the whole suite turned into dotted node IDs in ../artifacts/node-ids.txt; it runs before both lanes and is kept as the last prepare step (no DB needed for collection). The test command in CI is two pytest invocations in the same job sharing one install: the parallel lane (-n auto --dist=loadscope -m 'not serial_only', ~3480 tests) and the serial-only lane (-m serial_only, ~23 tests); check_test_report.py certifies that their union equals the collect-only set. Pinned here as ONE serial invocation without -m (that union), with the parallel lane's coverage/junit arguments, -n auto and --dist dropped (the harness adds -n 0, xdist is in the dev group: pytest 9.1.1, pytest-xdist 3.8.0, pytest-django 4.13.0 locked). Modelled as one sub-job so that collect/importtime runs skip the four Postgres prepare steps (service_step is only honoured on the sub-job path, measure.py:1008); every serial run is still one full reproduction (fresh tree and venv, cold uv sync, Postgres 18 service, prepare, test). Steps after the test command (coverage combine, upload, check_xdist_matrix.py, check_test_report.py) are ignored. All prepare steps run from the repo root except the manage.py and collect steps (cwd itambox). The bare-interpreter gate steps (unittest discover, migration_audit.py) run before install in CI; here they run first in prepare with the venv python on PATH. The apt step is a machine prerequisite (as ffmpeg for SpeleoDB), not timed. No secrets: the job uses only literal env values; SECRET_KEY etc. default (ITAMBOX_ENV=dev). Coverage is kept as in CI (pyproject notes it roughly triples run time)."
+}
