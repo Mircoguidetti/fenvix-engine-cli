@@ -1,5 +1,5 @@
 {
- "source": "coordinator messages (Target 20), appended per batch in arrival order; batch 1 received 2026-12-01T07:22Z; batch 2 from claude/target-20 candidates.csv (94d660de, 13 'qualifies' rows; coordinator session_01YAF6DiEyMoiM4CjqkxfBAd, 2026-12-03); 2 more 'qualifies' rows (fibtecltd/pyvar, gaiadabali/yourtal) from candidates.csv @ 50ffd65c, re-pulled 2026-12-03 ~21:20Z",
+ "source": "coordinator messages (Target 20), appended per batch in arrival order; batch 1 received 2026-12-01T07:22Z; batch 2 from claude/target-20 candidates.csv (94d660de, 13 'qualifies' rows; coordinator session_01YAF6DiEyMoiM4CjqkxfBAd, 2026-12-03); 2 more 'qualifies' rows (fibtecltd/pyvar, gaiadabali/yourtal) from candidates.csv @ 50ffd65c, re-pulled 2026-12-03 ~21:20Z; 1 more 'qualifies' row (OneUptime/oneuptime) from candidates.csv @ 9a151fb8, re-pulled 2026-12-03 ~23:00Z",
  "apps": [
   {
    "app": "Mircoguidetti__fenvix-app",
@@ -416,6 +416,31 @@
    "language": "TypeScript / vitest",
    "event": "push",
    "ci_parallel": "no: vitest config https://raw.githubusercontent.com/gaiadabali/yourtal/f84c006902c7d1160a4f9d890977c006c7636c0b/apps/api/vitest.config.ts#L160",
+   "missing_fields": [
+    "runner vCPU",
+    "S_E",
+    "per-step times"
+   ]
+  },
+  {
+   "app": "OneUptime__oneuptime",
+   "repo": "OneUptime/oneuptime",
+   "sha": "c960478dade62530b906f47951392ad347c239f0",
+   "workflow": ".github/workflows/postgres-schema-drift.yaml",
+   "job": null,
+   "runner": "jest",
+   "G_s": 8973.0,
+   "n": 5,
+   "source": "Target 20 candidates.csv @ claude/target-20 9a151fb8: https://api.github.com/repos/OneUptime/oneuptime/actions/runs/46580183776/jobs https://api.github.com/repos/OneUptime/oneuptime/actions/runs/46560245670/jobs https://api.github.com/repos/OneUptime/oneuptime/actions/runs/46540615527/jobs https://api.github.com/repos/OneUptime/oneuptime/actions/runs/46520288085/jobs https://api.github.com/repos/OneUptime/oneuptime/actions/runs/46495882198/jobs",
+   "runner_label": "ubuntu-latest",
+   "vcpu": null,
+   "S_E": null,
+   "steps": null,
+   "batch": 2,
+   "category": "K3",
+   "language": "TypeScript / jest",
+   "event": "pull_request",
+   "ci_parallel": "no: sharding (shard), serial per shard: --runInBand / no file parallelism https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/postgres-schema-drift.yaml#L252 - W2-8: shards each run one serial process",
    "missing_fields": [
     "runner vCPU",
     "S_E",
