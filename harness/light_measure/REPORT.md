@@ -1,4 +1,4 @@
-DONE: 5 measured, 2 failed of 15 apps
+DONE: 6 measured, 2 failed of 15 apps
 
 # light-measure report
 
@@ -128,6 +128,23 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 119.487 ESTIMATED [4 x (I + P + Rep)]
 - **flags:** machine change: the workflow's own pgvector prepare step runs apt-get install postgresql-16-pgvector on this machine (kept as written, as on GitHub); after serial-1 it finds the package installed, so prepare on serial-2/3 is shorter than on GitHub; runs as root: initdb refuses root, so regional-bootstrap, pooler-auth, pooler-logins and tenancy-migration (about 91 of about 3640 tests) are expected to fail in beforeAll; database-tools-connect-over-tls skips as root (3 tests); network: npm ci postinstall (prisma generate) downloads Prisma engines from binaries.prisma.sh; docker pull postgrest/postgrest:v14.15@sha256:2f8e7b65...; apt-get update to Ubuntu mirrors; none checked here; harness change to the PostgREST prepare step: `docker pull -q "$image"` runs only when the image (pinned by digest) is not in the local Docker cache; serial-1 pulled it, serial-2's re-pull got Docker Hub '429 Too Many Requests' twice (anonymous rate limit). Same rule as service images: pulled once per boot; missing in table: runner vCPU, S_E, per-step times
 
+### rekey-dev__rekey
+
+- **app:** `rekey-dev/rekey@7e6f856148c5`
+- **runner and version:** vitest 2.1.9
+- **files and tests (serial median run):** files 444; tests 4008: passed 4003 / failed 2 / skipped 3 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit c6ff65de3bc6, engine not used)
+- **GitHub duration:** 1665.00 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/rekey-dev/rekey/actions/runs/42878086749/jobs https://api.github.com/repos/rekey-dev/rekey/actions/runs/40577462964/jobs https://api.github.com/repos/rekey-dev/rekey/actions/runs/40107986363/jobs https://api.github.com/repos/rekey-dev/rekey/actions/runs/40026671856/jobs https://api.github.com/repos/rekey-dev/rekey/actions/runs/39670797227/jobs); runner ubuntu-latest (UNKNOWN vCPU)
+- **G used:** 1665.00 s (summed); cold install I added on our side
+- **phases (median of 3, s, cold install):** 1 install 12.82 | 2 prepare 18.43 | 3 runner start-up 90.49 | 4 per-file setup 229.05 | 5 test bodies 1612.32 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit c6ff65de3bc6, engine not used)
+- **phase 3 sub-columns (s):** start-up 1.27 | in-runner DB setup 2.73 | session fixtures - | rest 86.37
+- **isolation (phase 4 minus first file's, information):** 228.42
+- **prepare per step (s, median):** `pnpm exec prisma generate --schema prisma/schema.prisma` 2.32; `pnpm exec turbo run build --filter="./packages/*"` 9.89; `PGPASSWORD=rekey psql -h localhost -U rekey -d rekey -c "CREATE DATABASE rekey_t` ... 0.20; `PGPASSWORD=rekey psql -h localhost -U rekey -d rekey -c "ALTER SYSTEM SET fsync ` ... 0.05; `pnpm run test:prepare` 5.83
+- **s3 (Vitest):** UNKNOWN (noiso killed at 2x the isolated median); isolated median 1931.93 s, no-isolate median 3863.92 s
+- **R0 / R3 (ESTIMATED, the gate values):** R0 1.581 ESTIMATED [S_E=1.89 (P2 median, Node only, old non-Postgres repos); ratio leans low (pessimistic): our cold install included]; R3 UNKNOWN (s3 UNKNOWN); S_E 1.89 (P2 median, Node only, old non-Postgres repos)
+- **R3_lanes (ESTIMATED, information only, never read by L4):** UNKNOWN (s3 UNKNOWN)
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 130.878 ESTIMATED [4 x (I + P + Rep)]
+- **flags:** G scope unconfirmed: api-test runs as 4 matrix shards (each one serial singleFork) and G is taken as their sum; asked the coordinator; missing in table: runner vCPU, S_E, per-step times
+
 ### Viindoo__odoo-semantic-server
 
 - **app:** `Viindoo/odoo-semantic-server@ec1ec2e9b413`
@@ -174,6 +191,14 @@ counts: MEASURED 3, ESTIMATED 0, UNKNOWN 0, failed 2
 | backenly__backenly | 0.000 ESTIMATED [lower 0.000 / wall 1680.213] | 1.881 ESTIMATED [S_E=1.89 (P2 median, Node only, old non-Postgres repos); ratio leans low (pessimistic): our cold install included] | 1.881 ESTIMATED [S_E=1.89 (P2 median, Node only, old non-Postgres repos); ratio leans low (pessimistic): our cold install included] | - |
 
 counts: MEASURED 0, ESTIMATED 1, UNKNOWN 0, failed 0
+
+**vitest**
+
+| app | s3 | R0 | R3 | notes |
+|---|---|---|---|---|
+| rekey-dev__rekey | UNKNOWN (noiso killed at 2x the isolated median) | 1.581 ESTIMATED [S_E=1.89 (P2 median, Node only, old non-Postgres repos); ratio leans low (pessimistic): our cold install included] | UNKNOWN (s3 UNKNOWN) | - |
+
+counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 0
 
 <!-- table:end -->
 
@@ -286,3 +311,10 @@ counts: MEASURED 0, ESTIMATED 1, UNKNOWN 0, failed 0
   harness runs as root, which reads any file). The par runs (`-n 4`) fail 245+17, 274+19 and 266+24 (failed+error) of
   2988 tests: the median par run fails 290 of the 2974-test reference set, 9.75%, just under the 10% rule, so W is used.
   All 4 workers share the one Neo4j and Postgres of the compose file; the cause of the par failures was not investigated.
+- rekey-dev/rekey (batch 2): the 3 no-isolate runs were killed at 2x the isolated median (3863.9 s): without isolation
+  the app's hooks time out (30 s per hook, about 60 s per file with every test skipped; noiso-1.log). s3 and R3 are
+  UNKNOWN for that reason. The harness records 4008 tests per serial run, Vitest's own summary says 4011 (4006
+  passed): tests are keyed by file + full name, so 3 passing tests that share a name with another test in the same
+  file are most likely counted once; not checked test by test. The Vitest isolation detector's first run (serial-1 of
+  the failed start) hit the Vite lookup bug; it was re-run by hand after the fix (result in job.json `vitest_detect`).
+  The 2 failing tests resolve public host names (ssrf-guard, webhook-https-only); this sandbox has no public DNS.
