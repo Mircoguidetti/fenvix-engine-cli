@@ -22,6 +22,17 @@ mkdir -p $P/side/st $P/side/other $P/b; ln -f $P/a/hlA $P/b/hlB; ln -s ../real $
 TD=false; [ -n "$TDN$TDL$TDNDB" ] && TD=true; RP=false; [ -n "$TDM" ] && RP=true
 printf '{"order": "%s", "lanes": {"1": "%s", "2": "%s"}, "serial": "3", "db_ports": [%s], "config": {"custom_reporter": %s, "teardown": %s}}\n' "$ORDER" "$L1" "$L2" "$DBSIM" $RP $TD > /lanes/plan.json
 python3 -m http.server 18555 --bind 127.0.0.1 >/dev/null 2>&1 & HS=$!; sleep 1
+# step 1 item 7 (database session): the job's Postgres service on 127.0.0.1:$DBSIM (postgres:16-alpine, setup step: the
+# table rows), then the real services hook (hookd.py) on the host, which copies it (job_start) before any lane exists
+if [ -n "$DBSIM" ]; then
+  docker rm -f fxr9pg >/dev/null 2>&1
+  docker run -d --name fxr9pg -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=appdb -p 127.0.0.1:$DBSIM:5432 postgres:16-alpine >/dev/null
+  for i in $(seq 1 150); do psql postgresql://postgres:postgres@127.0.0.1:$DBSIM/appdb -qAtXc 'select 1' >/dev/null 2>&1 && break; sleep 0.2; done
+  psql postgresql://postgres:postgres@127.0.0.1:$DBSIM/appdb -qc 'create table rows (v text)'
+  rm -f /lanes/hookd.sock; python3 $H/hookd.py /lanes/hookd.sock fxr9pg $DBSIM > /lanes/hookd.log 2>&1 & HD=$!
+  for i in $(seq 1 300); do [ -S /lanes/hookd.sock ] && break; sleep 0.1; done; head -1 /lanes/hookd.log
+fi
+echo '[]' > /lanes/reporters.json
 ss -ltnH | awk '{print $4}' | sed 's/.*://' | sort -un > /lanes/jobstart-ports.txt
 T0=$(date +%s%N); i=0; mkdir -p /lanes/idx
 for M in $(findmnt -rn -o TARGET,FSTYPE | awk '$2 ~ /^(ext[234]|xfs|btrfs|tmpfs|squashfs|vfat|overlay)$/ {print $1}') /dev/shm; do
@@ -38,6 +49,7 @@ BP=$!; while ! grep -q . /lanes/trace.out 2>/dev/null; do sleep 0.5; for n in 1 
 touch /lanes/1/go /lanes/2/go; while pgrep -f "run_lane.sh [12] " >/dev/null; do sleep 0.5; done; sleep 1; kill -INT $BP; for i in $(seq 1 20); do kill -0 $BP 2>/dev/null || break; sleep 0.5; done; kill -9 $BP 2>/dev/null
 unshare -m -p -f --propagation private sh -c "mkdir -p /lanes/3; touch /lanes/3/go; WJ=1 sh $H/run_lane.sh 3 $ORDER" > /lanes/l3.log 2>&1
 kill $HS; wait $HS 2>/dev/null
+[ -n "$DBSIM" ] && { python3 $H/hookc.py /lanes/hookd.sock quit >/dev/null; wait $HD 2>/dev/null; docker rm -f fxr9pg >/dev/null; }
 # R11-2: the run-level phase once, over every file's result from both lanes (the merge-reports stand-in), with the job's config
 rm -rf /lanes/merge; mkdir -p /lanes/merge; for f in $ORDER; do for n in 1 2; do [ -f /lanes/$n/$f ] && cp /lanes/$n/$f /lanes/merge/$f; done; done
 FENVIX_MERGE=/lanes/merge node $H/fx/main.js > /lanes/merge-out 2>&1; echo $? > /lanes/merge-exit
