@@ -1,0 +1,26 @@
+inside: uid 0, uid_map:  0 30033 1; 1 165536 65536;
+pid in its pid namespace: 1
+PASS overlay mount (a data mount's overlay)
+PASS write through the overlay lands in upper
+PASS tmpfs mount
+PASS bind mount (/run/fenvix control dir)
+PASS proc mount for the lane's pid namespace
+PASS recursive bind of / for the lane root (rbind)
+PASS chown to the image's uid 70 (Postgres data)
+PASS chroot into the lane root
+PASS setpriv to the runner uid 1001
+PASS mkfifo hold/ack FIFOs
+PASS loopback up in the lane netns
+PASS M3b: ifb link with a host name, index and MAC
+PASS M3b: address noprefixroute on it
+PASS M3b: link up
+FAIL the store: ext4 loop file mounted at the store: mount: /var/tmp/userns-probe/w/store: failed to setup loop device for /var/tmp/userns-probe/w/store.img. 
+PASS store alternative: tmpfs
+PASS snapshot of the store (cp -a keeps owners)
+PASS kill -9 -1 inside the lane's pid namespace (verification lane end)
+FAIL sensor: tracefs readable: ls: cannot access '/sys/kernel/tracing/events/syscalls': Permission denied 
+FAIL sensor: bpftrace loads the probes: ERROR: Unknown error -1: couldn't set RLIMIT_MEMLOCK for bpftrace. If your program is not loading, you can try "ulimit -l 8192" to fix the problem stdin:1:1-37: ERROR: tracepoint not found: syscalls:sys_enter_openat tracepoint:syscalls:sys_
+FAIL sensor: a raw bpf(2) program load (BPF_PROG_LOAD, kprobe): bpf(BPF_PROG_LOAD): Operation not permitted 
+FAIL sensor: perf_event_open on a tracepoint (attach point): Traceback (most recent call last):   File "<string>", line 4, in <module>     tid = int(open('/sys/kernel/tracing/events/syscalls/sys_enter_openat/id').read())               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Pe
+PASS io_uring_disabled=2 still in force (host sysctl, read only)
+PASS ss -tuanp in the lane netns
