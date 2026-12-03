@@ -37,5 +37,7 @@
   "args": "run --config ./e2e/vitest.config.ts --reporter=default --reporter=junit --outputFile.junit={report}",
   "one_file": "{serial} {file}",
   "why": "'Run E2E tests' = pnpm test:e2e = scripts/run-e2e-with-verdaccio.mjs: start Verdaccio, pnpm build, vitest run --config ./e2e/vitest.config.ts (pool forks, singleFork: serial as written). Verdaccio is not started, as the M0 spec (package.json test:e2e:no-verdaccio; all 107 e2e tests pass without it)."
- }
+ },
+ "test_user": "runner",
+ "test_user_why": "GitHub runs the job as user runner, not root (backenly: initdb refuses root)"
 }

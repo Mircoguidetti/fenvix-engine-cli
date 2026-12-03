@@ -245,3 +245,25 @@ def test_github_median_sum_of_shards_and_failed_runs_skipped():
 def test_github_unknown_when_api_refuses():
     g = github.declared({"repo": "o/r", "workflow": "w.yml", "github": {"name_regex": "x"}}, FakeClient([], {}, 403))
     assert g["median_s"] is None and g["label"] == "UNKNOWN" and "403" in g["reason"]
+
+
+def test_test_user(tmp_path):
+    import job
+    log = open(tmp_path / "log", "w")
+    env = {"HOME": "/root"}
+    assert job.hand_to_test_user({}, str(tmp_path / "r"), env, log) is None and env == {"HOME": "/root"}
+    if os.geteuid() != 0:
+        pytest.skip("handing a directory to another user needs root")
+    import pwd
+    try:
+        uid = pwd.getpwnam("runner").pw_uid
+    except KeyError:
+        pytest.skip("no user runner")
+    run = tmp_path / "runs" / "engine-1"
+    (run / "src").mkdir(parents=True)
+    assert job.hand_to_test_user({"test_user": "runner"}, str(run), env, log) == "runner"
+    assert env["HOME"] == str(run / "home")
+    assert {os.stat(p).st_uid for p in (run, run / "src", run / "home", run.parent)} == {uid}
+    code, _ = job.sh(f'test "$(id -un)" = runner && test "$HOME" = {run / "home"}', str(run), {**os.environ, **env},
+                     log, user="runner")
+    assert code == 0

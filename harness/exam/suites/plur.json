@@ -111,5 +111,7 @@
   "args": "run --no-file-parallelism --reporter=default --reporter=junit --outputFile.junit={report}",
   "one_file": "{serial} {file}",
   "why": "pnpm test (ci.yml#L201) = vitest run at the root (projects), made serial with --no-file-parallelism; a venv at <run>/venv stands for the runner's own python3 (pip install of rdflib/prov)"
- }
+ },
+ "test_user": "runner",
+ "test_user_why": "GitHub runs the job as user runner, not root (backenly: initdb refuses root)"
 }

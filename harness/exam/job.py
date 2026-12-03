@@ -35,14 +35,17 @@ def machine() -> dict:
     return {"cpus": os.cpu_count(), "cpu_model": model, "memory": mem, "kernel": platform.release(), "boot_id": boot}
 
 
-def sh(cmd: str, cwd: str, env: dict, log, timeout: float | None = None) -> tuple[int, float]:
-    """Run ``cmd`` with bash -e -o pipefail (as a GitHub run step), output appended to the log file object."""
-    log.write(f"\n$ ({cwd}) {cmd}\n")
+def sh(cmd: str, cwd: str, env: dict, log, timeout: float | None = None, user: str | None = None) -> tuple[int, float]:
+    """Run ``cmd`` with bash -e -o pipefail (as a GitHub run step), output appended to the log file object. With
+    ``user``, as that user (``runuser -m``: the job's environment is kept)."""
+    log.write(f"\n$ ({cwd}){' [as ' + user + ']' if user else ''} {cmd}\n")
     log.flush()
+    argv = ["bash", "-eo", "pipefail", "-c", cmd]
+    if user:
+        argv = ["runuser", "-m", "-u", user, "--", *argv]
     t0 = time.monotonic()
     try:
-        p = subprocess.run(["bash", "-eo", "pipefail", "-c", cmd], cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT,
-                           timeout=timeout)
+        p = subprocess.run(argv, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=timeout)
         code = p.returncode
     except subprocess.TimeoutExpired:
         code = 124
@@ -196,6 +199,23 @@ def _step(s) -> dict:
 # ---------------------------------------------------------------- the run
 
 
+def hand_to_test_user(spec: dict, run_dir: str, env: dict, log) -> str | None:
+    """``test_user`` in a spec: GitHub's runner runs jobs as a user that is not root (``runner``); some suites refuse
+    root (initdb). The test step then runs as that user: the run directory (checkout, caches, engine output) and the
+    directory of the report become its own, and HOME is a directory of the run. Not timed (outside every phase)."""
+    user = spec.get("test_user")
+    if not user:
+        return None
+    home = os.path.join(run_dir, "home")
+    os.makedirs(home, exist_ok=True)
+    env["HOME"] = home
+    t0 = time.monotonic()
+    subprocess.run(["chown", "-R", f"{user}:{user}", run_dir], check=True)
+    shutil.chown(os.path.dirname(run_dir.rstrip("/")), user, user)
+    log.write(f"\n[exam] run directory handed to {user} for the test step ({time.monotonic() - t0:.1f} s, not timed)\n")
+    return user
+
+
 def run_job(spec: dict, run_dir: str, test_cmd: str, *, keep_checkout: bool = False, timeout: float = 5400) -> dict:
     """Clean checkout, services, install, prepare, test. ``test_cmd`` is final (placeholders already filled), run in
     the suite's workdir. Returns phases (s, MEASURED wall), exit codes and paths."""
@@ -243,7 +263,8 @@ def run_job(spec: dict, run_dir: str, test_cmd: str, *, keep_checkout: bool = Fa
                 rec["failed_at"] = f"{phase}: {s['run'][:200]}"
                 return _end(rec, log, spec)
         rec["phases"][phase] = total
-    code, dt = sh(test_cmd, os.path.join(checkout, spec.get("workdir", "")), env, log, timeout)
+    user = hand_to_test_user(spec, run_dir, env, log)
+    code, dt = sh(test_cmd, os.path.join(checkout, spec.get("workdir", "")), env, log, timeout, user)
     rec["phases"]["test"] = dt
     rec["test_exit"] = code
     return _end(rec, log, spec, keep_checkout)
@@ -277,7 +298,9 @@ def rerun_file(spec: dict, checkout: str, run_dir: str, test_cmd: str, env_dir: 
                     rec["failed_at"] = "db_prepare"
                     break
         if not rec["failed_at"]:
-            rec["test_exit"], rec["test_s"] = sh(test_cmd, os.path.join(checkout, spec.get("workdir", "")), env, log)
+            user = hand_to_test_user(spec, run_dir, env, log)
+            rec["test_exit"], rec["test_s"] = sh(test_cmd, os.path.join(checkout, spec.get("workdir", "")), env, log,
+                                                 user=user)
     log.close()
     stop_services(spec)
     return rec

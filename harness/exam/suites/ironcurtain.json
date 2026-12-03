@@ -34,5 +34,7 @@
   "args": "run --no-file-parallelism --reporter=default --reporter=junit --outputFile.junit={report}",
   "one_file": "{serial} {file}",
   "why": "npm test = scripts/test.sh: the root vitest run (made serial with --no-file-parallelism; its retry on a teardown flake is not reproduced), then the web-ui workspace suite, which is not reproduced (parallel_measure measured the root run only)"
- }
+ },
+ "test_user": "runner",
+ "test_user_why": "GitHub runs the job as user runner, not root (backenly: initdb refuses root)"
 }

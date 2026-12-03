@@ -38,5 +38,7 @@
   "args": "run --coverage --maxWorkers=1 --fileParallelism=false --reporter=default --reporter=junit --outputFile.junit={report}",
   "one_file": "{serial} {file}",
   "why": "'Run tests' = npm test in app/ = a Node >= 24 check, then vitest run --coverage --maxWorkers=1 --fileParallelism=false (app/package.json:17; app/vitest.config.ts fileParallelism false): serial as written. The Node check is not repeated (the toolchain is Node 24)."
- }
+ },
+ "test_user": "runner",
+ "test_user_why": "GitHub runs the job as user runner, not root (backenly: initdb refuses root)"
 }

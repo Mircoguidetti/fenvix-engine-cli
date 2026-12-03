@@ -54,5 +54,7 @@
   "args": "run --no-file-parallelism --reporter=default --reporter=junit --outputFile.junit={report}",
   "one_file": "{serial} {file}",
   "why": "the Test step (ci.yml:303-304: pnpm test = vitest run in apps/web, Vitest defaults: forks, isolate, files in parallel) made serial with --no-file-parallelism (the exam's serial reference); the second vitest call (ci.yml:306-310, 1 file in apps/agent) is not reproduced"
- }
+ },
+ "test_user": "runner",
+ "test_user_why": "GitHub runs the job as user runner, not root (backenly: initdb refuses root)"
 }

@@ -38,5 +38,7 @@
   "args": "run --coverage --maxWorkers=1 --reporter=default --reporter=junit --outputFile.junit={report}",
   "one_file": "{serial} {file}",
   "why": "'Run tests with coverage' = npm run coverage = npm run build && vitest run --coverage --maxWorkers=1 (the build is the prepare's last step); vitest.config.ts: pool forks, fileParallelism false: serial as written"
- }
+ },
+ "test_user": "runner",
+ "test_user_why": "GitHub runs the job as user runner, not root (backenly: initdb refuses root)"
 }
