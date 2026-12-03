@@ -215,6 +215,9 @@ for t, h, p in ev:
         if pid in after_setpriv: job.add(pid); after_setpriv.discard(pid)
         elif ' '.join(h[4:]).endswith('/setpriv'): after_setpriv.add(pid)
     if h[0] == 'F' and pid in job: job.add(int(h[4]))
+    # step-0 prototype fix (pid reuse; pid_max 32768 here, 16k forks per run): a pid forked by a process outside the
+    # job is not the job, even if a job process once had that number (a lane-server backend, ss, psql, snap.py)
+    elif h[0] == 'F': job.discard(int(h[4])); after_setpriv.discard(int(h[4]))
     if pid in job: jev.append((t, h, p))
 ev = jev
 JOBPIDS = set(job)
