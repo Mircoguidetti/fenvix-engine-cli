@@ -1,0 +1,25 @@
+analyze7: 111 files, PROVEN 0, UNPROVEN 111; analyze7 JOB triggers kept: 3
+  analyze7 trigger: module write: /tmp/NQ7K2p1Lx1nVwajLw7ReS, /tmp/NQ7K2p1Lx1nVwajLw7ReS/ssr, /tmp/dGqEoCK3Ilie8e-TaJ-6v
+  analyze7 trigger: prelude door: bind fam16 x; connect 8.8.4.4:53
+  analyze7 trigger: between files door: bind fam16 x
+FP-1: processes of the job tree born in a file window (per-file): 46; lane-persistent forks: 260
+FP-1: lookups by lane-persistent processes after their pre hold: 10511 distinct; network calls: 1720
+table writers: 111 files; files with a door: 59
+  FP-1 a: F0 (lane 2) wrote /tmp/NQ7K2p1Lx1nVwajLw7ReS; a lane-persistent process looked it up as /tmp/NQ7K2p1Lx1nVwajLw7ReS/ssr/df05afc2f1ed1dc578eb0086d1b01e285ad3b4f3
+  FP-1 b: a lane-persistent network call after the pre hold (connect unix /var/run/nscd/socket:0 (pid 12468, F0 window, lane 2); 1720 in all) while 111 files are table writers (F0)
+files red in their lane: 4
+unproven files: 111 of 111; with a network or AF_UNIX door (B4): 59
+  reason x3080: F* wrote pg:tables
+  reason x111: after a leaker
+  reason x55: F* wrote /tmp/NQ7K2p1Lx1nVwajLw7ReS
+  reason x55: F* wrote /tmp/NQ7K2p1Lx1nVwajLw7ReS/ssr
+  reason x55: F* wrote /tmp/NQ7K2p1Lx1nVwajLw7ReS/ssr/00e3e21ce861f2784702af8c29c983002847ef80
+  reason x55: F* wrote /tmp/NQ7K2p1Lx1nVwajLw7ReS/ssr/018efd3f35912332c562cbbe917091dce200b7b3
+  reason x55: F* wrote /tmp/NQ7K2p1Lx1nVwajLw7ReS/ssr/01d0b341efe1a52ac94ae6dd2616d804cbd92bdb
+  reason x55: F* wrote /tmp/NQ7K2p1Lx1nVwajLw7ReS/ssr/021b453956c6d7c169229494473227e84ab23e22
+  reason x55: F* wrote /tmp/NQ7K2p1Lx1nVwajLw7ReS/ssr/02d9b8f504d7e3fa775be1b605e0ebed9cc409b6
+  reason x55: F* wrote /tmp/NQ7K2p1Lx1nVwajLw7ReS/ssr/0361b0b74d7141a7368b82ebdd2cc4b56e2b3e85
+  reason x55: F* wrote /tmp/NQ7K2p1Lx1nVwajLw7ReS/ssr/03ceabd2e289ce75bd41515de27523691f84fc9b
+  reason x55: F* wrote /tmp/NQ7K2p1Lx1nVwajLw7ReS/ssr/04178befb6b5dd6f9636e3337c42af84b48a9130
+JOB -> WJ: module write: /tmp/NQ7K2p1Lx1nVwajLw7ReS, /tmp/NQ7K2p1Lx1nVwajLw7ReS/ssr, /tmp/dGqEoCK3Ilie8e-TaJ-6v | prelude door: bind fam16 x; connect 8.8.4.4:53 | between files door: bind fam16 x | FP-1 a: F0 (lane 2) wrote /tmp/NQ7K2p1Lx1nVwajLw7ReS; a lane-persistent process looked it up as /tmp/NQ7K2p1Lx1nVwajLw7ReS/ssr/df05afc2f1ed1dc578eb0086d1b01e285ad3b4f3 | FP-1 b: a lane-persistent network call after the pre hold (connect unix /var/run/nscd/socket:0 (pid 12468, F0 window, lane 2); 1720 in all) while 111 files are table writers (F0) | B4: 59 unproven files have a network door (F0: after a leaker (lane 1 prelude left 170 141 esbuild) | door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption))
+trigger counts: {"analyze7": 3, "prelude_teardown_red": 0, "FP-1a": 1, "FP-1b": 1, "FP-1c": 0, "FP-2": 0, "B4": 1}

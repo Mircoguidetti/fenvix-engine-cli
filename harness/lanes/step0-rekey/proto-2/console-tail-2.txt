@@ -1,0 +1,12 @@
+       |                                                                    ^
+    632|     await new Promise((r) => setTimeout(r, 400));
+    633|     expect('release' in (await gate.tryAcquire(fresh(), appId))).toBe(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ Test Files  4 failed | 52 passed (56)
+      Tests  14 failed | 504 passed | 5 skipped (523)
+   Start at  13:42:09
+   Duration  281.63s (transform 4.38s, setup 3.16s, collect 28.02s, tests 241.33s, environment 2ms, prepare 149ms)
+
+JSON report written to /run/fenvix/out/results.json

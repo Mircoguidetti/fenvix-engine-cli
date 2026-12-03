@@ -1,0 +1,30 @@
+    clientVersion: '6.10.1'
+  },
+  type: 'checkout.refused',
+  applicationId: 'app_org'
+}
+
+ ✓ test/billing-org-required.test.ts (1 test) 142ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/ssrf-guard.test.ts > assertSafeUrlResolved returns the addresses it approved > returns at least one address for a public host
+RekeyError: Refusing to fetch this URL: DNS resolution failed for "example.com".
+ ❯ blocked src/lib/ssrf-guard.ts:196:10
+    194| 
+    195| function blocked(reason: string): RekeyError {
+    196|   return new RekeyError({
+       |          ^
+    197|     statusCode: 400,
+    198|     code: 'SSRF_BLOCKED',
+ ❯ Module.assertSafeUrlResolved src/lib/ssrf-guard.ts:288:11
+ ❯ test/ssrf-guard.test.ts:134:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 110 passed (111)
+      Tests  1 failed | 1035 passed (1036)
+   Start at  13:11:37
+   Duration  339.57s (transform 4.61s, setup 4.90s, collect 39.81s, tests 290.67s, environment 0ms, prepare 51ms)
+
+JSON report written to /srv/s0/m1/serial-1/results.json

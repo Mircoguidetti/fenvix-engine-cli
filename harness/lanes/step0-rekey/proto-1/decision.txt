@@ -1,0 +1,25 @@
+analyze7: 111 files, PROVEN 0, UNPROVEN 111; analyze7 JOB triggers kept: 3
+  analyze7 trigger: module write: /tmp/HcV1Mov_N5REE7cFOf1SB, /tmp/HcV1Mov_N5REE7cFOf1SB/ssr, /tmp/aQTmhEHxs9uRfT2EIXZHf
+  analyze7 trigger: prelude door: bind fam16 x; connect 8.8.4.4:53
+  analyze7 trigger: between files door: bind fam16 x
+FP-1: processes of the job tree born in a file window (per-file): 46; lane-persistent forks: 260
+FP-1: lookups by lane-persistent processes after their pre hold: 10511 distinct; network calls: 1739
+table writers: 111 files; files with a door: 57
+  FP-1 a: F0 (lane 2) wrote /tmp/HcV1Mov_N5REE7cFOf1SB; a lane-persistent process looked it up as /tmp/HcV1Mov_N5REE7cFOf1SB/ssr/a08499b50ccccb98bd9751905c4d75ea6e881cf5
+  FP-1 b: a lane-persistent network call after the pre hold (connect unix /var/run/nscd/socket:0 (pid 8150, F1 window, lane 1); 1739 in all) while 111 files are table writers (F0)
+files red in their lane: 4
+unproven files: 111 of 111; with a network or AF_UNIX door (B4): 57
+  reason x3080: F* wrote pg:tables
+  reason x111: after a leaker
+  reason x55: F* wrote /tmp/HcV1Mov_N5REE7cFOf1SB
+  reason x55: F* wrote /tmp/HcV1Mov_N5REE7cFOf1SB/ssr
+  reason x55: F* wrote /tmp/HcV1Mov_N5REE7cFOf1SB/ssr/00e3e21ce861f2784702af8c29c983002847ef80
+  reason x55: F* wrote /tmp/HcV1Mov_N5REE7cFOf1SB/ssr/018efd3f35912332c562cbbe917091dce200b7b3
+  reason x55: F* wrote /tmp/HcV1Mov_N5REE7cFOf1SB/ssr/01d0b341efe1a52ac94ae6dd2616d804cbd92bdb
+  reason x55: F* wrote /tmp/HcV1Mov_N5REE7cFOf1SB/ssr/021b453956c6d7c169229494473227e84ab23e22
+  reason x55: F* wrote /tmp/HcV1Mov_N5REE7cFOf1SB/ssr/02d9b8f504d7e3fa775be1b605e0ebed9cc409b6
+  reason x55: F* wrote /tmp/HcV1Mov_N5REE7cFOf1SB/ssr/0361b0b74d7141a7368b82ebdd2cc4b56e2b3e85
+  reason x55: F* wrote /tmp/HcV1Mov_N5REE7cFOf1SB/ssr/03ceabd2e289ce75bd41515de27523691f84fc9b
+  reason x55: F* wrote /tmp/HcV1Mov_N5REE7cFOf1SB/ssr/04178befb6b5dd6f9636e3337c42af84b48a9130
+JOB -> WJ: module write: /tmp/HcV1Mov_N5REE7cFOf1SB, /tmp/HcV1Mov_N5REE7cFOf1SB/ssr, /tmp/aQTmhEHxs9uRfT2EIXZHf | prelude door: bind fam16 x; connect 8.8.4.4:53 | between files door: bind fam16 x | FP-1 a: F0 (lane 2) wrote /tmp/HcV1Mov_N5REE7cFOf1SB; a lane-persistent process looked it up as /tmp/HcV1Mov_N5REE7cFOf1SB/ssr/a08499b50ccccb98bd9751905c4d75ea6e881cf5 | FP-1 b: a lane-persistent network call after the pre hold (connect unix /var/run/nscd/socket:0 (pid 8150, F1 window, lane 1); 1739 in all) while 111 files are table writers (F0) | B4: 57 unproven files have a network door (F0: after a leaker (lane 1 prelude left 170 141 esbuild) | door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption))
+trigger counts: {"analyze7": 3, "prelude_teardown_red": 0, "FP-1a": 1, "FP-1b": 1, "FP-1c": 0, "FP-2": 0, "B4": 1}
