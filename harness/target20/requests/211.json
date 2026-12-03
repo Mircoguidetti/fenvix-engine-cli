@@ -1,0 +1,28 @@
+{
+"mode": "E",
+"entries": [
+{
+"repo": "trade-marketplace/main",
+"default_branch": "main",
+"workflows": [
+{
+"file": "screenshots.yml",
+"job_names": [
+"Take\\ screenshots( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+}
+]
+}
+]
+}
