@@ -1,0 +1,18 @@
+{
+ "repo": "weareit-app/weareit",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Web end-to-end tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/weareit-app/weareit/e5387633c2172f5cd1cb3775f85f194d732bc8c2/.github/workflows/ci.yml",
+   "regex": "Web\\ end\\-to\\-end\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

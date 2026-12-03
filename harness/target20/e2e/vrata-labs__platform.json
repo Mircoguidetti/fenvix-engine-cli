@@ -1,0 +1,31 @@
+{
+ "repo": "vrata-labs/platform",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/vrata-labs/platform/ed69fc4c86287c41139bee7b04b4e718c3188c57/.github/workflows/ci.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 6
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "seat-marker-unit",
+   "name": "seat-marker-unit",
+   "file": ".github/workflows/seat-marker-checks.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "--workers=1",
+   "evidence": "https://raw.githubusercontent.com/vrata-labs/platform/ed69fc4c86287c41139bee7b04b4e718c3188c57/.github/workflows/seat-marker-checks.yml",
+   "regex": "seat\\-marker\\-unit( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

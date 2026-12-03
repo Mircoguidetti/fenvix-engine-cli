@@ -1,0 +1,18 @@
+{
+ "repo": "Vizzuality/eccc-hudson-bay-lowlands",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e tests",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-22.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Vizzuality/eccc-hudson-bay-lowlands/80093bd94a729ee3bc97d9faf39bb0e1eddaa9bd/.github/workflows/e2e-tests.yml",
+   "regex": "e2e\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

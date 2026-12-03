@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vidyalayaa/vidyalayaa/5a0bf0ad35717a1f09e7782415d45545499b8a1a/.github/workflows/ci.yml#L13 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vidyalayaa/vidyalayaa/5a0bf0ad35717a1f09e7782415d45545499b8a1a/.github/workflows/ci.yml#L35 step: npm test",
+     "https://raw.githubusercontent.com/vidyalayaa/vidyalayaa/5a0bf0ad35717a1f09e7782415d45545499b8a1a/package.json#L19 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:local_ci_password@localhost:5432/vidyalayaa_test",
+    "MIGRATION_DATABASE_URL": "postgresql://postgres:local_ci_password@localhost:5432/vidyalayaa_test",
+    "DB_SSL": "false",
+    "PLAYWRIGHT_CHANNEL": "chromium"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/vidyalayaa/vidyalayaa/5a0bf0ad35717a1f09e7782415d45545499b8a1a/vitest.config.ts#L12",
+  "https://raw.githubusercontent.com/vidyalayaa/vidyalayaa/5a0bf0ad35717a1f09e7782415d45545499b8a1a/vitest.config.ts#L12",
+  ""
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ \\&\\ Test\\ \\(Python\\ 3\\.13\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "desarrollo"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Lint & Test (Python ${{ matrix.python-version }})",
+   "postgres": "https://raw.githubusercontent.com/universitatjaumei/teclab-govgenai/404a042cb35e8d99af65c55f8684a958a3efd5d6/.github/workflows/ci.yml#L73 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/universitatjaumei/teclab-govgenai/404a042cb35e8d99af65c55f8684a958a3efd5d6/.github/workflows/ci.yml step: uv run pytest    tests    -n0    --cov=app    --cov-report=xml    --cov-report=term-missing    -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest    tests    -n0    --cov=app    --cov-report=xml    --cov-report=term-missing    -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest    tests    -n0    --cov=app    --cov-report=xml    --cov-report=term-missing    -v` in server",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://govgenai:govgenai_dev@localhost:5432/govgenai",
+    "JWT_SECRET_KEY": "ci-test-secret-key-at-least-32-chars-long",
+    "JWT_ALGORITHM": "HS256",
+    "JWT_EXPIRATION_MINUTES": "60",
+    "TESTING": "1"
+   },
+   "regex": "Lint\\ \\&\\ Test\\ \\(Python\\ 3\\.13\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.13"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest -n 0 https://raw.githubusercontent.com/universitatjaumei/teclab-govgenai/404a042cb35e8d99af65c55f8684a958a3efd5d6/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

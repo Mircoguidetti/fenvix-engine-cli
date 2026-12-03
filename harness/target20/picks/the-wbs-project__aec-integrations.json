@@ -1,0 +1,53 @@
+{
+ "workflow_file": "integration-db-tests.yml",
+ "workflow_path": ".github/workflows/integration-db-tests.yml",
+ "test_workflow_file": ".github/workflows/integration-db-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Auth\\ integration\\ suite\\ \\(live\\ Supabase\\ JWKS\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-db-tests",
+   "name": "Auth integration suite (live Supabase JWKS)",
+   "postgres": "https://raw.githubusercontent.com/the-wbs-project/aec-integrations/ff38197ab11685cf70fe95b1329e64c73b1b96bf/.github/workflows/integration-db-tests.yml#L114 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/the-wbs-project/aec-integrations/ff38197ab11685cf70fe95b1329e64c73b1b96bf/.github/workflows/integration-db-tests.yml#L195 step: echo \"::error::${results} not found \u2014 the vitest JSON reporter did not run.\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "echo \"::error::${results} not found \u2014 the vitest JSON reporter did not run.\"",
+   "library": null,
+   "app_test": "test target: `echo \"::error::${results} not found \u2014 the vitest JSON reporter did not run.\"` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Auth\\ integration\\ suite\\ \\(live\\ Supabase\\ JWKS\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/the-wbs-project/aec-integrations/ff38197ab11685cf70fe95b1329e64c73b1b96bf/.github/workflows/integration-db-tests.yml#L195",
+  "",
+  ""
+ ]
+}

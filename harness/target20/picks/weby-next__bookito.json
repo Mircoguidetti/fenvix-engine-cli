@@ -1,0 +1,74 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/weby-next/bookito/e7477c478bc78647cd9bd245145c10dc2d5853c4/.github/workflows/backend-ci.yml#L34 services.db.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/weby-next/bookito/e7477c478bc78647cd9bd245145c10dc2d5853c4/.github/workflows/backend-ci.yml#L105 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in apps/api",
+   "step_env": {},
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings.dev",
+    "DJANGO_SECRET_KEY": "ci-only-not-a-real-secret",
+    "DJANGO_ALLOWED_HOSTS": "localhost, 127.0.0.1",
+    "POSTGRES_DB": "bookito_ci",
+    "POSTGRES_USER": "ci_user",
+    "POSTGRES_PASSWORD": "ci_password",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "EMAIL_HOST": "localhost",
+    "EMAIL_PORT": "1025",
+    "EMAIL_HOST_USER": "ci_user",
+    "EMAIL_HOST_PASSWORD": "ci_password",
+    "EMAIL_USE_TLS": "False",
+    "EMAIL_USE_SSL": "False",
+    "EMAIL_BACKEND": "django.core.mail.backends.locmem.EmailBackend",
+    "DEFAULT_FROM_EMAIL": "ci_user"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/weby-next/bookito/e7477c478bc78647cd9bd245145c10dc2d5853c4/.github/workflows/backend-ci.yml#L105",
+  "https://raw.githubusercontent.com/weby-next/bookito/e7477c478bc78647cd9bd245145c10dc2d5853c4/apps/api/pytest.ini",
+  "config without -n"
+ ]
+}

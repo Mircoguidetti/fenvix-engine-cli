@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/UCSB-AMPLab/digitization-toolkit-backend/5991fac41ac74bb4f50dbf2dfa85935dc2e8a185/.github/workflows/ci.yml#L20 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UCSB-AMPLab/digitization-toolkit-backend/5991fac41ac74bb4f50dbf2dfa85935dc2e8a185/.github/workflows/ci.yml#L57 step: pixi run -e dev pytest tests/ -m \"not camera\" -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pixi run -e dev pytest tests/ -m \"not camera\" -q",
+   "library": null,
+   "app_test": "test target: `pixi run -e dev pytest tests/ -m \"not camera\" -q` in .",
+   "step_env": {
+    "CAPTUA_TEST_RCLONE": "${{ runner.temp }}/rclone-bin/rclone",
+    "CAPTUA_LOG_DIR": "${{ runner.temp }}/captua-logs",
+    "CAPTUA_DATA_DIR": "${{ runner.temp }}/captua-data",
+    "APP_ENV": "test"
+   },
+   "env": {
+    "RCLONE_ZIP": "rclone-v1.70.2-linux-amd64.zip",
+    "RCLONE_SHA256": "7bfa813f426820d20436e48a4e0b9bf21977fcd513a48f2d28eede3136b4bacb",
+    "CAPTUA_TEST_RCLONE": "${{ runner.temp }}/rclone-bin/rclone",
+    "CAPTUA_LOG_DIR": "${{ runner.temp }}/captua-logs",
+    "CAPTUA_DATA_DIR": "${{ runner.temp }}/captua-data",
+    "APP_ENV": "test",
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "${{ job.services.postgres.ports[5432] }}",
+    "DATABASE_USER": "captua",
+    "DATABASE_PASSWORD": "captua",
+    "DATABASE_NAME": "captua",
+    "DATABASE_URL": "postgresql+psycopg://captua:captua@localhost:${{ job.services.postgres.ports[5432] }}/captua"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/UCSB-AMPLab/digitization-toolkit-backend/5991fac41ac74bb4f50dbf2dfa85935dc2e8a185/.github/workflows/ci.yml#L57",
+  "https://raw.githubusercontent.com/UCSB-AMPLab/digitization-toolkit-backend/5991fac41ac74bb4f50dbf2dfa85935dc2e8a185/pytest.ini",
+  "config without -n"
+ ]
+}

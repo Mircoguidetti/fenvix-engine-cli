@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Vertex-Systems-Network/vsn-email-planet/a6ec9f41d096bb0760719b4887593e4116a1e988/.github/workflows/ci.yml#L17 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vertex-Systems-Network/vsn-email-planet/a6ec9f41d096bb0760719b4887593e4116a1e988/.github/workflows/ci.yml#L37 step: npm test",
+     "https://raw.githubusercontent.com/Vertex-Systems-Network/vsn-email-planet/a6ec9f41d096bb0760719b4887593e4116a1e988/package.json#L17 test: node --experimental-strip-types --test tests/*.test.mjs test/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://vsn:vsn_local_test_only@127.0.0.1:5432/vsn_test",
+    "VSN_TEST_DATABASE": "1"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Vertex-Systems-Network/vsn-email-planet/a6ec9f41d096bb0760719b4887593e4116a1e988/package.json#L17",
+  "",
+  ""
+ ]
+}

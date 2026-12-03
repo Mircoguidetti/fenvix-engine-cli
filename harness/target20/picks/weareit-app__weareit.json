@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck,\\ lint\\ and\\ unit\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Typecheck, lint and unit tests",
+   "postgres": "https://raw.githubusercontent.com/weareit-app/weareit/e5387633c2172f5cd1cb3775f85f194d732bc8c2/.github/workflows/ci.yml#L35 services.postgres.image postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/weareit-app/weareit/e5387633c2172f5cd1cb3775f85f194d732bc8c2/.github/workflows/ci.yml#L97 step: pnpm run test:unit",
+     "https://raw.githubusercontent.com/weareit-app/weareit/e5387633c2172f5cd1cb3775f85f194d732bc8c2/package.json#L21 test:unit: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test:unit",
+   "library": null,
+   "app_test": "test target: `pnpm run test:unit` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:it@localhost:54346/postgres"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:it@localhost:54346/postgres",
+    "EXPO_PUBLIC_API_URL": "http://localhost:3001/rpc"
+   },
+   "regex": "Typecheck,\\ lint\\ and\\ unit\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/weareit-app/weareit/e5387633c2172f5cd1cb3775f85f194d732bc8c2/package.json#L21",
+  "https://raw.githubusercontent.com/weareit-app/weareit/e5387633c2172f5cd1cb3775f85f194d732bc8c2/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

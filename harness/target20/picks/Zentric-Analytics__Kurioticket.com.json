@@ -1,0 +1,79 @@
+{
+ "workflow_file": "migration-validation.yml",
+ "workflow_path": ".github/workflows/migration-validation.yml",
+ "test_workflow_file": ".github/workflows/migration-validation.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate\\ Prisma\\ migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate-migrations",
+   "name": "Validate Prisma migrations",
+   "postgres": "https://raw.githubusercontent.com/Zentric-Analytics/Kurioticket.com/cc1a3784828427d6e8d3ad9e71a76d979df5fb19/.github/workflows/migration-validation.yml#L140 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Zentric-Analytics/Kurioticket.com/cc1a3784828427d6e8d3ad9e71a76d979df5fb19/.github/workflows/migration-validation.yml#L179 step: node --test tools/cloudflare/bot-edge.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tools/cloudflare/bot-edge.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tools/cloudflare/bot-edge.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/kurioticket_ci?schema=public",
+    "JITI_TSCONFIG_PATHS": "./tsconfig.json"
+   },
+   "regex": "Validate\\ Prisma\\ migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "admin-activity-details.yml",
+   ".github/workflows/admin-activity-details.yml"
+  ],
+  [
+   "hotel-search-resilience.yml",
+   ".github/workflows/hotel-search-resilience.yml"
+  ],
+  [
+   "preview-release-ledger.yml",
+   ".github/workflows/preview-release-ledger.yml"
+  ],
+  [
+   "production-release-readiness.yml",
+   ".github/workflows/production-release-readiness.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Zentric-Analytics/Kurioticket.com/cc1a3784828427d6e8d3ad9e71a76d979df5fb19/.github/workflows/migration-validation.yml#L179",
+  "",
+  ""
+ ]
+}

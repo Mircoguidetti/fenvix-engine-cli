@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Contract"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "contract",
+   "name": "Contract",
+   "postgres": "https://raw.githubusercontent.com/Verseghy/website_backend3/a968518086a6dde33be9dcf7637e82baf4f497d1/.github/workflows/ci.yml#L132 compose step: docker compose up (postgres image in compose.yaml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Verseghy/website_backend3/a968518086a6dde33be9dcf7637e82baf4f497d1/.github/workflows/ci.yml#L287 step: npm run test:e1",
+     "https://raw.githubusercontent.com/Verseghy/website_backend3/a968518086a6dde33be9dcf7637e82baf4f497d1/admin/package.json#L15 test:e1: vitest run src/rich-text/e1-golden.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:e1",
+   "library": null,
+   "app_test": "test target: `npm run test:e1` in admin",
+   "step_env": {},
+   "env": {},
+   "regex": "Contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Verseghy/website_backend3/a968518086a6dde33be9dcf7637e82baf4f497d1/admin/package.json#L15",
+  "https://raw.githubusercontent.com/Verseghy/website_backend3/a968518086a6dde33be9dcf7637e82baf4f497d1/admin/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

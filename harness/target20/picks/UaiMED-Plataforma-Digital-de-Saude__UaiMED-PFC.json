@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests\\ \\(Vitest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend Tests (Vitest)",
+   "postgres": "https://raw.githubusercontent.com/UaiMED-Plataforma-Digital-de-Saude/UaiMED-PFC/dbec4d08aa3c8331a4a81af585daad01a7b634b5/.github/workflows/ci.yml#L77 services.postgres.image postgres:15-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UaiMED-Plataforma-Digital-de-Saude/UaiMED-PFC/dbec4d08aa3c8331a4a81af585daad01a7b634b5/.github/workflows/ci.yml#L123 step: npm run test",
+     "https://raw.githubusercontent.com/UaiMED-Plataforma-Digital-de-Saude/UaiMED-PFC/dbec4d08aa3c8331a4a81af585daad01a7b634b5/uaimed-back/package.json#L21 test: vitest --run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in uaimed-back",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://docker:docker@localhost:5432/uaimed_test",
+    "JWT_SECRET": "uaimed-jwt-secret-test-only",
+    "JWT_EXPIRE_IN": "1d",
+    "PORT": "3334",
+    "NODE_ENV": "test",
+    "BCRYPT_ROUNDS": "4",
+    "FRONTEND_URL": "http://localhost:19000"
+   },
+   "regex": "Backend\\ Tests\\ \\(Vitest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/UaiMED-Plataforma-Digital-de-Saude/UaiMED-PFC/dbec4d08aa3c8331a4a81af585daad01a7b634b5/uaimed-back/vitest.config.ts#L9",
+  "https://raw.githubusercontent.com/UaiMED-Plataforma-Digital-de-Saude/UaiMED-PFC/dbec4d08aa3c8331a4a81af585daad01a7b634b5/uaimed-back/vitest.config.ts#L9",
+  ""
+ ]
+}

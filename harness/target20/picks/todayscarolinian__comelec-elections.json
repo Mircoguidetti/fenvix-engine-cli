@@ -1,0 +1,56 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ PostgreSQL\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Run PostgreSQL Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/todayscarolinian/comelec-elections/a5cd531895bcd6bc3179bcd6ff627a7abdf6b3a1/.github/workflows/tests.yml#L50 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/todayscarolinian/comelec-elections/a5cd531895bcd6bc3179bcd6ff627a7abdf6b3a1/.github/workflows/tests.yml#L69 step: npm run test:integration",
+     "https://raw.githubusercontent.com/todayscarolinian/comelec-elections/a5cd531895bcd6bc3179bcd6ff627a7abdf6b3a1/package.json#L12 test:integration: prisma migrate deploy --config prisma.integration.config.ts && vitest run --config vitest.integration.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "COMELEC_TEST_DB_PORT": "55432"
+   },
+   "regex": "Run\\ PostgreSQL\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/todayscarolinian/comelec-elections/a5cd531895bcd6bc3179bcd6ff627a7abdf6b3a1/vitest.integration.config.mts#L9",
+  "https://raw.githubusercontent.com/todayscarolinian/comelec-elections/a5cd531895bcd6bc3179bcd6ff627a7abdf6b3a1/vitest.integration.config.mts#L9",
+  ""
+ ]
+}

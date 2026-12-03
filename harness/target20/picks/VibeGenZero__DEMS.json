@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/VibeGenZero/DEMS/f1591ce764de5705369479dcb0c9a5a2f04be01a/.github/workflows/ci.yml#L32 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VibeGenZero/DEMS/f1591ce764de5705369479dcb0c9a5a2f04be01a/.github/workflows/ci.yml#L56 step: npm test",
+     "https://raw.githubusercontent.com/VibeGenZero/DEMS/f1591ce764de5705369479dcb0c9a5a2f04be01a/package.json#L14 test: node --experimental-vm-modules --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://dems:dems@localhost:5432/dems_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/VibeGenZero/DEMS/f1591ce764de5705369479dcb0c9a5a2f04be01a/package.json#L14",
+  "",
+  ""
+ ]
+}

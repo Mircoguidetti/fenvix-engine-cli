@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "worker\\ release\\ builds.*?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "worker-release-builds",
+   "name": "worker release builds${{ matrix.leg != 'bundles' && format(' ({0})', matrix.leg) || '' }}",
+   "postgres": "https://raw.githubusercontent.com/TogetherWeOwn/nntunev2/123bb9b116587c73ce5f8e15bd2d9fffe1c48478/.github/workflows/ci.yml#L609 services.postgres.image postgres:18@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TogetherWeOwn/nntunev2/123bb9b116587c73ce5f8e15bd2d9fffe1c48478/.github/workflows/ci.yml#L2456 step: STAGING_BODY_WASM_JS=\"$RUNNER_TEMP/staging-body-js/nntune_api.js\" node --test workers/api/tests/staging_body_wasm.cjs workers/api/tests/staging_request_wasm.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "STAGING_BODY_WASM_JS=\"$RUNNER_TEMP/staging-body-js/nntune_api.js\" node --test workers/api/tests/staging_body_wasm.cjs workers/api/tests/staging_request_wasm.cjs",
+   "library": null,
+   "app_test": "test target: `STAGING_BODY_WASM_JS=\"$RUNNER_TEMP/staging-body-js/nntune_api.js\" node --test workers/api/tests/staging_body_wasm.cjs workers/api/tests/staging_request_wasm.cjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:ci-throwaway@localhost:5432/nntune_ci",
+    "PRIVATE_TRIAL_CLEANUP_BUNDLE": "${{ runner.temp }}/trial-cleanup-fixture",
+    "CLEANUP_FIXTURE_POSTGRES": "${{ job.services.postgres.id }}",
+    "NNTUNE_SMOKE_PG_PASSWORD": "ci-throwaway",
+    "WRANGLER_SEND_METRICS": "false"
+   },
+   "regex": "worker\\ release\\ builds.*?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "leg": "bundles"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/TogetherWeOwn/nntunev2/123bb9b116587c73ce5f8e15bd2d9fffe1c48478/.github/workflows/ci.yml#L2456",
+  "",
+  ""
+ ]
+}

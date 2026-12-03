@@ -1,0 +1,60 @@
+{
+ "workflow_file": "nodejs-ci.yml",
+ "workflow_path": ".github/workflows/nodejs-ci.yml",
+ "test_workflow_file": ".github/workflows/nodejs-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "DB\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-integration-tests",
+   "name": "DB integration tests",
+   "postgres": "https://raw.githubusercontent.com/tomacheese/twitter-accounts-classifier/ff155367561d013cb0ec098e9f6d78626721c8dc/.github/workflows/nodejs-ci.yml#L26 services.postgres.image postgres:19-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tomacheese/twitter-accounts-classifier/ff155367561d013cb0ec098e9f6d78626721c8dc/.github/workflows/nodejs-ci.yml#L123 step: pnpm --filter crawler exec vitest run --no-file-parallelism"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter crawler exec vitest run --no-file-parallelism",
+   "library": null,
+   "app_test": "test target: `pnpm --filter crawler exec vitest run --no-file-parallelism` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://tac_owner:tac_owner@localhost:5432/twitter_accounts_classifier",
+    "SMOKE_CONFIRM_SCRATCH": "1",
+    "SMOKE_ADMIN_URL": "postgresql://tac_owner:tac_owner@localhost:5432/postgres"
+   },
+   "regex": "DB\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/tomacheese/twitter-accounts-classifier/ff155367561d013cb0ec098e9f6d78626721c8dc/.github/workflows/nodejs-ci.yml#L123",
+  "",
+  ""
+ ]
+}

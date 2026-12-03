@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Coverage\\ \\(unit\\ \\+\\ integration\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "coverage",
+   "name": "Coverage (unit + integration)",
+   "postgres": "https://raw.githubusercontent.com/TPPE-2026-1-Marketplace/MarketPlace-Backend/68de52e2c170fe81c37ccd87a76ad4d34f4fca67/.github/workflows/ci.yml#L124 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TPPE-2026-1-Marketplace/MarketPlace-Backend/68de52e2c170fe81c37ccd87a76ad4d34f4fca67/.github/workflows/ci.yml#L196 step: pnpm test:cov",
+     "https://raw.githubusercontent.com/TPPE-2026-1-Marketplace/MarketPlace-Backend/68de52e2c170fe81c37ccd87a76ad4d34f4fca67/package.json#L19 test:cov: jest --coverage --runInBand --setupFiles ./jest-setup-envs.js --testRegex '.*\\.(spec|integration)\\.ts$'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:cov",
+   "library": null,
+   "app_test": "test target: `pnpm test:cov` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "PORT": "3001",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "ci_user",
+    "POSTGRES_PASSWORD": "ci_password",
+    "POSTGRES_DB": "ci_db",
+    "JWT_SECRET": "ci-test-secret-not-for-production",
+    "LOJA_CEP_ORIGEM": "70002900",
+    "MELHOR_ENVIO_BASE_URL": "https://sandbox.melhorenvio.com.br",
+    "MELHOR_ENVIO_USER_AGENT": "DK Fashion CI (ci@local)",
+    "MELHOR_ENVIO_ACCESS_TOKEN": "ci-dummy-token-mocked-in-tests"
+   },
+   "regex": "Coverage\\ \\(unit\\ \\+\\ integration\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/TPPE-2026-1-Marketplace/MarketPlace-Backend/68de52e2c170fe81c37ccd87a76ad4d34f4fca67/package.json#L19",
+  "",
+  ""
+ ]
+}

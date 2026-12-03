@@ -1,0 +1,60 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests \\(pinned\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/yearn/yearn-metrics/b010ee4e81f33220ffd2d51110b6d037508527eb/.github/workflows/tests.yml#L32 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/yearn/yearn-metrics/b010ee4e81f33220ffd2d51110b6d037508527eb/.github/workflows/tests.yml#L22 step: uv run --no-sync --python \"${{ steps.python.outputs.python-path }}\" pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync --python \"${{ steps.python.outputs.python-path }}\" pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync --python \"${{ steps.python.outputs.python-path }}\" pytest -q` in .",
+   "step_env": {},
+   "env": {
+    "YEARN_TEST_POSTGRES_URL": "postgresql://yearn_test:yearn_test@127.0.0.1:5432/yearn_test?sslmode=disable"
+   },
+   "regex": "tests \\(pinned\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "pinned"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/yearn/yearn-metrics/b010ee4e81f33220ffd2d51110b6d037508527eb/.github/workflows/tests.yml#L22",
+  "https://raw.githubusercontent.com/yearn/yearn-metrics/b010ee4e81f33220ffd2d51110b6d037508527eb/pyproject.toml",
+  "config without -n"
+ ]
+}

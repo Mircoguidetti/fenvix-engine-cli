@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate\\ \\(Node\\ 22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Validate (Node ${{ matrix.node }})",
+   "postgres": "https://raw.githubusercontent.com/The-weyland-yutani-corporation/meme-sticker-e-commerce-store/b77ea35d23777d07edeede7453952b456fa2bbeb/.github/workflows/ci.yml#L28 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/The-weyland-yutani-corporation/meme-sticker-e-commerce-store/b77ea35d23777d07edeede7453952b456fa2bbeb/.github/workflows/ci.yml#L66 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/The-weyland-yutani-corporation/meme-sticker-e-commerce-store/b77ea35d23777d07edeede7453952b456fa2bbeb/package.json#L12 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://meme_demo:${{ 'local-ci-only' }}@localhost:5432/meme_forge_test",
+    "APP_URL": "http://localhost:3000",
+    "TEST_DATABASE_URL": "postgresql://meme_demo:${{ 'local-ci-only' }}@localhost:5432/meme_forge_test"
+   },
+   "regex": "Validate\\ \\(Node\\ 22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/The-weyland-yutani-corporation/meme-sticker-e-commerce-store/b77ea35d23777d07edeede7453952b456fa2bbeb/package.json#L12",
+  "https://raw.githubusercontent.com/The-weyland-yutani-corporation/meme-sticker-e-commerce-store/b77ea35d23777d07edeede7453952b456fa2bbeb/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

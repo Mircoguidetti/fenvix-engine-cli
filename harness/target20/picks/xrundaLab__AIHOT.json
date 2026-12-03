@@ -1,0 +1,65 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/xrundaLab/AIHOT/422cbd58641b534e9d97ccbd993ec62d6dd72802/.github/workflows/check.yml#L25 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/xrundaLab/AIHOT/422cbd58641b534e9d97ccbd993ec62d6dd72802/.github/workflows/check.yml#L73 step: node --test apps/web/tests/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/xrundaLab/AIHOT/422cbd58641b534e9d97ccbd993ec62d6dd72802/.github/workflows/check.yml#L85 step `Smoke check of the built site`: node apps/api/src/main.ts > \"$RUNNER_TEMP/api.log\" 2>&1 &",
+   "cmd": "node --test apps/web/tests/*.test.ts",
+   "library": null,
+   "app_test": "test target: `node --test apps/web/tests/*.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:ci@127.0.0.1:5432/aihot_ci",
+    "SITE_URL": "http://127.0.0.1:3000",
+    "API_BASE_URL": "http://127.0.0.1:3001",
+    "SESSION_SECRET": "ci-session-secret-0123456789abcdef",
+    "IMG_PROXY_SIGN_SECRET": "ci-img-secret-0123456789abcdef",
+    "MIGRATION_BASE": "${{ github.event.pull_request.base.sha || github.sha }}",
+    "COLLECT_ENABLED": "false",
+    "MODEL_CALLS_ENABLED": "false"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/xrundaLab/AIHOT/422cbd58641b534e9d97ccbd993ec62d6dd72802/.github/workflows/check.yml#L73",
+  "",
+  ""
+ ]
+}

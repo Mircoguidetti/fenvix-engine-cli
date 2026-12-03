@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/ubichill/ubichill/c5b4a310bb78fe824efc9966f9157b0d8dabbb01/.github/workflows/ci.yml#L105 services.postgres.image postgres:15-alpine@sha256:83b923ed7ae2f5a9d128da35c25a084df4e86875fbb59888659eb476e2621a33",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ubichill/ubichill/c5b4a310bb78fe824efc9966f9157b0d8dabbb01/.github/workflows/ci.yml#L141 step: pnpm exec vitest run --exclude '**/*.integration.test.ts'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --exclude '**/*.integration.test.ts'",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --exclude '**/*.integration.test.ts'` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ubichill:password@localhost:5432/ubichill",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/ubichill/ubichill/c5b4a310bb78fe824efc9966f9157b0d8dabbb01/.github/workflows/ci.yml#L141",
+  "https://raw.githubusercontent.com/ubichill/ubichill/c5b4a310bb78fe824efc9966f9157b0d8dabbb01/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

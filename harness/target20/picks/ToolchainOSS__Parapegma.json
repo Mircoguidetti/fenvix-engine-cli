@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-unit\\-integration \\(sqlite\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-unit-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ToolchainOSS/Parapegma/5651052f53ab839122a3e94c158fc5ef0c2da2c2/.github/workflows/ci.yml#L27 services.postgres.image ${{ matrix.db == 'postgres' && 'postgres:18.2' || '' }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ToolchainOSS/Parapegma/5651052f53ab839122a3e94c158fc5ef0c2da2c2/.github/workflows/ci.yml#L82 step: uv run pytest tests/ -v --tb=short --cov --junitxml=junit-results.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/ -v --tb=short --cov --junitxml=junit-results.xml",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/ -v --tb=short --cov --junitxml=junit-results.xml` in api",
+   "step_env": {},
+   "env": {
+    "H4CKATH0N_ENV": "testing",
+    "H4CKATH0N_RP_ID": "localhost",
+    "H4CKATH0N_ORIGIN": "http://localhost:5173",
+    "H4CKATH0N_DATABASE_URL": "${{ matrix.db == 'postgres' && 'postgresql+asyncpg://flow:flow@localhost:5432/flow' || 'sqlite+aiosqlite:///./data/test.db' }}"
+   },
+   "regex": "backend\\-unit\\-integration \\(sqlite\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "db": "sqlite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ToolchainOSS/Parapegma/5651052f53ab839122a3e94c158fc5ef0c2da2c2/.github/workflows/ci.yml#L82",
+  "https://raw.githubusercontent.com/ToolchainOSS/Parapegma/5651052f53ab839122a3e94c158fc5ef0c2da2c2/api/pyproject.toml",
+  "config without -n"
+ ]
+}

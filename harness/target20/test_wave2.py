@@ -661,6 +661,13 @@ class SizeSlices(unittest.TestCase):
         self.assertTrue(all(a[1] + 1 == b[0] for a, b in zip(out, out[1:])))   # contiguous, no overlap
         self.assertEqual(SS.slices(lambda lo, hi: 5000, 7, 7), [(7, 7, 5000)])  # one size: cannot split, kept
 
+    def test_W23b_slice_log_is_not_read_as_hits(self):
+        """The q8 slice log must not match the hits glob (q*.jsonl): hits_repos would read it as hit lines."""
+        import fnmatch
+        import search_sliced as SS
+        self.assertFalse(fnmatch.fnmatch(os.path.basename(SS.SLICES), "q*.jsonl"))
+        self.assertTrue(fnmatch.fnmatch(os.path.basename(SS.HITS), "q*.jsonl"))
+
 
 class TreeReadError(unittest.TestCase):
     def test_W22_a_tree_read_error_does_not_stop_plan_b(self):

@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Universal-Standard/SWARM/83d20dd7cce3804d090b9b8d1fd0724957b2fbb4/.github/workflows/ci.yml#L15 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Universal-Standard/SWARM/83d20dd7cce3804d090b9b8d1fd0724957b2fbb4/.github/workflows/ci.yml#L45 step: npm test",
+     "https://raw.githubusercontent.com/Universal-Standard/SWARM/83d20dd7cce3804d090b9b8d1fd0724957b2fbb4/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://swarm:test_password@localhost:5432/swarm_test",
+    "SESSION_SECRET": "test-secret",
+    "ENCRYPTION_KEY": "test-encryption-key-must-be-32-chars-long",
+    "ENCRYPTION_SALT": "test-encryption-salt-32-chars-long"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://swarm:test_password@localhost:5432/swarm_test",
+    "SESSION_SECRET": "test-secret",
+    "ENCRYPTION_KEY": "test-encryption-key-must-be-32-chars-long",
+    "ENCRYPTION_SALT": "test-encryption-salt-32-chars-long"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Universal-Standard/SWARM/83d20dd7cce3804d090b9b8d1fd0724957b2fbb4/package.json#L11",
+  "https://raw.githubusercontent.com/Universal-Standard/SWARM/83d20dd7cce3804d090b9b8d1fd0724957b2fbb4/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

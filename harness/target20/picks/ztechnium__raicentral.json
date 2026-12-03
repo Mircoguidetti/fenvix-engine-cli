@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ztechnium/raicentral/e5e94b21ec6480c565b3dc6f65e0bda058a9dbad/.github/workflows/ci.yml#L30 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ztechnium/raicentral/e5e94b21ec6480c565b3dc6f65e0bda058a9dbad/.github/workflows/ci.yml#L66 step: uv run pytest tests/db/test_migrations.py -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/db/test_migrations.py -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/db/test_migrations.py -q` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "${{ env.TEST_DATABASE_URL }}"
+   },
+   "env": {
+    "UV_PYTHON": "${{ matrix.python }}",
+    "TEST_DATABASE_URL": "${{ env.TEST_DATABASE_URL }}"
+   },
+   "regex": "backend \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ztechnium/raicentral/e5e94b21ec6480c565b3dc6f65e0bda058a9dbad/.github/workflows/ci.yml#L66",
+  "https://raw.githubusercontent.com/ztechnium/raicentral/e5e94b21ec6480c565b3dc6f65e0bda058a9dbad/pyproject.toml",
+  "config without -n"
+ ]
+}

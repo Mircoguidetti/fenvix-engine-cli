@@ -1,0 +1,76 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ Reproducibility\\ \\(Postgres\\ 17\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-reproducibility",
+   "name": "Database Reproducibility (Postgres 17)",
+   "postgres": "https://raw.githubusercontent.com/Third-Code-Solutions/ERP/b2bd747175d0ee057692f20ecdd040f09d218d0f/.github/workflows/ci.yml#L221 step: supabase db start",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Third-Code-Solutions/ERP/b2bd747175d0ee057692f20ecdd040f09d218d0f/.github/workflows/ci.yml#L226 step: pnpm test:database-repro-policy-contract",
+     "https://raw.githubusercontent.com/Third-Code-Solutions/ERP/b2bd747175d0ee057692f20ecdd040f09d218d0f/package.json#L17 test:database-repro-policy-contract: node --test scripts/verify-database-repro-policy-contract.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:database-repro-policy-contract",
+   "library": null,
+   "app_test": "test target: `pnpm test:database-repro-policy-contract` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:54322/postgres",
+    "DATABASE_HARDENING_EXPECTED": "1",
+    "DATABASE_ACCOUNTING_EXPECTED": "1",
+    "DATABASE_RECEIVABLES_EXPECTED": "1",
+    "DATABASE_PAYABLES_EXPECTED": "1",
+    "DATABASE_CASH_EXPECTED": "1",
+    "DATABASE_RECONCILIATION_EXPECTED": "1",
+    "DATABASE_INVENTORY_EXPECTED": "1",
+    "DATABASE_BUDGET_EXPECTED": "1",
+    "DATABASE_STOCK_MOVEMENT_EXPECTED": "1",
+    "ACCOUNT_ACTIONS_DATABASE_EXPECTED": "1",
+    "BUILD_OPS_DEMO_TENANT_SLUGS": "abi-ops-local",
+    "ERP_API_INTEGRATION_EXPECTED": "1",
+    "ERP_REDIS_RESTART_EXPECTED": "1",
+    "REDIS_URL": "redis://127.0.0.1:6379",
+    "ERP_REDIS_RESTART_CONTAINER": "${{ job.services.redis.id }}"
+   },
+   "regex": "Database\\ Reproducibility\\ \\(Postgres\\ 17\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Third-Code-Solutions/ERP/b2bd747175d0ee057692f20ecdd040f09d218d0f/package.json#L17",
+  "",
+  ""
+ ]
+}

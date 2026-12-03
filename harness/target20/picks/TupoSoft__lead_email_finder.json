@@ -1,0 +1,63 @@
+{
+ "workflow_file": "validate.yml",
+ "workflow_path": ".github/workflows/validate.yml",
+ "test_workflow_file": ".github/workflows/validate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TupoSoft/lead_email_finder/ddb663880646eb6e0f92eb170ec684ffd74ed59e/.github/workflows/validate.yml#L18 services.postgres.image postgres:18-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TupoSoft/lead_email_finder/ddb663880646eb6e0f92eb170ec684ffd74ed59e/.github/workflows/validate.yml#L57 step: corepack pnpm test:ci",
+     "https://raw.githubusercontent.com/TupoSoft/lead_email_finder/ddb663880646eb6e0f92eb170ec684ffd74ed59e/package.json#L24 test:ci: jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "corepack pnpm test:ci",
+   "library": null,
+   "app_test": "test target: `corepack pnpm test:ci` in .",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/lef_identity_test",
+    "TEST_CREDITS_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/lef_identity_test",
+    "TEST_PAYMENT_WEBHOOK_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/lef_identity_test",
+    "TEST_EMAIL_VERIFICATION_PERSISTENCE_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/lef_identity_test",
+    "TEST_ORGANIZATION_DIRECTORY_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/lef_identity_test"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/TupoSoft/lead_email_finder/ddb663880646eb6e0f92eb170ec684ffd74ed59e/package.json#L24",
+  "",
+  ""
+ ]
+}

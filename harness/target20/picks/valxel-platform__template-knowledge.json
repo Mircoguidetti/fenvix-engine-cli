@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": "unit",
+   "postgres": "https://raw.githubusercontent.com/valxel-platform/template-knowledge/e8990b8185a541451bd029c2d5aa2f3af0eb199f/.github/workflows/ci.yml#L33 services.postgres.image pgvector/pgvector:0.8.0-pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/valxel-platform/template-knowledge/e8990b8185a541451bd029c2d5aa2f3af0eb199f/.github/workflows/ci.yml#L53 step: uv run pytest -m 'not evals'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -m 'not evals'",
+   "library": null,
+   "app_test": "test target: `uv run pytest -m 'not evals'` in .",
+   "step_env": {},
+   "env": {
+    "KNOWLEDGE_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GITHUB_TOKEN": "${{ github.token }}",
+    "BASE_REF": "${{ github.base_ref }}"
+   },
+   "regex": "unit",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/valxel-platform/template-knowledge/e8990b8185a541451bd029c2d5aa2f3af0eb199f/.github/workflows/ci.yml#L53",
+  "https://raw.githubusercontent.com/valxel-platform/template-knowledge/e8990b8185a541451bd029c2d5aa2f3af0eb199f/pyproject.toml",
+  "config without -n"
+ ]
+}

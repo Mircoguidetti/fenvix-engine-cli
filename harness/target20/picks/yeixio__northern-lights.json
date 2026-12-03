@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/yeixio/northern-lights/06950d4e44eff77f4339a8512406e28b115d6f69/.github/workflows/ci.yml#L13 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/yeixio/northern-lights/06950d4e44eff77f4339a8512406e28b115d6f69/.github/workflows/ci.yml#L35 step: npm test",
+     "https://raw.githubusercontent.com/yeixio/northern-lights/06950d4e44eff77f4339a8512406e28b115d6f69/package.json#L19 test: tsx --test server/app.test.ts src/lib/facebook.test.ts src/lib/importers.test.ts src/hub/merge.test.ts src/hub/links.test.ts scripts/i18n.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATA_DIR": "${{ runner.temp }}/demo-data",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/northern_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/yeixio/northern-lights/06950d4e44eff77f4339a8512406e28b115d6f69/package.json#L19",
+  "",
+  ""
+ ]
+}

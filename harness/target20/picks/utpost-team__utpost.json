@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration",
+   "postgres": "https://raw.githubusercontent.com/utpost-team/utpost/3d16f18d1f978d60cd04c6ba1debad7731269624/.github/workflows/ci.yml#L39 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/utpost-team/utpost/3d16f18d1f978d60cd04c6ba1debad7731269624/.github/workflows/ci.yml#L74 step: npm run test:api",
+     "https://raw.githubusercontent.com/utpost-team/utpost/3d16f18d1f978d60cd04c6ba1debad7731269624/package.json#L23 test:api: npm run test --workspace=api",
+     "https://raw.githubusercontent.com/utpost-team/utpost/3d16f18d1f978d60cd04c6ba1debad7731269624/api/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:api",
+   "library": null,
+   "app_test": "test target: `npm run test:api` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://utpost:utpost@localhost:5432/utpost",
+    "MONGO_URL": "mongodb://utpost:utpost@localhost:27017/utpost?authSource=admin"
+   },
+   "regex": "Integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/utpost-team/utpost/3d16f18d1f978d60cd04c6ba1debad7731269624/api/vitest.config.js#L15",
+  "https://raw.githubusercontent.com/utpost-team/utpost/3d16f18d1f978d60cd04c6ba1debad7731269624/api/vitest.config.js#L15",
+  ""
+ ]
+}

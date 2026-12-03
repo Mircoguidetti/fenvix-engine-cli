@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/veterinary-clinic-system/veterinary-clinic-backend/be3e2880f798a72c49a0f96949b38351a76525cf/.github/workflows/ci.yml#L41 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/veterinary-clinic-system/veterinary-clinic-backend/be3e2880f798a72c49a0f96949b38351a76525cf/.github/workflows/ci.yml#L71 step: npm test -- --runInBand",
+     "https://raw.githubusercontent.com/veterinary-clinic-system/veterinary-clinic-backend/be3e2880f798a72c49a0f96949b38351a76525cf/package.json#L16 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --runInBand",
+   "library": null,
+   "app_test": "test target: `npm test -- --runInBand` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "PORT": "3000",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "vetclinic",
+    "DB_PASSWORD": "vetclinic",
+    "DB_DATABASE": "veterinary_clinic",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "JWT_ACCESS_SECRET": "ci-access-secret-at-least-32-characters-long",
+    "JWT_REFRESH_SECRET": "ci-refresh-secret-at-least-32-characters-long",
+    "AI_SERVICE_BASE_URL": "http://localhost:8000",
+    "AI_SERVICE_TOKEN": "ci-token",
+    "AI_PROVIDER": "stub"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/veterinary-clinic-system/veterinary-clinic-backend/be3e2880f798a72c49a0f96949b38351a76525cf/package.json#L16",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "workflow_file": "windows-contracts.yml",
+ "workflow_path": ".github/workflows/windows-contracts.yml",
+ "test_workflow_file": ".github/workflows/windows-contracts.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "windows\\-contracts"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "windows-contracts",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/townlight/meetings/1995b2c22d8afa7c96966be1cdcc26901163d967/.github/workflows/windows-contracts.yml#L63 step: pg_ctl",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/townlight/meetings/1995b2c22d8afa7c96966be1cdcc26901163d967/.github/workflows/windows-contracts.yml#L28 step: python -m pip install -e \".[dev]\" pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pip install -e \".[dev]\" pytest",
+   "library": null,
+   "app_test": "test target: `python -m pip install -e \".[dev]\" pytest` in .",
+   "step_env": {},
+   "env": {
+    "POSTGIS_BUNDLE_PATH": "${{ runner.temp }}\\postgis-cache\\postgis-bundle-pg17-3.6.2x64.zip"
+   },
+   "regex": "windows\\-contracts",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/townlight/meetings/1995b2c22d8afa7c96966be1cdcc26901163d967/.github/workflows/windows-contracts.yml#L28",
+  "https://raw.githubusercontent.com/townlight/meetings/1995b2c22d8afa7c96966be1cdcc26901163d967/pyproject.toml",
+  "config without -n"
+ ]
+}

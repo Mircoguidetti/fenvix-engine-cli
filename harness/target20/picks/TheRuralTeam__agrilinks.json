@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TheRuralTeam/agrilinks/ca001df7aed04bfd98d208a4e25861de4a8888f7/.github/workflows/ci.yml#L13 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TheRuralTeam/agrilinks/ca001df7aed04bfd98d208a4e25861de4a8888f7/.github/workflows/ci.yml#L175 step: npm test -- --run",
+     "https://raw.githubusercontent.com/TheRuralTeam/agrilinks/ca001df7aed04bfd98d208a4e25861de4a8888f7/package.json#L13 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --run",
+   "library": null,
+   "app_test": "test target: `npm test -- --run` in .",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/TheRuralTeam/agrilinks/ca001df7aed04bfd98d208a4e25861de4a8888f7/package.json#L13",
+  "https://raw.githubusercontent.com/TheRuralTeam/agrilinks/ca001df7aed04bfd98d208a4e25861de4a8888f7/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

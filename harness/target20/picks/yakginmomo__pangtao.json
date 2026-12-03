@@ -1,0 +1,51 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / Unit\\ and\\ API\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-api-tests",
+   "name": "Unit and API tests",
+   "postgres": "https://raw.githubusercontent.com/yakginmomo/pangtao/b02370888fd994c5cc7e3276b60d92c138bddf0e/.github/workflows/ci.yml#L59 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/yakginmomo/pangtao/b02370888fd994c5cc7e3276b60d92c138bddf0e/.github/workflows/ci.yml step: npx vitest run --coverage --reporter=default --reporter=github-actions --reporter=json --outputFile.json=vitest-report.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --coverage --reporter=default --reporter=github-actions --reporter=json --outputFile.json=vitest-report.json",
+   "library": null,
+   "app_test": "test target: `npx vitest run --coverage --reporter=default --reporter=github-actions --reporter=json --outputFile.json=vitest-report.json` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test / Unit\\ and\\ API\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/yakginmomo/pangtao/b02370888fd994c5cc7e3276b60d92c138bddf0e/vitest.config.ts#L16",
+  "https://raw.githubusercontent.com/yakginmomo/pangtao/b02370888fd994c5cc7e3276b60d92c138bddf0e/vitest.config.ts#L16",
+  ""
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/unlockers-io/qolmeia-monorepo/e535693fa1735b084fc249f54f97636c68f81490/.github/workflows/check.yml#L22 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/unlockers-io/qolmeia-monorepo/e535693fa1735b084fc249f54f97636c68f81490/.github/workflows/check.yml#L94 step: node .github/ci/ci.mjs run test -- pnpm test",
+     "https://raw.githubusercontent.com/unlockers-io/qolmeia-monorepo/e535693fa1735b084fc249f54f97636c68f81490/package.json#L17 test: turbo run test",
+     "https://raw.githubusercontent.com/unlockers-io/qolmeia-monorepo/e535693fa1735b084fc249f54f97636c68f81490/apps/agents/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node .github/ci/ci.mjs run test -- pnpm test",
+   "library": null,
+   "app_test": "test target: `node .github/ci/ci.mjs run test -- pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://qolmeia:qolmeia@localhost:5432/qolmeia_test",
+    "PGAPPNAME": "qolmeia:ci:test",
+    "GITLEAKS_VERSION": "8.30.1",
+    "GITLEAKS_SHA256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+    "ZIZMOR_VERSION": "1.31.1",
+    "ZIZMOR_SHA256": "d185f726bdaf92df78273217dfdd24ebcd6b0ef48cf3ce776ff5762b6e138c99"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/unlockers-io/qolmeia-monorepo/e535693fa1735b084fc249f54f97636c68f81490/apps/agents/vitest.config.ts#L47",
+  "https://raw.githubusercontent.com/unlockers-io/qolmeia-monorepo/e535693fa1735b084fc249f54f97636c68f81490/apps/agents/vitest.config.ts#L47",
+  ""
+ ]
+}

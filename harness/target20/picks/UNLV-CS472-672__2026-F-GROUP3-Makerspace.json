@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "\u26a1\\ Vitest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "vitest",
+   "name": "\u26a1 Vitest",
+   "postgres": "https://raw.githubusercontent.com/UNLV-CS472-672/2026-F-GROUP3-Makerspace/7e22dc59d9a97d2b6c2f37543716e7678f78bbff/.github/workflows/ci.yml#L89 compose step: docker compose -f docker-compose.yml -f docker-compose.ci.yml up (postgres image in docker-compose.demo.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UNLV-CS472-672/2026-F-GROUP3-Makerspace/7e22dc59d9a97d2b6c2f37543716e7678f78bbff/.github/workflows/ci.yml#L95 step: pnpm run test --coverage",
+     "https://raw.githubusercontent.com/UNLV-CS472-672/2026-F-GROUP3-Makerspace/7e22dc59d9a97d2b6c2f37543716e7678f78bbff/package.json#L18 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test --coverage",
+   "library": null,
+   "app_test": "test target: `pnpm run test --coverage` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/postgres",
+    "SESSION_SECRET": "ci-only-not-a-secret"
+   },
+   "regex": "\u26a1\\ Vitest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/UNLV-CS472-672/2026-F-GROUP3-Makerspace/7e22dc59d9a97d2b6c2f37543716e7678f78bbff/package.json#L18",
+  "https://raw.githubusercontent.com/UNLV-CS472-672/2026-F-GROUP3-Makerspace/7e22dc59d9a97d2b6c2f37543716e7678f78bbff/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

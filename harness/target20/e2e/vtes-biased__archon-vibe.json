@@ -1,0 +1,31 @@
+{
+ "repo": "vtes-biased/archon-vibe",
+ "jobs": [
+  {
+   "job_id": "frontend-build",
+   "name": "Frontend build smoke (playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/vtes-biased/archon-vibe/6266ea42d303cff0ca93d405641f3ae481c01cdc/.github/workflows/ci.yml",
+   "regex": "Frontend\\ build\\ smoke\\ \\(playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright E2E (isolated stack)",
+   "file": ".github/workflows/release.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/vtes-biased/archon-vibe/6266ea42d303cff0ca93d405641f3ae481c01cdc/.github/workflows/release.yml",
+   "regex": "Playwright\\ E2E\\ \\(isolated\\ stack\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

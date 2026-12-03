@@ -1,0 +1,18 @@
+{
+ "repo": "TheLayerUp/thelayerup",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/TheLayerUp/thelayerup/a585ba20f047ec9095d08ba6afa186c68d7bf767/playwright.config.ts",
+   "regex": "End\\-to\\-end\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Hosted\\ API\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "cloud",
+   "name": "Hosted API tests",
+   "postgres": "https://raw.githubusercontent.com/Vidyuthlabstechnologies/myca/c2b8f7f40a6b46fcc3543457461d34aabd472373/.github/workflows/ci.yml#L106 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vidyuthlabstechnologies/myca/c2b8f7f40a6b46fcc3543457461d34aabd472373/.github/workflows/ci.yml#L57 step: npm test",
+     "https://raw.githubusercontent.com/Vidyuthlabstechnologies/myca/c2b8f7f40a6b46fcc3543457461d34aabd472373/cloud/package.json#L9 test: node --test \"test/*.test.mjs\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in cloud",
+   "step_env": {
+    "MYCA_TEST_DATABASE_URL": "postgres://myca@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "MYCA_TEST_DATABASE_URL": "postgres://myca@127.0.0.1:5432/postgres"
+   },
+   "regex": "Hosted\\ API\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "deploy-cloud.yml",
+   ".github/workflows/deploy-cloud.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Vidyuthlabstechnologies/myca/c2b8f7f40a6b46fcc3543457461d34aabd472373/cloud/package.json#L9",
+  "",
+  ""
+ ]
+}

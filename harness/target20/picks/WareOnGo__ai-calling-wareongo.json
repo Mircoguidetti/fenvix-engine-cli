@@ -1,0 +1,63 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/WareOnGo/ai-calling-wareongo/a14fc454df393b317264ab7881780fd5654ef8b0/.github/workflows/check.yml#L10 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/WareOnGo/ai-calling-wareongo/a14fc454df393b317264ab7881780fd5654ef8b0/.github/workflows/check.yml#L36 step: npm test",
+     "https://raw.githubusercontent.com/WareOnGo/ai-calling-wareongo/a14fc454df393b317264ab7881780fd5654ef8b0/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:local-test-only@127.0.0.1:5432/postgres",
+    "TEST_DATABASE_URL": "postgres://postgres:local-test-only@127.0.0.1:5432/postgres",
+    "DATABASE_SSL": "disable",
+    "SESSION_SECRET": "ci-session-signing-key-not-for-deployment",
+    "ENABLE_ENRICHMENT": "false"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/WareOnGo/ai-calling-wareongo/a14fc454df393b317264ab7881780fd5654ef8b0/package.json#L13",
+  "https://raw.githubusercontent.com/WareOnGo/ai-calling-wareongo/a14fc454df393b317264ab7881780fd5654ef8b0/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

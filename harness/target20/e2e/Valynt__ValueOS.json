@@ -1,0 +1,55 @@
+{
+ "repo": "Valynt/ValueOS",
+ "jobs": [
+  {
+   "job_id": "accessibility-audit",
+   "name": "accessibility-audit",
+   "file": ".github/workflows/pr-fast.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/Valynt/ValueOS/545bef2a568d7bde1717d128ed364279b110b60f/playwright.config.ts",
+   "regex": "accessibility\\-audit( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-critical",
+   "name": "e2e-critical",
+   "file": ".github/workflows/pr-fast.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/Valynt/ValueOS/545bef2a568d7bde1717d128ed364279b110b60f/playwright.config.ts",
+   "regex": "e2e\\-critical( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "performance-smoke",
+   "name": "performance-smoke",
+   "file": ".github/workflows/pr-fast.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/Valynt/ValueOS/545bef2a568d7bde1717d128ed364279b110b60f/playwright.config.ts",
+   "regex": "performance\\-smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "accessibility-audit",
+   "name": "accessibility-audit",
+   "file": ".github/workflows/main-verify.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/Valynt/ValueOS/545bef2a568d7bde1717d128ed364279b110b60f/playwright.config.ts",
+   "regex": "accessibility\\-audit( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vitaltechmyanmar/vitaltech-qgs/a95b41c9163089e6d5090d3157464cdd1a3809cf/.github/workflows/deploy.yml#L31 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vitaltechmyanmar/vitaltech-qgs/a95b41c9163089e6d5090d3157464cdd1a3809cf/.github/workflows/deploy.yml#L73 step: pnpm test",
+     "https://raw.githubusercontent.com/vitaltechmyanmar/vitaltech-qgs/a95b41c9163089e6d5090d3157464cdd1a3809cf/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://qgs:qgs@localhost:5432/qgs_test?sslmode=disable"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/vitaltechmyanmar/vitaltech-qgs/a95b41c9163089e6d5090d3157464cdd1a3809cf/package.json#L16",
+  "https://raw.githubusercontent.com/vitaltechmyanmar/vitaltech-qgs/a95b41c9163089e6d5090d3157464cdd1a3809cf/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

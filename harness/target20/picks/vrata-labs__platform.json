@@ -1,0 +1,76 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "core"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "core",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vrata-labs/platform/ed69fc4c86287c41139bee7b04b4e718c3188c57/.github/workflows/ci.yml#L62 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vrata-labs/platform/ed69fc4c86287c41139bee7b04b4e718c3188c57/.github/workflows/ci.yml#L200 step: pnpm test",
+     "https://raw.githubusercontent.com/vrata-labs/platform/ed69fc4c86287c41139bee7b04b4e718c3188c57/package.json#L19 test: pnpm -r --if-present test && node --test tools/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {
+    "VRATA_TEST_POSTGRES_URL": "postgres://postgres:postgres@127.0.0.1:5432/vrata_test",
+    "VRATA_TEMPLATE_ROLLBACK_STORAGE_MODULE": "${{ github.workspace }}/.template-rollback/apps/api/dist/storage.js",
+    "VRATA_IDENTITY_ROLLBACK_API_ENTRY": "${{ github.workspace }}/.identity-rollback/apps/api/dist/index.js",
+    "VRATA_BOUNDARY_ROLLBACK_STORAGE_MODULE": "${{ github.workspace }}/.identity-boundary-rollback/apps/api/dist/storage.js",
+    "VRATA_READER_ROLLBACK_STORAGE_MODULE": "${{ github.workspace }}/.room-record-reader-rollback/apps/api/dist/storage.js",
+    "VRATA_PLUGIN_ROLLBACK_STORAGE_MODULE": "${{ github.workspace }}/.plugin-rollback/apps/api/dist/storage.js"
+   },
+   "env": {
+    "VRATA_TEST_POSTGRES_URL": "postgres://postgres:postgres@127.0.0.1:5432/vrata_test",
+    "VRATA_TEMPLATE_ROLLBACK_STORAGE_MODULE": "${{ github.workspace }}/.template-rollback/apps/api/dist/storage.js",
+    "VRATA_IDENTITY_ROLLBACK_API_ENTRY": "${{ github.workspace }}/.identity-rollback/apps/api/dist/index.js",
+    "VRATA_BOUNDARY_ROLLBACK_STORAGE_MODULE": "${{ github.workspace }}/.identity-boundary-rollback/apps/api/dist/storage.js",
+    "VRATA_READER_ROLLBACK_STORAGE_MODULE": "${{ github.workspace }}/.room-record-reader-rollback/apps/api/dist/storage.js",
+    "VRATA_PLUGIN_ROLLBACK_STORAGE_MODULE": "${{ github.workspace }}/.plugin-rollback/apps/api/dist/storage.js"
+   },
+   "regex": "core",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "seat-marker-checks.yml",
+   ".github/workflows/seat-marker-checks.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/vrata-labs/platform/ed69fc4c86287c41139bee7b04b4e718c3188c57/package.json#L19",
+  "",
+  ""
+ ]
+}

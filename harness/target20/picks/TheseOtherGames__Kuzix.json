@@ -1,0 +1,64 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "deploy"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "deploy",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TheseOtherGames/Kuzix/90d463a442889b087d8642ea6733672922b3078e/.github/workflows/deploy.yml#L59 compose step: docker compose --env-file server/.env up (postgres image in docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TheseOtherGames/Kuzix/90d463a442889b087d8642ea6733672922b3078e/.github/workflows/deploy.yml#L29 step: npm test",
+     "https://raw.githubusercontent.com/TheseOtherGames/Kuzix/90d463a442889b087d8642ea6733672922b3078e/package.json#L12 test: node --import tsx --test 'server/src/**/*.test.ts'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://test:test@localhost:5432/test",
+    "JWT_SECRET": "test"
+   },
+   "env": {
+    "REMOTE": "${{ secrets.REMOTE_USER }}@${{ secrets.REMOTE_HOST }}",
+    "REMOTE_PATH": "${{ secrets.REMOTE_PATH }}",
+    "SSH": "ssh -p ${{ secrets.REMOTE_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new",
+    "DATABASE_URL": "postgres://test:test@localhost:5432/test",
+    "JWT_SECRET": "test",
+    "FRONT_URL": "${{ vars.FRONT_URL }}",
+    "VITE_UMAMI_URL": "${{ vars.UMAMI_URL }}",
+    "VITE_UMAMI_WEBSITE_ID": "${{ vars.UMAMI_WEBSITE_ID }}"
+   },
+   "regex": "deploy",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/TheseOtherGames/Kuzix/90d463a442889b087d8642ea6733672922b3078e/package.json#L12",
+  "",
+  ""
+ ]
+}

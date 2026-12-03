@@ -1,0 +1,83 @@
+{
+ "workflow_file": "build-only.yml",
+ "workflow_path": ".github/workflows/build-only.yml",
+ "test_workflow_file": ".github/workflows/build-only.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "\ud83d\udd28\\ Build\\ and\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": "\ud83d\udd28 Build and Test",
+   "postgres": "https://raw.githubusercontent.com/timothywarner-org/az400-demo-app/e30860b055db40e802abdf1e87f10286d2274133/.github/workflows/build-only.yml#L55 services.postgres.image postgres:13",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/timothywarner-org/az400-demo-app/e30860b055db40e802abdf1e87f10286d2274133/.github/workflows/build-only.yml#L127 step: npm test -- --ci --coverage --watchAll=false --verbose",
+     "https://raw.githubusercontent.com/timothywarner-org/az400-demo-app/e30860b055db40e802abdf1e87f10286d2274133/package.json#L9 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --ci --coverage --watchAll=false --verbose",
+   "library": null,
+   "app_test": "test target: `npm test -- --ci --coverage --watchAll=false --verbose` in .",
+   "step_env": {
+    "NODE_ENV": "test",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "robotfleet_test",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "robotfleet_test",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres"
+   },
+   "regex": "\ud83d\udd28\\ Build\\ and\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "ci-cd.yml",
+   ".github/workflows/ci-cd.yml"
+  ],
+  [
+   "multistage-environments.yml",
+   ".github/workflows/multistage-environments.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/timothywarner-org/az400-demo-app/e30860b055db40e802abdf1e87f10286d2274133/package.json#L9",
+  "https://raw.githubusercontent.com/timothywarner-org/az400-demo-app/e30860b055db40e802abdf1e87f10286d2274133/jest.config.js",
+  "config without a serial key"
+ ]
+}

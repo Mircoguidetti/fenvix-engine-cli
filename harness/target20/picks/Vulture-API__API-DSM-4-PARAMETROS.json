@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ testes\\ e\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "Lint, testes e build",
+   "postgres": "https://raw.githubusercontent.com/Vulture-API/API-DSM-4-PARAMETROS/f88248c94093256e1fbf6bdd929546b37db97c5a/.github/workflows/ci.yml#L54 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vulture-API/API-DSM-4-PARAMETROS/f88248c94093256e1fbf6bdd929546b37db97c5a/.github/workflows/ci.yml#L116 step: echo \"::error::Este pipeline mede cobertura com o Vitest, e ele n\u00e3o est\u00e1 nas depend\u00eancias do projeto. Adicione 'vitest' \u00e0s devDependencies (padr\u00e3o do template d"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "echo \"::error::Este pipeline mede cobertura com o Vitest, e ele n\u00e3o est\u00e1 nas depend\u00eancias do projeto. Adicione 'vitest' \u00e0s devDependencies (padr\u00e3o do template do time).\"",
+   "library": null,
+   "app_test": "test target: `echo \"::error::Este pipeline mede cobertura com o Vitest, e ele n\u00e3o est\u00e1 nas depend\u00eancias do projeto. Adicione 'vitest' \u00e0s devDependencies (padr\u00e3o do template d` in ${{ env.APP_DIR }}",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Lint,\\ testes\\ e\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Vulture-API/API-DSM-4-PARAMETROS/f88248c94093256e1fbf6bdd929546b37db97c5a/.github/workflows/ci.yml#L116",
+  "",
+  ""
+ ]
+}

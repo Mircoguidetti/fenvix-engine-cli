@@ -1,0 +1,70 @@
+{
+ "workflow_file": "pr-fast.yml",
+ "workflow_path": ".github/workflows/pr-fast.yml",
+ "test_workflow_file": ".github/workflows/pr-fast.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-supabase"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-supabase",
+   "name": "integration-supabase",
+   "postgres": "https://raw.githubusercontent.com/Valynt/ValueOS/545bef2a568d7bde1717d128ed364279b110b60f/.github/workflows/pr-fast.yml#L1589 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Valynt/ValueOS/545bef2a568d7bde1717d128ed364279b110b60f/.github/workflows/pr-fast.yml step: pnpm --filter @valueos/backend vitest run    src/services/billing/__tests__/security/rls-policies.test.ts    src/services/billing/__tests__/resiliency/advisory-"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @valueos/backend vitest run    src/services/billing/__tests__/security/rls-policies.test.ts    src/services/billing/__tests__/resiliency/advisory-lock-idempotency.test.ts    src/services/billing/__tests__/integration/subscription-lifecycle.test.ts    src/services/billing/__tests__/integration/quota-enforcement.test.ts    src/services/billing/__tests__/integration/metering-pipeline.test.ts    src/services/billing/__tests__/integration/webhook-events.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @valueos/backend vitest run    src/services/billing/__tests__/security/rls-policies.test.ts    src/services/billing/__tests__/resiliency/advisory-` in .",
+   "step_env": {
+    "VALUEOS_TEST_REAL_INTEGRATION": "true",
+    "SUPABASE_URL": "http://127.0.0.1:54321",
+    "SUPABASE_SERVICE_ROLE_KEY": "${{ secrets.SUPABASE_SERVICE_ROLE_KEY_CI }}"
+   },
+   "env": {
+    "VALUEOS_TEST_REAL_INTEGRATION": "true",
+    "SUPABASE_URL": "http://127.0.0.1:54321",
+    "SUPABASE_SERVICE_ROLE_KEY": "${{ secrets.SUPABASE_SERVICE_ROLE_KEY_CI }}",
+    "VALUEOS_TRUSTED_CONTEXT": "true"
+   },
+   "regex": "integration\\-supabase",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "test.yml",
+   ".github/workflows/_reusable-test.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Valynt/ValueOS/545bef2a568d7bde1717d128ed364279b110b60f/vitest.config.ts#L31",
+  "https://raw.githubusercontent.com/Valynt/ValueOS/545bef2a568d7bde1717d128ed364279b110b60f/vitest.config.ts#L31",
+  ""
+ ]
+}

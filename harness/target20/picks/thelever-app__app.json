@@ -1,0 +1,54 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/thelever-app/app/4c82dfb932be4e9dc7e446881713add7bdf42940/.github/workflows/ci.yml#L25 services.postgres.image postgres:18@sha256:979bccfde35445db618c65107d27d08c6c21339d8dc3ad4c830c6633947be0e4",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/thelever-app/app/4c82dfb932be4e9dc7e446881713add7bdf42940/.github/workflows/ci.yml#L22 step: pnpm test",
+     "https://raw.githubusercontent.com/thelever-app/app/4c82dfb932be4e9dc7e446881713add7bdf42940/package.json#L5 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/thelever"
+   },
+   "regex": "checks / checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/thelever-app/app/4c82dfb932be4e9dc7e446881713add7bdf42940/package.json#L5",
+  "https://raw.githubusercontent.com/thelever-app/app/4c82dfb932be4e9dc7e446881713add7bdf42940/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

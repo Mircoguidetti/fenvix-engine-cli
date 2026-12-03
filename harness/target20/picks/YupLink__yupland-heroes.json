@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ui-release.yml",
+ "workflow_path": ".github/workflows/ui-release.yml",
+ "test_workflow_file": ".github/workflows/ui-release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "UI\\ exact\\ commit\\ build"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "exact-build",
+   "name": "UI exact commit build",
+   "postgres": "https://raw.githubusercontent.com/YupLink/yupland-heroes/de30e7130d9c00d9426c861529cd35920dbe9e89/.github/workflows/ui-release.yml#L17 services.newspaper-postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/YupLink/yupland-heroes/de30e7130d9c00d9426c861529cd35920dbe9e89/.github/workflows/ui-release.yml#L38 step: node --test scripts/ui-release/raid-shop-headers.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/ui-release/raid-shop-headers.test.cjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/ui-release/raid-shop-headers.test.cjs` in .",
+   "step_env": {},
+   "env": {
+    "EXPECTED_SHA": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "NEWSPAPER_TEST_DATABASE_URL": "postgres://postgres:newspaper_test_only@127.0.0.1:5432/newspaper_test",
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "GITHUB_SHA": "${{ github.event.pull_request.head.sha || github.sha }}"
+   },
+   "regex": "UI\\ exact\\ commit\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/YupLink/yupland-heroes/de30e7130d9c00d9426c861529cd35920dbe9e89/.github/workflows/ui-release.yml#L38",
+  "",
+  ""
+ ]
+}

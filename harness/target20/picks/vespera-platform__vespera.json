@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vespera-platform/vespera/903521f4d6d2577165f711304d80a1fb25bac788/.github/workflows/ci.yaml#L13 services.postgres.image postgres:16@sha256:23fdb7b8156ad34bc663ed911f360764c5a5e237d6d70d1e379e025f63439a2f",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vespera-platform/vespera/903521f4d6d2577165f711304d80a1fb25bac788/.github/workflows/ci.yaml#L42 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://ci:ci@localhost:5432/ci",
+    "WEBHOOK_URL": "http://localhost/webhook",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/vespera-platform/vespera/903521f4d6d2577165f711304d80a1fb25bac788/.github/workflows/ci.yaml#L42",
+  "",
+  ""
+ ]
+}

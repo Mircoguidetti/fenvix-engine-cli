@@ -1,0 +1,30 @@
+{
+ "repo": "TwoToned/gearflow",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E (smoke + a11y)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/TwoToned/gearflow/1c2d4da36b4ed755ebc4058cc9a0d5014a6e0c0c/playwright.config.ts",
+   "regex": "E2E\\ \\(smoke\\ \\+\\ a11y\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-harness",
+   "name": "E2E (seeded harness \u2014 revenue path)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/TwoToned/gearflow/1c2d4da36b4ed755ebc4058cc9a0d5014a6e0c0c/playwright.config.ts",
+   "regex": "E2E\\ \\(seeded\\ harness\\ \u2014\\ revenue\\ path\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

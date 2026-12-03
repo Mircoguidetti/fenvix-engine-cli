@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci-batch.yml",
+ "workflow_path": ".github/workflows/ci-batch.yml",
+ "test_workflow_file": ".github/workflows/ci-batch.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-batch"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-batch",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Town-Signal/TownSignalServer/9bd02055d25a2a301e216b6f45c8ee9aaf4dd09b/.github/workflows/ci-batch.yml#L34 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Town-Signal/TownSignalServer/9bd02055d25a2a301e216b6f45c8ee9aaf4dd09b/.github/workflows/ci-batch.yml#L66 step: pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q",
+   "library": null,
+   "app_test": "test target: `pytest -q` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://townsignal:townsignal@localhost:5432/townsignal"
+   },
+   "regex": "test\\-batch",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Town-Signal/TownSignalServer/9bd02055d25a2a301e216b6f45c8ee9aaf4dd09b/.github/workflows/ci-batch.yml#L66",
+  "https://raw.githubusercontent.com/Town-Signal/TownSignalServer/9bd02055d25a2a301e216b6f45c8ee9aaf4dd09b/pyproject.toml",
+  "config without -n"
+ ]
+}

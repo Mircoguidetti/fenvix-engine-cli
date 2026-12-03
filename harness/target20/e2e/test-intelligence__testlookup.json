@@ -1,0 +1,30 @@
+{
+ "repo": "test-intelligence/testlookup",
+ "jobs": [
+  {
+   "job_id": "docs-diagram-render",
+   "name": "Docs \u2014 Diagrams draw and fit",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "./frontend/playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/test-intelligence/testlookup/488850d8383ae359f782cca7c003c239e1969a16/./frontend/playwright.config.ts",
+   "regex": "Docs\\ \u2014\\ Diagrams\\ draw\\ and\\ fit( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-hermetic",
+   "name": "Frontend \u2014 Hermetic journeys (${{ matrix.shard }}/4)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/test-intelligence/testlookup/488850d8383ae359f782cca7c003c239e1969a16/.github/workflows/ci.yml",
+   "regex": "Frontend\\ \u2014\\ Hermetic\\ journeys\\ \\(.*?/4\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  }
+ ],
+ "other_workflows": []
+}

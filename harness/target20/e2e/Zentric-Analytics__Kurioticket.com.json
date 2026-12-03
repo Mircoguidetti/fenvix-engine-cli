@@ -1,0 +1,30 @@
+{
+ "repo": "Zentric-Analytics/Kurioticket.com",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "flight-mobile-header",
+   "name": "Flight mobile header browser regression",
+   "file": ".github/workflows/flights-mobile-header.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Zentric-Analytics/Kurioticket.com/cc1a3784828427d6e8d3ad9e71a76d979df5fb19/.github/workflows/flights-mobile-header.yml",
+   "regex": "Flight\\ mobile\\ header\\ browser\\ regression( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "hotel-resilience",
+   "name": "Hotel PostgreSQL and return navigation",
+   "file": ".github/workflows/hotel-search-resilience.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Zentric-Analytics/Kurioticket.com/cc1a3784828427d6e8d3ad9e71a76d979df5fb19/.github/workflows/hotel-search-resilience.yml",
+   "regex": "Hotel\\ PostgreSQL\\ and\\ return\\ navigation( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

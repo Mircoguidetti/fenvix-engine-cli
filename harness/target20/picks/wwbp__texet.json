@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Run Tests",
+   "postgres": "https://raw.githubusercontent.com/wwbp/texet/f60cf3f1ff9f9bc77aa9d831928fec5cf264dbd5/.github/workflows/ci.yml#L19 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wwbp/texet/f60cf3f1ff9f9bc77aa9d831928fec5cf264dbd5/.github/workflows/ci.yml#L66 step: uv run pytest --cov"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "uv run pytest --cov",
+   "library": null,
+   "app_test": "test target: `uv run pytest --cov` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://texet:texet_ci_password@127.0.0.1:5432/texet",
+    "DATABASE_URL_TEST": "postgresql+asyncpg://texet:texet_ci_password@127.0.0.1:5432/texet_test",
+    "OPENAI_API_KEY": "ci-test-key",
+    "OPENAI_MODEL": "gpt-4o-mini",
+    "SMS_OUTBOUND_URL": "",
+    "ADMIN_USERNAME": "admin",
+    "ADMIN_PASSWORD": "admin",
+    "ADMIN_SECRET_KEY": "ci-admin-secret"
+   },
+   "regex": "Run\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/wwbp/texet/f60cf3f1ff9f9bc77aa9d831928fec5cf264dbd5/.github/workflows/ci.yml#L66",
+  "https://raw.githubusercontent.com/wwbp/texet/f60cf3f1ff9f9bc77aa9d831928fec5cf264dbd5/pytest.ini",
+  "config without -n"
+ ]
+}

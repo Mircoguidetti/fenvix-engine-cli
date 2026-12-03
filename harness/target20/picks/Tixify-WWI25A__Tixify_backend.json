@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Tixify-WWI25A/Tixify_backend/be653bcc81c3689432591d4382392ce3d9b4ac2c/.github/workflows/ci.yml#L16 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Tixify-WWI25A/Tixify_backend/be653bcc81c3689432591d4382392ce3d9b4ac2c/.github/workflows/ci.yml#L52 step: npm test",
+     "https://raw.githubusercontent.com/Tixify-WWI25A/Tixify_backend/be653bcc81c3689432591d4382392ce3d9b4ac2c/package.json#L8 test: jest --runInBand --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/tixify_test",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Tixify-WWI25A/Tixify_backend/be653bcc81c3689432591d4382392ce3d9b4ac2c/package.json#L8",
+  "",
+  ""
+ ]
+}

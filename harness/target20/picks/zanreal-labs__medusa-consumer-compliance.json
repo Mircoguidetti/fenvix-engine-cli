@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ \\(module\\ and\\ HTTP\\ against\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration (module and HTTP against Postgres)",
+   "postgres": "https://raw.githubusercontent.com/zanreal-labs/medusa-consumer-compliance/e685fadbf334dafcdb71edd585d85973d11a5d8d/.github/workflows/ci.yml#L52 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/zanreal-labs/medusa-consumer-compliance/e685fadbf334dafcdb71edd585d85973d11a5d8d/.github/workflows/ci.yml#L91 step: pnpm run test:integration",
+     "https://raw.githubusercontent.com/zanreal-labs/medusa-consumer-compliance/e685fadbf334dafcdb71edd585d85973d11a5d8d/package.json#L56 test:integration: medusa plugin:build && vitest run --config vitest.integration.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm run test:integration` in .",
+   "step_env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_TEMP_NAME": "medusa_consumer_compliance_it"
+   },
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_TEMP_NAME": "medusa_consumer_compliance_it"
+   },
+   "regex": "Integration\\ \\(module\\ and\\ HTTP\\ against\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/zanreal-labs/medusa-consumer-compliance/e685fadbf334dafcdb71edd585d85973d11a5d8d/vitest.integration.config.mts#L12",
+  "https://raw.githubusercontent.com/zanreal-labs/medusa-consumer-compliance/e685fadbf334dafcdb71edd585d85973d11a5d8d/vitest.integration.config.mts#L12",
+  ""
+ ]
+}

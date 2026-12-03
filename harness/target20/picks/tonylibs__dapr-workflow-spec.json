@@ -1,0 +1,59 @@
+{
+ "workflow_file": "dws-admin.yml",
+ "workflow_path": ".github/workflows/dws-admin.yml",
+ "test_workflow_file": ".github/workflows/dws-admin.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "compile\\ \\&\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "compile & test",
+   "postgres": "https://raw.githubusercontent.com/tonylibs/dapr-workflow-spec/52192347075e872c2045c6247d3fc1f930dd5326/.github/workflows/dws-admin.yml#L35 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tonylibs/dapr-workflow-spec/52192347075e872c2045c6247d3fc1f930dd5326/.github/workflows/dws-admin.yml#L77 step: pnpm test",
+     "https://raw.githubusercontent.com/tonylibs/dapr-workflow-spec/52192347075e872c2045c6247d3fc1f930dd5326/dws-admin/package.json#L16 test: jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in dws-admin",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://dws:dws@localhost:5432/dws_admin"
+   },
+   "regex": "compile\\ \\&\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/tonylibs/dapr-workflow-spec/52192347075e872c2045c6247d3fc1f930dd5326/dws-admin/package.json#L16",
+  "",
+  ""
+ ]
+}

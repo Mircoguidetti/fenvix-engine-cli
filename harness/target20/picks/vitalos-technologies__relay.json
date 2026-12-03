@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vitalos-technologies/relay/ebf9dbd758e2df9575dcc620c0dcda4e62c045d7/.github/workflows/ci.yml#L12 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vitalos-technologies/relay/ebf9dbd758e2df9575dcc620c0dcda4e62c045d7/.github/workflows/ci.yml#L50 step: pnpm test",
+     "https://raw.githubusercontent.com/vitalos-technologies/relay/ebf9dbd758e2df9575dcc620c0dcda4e62c045d7/package.json#L23 test: vitest run --project unit --project contracts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://socialite:socialite-local-only@localhost:54329/socialite_test",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/vitalos-technologies/relay/ebf9dbd758e2df9575dcc620c0dcda4e62c045d7/vitest.config.ts#L20",
+  "https://raw.githubusercontent.com/vitalos-technologies/relay/ebf9dbd758e2df9575dcc620c0dcda4e62c045d7/vitest.config.ts#L20",
+  ""
+ ]
+}

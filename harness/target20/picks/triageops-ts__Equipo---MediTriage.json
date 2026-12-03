@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Quality\\ Check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "Backend Quality Check",
+   "postgres": "https://raw.githubusercontent.com/triageops-ts/Equipo---MediTriage/7d2801fcdb7c94a1be51550a8aada91d7ea70705/.github/workflows/ci.yml#L39 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/triageops-ts/Equipo---MediTriage/7d2801fcdb7c94a1be51550a8aada91d7ea70705/.github/workflows/ci.yml#L108 step: pytest tests/test_contract_openapi.py -v -rx"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/test_contract_openapi.py -v -rx",
+   "library": null,
+   "app_test": "test target: `pytest tests/test_contract_openapi.py -v -rx` in backend",
+   "step_env": {},
+   "env": {
+    "MIGRATION_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/meditriage_db",
+    "DATABASE_URL": "postgresql://meditriage_app:ci_app_pass@localhost:5432/meditriage_db",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "APP_ENCRYPTION_KEY": "clave-cifrado-solo-para-ci-0123456789",
+    "APP_RUT_HASH_KEY": "clave-hash-rut-solo-para-ci-0123456789",
+    "JWT_SECRET": "clave-jwt-solo-para-ci-0123456789-0123456789-abcdef"
+   },
+   "regex": "Backend\\ Quality\\ Check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/triageops-ts/Equipo---MediTriage/7d2801fcdb7c94a1be51550a8aada91d7ea70705/.github/workflows/ci.yml#L108",
+  "https://raw.githubusercontent.com/triageops-ts/Equipo---MediTriage/7d2801fcdb7c94a1be51550a8aada91d7ea70705/backend/pytest.ini",
+  "config without -n"
+ ]
+}

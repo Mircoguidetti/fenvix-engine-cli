@@ -1,0 +1,84 @@
+{
+ "workflow_file": "build_docker.yml",
+ "workflow_path": ".github/workflows/build_docker.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / Backend\\ \u2014\\ pytest\\ tr\u00ean\\ CSDL\\ d\u1ef1ng\\ m\u1edbi"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend \u2014 pytest tr\u00ean CSDL d\u1ef1ng m\u1edbi",
+   "postgres": "https://raw.githubusercontent.com/VOYA-SignBridge/VOYA-Collector/95c10fc27583aa9ea4f7316864b02b1bd5a93582/.github/workflows/ci.yml#L79 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VOYA-SignBridge/VOYA-Collector/95c10fc27583aa9ea4f7316864b02b1bd5a93582/.github/workflows/ci.yml#L258 step: python -m pytest -q --junitxml=junit-backend.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q --junitxml=junit-backend.xml",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q --junitxml=junit-backend.xml` in backend",
+   "step_env": {
+    "DATABASE_URL": "postgresql://voya_test_app:ci_test_app_password_16_x@localhost:5432/signdb_pytest_ci",
+    "MIGRATION_DATABASE_URL": "postgresql://voya_test_owner:ci_test_owner_password_16@localhost:5432/signdb_pytest_ci",
+    "CONTROL_DATABASE_URL": "postgresql://voya_test_control:ci_test_control_password_16@localhost:5432/signdb_pytest_ci",
+    "VOYA_TEST_OWNER_PASSWORD": "ci_test_owner_password_16",
+    "VOYA_TEST_APP_PASSWORD": "ci_test_app_password_16_x",
+    "VOYA_TEST_CONTROL_PASSWORD": "ci_test_control_password_16",
+    "SMTP_HOST": "smtp.test.invalid",
+    "POSTGRES_DB": "signdb_pytest_ci"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://voya_test_app:ci_test_app_password_16_x@localhost:5432/signdb_pytest_ci",
+    "MIGRATION_DATABASE_URL": "postgresql://voya_test_owner:ci_test_owner_password_16@localhost:5432/signdb_pytest_ci",
+    "VOYA_APP_DB_PASSWORD": "ci_password_16_chars_min",
+    "VOYA_CONTROL_DB_PASSWORD": "ci_control_password_16_min",
+    "CONTROL_DATABASE_URL": "postgresql://voya_test_control:ci_test_control_password_16@localhost:5432/signdb_pytest_ci",
+    "REDIS_URL": "redis://localhost:6379/12",
+    "CELERY_BROKER_URL": "redis://localhost:6379/12",
+    "CELERY_RESULT_BACKEND": "redis://localhost:6379/12",
+    "TTS_REDIS_URL": "redis://localhost:6379/12",
+    "PYTHONPATH": "${{ github.workspace }}/backend",
+    "VOYA_TEST_EMAIL_GMAIL": "ci.gmail.test@example.com",
+    "VOYA_TEST_EMAIL_UNIVERSITY": "ci.sinhvien@student.ctu.example.com",
+    "VOYA_TEST_EMAIL_OWNER": "ci.owner.test@example.com",
+    "EXPECTED_DATABASE": "signdb_pytest_ci",
+    "UPGRADE_DB": "signdb_pytest_upgrade",
+    "PGPASSWORD": "admin",
+    "VOYA_PG_CONTAINER": "-",
+    "VOYA_TEST_DATABASE": "signdb_pytest_ci",
+    "VOYA_TEST_OWNER_PASSWORD": "ci_test_owner_password_16",
+    "VOYA_TEST_APP_PASSWORD": "ci_test_app_password_16_x",
+    "VOYA_TEST_CONTROL_PASSWORD": "ci_test_control_password_16",
+    "SMTP_HOST": "smtp.test.invalid",
+    "POSTGRES_DB": "signdb_pytest_ci"
+   },
+   "regex": "checks / Backend\\ \u2014\\ pytest\\ tr\u00ean\\ CSDL\\ d\u1ef1ng\\ m\u1edbi",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/VOYA-SignBridge/VOYA-Collector/95c10fc27583aa9ea4f7316864b02b1bd5a93582/.github/workflows/ci.yml#L258",
+  "https://raw.githubusercontent.com/VOYA-SignBridge/VOYA-Collector/95c10fc27583aa9ea4f7316864b02b1bd5a93582/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

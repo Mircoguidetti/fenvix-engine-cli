@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/UnlikeOtherAI/deepcrm.live/7420c1230eb46710ca8449303af279d525bbcd12/.github/workflows/ci.yml#L36 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UnlikeOtherAI/deepcrm.live/7420c1230eb46710ca8449303af279d525bbcd12/.github/workflows/ci.yml#L49 step: pnpm test",
+     "https://raw.githubusercontent.com/UnlikeOtherAI/deepcrm.live/7420c1230eb46710ca8449303af279d525bbcd12/package.json#L12 test: turbo run test --concurrency=2",
+     "https://raw.githubusercontent.com/UnlikeOtherAI/deepcrm.live/7420c1230eb46710ca8449303af279d525bbcd12/api/package.json#L12 test: vitest run --passWithNoTests --no-file-parallelism"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://deepcrm:deepcrm@localhost:5432/deepcrm",
+    "DIRECT_DATABASE_URL": "postgresql://deepcrm:deepcrm@localhost:5432/deepcrm"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/UnlikeOtherAI/deepcrm.live/7420c1230eb46710ca8449303af279d525bbcd12/api/package.json#L12",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "verify",
+ "test_job_names": [
+  "verify / verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vtbs-infra/club/e30ea331e1ed6203ef4d5a1548f82a782f00974a/.github/workflows/ci.yml#L30 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vtbs-infra/club/e30ea331e1ed6203ef4d5a1548f82a782f00974a/.github/workflows/ci.yml#L57 step: npm test",
+     "https://raw.githubusercontent.com/vtbs-infra/club/e30ea331e1ed6203ef4d5a1548f82a782f00974a/package.json#L26 test: vitest run --project unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "AUTH_SECRET": "ci-only-secret-that-is-at-least-32-characters",
+    "DATABASE_URL": "postgres://club:club@127.0.0.1:5432/club_test",
+    "TEST_DATABASE_URL": "postgres://club:club@127.0.0.1:5432/club_test"
+   },
+   "regex": "verify / verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/vtbs-infra/club/e30ea331e1ed6203ef4d5a1548f82a782f00974a/package.json#L26",
+  "https://raw.githubusercontent.com/vtbs-infra/club/e30ea331e1ed6203ef4d5a1548f82a782f00974a/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

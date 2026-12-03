@@ -1,0 +1,62 @@
+{
+ "workflow_file": "salecentar-quality.yml",
+ "workflow_path": ".github/workflows/salecentar-quality.yml",
+ "test_workflow_file": ".github/workflows/salecentar-quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/WeDoCareGlobal/we-do-care-global-salecentar/4864861bc26329106e06f1549bf86546950afb21/.github/workflows/salecentar-quality.yml#L13 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/WeDoCareGlobal/we-do-care-global-salecentar/4864861bc26329106e06f1549bf86546950afb21/.github/workflows/salecentar-quality.yml#L37 step: npm test",
+     "https://raw.githubusercontent.com/WeDoCareGlobal/we-do-care-global-salecentar/4864861bc26329106e06f1549bf86546950afb21/apps/salecentar/integration/package.json#L7 test: node --test --test-concurrency=1 test.mjs control.test.mjs central-sso.test.mjs muse-flow.test.mjs db.integration.test.mjs auth.db.integration.test.mjs release."
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in apps/salecentar/integration",
+   "step_env": {
+    "SALECENTAR_REQUIRE_DB_TESTS": "true"
+   },
+   "env": {
+    "SALECENTAR_TEST_DATABASE_URL": "postgres://test:test@127.0.0.1:5432/salecentar_test",
+    "SALECENTAR_REQUIRE_DB_TESTS": "true"
+   },
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/WeDoCareGlobal/we-do-care-global-salecentar/4864861bc26329106e06f1549bf86546950afb21/apps/salecentar/integration/package.json#L7",
+  "",
+  ""
+ ]
+}

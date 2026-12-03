@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typpr\u00fcfung,\\ Build\\ und\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Typpr\u00fcfung, Build und Tests",
+   "postgres": "https://raw.githubusercontent.com/vollholz/discussion-kit/c3895dd75aa83391c31a399983e5005e2c55fc78/.github/workflows/ci.yml#L26 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vollholz/discussion-kit/c3895dd75aa83391c31a399983e5005e2c55fc78/.github/workflows/ci.yml#L51 step: node --test --test-reporter=spec scripts/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test --test-reporter=spec scripts/*.test.ts",
+   "library": null,
+   "app_test": "test target: `node --test --test-reporter=spec scripts/*.test.ts` in .",
+   "step_env": {
+    "BASE_REF": "${{ github.base_ref }}"
+   },
+   "env": {
+    "TEST_POSTGRES_URL": "postgres://postgres:ci-superuser@localhost:5433/postgres",
+    "NODE_AUTH_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "BASE_REF": "${{ github.base_ref }}"
+   },
+   "regex": "Typpr\u00fcfung,\\ Build\\ und\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/vollholz/discussion-kit/c3895dd75aa83391c31a399983e5005e2c55fc78/.github/workflows/ci.yml#L51",
+  "",
+  ""
+ ]
+}

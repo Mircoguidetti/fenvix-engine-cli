@@ -1,0 +1,30 @@
+{
+ "repo": "voidcorp-core/void-starter",
+ "jobs": [
+  {
+   "job_id": "e2e-shard",
+   "name": "e2e-shard",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/voidcorp-core/void-starter/7b8da8973c7bf023b06a4d34b3a0a3896d40c7b8/.github/workflows/ci.yml",
+   "regex": "e2e\\-shard( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/voidcorp-core/void-starter/7b8da8973c7bf023b06a4d34b3a0a3896d40c7b8/.github/workflows/ci.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

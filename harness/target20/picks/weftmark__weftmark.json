@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci-dev-pr.yml",
+ "workflow_path": ".github/workflows/ci-dev-pr.yml",
+ "test_workflow_file": ".github/workflows/ci-dev-pr.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tests\\ \\(pytest\\)"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend tests (pytest)",
+   "postgres": "https://raw.githubusercontent.com/weftmark/weftmark/9905e756e1de108aafd31514003f889d55263dcc/.github/workflows/ci-dev-pr.yml#L124 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/weftmark/weftmark/9905e756e1de108aafd31514003f889d55263dcc/.github/workflows/ci-dev-pr.yml#L143 step: cd backend && python -m pytest tests/ -v --junitxml=junit.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "cd backend && python -m pytest tests/ -v --junitxml=junit.xml",
+   "library": null,
+   "app_test": "test target: `cd backend && python -m pytest tests/ -v --junitxml=junit.xml` in .",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "weaving_user",
+    "POSTGRES_PASSWORD": "ci_test_password"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "weaving_user",
+    "POSTGRES_PASSWORD": "ci_test_password"
+   },
+   "regex": "Backend\\ tests\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci-hotfix.yml",
+   ".github/workflows/ci-hotfix.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/weftmark/weftmark/9905e756e1de108aafd31514003f889d55263dcc/.github/workflows/ci-dev-pr.yml#L143",
+  "https://raw.githubusercontent.com/weftmark/weftmark/9905e756e1de108aafd31514003f889d55263dcc/backend/pytest.ini",
+  "config without -n"
+ ]
+}

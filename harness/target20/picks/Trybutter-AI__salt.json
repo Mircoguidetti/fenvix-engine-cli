@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck,\\ build\\ and\\ schema\\ integrity"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Typecheck, build and schema integrity",
+   "postgres": "https://raw.githubusercontent.com/Trybutter-AI/salt/8c26449247315f837842f5bf2e8e2eebcc3b4944/.github/workflows/ci.yml#L23 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Trybutter-AI/salt/8c26449247315f837842f5bf2e8e2eebcc3b4944/.github/workflows/ci.yml#L59 step: npm test",
+     "https://raw.githubusercontent.com/Trybutter-AI/salt/8c26449247315f837842f5bf2e8e2eebcc3b4944/package.json#L13 test: node --test --test-concurrency=1 test/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/salt_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/salt_test",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "Typecheck,\\ build\\ and\\ schema\\ integrity",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Trybutter-AI/salt/8c26449247315f837842f5bf2e8e2eebcc3b4944/package.json#L13",
+  "",
+  ""
+ ]
+}

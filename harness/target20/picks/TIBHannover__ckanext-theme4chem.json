@@ -1,0 +1,62 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TIBHannover/ckanext-theme4chem/0c276267a56fc4f1852ef4a22d3c7ed58c38a23a/.github/workflows/test.yml#L15 services.postgres.image ckan/ckan-postgres-dev:2.9",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TIBHannover/ckanext-theme4chem/0c276267a56fc4f1852ef4a22d3c7ed58c38a23a/.github/workflows/test.yml#L47 step: pytest --ckan-ini=test.ini --cov=ckanext.statictheme --disable-warnings ckanext/statictheme"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --ckan-ini=test.ini --cov=ckanext.statictheme --disable-warnings ckanext/statictheme",
+   "library": null,
+   "app_test": "test target: `pytest --ckan-ini=test.ini --cov=ckanext.statictheme --disable-warnings ckanext/statictheme` in .",
+   "step_env": {},
+   "env": {
+    "CKAN_SQLALCHEMY_URL": "postgresql://ckan_default:pass@postgres/ckan_test",
+    "CKAN_DATASTORE_WRITE_URL": "postgresql://datastore_write:pass@postgres/datastore_test",
+    "CKAN_DATASTORE_READ_URL": "postgresql://datastore_read:pass@postgres/datastore_test",
+    "CKAN_SOLR_URL": "http://solr:8983/solr/ckan",
+    "CKAN_REDIS_URL": "redis://redis:6379/1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/TIBHannover/ckanext-theme4chem/0c276267a56fc4f1852ef4a22d3c7ed58c38a23a/.github/workflows/test.yml#L47",
+  "",
+  ""
+ ]
+}

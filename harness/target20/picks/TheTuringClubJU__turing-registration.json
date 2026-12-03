@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests\\ \\(Pytest\\ \\&\\ Coverage\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": "Backend Tests (Pytest & Coverage)",
+   "postgres": "https://raw.githubusercontent.com/TheTuringClubJU/turing-registration/45c8e9f56d100d263a735339456e2fdd15c9d198/.github/workflows/ci.yml#L18 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TheTuringClubJU/turing-registration/45c8e9f56d100d263a735339456e2fdd15c9d198/.github/workflows/ci.yml#L53 step: python -m pytest --cov=app --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest --cov=app --cov-report=term-missing",
+   "library": null,
+   "app_test": "test target: `python -m pytest --cov=app --cov-report=term-missing` in .",
+   "step_env": {
+    "PYTHONPATH": ".",
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/turing_registration_test",
+    "BREVO_API_KEY": "test-brevo-api-key",
+    "JWT_SECRET": "test-jwt-secret-ci"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/turing_registration_test",
+    "PYTHONPATH": ".",
+    "BREVO_API_KEY": "test-brevo-api-key",
+    "JWT_SECRET": "test-jwt-secret-ci"
+   },
+   "regex": "Backend\\ Tests\\ \\(Pytest\\ \\&\\ Coverage\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/TheTuringClubJU/turing-registration/45c8e9f56d100d263a735339456e2fdd15c9d198/.github/workflows/ci.yml#L53",
+  "",
+  ""
+ ]
+}

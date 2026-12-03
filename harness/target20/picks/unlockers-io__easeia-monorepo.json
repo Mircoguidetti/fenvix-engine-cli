@@ -1,0 +1,73 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/unlockers-io/easeia-monorepo/0d6e9bfc15d172079631a7e4acdcff58dbe7e2dc/.github/workflows/check.yml#L19 services.postgres.image pgvector/pgvector:pg18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/unlockers-io/easeia-monorepo/0d6e9bfc15d172079631a7e4acdcff58dbe7e2dc/.github/workflows/check.yml#L106 step: node .github/ci/ci.mjs run test -- pnpm test",
+     "https://raw.githubusercontent.com/unlockers-io/easeia-monorepo/0d6e9bfc15d172079631a7e4acdcff58dbe7e2dc/package.json#L27 test: turbo run test",
+     "https://raw.githubusercontent.com/unlockers-io/easeia-monorepo/0d6e9bfc15d172079631a7e4acdcff58dbe7e2dc/apps/api/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node .github/ci/ci.mjs run test -- pnpm test",
+   "library": null,
+   "app_test": "test target: `node .github/ci/ci.mjs run test -- pnpm test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:easeia_test@localhost:5432/easeia_test",
+    "PGAPPNAME": "easeia:ci:test",
+    "REDIS_URL": "redis://localhost:6379",
+    "TEST_DATABASE": "true",
+    "TEST_REDIS": "true",
+    "TURBO_CONCURRENCY": "1"
+   },
+   "env": {
+    "GITLEAKS_VERSION": "8.30.1",
+    "GITLEAKS_SHA256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+    "DATABASE_URL": "postgresql://postgres:easeia_test@localhost:5432/easeia_test",
+    "PGAPPNAME": "easeia:ci:test",
+    "REDIS_URL": "redis://localhost:6379",
+    "TEST_DATABASE": "true",
+    "TEST_REDIS": "true",
+    "TURBO_CONCURRENCY": "1",
+    "ZIZMOR_VERSION": "1.31.1",
+    "ZIZMOR_SHA256": "d185f726bdaf92df78273217dfdd24ebcd6b0ef48cf3ce776ff5762b6e138c99"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/unlockers-io/easeia-monorepo/0d6e9bfc15d172079631a7e4acdcff58dbe7e2dc/apps/api/package.json#L13",
+  "https://raw.githubusercontent.com/unlockers-io/easeia-monorepo/0d6e9bfc15d172079631a7e4acdcff58dbe7e2dc/apps/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

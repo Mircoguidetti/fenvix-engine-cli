@@ -1,0 +1,69 @@
+{
+ "workflow_file": "validate.yml",
+ "workflow_path": ".github/workflows/validate.yml",
+ "test_workflow_file": ".github/workflows/validate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/xian-technology/xian-abci/d4a517f91df681e1d80ba204f8931c3923d66ee1/.github/workflows/validate.yml#L17 services.postgres.image postgres:18.7",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/xian-technology/xian-abci/d4a517f91df681e1d80ba204f8931c3923d66ee1/.github/workflows/validate.yml#L130 step: uv run --no-sync pytest tests/unit/test_admission_parity.py tests/integration/test_crash_replay.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest tests/unit/test_admission_parity.py tests/integration/test_crash_replay.py",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest tests/unit/test_admission_parity.py tests/integration/test_crash_replay.py` in xian-abci",
+   "step_env": {
+    "UV_PROJECT_ENVIRONMENT": "${{ runner.temp }}/xian-abci-locked",
+    "XIAN_CONFIGS_DIR": "${{ github.workspace }}/xian-configs"
+   },
+   "env": {
+    "REF_NAME": "${{ steps.branch-ref.outputs.ref }}",
+    "UV_PROJECT_ENVIRONMENT": "${{ runner.temp }}/xian-abci-locked",
+    "XIAN_CONFIGS_DIR": "${{ github.workspace }}/xian-configs",
+    "XIAN_ABCI_COVERAGE": "1",
+    "XIAN_TEST_BDS_DSN": "postgresql://postgres:1234@localhost:5432/xian",
+    "XIAN_PY_DIR": "${{ github.workspace }}/xian-py",
+    "XIAN_JS_DIR": "${{ github.workspace }}/xian-js"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/xian-technology/xian-abci/d4a517f91df681e1d80ba204f8931c3923d66ee1/.github/workflows/validate.yml#L130",
+  "",
+  ""
+ ]
+}

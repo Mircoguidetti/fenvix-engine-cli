@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ types,\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "Lint, types, tests",
+   "postgres": "https://raw.githubusercontent.com/vezzi-team/vezzi-backend/97a9089d9cb0048303608e4b29e845e78a7358b6/.github/workflows/ci.yml#L18 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vezzi-team/vezzi-backend/97a9089d9cb0048303608e4b29e845e78a7358b6/.github/workflows/ci.yml#L44 step: uv run pytest --cov --cov-report=term-missing:skip-covered"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --cov --cov-report=term-missing:skip-covered",
+   "library": null,
+   "app_test": "test target: `uv run pytest --cov --cov-report=term-missing:skip-covered` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://vezzi:vezzi@localhost:5432/vezzi_test"
+   },
+   "regex": "Lint,\\ types,\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/vezzi-team/vezzi-backend/97a9089d9cb0048303608e4b29e845e78a7358b6/.github/workflows/ci.yml#L44",
+  "https://raw.githubusercontent.com/vezzi-team/vezzi-backend/97a9089d9cb0048303608e4b29e845e78a7358b6/pyproject.toml",
+  "config without -n"
+ ]
+}

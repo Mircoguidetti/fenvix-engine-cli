@@ -1,0 +1,70 @@
+{
+ "workflow_file": "pipeline.yml",
+ "workflow_path": ".github/workflows/pipeline.yml",
+ "test_workflow_file": ".github/workflows/pipeline.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run Tests",
+   "postgres": "https://raw.githubusercontent.com/the-humble-village/naru_website/7b7a8418825884bdd4cad220cdbbbb4e92d35f1d/.github/workflows/pipeline.yml#L82 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/the-humble-village/naru_website/7b7a8418825884bdd4cad220cdbbbb4e92d35f1d/.github/workflows/pipeline.yml#L144 step: pnpm test",
+     "https://raw.githubusercontent.com/the-humble-village/naru_website/7b7a8418825884bdd4cad220cdbbbb4e92d35f1d/package.json#L6 test: turbo run test",
+     "https://raw.githubusercontent.com/the-humble-village/naru_website/7b7a8418825884bdd4cad220cdbbbb4e92d35f1d/apps/backend/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/naru_test",
+    "JWT_SECRET": "test-jwt-secret-for-testing-only",
+    "JWT_REFRESH_SECRET": "test-jwt-refresh-secret-for-testing-only",
+    "NODE_ENV": "test",
+    "TURBO_FORCE": "${{ env.IS_DEPLOY }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/naru_test",
+    "JWT_SECRET": "test-jwt-secret-for-testing-only",
+    "JWT_REFRESH_SECRET": "test-jwt-refresh-secret-for-testing-only",
+    "NODE_ENV": "test",
+    "TURBO_FORCE": "${{ env.IS_DEPLOY }}"
+   },
+   "regex": "Run\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/the-humble-village/naru_website/7b7a8418825884bdd4cad220cdbbbb4e92d35f1d/apps/backend/vitest.config.ts#L22",
+  "https://raw.githubusercontent.com/the-humble-village/naru_website/7b7a8418825884bdd4cad220cdbbbb4e92d35f1d/apps/backend/vitest.config.ts#L22",
+  ""
+ ]
+}

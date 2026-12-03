@@ -1,0 +1,102 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/tests-backend-credentialed.yml",
+ "caller_job": "test-backend-credentialed",
+ "test_job_names": [
+  "test\\-backend\\-credentialed / backend\\-credentialed\\-tests"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-credentialed-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vouchington/vouchington/7fcbffa3129c0509a5f904b9fe4d249d32bdd8f6/.github/workflows/tests-backend-credentialed.yml#L61 services.postgres.image ghcr.io/vouchington/dependency-pgvector:pg18@sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vouchington/vouchington/7fcbffa3129c0509a5f904b9fe4d249d32bdd8f6/.github/workflows/tests-backend-credentialed.yml#L138 step: pnpm exec ./ci/with-node-test-options vitest run --bail=3 --project backend-aws"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec ./ci/with-node-test-options vitest run --bail=3 --project backend-aws",
+   "library": null,
+   "app_test": "test target: `pnpm exec ./ci/with-node-test-options vitest run --bail=3 --project backend-aws` in .",
+   "step_env": {
+    "GIT_COMMIT": "${{ github.sha }}",
+    "CI_PROJECT": "backend-credentialed",
+    "VITEST_CI_REPORTERS": "run",
+    "VITEST_JUNIT_OUTPUT_FILE": "backend-credentialed-test-report.junit.xml",
+    "VITEST_COVERAGE_ENABLED": "false"
+   },
+   "env": {
+    "AWS_REGION": "us-west-2",
+    "VITEST_MAX_WORKERS": "3",
+    "VITEST_DIAGNOSTICS": "${{ vars.VITEST_DIAGNOSTICS == '1' && '1' || '0' }}",
+    "VALKEY_IMAGE": "ghcr.io/vouchington/dependency-valkey:9.1.0@sha256:16004aceeb7a1246e2d1bb85d353e38120eb440951cb7d0c971b6d63fda5b3d7",
+    "VALKEY_CONTAINER": "voucha-valkey",
+    "SEGMENT_DOWNLOAD_TIMEOUT_MINS": "1",
+    "AWS_TEST_ROLE_ARN": "${{ secrets.AWS_TEST_ROLE_ARN }}",
+    "ARTIFACT_NAME": "${{ inputs.name }}",
+    "ARTIFACT_PATTERN": "${{ inputs.pattern }}",
+    "ARTIFACT_EXPECTED_NAMES": "${{ inputs.expected-names }}",
+    "ARTIFACT_WAIT_TIMEOUT_SECONDS": "${{ inputs.wait-timeout-seconds }}",
+    "ARTIFACT_POLL_INTERVAL_SECONDS": "${{ inputs.poll-interval-seconds }}",
+    "ARTIFACT_PATH": "${{ inputs.path }}",
+    "ARTIFACT_MERGE_MULTIPLE": "${{ inputs.merge-multiple }}",
+    "GH_TOKEN": "${{ inputs.github-token }}",
+    "ARTIFACT_REPOSITORY": "${{ inputs.repository }}",
+    "ARTIFACT_RUN_ID": "${{ inputs.run-id }}",
+    "GIT_COMMIT": "${{ github.sha }}",
+    "CI_PROJECT": "backend-credentialed",
+    "VITEST_CI_REPORTERS": "run",
+    "VITEST_JUNIT_OUTPUT_FILE": "backend-credentialed-test-report.junit.xml",
+    "VITEST_COVERAGE_ENABLED": "false"
+   },
+   "regex": "test\\-backend\\-credentialed / backend\\-credentialed\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "backend.yml",
+   ".github/workflows/tests-postgres-schema.yml"
+  ],
+  [
+   "web.yml",
+   ".github/workflows/tests-web-api.yml"
+  ],
+  [
+   "web.yml",
+   ".github/workflows/tests-web-integration.yml"
+  ],
+  [
+   "nightly.yml",
+   ".github/workflows/tests-backend-live-providers.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/vouchington/vouchington/7fcbffa3129c0509a5f904b9fe4d249d32bdd8f6/vitest.config.mts#L49",
+  "https://raw.githubusercontent.com/vouchington/vouchington/7fcbffa3129c0509a5f904b9fe4d249d32bdd8f6/vitest.config.mts#L49",
+  "config not literal"
+ ]
+}

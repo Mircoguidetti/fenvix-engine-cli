@@ -1,0 +1,61 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/UAI-FOUNDRY/UAI-Aegis/5eb77d07fd2328aae692bb726fc7ff369589fb56/.github/workflows/backend.yml#L18 services.postgres.image postgres:16.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UAI-FOUNDRY/UAI-Aegis/5eb77d07fd2328aae692bb726fc7ff369589fb56/.github/workflows/backend.yml#L41 step: pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q",
+   "library": null,
+   "app_test": "test target: `pytest -q` in backend",
+   "step_env": {},
+   "env": {
+    "AEGIS_TEST_DATABASE_URL": "postgresql+asyncpg://aegis:aegis-ci@localhost:5432/aegis_test",
+    "AEGIS_TEST_REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "test \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/UAI-FOUNDRY/UAI-Aegis/5eb77d07fd2328aae692bb726fc7ff369589fb56/.github/workflows/backend.yml#L41",
+  "https://raw.githubusercontent.com/UAI-FOUNDRY/UAI-Aegis/5eb77d07fd2328aae692bb726fc7ff369589fb56/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

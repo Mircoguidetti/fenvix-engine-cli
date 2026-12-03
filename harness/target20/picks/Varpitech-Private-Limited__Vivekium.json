@@ -1,0 +1,133 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tests\\ and\\ agent\\ evaluation",
+  "Harness\\ \\(smoke,\\ regression,\\ integration,\\ adversarial,\\ safety\\)",
+  "Golden\\ end\\-to\\-end\\ journey"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend tests and agent evaluation",
+   "postgres": "https://raw.githubusercontent.com/Varpitech-Private-Limited/Vivekium/51c72b33cf2f17493aa8ce69d6af73f2f54d692b/.github/workflows/ci.yml#L74 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Varpitech-Private-Limited/Vivekium/51c72b33cf2f17493aa8ce69d6af73f2f54d692b/.github/workflows/ci.yml#L179 step: pytest -q --no-header --cov --cov-report=json:coverage.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q --no-header --cov --cov-report=json:coverage.json",
+   "library": null,
+   "app_test": "test target: `pytest -q --no-header --cov --cov-report=json:coverage.json` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://pickready:pickready@localhost:5432/pickready",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://pickready:pickready@localhost:5432/pickready",
+    "JWT_SECRET": "ci-only-not-a-real-secret-value",
+    "IS_PR": "${{ github.event_name == 'pull_request' }}",
+    "AREA_CHANGED": "${{ steps.changes.outputs.area }}"
+   },
+   "regex": "Backend\\ tests\\ and\\ agent\\ evaluation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "harness",
+   "name": "Harness (smoke, regression, integration, adversarial, safety)",
+   "postgres": "https://raw.githubusercontent.com/Varpitech-Private-Limited/Vivekium/51c72b33cf2f17493aa8ce69d6af73f2f54d692b/.github/workflows/ci.yml#L74 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Varpitech-Private-Limited/Vivekium/51c72b33cf2f17493aa8ce69d6af73f2f54d692b/.github/workflows/ci.yml#L357 step: pytest tests/test_harness_scenarios.py -q --no-header"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/test_harness_scenarios.py -q --no-header",
+   "library": null,
+   "app_test": "test target: `pytest tests/test_harness_scenarios.py -q --no-header` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://pickready:pickready@localhost:5432/pickready",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "JWT_SECRET": "ci-only-not-a-real-secret-value",
+    "TASK_DISPATCH_BACKEND": "record",
+    "IS_PR": "${{ github.event_name == 'pull_request' }}",
+    "AREA_CHANGED": "${{ steps.changes.outputs.area }}"
+   },
+   "regex": "Harness\\ \\(smoke,\\ regression,\\ integration,\\ adversarial,\\ safety\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "golden-journey",
+   "name": "Golden end-to-end journey",
+   "postgres": "https://raw.githubusercontent.com/Varpitech-Private-Limited/Vivekium/51c72b33cf2f17493aa8ce69d6af73f2f54d692b/.github/workflows/ci.yml#L74 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Varpitech-Private-Limited/Vivekium/51c72b33cf2f17493aa8ce69d6af73f2f54d692b/.github/workflows/ci.yml#L567 step: pytest tests/test_golden_journey.py -q --no-header"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/test_golden_journey.py -q --no-header",
+   "library": null,
+   "app_test": "test target: `pytest tests/test_golden_journey.py -q --no-header` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://pickready:pickready@localhost:5432/pickready",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "JWT_SECRET": "ci-only-not-a-real-secret-value",
+    "TASK_DISPATCH_BACKEND": "record",
+    "IS_PR": "${{ github.event_name == 'pull_request' }}",
+    "AREA_CHANGED": "${{ steps.changes.outputs.area }}"
+   },
+   "regex": "Golden\\ end\\-to\\-end\\ journey",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Varpitech-Private-Limited/Vivekium/51c72b33cf2f17493aa8ce69d6af73f2f54d692b/.github/workflows/ci.yml#L179",
+  "https://raw.githubusercontent.com/Varpitech-Private-Limited/Vivekium/51c72b33cf2f17493aa8ce69d6af73f2f54d692b/backend/pytest.ini",
+  "config without -n"
+ ]
+}

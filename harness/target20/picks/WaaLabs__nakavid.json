@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/WaaLabs/nakavid/ce5d03d2aecaf7636be39a93048c651d9b563225/.github/workflows/ci.yml#L13 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/WaaLabs/nakavid/ce5d03d2aecaf7636be39a93048c651d9b563225/.github/workflows/ci.yml#L62 step: npm test --prefix frontend",
+     "https://raw.githubusercontent.com/WaaLabs/nakavid/ce5d03d2aecaf7636be39a93048c651d9b563225/frontend/package.json#L9 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --prefix frontend",
+   "library": null,
+   "app_test": "test target: `npm test --prefix frontend` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_DB": "nakavid",
+    "POSTGRES_USER": "nakavid",
+    "POSTGRES_PASSWORD": "nakavid",
+    "POSTGRES_HOST": "127.0.0.1",
+    "POSTGRES_PORT": "5432",
+    "NAKAVID_STORAGE_ROOT": "./data/nakavid/",
+    "DJANGO_SECRET_KEY": "ci-not-secret",
+    "DJANGO_DEBUG": "0",
+    "DJANGO_ALLOWED_HOSTS": "localhost,127.0.0.1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/WaaLabs/nakavid/ce5d03d2aecaf7636be39a93048c651d9b563225/frontend/package.json#L9",
+  "https://raw.githubusercontent.com/WaaLabs/nakavid/ce5d03d2aecaf7636be39a93048c651d9b563225/frontend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

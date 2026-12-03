@@ -1,0 +1,67 @@
+{
+ "repo": "TogetherWeOwn/nntunev2",
+ "jobs": [
+  {
+   "job_id": "e2e-lint",
+   "name": "e2e-lint",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/TogetherWeOwn/nntunev2/123bb9b116587c73ce5f8e15bd2d9fffe1c48478/.github/workflows/ci.yml",
+   "regex": "e2e\\-lint( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "web-e2e",
+   "name": "web-e2e (${{ matrix.shard }}/8)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 8 jobs",
+   "evidence": "https://raw.githubusercontent.com/TogetherWeOwn/nntunev2/123bb9b116587c73ce5f8e15bd2d9fffe1c48478/.github/workflows/ci.yml",
+   "regex": "web\\-e2e\\ \\(.*?/8\\)( \\(.*\\))?",
+   "matrix_jobs": 8
+  },
+  {
+   "job_id": "history-fixture",
+   "name": "history-fixture",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ github.event_name == 'pull_request' && github.run_attempt == 1 && github.event.pull_request.head.repo.full_name == github.repository && contains(fromJSON('[\"Rick7C2\", \"togetherweown[bot]\"]'), github.actor) && contains(fromJSON('[\"Rick7C2\", \"togetherweown[bot]\"]'), github.triggering_actor) && contains(fromJSON('[\"Rick7C2\", \"togetherweown[bot]\"]'), github.event.pull_request.user.login) && vars.CI_BLACKSMITH_2VCPU == 'blacksmith-2vcpu-ubuntu-2404' && vars.CI_BLACKSMITH_2VCPU || 'ubuntu-latest' }}",
+   "why": "Playwright default workers (half the runner's cores), apps/web/playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/TogetherWeOwn/nntunev2/123bb9b116587c73ce5f8e15bd2d9fffe1c48478/.github/workflows/ci.yml",
+   "regex": "history\\-fixture( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "web-a11y",
+   "name": "web-a11y",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ github.event_name == 'pull_request' && github.run_attempt == 1 && github.event.pull_request.head.repo.full_name == github.repository && contains(fromJSON('[\"Rick7C2\", \"togetherweown[bot]\"]'), github.actor) && contains(fromJSON('[\"Rick7C2\", \"togetherweown[bot]\"]'), github.triggering_actor) && contains(fromJSON('[\"Rick7C2\", \"togetherweown[bot]\"]'), github.event.pull_request.user.login) && vars.CI_BLACKSMITH_2VCPU == 'blacksmith-2vcpu-ubuntu-2404' && vars.CI_BLACKSMITH_2VCPU || 'ubuntu-latest' }}",
+   "why": "Playwright default workers (half the runner's cores), apps/web/playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/TogetherWeOwn/nntunev2/123bb9b116587c73ce5f8e15bd2d9fffe1c48478/.github/workflows/ci.yml",
+   "regex": "web\\-a11y( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "post-deploy-private-music",
+   "name": "post-deploy private music journey",
+   "file": ".github/workflows/deploy.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/TogetherWeOwn/nntunev2/123bb9b116587c73ce5f8e15bd2d9fffe1c48478/.github/workflows/deploy.yml",
+   "regex": "post\\-deploy\\ private\\ music\\ journey( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

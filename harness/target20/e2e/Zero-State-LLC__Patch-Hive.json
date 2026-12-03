@@ -1,0 +1,18 @@
+{
+ "repo": "Zero-State-LLC/Patch-Hive",
+ "jobs": [
+  {
+   "job_id": "frontend-e2e",
+   "name": "frontend-e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Zero-State-LLC/Patch-Hive/7e588bac34708afefc272b1a399e2ecad9ac73d1/.github/workflows/ci.yml",
+   "regex": "frontend\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

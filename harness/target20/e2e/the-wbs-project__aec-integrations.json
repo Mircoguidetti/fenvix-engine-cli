@@ -1,0 +1,30 @@
+{
+ "repo": "the-wbs-project/aec-integrations",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-shard",
+   "name": "E2E (shard ${{ matrix.shard }}/4)",
+   "file": ".github/workflows/deploy.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-26.04",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/the-wbs-project/aec-integrations/ff38197ab11685cf70fe95b1329e64c73b1b96bf/.github/workflows/deploy.yml",
+   "regex": "E2E\\ \\(shard\\ .*?/4\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "e2e-and-integration",
+   "name": "E2E + axe + edge-cache (local)",
+   "file": ".github/workflows/deploy.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-26.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/the-wbs-project/aec-integrations/ff38197ab11685cf70fe95b1329e64c73b1b96bf/.github/workflows/deploy.yml",
+   "regex": "E2E\\ \\+\\ axe\\ \\+\\ edge\\-cache\\ \\(local\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

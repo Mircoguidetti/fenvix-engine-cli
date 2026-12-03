@@ -1,0 +1,67 @@
+{
+ "workflow_file": "vay2042-preservation-test.yml",
+ "workflow_path": ".github/workflows/vay2042-preservation-test.yml",
+ "test_workflow_file": ".github/workflows/vay2042-preservation-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ 16"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "compare",
+   "name": "PostgreSQL ${{ matrix.postgres }}",
+   "postgres": "https://raw.githubusercontent.com/vayada-marketplace/vayada-platform/32e9c6c248c8d0009e17e6a37ad546227eccd5c4/.github/workflows/vay2042-preservation-test.yml#L26 services.postgres.image ghcr.io/vayada-marketplace/ci-postgres:${{ matrix.postgres }}",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vayada-marketplace/vayada-platform/32e9c6c248c8d0009e17e6a37ad546227eccd5c4/.github/workflows/vay2042-preservation-test.yml#L42 step: node --test scripts/test-vay2042-preservation-compare.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/test-vay2042-preservation-compare.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/test-vay2042-preservation-compare.mjs` in .",
+   "step_env": {
+    "VAY2042_TEST_DATABASE_URL": "postgresql://postgres:fixture@127.0.0.1:5432/postgres",
+    "VAY2042_TEST_PG_MODULE": "${{ runner.temp }}/vay2042-test/node_modules/pg/lib/index.js"
+   },
+   "env": {
+    "ESBUILD_BINARY": "${{ runner.temp }}/vay2042-test/node_modules/.bin/esbuild",
+    "VAY2042_TEST_DATABASE_URL": "postgresql://postgres:fixture@127.0.0.1:5432/postgres",
+    "VAY2042_TEST_PG_MODULE": "${{ runner.temp }}/vay2042-test/node_modules/pg/lib/index.js"
+   },
+   "regex": "PostgreSQL\\ 16",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres": "16"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "vay2042-source-reader-test.yml",
+   ".github/workflows/vay2042-source-reader-test.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/vayada-marketplace/vayada-platform/32e9c6c248c8d0009e17e6a37ad546227eccd5c4/.github/workflows/vay2042-preservation-test.yml#L42",
+  "",
+  ""
+ ]
+}

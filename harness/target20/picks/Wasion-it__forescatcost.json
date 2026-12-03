@@ -1,0 +1,68 @@
+{
+ "workflow_file": "code-test-cache.yml",
+ "workflow_path": ".github/workflows/code-test-cache.yml",
+ "test_workflow_file": ".github/workflows/includes-test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "Validar\\ projeto / Testes\\ backend\\ e\\ frontend"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Testes backend e frontend",
+   "postgres": "https://raw.githubusercontent.com/Wasion-it/forescatcost/d0748c280b72ed7d15d1272052b3e19f7845d006/.github/workflows/includes-test.yml#L19 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Wasion-it/forescatcost/d0748c280b72ed7d15d1272052b3e19f7845d006/.github/workflows/includes-test.yml#L62 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend",
+   "step_env": {},
+   "env": {
+    "AMBIENTE": "dev",
+    "TEST_DATABASE_URL": "postgresql+psycopg://forecast:forecast_ci@127.0.0.1:5432/forecast",
+    "SEED_SENHA": "senha-ci-nao-produtiva"
+   },
+   "regex": "Validar\\ projeto / Testes\\ backend\\ e\\ frontend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "code-test.yml",
+   ".github/workflows/includes-test.yml"
+  ],
+  [
+   "deploy-develop.yml",
+   ".github/workflows/includes-test.yml"
+  ],
+  [
+   "deploy-production.yml",
+   ".github/workflows/includes-test.yml"
+  ],
+  [
+   "deploy-test.yml",
+   ".github/workflows/includes-test.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Wasion-it/forescatcost/d0748c280b72ed7d15d1272052b3e19f7845d006/.github/workflows/includes-test.yml#L62",
+  "https://raw.githubusercontent.com/Wasion-it/forescatcost/d0748c280b72ed7d15d1272052b3e19f7845d006/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

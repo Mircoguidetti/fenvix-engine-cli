@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ types,\\ unit\\ tests,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Lint, types, unit tests, build",
+   "postgres": "https://raw.githubusercontent.com/TheLayerUp/thelayerup/a585ba20f047ec9095d08ba6afa186c68d7bf767/.github/workflows/ci.yml#L26 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TheLayerUp/thelayerup/a585ba20f047ec9095d08ba6afa186c68d7bf767/.github/workflows/ci.yml#L39 step: npm test",
+     "https://raw.githubusercontent.com/TheLayerUp/thelayerup/a585ba20f047ec9095d08ba6afa186c68d7bf767/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Lint,\\ types,\\ unit\\ tests,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/TheLayerUp/thelayerup/a585ba20f047ec9095d08ba6afa186c68d7bf767/package.json#L14",
+  "https://raw.githubusercontent.com/TheLayerUp/thelayerup/a585ba20f047ec9095d08ba6afa186c68d7bf767/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

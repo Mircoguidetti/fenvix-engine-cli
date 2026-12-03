@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Postgres",
+   "postgres": "https://raw.githubusercontent.com/YOLOVibeCode/coachatron/62b9259ddb45ad94ad5710da1355777f39476911/.github/workflows/ci.yml#L61 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/YOLOVibeCode/coachatron/62b9259ddb45ad94ad5710da1355777f39476911/.github/workflows/ci.yml#L87 step: npm run test:pg",
+     "https://raw.githubusercontent.com/YOLOVibeCode/coachatron/62b9259ddb45ad94ad5710da1355777f39476911/package.json#L16 test:pg: node --import tsx --test --test-concurrency=4 test/pg/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:pg",
+   "library": null,
+   "app_test": "test target: `npm run test:pg` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres@localhost:5432/postgres"
+   },
+   "regex": "Postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/YOLOVibeCode/coachatron/62b9259ddb45ad94ad5710da1355777f39476911/package.json#L16",
+  "",
+  ""
+ ]
+}

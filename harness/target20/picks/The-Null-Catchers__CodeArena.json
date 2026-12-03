@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "execution\\-security"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "execution-security",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/The-Null-Catchers/CodeArena/e791577f442f8f3f807569d1e71c577b95f786b8/.github/workflows/ci.yml#L43 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/The-Null-Catchers/CodeArena/e791577f442f8f3f807569d1e71c577b95f786b8/.github/workflows/ci.yml#L44 step: pnpm test:security",
+     "https://raw.githubusercontent.com/The-Null-Catchers/CodeArena/e791577f442f8f3f807569d1e71c577b95f786b8/package.json#L11 test:security: vitest run --config vitest.security.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:security",
+   "library": null,
+   "app_test": "test target: `pnpm test:security` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "execution\\-security",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/The-Null-Catchers/CodeArena/e791577f442f8f3f807569d1e71c577b95f786b8/vitest.security.config.ts#L7",
+  "https://raw.githubusercontent.com/The-Null-Catchers/CodeArena/e791577f442f8f3f807569d1e71c577b95f786b8/vitest.security.config.ts#L7",
+  ""
+ ]
+}

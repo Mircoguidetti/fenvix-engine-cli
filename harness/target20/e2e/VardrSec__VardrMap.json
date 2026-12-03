@@ -1,0 +1,18 @@
+{
+ "repo": "VardrSec/VardrMap",
+ "jobs": [
+  {
+   "job_id": "browser",
+   "name": "Browser acceptance",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/VardrSec/VardrMap/8e3124a66c3047fbd4168ff177951f08370bd86a/.github/workflows/ci.yml",
+   "regex": "Browser\\ acceptance( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backup\\ \\&\\ Restore\\ Drill"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backup",
+   "name": "Backup & Restore Drill",
+   "postgres": "https://raw.githubusercontent.com/TinyCloudLabs/tinycloud-link/508dabb4439b10106f19e5642a2f0a3006325e4f/.github/workflows/ci.yml#L44 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TinyCloudLabs/tinycloud-link/508dabb4439b10106f19e5642a2f0a3006325e4f/.github/workflows/ci.yml#L76 step: node --test scripts/link-backup.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/link-backup.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/link-backup.test.mjs` in .",
+   "step_env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "ci"
+   },
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "ci"
+   },
+   "regex": "Backup\\ \\&\\ Restore\\ Drill",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/TinyCloudLabs/tinycloud-link/508dabb4439b10106f19e5642a2f0a3006325e4f/.github/workflows/ci.yml#L76",
+  "",
+  ""
+ ]
+}

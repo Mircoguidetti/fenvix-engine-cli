@@ -1,0 +1,53 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pack"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pack",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/WeAreSorlo/cms/9ba105e71e0ecd22c17f956b7ddae10ed3e9756f/.github/workflows/release.yml#L76 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/WeAreSorlo/cms/9ba105e71e0ecd22c17f956b7ddae10ed3e9756f/.github/workflows/release.yml#L101 step: npm test",
+     "https://raw.githubusercontent.com/WeAreSorlo/cms/9ba105e71e0ecd22c17f956b7ddae10ed3e9756f/package.json#L14 test: npm test --workspace @sorlo/field-markdown --workspace @sorlo/field-lexical --workspace @sorlo/cms --workspace @sorlo/ai-anthropic --workspace @sorlo/ai-openai ",
+     "https://raw.githubusercontent.com/WeAreSorlo/cms/9ba105e71e0ecd22c17f956b7ddae10ed3e9756f/packages/field-markdown/package.json#L47 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "pack",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/WeAreSorlo/cms/9ba105e71e0ecd22c17f956b7ddae10ed3e9756f/packages/field-markdown/package.json#L47",
+  "",
+  ""
+ ]
+}

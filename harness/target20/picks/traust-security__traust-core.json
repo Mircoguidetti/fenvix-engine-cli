@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/traust-security/traust-core/f952795ad0dd788695540460891c770540c081ee/.github/workflows/ci.yml#L48 services.postgres.image postgres:16@sha256:63e83b5a3dc36a917dccb76fe1bd2ac51f1ec9c1deb47ff20d4f04233bf6eae9",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/traust-security/traust-core/f952795ad0dd788695540460891c770540c081ee/.github/workflows/ci.yml#L71 step: make test-integration",
+     "https://raw.githubusercontent.com/traust-security/traust-core/f952795ad0dd788695540460891c770540c081ee/Makefile#L67 make test-integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test-integration",
+   "library": null,
+   "app_test": "test target: `make test-integration` in .",
+   "step_env": {},
+   "env": {
+    "TRAUST_TEST_DATABASE_URL": "postgresql+psycopg://traust:traust-test-only@127.0.0.1:5432/traust_test"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/traust-security/traust-core/f952795ad0dd788695540460891c770540c081ee/Makefile#L67",
+  "https://raw.githubusercontent.com/traust-security/traust-core/f952795ad0dd788695540460891c770540c081ee/pyproject.toml",
+  "config without -n"
+ ]
+}

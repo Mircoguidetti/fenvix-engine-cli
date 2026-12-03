@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/UsinaDeJusticia/BD_usina/ac403fd145784fcb352efa31374ac72d3a53b843/.github/workflows/ci.yml#L18 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UsinaDeJusticia/BD_usina/ac403fd145784fcb352efa31374ac72d3a53b843/.github/workflows/ci.yml#L53 step: npm test",
+     "https://raw.githubusercontent.com/UsinaDeJusticia/BD_usina/ac403fd145784fcb352efa31374ac72d3a53b843/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://example.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "ci-dummy-key",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/UsinaDeJusticia/BD_usina/ac403fd145784fcb352efa31374ac72d3a53b843/package.json#L11",
+  "https://raw.githubusercontent.com/UsinaDeJusticia/BD_usina/ac403fd145784fcb352efa31374ac72d3a53b843/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

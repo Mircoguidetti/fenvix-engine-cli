@@ -1,0 +1,61 @@
+{
+ "workflow_file": "test-postgres.yml",
+ "workflow_path": ".github/workflows/test-postgres.yml",
+ "test_workflow_file": ".github/workflows/test-postgres.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Work-At-JobRec/JobRec/35ec5648b5ae8ac474bd066a34f13a22e38cdba6/.github/workflows/test-postgres.yml#L21 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Work-At-JobRec/JobRec/35ec5648b5ae8ac474bd066a34f13a22e38cdba6/.github/workflows/test-postgres.yml#L47 step: poetry run pytest test/test_job_store.py test/test_scrape_all_cli.py test/test_db.py -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest test/test_job_store.py test/test_scrape_all_cli.py test/test_db.py -q",
+   "library": null,
+   "app_test": "test target: `poetry run pytest test/test_job_store.py test/test_scrape_all_cli.py test/test_db.py -q` in app",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://jobrec:jobrec@localhost:5432/jobrec_test"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Work-At-JobRec/JobRec/35ec5648b5ae8ac474bd066a34f13a22e38cdba6/.github/workflows/test-postgres.yml#L47",
+  "https://raw.githubusercontent.com/Work-At-JobRec/JobRec/35ec5648b5ae8ac474bd066a34f13a22e38cdba6/app/pytest.ini",
+  "config without -n"
+ ]
+}

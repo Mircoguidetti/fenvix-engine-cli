@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "code"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "code",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/voidcorp-core/void-starter/7b8da8973c7bf023b06a4d34b3a0a3896d40c7b8/.github/workflows/ci.yml#L34 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/voidcorp-core/void-starter/7b8da8973c7bf023b06a4d34b3a0a3896d40c7b8/.github/workflows/ci.yml#L87 step: bun test ./.github/scripts",
+     "https://raw.githubusercontent.com/voidcorp-core/void-starter/7b8da8973c7bf023b06a4d34b3a0a3896d40c7b8/package.json#L26 test: turbo run test",
+     "https://raw.githubusercontent.com/voidcorp-core/void-starter/7b8da8973c7bf023b06a4d34b3a0a3896d40c7b8/_modules/analytics-posthog/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun test ./.github/scripts",
+   "library": null,
+   "app_test": "test target: `bun test ./.github/scripts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://void:void@localhost:5432/void_starter",
+    "BETTER_AUTH_SECRET": "test-secret-this-is-long-enough-for-the-validator",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+    "GOOGLE_CLIENT_ID": "ci-stub",
+    "GOOGLE_CLIENT_SECRET": "ci-stub",
+    "AFFECTED": "${{ steps.scope.outputs.affected }}",
+    "TURBO_SCM_BASE": "${{ steps.scope.outputs.base }}",
+    "TURBO_SCM_HEAD": "HEAD"
+   },
+   "regex": "code",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/voidcorp-core/void-starter/7b8da8973c7bf023b06a4d34b3a0a3896d40c7b8/_modules/analytics-posthog/package.json#L13",
+  "https://raw.githubusercontent.com/voidcorp-core/void-starter/7b8da8973c7bf023b06a4d34b3a0a3896d40c7b8/_modules/analytics-posthog/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

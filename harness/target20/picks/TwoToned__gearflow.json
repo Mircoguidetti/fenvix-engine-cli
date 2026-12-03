@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ \\(Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration (Postgres)",
+   "postgres": "https://raw.githubusercontent.com/TwoToned/gearflow/1c2d4da36b4ed755ebc4058cc9a0d5014a6e0c0c/.github/workflows/ci.yml#L171 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TwoToned/gearflow/1c2d4da36b4ed755ebc4058cc9a0d5014a6e0c0c/.github/workflows/ci.yml#L376 step: pnpm test:integration:pg",
+     "https://raw.githubusercontent.com/TwoToned/gearflow/1c2d4da36b4ed755ebc4058cc9a0d5014a6e0c0c/package.json#L30 test:integration:pg: DATABASE_URL=postgresql://postgres:postgres@localhost:5432/gearflow_test vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration:pg",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration:pg` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/gearflow_test"
+   },
+   "regex": "Integration\\ \\(Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/TwoToned/gearflow/1c2d4da36b4ed755ebc4058cc9a0d5014a6e0c0c/vitest.integration.config.ts#L38",
+  "https://raw.githubusercontent.com/TwoToned/gearflow/1c2d4da36b4ed755ebc4058cc9a0d5014a6e0c0c/vitest.integration.config.ts#L38",
+  ""
+ ]
+}

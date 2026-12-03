@@ -1,0 +1,61 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(py3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test (py${{ matrix.python }})",
+   "postgres": "https://raw.githubusercontent.com/thalovant/thalovant-skillkit/05b504eea629efcda9b207250e47e8d36e2c0c05/.github/workflows/test.yml#L22 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/thalovant/thalovant-skillkit/05b504eea629efcda9b207250e47e8d36e2c0c05/.github/workflows/test.yml#L51 step: python -m pip install -e . pytest ruff fakeredis lupa redis 'psycopg[binary]'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pip install -e . pytest ruff fakeredis lupa redis 'psycopg[binary]'",
+   "library": null,
+   "app_test": "test target: `python -m pip install -e . pytest ruff fakeredis lupa redis 'psycopg[binary]'` in .",
+   "step_env": {},
+   "env": {
+    "THALOVANT_RECORDS_TEST_REDIS_URL": "redis://127.0.0.1:6379/0",
+    "THALOVANT_RECORDS_TEST_DATABASE_URL": "postgresql://postgres:pw@127.0.0.1:5432/records"
+   },
+   "regex": "test\\ \\(py3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/thalovant/thalovant-skillkit/05b504eea629efcda9b207250e47e8d36e2c0c05/.github/workflows/test.yml#L51",
+  "https://raw.githubusercontent.com/thalovant/thalovant-skillkit/05b504eea629efcda9b207250e47e8d36e2c0c05/pyproject.toml",
+  "config without -n"
+ ]
+}

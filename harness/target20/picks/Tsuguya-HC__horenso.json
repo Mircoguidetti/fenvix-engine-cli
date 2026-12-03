@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/_test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / test"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test",
+   "postgres": "https://raw.githubusercontent.com/Tsuguya-HC/horenso/bcab97b60e591e78176f01fe19060432c048943c/.github/workflows/_test.yml#L21 services.postgres.image postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Tsuguya-HC/horenso/bcab97b60e591e78176f01fe19060432c048943c/.github/workflows/_test.yml#L57 step: npm test",
+     "https://raw.githubusercontent.com/Tsuguya-HC/horenso/bcab97b60e591e78176f01fe19060432c048943c/package.json#L11 test: node --import tsx --test --test-concurrency=1 test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://horenso:horenso@localhost:5432/horenso_test?client_min_messages=warning"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://horenso:horenso@localhost:5432/horenso_test?client_min_messages=warning"
+   },
+   "regex": "test / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Tsuguya-HC/horenso/bcab97b60e591e78176f01fe19060432c048943c/package.json#L11",
+  "",
+  ""
+ ]
+}

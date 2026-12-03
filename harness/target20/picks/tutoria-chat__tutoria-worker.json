@@ -1,0 +1,53 @@
+{
+ "workflow_file": "deploy-dev.yml",
+ "workflow_path": ".github/workflows/deploy-dev.yml",
+ "test_workflow_file": ".github/workflows/deploy-dev.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/tutoria-chat/tutoria-worker/e4586270a7b10851cb41194108eec9ebbda42cca/.github/workflows/deploy-dev.yml#L79 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tutoria-chat/tutoria-worker/e4586270a7b10851cb41194108eec9ebbda42cca/.github/workflows/deploy-dev.yml#L103 step: pip install -r requirements.txt pytest pytest-asyncio"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install -r requirements.txt pytest pytest-asyncio",
+   "library": null,
+   "app_test": "test target: `pip install -r requirements.txt pytest pytest-asyncio` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://test:test@localhost:5432/tutoria_test"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/tutoria-chat/tutoria-worker/e4586270a7b10851cb41194108eec9ebbda42cca/.github/workflows/deploy-dev.yml#L103",
+  "",
+  ""
+ ]
+}

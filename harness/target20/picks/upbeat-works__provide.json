@@ -1,0 +1,65 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "application"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "application",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/upbeat-works/provide/a3a09f7f87238273ad95507a7aff8572080a034d/.github/workflows/test.yml#L13 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/upbeat-works/provide/a3a09f7f87238273ad95507a7aff8572080a034d/.github/workflows/test.yml#L40 step: npm run test:web",
+     "https://raw.githubusercontent.com/upbeat-works/provide/a3a09f7f87238273ad95507a7aff8572080a034d/package.json#L13 test:web: NODE_OPTIONS=--no-experimental-webstorage vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:web",
+   "library": null,
+   "app_test": "test target: `npm run test:web` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_HOST": "localhost",
+    "DATABASE_NAME": "provide_tests",
+    "DATABASE_USERNAME": "postgres",
+    "DATABASE_PASSWORD": "test-only",
+    "VITE_API_URL": "/api",
+    "VITE_CMS_URL": "http://cms.example.test",
+    "VITE_SCREENSHOT_URL": "http://screenshots.example.test"
+   },
+   "regex": "application",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/upbeat-works/provide/a3a09f7f87238273ad95507a7aff8572080a034d/package.json#L13",
+  "https://raw.githubusercontent.com/upbeat-works/provide/a3a09f7f87238273ad95507a7aff8572080a034d/vitest.config.js",
+  "config without a serial key"
+ ]
+}

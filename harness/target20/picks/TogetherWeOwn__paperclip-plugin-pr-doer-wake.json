@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Stock\\ host\\ SQL\\ fixture"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "stock-host-sql",
+   "name": "Stock host SQL fixture",
+   "postgres": "https://raw.githubusercontent.com/TogetherWeOwn/paperclip-plugin-pr-doer-wake/d8e866c732dd560a2f128387c91dfdc9ff729a43/.github/workflows/ci.yml#L218 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TogetherWeOwn/paperclip-plugin-pr-doer-wake/d8e866c732dd560a2f128387c91dfdc9ff729a43/.github/workflows/ci.yml#L248 step: npx vitest run --no-file-parallelism tests/stock-host-fixture.test.ts tests/release-store-host.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --no-file-parallelism tests/stock-host-fixture.test.ts tests/release-store-host.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run --no-file-parallelism tests/stock-host-fixture.test.ts tests/release-store-host.test.ts` in candidate",
+   "step_env": {
+    "HOST_SQL_SOURCE": "../stock-host/server/src/services/plugin-database.ts",
+    "RELEASE_TEST_DATABASE": "postgresql://postgres:fixture@localhost:5432/fixture"
+   },
+   "env": {
+    "HOST_SQL_SOURCE": "../stock-host/server/src/services/plugin-database.ts",
+    "RELEASE_TEST_DATABASE": "postgresql://postgres:fixture@localhost:5432/fixture"
+   },
+   "regex": "Stock\\ host\\ SQL\\ fixture",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/TogetherWeOwn/paperclip-plugin-pr-doer-wake/d8e866c732dd560a2f128387c91dfdc9ff729a43/.github/workflows/ci.yml#L248",
+  "",
+  ""
+ ]
+}

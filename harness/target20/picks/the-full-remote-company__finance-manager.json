@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ and\\ cross\\-tenant\\ isolation"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "Integration and cross-tenant isolation",
+   "postgres": "https://raw.githubusercontent.com/the-full-remote-company/finance-manager/cc5a44e263c3ff2bfc5a59fa73f2ca6c5bf1214a/.github/workflows/ci.yml#L53 services.db.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/the-full-remote-company/finance-manager/cc5a44e263c3ff2bfc5a59fa73f2ca6c5bf1214a/.github/workflows/ci.yml#L77 step: pnpm test:isolation",
+     "https://raw.githubusercontent.com/the-full-remote-company/finance-manager/cc5a44e263c3ff2bfc5a59fa73f2ca6c5bf1214a/package.json#L20 test:isolation: vitest run --project isolation"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:isolation",
+   "library": null,
+   "app_test": "test target: `pnpm test:isolation` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Integration\\ and\\ cross\\-tenant\\ isolation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/the-full-remote-company/finance-manager/cc5a44e263c3ff2bfc5a59fa73f2ca6c5bf1214a/vitest.config.ts#L62",
+  "https://raw.githubusercontent.com/the-full-remote-company/finance-manager/cc5a44e263c3ff2bfc5a59fa73f2ca6c5bf1214a/vitest.config.ts#L62",
+  ""
+ ]
+}

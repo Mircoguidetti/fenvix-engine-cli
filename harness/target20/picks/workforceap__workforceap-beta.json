@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci-gate.yml",
+ "workflow_path": ".github/workflows/ci-gate.yml",
+ "test_workflow_file": ".github/workflows/ci-gate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ contract\\ \\(PostgreSQL\\ 16\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-contract",
+   "name": "Database contract (PostgreSQL 16)",
+   "postgres": "https://raw.githubusercontent.com/workforceap/workforceap-beta/52abeda67df16f83cdbb7c84cf8ae82542854110/.github/workflows/ci-gate.yml#L581 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/workforceap/workforceap-beta/52abeda67df16f83cdbb7c84cf8ae82542854110/.github/workflows/ci-gate.yml#L630 step: pnpm exec vitest run tests/integration/assessment-attempts.postgres.spec.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run tests/integration/assessment-attempts.postgres.spec.ts",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run tests/integration/assessment-attempts.postgres.spec.ts` in .",
+   "step_env": {
+    "ASSESSMENT_FIXTURE_DATABASE_URL": "postgresql://ci:ci@localhost:5432/wap_contract"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/wap_contract",
+    "POSTGRES_PRISMA_URL": "postgresql://ci:ci@localhost:5432/wap_contract",
+    "POSTGRES_URL_NON_POOLING": "postgresql://ci:ci@localhost:5432/wap_contract",
+    "SHADOW_DATABASE_URL": "postgresql://ci:ci@localhost:5432/wap_shadow",
+    "RLS_PROOF_DATABASE_URL": "postgresql://ci:ci@127.0.0.1:55437/workforceap_message_rls_proof_20260909",
+    "RLS_PROOF_ARTIFACT_DIR": "${{ github.workspace }}/.db-contract/member-message-rls-proof",
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "ASSESSMENT_FIXTURE_DATABASE_URL": "postgresql://ci:ci@localhost:5432/wap_contract"
+   },
+   "regex": "Database\\ contract\\ \\(PostgreSQL\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/workforceap/workforceap-beta/52abeda67df16f83cdbb7c84cf8ae82542854110/.github/workflows/ci-gate.yml#L630",
+  "https://raw.githubusercontent.com/workforceap/workforceap-beta/52abeda67df16f83cdbb7c84cf8ae82542854110/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

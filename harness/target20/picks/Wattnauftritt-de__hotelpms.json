@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Wattnauftritt-de/hotelpms/b01ab9756d51cb1e1cf7fd9774b0f1f0a0ab6e39/.github/workflows/ci.yml#L161 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Wattnauftritt-de/hotelpms/b01ab9756d51cb1e1cf7fd9774b0f1f0a0ab6e39/.github/workflows/ci.yml#L211 step: pnpm vitest run --shard=${{ matrix.shard }}/4"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run --shard=${{ matrix.shard }}/4",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run --shard=${{ matrix.shard }}/4` in .",
+   "step_env": {},
+   "env": {
+    "SESSION_SECRET": "ci-secret-mindestens-zweiunddreissig-zeichen",
+    "ID_DOCUMENT_KEY": "ci-key-mindestens-zweiunddreissig-zeichen!!",
+    "PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "PG": "${{ job.services.postgres.id }}"
+   },
+   "regex": "tests \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/Wattnauftritt-de/hotelpms/b01ab9756d51cb1e1cf7fd9774b0f1f0a0ab6e39/.github/workflows/ci.yml#L211",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "integration.yml",
+ "workflow_path": ".github/workflows/integration.yml",
+ "test_workflow_file": ".github/workflows/integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integra\u00e7\u00e3o\\ \u00b7\\ fun\u00e7\u00f5es\\ de\\ estat\u00edstica"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "statistics-rpcs",
+   "name": "Integra\u00e7\u00e3o \u00b7 fun\u00e7\u00f5es de estat\u00edstica",
+   "postgres": "https://raw.githubusercontent.com/v4amaraltech/EnriqueceAI-pro/e94f109b78957b7744d6ef98419c7b077f4f464c/.github/workflows/integration.yml#L42 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/v4amaraltech/EnriqueceAI-pro/e94f109b78957b7744d6ef98419c7b077f4f464c/.github/workflows/integration.yml#L74 step: pnpm exec vitest run tests/integration/statistics-rpcs.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run tests/integration/statistics-rpcs.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run tests/integration/statistics-rpcs.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "TZ": "America/Sao_Paulo",
+    "STATS_TEST_PG_URL": "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "Integra\u00e7\u00e3o\\ \u00b7\\ fun\u00e7\u00f5es\\ de\\ estat\u00edstica",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/v4amaraltech/EnriqueceAI-pro/e94f109b78957b7744d6ef98419c7b077f4f464c/.github/workflows/integration.yml#L74",
+  "https://raw.githubusercontent.com/v4amaraltech/EnriqueceAI-pro/e94f109b78957b7744d6ef98419c7b077f4f464c/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "repo": "Third-Code-Solutions/ERP",
+ "jobs": [
+  {
+   "job_id": "claim-document-browser",
+   "name": "Claim Document Browser Interaction",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "--workers=1",
+   "evidence": "https://raw.githubusercontent.com/Third-Code-Solutions/ERP/b2bd747175d0ee057692f20ecdd040f09d218d0f/.github/workflows/ci.yml",
+   "regex": "Claim\\ Document\\ Browser\\ Interaction( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "E2E Tests (trusted PR)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "--workers=1",
+   "evidence": "https://raw.githubusercontent.com/Third-Code-Solutions/ERP/b2bd747175d0ee057692f20ecdd040f09d218d0f/.github/workflows/ci.yml",
+   "regex": "E2E\\ Tests\\ \\(trusted\\ PR\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

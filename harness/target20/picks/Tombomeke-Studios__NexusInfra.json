@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ \\(RabbitMQ\\ \\+\\ database\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "staging",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration (RabbitMQ + database)",
+   "postgres": "https://raw.githubusercontent.com/Tombomeke-Studios/NexusInfra/ace1f517b2b2bd7738c9f14fe2d752d3f435c11d/.github/workflows/ci.yml#L52 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Tombomeke-Studios/NexusInfra/ace1f517b2b2bd7738c9f14fe2d752d3f435c11d/.github/workflows/ci.yml#L101 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Tombomeke-Studios/NexusInfra/ace1f517b2b2bd7738c9f14fe2d752d3f435c11d/package.json#L21 test:integration: VITEST_INTEGRATION=1 vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {
+    "RABBITMQ_URL": "amqp://guest:guest@localhost:5672",
+    "REQUIRE_BROKER": "1",
+    "TEST_POSTGRES_URL": "postgresql://nexus:nexus@localhost:5432/nexus",
+    "REQUIRE_POSTGRES": "1"
+   },
+   "env": {
+    "RABBITMQ_URL": "amqp://guest:guest@localhost:5672",
+    "REQUIRE_BROKER": "1",
+    "TEST_POSTGRES_URL": "postgresql://nexus:nexus@localhost:5432/nexus",
+    "REQUIRE_POSTGRES": "1"
+   },
+   "regex": "Integration\\ \\(RabbitMQ\\ \\+\\ database\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Tombomeke-Studios/NexusInfra/ace1f517b2b2bd7738c9f14fe2d752d3f435c11d/vitest.workspace.ts#L19",
+  "https://raw.githubusercontent.com/Tombomeke-Studios/NexusInfra/ace1f517b2b2bd7738c9f14fe2d752d3f435c11d/vitest.workspace.ts#L19",
+  ""
+ ]
+}

@@ -4,7 +4,7 @@ Why: queries q1-q6 stopped at GitHub's 1,000-result cap (DECLARED totals up to 5
 the same query so each slice returns <= 1,000 results; a slice whose total is above the cap is split in two.
 Only hits whose owner is an Organization are kept (every other owner fails the company_product rule).
 
-Writes hits/q8.jsonl (one line per kept item), hits/q8.slices.jsonl (one line per finished slice: query, range,
+Writes hits/q8.jsonl (one line per kept item), hits/slices_q8.jsonl (not q*.jsonl: that glob is the hits) (one line per finished slice: query, range,
 total_count, pages read, items, kept), and every call to hits/log.txt. Resumable: finished slices are skipped.
 Usage: python3 search_sliced.py
 """
@@ -22,7 +22,7 @@ BASE = "postgres services {t} language:YAML path:.github/workflows"
 CAP = 1000
 MAX_SIZE = 400000  # code search indexes files below 384 KB
 OUT = S.OUT
-HITS, SLICES = os.path.join(OUT, "q8.jsonl"), os.path.join(OUT, "q8.slices.jsonl")
+HITS, SLICES = os.path.join(OUT, "q8.jsonl"), os.path.join(OUT, "slices_q8.jsonl")
 
 
 def slices(total_of, lo=0, hi=MAX_SIZE):

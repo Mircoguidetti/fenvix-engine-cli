@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vitalos-technologies/pitline/93245ca6ecabf9025eb21dd881e5a335c18c3546/.github/workflows/ci.yml#L102 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vitalos-technologies/pitline/93245ca6ecabf9025eb21dd881e5a335c18c3546/.github/workflows/ci.yml#L115 step: pnpm exec vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/vitalos-technologies/pitline/93245ca6ecabf9025eb21dd881e5a335c18c3546/.github/workflows/ci.yml#L81 step `Sample VM memory during the job (shared build VM capacity check)`: nohup bash -c 'while true; do echo \"$(date +%s) $(awk \"/MemAvailable/ {print \\$2}\" /proc/meminfo)\" >> \"$RUNNER_TEMP/mem.log\"; sleep 5; done' >/dev/null 2>&1 &",
+   "cmd": "pnpm exec vitest run --config vitest.integration.config.ts",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --config vitest.integration.config.ts` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "database\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "superadmin.yml",
+   ".github/workflows/superadmin.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/vitalos-technologies/pitline/93245ca6ecabf9025eb21dd881e5a335c18c3546/vitest.integration.config.ts#L17",
+  "https://raw.githubusercontent.com/vitalos-technologies/pitline/93245ca6ecabf9025eb21dd881e5a335c18c3546/vitest.integration.config.ts#L17",
+  ""
+ ]
+}

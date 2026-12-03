@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migrate\\ /\\ Seed\\ /\\ DB\\ Test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db",
+   "name": "Migrate / Seed / DB Test",
+   "postgres": "https://raw.githubusercontent.com/Tomayaken/TomayakenBackend/fa935f1435240c714c22009e62584e058734dfa5/.github/workflows/ci.yml#L64 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Tomayaken/TomayakenBackend/fa935f1435240c714c22009e62584e058734dfa5/.github/workflows/ci.yml#L87 step: npm run test:db",
+     "https://raw.githubusercontent.com/Tomayaken/TomayakenBackend/fa935f1435240c714c22009e62584e058734dfa5/package.json#L17 test:db: vitest run --project db"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:db",
+   "library": null,
+   "app_test": "test target: `npm run test:db` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://tomayaken:tomayaken@localhost:5432/tomayaken"
+   },
+   "regex": "Migrate\\ /\\ Seed\\ /\\ DB\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Tomayaken/TomayakenBackend/fa935f1435240c714c22009e62584e058734dfa5/vitest.config.ts#L26",
+  "https://raw.githubusercontent.com/Tomayaken/TomayakenBackend/fa935f1435240c714c22009e62584e058734dfa5/vitest.config.ts#L26",
+  ""
+ ]
+}

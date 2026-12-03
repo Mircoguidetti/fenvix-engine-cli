@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "persistence"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "persistence",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/yubiefood-id/yubie-platform/87e8efb1f0576774b31199055de1c0727d7d4602/.github/workflows/ci.yml#L52 services.postgres.image postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/yubiefood-id/yubie-platform/87e8efb1f0576774b31199055de1c0727d7d4602/.github/workflows/ci.yml#L84 step: npm run test --workspace @yubie/persistence",
+     "https://raw.githubusercontent.com/yubiefood-id/yubie-platform/87e8efb1f0576774b31199055de1c0727d7d4602/packages/persistence/package.json#L16 test: npm run build && node --test --test-concurrency=1 tests/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test --workspace @yubie/persistence",
+   "library": null,
+   "app_test": "test target: `npm run test --workspace @yubie/persistence` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://yubie:yubie_local@127.0.0.1:5432/yubie_test",
+    "YUBIE_RELEASE_PG_CONTAINER": "${{ job.services.postgres.id }}",
+    "YUBIE_RELEASE_ALLOW_LOCAL_PG": "synthetic"
+   },
+   "regex": "persistence",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/yubiefood-id/yubie-platform/87e8efb1f0576774b31199055de1c0727d7d4602/packages/persistence/package.json#L16",
+  "",
+  ""
+ ]
+}

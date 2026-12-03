@@ -1,0 +1,42 @@
+{
+ "repo": "THIRD-I-AI/AURA",
+ "jobs": [
+  {
+   "job_id": "eval-gate",
+   "name": "E2E Evaluation Gate (mock)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/THIRD-I-AI/AURA/511d8fb3b0ad5f480d5a3c2656ef11aa925bf0f7/.github/workflows/ci.yml",
+   "regex": "E2E\\ Evaluation\\ Gate\\ \\(mock\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "eval-gate-real",
+   "name": "E2E Evaluation Gate (real LLM)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/THIRD-I-AI/AURA/511d8fb3b0ad5f480d5a3c2656ef11aa925bf0f7/.github/workflows/ci.yml",
+   "regex": "E2E\\ Evaluation\\ Gate\\ \\(real\\ LLM\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "frontend-e2e",
+   "name": "Frontend Render Smoke (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "frontend/playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/THIRD-I-AI/AURA/511d8fb3b0ad5f480d5a3c2656ef11aa925bf0f7/frontend/playwright.config.ts",
+   "regex": "Frontend\\ Render\\ Smoke\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

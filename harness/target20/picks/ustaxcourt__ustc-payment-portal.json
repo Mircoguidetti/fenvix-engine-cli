@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "migration\\-check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migration-check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ustaxcourt/ustc-payment-portal/5f4fcaa56422b41518e213c0e13c0606c3de47b2/.github/workflows/ci.yml#L113 compose step: docker compose -f docker-compose.consumer.yml up (postgres image in docker-compose.consumer.yml)",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ustaxcourt/ustc-payment-portal/5f4fcaa56422b41518e213c0e13c0606c3de47b2/.github/workflows/ci.yml#L130 step: npx jest --config jest.config.ts --runInBand src/test/integration/transactionModel.test.ts src/test/integration/cancelExpiredSweep.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx jest --config jest.config.ts --runInBand src/test/integration/transactionModel.test.ts src/test/integration/cancelExpiredSweep.test.ts",
+   "library": null,
+   "app_test": "test target: `npx jest --config jest.config.ts --runInBand src/test/integration/transactionModel.test.ts src/test/integration/cancelExpiredSweep.test.ts` in .",
+   "step_env": {
+    "APP_ENV": "local",
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "user",
+    "DB_PASSWORD": "password",
+    "DB_NAME": "mydb",
+    "NODE_ENV": "test",
+    "APP_ENV": "local"
+   },
+   "regex": "migration\\-check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/ustaxcourt/ustc-payment-portal/5f4fcaa56422b41518e213c0e13c0606c3de47b2/.github/workflows/ci.yml#L130",
+  "",
+  ""
+ ]
+}

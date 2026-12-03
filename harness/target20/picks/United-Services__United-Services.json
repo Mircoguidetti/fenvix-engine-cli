@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Support\\-agent\\ \u2014\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "support-agent",
+   "name": "Support-agent \u2014 tests",
+   "postgres": "https://raw.githubusercontent.com/United-Services/United-Services/2513c750b33df87e822796d20ae017f873e586a0/.github/workflows/ci.yml#L306 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/United-Services/United-Services/2513c750b33df87e822796d20ae017f873e586a0/.github/workflows/ci.yml#L352 step: python -m pytest tests/ -v"
+    ]
+   },
+   "key_env": [
+    "OPENROUTER_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/ -v",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/ -v` in support-agent/backend",
+   "step_env": {},
+   "env": {
+    "OPENROUTER_API_KEY": "ci-placeholder",
+    "CLERK_SECRET_KEY": "sk_test_ci-placeholder-key",
+    "DATABASE_URL": "postgresql://support_agent:support_agent@localhost:5433/support_agent",
+    "LOCAL_DATABASE_URL": "postgresql+psycopg://support_agent:support_agent@localhost:5433/support_agent"
+   },
+   "regex": "Support\\-agent\\ \u2014\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/United-Services/United-Services/2513c750b33df87e822796d20ae017f873e586a0/.github/workflows/ci.yml#L352",
+  "https://raw.githubusercontent.com/United-Services/United-Services/2513c750b33df87e822796d20ae017f873e586a0/support-agent/backend/pytest.ini",
+  "config without -n"
+ ]
+}

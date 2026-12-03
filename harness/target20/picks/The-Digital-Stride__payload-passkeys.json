@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "int\\ \\(payload\\ 3\\.90\\.2,\\ mongo,\\ node\\ 22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "int (payload ${{ matrix.payload }}, ${{ matrix.adapter }}, node ${{ matrix.node }})",
+   "postgres": "https://raw.githubusercontent.com/The-Digital-Stride/payload-passkeys/51ca833782031fa48a6829db6bff6d9db1a9d1f8/.github/workflows/ci.yml#L68 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/The-Digital-Stride/payload-passkeys/51ca833782031fa48a6829db6bff6d9db1a9d1f8/.github/workflows/ci.yml#L104 step: pnpm test:int",
+     "https://raw.githubusercontent.com/The-Digital-Stride/payload-passkeys/51ca833782031fa48a6829db6bff6d9db1a9d1f8/package.json#L64 test:int: vitest run --project int"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:int",
+   "library": null,
+   "app_test": "test target: `pnpm test:int` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_ADAPTER": "${{ matrix.adapter }}",
+    "PAYLOAD_TEST_DATABASE_URL": "${{ matrix.adapter == 'postgres' && 'postgres://postgres:postgres@127.0.0.1:5432/payload_passkeys' || '' }}",
+    "IGNORE_SCRIPTS": "${{ inputs.ignore-scripts }}",
+    "PAYLOAD_VERSION": "${{ matrix.payload }}"
+   },
+   "regex": "int\\ \\(payload\\ 3\\.90\\.2,\\ mongo,\\ node\\ 22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "adapter": "mongo",
+     "payload": "3.90.2",
+     "node": "22"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/The-Digital-Stride/payload-passkeys/51ca833782031fa48a6829db6bff6d9db1a9d1f8/vitest.config.ts#L29",
+  "https://raw.githubusercontent.com/The-Digital-Stride/payload-passkeys/51ca833782031fa48a6829db6bff6d9db1a9d1f8/vitest.config.ts#L29",
+  ""
+ ]
+}

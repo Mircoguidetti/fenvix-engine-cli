@@ -1,0 +1,57 @@
+{
+ "workflow_file": "catalog-sync.yml",
+ "workflow_path": ".github/workflows/catalog-sync.yml",
+ "test_workflow_file": ".github/workflows/catalog-sync.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "sync"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sync",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Vertex-Systems-Network/series-viral-box/fb034a708a56e485709888cb8a0a2402b13c68da/.github/workflows/catalog-sync.yml#L12 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vertex-Systems-Network/series-viral-box/fb034a708a56e485709888cb8a0a2402b13c68da/.github/workflows/catalog-sync.yml#L30 step: pnpm test",
+     "https://raw.githubusercontent.com/Vertex-Systems-Network/series-viral-box/fb034a708a56e485709888cb8a0a2402b13c68da/package.json#L13 test: node --test apps/worker/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "DATABASE_URL": "postgres://postgres:fixture@localhost:5432/catalog"
+   },
+   "regex": "sync",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Vertex-Systems-Network/series-viral-box/fb034a708a56e485709888cb8a0a2402b13c68da/package.json#L13",
+  "",
+  ""
+ ]
+}

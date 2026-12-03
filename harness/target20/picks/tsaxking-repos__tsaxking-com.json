@@ -1,0 +1,53 @@
+{
+ "workflow_file": "deploy-docker-image.yml",
+ "workflow_path": ".github/workflows/deploy-docker-image.yml",
+ "test_workflow_file": ".github/workflows/testing-unit.yml",
+ "caller_job": "unit-tests",
+ "test_job_names": [
+  "unit\\-tests / unit\\-tests"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/tsaxking-repos/tsaxking-com/79f14c70f11d0ed1bf7a961c94bf3e1594af0eb2/.github/workflows/testing-unit.yml#L27 services.postgres.image postgres:latest",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tsaxking-repos/tsaxking-com/79f14c70f11d0ed1bf7a961c94bf3e1594af0eb2/.github/workflows/testing-unit.yml#L73 step: npm run test:unit",
+     "https://raw.githubusercontent.com/tsaxking-repos/tsaxking-com/79f14c70f11d0ed1bf7a961c94bf3e1594af0eb2/package.json#L22 test:unit: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:unit",
+   "library": null,
+   "app_test": "test target: `npm run test:unit` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "unit\\-tests / unit\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "merge-template.yml",
+   ".github/workflows/testing-unit.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/tsaxking-repos/tsaxking-com/79f14c70f11d0ed1bf7a961c94bf3e1594af0eb2/package.json#L22",
+  "https://raw.githubusercontent.com/tsaxking-repos/tsaxking-com/79f14c70f11d0ed1bf7a961c94bf3e1594af0eb2/vite.config.ts",
+  "config without a serial key"
+ ]
+}

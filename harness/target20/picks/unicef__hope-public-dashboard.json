@@ -1,0 +1,68 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/unicef/hope-public-dashboard/b8fcc1243987645ad2bbab6c4fbf56a3dcae3c5c/.github/workflows/test.yml#L47 services.db.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/unicef/hope-public-dashboard/b8fcc1243987645ad2bbab6c4fbf56a3dcae3c5c/.github/workflows/test.yml#L86 step: uv tool install --python-preference only-managed --python 3.14 tox --with tox-uv --with tox-gh-actions",
+     "https://raw.githubusercontent.com/unicef/hope-public-dashboard/b8fcc1243987645ad2bbab6c4fbf56a3dcae3c5c/tox.ini#L47 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv tool install --python-preference only-managed --python 3.14 tox --with tox-uv --with tox-gh-actions",
+   "library": null,
+   "app_test": "test target: `uv tool install --python-preference only-managed --python 3.14 tox --with tox-uv --with tox-gh-actions` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/hope_dashboard",
+    "CACHE_URL": "redis://localhost:6379/2",
+    "CELERY_BROKER_URL": "redis://localhost:6379/2",
+    "CELERY_RESULT_BACKEND": "redis://localhost:6379/2",
+    "CONSTANCE_REDIS_URL": "redis://localhost:6379/3",
+    "REDIS_CACHE_URL": "redis://localhost:6379/0",
+    "REDIS_LOCK_URL": "redis://localhost:6379/1?backend=django_redis.cache.RedisCache",
+    "REDIS_TSDB_URL": "redis://localhost:6379/2",
+    "REDIS_URL": "redis://localhost:6379/3",
+    "STREAMING_BROKER_URL": "rabbit://guest:guest@localhost:5672?exchange=hope_dashboard"
+   },
+   "regex": "unit\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/unicef/hope-public-dashboard/b8fcc1243987645ad2bbab6c4fbf56a3dcae3c5c/tox.ini#L47",
+  "https://raw.githubusercontent.com/unicef/hope-public-dashboard/b8fcc1243987645ad2bbab6c4fbf56a3dcae3c5c/pytest.ini",
+  "config without -n"
+ ]
+}

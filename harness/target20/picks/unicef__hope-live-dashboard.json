@@ -1,0 +1,64 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/unicef/hope-live-dashboard/cc60a7c16d6124a3700fd80c58553c1d524084eb/.github/workflows/test.yml#L43 services.db.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/unicef/hope-live-dashboard/cc60a7c16d6124a3700fd80c58553c1d524084eb/.github/workflows/test.yml#L82 step: uv tool install --python-preference only-managed --python 3.14 tox --with tox-uv --with tox-gh-actions",
+     "https://raw.githubusercontent.com/unicef/hope-live-dashboard/cc60a7c16d6124a3700fd80c58553c1d524084eb/tox.ini#L44 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv tool install --python-preference only-managed --python 3.14 tox --with tox-uv --with tox-gh-actions",
+   "library": null,
+   "app_test": "test target: `uv tool install --python-preference only-managed --python 3.14 tox --with tox-uv --with tox-gh-actions` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/hope_live",
+    "CELERY_BROKER_URL": "redis://localhost:6379/1",
+    "CACHE_URL": "redis://localhost:6379/2",
+    "REDIS_URL": "redis://localhost:6379/3",
+    "CONSTANCE_REDIS_URL": "redis://localhost:6379/3",
+    "STREAMING_BROKER_URL": "rabbit://guest:guest@localhost:5672?exchange=hope_live"
+   },
+   "regex": "unit\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/unicef/hope-live-dashboard/cc60a7c16d6124a3700fd80c58553c1d524084eb/tox.ini#L44",
+  "https://raw.githubusercontent.com/unicef/hope-live-dashboard/cc60a7c16d6124a3700fd80c58553c1d524084eb/pytest.ini",
+  "config without -n"
+ ]
+}

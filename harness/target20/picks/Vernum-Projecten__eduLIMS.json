@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test",
+   "postgres": "https://raw.githubusercontent.com/Vernum-Projecten/eduLIMS/3a1659889a0c537226e5721d427c284d486b4282/.github/workflows/ci.yml#L209 services.postgres.image postgres:18.7-alpine@sha256:ff64c9e3bdf8e2120107d3559de8db314e8305f7e38c5105903c6295876738ff",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vernum-Projecten/eduLIMS/3a1659889a0c537226e5721d427c284d486b4282/.github/workflows/ci.yml#L253 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/Vernum-Projecten/eduLIMS/3a1659889a0c537226e5721d427c284d486b4282/package.json#L40 test:coverage: pnpm i18n && vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/integration.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Vernum-Projecten/eduLIMS/3a1659889a0c537226e5721d427c284d486b4282/package.json#L40",
+  "https://raw.githubusercontent.com/Vernum-Projecten/eduLIMS/3a1659889a0c537226e5721d427c284d486b4282/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

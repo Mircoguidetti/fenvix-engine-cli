@@ -1,0 +1,62 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI / Testes"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "testes",
+   "name": "Testes",
+   "postgres": "https://raw.githubusercontent.com/VerdeAr/backend/60d5e32dad5f000ac6c373b3962578aa70e28c73/.github/workflows/ci.yml#L46 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VerdeAr/backend/60d5e32dad5f000ac6c373b3962578aa70e28c73/.github/workflows/ci.yml#L81 step: npm test",
+     "https://raw.githubusercontent.com/VerdeAr/backend/60d5e32dad5f000ac6c373b3962578aa70e28c73/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "PORT": "3001",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "postgres",
+    "DB_PASS": "postgres",
+    "DB_NAME": "verdear_test",
+    "JWT_SECRET": "segredo-somente-para-ci",
+    "CORS_ORIGIN": "http://localhost:5173"
+   },
+   "regex": "CI / Testes",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/VerdeAr/backend/60d5e32dad5f000ac6c373b3962578aa70e28c73/vitest.config.mts#L16",
+  "https://raw.githubusercontent.com/VerdeAr/backend/60d5e32dad5f000ac6c373b3962578aa70e28c73/vitest.config.mts#L16",
+  ""
+ ]
+}

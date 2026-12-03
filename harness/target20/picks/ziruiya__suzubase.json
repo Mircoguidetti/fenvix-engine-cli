@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ziruiya/suzubase/bd0acdffda73975dc125b8a45228650fe8553043/.github/workflows/ci.yaml#L15 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ziruiya/suzubase/bd0acdffda73975dc125b8a45228650fe8553043/.github/workflows/ci.yaml#L60 step: pnpm test",
+     "https://raw.githubusercontent.com/ziruiya/suzubase/bd0acdffda73975dc125b8a45228650fe8553043/package.json#L10 test: node --test --test-concurrency=1 packages/db/test/*.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/ziruiya/suzubase/bd0acdffda73975dc125b8a45228650fe8553043/.github/workflows/ci.yaml#L56 step `Migrate and start API`: node apps/api/dist/main.js > \"$RUNNER_TEMP/suzubase-api.log\" 2>&1 &",
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "ADMIN_DATABASE_URL": "postgres://suzubase:suzubase-ci@127.0.0.1:5432/suzubase",
+    "MIGRATION_DATABASE_URL": "postgres://suzubase_migration:suzubase-migration-ci@127.0.0.1:5432/suzubase",
+    "RUNTIME_DATABASE_PASSWORD": "suzubase-runtime-ci",
+    "DATABASE_URL": "postgres://suzubase_runtime:suzubase-runtime-ci@127.0.0.1:5432/suzubase",
+    "TEST_API_URL": "http://127.0.0.1:3000",
+    "TEST_WEB_URL": "http://127.0.0.1:5173",
+    "TURNSTILE_SECRET_KEY": "sample-test-secret",
+    "TURNSTILE_SITEVERIFY_URL": "http://127.0.0.1:18777/siteverify"
+   },
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/ziruiya/suzubase/bd0acdffda73975dc125b8a45228650fe8553043/package.json#L10",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "v[0-9]*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/verana-labs/verana-graph/a48d3ebae1144ca6a0d666d77935aa383bd9c3da/.github/workflows/ci.yml#L25 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/verana-labs/verana-graph/a48d3ebae1144ca6a0d666d77935aa383bd9c3da/.github/workflows/ci.yml#L56 step: pnpm test:db",
+     "https://raw.githubusercontent.com/verana-labs/verana-graph/a48d3ebae1144ca6a0d666d77935aa383bd9c3da/package.json#L27 test:db: vitest run test/integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:db",
+   "library": null,
+   "app_test": "test target: `pnpm test:db` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://verana:verana@localhost:5432/verana_graph"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://verana:verana@localhost:5432/verana_graph"
+   },
+   "regex": "db\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/verana-labs/verana-graph/a48d3ebae1144ca6a0d666d77935aa383bd9c3da/vitest.config.ts#L12",
+  "https://raw.githubusercontent.com/verana-labs/verana-graph/a48d3ebae1144ca6a0d666d77935aa383bd9c3da/vitest.config.ts#L12",
+  ""
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ API\\ \\(integration\\ .+?/8\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-api-integration",
+   "name": "Test API (integration ${{ matrix.group }}/8)",
+   "postgres": "https://raw.githubusercontent.com/VEuPathDB/pathfinder-app/30c42c10817cb21978de566af2e61a98acd85b17/.github/workflows/ci.yml#L309 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VEuPathDB/pathfinder-app/30c42c10817cb21978de566af2e61a98acd85b17/.github/workflows/ci.yml step: uv run pytest \"${files[@]}\" -m \"not live_model and not live_wdk\"    -n auto --durations=25 --cov=src --cov-report= ${STORE:+\"$STORE\"}"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest \"${files[@]}\" -m \"not live_model and not live_wdk\"    -n auto --durations=25 --cov=src --cov-report= ${STORE:+\"$STORE\"}",
+   "library": null,
+   "app_test": "test target: `uv run pytest \"${files[@]}\" -m \"not live_model and not live_wdk\"    -n auto --durations=25 --cov=src --cov-report= ${STORE:+\"$STORE\"}` in apps/api",
+   "step_env": {
+    "API_ENV": "test",
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/strategist_test",
+    "API_SECRET_KEY": "test-secret-key-xxxxx-xxxxx-xxxxx",
+    "STRATEGIST_CHAT_PROVIDER": "mock",
+    "GROUP": "${{ matrix.group }}",
+    "STORE": "${{ github.event_name == 'workflow_dispatch' && '--store-durations' || '' }}"
+   },
+   "env": {
+    "COMPILE": "${{ steps.venv.outputs.cache-hit != 'true' && '--compile-bytecode' || '' }}",
+    "API_ENV": "test",
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/strategist_test",
+    "API_SECRET_KEY": "test-secret-key-xxxxx-xxxxx-xxxxx",
+    "STRATEGIST_CHAT_PROVIDER": "mock",
+    "GROUP": "${{ matrix.group }}",
+    "STORE": "${{ github.event_name == 'workflow_dispatch' && '--store-durations' || '' }}"
+   },
+   "regex": "Test\\ API\\ \\(integration\\ .+?/8\\)",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/VEuPathDB/pathfinder-app/30c42c10817cb21978de566af2e61a98acd85b17/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

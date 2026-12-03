@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "stack"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "stack",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/uniconhq/deploy/454840850a4b81ce4ee3a2901b50e93de778b445/.github/workflows/ci.yaml#L171 compose step: docker compose -f compose.yaml -f compose.dev.yaml --profile app up (postgres image in compose.yaml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/uniconhq/deploy/454840850a4b81ce4ee3a2901b50e93de778b445/.github/workflows/ci.yaml#L375 step: uv sync --frozen && uv run --frozen pytest -m live -rs tests/live"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/uniconhq/deploy/454840850a4b81ce4ee3a2901b50e93de778b445/.github/workflows/ci.yaml#L378 step `start forge's live tests against this stack`: ) < /dev/null > \"$RUNNER_TEMP/live-tests.log\" 2>&1 &",
+   "cmd": "uv sync --frozen && uv run --frozen pytest -m live -rs tests/live",
+   "library": null,
+   "app_test": "test target: `uv sync --frozen && uv run --frozen pytest -m live -rs tests/live` in forge",
+   "step_env": {},
+   "env": {
+    "NAMED": "${{ inputs.siblings }}",
+    "BRANCH": "${{ github.head_ref }}",
+    "BUILDER": "${{ steps.buildx.outputs.name }}",
+    "UNICON_E2E_URL": "http://localhost:8080"
+   },
+   "regex": "stack",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/uniconhq/deploy/454840850a4b81ce4ee3a2901b50e93de778b445/.github/workflows/ci.yaml#L375",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "yumaitau/BlakPath",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Browser and accessibility acceptance",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/yumaitau/BlakPath/b35c9fcc9930eacdfd7b316c8571d9814dc1a418/playwright.config.ts",
+   "regex": "Browser\\ and\\ accessibility\\ acceptance( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

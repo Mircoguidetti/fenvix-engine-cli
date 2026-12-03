@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/videoq-jp/langchainjs-postgres/fd87d85685a55925e14b168bcab758b855152ae6/.github/workflows/ci.yml#L76 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/videoq-jp/langchainjs-postgres/fd87d85685a55925e14b168bcab758b855152ae6/.github/workflows/ci.yml#L104 step: npm run test:integration",
+     "https://raw.githubusercontent.com/videoq-jp/langchainjs-postgres/fd87d85685a55925e14b168bcab758b855152ae6/package.json#L54 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "PACKAGE_MANAGER": "${{ inputs.manager }}"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/videoq-jp/langchainjs-postgres/fd87d85685a55925e14b168bcab758b855152ae6/vitest.integration.config.ts#L9",
+  "https://raw.githubusercontent.com/videoq-jp/langchainjs-postgres/fd87d85685a55925e14b168bcab758b855152ae6/vitest.integration.config.ts#L9",
+  ""
+ ]
+}

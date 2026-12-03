@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Verify",
+   "postgres": "https://raw.githubusercontent.com/USTC-Student-TableTennisAssociation/competition-platform/6497065f735c729f965115352f6d6b1ba8a24762/.github/workflows/ci.yml#L22 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/USTC-Student-TableTennisAssociation/competition-platform/6497065f735c729f965115352f6d6b1ba8a24762/.github/workflows/ci.yml#L70 step: npm test",
+     "https://raw.githubusercontent.com/USTC-Student-TableTennisAssociation/competition-platform/6497065f735c729f965115352f6d6b1ba8a24762/package.json#L11 test: npm run test:route-access && npm run test:v2 && npm run test:migration && npm run test:legacy-locks && npm run test:legacy-submissions && npm run test:admin-saf",
+     "https://raw.githubusercontent.com/USTC-Student-TableTennisAssociation/competition-platform/6497065f735c729f965115352f6d6b1ba8a24762/package.json#L12 test:route-access: node --test scripts/route-access.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/ustctta_ci?schema=public",
+    "DATABASE_URL_UNPOOLED": "postgresql://postgres:postgres@127.0.0.1:5432/ustctta_ci?schema=public",
+    "V2_CORE_INTEGRATION_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/ustctta_ci?schema=public",
+    "AUTH_SECRET": "ci-only-auth-secret-not-for-production",
+    "ADMIN_REAUTH_SECRET": "ci-only-admin-secret-not-for-production",
+    "APP_URL": "http://127.0.0.1:3000",
+    "NEXT_PUBLIC_APP_URL": "http://127.0.0.1:3000",
+    "NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME": "ci-placeholder",
+    "V2_COMPETITIONS_CREATION_MODE": "V2",
+    "CERTIFICATE_SERIF_FONT_PATH": "assets/fonts/NotoSerifSC-Regular.otf"
+   },
+   "regex": "Verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/USTC-Student-TableTennisAssociation/competition-platform/6497065f735c729f965115352f6d6b1ba8a24762/package.json#L12",
+  "",
+  ""
+ ]
+}

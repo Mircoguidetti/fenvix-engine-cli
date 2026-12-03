@@ -1,0 +1,102 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "quality\\-workload",
+  "control\\-plane\\ database \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality-workload",
+   "name": "quality-workload",
+   "postgres": "https://raw.githubusercontent.com/Withso/zeros/a8944abe0a2d0e108e65cd23aa38bb40f8c3f79e/.github/workflows/ci.yml#L254 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Withso/zeros/a8944abe0a2d0e108e65cd23aa38bb40f8c3f79e/.github/workflows/ci.yml#L300 step: pnpm exec vitest run --config scripts/release/vitest.config.ts --maxWorkers=2"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --config scripts/release/vitest.config.ts --maxWorkers=2",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --config scripts/release/vitest.config.ts --maxWorkers=2` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "SCOPE_RESULT": "${{ needs.scope.result }}",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha }}"
+   },
+   "regex": "quality\\-workload",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "control-plane-database",
+   "name": "control-plane database",
+   "postgres": "https://raw.githubusercontent.com/Withso/zeros/a8944abe0a2d0e108e65cd23aa38bb40f8c3f79e/.github/workflows/ci.yml#L254 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Withso/zeros/a8944abe0a2d0e108e65cd23aa38bb40f8c3f79e/.github/workflows/ci.yml step: pnpm exec vitest run --shard=\"${SHARD}/8\" --reporter=default --reporter=json --outputFile.json=\"${RUNNER_TEMP}/control-plane-report/shard-${SHARD}.json\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --shard=\"${SHARD}/8\" --reporter=default --reporter=json --outputFile.json=\"${RUNNER_TEMP}/control-plane-report/shard-${SHARD}.json\"",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --shard=\"${SHARD}/8\" --reporter=default --reporter=json --outputFile.json=\"${RUNNER_TEMP}/control-plane-report/shard-${SHARD}.json\"` in apps/control-plane",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "env": {
+    "SCOPE_RESULT": "${{ needs.scope.result }}",
+    "DATABASE_SCOPE_RESULT": "${{ needs.control-plane-scope.result }}",
+    "DATABASE_SELECTED": "${{ needs.control-plane-scope.outputs.database }}",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "regex": "control\\-plane\\ database \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/preflight.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/Withso/zeros/a8944abe0a2d0e108e65cd23aa38bb40f8c3f79e/.github/workflows/ci.yml#L300",
+  "",
+  ""
+ ]
+}

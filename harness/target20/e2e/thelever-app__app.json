@@ -1,0 +1,18 @@
+{
+ "repo": "thelever-app/app",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/thelever-app/app/4c82dfb932be4e9dc7e446881713add7bdf42940/.github/workflows/ci.yml",
+   "regex": "checks / e2e( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ETL\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "etl",
+   "name": "ETL Tests",
+   "postgres": "https://raw.githubusercontent.com/trustrevolution/trustatlas/f4fc6d7fff9cf810fd6b182461ac4ed61c22f926/.github/workflows/ci.yml#L16 services.postgres.image postgres:18@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/trustrevolution/trustatlas/f4fc6d7fff9cf810fd6b182461ac4ed61c22f926/.github/workflows/ci.yml#L161 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in .",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "trust",
+    "POSTGRES_USER": "trust",
+    "POSTGRES_PASSWORD": "trust"
+   },
+   "env": {
+    "PGPASSWORD": "trust",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "trust",
+    "POSTGRES_USER": "trust",
+    "POSTGRES_PASSWORD": "trust"
+   },
+   "regex": "ETL\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/trustrevolution/trustatlas/f4fc6d7fff9cf810fd6b182461ac4ed61c22f926/.github/workflows/ci.yml#L161",
+  "",
+  ""
+ ]
+}

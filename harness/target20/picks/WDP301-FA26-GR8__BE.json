@@ -1,0 +1,112 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration \\(.+?\\)",
+  "integration\\-inband"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/WDP301-FA26-GR8/BE/2a177ac6ce8015c765d69f37f0133afe181b3e9e/.github/workflows/ci.yml#L126 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/WDP301-FA26-GR8/BE/2a177ac6ce8015c765d69f37f0133afe181b3e9e/.github/workflows/ci.yml#L270 step: if [ \"$PATHS\" = \"ALL\" ]; then pnpm test:integration --maxWorkers=2 --shard=${{ matrix.shard }}/3 --passWithNoTests; else pnpm test:integration --maxWorkers=2 --",
+     "https://raw.githubusercontent.com/WDP301-FA26-GR8/BE/2a177ac6ce8015c765d69f37f0133afe181b3e9e/package.json#L56 test:integration: jest --config ./test/config/jest.integration.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "if [ \"$PATHS\" = \"ALL\" ]; then pnpm test:integration --maxWorkers=2 --shard=${{ matrix.shard }}/3 --passWithNoTests; else pnpm test:integration --maxWorkers=2 --shard=${{ matrix.shard }}/3 --passWithNoTests $PATHS; fi",
+   "library": null,
+   "app_test": "test target: `if [ \"$PATHS\" = \"ALL\" ]; then pnpm test:integration --maxWorkers=2 --shard=${{ matrix.shard }}/3 --passWithNoTests; else pnpm test:integration --maxWorkers=2 --` in .",
+   "step_env": {
+    "PATHS": "${{ needs.select.outputs.paths }}",
+    "TEST_DATABASE_ADMIN_URL": "postgresql://ci_integration:ci-integration-only@127.0.0.1:5432/postgres",
+    "TEST_MONGODB_URI": "mongodb://127.0.0.1:27017",
+    "TEST_CLI_RUNTIME": "dist"
+   },
+   "env": {
+    "PGPASSWORD": "ci-integration-only",
+    "PATHS": "${{ needs.select.outputs.paths }}",
+    "TEST_DATABASE_ADMIN_URL": "postgresql://ci_integration:ci-integration-only@127.0.0.1:5432/postgres",
+    "TEST_MONGODB_URI": "mongodb://127.0.0.1:27017",
+    "TEST_CLI_RUNTIME": "dist"
+   },
+   "regex": "integration \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "integration-inband",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/WDP301-FA26-GR8/BE/2a177ac6ce8015c765d69f37f0133afe181b3e9e/.github/workflows/ci.yml#L126 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/WDP301-FA26-GR8/BE/2a177ac6ce8015c765d69f37f0133afe181b3e9e/.github/workflows/ci.yml#L323 step: pnpm test:integration:serial",
+     "https://raw.githubusercontent.com/WDP301-FA26-GR8/BE/2a177ac6ce8015c765d69f37f0133afe181b3e9e/package.json#L57 test:integration:serial: jest --config ./test/config/jest.integration-serial.cjs --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration:serial",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration:serial` in .",
+   "step_env": {
+    "TEST_DATABASE_ADMIN_URL": "postgresql://ci_integration:ci-integration-only@127.0.0.1:5432/postgres",
+    "TEST_MONGODB_URI": "mongodb://127.0.0.1:27017",
+    "TEST_CLI_RUNTIME": "dist",
+    "TEST_DATABASE_BOOTSTRAP_URL": "postgresql://ci_bootstrap:ci-bootstrap-only@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "PGPASSWORD": "ci-integration-only",
+    "PATHS": "${{ needs.select.outputs.paths }}",
+    "TEST_DATABASE_ADMIN_URL": "postgresql://ci_integration:ci-integration-only@127.0.0.1:5432/postgres",
+    "TEST_MONGODB_URI": "mongodb://127.0.0.1:27017",
+    "TEST_CLI_RUNTIME": "dist",
+    "TEST_DATABASE_BOOTSTRAP_URL": "postgresql://ci_bootstrap:ci-bootstrap-only@127.0.0.1:5432/postgres"
+   },
+   "regex": "integration\\-inband",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/WDP301-FA26-GR8/BE/2a177ac6ce8015c765d69f37f0133afe181b3e9e/package.json#L56",
+  "",
+  ""
+ ]
+}

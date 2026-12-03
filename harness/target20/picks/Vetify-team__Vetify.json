@@ -1,0 +1,65 @@
+{
+ "workflow_file": "pr-score.yml",
+ "workflow_path": ".github/workflows/pr-score.yml",
+ "test_workflow_file": ".github/workflows/pr-score.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PR\\ score"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "score",
+   "name": "PR score",
+   "postgres": "https://raw.githubusercontent.com/Vetify-team/Vetify/d9f6b7994fe20be9f6f3d31b273aee4775fc5534/.github/workflows/pr-score.yml#L32 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vetify-team/Vetify/d9f6b7994fe20be9f6f3d31b273aee4775fc5534/.github/workflows/pr-score.yml#L61 step: node --test scripts/pr-score/score.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/pr-score/score.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/pr-score/score.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://vetify@localhost:5432/vetify_security_ci",
+    "SECURITY_TEST_DATABASE_URL": "postgresql://vetify@localhost:5432/vetify_security_ci",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "HEAD_SHA": "${{ github.event.pull_request.head.sha }}",
+    "PR_NUMBER": "${{ github.event.pull_request.number }}",
+    "SONAR_PROJECT_KEY": "${{ vars.SONAR_PROJECT_KEY }}",
+    "GITHUB_TOKEN": "${{ github.token }}",
+    "REQUIRED_CHECKS": "Branch policy\nLint, typecheck, test and build\nSonarCloud Code Analysis\n"
+   },
+   "regex": "PR\\ score",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Vetify-team/Vetify/d9f6b7994fe20be9f6f3d31b273aee4775fc5534/.github/workflows/pr-score.yml#L61",
+  "",
+  ""
+ ]
+}

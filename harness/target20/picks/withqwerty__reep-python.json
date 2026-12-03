@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ sync\\ \\(PostgreSQL,\\ MySQL,\\ SQL\\ Server\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "databases",
+   "name": "Database sync (PostgreSQL, MySQL, SQL Server)",
+   "postgres": "https://raw.githubusercontent.com/withqwerty/reep-python/4aeef2b3bae84b466f1a14de70b2572cffd477fc/.github/workflows/ci.yml#L94 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/withqwerty/reep-python/4aeef2b3bae84b466f1a14de70b2572cffd477fc/.github/workflows/ci.yml#L149 step: uv run --no-sync pytest tests/test_dbsync.py -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest tests/test_dbsync.py -v",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest tests/test_dbsync.py -v` in .",
+   "step_env": {},
+   "env": {
+    "REEP_TEST_POSTGRES_URL": "postgresql://reep:reep-test@127.0.0.1:5432/reep_test",
+    "REEP_TEST_MYSQL_URL": "mysql+pymysql://root:reep-test@127.0.0.1:3306/reep_test",
+    "REEP_TEST_MSSQL_URL": "mssql+pymssql://sa:Reep-test-1234@127.0.0.1:1433/master"
+   },
+   "regex": "Database\\ sync\\ \\(PostgreSQL,\\ MySQL,\\ SQL\\ Server\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/withqwerty/reep-python/4aeef2b3bae84b466f1a14de70b2572cffd477fc/.github/workflows/ci.yml#L149",
+  "https://raw.githubusercontent.com/withqwerty/reep-python/4aeef2b3bae84b466f1a14de70b2572cffd477fc/pyproject.toml",
+  "config without -n"
+ ]
+}

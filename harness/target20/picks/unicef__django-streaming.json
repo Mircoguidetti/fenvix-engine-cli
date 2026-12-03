@@ -1,0 +1,63 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(52, 3\\.13\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/unicef/django-streaming/1caf07bb309110bc9e82bfc315e3ca0e2e1e466d/.github/workflows/test.yml#L38 services.db.image postgres:14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/unicef/django-streaming/1caf07bb309110bc9e82bfc315e3ca0e2e1e466d/.github/workflows/test.yml#L81 step: uv tool install --python-preference only-managed --python 3.13 tox --with tox-uv --with tox-gh-actions",
+     "https://raw.githubusercontent.com/unicef/django-streaming/1caf07bb309110bc9e82bfc315e3ca0e2e1e466d/tox.ini#L26 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv tool install --python-preference only-managed --python 3.13 tox --with tox-uv --with tox-gh-actions",
+   "library": null,
+   "app_test": "test target: `uv tool install --python-preference only-managed --python 3.13 tox --with tox-uv --with tox-gh-actions` in .",
+   "step_env": {},
+   "env": {
+    "STREAMING_BROKER_URL": "rabbit://guest:guest@localhost:10000?exchange=hope_live",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:15432/country_workspace"
+   },
+   "regex": "test \\(52, 3\\.13\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "django": "52",
+     "python": "3.13"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/unicef/django-streaming/1caf07bb309110bc9e82bfc315e3ca0e2e1e466d/tox.ini#L26",
+  "https://raw.githubusercontent.com/unicef/django-streaming/1caf07bb309110bc9e82bfc315e3ca0e2e1e466d/pytest.ini",
+  "config without -n"
+ ]
+}

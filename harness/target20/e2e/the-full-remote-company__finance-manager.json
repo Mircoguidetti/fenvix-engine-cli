@@ -1,0 +1,18 @@
+{
+ "repo": "the-full-remote-company/finance-manager",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end and accessibility",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/the-full-remote-company/finance-manager/cc5a44e263c3ff2bfc5a59fa73f2ca6c5bf1214a/.github/workflows/ci.yml",
+   "regex": "End\\-to\\-end\\ and\\ accessibility( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "vitalos-technologies/verify",
+ "jobs": [
+  {
+   "job_id": "web-e2e",
+   "name": "web-e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/vitalos-technologies/verify/bfc7bce23d472e81967e0ad5e0579d3ecd1a9b3f/.github/workflows/ci.yml",
+   "regex": "web\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

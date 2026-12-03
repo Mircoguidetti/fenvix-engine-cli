@@ -1,0 +1,68 @@
+{
+ "workflow_file": "quality-gate.yml",
+ "workflow_path": ".github/workflows/quality-gate.yml",
+ "test_workflow_file": ".github/workflows/quality-gate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Coverage\\ and\\ quality\\ metrics"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality-gate",
+   "name": "Coverage and quality metrics",
+   "postgres": "https://raw.githubusercontent.com/VerticalLabs-ai/eidolon/0a7c1628f1bd034208a7a42feac5d6948059cf74/.github/workflows/quality-gate.yml#L17 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VerticalLabs-ai/eidolon/0a7c1628f1bd034208a7a42feac5d6948059cf74/.github/workflows/quality-gate.yml#L61 step: pnpm test:coverage 2>&1 | tee test-output.txt",
+     "https://raw.githubusercontent.com/VerticalLabs-ai/eidolon/0a7c1628f1bd034208a7a42feac5d6948059cf74/package.json#L31 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage 2>&1 | tee test-output.txt",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage 2>&1 | tee test-output.txt` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres@localhost:5432/eidolon_test"
+   },
+   "regex": "Coverage\\ and\\ quality\\ metrics",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ],
+  [
+   "pr-review.yml",
+   ".github/workflows/pr-review.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/VerticalLabs-ai/eidolon/0a7c1628f1bd034208a7a42feac5d6948059cf74/package.json#L31",
+  "https://raw.githubusercontent.com/VerticalLabs-ai/eidolon/0a7c1628f1bd034208a7a42feac5d6948059cf74/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

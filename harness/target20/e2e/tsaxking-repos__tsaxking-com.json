@@ -1,0 +1,18 @@
+{
+ "repo": "tsaxking-repos/tsaxking-com",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e-tests",
+   "file": ".github/workflows/testing-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/tsaxking-repos/tsaxking-com/79f14c70f11d0ed1bf7a961c94bf3e1594af0eb2/.github/workflows/testing-e2e.yml",
+   "regex": "e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}
