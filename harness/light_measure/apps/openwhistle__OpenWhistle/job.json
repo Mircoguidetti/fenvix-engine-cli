@@ -116,8 +116,6 @@
   "CI": "true"
  },
  "flags": [
-  "Python 3.15 is not on the machine: install it with uv 0.13.12 (`uv python install 3.15` -> 3.15.2) before the first run and check python_bin; the container's uv 0.11.32 would give 3.15.0b4.",
-  "libldap2-dev and libsasl2-dev must be apt-installed before the first run (python-ldap 3.4.8 sdist build in `uv pip install`); without them install fails.",
   "helm is missing here (preinstalled on ubuntu-latest): tests/test_helm_chart.py#L68,L75 and tests/test_v160_ops.py#L75 skip, and tests/test_infra_bounty.py#L87 takes its no-helm branch. tests/test_tls.py#L89 skips because the harness runs as root (GitHub's runner user is not root). With CI=true, tests/ci_skip_guard.py turns any non-allow-listed skip into exit status 1 (TESTS_FAILED) even when every test passes; per-test outcomes are unaffected.",
   "--cov-fail-under=90 (pyproject addopts) can also set a non-zero exit if skipped tests lower coverage."
  ],
