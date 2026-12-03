@@ -135,3 +135,83 @@ no overlay root, no sensor and no holds (the lanes' filesystem side is M0's buil
   declared limits (part B) and the wiring into `fenvix-run node` (part C) are not in this report: the amendment's list
   for this session names the service pieces only. They are next, unless the coordinator says otherwise.
 - The closing measurement (acceptance 10) needs M0's lanes with the boundary check (`claude/m0-lanes`), not run here.
+
+
+---
+
+# Round 2: the hook interface amendment (new-brain main 4ecb0be, `specs/20261203-hook-interface-amendment.md`)
+
+Commits: 990cb45 (points 1-4), 0cb44e8 (point 5). Same machine as above.
+
+## What changed, point by point
+
+| Point | Done | Where |
+|---|---|---|
+| 1. `fingerprints` and `byte_hashes` join the contract | the hook's two calls now return the contract's shapes: `fingerprints(lane) -> {"<kind>-<port>": digest}` (Postgres: the canonical form, every database plus the server part, `pgfp.digest`; Valkey: `valkeyfp.digest`), `byte_hashes(lane, hold) -> {"<kind>-<port>": [{conn, sha256, bytes}]}`, `{}` for a hold not recorded; service keys are `<kind>-<port>`. `fingerprints_detail(lane)` keeps the forms behind the digests (plain and canon, for P5). `runner/lanes/hooks.py` stays byte-identical to f7564d666 until M0 ships the amended file | `runner/lanes/services.py`, `pgfp.py`, `valkeyfp.py` |
+| 2. Reset hold id `reset` | treated like any hold (nothing special in the hook); the byte-hash tests now take their hashes at `reset` | `tests/test_lanes_services.py` |
+| 3. The image's own `psql` | `pgfp.Conn.psql` is required (no default client); the hook runs `chroot <service root> /usr/bin/env -i LANG=C.UTF-8 <image psql>` on the server's socket, with the password in the connection URI; an image with no `psql` (looked for at `/usr/local/bin/psql`, `/usr/bin/psql`, `/usr/lib/postgresql/*/bin/psql`): `HookStart.one_lane` "the image has no psql of its own" | `pgfp.py`, `services.py` |
+| 4. The lane authenticates as the service does | Postgres: the engine reads the service's credentials from the container (`POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`), finds the first `host`/`hostnossl` line of the copy's `pg_hba.conf` that matches the job's database, user and address (the service network's gateway: 172.17.0.1 here, the `client_addr` the service records for the job), and gives its method to every `local` line of the copy (here `scram-sha-256`). No matching line, a `pg_hba.conf` outside the data directory, or no gateway: `one_lane`. Valkey: the copy is taken with the job's password when the service has one (a `SAVE` answered `NOAUTH` with no password known: `one_lane`); the service's `ACL LIST` is re-applied to the lane server with `ACL SETUSER <user> reset <rules>`, the default user last, on the server's private socket before the proxy opens; the engine's fingerprint authenticates with the same password | `services.py`, `valkeyfp.py` |
+| 5. Rootless Docker | probed: below | `harness/lanes/proto/rootless_probe.sh`, `rootless-probe.txt` |
+
+## Tests
+
+New: `test_digest_is_one_string_for_the_contract` (pgfp), `test_lane_authenticates_as_the_service_does`,
+`test_valkey_password_is_enforced_in_the_lane`, `test_image_without_psql_runs_in_one_lane`,
+`test_scram_sessions_hash_differently` (services). Changed (each on its own line, with the reason):
+- `test_lanes_pgfp.py`: every connection uses the image's own `psql` (here `docker exec <server> psql`), as point 3 says.
+- `test_lanes_services.py` (contract keys): `postgres:5432` -> `postgres-5432`, `valkey:6379` -> `valkey-6379`, and
+  `fingerprints` compared as digests (point 1).
+- `test_lanes_services.py` (credentials): the hook reads the Postgres credentials from the container; the Valkey
+  password is handed to the hook as the job's `REDIS_URL` would (point 4).
+- `test_hold_records_byte_hashes_equal_for_equal_sessions`: it now takes its hashes at the `reset` hold (point 2), and
+  its service authenticates TCP clients with a cleartext password (`POSTGRES_HOST_AUTH_METHOD=password`) instead of the
+  image's default `scram-sha-256`. Reason: with point 4, the lane uses the service's method, and both SCRAM (server nonce
+  and signature) and md5 (salt) put a value that is random per connection into the bytes the service sends, so two
+  equal sessions cannot hash equal under M2's rule ("minus BackendKeyData" only). The case GitHub's image actually
+  gives is kept as its own test (`test_scram_sessions_hash_differently`: Postgres hashes differ, Valkey's are equal,
+  byte counts equal). **This is open item A below, for the coordinator.**
+
+Failing first, against the previous build (a worktree of d7f9351 with the two changed test files copied in):
+`18 failed, 1 passed in 149.08s` (the one passing is `test_copy_failure_runs_the_job_in_one_lane`, unchanged in
+meaning). On 990cb45: `29 passed in 263.06s` for all four files (MEASURED), nothing left behind (0 containers, 0
+mounts).
+
+## Point 5: rootless Docker, MEASURED in this container
+
+`dockerd-rootless.sh` 29.9.3 (`docker-ce-rootless-extras`, `uidmap`, `slirp4netns` installed) as the user `fenvix`
+(uid 1002, subordinate ids 165536-231071). Two things this container lacked, named as the order asks:
+- `/dev/net/tun` is mode 600 (root only): rootlesskit's slirp4netns cannot open it ("open: Permission denied"). A
+  normal host has it 666; for the probe it was set to 666 and put back to 600 afterwards.
+- RootlessKit's `host` network driver is refused by the wrapper ("Unsupported RootlessKit network driver: host").
+
+Then the daemon ran (`docker info`: `name=rootless`, overlayfs). What the hook's copy steps give under it
+(`rootless-probe.txt`):
+
+| Step | Rootful (this container's dockerd, above) | Rootless |
+|---|---|---|
+| Service processes as the host sees them | uid 70 (postgres), 999 (valkey) | uid 165605 (postgres = 165536 + 70 - 1), 166534 (valkey) |
+| `docker exec -u postgres <c> pg_basebackup ...` | works | works |
+| `docker cp` of the copy, CLI as root | owner kept: 70:70 | **owner 0:0** |
+| `docker cp`, CLI as `fenvix` | (not tried) | owner 1002:1002 |
+| the hook's `chown -R 70:70` + `chmod 700` of the copy | works as root | works as root; **as `fenvix`: "Operation not permitted"** |
+| image export, untarred with `--numeric-owner` | container uids kept | as root: container uids kept (70:70, 0:0); as `fenvix`: everything 1002:1002 |
+| the job's address as the service sees it (`pg_hba` rule, point 4) | 172.17.0.1 | 172.17.0.1 (same) |
+
+What this means for the hook as built: with the engine running as **root on the host**, a rootless daemon changes
+nothing that matters: the copy arrives as 0:0 and the hook's `chown` to the image's uid fixes it, the exported root
+keeps the image's uids, and the lane server (not a container) runs as the image's uid on the host. With the engine
+running as the **job user** (`fenvix`, no root), the hook cannot work as built: no `chown` to uid 70, and no `mount`,
+`chroot` or `nsenter` either. It would need a user namespace mapping (as rootlesskit does), which is not built or
+probed. Who the engine runs as on block D's machine is not settled by the orders I have.
+
+## Open items after round 2 (written, not decided)
+
+A. **SCRAM and md5 against the byte hash.** M2 hashes everything the service sends minus `BackendKeyData`. With point
+   4 the lane uses the service's authentication, and on GitHub's Postgres image that is `scram-sha-256`: its
+   server-first message carries a random nonce and its server-final message a signature over the nonces, so every
+   Postgres connection hashes differently and every boundary on such a job fails (speed only: the boundary falls back
+   to the serial path). Leaving the SCRAM exchange (`R` messages of types 10, 11, 12) or md5's salt (`R` type 5) out of
+   the hash would be an exemption; M0's prototype proxy kept such a hash as a diagnostic only. Not decided here.
+B. **Who the engine runs as under rootless Docker** (point 5 above).
+C. A `pg_hba` address column that is a host name, `samehost` or `samenet` does not match in the hook's rule (the job
+   then runs in one lane when no other line matches): fail-closed, speed only.
