@@ -25,7 +25,10 @@ mkdir -p $G/img/dev/shm; mount -t tmpfs -o mode=1777 pgshm$n $G/img/dev/shm
 T1=$(date +%s%N)
 chroot $G/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=en_US.utf8 PGDATA=/var/lib/postgresql/data \
   su-exec postgres postgres -D /var/lib/postgresql/data -c listen_addresses=127.0.0.1 -p 5432 > $S/pg.log 2>&1 &
-echo $! > $S/hookpids
+PM=$!; echo $PM > $S/hookpids
+# the hook's processes: the postmaster and every process under it (its server processes and backends), outside the
+# job's tree; lanelist.py leaves them out (read in the lane's own /proc, $R/proc, mounted by mklane.sh)
+hooktree() { local q=$PM all=$PM; while [ -n "$q" ]; do local nx=""; for p in $q; do nx="$nx $(cat $R/proc/$p/task/*/children 2>/dev/null)"; done; q=$(echo $nx); all="$all $q"; done; echo $all > $S/hookpids; }
 for i in $(seq 1 500); do pg_isready -q -h 127.0.0.1 -p 5432 -U rekey -d rekey && break; sleep 0.02; done
 pg_isready -q -h 127.0.0.1 -p 5432 -U rekey -d rekey && echo "lane server ready $(( ($(date +%s%N)-T1)/1000000 )) ms" > $S/pg-ready.txt || echo "lane server NOT ready in 10 s" > $S/pg-ready.txt
 readlink /proc/self/ns/mnt | tr -dc 0-9 > $S/ns; while [ ! -e $S/go ]; do sleep 0.2; done
@@ -50,6 +53,7 @@ chroot $R setpriv --reuid=1001 --regid=1001 --init-groups env -i $JOBENV OUTJSON
 MAIN=$!
 for f in pre "$@"; do
   read id < $C/hold
+  hooktree
   python3 $H/r2/lanelist.py $R $MAIN $C/workers $S/hookpids > $S/ps-$id.txt
   python3 $H/r2/snap.py $S > $S/snap-$id.json
   ss -tuanpH > $S/ss-$id.txt
@@ -61,5 +65,5 @@ wait $MAIN; rc=$?; cp $C/out/* $S/ 2>/dev/null; echo $rc > $S/main-exit-raw
 # a non-zero exit that the runner plugin attributes to file reds only (no unhandled error) is not a prelude or teardown red
 python3 -c "import json,sys; o=json.load(open('$S/outcome.json')); sys.exit(0 if o['unhandledErrors']==0 and (o['exitCode']==0 or o['failedFiles']>0) else 1)" 2>/dev/null && [ $rc -le 1 ] && echo 0 > $S/main-exit || echo $rc > $S/main-exit
 dbwait; sh $H/r2/fp2.sh 127.0.0.1 5432 rekey rekey > $S/fpall-end.txt 2>&1
-kill -INT $(cat $S/hookpids); for i in $(seq 1 200); do kill -0 $(cat $S/hookpids) 2>/dev/null || break; sleep 0.05; done
+kill -INT $PM; for i in $(seq 1 200); do kill -0 $PM 2>/dev/null || break; sleep 0.05; done
 echo "lane $n done"
