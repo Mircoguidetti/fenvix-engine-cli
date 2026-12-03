@@ -57,7 +57,9 @@ for f in pre "$@"; do
   [ "$id" = pre ] && echo "$*" > $C/lane
   echo ok > $C/ack
 done
-wait $MAIN; echo $? > $S/main-exit; cp $C/out/* $S/ 2>/dev/null
+wait $MAIN; rc=$?; cp $C/out/* $S/ 2>/dev/null; echo $rc > $S/main-exit-raw
+# a non-zero exit that the runner plugin attributes to file reds only (no unhandled error) is not a prelude or teardown red
+python3 -c "import json,sys; o=json.load(open('$S/outcome.json')); sys.exit(0 if o['unhandledErrors']==0 and (o['exitCode']==0 or o['failedFiles']>0) else 1)" 2>/dev/null && [ $rc -le 1 ] && echo 0 > $S/main-exit || echo $rc > $S/main-exit
 dbwait; sh $H/r2/fp2.sh 127.0.0.1 5432 rekey rekey > $S/fpall-end.txt 2>&1
 kill -INT $(cat $S/hookpids); for i in $(seq 1 200); do kill -0 $(cat $S/hookpids) 2>/dev/null || break; sleep 0.05; done
 echo "lane $n done"

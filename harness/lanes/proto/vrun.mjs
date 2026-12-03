@@ -106,5 +106,12 @@ function wrap(p) {
     } };
 }
 try { await ctx.start(parsed.filter || []); } catch (e) { if (!(e && e.code === 'VITEST_FILES_NOT_FOUND')) throw e; process.exitCode = 1; }
+// the runner main's outcome, apart from the files' (plan L1: a prelude or teardown red is reported apart from file reds)
+if (held) {
+  const files = ctx.state.getFiles();
+  const failed = files.filter((f) => f.result?.state === 'fail').length;
+  const outside = ctx.state.getUnhandledErrors().length;
+  wr(E + '/out/outcome.json', JSON.stringify({ exitCode: process.exitCode ?? 0, failedFiles: failed, unhandledErrors: outside }) + '\n');
+}
 await ctx.close();
 process.exit(process.exitCode ?? 0);
