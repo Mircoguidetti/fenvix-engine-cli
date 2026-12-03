@@ -61,6 +61,7 @@ The queue: `harness/exam/run_queue.sh /root/exam/q1` (log `QUEUE.txt`).
 |---|---|---|---|
 | rekey-dev/rekey | FAIL: test step exit 1; 4006 passed, 2 failed, 3 skipped; wall 2374.5 s — MEASURED (4 vCPU Xeon @ 2.10GHz, 16 GiB) | extra, see below | not run |
 | plur-ai/plur | FAIL: test step exit 1; 12542 passed, 39 failed, 93 skipped; wall 4431.7 s — MEASURED | not run | not run |
+| backenly/backenly | PASS (third attempt): test exit 0; 4214 passed, 0 failed; wall 1651.5 s — MEASURED. Postgres suite whose tests call an HTTP API (PostgREST) | running | queued |
 | getyak/capir | FAIL: db_prepare, step "Verify staged password recovery in real Next and Chromium (ci.yml:272-293)" exit 1; wall 204.6 s — MEASURED | not run | not run |
 
 Why rekey fails: `node_modules/.bin/vitest run --coverage ... --reporter=junit ...` in `apps/api` (spec
@@ -95,6 +96,19 @@ Docker Hub itself, which answers this network `failed to resolve reference ... u
 the step now falls back to the same digest from `mirror.gcr.io` (the repository's `services/pgrst-host/Dockerfile:25`:
 "POSTGREST_IMAGE may name a mirror of the same image, by digest"), as the service images do. The queue was restarted
 in the work order's order: plur, backenly, then the M0 set (drydock, lerna-lite, codex-multi-auth, ironcurtain).
+
+backenly's attempts: (1) db_prepare, Docker Hub refused the PostgREST pull (fixed above); (2) test exit 1, 4112
+passed, 99 failed: 92 `initdb ... cannot be run as root` (this container ran every step as root; GitHub runs the job as
+user `runner`) and 7 `selfhost-upgrade.spec.ts` (the old release 645679e2 is on no ancestor of the pinned commit, and
+the CI clones the whole history, ci.yml:575 `fetch-depth: 0`, which the spec had missed); (3) after the test step was
+run as user `runner` (`test_user` in the spec, `job.py hand_to_test_user`; the run directory handed to it outside the
+timed phases; `/root` set to mode 711 so that it reaches the toolchains): 4200 passed, 9 failed, the 7 above (git:
+`detected dubious ownership` on the root-owned mirror, and the commit absent from it) and 2 suites that restart Redis
+through Docker (`no docker container publishes port 6379`: `runner` was not in the `docker` group, as it is on GitHub);
+(4) with the mirror carrying every upstream branch and serving commits by id (`uploadpack.allowAnySHA1InWant`, as
+GitHub does), the run's git config naming the mirror a safe directory, and `runner` in the `docker` group: PASS.
+Every suite after it runs its test step as `runner` too; rekey's runs (made before) ran as root. plur was put back in
+the queue after the M0 set (its second attempt, as `runner`): out of the order's sequence, recorded here.
 
 Rekey's engine exam was nevertheless started, by a bug in the queue: `qualify ... | tee` returned tee's exit status,
 so a failing qualify was taken. Fixed (`set -o pipefail`, commit 9fdb9ab2); the queue was restarted at capir
