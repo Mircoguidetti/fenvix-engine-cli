@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
-import wrapper from './vitest_config.mjs';
+import wrapper, { resolveVite } from './vitest_config.mjs';
 
 const out = process.argv[2];
 const cwd = process.cwd();
@@ -81,7 +81,7 @@ try {
   res.major = Number(vpkg.version.split('.')[0]);
   const cfg = await wrapper({ command: 'serve', mode: 'test' });
   res.test = pick(cfg.test);
-  const vite = await import(pathToFileURL(req.resolve('vite')).href);
+  const vite = await import(pathToFileURL(resolveVite(req)).href);
   const base = cfg.root ? path.resolve(cwd, cfg.root) : cwd;
   try {
     let entries = null;

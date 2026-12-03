@@ -13,6 +13,15 @@ const HERE = path.dirname(new URL(import.meta.url).pathname);
 const START = path.join(HERE, 'vitest_gs_start.mjs');
 const END = path.join(HERE, 'vitest_gs_end.mjs');
 
+// the app's own Vite: from the app config's directory, else through the app's vitest (pnpm keeps vite only as a
+// dependency of vitest, not reachable from the app directory)
+export function resolveVite(req) {
+  try { return req.resolve('vite'); } catch (e) {
+    const vreq = createRequire(req.resolve('vitest/package.json'));
+    return vreq.resolve('vite');
+  }
+}
+
 function arr(x) { return x == null ? [] : (Array.isArray(x) ? x : [x]); }
 
 export default async function (env) {
@@ -20,7 +29,7 @@ export default async function (env) {
   let cfg = {};
   if (appPath) {
     const req = createRequire(appPath);
-    const vite = await import(pathToFileURL(req.resolve('vite')).href);
+    const vite = await import(pathToFileURL(resolveVite(req)).href);
     const loaded = await vite.loadConfigFromFile({ command: 'serve', mode: (env && env.mode) || 'test', ...(env || {}) }, appPath);
     cfg = (loaded && loaded.config) || {};
   }
