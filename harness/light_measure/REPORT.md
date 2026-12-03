@@ -170,7 +170,9 @@ counts: MEASURED 2, ESTIMATED 0, UNKNOWN 0, failed 0
   sent or changed for that session. The server cannot tell which conversation this session belongs to ... Do not
   retry." Not retried beyond one try per required message. Undelivered so far: "Fixtures ready:
   harness/light_measure/FIXTURES.md on claude/light-measure 5b8a82c: F6 PASS, F7 PASS, F8 PASS". The commits on
-  `claude/light-measure` carry the same information.
+  `claude/light-measure` carry the same information. The resume order's coordinator `session_01YAF6DiEyMoiM4CjqkxfBAd`
+  and, from 2026-12-03 ~11:50 UTC, the coordinator `session_01YAF6DgzD5Ki3Ueb6Tc64iP` refuse the same way; undelivered
+  there: the resume acknowledgement, the capir and itambox doubts, and a batch-2 status line (2026-12-03 11:51 UTC).
 - Image clean-up after each app: `docker image rm postgres:16` was refused ("conflict: unable to delete postgres:16 (must
   be forced) - container f94bdeb64b9d is using its referenced image"); that container is `lmtest`, the docker check of
   Part 1 (exited). Skipped, not forced; the image stays. Every other image of batch 1 was removed. The fenvix-app
