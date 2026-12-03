@@ -31,6 +31,38 @@ STATIC = {
 }
 
 
+H233 = "results/233.jsonl"
+VERDICTS = [
+    ("twentyhq/twenty", "pass (entry + deploy)", f"pass: twenty.com/pricing 200, '$9' ({H233})",
+     "pass: 24 shards, jest maxWorkers 1 per shard (nx may run 3 projects at once)", "pass: 276.42 (PR runs), >= 30",
+     "pass: postgres:18", "jest", "QUALIFIES (Jest: after-the-live list)",
+     "dropped: our picker chose ci-example-app-hello-world.yaml (vitest default workers, C10); the DB suite runs only "
+     "on pull_request, outside our push-first read"),
+    ("formbricks/formbricks", "pass (entry + deploy)", f"pass: README 'Cloud Version'; formbricks.com/pricing 200 ({H233})",
+     "pass: one job, vitest fileParallelism false", "pass: 19.24 (merge_group runs)", "pass: pgvector service", "vitest",
+     "QUALIFIES (Vitest: counts toward the first 20)",
+     "dropped: picker chose a vitest job without the integration config (default workers, C10)"),
+    ("payloadcms/payload", "FAIL: description/topics say 'framework' (real_app rule)",
+     f"unknown: homepage 'Schedule a Demo', /pricing 404 ({H233})", "pass: 3 shards per leg, vitest fileParallelism false",
+     "pass: 214.6, >= 30", "pass: postgis-vector (docker compose)", "vitest", "FAIL: real_app (framework)",
+     "dropped: sharding read as parallel before W2-8"),
+    ("strapi/strapi", "FAIL: description/topics say 'framework' (real_app rule)", f"pass: strapi.io/pricing 200, '$35' ({H233})",
+     "pass: 4-5 shards per node version, jest --runInBand", "pass: 198.23, >= 30", "pass: postgres:18", "jest",
+     "FAIL: real_app (framework)", "dropped: picker chose a vitest job (default workers, C10)"),
+    ("medusajs/medusa", "-", "-", "FAIL: --maxWorkers=<cpu cores> per shard", "50.68", "pass", "jest",
+     "FAIL: serial today", "dropped: sharding (C10); still parallel per shard"),
+    ("calcom/cal.com", "-", "-", "FAIL: vitest forks default; api-v2 jest maxWorkers 4", "20.07", "pass", "vitest + jest",
+     "FAIL: serial today", "not in our pool (no search hit)"),
+    ("triggerdotdev/trigger.dev", "-", "-", "FAIL: internal runs 12 serial vitest processes at once per job; webapp "
+     "maxWorkers 50%", "42.12 (publish.yml, main)", "pass (testcontainers)", "vitest", "FAIL: serial today",
+     "fail: no test job with a Postgres service (testcontainers not seen by rule 1/3)"),
+    ("n8n-io/n8n", "-", "-", "FAIL: --maxWorkers=100%", "20.8", "pass (testcontainers)", "vitest", "FAIL: serial today",
+     "fail: no test job with a Postgres service (testcontainers not seen by rule 1/3)"),
+    ("lightdash/lightdash", "-", "-", "FAIL: no regular CI Postgres test job (weekly LLM eval)", "22.52", "pgvector",
+     "vitest", "FAIL: no DB test job in push/PR CI", "dropped: picker chose schema-compatibility.yml (C10)"),
+]
+
+
 def load(n):
     p = os.path.join(RES, f"{n}.jsonl")
     return [json.loads(l) for l in open(p) if l.strip()] if os.path.exists(p) else []
@@ -71,6 +103,12 @@ def main():
             out.append(f"- {r}: {h['url']} status {h['status']} match {h.get('match')!r}; {h['pricing_url']} status "
                        f"{h['pricing_status']} match {h.get('pricing_match')!r}")
         out.append("")
+    out += ["## Verdicts under the T3 rules (unchanged; shard rule read narrowly)", "",
+            "| App | Real app | Company product (Organization + paid offer) | Serial today | Long (sum >= 10 min DECLARED) | Postgres | Runner | Verdict | Earlier screen (rule) |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    out += [f"| {' | '.join(v)} |" for v in VERDICTS]
+    out += ["", "Node-first amendment (coordinator 2026-12-03): Vitest/node:test rows count toward the first 20; "
+            "Jest and Python rows go to the 'after the live' list.", ""]
     open(os.path.join(HERE, "T3.md"), "w").write("\n".join(out))
     print("\n".join(out[:20]))
 
