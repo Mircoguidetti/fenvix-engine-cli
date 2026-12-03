@@ -783,5 +783,13 @@ class WorkflowTiming(unittest.TestCase):
         self.assertEqual(R.CAPS["W"], 5)
 
 
+class NodeFirstSearch(unittest.TestCase):
+    def test_W24b_sliced_search_runs_node_terms_first(self):
+        """W2-4 Node first: the q8 sliced search reads the Vitest and node:test terms before jest and pytest."""
+        import search_sliced as Q
+        self.assertEqual(Q.TERMS[:2], ["vitest", '"node --test"'])
+        self.assertEqual(Q.TERMS[-2:], ["jest", "pytest"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
