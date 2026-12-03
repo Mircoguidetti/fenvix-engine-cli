@@ -23,6 +23,7 @@ CAP = 1000
 MAX_SIZE = 400000  # code search indexes files below 384 KB
 OUT = S.OUT
 HITS, SLICES = os.path.join(OUT, "q8.jsonl"), os.path.join(OUT, "slices_q8.jsonl")
+COUNTS = os.path.join(OUT, "counts_q8.jsonl")  # cached slice totals (not q*.jsonl)
 
 
 def slices(total_of, lo=0, hi=MAX_SIZE):
@@ -38,37 +39,49 @@ def q_of(term, lo, hi):
     return BASE.format(t=term) + f" size:{lo}..{hi}"
 
 
+def append(path, lines):
+    """Open, append, close: a git checkout that replaces the file between writes cannot orphan them (W23c)."""
+    if lines:
+        with open(path, "a") as f:
+            f.write("".join(json.dumps(x) + "\n" for x in lines))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    log = open(os.path.join(S.OUT, "log.txt"), "a")
+    logp = os.path.join(S.OUT, "log.txt")
     done = set()
     if os.path.exists(SLICES):
         done = {(d["term"], d["lo"], d["hi"]) for d in map(json.loads, open(SLICES)) if d.get("status") == 200}
-    hits, sl = open(HITS, "a"), open(SLICES, "a")
+    counts = {}
+    if os.path.exists(COUNTS):
+        counts = {(d["term"], d["lo"], d["hi"]): d["total_count"] for d in map(json.loads, open(COUNTS))}
 
     def call(q, page, per_page=100):
         time.sleep(S.GAP)
         st, data, err = S.call(q, page, per_page)
         items = data.get("items", []) if isinstance(data, dict) else []
-        log.write(json.dumps({"q": q, "page": page, "status": st, "total_count": data.get("total_count"),
-                              "incomplete_results": data.get("incomplete_results"), "n": len(items),
-                              "stderr": err[:200], "t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n")
-        log.flush()
+        append(logp, [{"q": q, "page": page, "status": st, "total_count": data.get("total_count"),
+                       "incomplete_results": data.get("incomplete_results"), "n": len(items),
+                       "stderr": err[:200], "t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}])
         return st, data, items, err
 
     for term in TERMS:
         def total_of(lo, hi):
+            if (term, lo, hi) in counts:
+                return counts[(term, lo, hi)]
             st, data, _, err = call(q_of(term, lo, hi), 1, per_page=1)
             if st != 200:
                 sys.stderr.write(f"count {term} {lo}..{hi}: status {st} {err[:200]} {str(data)[:200]}\n")
                 return 0
-            return data.get("total_count") or 0
+            t = data.get("total_count") or 0
+            append(COUNTS, [{"term": term, "lo": lo, "hi": hi, "total_count": t}])
+            return t
         plan = slices(total_of)
         print(term, "slices:", len(plan), "DECLARED total:", sum(t for _, _, t in plan), flush=True)
         for lo, hi, t in plan:
             if (term, lo, hi) in done or t == 0:
                 continue
-            q, n, kept, st, pages = q_of(term, lo, hi), 0, 0, 200, 0
+            q, n, st, pages, out = q_of(term, lo, hi), 0, 200, 0, []
             for page in range(1, 11):
                 st, data, items, err = call(q, page)
                 pages = page
@@ -78,19 +91,16 @@ def main():
                 for it in items:
                     rp = it["repository"]
                     n += 1
-                    if rp["owner"]["type"] != "Organization":
-                        continue
-                    kept += 1
-                    hits.write(json.dumps({"q": 8, "repo": rp["full_name"], "path": it["path"], "fork": rp.get("fork"),
-                                           "owner_type": rp["owner"]["type"], "html_url": it["html_url"],
-                                           "slice": f"{term} size:{lo}..{hi}"}) + "\n")
-                hits.flush()
+                    if rp["owner"]["type"] == "Organization":
+                        out.append({"q": 8, "repo": rp["full_name"], "path": it["path"], "fork": rp.get("fork"),
+                                    "owner_type": rp["owner"]["type"], "html_url": it["html_url"],
+                                    "slice": f"{term} size:{lo}..{hi}"})
                 if len(items) < 100:
                     break
-            sl.write(json.dumps({"term": term, "lo": lo, "hi": hi, "total_count": t, "status": st, "pages": pages,
-                                 "items": n, "kept": kept}) + "\n")
-            sl.flush()
-            print(term, lo, hi, t, st, pages, n, kept, flush=True)
+            append(HITS, out)   # a slice's hits, then its log line: a slice in SLICES has all its hits in HITS
+            append(SLICES, [{"term": term, "lo": lo, "hi": hi, "total_count": t, "status": st, "pages": pages,
+                             "items": n, "kept": len(out)}])
+            print(term, lo, hi, t, st, pages, n, len(out), flush=True)
 
 
 if __name__ == "__main__":
