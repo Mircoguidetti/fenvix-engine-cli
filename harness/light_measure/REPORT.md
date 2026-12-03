@@ -1,4 +1,4 @@
-DONE: 6 measured, 5 failed of 17 apps
+DONE: 7 measured, 5 failed of 17 apps
 
 # light-measure report
 
@@ -186,6 +186,23 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
 - **flags:** G scope unclear: TARGET20 G_s 1009.8 s (16.83 min, n=5, job null, pull_request). The workflow has 7 jobs, none with timeout-minutes or a matrix: lint, file-sizes, typecheck, test (unit), integration run in parallel; build needs all four (#L209); e2e needs build (#L249). 16.8 min fits either the integration job alone (cold install + 174 migrations + seed + 239 *.integration.test.ts files run serially, fileParallelism false) or the workflow run's critical path (slowest of the 4 parallel jobs + build + e2e). Per-job times from the 5 runs' /jobs URLs would settle it; if G is the workflow run, it is not comparable to the integration job measured here; devEngines.runtime node >=24.11.0 onFail error (package.json#L193-L197) vs declared Node 22: the workflow passes on 22, so pnpm 10.26.1 apparently does not enforce it on install; if install or pnpm exec refuses Node 22 here, switch node_bin to /root/lm/toolchains/node-v24.23.0-linux-x64/bin and record it; prisma 7.10.1: @prisma/engines postinstall / migrate deploy may fetch the schema engine from binaries.prisma.sh; if the proxy refuses that host, install or the migrate step fails; redis service mirrors the workflow; no integration test appears to connect to Redis (data-transfer.integration.test.ts#L591 inlines a helper to avoid redis/bullmq side effects); missing in table: runner vCPU, S_E, per-step times
 
+### openwhistle__OpenWhistle
+
+- **app:** `openwhistle/OpenWhistle@7653dabfad76`
+- **runner and version:** pytest 9.1.1
+- **files and tests (serial median run):** files -; tests 2749: passed 2743 / failed 0 / skipped 6 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit 7b27463fc385, engine not used)
+- **GitHub duration:** 790.20 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/46804153963/jobs https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/46573966623/jobs https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/46346455797/jobs https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/46211056783/jobs https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/45928342372/jobs); runner ubuntu-latest (UNKNOWN vCPU)
+- **G used:** 790.20 s (not_sharded); cold install I added on our side
+- **phases (median of 3, s, cold install):** 1 install 13.82 | 2 prepare 0.00 | 3 runner start-up 44.83 | 4 per-file setup 65.41 | 5 test bodies 660.39 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit 7b27463fc385, engine not used)
+- **phase 3 sub-columns (s):** start-up 8.23 | in-runner DB setup 0 | session fixtures 1.20 | rest 34.97
+- **isolation (phase 4 minus first file's, information):** -
+- **prepare per step (s, median):** none
+- **s3 (Python):** 0.008 ESTIMATED [1.466 / 192.736]; T_last 4.23 s, T_single 2.76 s (serial launch-to-collection 8.23 s), removable_wall 1.466 MEASURED [4.230 - 2.764], W 192.736 ESTIMATED [serial(3+4+5) 770.944 / 4]; par rule: par hung past 2x the serial median (killed)
+- **core-seconds (Python, ESTIMATED):** 8.292 ESTIMATED [(4 - 1) x 2.764]
+- **R0 / R3 (ESTIMATED, the gate values):** R0 3.826 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 3.850 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 52.317 ESTIMATED [4 x (I + P + Rep)]
+- **flags:** helm is missing here (preinstalled on ubuntu-latest): tests/test_helm_chart.py#L68,L75 and tests/test_v160_ops.py#L75 skip, and tests/test_infra_bounty.py#L87 takes its no-helm branch. tests/test_tls.py#L89 skips because the harness runs as root (GitHub's runner user is not root). With CI=true, tests/ci_skip_guard.py turns any non-allow-listed skip into exit status 1 (TESTS_FAILED) even when every test passes; per-test outcomes are unaffected.; --cov-fail-under=90 (pyproject addopts) can also set a non-zero exit if skipped tests lower coverage.; missing in table: runner vCPU, S_E, per-step times
+
 ### gaiadabali__yourtal
 
 - **app:** `gaiadabali/yourtal@f84c006902c7`
@@ -217,8 +234,9 @@ counts: MEASURED 1, ESTIMATED 0, UNKNOWN 0, failed 0
 | scaleapi__scale-agentex | UNKNOWN (app failed: BLOCKED: the test job needs organization secrets (package token for the agent-image matrix, OpenAI gateway key and URL) and runs pytest inside pulled agent images) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | OpenSpeleo__SpeleoDB | UNKNOWN (app failed: install fails twice) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | Viindoo__odoo-semantic-server | 0.003 MEASURED [2.210 / 763.454] | 1.981 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 1.986 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
+| openwhistle__OpenWhistle | 0.008 ESTIMATED [1.466 / 192.736] | 3.826 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 3.850 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 
-counts: MEASURED 3, ESTIMATED 0, UNKNOWN 0, failed 2
+counts: MEASURED 3, ESTIMATED 1, UNKNOWN 0, failed 2
 
 **jest**
 
@@ -391,3 +409,9 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 0, failed 1
   Playwright e2e, a contract spec, a turbo sweep of 12 vitest packages), which the driver can only time as
   runner "other" (total test time, no per-file Vitest phases, so no s3 split). Vitest 5.0.5 is untested in the harness.
   Unblocked by allowing pkg-containers.githubusercontent.com.
+- openwhistle/OpenWhistle (batch 2): measured; serial 3/3 had 2743 passed, 6 skipped, 0 failed (exit 1 every time: the app's
+  tests/ci_skip_guard.py turns non-allow-listed skips into a failure under CI=true; 4 skips need helm, 1 is root-only,
+  1 is an LDAP TLS check; per-test outcomes unaffected). Par (-n 4, harness-installed xdist; CI is serial): par-1 hung
+  and was killed at 1542 s (2x serial); par-2 and par-3 finished in 205 s and 203 s MEASURED with 37 and 27 failures
+  plus 3 errors (workers share one Postgres database and Redis DB 1; e.g. "could not reduce to a single privileged
+  admin"). The par rule marks par as hung; s3 does not use par. G 790.2 s scope (Tests job or workflow wall) unconfirmed.
