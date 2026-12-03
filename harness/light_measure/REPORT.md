@@ -1,4 +1,4 @@
-DONE: 4 measured, 2 failed of 15 apps
+DONE: 5 measured, 2 failed of 15 apps
 
 # light-measure report
 
@@ -112,6 +112,22 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
 - **flags:** GitLab secrets not available: GitLab-backed tests run against gitlab.invalid; missing in table: runner vCPU, S_E, per-step times
 
+### backenly__backenly
+
+- **app:** `backenly/backenly@6dd8ac864657`
+- **runner and version:** jest 29.7.0
+- **files and tests (serial median run):** files 418; tests 4212: passed 4113 / failed 96 / skipped 3 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit 1a4cb070f6c2, engine not used)
+- **GitHub duration:** 1882.80 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/backenly/backenly/actions/runs/46426140969/jobs https://api.github.com/repos/backenly/backenly/actions/runs/46421596627/jobs https://api.github.com/repos/backenly/backenly/actions/runs/46406728678/jobs https://api.github.com/repos/backenly/backenly/actions/runs/46402785209/jobs https://api.github.com/repos/backenly/backenly/actions/runs/46397918021/jobs); runner ubuntu-24.04 (UNKNOWN vCPU)
+- **G used:** 1882.80 s (not_sharded); cold install I added on our side
+- **phases (median of 3, s, cold install):** 1 install 101.01 | 2 prepare 11.09 | 3 runner start-up 27.06 | 4 per-file setup 381.05 (lower 0.00, ESTIMATED) | 5 test bodies 1273.25 (ESTIMATED) — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit 1a4cb070f6c2, engine not used)
+- **phase 3 sub-columns (s):** start-up - | in-runner DB setup 0.00 | session fixtures - | rest -
+- **isolation (phase 4 minus first file's, information):** 381.05
+- **prepare per step (s, median):** `npx prisma db push --accept-data-loss --skip-generate` 2.83; `npx prisma generate` 3.77; `set -euo pipefail / sudo mkdir -p /etc/postgresql-common/createcluster.d / echo 'cre` ... 3.22; `set -euo pipefail / image="$(sed -n 's/^ARG POSTGREST_IMAGE=//p' services/pgrst-ho` ... 2.31; `set -euo pipefail / image="$(sed -n 's/^ARG POSTGREST_IMAGE=//p' services/pgrst-ho` ... 1.11
+- **s3 (Jest):** lower 0.000 ESTIMATED [lower 0.000 / wall 1680.213]; upper 0.227 ESTIMATED [upper 381.054 / wall 1680.213]
+- **R0 / R3 (ESTIMATED, the gate values):** R0 1.881 ESTIMATED [S_E=1.89 (P2 median, Node only, old non-Postgres repos); ratio leans low (pessimistic): our cold install included]; R3 1.881 ESTIMATED [S_E=1.89 (P2 median, Node only, old non-Postgres repos); ratio leans low (pessimistic): our cold install included]; S_E 1.89 (P2 median, Node only, old non-Postgres repos)
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 119.487 ESTIMATED [4 x (I + P + Rep)]
+- **flags:** machine change: the workflow's own pgvector prepare step runs apt-get install postgresql-16-pgvector on this machine (kept as written, as on GitHub); after serial-1 it finds the package installed, so prepare on serial-2/3 is shorter than on GitHub; runs as root: initdb refuses root, so regional-bootstrap, pooler-auth, pooler-logins and tenancy-migration (about 91 of about 3640 tests) are expected to fail in beforeAll; database-tools-connect-over-tls skips as root (3 tests); network: npm ci postinstall (prisma generate) downloads Prisma engines from binaries.prisma.sh; docker pull postgrest/postgrest:v14.15@sha256:2f8e7b65...; apt-get update to Ubuntu mirrors; none checked here; harness change to the PostgREST prepare step: `docker pull -q "$image"` runs only when the image (pinned by digest) is not in the local Docker cache; serial-1 pulled it, serial-2's re-pull got Docker Hub '429 Too Many Requests' twice (anonymous rate limit). Same rule as service images: pulled once per boot; missing in table: runner vCPU, S_E, per-step times
+
 ### Viindoo__odoo-semantic-server
 
 - **app:** `Viindoo/odoo-semantic-server@ec1ec2e9b413`
@@ -150,6 +166,14 @@ counts: MEASURED 1, ESTIMATED 0, UNKNOWN 0, failed 0
 | Viindoo__odoo-semantic-server | 0.003 MEASURED [2.210 / 763.454] | 1.981 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 1.986 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 
 counts: MEASURED 3, ESTIMATED 0, UNKNOWN 0, failed 2
+
+**jest**
+
+| app | s3 | R0 | R3 | notes |
+|---|---|---|---|---|
+| backenly__backenly | 0.000 ESTIMATED [lower 0.000 / wall 1680.213] | 1.881 ESTIMATED [S_E=1.89 (P2 median, Node only, old non-Postgres repos); ratio leans low (pessimistic): our cold install included] | 1.881 ESTIMATED [S_E=1.89 (P2 median, Node only, old non-Postgres repos); ratio leans low (pessimistic): our cold install included] | - |
+
+counts: MEASURED 0, ESTIMATED 1, UNKNOWN 0, failed 0
 
 <!-- table:end -->
 
