@@ -115,16 +115,18 @@ def run(a) -> int:
     spec = load_suite(a.suite)
     out = os.path.abspath(a.out)
     os.makedirs(out, exist_ok=True)
-    json.dump({"suite": spec["_path"], "engine": a.engine, "engine_commit": engine_commit(),
+    sdir = os.path.abspath(a.serial_from) if a.serial_from else out
+    json.dump({"suite": spec["_path"], "engine": a.engine, "engine_commit": engine_commit(), "serial_dir": sdir,
                "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "argv": sys.argv},
               open(os.path.join(out, "invocation.json"), "w"), indent=1)
     ext = "json" if spec["report_format"] == "jest-json" else "xml"
     serial, engine = [], []
     for i in range(1, N_SERIAL + 1):
-        d = os.path.join(out, "runs", f"serial-{i}")
-        rep = os.path.join(out, "runs", f"serial-{i}.report.{ext}")
+        d = os.path.join(sdir, "runs", f"serial-{i}")
+        rep = os.path.join(sdir, "runs", f"serial-{i}.report.{ext}")
         cmd, _ = serial_cmd(spec, rep)
-        serial.append(do_run(spec, d, cmd, rep, a.resume, keep=(i == N_SERIAL)))
+        # --serial-from: the serial reference of another exam of the same suite is reused as it is
+        serial.append(do_run(spec, d, cmd, rep, a.resume or bool(a.serial_from), keep=(i == N_SERIAL)))
     for i in range(1, N_ENGINE + 1):
         d = os.path.join(out, "runs", f"engine-{i}")
         rep = os.path.join(out, "runs", f"engine-{i}.report.{ext}")
@@ -139,7 +141,7 @@ def run(a) -> int:
     for f in files:
         reruns[f] = []
         for k in range(1, N_RERUN + 1):
-            d = os.path.join(out, "reruns", f.replace("/", "__"), str(k))
+            d = os.path.join(sdir, "reruns", f.replace("/", "__"), str(k))
             rep = os.path.join(d + f".report.{ext}")
             rp = os.path.join(d, "record.json")
             if a.resume and os.path.exists(rp) and os.path.exists(rep):
@@ -154,7 +156,7 @@ def run(a) -> int:
             base = os.path.join(keep["checkout"], spec.get("workdir", ""))
             reruns[f].append(reports.read(spec["report_format"], rep, base) if os.path.exists(rep) else {})
     json.dump({"files": files, "reruns": reruns}, open(os.path.join(out, "reruns.json"), "w"), indent=1)
-    if not a.keep_checkout and os.path.isdir(keep["checkout"]):
+    if not a.keep_checkout and not a.serial_from and os.path.isdir(keep["checkout"]):
         shutil.rmtree(keep["checkout"], ignore_errors=True)
     gh = github.declared(spec)
     json.dump(gh, open(os.path.join(out, "github.json"), "w"), indent=1)
@@ -175,8 +177,9 @@ def fmt(x, nd=2):
 def render(out: str, spec: dict | None = None) -> int:
     inv = json.load(open(os.path.join(out, "invocation.json")))
     spec = spec or load_suite(os.path.join(os.path.dirname(os.path.dirname(HERE)), inv["suite"]))
-    runs = {k: [json.load(open(os.path.join(out, "runs", f"{k}-{i}", "record.json"))) for i in range(1, 4)]
-            for k in ("serial", "engine")}
+    sdir = inv.get("serial_dir", out)
+    runs = {k: [json.load(open(os.path.join(d, "runs", f"{k}-{i}", "record.json"))) for i in range(1, 4)]
+            for k, d in (("serial", sdir), ("engine", out))}
     res = {k: [results_of(spec, r) for r in v] for k, v in runs.items()}
     rr = json.load(open(os.path.join(out, "reruns.json")))
     gh = json.load(open(os.path.join(out, "github.json")))
@@ -200,7 +203,7 @@ def render(out: str, spec: dict | None = None) -> int:
         "suite": spec["name"], "suite_spec": spec["_path"], "app": f"{spec['repo']}@{spec['sha']}",
         "engine": inv["engine"], "engine_commit": inv["engine_commit"], "machine": m,
         "ci_job": {"workflow": spec["workflow"], "job": spec["job"]},
-        "serial_command": serial_cmd(spec, "{report}")[0],
+        "serial_command": serial_cmd(spec, "REPORT")[0].replace("REPORT", "{report}"),
         "results_source": {k: [r[1] for r in v] for k, v in res.items()},
         "tests_compared": cand["compared"],
         "tests_per_run": {k: [len(r[0]) if r[0] is not None else None for r in v] for k, v in res.items()},
@@ -227,8 +230,8 @@ def render(out: str, spec: dict | None = None) -> int:
          f"- **Differences:** {d['count']} = outcome {len(d['differences'])} + missing {len(d['missing'])} — {meas}",
          f"- **Unstable (changed in {N_RERUN} extra serial runs of the file, not counted):** {len(d['unstable'])} — {meas}",
          f"- **Variable in serial already (not counted):** {len(cand['serial_variable'])} — {meas}",
-         f"- **Files unproven (engine summary `not_proven`, per engine run):** {unproven}; **WJ:** not reported by "
-         f"this engine",
+         f"- **Unproven (the engine summary's `not_proven`, a count of tests, per engine run; files unproven are not "
+         f"reported by this engine):** {unproven}; **WJ:** not reported by this engine",
          f"- **Test step exits:** serial {result['test_exit']['serial']}, engine {result['test_exit']['engine']}; "
          f"failed phase: serial {result['failed_at']['serial']}, engine {result['failed_at']['engine']}",
          "", "## Time", "",
@@ -244,7 +247,8 @@ def render(out: str, spec: dict | None = None) -> int:
          f"- **Fit (3x reachable if the test step cost 0):** "
          + ("UNKNOWN (no engine run completed)" if not fit else
             f"{'IN FIT' if fit['in_fit'] else 'OUT OF FIT' if fit['in_fit'] is False else 'UNKNOWN'}; {fit['arithmetic']}"
-            + (f"; held by `{fit['holder']}`" if fit.get("holder") and fit["in_fit"] is not True else "")),
+            + (f"; held by `{fit['holder']}`" if fit["in_fit"] is False else
+               f"; largest non-test phase `{fit['holder']}`" if fit.get("holder") and fit["in_fit"] is None else "")),
          ]
     if gh.get("runs"):
         L += ["", "GitHub runs used: " + ", ".join(f"[{r['seconds']:.0f}s]({r['run']})" for r in gh["runs"])]
@@ -267,7 +271,8 @@ def main(argv=None) -> int:
     r.add_argument("--engine", required=True)
     r.add_argument("--out", required=True)
     r.add_argument("--resume", action="store_true", help="reuse completed runs found in --out")
-    r.add_argument("--keep-checkout", action="store_true")
+    r.add_argument("--keep-checkout", action="store_true", help="keep serial-3's checkout after the exam")
+    r.add_argument("--serial-from", help="reuse the serial runs (and their kept checkout) of an exam in this dir")
     g = sub.add_parser("render")
     g.add_argument("--out", required=True)
     a = p.parse_args(argv)

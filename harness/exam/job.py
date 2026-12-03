@@ -81,7 +81,11 @@ def mirror(spec: dict) -> str:
         subprocess.run(["git", "init", "-q", "--bare", d], check=True)
     have = subprocess.run(["git", "-C", d, "cat-file", "-e", spec["sha"] + "^{commit}"], capture_output=True)
     if have.returncode != 0:
-        subprocess.run(["git", "-C", d, "fetch", "-q", "--depth", "1", f"https://github.com/{spec['repo']}",
+        # fetch "full": the whole history and the tags (a suite whose tests read tags, e.g. plur's v0.15.0);
+        # otherwise the pinned commit alone, as actions/checkout's default fetch-depth 1
+        depth = [] if spec.get("fetch") == "full" else ["--depth", "1"]
+        tags = ["--tags"] if spec.get("fetch") == "full" else []
+        subprocess.run(["git", "-C", d, "fetch", "-q", *depth, *tags, spec.get("url") or f"https://github.com/{spec['repo']}",
                         spec["sha"]], check=True)
     # a ref, so `git clone` of the mirror carries the commit
     subprocess.run(["git", "-C", d, "update-ref", f"refs/heads/exam-{spec['sha'][:12]}", spec["sha"]], check=True)
@@ -156,7 +160,8 @@ def job_env(spec: dict, run_dir: str, checkout: str) -> dict:
     tmp = os.path.join(run_dir, "runner_temp")
     for d in (prefix, tmp, os.path.join(run_dir, "cache")):
         os.makedirs(d, exist_ok=True)
-    path = [os.path.join(prefix, "bin")]
+    # <run>/venv/bin first: a suite whose job pip-installs into the runner's Python makes its venv there
+    path = [os.path.join(run_dir, "venv", "bin"), os.path.join(prefix, "bin")]
     nb = node_bin((spec.get("toolchain") or {}).get("node"))
     if nb:
         path.append(nb)
@@ -204,6 +209,9 @@ def run_job(spec: dict, run_dir: str, test_cmd: str, *, keep_checkout: bool = Fa
         return _end(rec, log)
     t0 = time.monotonic()
     code = subprocess.run(["git", "clone", "-q", "--no-checkout", m, checkout], stdout=log, stderr=subprocess.STDOUT).returncode
+    if not code and spec.get("fetch") == "full":
+        code = subprocess.run(["git", "-C", checkout, "fetch", "-q", "--tags", m], stdout=log,
+                              stderr=subprocess.STDOUT).returncode
     code = code or subprocess.run(["git", "-C", checkout, "checkout", "-q", spec["sha"]], stdout=log,
                                   stderr=subprocess.STDOUT).returncode
     rec["phases"]["checkout"] = time.monotonic() - t0

@@ -1,0 +1,115 @@
+{
+ "name": "plur",
+ "repo": "plur-ai/plur",
+ "sha": "b3d8337eae33d714c6b415548afb80be6d03e3a8",
+ "workflow": ".github/workflows/ci.yml",
+ "job": "test (matrix node 22/24/26; the 22 entry)",
+ "github": {
+  "name_regex": "test \\(22\\)",
+  "combine": "max",
+  "event": "push"
+ },
+ "source": "harness/light_measure/apps/plur-ai__plur/job.json on claude/light-measure b85fee7",
+ "postgres_http_api": "Postgres (pgvector) read by packages/core postgres-* suites via PLUR_TEST_POSTGRES_URL",
+ "fetch": "full",
+ "runner": "vitest",
+ "report_format": "junit",
+ "toolchain": {
+  "node": "22"
+ },
+ "services": [
+  {
+   "name": "postgres",
+   "kind": "postgres",
+   "image": "pgvector/pgvector:pg16",
+   "env": {
+    "POSTGRES_USER": "plur_test",
+    "POSTGRES_PASSWORD": "plur_test_only",
+    "POSTGRES_DB": "plur_test"
+   },
+   "ports": [
+    "5432:5432"
+   ]
+  }
+ ],
+ "env": {
+  "PLUR_TEST_POSTGRES_URL": "postgres://plur_test:plur_test_only@127.0.0.1:5432/plur_test",
+  "CI": "true"
+ },
+ "install": [
+  "python3 -m venv ../venv",
+  "npm install -g pnpm@9",
+  "pnpm install --frozen-lockfile",
+  "npm install -g --no-audit --no-fund @openai/codex@0.160.1"
+ ],
+ "prepare": [
+  {
+   "run": "git config --global user.email \"ci@plur.ai\"",
+   "name": "git identity (ci.yml#L115; written to GIT_CONFIG_GLOBAL = per-app file, not /root/.gitconfig)"
+  },
+  {
+   "run": "git config --global user.name \"PLUR CI\"",
+   "name": "git identity (ci.yml#L116)"
+  },
+  {
+   "run": "pnpm build",
+   "name": "Build (ci.yml#L117; pnpm -r build, tsup)"
+  },
+  {
+   "run": "pnpm --filter @plur-ai/core exec tsc --noEmit",
+   "name": "Type-check core (ci.yml#L123-L124)"
+  },
+  {
+   "run": "python3 spec/vectors/build.py --check",
+   "name": "Conformance vectors drift check (ci.yml#L151-L152)"
+  },
+  {
+   "run": "python3 spec/vectors/build_capsules.py --check",
+   "name": "Capsule vectors drift check (ci.yml#L153-L154)"
+  },
+  {
+   "run": "python3 spec/vectors/verify.py --index spec/vectors/index.json --capsules spec/vectors/capsules.json",
+   "name": "Conformance vectors verify (ci.yml#L155-L156)"
+  },
+  {
+   "run": "pnpm typecheck:tests",
+   "name": "Type-check test suites (ci.yml#L157-L158)"
+  },
+  {
+   "run": "python3 scripts/test_check_guarantees.py",
+   "name": "Guarantee inventory self-test (ci.yml#L161-L162)"
+  },
+  {
+   "run": "node scripts/check-guarantees.mjs",
+   "name": "Guarantee inventory (ci.yml#L163-L164)"
+  },
+  {
+   "run": "node -e \"const s=require('fs').readFileSync('docs/KNOWN_ISSUES.md','utf8'); if(!/STAGE3B_V2_TRACKING:https:\\/\\/github\\.com\\//.test(s)){console.error('KNOWN_ISSUES sentinel missing'); process.exit(1)}\"",
+   "name": "KNOWN_ISSUES sentinel (ci.yml#L168-L169)"
+  },
+  {
+   "run": "pnpm --filter @plur-ai/core gen:schemas\ngit diff --exit-code spec/",
+   "name": "Spec schemas in sync with Zod (ci.yml#L172-L178)"
+  },
+  {
+   "run": "node -e \"require('better-sqlite3'); console.log('better-sqlite3 present')\"",
+   "cwd": "packages/core",
+   "name": "Assert better-sqlite3 built (ci.yml#L186-L188)"
+  },
+  {
+   "run": "python3 -m pip install --quiet -r spec/examples/requirements.txt",
+   "name": "Install rdflib + prov (ci.yml#L197-L198)"
+  },
+  {
+   "run": "python3 -c \"import rdflib, prov.model; print('rdflib and prov present')\"",
+   "name": "Assert rdflib/prov importable (ci.yml#L199-L200)"
+  }
+ ],
+ "workdir": "",
+ "serial": {
+  "bin": "node_modules/.bin/vitest",
+  "args": "run --no-file-parallelism --reporter=default --reporter=junit --outputFile.junit={report}",
+  "one_file": "{serial} {file}",
+  "why": "pnpm test (ci.yml#L201) = vitest run at the root (projects), made serial with --no-file-parallelism; a venv at <run>/venv stands for the runner's own python3 (pip install of rdflib/prov)"
+ }
+}
