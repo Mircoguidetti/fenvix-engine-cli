@@ -11,6 +11,9 @@ the service sent to the job:
 `mark()` closes the current interval and returns, for every connection that sent bytes in it, in accept order:
 {"conn": n, "sha256": hex, "bytes": n}. A live connection keeps its number across intervals.
 
+An UPSTREAM_HOST that starts with '/' is a unix socket path (UPSTREAM_PORT is then ignored): the lane servers listen
+only on a unix socket in the hook's own directory, so the proxy is the only way in.
+
 CLI: python3 svcproxy.py LISTEN_HOST LISTEN_PORT UPSTREAM_HOST UPSTREAM_PORT PROTOCOL CONTROL_SOCKET
 The control socket takes one line per request: "mark" answers the interval as JSON; "ping" answers "ok".
 """
@@ -86,7 +89,10 @@ class ServiceProxy:
         self.seq += 1
         conn = _Conn(self.seq); self.conns.append(conn)
         try:
-            ur, uw = await asyncio.open_connection(self.uh, self.up)
+            if self.uh.startswith('/'):     # the lane server's unix socket (it listens on no TCP port)
+                ur, uw = await asyncio.open_unix_connection(self.uh)
+            else:
+                ur, uw = await asyncio.open_connection(self.uh, self.up)
         except OSError:
             cw.close()
             return

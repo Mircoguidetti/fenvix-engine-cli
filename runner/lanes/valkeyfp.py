@@ -19,7 +19,10 @@ class Client:
     """A minimal RESP2 client (no dependency): enough for PING, SELECT, INFO, SCAN, TYPE, DUMP, PTTL and test setup."""
 
     def __init__(self, host, port, db=0, timeout=30.0):
-        self.s = socket.create_connection((host, port), timeout=timeout)
+        if host.startswith('/'):           # a unix socket path (the lane server's)
+            self.s = socket.socket(socket.AF_UNIX); self.s.settimeout(timeout); self.s.connect(host)
+        else:
+            self.s = socket.create_connection((host, port), timeout=timeout)
         self.f = self.s.makefile('rb')
         if db:
             self.call('SELECT', str(db))

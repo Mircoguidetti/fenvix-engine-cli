@@ -153,3 +153,17 @@ def test_raw_protocol_hashes_every_byte():
     px = Proxy(up.port, 'raw')
     assert talk(px.port, [(b'x', len(payload))]) == payload
     assert px.mark()[0]['sha256'] == hashlib.sha256(payload).hexdigest()
+
+
+def test_unix_socket_upstream(tmp_path):
+    """card: protects=the proxy reaches a lane server that listens only on a unix socket, unchanged and hashed;
+    fails_when=a unix upstream is refused or altered (the lane servers have no TCP port); no_claim=abstract sockets."""
+    path = str(tmp_path / 'up.sock')
+    srv = socket.socket(socket.AF_UNIX); srv.bind(path); srv.listen(1)
+    def serve():
+        c, _ = srv.accept(); c.recv(10); c.sendall(b'+PONG\r\n'); c.close()
+    threading.Thread(target=serve, daemon=True).start()
+    px = Proxy(0, 'raw')
+    px.p.uh = path
+    assert talk(px.port, [(b'*1\r\n$4\r\nPING\r\n', 7)]) == b'+PONG\r\n'
+    assert px.mark()[0]['sha256'] == hashlib.sha256(b'+PONG\r\n').hexdigest()
