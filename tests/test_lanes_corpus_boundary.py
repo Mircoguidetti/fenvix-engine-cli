@@ -69,7 +69,7 @@ class Cluster:
 def job():
     import tempfile
     base = tempfile.mkdtemp(prefix='fenvix-corpus-', dir='/var/tmp'); os.chmod(base, 0o777)   # postgres must reach it
-    J = Cluster(base, 'j', 56100); J.init(); J.start()
+    J = Cluster(base, 'j', 23100); J.init(); J.start()
     J.q('create database app', db='postgres'); J.q(SCHEMA)
     js = os.path.join(base, 'jobstart.txt')
     r = subprocess.run([sys.executable, os.path.join(PROTO, 'svcfp.py'), str(J.port), js, '--jobstart'], capture_output=True, text=True,
@@ -95,8 +95,8 @@ def test_cases_1_and_2_lane_without_overlap_must_fail(job):
     """protects=0 false greens at a slice boundary; fails_when=the boundary holds for a lane that never saw X's audit row
     (the trip's case 1: a lane-only reset rule says PROVEN, K reads audit_rows=0 in the lane and 1 in serial; case 2: the
     verification from the true state differs); no_claim=SQL stand-ins for rekey's files, psql for the job's client."""
-    lane = job('lane', 56101, [], RESET)
-    verif = job('verif', 56102, [X('X')], RESET)
+    lane = job('lane', 23101, [], RESET)
+    verif = job('verif', 23102, [X('X')], RESET)
     held, why = boundary.judge(lane[0], verif[0], lane[1], verif[1], [])
     assert not held, 'must fail: %s' % why
     assert 'bytes' in why          # the reset printed a NOTICE in the verification only (it found rows to truncate)
@@ -107,8 +107,8 @@ def test_case_3_overlap_with_a_different_row_must_fail(job):
     """protects=the overlap alone is no proof; fails_when=the boundary holds although the overlap run left another audit
     row than the true predecessor (trip case 3); no_claim=the overlap's own rule (its writes against slice i's lookups)
     is decide_m's, not tested here."""
-    lane = job('lane', 56103, [X('Xprime')], RESET)
-    verif = job('verif', 56104, [X('X')], RESET)
+    lane = job('lane', 23103, [X('Xprime')], RESET)
+    verif = job('verif', 23104, [X('X')], RESET)
     held, why = boundary.judge(lane[0], verif[0], lane[1], verif[1], [])
     assert not held, 'must fail: %s' % why
     assert 'fingerprint' in why
@@ -120,8 +120,8 @@ def test_module_variable_reset_must_fail(job):
     the boundary holds when both databases are equal at the hold but the reset read different rows on its way (the
     process keeps what it read); no_claim=the bytes are psql's output stand-in for a driver's."""
     reset_m = 'select n from hist; truncate audit, hist; ' + RESET
-    lane = job('lane', 56105, ['insert into hist values (0)'], reset_m)
-    verif = job('verif', 56106, ['insert into hist values (1)'], reset_m)
+    lane = job('lane', 23105, ['insert into hist values (0)'], reset_m)
+    verif = job('verif', 23106, ['insert into hist values (1)'], reset_m)
     held, why = boundary.judge(lane[0], verif[0], lane[1], verif[1], [])
     assert not held, 'must fail: %s' % why
     assert why.startswith('service bytes'), why   # the databases are equal at the hold: only the bytes catch it
@@ -132,8 +132,8 @@ def test_case_4_control_must_hold(job):
     """protects=the speed the method promises on a branching reset; fails_when=the boundary fails although the overlap
     lane reaches the true predecessor's state (trip case 4: X writes only reset tables); no_claim=a held boundary here
     proves the rule on SQL stand-ins only; rekey's own boundaries are P5's measured runs."""
-    lane = job('lane', 56107, [X(None)], RESET)
-    verif = job('verif', 56108, [X(None)], RESET)
+    lane = job('lane', 23107, [X(None)], RESET)
+    verif = job('verif', 23108, [X(None)], RESET)
     held, why = boundary.judge(lane[0], verif[0], lane[1], verif[1], [])
     assert held, why
 
@@ -143,8 +143,8 @@ def test_case_4_history_plain_fingerprint_fails_canonical_holds(job):
     """protects=the relfilenode decision of the amendment (decision 1) on a number; fails_when=canonicalising does not
     remove the difference that only TRUNCATE's new relfilenodes make, or the plain fingerprint hides it; no_claim=the
     temp-schema part of the trip's case 5 is not built here (speed only)."""
-    lane = job('lane', 56109, [X(None)], RESET)
-    verif = job('verif', 56110, [X(None), X(None), X(None)], RESET)
+    lane = job('lane', 23109, [X(None)], RESET)
+    verif = job('verif', 23110, [X(None), X(None), X(None)], RESET)
     plain = boundary.judge(lane[0], verif[0], lane[1], verif[1], [], 'plain')
     canon = boundary.judge(lane[0], verif[0], lane[1], verif[1], [], 'canon')
     assert not plain[0] and 'fingerprint' in plain[1]

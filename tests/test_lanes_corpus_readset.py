@@ -32,7 +32,7 @@ SLICE1 = ["insert into keep values (1, 'left by slice 1')", "select nextval('s')
 def q(tmp_path):
     import tempfile, shutil, subprocess
     base = tempfile.mkdtemp(prefix='fenvix-readset-', dir='/var/tmp'); os.chmod(base, 0o777)
-    J = C.Cluster(base, 'j', 56200); J.init(); J.start()
+    J = C.Cluster(base, 'j', 22200); J.init(); J.start()
     J.q('create database app', db='postgres'); J.q(SCHEMA)
     js = os.path.join(base, 'jobstart.txt')
     env = dict(os.environ, FP_USER='postgres', FP_PASSWORD='', FP_DB='app')
@@ -40,7 +40,7 @@ def q(tmp_path):
     assert r.returncode == 0, r.stderr
     J.stop(); started = []
 
-    def run(slice2, port=56201):
+    def run(slice2, port=22201):
         """Returns (held, why) of the boundary with the read-set rule, for slice 2 = `slice2` (SQL run in the lane)."""
         sides = {}
         for name, before, p in (('lane', [], port), ('verif', SLICE1, port + 1)):

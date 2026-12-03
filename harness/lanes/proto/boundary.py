@@ -12,6 +12,7 @@
 import json, os, sys
 FPKIND = os.environ.get('FP', 'canon')
 READSET = os.environ.get('READSET') == '1'   # Probe Q
+LANESTATS = {}
 if __name__ == '__main__':
     D, O = sys.argv[1], sys.argv[2]
     slices = json.load(open(D + '/slices.json'))
@@ -64,6 +65,37 @@ def judge(fp_lane, fp_verif, bytes_lane, bytes_verif, doors_verif, fpkind='canon
     if doors_verif: why.append('verification lane door before the hold: %s' % doors_verif[0])
     return (not why, '; '.join(why))
 
+
+def i1(carried, before, after, cat):
+    """I1 (provability scan, fixture 6): the items that differed at an earlier boundary held by the read-set rule must
+    stay untouched in this later slice (lane j's counters from its start to its end). Returns the touched items."""
+    import readset
+    rels = cat.get('rels') or {}
+    full = {rels[c][0] if c in rels else c for c in carried}
+    t = readset.touched(before or {}, after or {})
+    return sorted(x for x in full if x in t)
+
+
+def apply_i1(entries, lane_stats):
+    """entries: boundary entries in slice order; an entry held by the read-set rule carries its differing items
+    ('carried'). lane_stats: slice -> (before, after, catalog) of that slice's lane. A later boundary whose slice touched
+    a carried item fails (I1); a missing sample fails it too (doubt)."""
+    carried = []
+    for e in entries:
+        if carried:
+            st = lane_stats.get(e['slice'])
+            add = lambda w: ((e.get('why') or '') + '; ' if e.get('why') else '') + w
+            if st is None or st[0] is None or st[1] is None:
+                e['held'] = False; e['why'] = add('I1: lane counters missing for carried items %s (doubt)' % ', '.join(carried))
+            else:
+                hit = i1(carried, st[0], st[1], st[2] or {})
+                if hit:
+                    e['held'] = False
+                    e['why'] = add('I1: slice %s touched %s, which differed at an earlier boundary held by the read-set rule' % (e['slice'], ', '.join(hit)))
+        if e.get('held') and e.get('carried'): carried += [c for c in e['carried'] if c not in carried]
+    return entries
+
+
 res = []
 for s in (slices[1:] if __name__ == '__main__' else []):
     i, F = s['slice'], s['first']; v = 'v%d' % i
@@ -99,8 +131,12 @@ for s in (slices[1:] if __name__ == '__main__' else []):
             e['readset'].append({'item': name, 'kind': kind, 'proven_unread': r is None, 'why': r, 'files': files,
                                  'statements': len(qs), 'first_statement': qs[0][:400] if qs else None})
         e['held'], e['why'] = readset.judge_boundary(e['held'], e['why'], il, iv, before, after, cat, 'rekey_test')
+        if e['held'] and e['why'] and e['why'].startswith('held by the read-set rule'):
+            e['carried'] = [r['item'] for r in e['readset']]
+        LANESTATS[i] = (before, after, cat)
     res.append(e)
 if __name__ == '__main__':
+    if READSET: apply_i1(res, LANESTATS)   # I1 before any verdict is written
     json.dump(res, open(O + '/boundary.json', 'w'), indent=1)
     if READSET:   # C1's idempotence check: each lane's database at its pre hold against the prelude's at its pre hold
         pp = fp(D + '/p/prefp.txt', 'plain')

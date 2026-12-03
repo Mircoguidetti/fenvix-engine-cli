@@ -72,6 +72,7 @@ class App:
         fresh = {}
         for k in range(1, len(files)):
             f = self.server()
+            f.mark()                                   # the proxy is up (its control socket answers)
             for sql in [RESET] + files[k - 1][1]: f.q(sql, port=f.pport)
             f.mark()
             f.q(RESET, port=f.pport); fresh[k] = self.reset_hold(f)
@@ -82,10 +83,13 @@ class App:
         for c in self.started: c.stop()
 
 
+PORTS = iter(range(21300, 22000, 20))   # each test its own ports (a stopping postmaster can hold one briefly)
+
+
 @pytest.fixture
 def app():
     base = tempfile.mkdtemp(prefix='fenvix-scan-', dir='/var/tmp'); os.chmod(base, 0o777)
-    a = App(base, 56300)
+    a = App(base, next(PORTS))
     yield a
     a.stop(); shutil.rmtree(base, ignore_errors=True)
 
@@ -163,11 +167,11 @@ def test_6_engine_i1_item_held_at_boundary_2_read_by_slice_3_fails(app):
     before3 = readset.stats(port=c.port, **CONN)
     c.q("select v from x", port=c.pport)                      # slice 3 reads the carried item
     after3 = readset.stats(port=c.port, **CONN); cat = readset.catalog(port=c.port, **CONN)
-    entries = [{'slice': 2, 'held': True, 'why': 'held by the read-set rule: x differ, none read by slice 2', 'carried': ['x']},
-               {'slice': 3, 'held': True, 'why': None}]
-    out = boundary.apply_i1(entries, {3: (before3, after3, cat)})
+    entries = lambda: [{'slice': 2, 'held': True, 'why': 'held by the read-set rule: x differ, none read by slice 2', 'carried': ['x']},
+                       {'slice': 3, 'held': True, 'why': None}]
+    out = boundary.apply_i1(entries(), {3: (before3, after3, cat)})
     assert out[1]['held'] is False and 'I1' in out[1]['why'] and 'x' in out[1]['why']
-    quiet = boundary.apply_i1([dict(e) for e in entries], {3: (before3, before3, cat)})
+    quiet = boundary.apply_i1(entries(), {3: (before3, before3, cat)})
     assert quiet[1]['held'] is True
 
 
