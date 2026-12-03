@@ -11,7 +11,7 @@ Machine for every MEASURED number: this container, 4 CPUs, 15 GB RAM, Linux 6.18
 |---|---|---|
 | **Differences against serial** | **0** (1036 tests compared, 0 serial-unstable; 3 serial runs, 3 prototype runs) | MEASURED |
 | **Time against GitHub** | **UNKNOWN**: the GitHub Actions jobs API is not reachable from this session for rekey-dev/rekey (blocker below) | UNKNOWN |
-| Our whole-job wall through the prototype (for when the GitHub side exists) | run 1 2378 s, run 2 1529 s, run 3 RUN3_JOB s (median MEDIAN_JOB s), against the serial job's 503 / 487 / 460 s | MEASURED |
+| Our whole-job wall through the prototype (for when the GitHub side exists) | run 1 2378 s, run 2 1529 s, run 3 1581 s (median 1581 s), against the serial job's 503 / 487 / 460 s | MEASURED |
 
 The prototype is **far** in BUILD step 1's sense on our own clock alone: the job through the prototype takes
 about 3x the serial job on the same machine (1529 s and more against 460-503 s), because the job always goes to WJ
@@ -88,7 +88,9 @@ Command: `python3 harness/lanes/proto/compare.py --serial ser1 ser2 ser3 --proto
 `/srv/s0/step0/`, results committed under `harness/lanes/proto/step0-results/`).
 
 ```
-COMPARE_OUTPUT
+serial runs 3, prototype runs 3 (WJ, WJ, WJ)
+tests compared (same result in every serial run): 1036 of 1036; serial-unstable: 0
+differences: 0
 ```
 
 | | |
@@ -100,7 +102,7 @@ COMPARE_OUTPUT
 | Job to WJ | yes, all 3 runs; causes below |
 
 **What the lanes themselves gave, before WJ (information, not the reported result):** comparing the lanes' own
-results with serial gives 18 differing tests in runs 1 and 2, all in 3 files that use Redis
+results with serial gives 18 differing tests in each of runs 1, 2 and 3 (the same 18), all in 3 files that use Redis
 (`analytics-cache` 6, `redis-stalled` 5, `webhook-endpoint-isolation` 7). A lane has no Redis (the job's valkey service
 is on the host network), and the analysis caught each of these files: `door: connect job-start port 6379`, UNPROVEN.
 No difference sits in a file the analysis would have proven.
@@ -111,7 +113,7 @@ From `analysis.json` of each run (`harness/lanes/proto/step0-results/pro*/analys
 
 | Cause | Where | Kind | Effect |
 |---|---|---|---|
-| `connect` to `/var/run/nscd/socket` | 110 of 111 file windows (per-file fork) | real: glibc's name lookup, before DNS, by the test process (rekey's database URL is `localhost`) | R9-1 door: the file is UNPROVEN |
+| `connect` to `/var/run/nscd/socket` | 111 of 111 files (per-file fork) | real: glibc's name lookup, before DNS, by the test process (rekey's database URL is `localhost`) | R9-1 door: the file is UNPROVEN |
 | Vitest 2.1's transformed-module cache: the runner main writes `/tmp/<random>/ssr/<hash>` while serving each file, and reads it back | every file window, both lanes | real (Vitest 2.1 internals) | L6 module rule ("module write") and FP-1 first trigger: JOB -> WJ; also an any-lookup match for ~50 files per lane |
 | Prisma CLI name lookups (`connect 8.8.8.8:53`, `8.8.4.4:53`, netlink `bind`/`sendto`) in `prisma generate` (`test:prepare`) and `prisma migrate deploy` (`globalSetup`) | prelude | real: the lookups fail at `connect` in the lane, so the record cannot show the host name (`strace` in a network namespace shows the same calls) | prelude door: JOB -> WJ |
 | Paths of 200 bytes or more (`/home/runner/work/rekey/rekey/node_modules/.pnpm/@prisma+client@6.10.1_prisma@6.10.1_typescript@5.9.3__typescript@5.9.3/...`) | prelude and gaps | **prototype limit**: bpftrace 0.20's string limit is 200 (the BPF stack); production reads PATH_MAX (plan L3) | prelude fail-closed: JOB -> WJ |
@@ -161,7 +163,7 @@ Our side, MEASURED (`step0.sh`; each arm a whole job from a clean checkout, serv
 | serial 3 | 28.0 s | 432.4 s | 460.4 s |
 | prototype 1 | 26.4 s | 2351.3 s (lanes 821.9, analysis 1124.4 [before the pid-reuse fix], WJ 395.1) | 2377.8 s |
 | prototype 2 | 25.0 s | 1503.8 s (lanes 793.4, analysis 318.0, WJ 388.4) | 1528.8 s |
-| prototype 3 | RUN3_ROW |
+| prototype 3 | 25.2 s | 1556.0 s (lanes 804.3, analysis 345.1, WJ 402.7) | 1581.2 s |
 
 Where the prototype's time goes (MEASURED, run 2): copy 1.7 s; job-start index 2.2 s (106,350 hard-link names, 15,637
 symlinks); lane servers ready in 0.22-0.30 s; two lanes of 56 and 55 files: 793 s, against 432-464 s for the whole

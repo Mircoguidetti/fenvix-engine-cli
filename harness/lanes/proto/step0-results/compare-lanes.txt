@@ -1,0 +1,21 @@
+serial runs 3, prototype runs 3 (lanes, lanes, lanes)
+tests compared (same result in every serial run): 1036 of 1036; serial-unstable: 0
+differences: 18
+  DIFF test/analytics-cache.test.ts | users analytics cache > 20 concurrent cold requests compute each section once | serial passed | prototype ['failed', 'failed', 'failed']
+  DIFF test/analytics-cache.test.ts | users analytics cache > MCP calls draw on the same per-operator allowance as the REST route | serial passed | prototype ['failed', 'failed', 'failed']
+  DIFF test/analytics-cache.test.ts | users analytics cache > a named section the caller may not see is refused before any section is computed | serial passed | prototype ['failed', 'failed', 'failed']
+  DIFF test/analytics-cache.test.ts | users analytics cache > counts computations, not requests: cache hits never use up the allowance | serial passed | prototype ['failed', 'failed', 'failed']
+  DIFF test/analytics-cache.test.ts | users analytics cache > the cached value is shared across callers and never holds who asked | serial passed | prototype ['failed', 'failed', 'failed']
+  DIFF test/analytics-cache.test.ts | users analytics cache > turning billing on or off never serves the other state from cache | serial passed | prototype ['failed', 'failed', 'failed']
+  DIFF test/redis-stalled.test.ts | a stalled Redis > answers normally while Redis answers | serial passed | prototype ['skipped', 'skipped', 'skipped']
+  DIFF test/redis-stalled.test.ts | a stalled Redis > leaves a subscriber listening past the command deadline | serial passed | prototype ['skipped', 'skipped', 'skipped']
+  DIFF test/redis-stalled.test.ts | a stalled Redis > refuses an auth route with a 503 naming Redis in under two seconds, and keeps doing so | serial passed | prototype ['skipped', 'skipped', 'skipped']
+  DIFF test/redis-stalled.test.ts | a stalled Redis > reports Redis as unreachable on the readiness probe in under two seconds, and stays live | serial passed | prototype ['skipped', 'skipped', 'skipped']
+  DIFF test/redis-stalled.test.ts | a stalled Redis > serves again once Redis answers, without a restart | serial passed | prototype ['skipped', 'skipped', 'skipped']
+  DIFF test/webhook-endpoint-isolation.test.ts | Redis endpoint gate > a slot whose holder crashed comes back when its lease runs out | serial passed | prototype ['failed', 'failed', 'failed']
+  DIFF test/webhook-endpoint-isolation.test.ts | Redis endpoint gate > an Application slot whose holder crashed comes back when its lease runs out | serial passed | prototype ['failed', 'failed', 'failed']
+  DIFF test/webhook-endpoint-isolation.test.ts | Redis endpoint gate > falls back only for the call that failed, and gives back a Redis slot taken before the error | serial passed | prototype ['failed', 'failed', 'failed']
+  DIFF test/webhook-endpoint-isolation.test.ts | Redis endpoint gate > holds the Application cap across two replicas while another Application proceeds | serial passed | prototype ['failed', 'failed', 'failed']
+  DIFF test/webhook-endpoint-isolation.test.ts | Redis endpoint gate > holds the cap across two replicas sharing Redis | serial passed | prototype ['failed', 'failed', 'failed']
+  DIFF test/webhook-endpoint-isolation.test.ts | Redis endpoint gate > the breaker opens at the threshold, half-opens, re-opens on a failure and closes on a success | serial passed | prototype ['failed', 'failed', 'failed']
+  DIFF test/webhook-endpoint-isolation.test.ts | Redis endpoint gate > turned-away attempts back off further the more of them there are | serial passed | prototype ['failed', 'failed', 'failed']
