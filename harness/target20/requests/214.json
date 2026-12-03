@@ -1,0 +1,3175 @@
+{
+"mode": "B",
+"route": "search",
+"entries": [
+{
+"repo": "fossasia/eventyay-teamshifts",
+"sha": "04e2c7c6b1575638ebd7bdd9ae18b6b7060d0802",
+"default_branch": "dev",
+"workflow_file": "tests.yml",
+"test_workflow_file": ".github/workflows/tests.yml",
+"caller_job": null,
+"test_job_names": [
+"TeamShifts\\ Plugin\\ Tests"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": false
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 2,
+"url": "https://api.github.com/search/code?q=repo%3Afossasia%2Feventyay-teamshifts+filename%3Atests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afossasia%2Feventyay-teamshifts+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afossasia%2Feventyay-teamshifts+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afossasia%2Feventyay-teamshifts+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afossasia%2Feventyay-teamshifts+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afossasia%2Feventyay-teamshifts+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afossasia%2Feventyay-teamshifts+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:46:28Z"
+}
+},
+{
+"repo": "LDO-CERT/orochi",
+"sha": "2b88a7eb0d94395b1c26f9bf61d16339036f12d5",
+"default_branch": "master",
+"workflow_file": "push.yml",
+"test_workflow_file": ".github/workflows/tests.yml",
+"caller_job": "tests",
+"test_job_names": [
+"tests / test"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ALDO-CERT%2Forochi+filename%3Atests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [
+"orochi/website/tests/test_restart_llm_annotations_ics_network.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALDO-CERT%2Forochi+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALDO-CERT%2Forochi+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALDO-CERT%2Forochi+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALDO-CERT%2Forochi+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALDO-CERT%2Forochi+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALDO-CERT%2Forochi+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "orochi/website/tests/test_restart_llm_annotations_ics_network.py",
+"url": "https://raw.githubusercontent.com/LDO-CERT/orochi/2b88a7eb0d94395b1c26f9bf61d16339036f12d5/orochi/website/tests/test_restart_llm_annotations_ics_network.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:47:14Z"
+}
+},
+{
+"repo": "instana/python-sensor",
+"sha": "7bf4eeca70654b35362d3f95406da7c8b0bb5a41",
+"default_branch": "main",
+"workflow_file": "python_next_test.yml",
+"test_workflow_file": ".github/workflows/python_next_test.yml",
+"caller_job": null,
+"test_job_names": [
+"test"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Ainstana%2Fpython-sensor+filename%3Apython_next_test.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ainstana%2Fpython-sensor+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ainstana%2Fpython-sensor+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ainstana%2Fpython-sensor+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ainstana%2Fpython-sensor+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ainstana%2Fpython-sensor+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ainstana%2Fpython-sensor+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:47:59Z"
+}
+},
+{
+"repo": "agiletec-inc/mindbase",
+"sha": "233cd90fa6f26f37e466a7c93cd11f91b768ebd3",
+"default_branch": "main",
+"workflow_file": "test.yml",
+"test_workflow_file": ".github/workflows/test.yml",
+"caller_job": null,
+"test_job_names": [
+"repo\\-quality\\-gate"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aagiletec-inc%2Fmindbase+filename%3Atest.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 29,
+"n_paths": 29,
+"test_paths": [
+"tests/unit/test_embedding_provider.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aagiletec-inc%2Fmindbase+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aagiletec-inc%2Fmindbase+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aagiletec-inc%2Fmindbase+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aagiletec-inc%2Fmindbase+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aagiletec-inc%2Fmindbase+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aagiletec-inc%2Fmindbase+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/unit/test_embedding_provider.py",
+"url": "https://raw.githubusercontent.com/agiletec-inc/mindbase/233cd90fa6f26f37e466a7c93cd11f91b768ebd3/tests/unit/test_embedding_provider.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:48:45Z"
+}
+},
+{
+"repo": "oracle/locus",
+"sha": "528a486213875b3e4adf0ab95634a79938c83252",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/_integration.yml",
+"caller_job": "integration",
+"test_job_names": [
+"Integration / integration\\ \\(postgres\\ \\+\\ redis\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aoracle%2Flocus+filename%3A_integration.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 465,
+"n_paths": 465,
+"test_paths": [
+"tests/unit/test_openai_model.py",
+"tests/integration/test_openai_anthropic_native.py",
+"tests/unit/test_providers.py",
+"tests/unit/test_cost_budget.py",
+"tests/unit/test_models_gemini.py",
+"tests/unit/test_providers_web.py",
+"tests/unit/test_oci_auth_principals.py",
+"tests/integration/test_decisions_api_live.py",
+"tests/integration/test_models_integration.py",
+"tests/docs/test_llms_txt.py",
+"tests/unit/test_compactor.py",
+"tests/integration/test_compatible_providers_live.py",
+"tests/unit/test_oci_dac.py",
+"tests/unit/test_oci_signer_refresh_observability.py",
+"tests/unit/test_agent.py",
+"tests/unit/test_text_tool_calls.py",
+"tests/unit/test_rate_limits.py",
+"tests/unit/test_unknown_provider_error.py",
+"tests/unit/test_agent_gsar.py",
+"tests/unit/test_deploy_cli.py",
+"tests/integration/test_control_e2e_live.py",
+"tests/integration/test_agent_integration.py",
+"tests/unit/test_oci_openai_compat_gemini_tools.py",
+"tests/integration/test_oci_openai_compat_integration.py",
+"tests/unit/test_models_native_openai.py",
+"tests/integration/README.md",
+"tests/unit/test_models.py",
+"tests/unit/test_deepagent.py",
+"tests/integration/conftest.py",
+"tests/unit/test_models_init.py",
+"tests/unit/test_security_secure.py",
+"tests/unit/test_deepagent_slice2.py",
+"tests/unit/test_oci_request_hooks.py",
+"tests/unit/test_agent_model_kwargs.py",
+"tests/unit/test_model_profiles.py",
+"tests/unit/test_hermes_redaction_e2e.py",
+"tests/unit/test_native_structured_output.py",
+"tests/docs/test_build_metadata.py",
+"tests/integration/rag/test_llm_reranker_live.py",
+"tests/integration/test_pg_memory.py",
+"tests/unit/test_models_compatible_providers_runpod.py",
+"tests/unit/memory/test_oracle_agent_memory_oci_auth.py",
+"tests/unit/test_deepagent_filesystem.py",
+"tests/unit/test_codex_cli.py",
+"tests/unit/test_router.py",
+"tests/unit/test_telemetry_semconv.py",
+"tests/unit/test_router_explain.py",
+"tests/docs/test_check_snippets.py",
+"tests/unit/test_router_risk_fallback.py",
+"tests/unit/test_router_compiled_shape.py",
+"tests/integration/test_router_e2e.py",
+"tests/unit/test_tool_call_integrity.py",
+"tests/integration/test_comprehensive_agent.py",
+"tests/unit/fixtures/semconv_trace_notebook60.json",
+"tests/unit/test_openai_stream_reconnects.py",
+"tests/unit/test_oci_openai_compat_helpers.py",
+"tests/unit/test_oci_openai_compat_null_content.py",
+"tests/unit/test_oci_openai_compat.py",
+"tests/unit/test_models_native_openai_responses.py",
+"tests/unit/test_messages.py",
+"tests/unit/test_loop_bound.py",
+"tests/unit/test_core_config.py",
+"tests/unit/test_agent_config.py",
+"tests/unit/test_cache_prefix.py",
+"tests/unit/test_state.py",
+"tests/unit/test_realtime_voice.py",
+"tests/unit/test_auxiliary_model.py",
+"tests/integration/test_oracle_rag.py",
+"tests/unit/test_model_metadata.py",
+"tests/unit/test_oracle_registrations.py",
+"tests/unit/test_embedding_capabilities.py",
+"tests/integration/test_gsar_live.py",
+"tests/integration/test_playbook_enforcer_live.py",
+"tests/integration/test_structured_stream_live.py",
+"tests/unit/test_transports_parallel_tool_calls.py",
+"tests/unit/test_cov_runtime_agent_init.py",
+"tests/unit/test_oci_structured_stream_fallback.py",
+"tests/integration/test_oci_gemini_tool_schema_live.py",
+"tests/unit/test_context_default.py",
+"tests/unit/test_oci_responses_model.py",
+"tests/integration/test_hermes_compactor_e2e.py",
+"tests/unit/test_agent_structured_output.py",
+"tests/integration/test_tiered_compaction_live.py",
+"tests/unit/test_agent_mcp_servers.py",
+"tests/unit/test_gemini_live.py",
+"tests/unit/harness/test_labels.py",
+"tests/unit/test_leaked_tool_calls.py",
+"tests/integration/test_router_benchmark.py",
+"tests/integration/test_memory_manager_live.py",
+"tests/integration/test_observability_router_events.py",
+"tests/unit/test_examples_config_oci_autodetect.py",
+"tests/unit/test_oci_openai_compat_llama_tools.py",
+"tests/unit/test_oci_model.py",
+"tests/unit/test_oci_signing.py",
+"tests/unit/test_cov_obs_extras.py",
+"tests/unit/test_oci_generic.py",
+"tests/unit/test_usage_cache_cost.py",
+"tests/unit/test_deepagent_slice3.py",
+"tests/unit/test_oci_responses_parse.py",
+"tests/unit/test_user_message_images.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aoracle%2Flocus+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aoracle%2Flocus+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aoracle%2Flocus+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Aoracle%2Flocus+openai&per_page=100&page=4",
+"https://api.github.com/search/code?q=repo%3Aoracle%2Flocus+openai&per_page=100&page=5"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 244,
+"n_paths": 244,
+"test_paths": [
+"tests/unit/test_anthropic_prompt_caching.py",
+"tests/integration/test_openai_anthropic_native.py",
+"tests/integration/README.md",
+"tests/unit/test_rogue.py",
+"tests/unit/test_models.py",
+"tests/integration/conftest.py",
+"tests/unit/test_hermes_redaction_e2e.py",
+"tests/unit/test_native_structured_output.py",
+"tests/unit/test_model_profiles.py",
+"tests/unit/test_telemetry_semconv.py",
+"tests/integration/test_agent_integration.py",
+"tests/unit/test_hermes_full_e2e.py",
+"tests/unit/test_cov_control_verification.py",
+"tests/integration/test_comprehensive_agent.py",
+"tests/unit/test_anthropic_full.py",
+"tests/unit/test_anthropic_stream_parity.py",
+"tests/unit/test_cache_prefix.py",
+"tests/unit/test_usage_cache_cost.py",
+"tests/unit/test_user_message_images.py",
+"tests/unit/test_mid_run_system_notes.py",
+"tests/unit/test_agent_facade_extended.py",
+"tests/integration/test_server_threads_live.py",
+"tests/unit/test_models_compatible_providers.py",
+"tests/unit/test_router_builder_hooks.py",
+"tests/integration/test_playbook_enforcer_live.py",
+"tests/unit/test_hermes_caching_e2e.py",
+"tests/unit/test_computer_use.py",
+"tests/unit/test_model_metadata_current.py",
+"tests/unit/test_agent_specs.py",
+"tests/integration/test_hermes_compactor_e2e.py",
+"tests/unit/test_loop_bound.py",
+"tests/unit/test_redaction.py",
+"tests/unit/test_rogue_cli.py",
+"tests/unit/test_model_metadata.py",
+"tests/unit/test_failover_extended.py",
+"tests/integration/test_router_e2e.py",
+"tests/unit/test_leaked_tool_calls.py",
+"tests/integration/test_memory_manager_live.py",
+"tests/unit/runner/test_runner_build.py",
+"tests/integration/test_notebooks_22_24.py",
+"tests/integration/test_router_benchmark.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aoracle%2Flocus+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aoracle%2Flocus+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aoracle%2Flocus+anthropic&per_page=100&page=3"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 33,
+"n_paths": 33,
+"test_paths": [
+"tests/unit/test_oracle_adb_loader.py",
+"tests/unit/test_oracle_indb_chunker.py",
+"tests/unit/test_oracle_metadata_filter.py",
+"tests/unit/test_idempotent_tools.py",
+"tests/unit/test_oracle_sync_wrappers.py",
+"tests/unit/test_oci_tool_schema_sanitize.py",
+"tests/unit/test_rag_stores_oracle_columns.py",
+"tests/integration/rag/test_oracle_adb_store.py",
+"tests/unit/test_control_gate_tool.py",
+"tests/integration/test_oci_gemini_tool_schema_live.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aoracle%2Flocus+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [
+"tests/integration/test_oci_openai_compat_integration.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aoracle%2Flocus+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aoracle%2Flocus+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aoracle%2Flocus+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/unit/test_openai_model.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_openai_model.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_openai_anthropic_native.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_openai_anthropic_native.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_providers.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_providers.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_cost_budget.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_cost_budget.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_models_gemini.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_models_gemini.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_providers_web.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_providers_web.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_auth_principals.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_auth_principals.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_decisions_api_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_decisions_api_live.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_models_integration.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_models_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/docs/test_llms_txt.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/docs/test_llms_txt.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_compactor.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_compactor.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_compatible_providers_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_compatible_providers_live.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_dac.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_dac.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_signer_refresh_observability.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_signer_refresh_observability.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_agent.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_agent.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_text_tool_calls.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_text_tool_calls.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_rate_limits.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_rate_limits.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_unknown_provider_error.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_unknown_provider_error.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_agent_gsar.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_agent_gsar.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_deploy_cli.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_deploy_cli.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_control_e2e_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_control_e2e_live.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_agent_integration.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_agent_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_openai_compat_gemini_tools.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_openai_compat_gemini_tools.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_oci_openai_compat_integration.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_oci_openai_compat_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_models_native_openai.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_models_native_openai.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/README.md",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/README.md"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_models.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_models.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_deepagent.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_deepagent.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/conftest.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/conftest.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_models_init.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_models_init.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_security_secure.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_security_secure.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_deepagent_slice2.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_deepagent_slice2.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_request_hooks.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_request_hooks.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_agent_model_kwargs.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_agent_model_kwargs.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_model_profiles.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_model_profiles.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_hermes_redaction_e2e.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_hermes_redaction_e2e.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_native_structured_output.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_native_structured_output.py"
+},
+{
+"term": "openai",
+"path": "tests/docs/test_build_metadata.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/docs/test_build_metadata.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/rag/test_llm_reranker_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/rag/test_llm_reranker_live.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_pg_memory.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_pg_memory.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_models_compatible_providers_runpod.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_models_compatible_providers_runpod.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/memory/test_oracle_agent_memory_oci_auth.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/memory/test_oracle_agent_memory_oci_auth.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_deepagent_filesystem.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_deepagent_filesystem.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_codex_cli.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_codex_cli.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_router.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_router.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_telemetry_semconv.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_telemetry_semconv.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_router_explain.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_router_explain.py"
+},
+{
+"term": "openai",
+"path": "tests/docs/test_check_snippets.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/docs/test_check_snippets.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_router_risk_fallback.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_router_risk_fallback.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_router_compiled_shape.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_router_compiled_shape.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_router_e2e.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_router_e2e.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_tool_call_integrity.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_tool_call_integrity.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_comprehensive_agent.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_comprehensive_agent.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/fixtures/semconv_trace_notebook60.json",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/fixtures/semconv_trace_notebook60.json"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_openai_stream_reconnects.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_openai_stream_reconnects.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_openai_compat_helpers.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_openai_compat_helpers.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_openai_compat_null_content.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_openai_compat_null_content.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_openai_compat.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_openai_compat.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_models_native_openai_responses.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_models_native_openai_responses.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_messages.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_messages.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_loop_bound.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_loop_bound.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_core_config.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_core_config.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_agent_config.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_agent_config.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_cache_prefix.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_cache_prefix.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_state.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_state.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_realtime_voice.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_realtime_voice.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_auxiliary_model.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_auxiliary_model.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_oracle_rag.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_oracle_rag.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_model_metadata.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_model_metadata.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oracle_registrations.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oracle_registrations.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_embedding_capabilities.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_embedding_capabilities.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_gsar_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_gsar_live.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_playbook_enforcer_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_playbook_enforcer_live.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_structured_stream_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_structured_stream_live.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_transports_parallel_tool_calls.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_transports_parallel_tool_calls.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_cov_runtime_agent_init.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_cov_runtime_agent_init.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_structured_stream_fallback.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_structured_stream_fallback.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_oci_gemini_tool_schema_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_oci_gemini_tool_schema_live.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_context_default.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_context_default.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_responses_model.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_responses_model.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_hermes_compactor_e2e.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_hermes_compactor_e2e.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_agent_structured_output.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_agent_structured_output.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_tiered_compaction_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_tiered_compaction_live.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_agent_mcp_servers.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_agent_mcp_servers.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_gemini_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_gemini_live.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/harness/test_labels.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/harness/test_labels.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_leaked_tool_calls.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_leaked_tool_calls.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_router_benchmark.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_router_benchmark.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_memory_manager_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_memory_manager_live.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_observability_router_events.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_observability_router_events.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_examples_config_oci_autodetect.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_examples_config_oci_autodetect.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_openai_compat_llama_tools.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_openai_compat_llama_tools.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_model.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_model.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_signing.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_signing.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_cov_obs_extras.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_cov_obs_extras.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_generic.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_generic.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_usage_cache_cost.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_usage_cache_cost.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_deepagent_slice3.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_deepagent_slice3.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_responses_parse.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_responses_parse.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_user_message_images.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_user_message_images.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_rag_embeddings_init.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_rag_embeddings_init.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_mid_run_system_notes.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_mid_run_system_notes.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_providers_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_providers_live.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_auth_type_api_key.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_auth_type_api_key.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_semconv_trace_fixture.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_semconv_trace_fixture.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_tool_search.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_tool_search.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_notebooks_22_24.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_notebooks_22_24.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_model_metadata_current.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_model_metadata_current.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_agent_gsar_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_agent_gsar_live.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_new_vector_stores.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_new_vector_stores.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_providers_image_and_speech.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_providers_image_and_speech.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_server_threads_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_server_threads_live.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_tool_output_truncation.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_tool_output_truncation.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_litellm_gateway_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_litellm_gateway_live.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_models_compatible_providers.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_models_compatible_providers.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_deepagent_token_budget.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_deepagent_token_budget.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_computer_use.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_computer_use.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_litellm_gateway_platform.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_litellm_gateway_platform.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_tools.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_tools.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_deepagent_datastores.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_deepagent_datastores.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_decision.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_decision.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_rag_reranker_llm.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_rag_reranker_llm.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_client.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_client.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_tool_schema_sanitize.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_tool_schema_sanitize.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_oci_responses_streaming.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_responses_streaming.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/memory/test_memory_manager.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/memory/test_memory_manager.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_context_compaction.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_context_compaction.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/runner/test_runner_build.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/runner/test_runner_build.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_tiered_compaction.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_tiered_compaction.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_observation_pack.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_observation_pack.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_anthropic_full.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_anthropic_full.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_harness_openshell_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_harness_openshell_live.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/memory/test_oracle_agent_memory_manager.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/memory/test_oracle_agent_memory_manager.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_notebooks_subset.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_notebooks_subset.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_anthropic_prompt_caching.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_anthropic_prompt_caching.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_openai_anthropic_native.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_openai_anthropic_native.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/README.md",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/README.md"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_rogue.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_rogue.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_models.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_models.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/conftest.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/conftest.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_hermes_redaction_e2e.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_hermes_redaction_e2e.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_native_structured_output.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_native_structured_output.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_model_profiles.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_model_profiles.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_telemetry_semconv.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_telemetry_semconv.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_agent_integration.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_agent_integration.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_hermes_full_e2e.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_hermes_full_e2e.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_cov_control_verification.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_cov_control_verification.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_comprehensive_agent.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_comprehensive_agent.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_anthropic_full.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_anthropic_full.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_anthropic_stream_parity.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_anthropic_stream_parity.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_cache_prefix.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_cache_prefix.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_usage_cache_cost.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_usage_cache_cost.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_user_message_images.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_user_message_images.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_mid_run_system_notes.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_mid_run_system_notes.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_agent_facade_extended.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_agent_facade_extended.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_server_threads_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_server_threads_live.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_models_compatible_providers.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_models_compatible_providers.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_router_builder_hooks.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_router_builder_hooks.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_playbook_enforcer_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_playbook_enforcer_live.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_hermes_caching_e2e.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_hermes_caching_e2e.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_computer_use.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_computer_use.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_model_metadata_current.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_model_metadata_current.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_agent_specs.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_agent_specs.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_hermes_compactor_e2e.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_hermes_compactor_e2e.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_loop_bound.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_loop_bound.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_redaction.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_redaction.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_rogue_cli.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_rogue_cli.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_model_metadata.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_model_metadata.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_failover_extended.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_failover_extended.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_router_e2e.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_router_e2e.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_leaked_tool_calls.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_leaked_tool_calls.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_memory_manager_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_memory_manager_live.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/runner/test_runner_build.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/runner/test_runner_build.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_notebooks_22_24.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_notebooks_22_24.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_router_benchmark.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_router_benchmark.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_oracle_adb_loader.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oracle_adb_loader.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_oracle_indb_chunker.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oracle_indb_chunker.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_oracle_metadata_filter.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oracle_metadata_filter.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_idempotent_tools.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_idempotent_tools.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_oracle_sync_wrappers.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oracle_sync_wrappers.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_oci_tool_schema_sanitize.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_oci_tool_schema_sanitize.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_rag_stores_oracle_columns.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_rag_stores_oracle_columns.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/rag/test_oracle_adb_store.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/rag/test_oracle_adb_store.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_control_gate_tool.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/unit/test_control_gate_tool.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/test_oci_gemini_tool_schema_live.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_oci_gemini_tool_schema_live.py"
+},
+{
+"term": "ai-sdk",
+"path": "tests/integration/test_oci_openai_compat_integration.py",
+"url": "https://raw.githubusercontent.com/oracle/locus/528a486213875b3e4adf0ab95634a79938c83252/tests/integration/test_oci_openai_compat_integration.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:50:09Z"
+}
+},
+{
+"repo": "bespokelabsai/sandbox-router",
+"sha": "ce6917953026392d7e19c5a801a2fbe4979727bb",
+"default_branch": "main",
+"workflow_file": "python-tests.yml",
+"test_workflow_file": ".github/workflows/python-tests.yml",
+"caller_job": null,
+"test_job_names": [
+"PostgreSQL\\ hosted\\-job\\ tests"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Abespokelabsai%2Fsandbox-router+filename%3Apython-tests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 12,
+"n_paths": 12,
+"test_paths": [
+"tests/test_presets.py",
+"tests/test_dashboard_dom.mjs",
+"tests/test_agent_harnesses.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abespokelabsai%2Fsandbox-router+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 15,
+"n_paths": 15,
+"test_paths": [
+"tests/test_presets.py",
+"tests/test_daytona_backend.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abespokelabsai%2Fsandbox-router+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abespokelabsai%2Fsandbox-router+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abespokelabsai%2Fsandbox-router+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abespokelabsai%2Fsandbox-router+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abespokelabsai%2Fsandbox-router+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/test_presets.py",
+"url": "https://raw.githubusercontent.com/bespokelabsai/sandbox-router/ce6917953026392d7e19c5a801a2fbe4979727bb/tests/test_presets.py"
+},
+{
+"term": "openai",
+"path": "tests/test_dashboard_dom.mjs",
+"url": "https://raw.githubusercontent.com/bespokelabsai/sandbox-router/ce6917953026392d7e19c5a801a2fbe4979727bb/tests/test_dashboard_dom.mjs"
+},
+{
+"term": "openai",
+"path": "tests/test_agent_harnesses.py",
+"url": "https://raw.githubusercontent.com/bespokelabsai/sandbox-router/ce6917953026392d7e19c5a801a2fbe4979727bb/tests/test_agent_harnesses.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_presets.py",
+"url": "https://raw.githubusercontent.com/bespokelabsai/sandbox-router/ce6917953026392d7e19c5a801a2fbe4979727bb/tests/test_presets.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_daytona_backend.py",
+"url": "https://raw.githubusercontent.com/bespokelabsai/sandbox-router/ce6917953026392d7e19c5a801a2fbe4979727bb/tests/test_daytona_backend.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:50:55Z"
+}
+},
+{
+"repo": "Aquapoly/Aquadash",
+"sha": "c6d13e5169c51fee4588829a50a295797e0be1bc",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/backend-tests.yml",
+"caller_job": "backend-tests",
+"test_job_names": [
+"Backend\\ tests / Backend\\ tests"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AAquapoly%2FAquadash+filename%3Abackend-tests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAquapoly%2FAquadash+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAquapoly%2FAquadash+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAquapoly%2FAquadash+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAquapoly%2FAquadash+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAquapoly%2FAquadash+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAquapoly%2FAquadash+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:51:40Z"
+}
+},
+{
+"repo": "Caltech-IPAC/rapid",
+"sha": "536f05d37cba5bd2c4b92a0f2bf775ee1e42a6e3",
+"default_branch": "main",
+"workflow_file": "foundation.yml",
+"test_workflow_file": ".github/workflows/foundation.yml",
+"caller_job": null,
+"test_job_names": [
+"schema"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ACaltech-IPAC%2Frapid+filename%3Afoundation.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACaltech-IPAC%2Frapid+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACaltech-IPAC%2Frapid+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACaltech-IPAC%2Frapid+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACaltech-IPAC%2Frapid+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACaltech-IPAC%2Frapid+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACaltech-IPAC%2Frapid+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:52:26Z"
+}
+},
+{
+"repo": "amosproj/amos2026ws02-engineering-knowledge-advisor",
+"sha": "c64bd549bc21cfe5c120760e94adebb56da608ce",
+"default_branch": "main",
+"workflow_file": "api-tests.yaml",
+"test_workflow_file": ".github/workflows/api-tests.yaml",
+"caller_job": null,
+"test_job_names": [
+"pytest"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aamosproj%2Famos2026ws02-engineering-knowledge-advisor+filename%3Aapi-tests.yaml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 15,
+"n_paths": 15,
+"test_paths": [
+"apps/api/tests/api/test_router_llm.py",
+"apps/api/tests/config/test_settings.py",
+"apps/api/tests/services/llm/test_service.py",
+"apps/api/tests/services/llm/test_providers.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aamosproj%2Famos2026ws02-engineering-knowledge-advisor+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 9,
+"n_paths": 9,
+"test_paths": [
+"apps/api/tests/services/llm/test_providers.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aamosproj%2Famos2026ws02-engineering-knowledge-advisor+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aamosproj%2Famos2026ws02-engineering-knowledge-advisor+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aamosproj%2Famos2026ws02-engineering-knowledge-advisor+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aamosproj%2Famos2026ws02-engineering-knowledge-advisor+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aamosproj%2Famos2026ws02-engineering-knowledge-advisor+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/api/tests/api/test_router_llm.py",
+"url": "https://raw.githubusercontent.com/amosproj/amos2026ws02-engineering-knowledge-advisor/c64bd549bc21cfe5c120760e94adebb56da608ce/apps/api/tests/api/test_router_llm.py"
+},
+{
+"term": "openai",
+"path": "apps/api/tests/config/test_settings.py",
+"url": "https://raw.githubusercontent.com/amosproj/amos2026ws02-engineering-knowledge-advisor/c64bd549bc21cfe5c120760e94adebb56da608ce/apps/api/tests/config/test_settings.py"
+},
+{
+"term": "openai",
+"path": "apps/api/tests/services/llm/test_service.py",
+"url": "https://raw.githubusercontent.com/amosproj/amos2026ws02-engineering-knowledge-advisor/c64bd549bc21cfe5c120760e94adebb56da608ce/apps/api/tests/services/llm/test_service.py"
+},
+{
+"term": "openai",
+"path": "apps/api/tests/services/llm/test_providers.py",
+"url": "https://raw.githubusercontent.com/amosproj/amos2026ws02-engineering-knowledge-advisor/c64bd549bc21cfe5c120760e94adebb56da608ce/apps/api/tests/services/llm/test_providers.py"
+},
+{
+"term": "anthropic",
+"path": "apps/api/tests/services/llm/test_providers.py",
+"url": "https://raw.githubusercontent.com/amosproj/amos2026ws02-engineering-knowledge-advisor/c64bd549bc21cfe5c120760e94adebb56da608ce/apps/api/tests/services/llm/test_providers.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:53:12Z"
+}
+},
+{
+"repo": "City-of-Helsinki/kaavapino",
+"sha": "0b89887522e573ee98c236acc85929e52c9a58b5",
+"default_branch": "development",
+"workflow_file": "unit_tests.yml",
+"test_workflow_file": ".github/workflows/unit_tests.yml",
+"caller_job": null,
+"test_job_names": [
+"test"
+],
+"events": [
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ACity-of-Helsinki%2Fkaavapino+filename%3Aunit_tests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACity-of-Helsinki%2Fkaavapino+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACity-of-Helsinki%2Fkaavapino+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACity-of-Helsinki%2Fkaavapino+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACity-of-Helsinki%2Fkaavapino+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACity-of-Helsinki%2Fkaavapino+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACity-of-Helsinki%2Fkaavapino+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:53:57Z"
+}
+},
+{
+"repo": "iron-hands-team/iridium",
+"sha": "535b5623314ad9568f96a99e0eac054b470cef99",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"backend\\-tests"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Airon-hands-team%2Firidium+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Airon-hands-team%2Firidium+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Airon-hands-team%2Firidium+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Airon-hands-team%2Firidium+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Airon-hands-team%2Firidium+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Airon-hands-team%2Firidium+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Airon-hands-team%2Firidium+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:54:42Z"
+}
+},
+{
+"repo": "AI-HealthCare-07/da-ol",
+"sha": "567622d38227b5150f21cf29c4f21b7661bee60e",
+"default_branch": "dev",
+"workflow_file": "checks.yml",
+"test_workflow_file": ".github/workflows/checks.yml",
+"caller_job": null,
+"test_job_names": [
+"test"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": false
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+filename%3Achecks.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 8,
+"n_paths": 8,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 18,
+"n_paths": 18,
+"test_paths": [
+"app/tests/core/test_llm_client.py",
+"app/tests/scan/test_scan_dependencies.py",
+"app/tests/core/fakes.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "anthropic",
+"path": "app/tests/core/test_llm_client.py",
+"url": "https://raw.githubusercontent.com/AI-HealthCare-07/da-ol/567622d38227b5150f21cf29c4f21b7661bee60e/app/tests/core/test_llm_client.py"
+},
+{
+"term": "anthropic",
+"path": "app/tests/scan/test_scan_dependencies.py",
+"url": "https://raw.githubusercontent.com/AI-HealthCare-07/da-ol/567622d38227b5150f21cf29c4f21b7661bee60e/app/tests/scan/test_scan_dependencies.py"
+},
+{
+"term": "anthropic",
+"path": "app/tests/core/fakes.py",
+"url": "https://raw.githubusercontent.com/AI-HealthCare-07/da-ol/567622d38227b5150f21cf29c4f21b7661bee60e/app/tests/core/fakes.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:55:28Z"
+}
+},
+{
+"repo": "datagroceries/django-dg",
+"sha": "a16050a590c197b3d98f5c04f98a24a8a1e9f6ef",
+"default_branch": "main",
+"workflow_file": "release.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": "ci",
+"test_job_names": [
+"ci / The\\ example's\\ pinned\\ versions,\\ on\\ PostgreSQL"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Adatagroceries%2Fdjango-dg+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Adatagroceries%2Fdjango-dg+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 5,
+"n_paths": 5,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Adatagroceries%2Fdjango-dg+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Adatagroceries%2Fdjango-dg+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Adatagroceries%2Fdjango-dg+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Adatagroceries%2Fdjango-dg+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Adatagroceries%2Fdjango-dg+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:56:13Z"
+}
+},
+{
+"repo": "SCAI-BIO/PDataViewer",
+"sha": "afef592f07f6552635edefb0aeec38e3f963b2eb",
+"default_branch": "main",
+"workflow_file": "backend-checks.yml",
+"test_workflow_file": ".github/workflows/backend-checks.yml",
+"caller_job": null,
+"test_job_names": [
+"test"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ASCAI-BIO%2FPDataViewer+filename%3Abackend-checks.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASCAI-BIO%2FPDataViewer+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASCAI-BIO%2FPDataViewer+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASCAI-BIO%2FPDataViewer+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASCAI-BIO%2FPDataViewer+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASCAI-BIO%2FPDataViewer+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASCAI-BIO%2FPDataViewer+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:57:00Z"
+}
+},
+{
+"repo": "tatortrechts/api.tatortrechts.de",
+"sha": "2d4de8ec243ae536cb8a909ec52836bbf747aaa4",
+"default_branch": "master",
+"workflow_file": "deploy.yml",
+"test_workflow_file": ".github/workflows/test.yml",
+"caller_job": "test",
+"test_job_names": [
+"test / test"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Atatortrechts%2Fapi.tatortrechts.de+filename%3Atest.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atatortrechts%2Fapi.tatortrechts.de+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atatortrechts%2Fapi.tatortrechts.de+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atatortrechts%2Fapi.tatortrechts.de+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atatortrechts%2Fapi.tatortrechts.de+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atatortrechts%2Fapi.tatortrechts.de+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atatortrechts%2Fapi.tatortrechts.de+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:57:45Z"
+}
+},
+{
+"repo": "caktus/Traffic-Stops",
+"sha": "5c173d371af09dd743610f710be4b843b071d2dc",
+"default_branch": "develop",
+"workflow_file": "test.yaml",
+"test_workflow_file": ".github/workflows/test.yaml",
+"caller_job": null,
+"test_job_names": [
+"tests"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Acaktus%2FTraffic-Stops+filename%3Atest.yaml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acaktus%2FTraffic-Stops+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acaktus%2FTraffic-Stops+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acaktus%2FTraffic-Stops+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acaktus%2FTraffic-Stops+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acaktus%2FTraffic-Stops+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acaktus%2FTraffic-Stops+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:58:30Z"
+}
+},
+{
+"repo": "CentreForDigitalHumanities/EDPOP",
+"sha": "122969e5b6a06f65b6096af51cd1169fadaeb941",
+"default_branch": "develop",
+"workflow_file": "test.yml",
+"test_workflow_file": ".github/workflows/test.yml",
+"caller_job": null,
+"test_job_names": [
+"test\\-backend \\(3\\.9\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": false
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ACentreForDigitalHumanities%2FEDPOP+filename%3Atest.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACentreForDigitalHumanities%2FEDPOP+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACentreForDigitalHumanities%2FEDPOP+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACentreForDigitalHumanities%2FEDPOP+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACentreForDigitalHumanities%2FEDPOP+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACentreForDigitalHumanities%2FEDPOP+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACentreForDigitalHumanities%2FEDPOP+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:59:15Z"
+}
+},
+{
+"repo": "CivicDataLab/DataSpaceBackend",
+"sha": "031a2ee6c8c6374b9244685e8cc7554f0d04e007",
+"default_branch": "main",
+"workflow_file": "pr-gate.yml",
+"test_workflow_file": ".github/workflows/django-tests.yml",
+"caller_job": "django-tests",
+"test_job_names": [
+"Django\\ Tests / django\\-tests"
+],
+"events": [
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ACivicDataLab%2FDataSpaceBackend+filename%3Adjango-tests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 19,
+"n_paths": 19,
+"test_paths": [
+"tests/test_aimodels.py",
+"tests/schema/test_provider_fields_whitespace.py",
+"tests/schema/test_aimodel_secrets_editors_only.py",
+"tests/schema/test_aimodel_drafts_hidden.py",
+"tests/schema/test_input_validation_gaps.py",
+"tests/schema/test_organization_access.py",
+"tests/schema/test_module_public_links.py",
+"tests/schema/test_model_endpoint_input_checks.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACivicDataLab%2FDataSpaceBackend+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACivicDataLab%2FDataSpaceBackend+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACivicDataLab%2FDataSpaceBackend+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACivicDataLab%2FDataSpaceBackend+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACivicDataLab%2FDataSpaceBackend+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACivicDataLab%2FDataSpaceBackend+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/test_aimodels.py",
+"url": "https://raw.githubusercontent.com/CivicDataLab/DataSpaceBackend/031a2ee6c8c6374b9244685e8cc7554f0d04e007/tests/test_aimodels.py"
+},
+{
+"term": "openai",
+"path": "tests/schema/test_provider_fields_whitespace.py",
+"url": "https://raw.githubusercontent.com/CivicDataLab/DataSpaceBackend/031a2ee6c8c6374b9244685e8cc7554f0d04e007/tests/schema/test_provider_fields_whitespace.py"
+},
+{
+"term": "openai",
+"path": "tests/schema/test_aimodel_secrets_editors_only.py",
+"url": "https://raw.githubusercontent.com/CivicDataLab/DataSpaceBackend/031a2ee6c8c6374b9244685e8cc7554f0d04e007/tests/schema/test_aimodel_secrets_editors_only.py"
+},
+{
+"term": "openai",
+"path": "tests/schema/test_aimodel_drafts_hidden.py",
+"url": "https://raw.githubusercontent.com/CivicDataLab/DataSpaceBackend/031a2ee6c8c6374b9244685e8cc7554f0d04e007/tests/schema/test_aimodel_drafts_hidden.py"
+},
+{
+"term": "openai",
+"path": "tests/schema/test_input_validation_gaps.py",
+"url": "https://raw.githubusercontent.com/CivicDataLab/DataSpaceBackend/031a2ee6c8c6374b9244685e8cc7554f0d04e007/tests/schema/test_input_validation_gaps.py"
+},
+{
+"term": "openai",
+"path": "tests/schema/test_organization_access.py",
+"url": "https://raw.githubusercontent.com/CivicDataLab/DataSpaceBackend/031a2ee6c8c6374b9244685e8cc7554f0d04e007/tests/schema/test_organization_access.py"
+},
+{
+"term": "openai",
+"path": "tests/schema/test_module_public_links.py",
+"url": "https://raw.githubusercontent.com/CivicDataLab/DataSpaceBackend/031a2ee6c8c6374b9244685e8cc7554f0d04e007/tests/schema/test_module_public_links.py"
+},
+{
+"term": "openai",
+"path": "tests/schema/test_model_endpoint_input_checks.py",
+"url": "https://raw.githubusercontent.com/CivicDataLab/DataSpaceBackend/031a2ee6c8c6374b9244685e8cc7554f0d04e007/tests/schema/test_model_endpoint_input_checks.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T12:00:01Z"
+}
+},
+{
+"repo": "Flagsmith/warehouse-delivery",
+"sha": "17a80d925829967198ddadbedb82e7f5617eb83a",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"Lint\\ \\&\\ test"
+],
+"events": [
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AFlagsmith%2Fwarehouse-delivery+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFlagsmith%2Fwarehouse-delivery+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFlagsmith%2Fwarehouse-delivery+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFlagsmith%2Fwarehouse-delivery+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFlagsmith%2Fwarehouse-delivery+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFlagsmith%2Fwarehouse-delivery+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFlagsmith%2Fwarehouse-delivery+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T12:00:46Z"
+}
+},
+{
+"repo": "juteaucorp/claunote",
+"sha": "7444ce05bf56c40c29dd762573a7673b48d67416",
+"default_branch": "main",
+"workflow_file": "tests.yml",
+"test_workflow_file": ".github/workflows/tests.yml",
+"caller_job": null,
+"test_job_names": [
+"app"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Ajuteaucorp%2Fclaunote+filename%3Atests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ajuteaucorp%2Fclaunote+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 8,
+"n_paths": 8,
+"test_paths": [
+"app/tests/test_agent.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ajuteaucorp%2Fclaunote+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ajuteaucorp%2Fclaunote+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ajuteaucorp%2Fclaunote+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ajuteaucorp%2Fclaunote+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ajuteaucorp%2Fclaunote+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "anthropic",
+"path": "app/tests/test_agent.py",
+"url": "https://raw.githubusercontent.com/juteaucorp/claunote/7444ce05bf56c40c29dd762573a7673b48d67416/app/tests/test_agent.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T12:01:32Z"
+}
+}
+]
+}
