@@ -855,9 +855,16 @@ def parallel_n1(pick, repo):
     cmd = (j.get("cmd") or "") + " " + " ".join(x.split(" ", 1)[-1] for x in j["evidence"].get("runner", []))
     ev0 = j["evidence"]["runner"][-1].split(" ")[0]
     out = lambda v, e, cu="", note="": {"value": v, "evidence": e, "config_url": cu, "note": note}  # noqa: E731
-    # (i) sharding
+    # (i) sharding. W2-8 (founder 2026-12-03, T3): a matrix of shards that each run one serial process counts as
+    # serial today, so a sharded job is read on: serial per shard -> "no", anything else -> "yes" (sharding).
     if j["matrix"]["shard_axes"] or re.search(r"--shard|--splits|--test-shard", cmd):
-        return out("yes", f"sharding ({', '.join(j['matrix']['shard_axes']) or '--shard'}) {ev0}")
+        tag = f"sharding ({', '.join(j['matrix']['shard_axes']) or '--shard'})"
+        if not pick.get("_shard_inner"):
+            inner = parallel_n1(dict(pick, _shard_inner=True), repo)
+            if inner["value"] == "no":
+                return out("no", f"{tag}, serial per shard: {inner['evidence']}", inner.get("config_url", ""),
+                           "W2-8: shards each run one serial process")
+            return out("yes", f"{tag} {ev0}")
     # (ii) pytest -n, item 9b: runner segments, then PYTEST_ADDOPTS, then the config addopts
     if j["runner"] == "pytest":
         for path, line in tl:

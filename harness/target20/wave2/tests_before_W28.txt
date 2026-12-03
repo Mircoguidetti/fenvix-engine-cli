@@ -1,0 +1,5 @@
+  return set(json.load(open(CANARY_FAILED))) if os.path.exists(CANARY_FAILED) else set()
+FAIL: test_shard_axis_and_concurrency_1 (test_n1.NodeTestParallel.test_shard_axis_and_concurrency_1)
+AssertionError: 'yes' != 'no'
+Ran 53 tests in 0.119s
+FAILED (failures=1)

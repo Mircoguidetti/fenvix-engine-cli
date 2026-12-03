@@ -149,8 +149,9 @@ PARALLEL = [
     ("concurrency_space_1", "node --test-concurrency 1 --test", None, "no", None),
     ("isolation_eq_none", "node --test-isolation=none --test test/", None, "no", None),
     ("shard_axis", "node --test --test-shard=${{ matrix.shard }}/4", {"shard": "[1, 2, 3, 4]"}, "yes", ["shard"]),
+    # W2-8 founder 2026-12-03 (T3): a matrix of shards that each run one serial process counts as serial today
     ("shard_axis_and_concurrency_1", "node --test --test-concurrency=1 --test-shard=${{ matrix.shard }}/4",
-     {"shard": "[1, 2, 3, 4]"}, "yes", ["shard"]),
+     {"shard": "[1, 2, 3, 4]"}, "no", ["shard"]),
     ("shard_cmd_axis_idx", "node --test --test-shard=${{ matrix.idx }}/4", {"idx": "[1, 2, 3, 4]"}, "yes", ["idx"]),
     ("concurrency_quoted_1", 'node --test-concurrency="1" --test test/', None, "no", None),
     ("isolation_space_none", "node --test-isolation none --test test/", None, "no", None),
