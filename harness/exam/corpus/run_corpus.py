@@ -14,7 +14,8 @@ Probe mode (until the new engine exists, work order point 9):
   probe-rerun  the probe run is made again (``probe_run.sh``: e2e.sh under bpftrace, then the case's analyzer).
                Needs root, bpftrace, tracefs, iproute2, user runner 1001 (PREREQS.md); without them the case is
                NOT RUN (listed, never counted as a pass).
-  Compared: the verdict lines (``JOB -> ...``, ``<file> lane N ... -> PROVEN|UNPROVEN ...``, the per-file table,
+  Compared: the verdict lines (``JOB -> ...``, ``<file> lane N ... -> PROVEN|UNPROVEN ...``, the per-file table
+  reduced to ``<file> <verdict> same|DIFFERENT`` (its quoted outputs carry machine values),
   ``verdicts:`` lines, ``PROVEN files whose ...``) with lookup counts removed (PREREQS.md: the committed link index is
   filtered, so lookup counts differ) and per-run numbers (pids in socket names, leftover pids) masked.
 
@@ -45,6 +46,12 @@ def verdict_lines(text: str) -> list[str]:
     out = []
     for line in text.splitlines():
         if VERDICT.match(line):
+            # the per-file table quotes each file's own output, which carries machine values (an environment hash,
+            # cgroup and limits): only the verdict and the same/DIFFERENT outcome are compared
+            m = re.match(r"^(\S+)\s+(PROVEN|UNPROVEN)\s+lane .*\| (same|DIFFERENT)$", line)
+            if m:
+                out.append(" ".join(m.groups()))
+                continue
             line = re.sub(r"lookups \d+ ", "", line)
             line = re.sub(r"u-\d+\.sock", "u-N.sock", line)
             line = re.sub(r"left \d+ ", "left N ", line)

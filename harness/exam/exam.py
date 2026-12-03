@@ -2,6 +2,7 @@
 """The exam machine (block E): serial against an engine, test by test, plus time against GitHub.
 
     python3 harness/exam/exam.py run --suite <name> --engine '<command template>' --out <dir> [--resume]
+    python3 harness/exam/exam.py qualify --suite <name> --out <dir>   (serial run 1 only: sets up and passes?)
     python3 harness/exam/exam.py render --out <dir>          (RESULT.md/result.json again from the saved runs)
 
 Work order: new-brain `gstack/projects/Mircoguidetti-new-brain/specs/20261203-exam-machine.md`; BUILD.md step 4.
@@ -163,6 +164,25 @@ def run(a) -> int:
     return render(out, spec)
 
 
+def qualify(a) -> int:
+    """Serial run 1 alone, in the layout `run --resume` reuses: does the suite set up and pass serially? (work order,
+    "The suites": take the first 3 that set up and pass serially). Pass = every phase ran and the test step exited 0."""
+    spec = load_suite(a.suite)
+    out = os.path.abspath(a.out)
+    ext = "json" if spec["report_format"] == "jest-json" else "xml"
+    d = os.path.join(out, "runs", "serial-1")
+    rep = os.path.join(out, "runs", f"serial-1.report.{ext}")
+    rec = do_run(spec, d, serial_cmd(spec, rep)[0], rep, True)
+    res, src = results_of(spec, rec)
+    ok = rec.get("failed_at") is None and rec.get("test_exit") == 0
+    counts = {o: sum(1 for v in (res or {}).values() if v == o) for o in rules.OUTCOMES}
+    line = (f"qualify {spec['name']}: {'PASS' if ok else 'FAIL'}; failed_at {rec.get('failed_at')}; test exit "
+            f"{rec.get('test_exit')}; tests {counts} ({src}); wall {rec['wall']:.1f} s; log {d}/job.log")
+    open(os.path.join(out, "QUALIFY.txt"), "w").write(line + "\n")
+    print(line)
+    return 0 if ok else 1
+
+
 def engine_commit() -> str:
     try:
         return subprocess.run(["git", "-C", HERE, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
@@ -273,11 +293,16 @@ def main(argv=None) -> int:
     r.add_argument("--resume", action="store_true", help="reuse completed runs found in --out")
     r.add_argument("--keep-checkout", action="store_true", help="keep serial-3's checkout after the exam")
     r.add_argument("--serial-from", help="reuse the serial runs (and their kept checkout) of an exam in this dir")
+    q = sub.add_parser("qualify")
+    q.add_argument("--suite", required=True)
+    q.add_argument("--out", required=True)
     g = sub.add_parser("render")
     g.add_argument("--out", required=True)
     a = p.parse_args(argv)
     if a.cmd == "run":
         return run(a)
+    if a.cmd == "qualify":
+        return qualify(a)
     return render(os.path.abspath(a.out))
 
 
