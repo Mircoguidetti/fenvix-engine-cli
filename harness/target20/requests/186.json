@@ -1,0 +1,28 @@
+{
+"mode": "E",
+"entries": [
+{
+"repo": "openwhistle/OpenWhistle",
+"default_branch": "main",
+"workflows": [
+{
+"file": "e2e.yml",
+"job_names": [
+"Playwright\\ E2E( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+}
+]
+}
+]
+}
