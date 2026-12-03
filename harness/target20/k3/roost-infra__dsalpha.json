@@ -1,0 +1,1882 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+filename%3Asandbox-integration.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 195,
+"n_paths": 195,
+"test_paths": [
+"web/e2e/thread-model-handoff.spec.js",
+"web/src/components/modelAccess/__tests__/useModelPicker.test.tsx",
+"tests/unit/direct_routes.py",
+"tests/unit/llms/test_request_lock.py",
+"tests/integration/test_config_api.py",
+"tests/integration/test_api_keys_db.py",
+"tests/unit/llms/test_max_image_side.py",
+"tests/unit/server/app/test_key_test.py",
+"tests/unit/llms/test_codex_extension.py",
+"tests/unit/llms/test_patches.py",
+"tests/unit/llms/test_prompt_cache_key.py",
+"tests/unit/llms/test_pricing_fallback.py",
+"web/src/lib/__tests__/modelPayer.test.ts",
+"web/src/lib/__tests__/modelGroups.test.ts",
+"tests/unit/llms/test_reasoning_payload.py",
+"tests/unit/llms/test_reasoning_lineage.py",
+"web/src/lib/__tests__/modelTuning.test.ts",
+"tests/unit/llms/test_openrouter_dispatch.py",
+"tests/unit/llms/test_model_config_flatten.py",
+"tests/unit/llms/test_codex_client_headers.py",
+"tests/unit/server/services/llm/test_payers.py",
+"tests/unit/server/app/test_models_endpoint.py",
+"web/src/lib/__tests__/providerCatalog.test.ts",
+"tests/unit/llms/test_responses_stream_bridge.py",
+"web/src/hooks/__tests__/useLapsedSignIn.test.tsx",
+"tests/unit/tools/wakeups/test_schema_snapshot.py",
+"tests/unit/middleware/test_provider_cache_pin.py",
+"web/src/hooks/__tests__/useRemoveAccess.test.tsx",
+"tests/unit/llms/test_prompt_cache_options_gate.py",
+"tests/unit/llms/test_model_pricing_inheritance.py",
+"web/src/hooks/__tests__/usePlatformModels.test.ts",
+"tests/unit/llms/test_system_provider_and_tiers.py",
+"tests/unit/config/test_agent_config.py",
+"tests/unit/server/handlers/test_summary_handoff.py",
+"tests/unit/server/handlers/test_byok_resolution.py",
+"tests/unit/llms/test_provider_compaction.py",
+"tests/unit/server/services/test_oauth_health.py",
+"tests/unit/server/app/test_api_keys.py",
+"tests/unit/server/app/test_preferences_validation.py",
+"tests/unit/llms/test_custom_model_reasoning_effort.py",
+"tests/unit/server/services/llm/test_gateway_catalog.py",
+"web/src/hooks/__tests__/useConfiguredProviders.test.tsx",
+"web/src/components/model/__tests__/ApiKeyInput.test.tsx",
+"tests/unit/server/services/llm/test_provider_models.py",
+"tests/unit/ptc_agent/middleware/test_reasoning_compat.py",
+"tests/unit/llms/test_operator_channel.py",
+"web/src/components/model/__tests__/ModelSelector.test.tsx",
+"tests/unit/middleware/test_system_prompt_cache_breakpoint.py",
+"web/src/components/ui/__tests__/chatInputModelPicker.test.tsx",
+"web/src/components/modelAccess/__tests__/listedLevels.test.ts",
+"tests/unit/llms/test_error_classification.py",
+"tests/unit/server/services/llm/test_removed_provider_models.py",
+"web/src/components/modelAccess/__tests__/endpointTrust.test.ts",
+"tests/unit/llms/test_input_modalities.py",
+"web/src/components/modelAccess/__tests__/providerOptions.test.ts",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_model_switch.py",
+"tests/unit/middleware/compaction/test_provider_compaction_path.py",
+"tests/unit/server/services/llm/test_subscription_custom_models.py",
+"web/src/pages/Setup/steps/__tests__/suggestBackgroundModel.test.ts",
+"tests/unit/ptc_agent/agent/test_subagent_switch_wiring.py",
+"tests/unit/llms/test_glm_dispatch.py",
+"tests/unit/server/services/llm/test_egress.py",
+"web/src/pages/Setup/steps/__tests__/ModelPickStepCustomModels.test.ts",
+"web/src/pages/Setup/steps/__tests__/connectReturn.test.tsx",
+"tests/unit/server/handlers/test_per_model_tuning.py",
+"tests/unit/core/test_mcp_registry_env.py",
+"tests/unit/server/handlers/chat/test_custom_provider_sdk_inheritance.py",
+"web/src/components/modelAccess/__tests__/useCustomProviderForm.test.tsx",
+"tests/unit/llms/test_pricing_utils.py",
+"web/src/pages/Setup/steps/__tests__/MethodStep.test.tsx",
+"web/src/pages/Plugins/components/subagents/__tests__/ModelBlock.test.tsx",
+"tests/unit/llms/test_threshold_pricing.py",
+"web/src/pages/Plugins/components/subagents/__tests__/EffortBlock.test.tsx",
+"web/src/hooks/__tests__/useFilteredModels.test.ts",
+"tests/unit/llms/test_anthropic_base_url.py",
+"tests/unit/llms/test_content_utils.py",
+"web/src/pages/Plugins/components/subagents/__tests__/subagentText.basePin.test.ts",
+"web/src/components/model/__tests__/PerModelMatrix.test.tsx",
+"web/src/lib/__tests__/setupReturn.test.ts",
+"web/src/pages/Setup/steps/__tests__/DefaultsStep.test.tsx",
+"web/src/pages/Plugins/components/subagents/__tests__/subagentText.copiedModel.test.ts",
+"tests/unit/server/app/test_users.py",
+"tests/unit/middleware/test_model_resilience.py",
+"tests/unit/llms/test_provider_isolation.py",
+"tests/unit/middleware/test_runtime_context.py",
+"tests/unit/server/app/test_oauth_connect_flow.py",
+"tests/unit/middleware/compaction/test_between_turns.py",
+"tests/unit/middleware/test_compaction_request_shape.py",
+"tests/unit/llms/test_reasoning_efforts_manifest.py",
+"tests/unit/server/services/subagents/test_context.py",
+"tests/unit/llms/test_compaction_profile_derivation.py",
+"tests/unit/server/handlers/chat/test_byok_candidate_walk.py",
+"tests/unit/server/services/llm/test_thread_model.py",
+"tests/unit/server/services/llm/test_subagent_role_clients.py",
+"tests/unit/middleware/compaction/test_utils.py",
+"tests/unit/server/handlers/test_resolve_llm_config.py",
+"tests/unit/utils/tracking/test_model_name_attribution.py",
+"tests/unit/server/services/test_plugin_conformance.py",
+"tests/unit/server/services/runs/test_failure_kind_stamp.py",
+"tests/unit/server/handlers/test_trigger_compaction.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 270,
+"n_paths": 270,
+"test_paths": [
+"web/e2e/effort-menu.focus.spec.js",
+"tests/unit/llms/test_anthropic_base_url.py",
+"tests/unit/server/services/runs/test_sse_producer_anthropic_tool_chunks.py",
+"tests/integration/test_api_keys_db.py",
+"tests/unit/llms/test_cache_markers.py",
+"tests/unit/llms/test_max_image_side.py",
+"tests/unit/llms/test_prompt_cache_key.py",
+"web/src/lib/__tests__/modelPayer.test.ts",
+"web/src/lib/__tests__/modelGroups.test.ts",
+"tests/unit/llms/test_reasoning_lineage.py",
+"web/src/lib/__tests__/setupReturn.test.ts",
+"tests/unit/llms/test_openrouter_dispatch.py",
+"web/src/lib/__tests__/nameBesideMark.test.ts",
+"tests/unit/llms/test_model_config_flatten.py",
+"tests/unit/server/app/test_models_endpoint.py",
+"web/src/lib/__tests__/providerCatalog.test.ts",
+"tests/unit/llms/test_claude_oauth_cache_ttl.py",
+"tests/integration/test_claude_code_hosted_db.py",
+"tests/unit/ptc_agent/agent/_subagent_baseline.py",
+"tests/unit/ptc_agent/agent/claude_code/harness.py",
+"tests/unit/llms/test_model_pricing_inheritance.py",
+"web/src/hooks/__tests__/usePlatformModels.test.ts",
+"tests/unit/server/services/llm/test_payers.py",
+"tests/unit/server/handlers/test_summary_handoff.py",
+"tests/unit/ptc_agent/agent/claude_code/fake_api.py",
+"tests/unit/llms/test_provider_compaction.py",
+"tests/unit/llms/test_glm_dispatch.py",
+"tests/unit/llms/test_custom_model_reasoning_effort.py",
+"tests/integration/sandbox/test_claude_code_sandbox.py",
+"web/src/api/__tests__/bots.test.ts",
+"tests/unit/ptc_agent/agent/claude_code/test_launcher.py",
+"tests/unit/server/services/llm/test_provider_models.py",
+"tests/unit/llms/test_llm_call_metadata.py",
+"tests/unit/ptc_agent/middleware/test_reasoning_compat.py",
+"tests/unit/llms/test_operator_channel.py",
+"web/src/components/model/__tests__/ModelSelector.test.tsx",
+"tests/unit/llms/test_token_counter.py",
+"tests/unit/ptc_agent/agent/middleware/test_tool_surface.py",
+"web/src/pages/Setup/steps/__tests__/DefaultsStep.test.tsx",
+"tests/unit/ptc_agent/agent/prefix_stability.py",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_rebuild.py",
+"tests/unit/middleware/test_system_prompt_cache_breakpoint.py",
+"tests/integration/test_config_api.py",
+"web/src/components/ui/__tests__/chatInputModelPicker.test.tsx",
+"web/src/components/modelAccess/__tests__/listedLevels.test.ts",
+"tests/unit/llms/test_input_modalities.py",
+"tests/unit/server/services/llm/test_claude_code_routing.py",
+"tests/unit/llms/test_request_lock.py",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_market_watch.py",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_model_switch.py",
+"tests/unit/middleware/compaction/test_provider_compaction_path.py",
+"web/src/pages/Setup/steps/__tests__/suggestBackgroundModel.test.ts",
+"tests/unit/ptc_agent/agent/claude_code/test_tools_bridge.py",
+"tests/unit/middleware/compaction/test_self_summary_path.py",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_thinking_check.py",
+"tests/unit/middleware/test_runtime_context.py",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_drop_visibility.py",
+"web/src/pages/ChatAgent/session/stream/__tests__/streamFailure.test.ts",
+"web/src/components/ui/__tests__/chat-input.claudeCodeComputer.test.tsx",
+"tests/unit/server/services/llm/test_egress.py",
+"tests/unit/server/handlers/chat/test_custom_provider_sdk_inheritance.py",
+"tests/unit/llms/test_pricing_utils.py",
+"tests/unit/ptc_agent/middleware/test_multimodal_strip.py",
+"tests/unit/server/app/test_preferences_validation.py",
+"tests/unit/middleware/compaction/test_utils.py",
+"tests/unit/ptc_agent/middleware/test_image_fit.py",
+"web/src/pages/Settings/panels/__tests__/ModelAccessSection.claudeCodeCloud.test.tsx",
+"tests/unit/middleware/test_baseline_context.py",
+"tests/unit/ptc_agent/agent/middleware/test_mid_turn_rebuild.py",
+"tests/unit/server/handlers/test_streaming_handler.py",
+"tests/unit/server/app/test_claude_code_status.py",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_tier1_offload.py",
+"web/src/components/ui/__tests__/error-banner.test.tsx",
+"tests/unit/server/services/test_plugin_marketplace.py",
+"tests/unit/middleware/compaction/test_between_turns.py",
+"tests/unit/ptc_agent/agent/claude_code/test_runtime_cli.py",
+"tests/unit/server/handlers/test_trigger_compaction.py",
+"web/src/pages/ChatAgent/hooks/__tests__/useChatMessages.claudeCodeRefusal.test.ts",
+"web/src/pages/ChatAgent/components/messageList/__tests__/SubagentRun.test.tsx",
+"tests/unit/llms/test_max_pdf_pages.py",
+"tests/unit/llms/test_patches.py",
+"web/src/lib/__tests__/claudeCode.test.ts",
+"tests/unit/llms/test_session_affinity.py",
+"web/src/lib/__tests__/customModels.test.ts",
+"tests/unit/llms/test_fable_block_binding.py",
+"tests/unit/llms/test_claude_code_catalog.py",
+"tests/unit/llms/test_codex_client_headers.py",
+"tests/unit/direct_routes.py",
+"tests/unit/llms/test_error_classification.py",
+"tests/unit/middleware/test_provider_cache_pin.py",
+"tests/unit/server/app/test_key_test.py",
+"tests/unit/middleware/test_prompt_cache_breakpoint.py",
+"tests/unit/server/services/test_direct_tool_schema.py",
+"src/gateway/wechat/test_channel.py",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_tools.py",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_images.py",
+"web/src/components/modelAccess/__tests__/claudePaste.test.ts",
+"tests/unit/server/handlers/test_streaming_handler_parse.py",
+"tests/unit/middleware/test_platform_contract.py",
+"web/src/components/modelAccess/__tests__/endpointTrust.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+anthropic&per_page=100&page=3"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 424,
+"n_paths": 424,
+"test_paths": [
+"tests/integration/test_main_state_db.py",
+"tests/unit/llms/test_codex_extension.py",
+"tests/conftest.py",
+"tests/unit/tools/wakeups/test_schema_snapshot.py",
+"tests/unit/llms/test_input_transformations.py",
+"tests/unit/llms/test_request_lock.py",
+"tests/unit/ptc_agent/agent/claude_code/test_agent.py",
+"tests/unit/middleware/compaction/test_summary_stamp.py",
+"tests/unit/middleware/test_subagent_tracer_isolation.py",
+"tests/unit/server/services/history/reader_graphs.py",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_rebuild.py",
+"tests/unit/middleware/test_subagent_run_isolation.py",
+"tests/unit/ptc_agent/agent/middleware/test_tool_surface.py",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_market_watch.py",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_model_switch.py",
+"tests/unit/llms/test_prompt_cache_key.py",
+"tests/unit/llms/test_api_call_fallback.py",
+"tests/unit/middleware/compaction/test_self_summary_path.py",
+"tests/unit/llms/test_reasoning_payload.py",
+"tests/unit/server/services/history/test_wakeup_history.py",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_thinking_check.py",
+"tests/unit/ptc_agent/agent/middleware/compaction/test_summary_stream.py",
+"tests/unit/server/services/history/test_market_target_history.py",
+"tests/unit/llms/test_provider_compaction.py",
+"tests/unit/ptc_agent/agent/middleware/test_wakeup_quiet_guard.py",
+"tests/unit/llms/test_pricing_utils.py",
+"tests/unit/ptc_agent/agent/claude_code/test_existing_checkpoints.py",
+"tests/unit/server/services/history/test_replay_steer_order.py",
+"tests/integration/test_crossed_threads_db.py",
+"tests/unit/server/services/llm/test_egress.py",
+"tests/unit/server/services/history/test_committed.py",
+"tests/integration/test_fmp_public_api_contract.py",
+"tests/unit/ptc_agent/agent/test_transcript_render.py",
+"tests/unit/ptc_agent/agent/middleware/test_mid_turn_rebuild.py",
+"tests/unit/ptc_agent/middleware/test_image_fit.py",
+"tests/integration/test_steer_outbox_db.py",
+"tests/unit/middleware/test_baseline_context.py",
+"tests/unit/middleware/compaction/test_window.py",
+"tests/unit/server/services/runs/test_finalize_outcome.py",
+"tests/unit/server/services/llm/test_thread_model.py",
+"tests/unit/server/services/history/test_reader.py",
+"tests/unit/middleware/workflow/test_driver.py",
+"tests/unit/server/services/history/test_replay_provenance.py",
+"tests/unit/ptc_agent/middleware/test_multimodal_strip.py",
+"tests/unit/middleware/test_orchestrator_steering.py",
+"tests/unit/middleware/test_subagent_token_forwarder.py",
+"tests/unit/ptc_agent/agent/tools/test_computer_reach.py",
+"tests/unit/tools/messaging/test_messaging_tools.py",
+"tests/unit/server/services/history/test_replay.py",
+"tests/unit/ptc_agent/agent/claude_code/test_runtime_cli.py",
+"tests/unit/server/handlers/chat/test_request_prep_run_config.py",
+"tests/unit/server/handlers/chat/test_custom_provider_sdk_inheritance.py",
+"tests/unit/ptc_agent/agent/middleware/test_market_watch_middleware.py",
+"tests/unit/ptc_agent/agent/_subagent_baseline.py",
+"tests/integration/test_delta_branches_db.py",
+"tests/unit/ptc_agent/agent/claude_code/harness.py",
+"tests/unit/ptc_agent/agent/test_main_state.py",
+"tests/unit/llms/test_api_call_streaming.py",
+"tests/unit/ptc_agent/agent/test_after_model_order.py",
+"tests/unit/scripts/ops/test_scrub_nul_checkpoint.py",
+"tests/unit/observability/test_langsmith_tracer.py",
+"tests/unit/middleware/compaction/test_between_turns.py",
+"tests/unit/ptc_agent/agent/test_subagent_roster_build.py",
+"tests/unit/llms/test_openrouter_dispatch.py",
+"tests/unit/llms/test_cache_markers.py",
+"tests/unit/ptc_agent/middleware/test_direct_mcp_summary.py",
+"tests/unit/llms/test_operator_channel.py",
+"tests/unit/middleware/test_system_prompt_cache_breakpoint.py",
+"tests/unit/server/handlers/chat/test_agent_change.py",
+"tests/integration/test_delta_history_paging.py",
+"tests/unit/ptc_agent/agent/middleware/test_prefix_tier1_offload.py",
+"tests/unit/ptc_agent/agent/claude_code/test_tools_bridge.py",
+"tests/unit/ptc_agent/agent/tools/todo/test_tool.py",
+"tests/unit/ptc_agent/agent/test_delta_channel_ordering.py",
+"tests/unit/ptc_agent/agent/prefix_stability.py",
+"tests/unit/ptc_agent/agent/test_subagent_capture_placement.py",
+"tests/integration/test_legacy_facts_db.py",
+"tests/unit/utils/tracking/test_model_usage.py",
+"tests/unit/middleware/test_subagent_resume_refusal.py",
+"tests/unit/llms/test_content_utils.py",
+"tests/unit/tools/secretary/test_standing_approvals.py",
+"tests/unit/middleware/compaction/test_provider_compaction_path.py",
+"tests/integration/sandbox/test_claude_code_sandbox.py",
+"tests/unit/llms/test_prompt_cache_options_gate.py",
+"tests/unit/llms/test_token_counter.py",
+"tests/unit/middleware/test_subagent_hard_stop.py",
+"tests/unit/ptc_agent/agent/claude_code/test_session.py",
+"tests/unit/ptc_agent/agent/middleware/compaction/test_transcript_pointer.py",
+"tests/unit/server/handlers/test_summary_handoff.py",
+"tests/unit/utils/tracking/test_per_call_token_tracker.py",
+"tests/integration/test_fork_turns_db.py",
+"tests/unit/server/services/test_task_result_resolution.py",
+"tests/unit/server/models/test_chat_models.py",
+"tests/unit/server/handlers/test_streaming_handler.py",
+"tests/unit/server/services/test_automation_excerpt.py",
+"tests/integration/claude_code/test_ssh_launcher.py",
+"tests/unit/server/handlers/test_trigger_compaction.py",
+"tests/unit/server/services/test_order_ledger.py",
+"tests/unit/middleware/compaction/test_utils.py",
+"tests/unit/server/services/wakeups/test_cancel_notice.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+langchain&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+langchain&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+langchain&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+langchain&per_page=100&page=4",
+"https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+langchain&per_page=100&page=5"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [
+"tests/unit/server/services/llm/test_gateway_catalog.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aroost-infra%2Fdsalpha+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "web/e2e/thread-model-handoff.spec.js",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/e2e/thread-model-handoff.spec.js"
+},
+{
+"term": "openai",
+"path": "web/src/components/modelAccess/__tests__/useModelPicker.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/modelAccess/__tests__/useModelPicker.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/direct_routes.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/direct_routes.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_request_lock.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_request_lock.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_config_api.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/integration/test_config_api.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_api_keys_db.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/integration/test_api_keys_db.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_max_image_side.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_max_image_side.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/app/test_key_test.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/app/test_key_test.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_codex_extension.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_codex_extension.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_patches.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_patches.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_prompt_cache_key.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_prompt_cache_key.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_pricing_fallback.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_pricing_fallback.py"
+},
+{
+"term": "openai",
+"path": "web/src/lib/__tests__/modelPayer.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/lib/__tests__/modelPayer.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/__tests__/modelGroups.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/lib/__tests__/modelGroups.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_reasoning_payload.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_reasoning_payload.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_reasoning_lineage.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_reasoning_lineage.py"
+},
+{
+"term": "openai",
+"path": "web/src/lib/__tests__/modelTuning.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/lib/__tests__/modelTuning.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_openrouter_dispatch.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_openrouter_dispatch.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_model_config_flatten.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_model_config_flatten.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_codex_client_headers.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_codex_client_headers.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/services/llm/test_payers.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_payers.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/app/test_models_endpoint.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/app/test_models_endpoint.py"
+},
+{
+"term": "openai",
+"path": "web/src/lib/__tests__/providerCatalog.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/lib/__tests__/providerCatalog.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_responses_stream_bridge.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_responses_stream_bridge.py"
+},
+{
+"term": "openai",
+"path": "web/src/hooks/__tests__/useLapsedSignIn.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/hooks/__tests__/useLapsedSignIn.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/tools/wakeups/test_schema_snapshot.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/tools/wakeups/test_schema_snapshot.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/middleware/test_provider_cache_pin.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_provider_cache_pin.py"
+},
+{
+"term": "openai",
+"path": "web/src/hooks/__tests__/useRemoveAccess.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/hooks/__tests__/useRemoveAccess.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_prompt_cache_options_gate.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_prompt_cache_options_gate.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_model_pricing_inheritance.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_model_pricing_inheritance.py"
+},
+{
+"term": "openai",
+"path": "web/src/hooks/__tests__/usePlatformModels.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/hooks/__tests__/usePlatformModels.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_system_provider_and_tiers.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_system_provider_and_tiers.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/config/test_agent_config.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/config/test_agent_config.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/handlers/test_summary_handoff.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/test_summary_handoff.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/handlers/test_byok_resolution.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/test_byok_resolution.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_provider_compaction.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_provider_compaction.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/services/test_oauth_health.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/test_oauth_health.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/app/test_api_keys.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/app/test_api_keys.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/app/test_preferences_validation.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/app/test_preferences_validation.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_custom_model_reasoning_effort.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_custom_model_reasoning_effort.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/services/llm/test_gateway_catalog.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_gateway_catalog.py"
+},
+{
+"term": "openai",
+"path": "web/src/hooks/__tests__/useConfiguredProviders.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/hooks/__tests__/useConfiguredProviders.test.tsx"
+},
+{
+"term": "openai",
+"path": "web/src/components/model/__tests__/ApiKeyInput.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/model/__tests__/ApiKeyInput.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/services/llm/test_provider_models.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_provider_models.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/ptc_agent/middleware/test_reasoning_compat.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/middleware/test_reasoning_compat.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_operator_channel.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_operator_channel.py"
+},
+{
+"term": "openai",
+"path": "web/src/components/model/__tests__/ModelSelector.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/model/__tests__/ModelSelector.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/middleware/test_system_prompt_cache_breakpoint.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_system_prompt_cache_breakpoint.py"
+},
+{
+"term": "openai",
+"path": "web/src/components/ui/__tests__/chatInputModelPicker.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/ui/__tests__/chatInputModelPicker.test.tsx"
+},
+{
+"term": "openai",
+"path": "web/src/components/modelAccess/__tests__/listedLevels.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/modelAccess/__tests__/listedLevels.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_error_classification.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_error_classification.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/services/llm/test_removed_provider_models.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_removed_provider_models.py"
+},
+{
+"term": "openai",
+"path": "web/src/components/modelAccess/__tests__/endpointTrust.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/modelAccess/__tests__/endpointTrust.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_input_modalities.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_input_modalities.py"
+},
+{
+"term": "openai",
+"path": "web/src/components/modelAccess/__tests__/providerOptions.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/modelAccess/__tests__/providerOptions.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_model_switch.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_model_switch.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/middleware/compaction/test_provider_compaction_path.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/compaction/test_provider_compaction_path.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/services/llm/test_subscription_custom_models.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_subscription_custom_models.py"
+},
+{
+"term": "openai",
+"path": "web/src/pages/Setup/steps/__tests__/suggestBackgroundModel.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Setup/steps/__tests__/suggestBackgroundModel.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/ptc_agent/agent/test_subagent_switch_wiring.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/test_subagent_switch_wiring.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_glm_dispatch.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_glm_dispatch.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/services/llm/test_egress.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_egress.py"
+},
+{
+"term": "openai",
+"path": "web/src/pages/Setup/steps/__tests__/ModelPickStepCustomModels.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Setup/steps/__tests__/ModelPickStepCustomModels.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/pages/Setup/steps/__tests__/connectReturn.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Setup/steps/__tests__/connectReturn.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/handlers/test_per_model_tuning.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/test_per_model_tuning.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/test_mcp_registry_env.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/core/test_mcp_registry_env.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/handlers/chat/test_custom_provider_sdk_inheritance.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/chat/test_custom_provider_sdk_inheritance.py"
+},
+{
+"term": "openai",
+"path": "web/src/components/modelAccess/__tests__/useCustomProviderForm.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/modelAccess/__tests__/useCustomProviderForm.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_pricing_utils.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_pricing_utils.py"
+},
+{
+"term": "openai",
+"path": "web/src/pages/Setup/steps/__tests__/MethodStep.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Setup/steps/__tests__/MethodStep.test.tsx"
+},
+{
+"term": "openai",
+"path": "web/src/pages/Plugins/components/subagents/__tests__/ModelBlock.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Plugins/components/subagents/__tests__/ModelBlock.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_threshold_pricing.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_threshold_pricing.py"
+},
+{
+"term": "openai",
+"path": "web/src/pages/Plugins/components/subagents/__tests__/EffortBlock.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Plugins/components/subagents/__tests__/EffortBlock.test.tsx"
+},
+{
+"term": "openai",
+"path": "web/src/hooks/__tests__/useFilteredModels.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/hooks/__tests__/useFilteredModels.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_anthropic_base_url.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_anthropic_base_url.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_content_utils.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_content_utils.py"
+},
+{
+"term": "openai",
+"path": "web/src/pages/Plugins/components/subagents/__tests__/subagentText.basePin.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Plugins/components/subagents/__tests__/subagentText.basePin.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/components/model/__tests__/PerModelMatrix.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/model/__tests__/PerModelMatrix.test.tsx"
+},
+{
+"term": "openai",
+"path": "web/src/lib/__tests__/setupReturn.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/lib/__tests__/setupReturn.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/pages/Setup/steps/__tests__/DefaultsStep.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Setup/steps/__tests__/DefaultsStep.test.tsx"
+},
+{
+"term": "openai",
+"path": "web/src/pages/Plugins/components/subagents/__tests__/subagentText.copiedModel.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Plugins/components/subagents/__tests__/subagentText.copiedModel.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/app/test_users.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/app/test_users.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/middleware/test_model_resilience.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_model_resilience.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_provider_isolation.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_provider_isolation.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/middleware/test_runtime_context.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_runtime_context.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/app/test_oauth_connect_flow.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/app/test_oauth_connect_flow.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/middleware/compaction/test_between_turns.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/compaction/test_between_turns.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/middleware/test_compaction_request_shape.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_compaction_request_shape.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_reasoning_efforts_manifest.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_reasoning_efforts_manifest.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/services/subagents/test_context.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/subagents/test_context.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_compaction_profile_derivation.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_compaction_profile_derivation.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/handlers/chat/test_byok_candidate_walk.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/chat/test_byok_candidate_walk.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/services/llm/test_thread_model.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_thread_model.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/services/llm/test_subagent_role_clients.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_subagent_role_clients.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/middleware/compaction/test_utils.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/compaction/test_utils.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/handlers/test_resolve_llm_config.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/test_resolve_llm_config.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/utils/tracking/test_model_name_attribution.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/utils/tracking/test_model_name_attribution.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/services/test_plugin_conformance.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/test_plugin_conformance.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/services/runs/test_failure_kind_stamp.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/runs/test_failure_kind_stamp.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/handlers/test_trigger_compaction.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/test_trigger_compaction.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/services/history/test_replay_stopped.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/history/test_replay_stopped.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/handlers/test_streaming_handler.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/test_streaming_handler.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/middleware/test_subagent_token_forwarder.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_subagent_token_forwarder.py"
+},
+{
+"term": "openai",
+"path": "web/src/components/modelAccess/__tests__/useApiKeyForm.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/modelAccess/__tests__/useApiKeyForm.test.tsx"
+},
+{
+"term": "openai",
+"path": "web/src/pages/Settings/__tests__/Settings.defaultModels.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Settings/__tests__/Settings.defaultModels.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/ptc_agent/agent/middleware/compaction/test_summary_trim.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/compaction/test_summary_trim.py"
+},
+{
+"term": "openai",
+"path": "web/src/pages/ChatAgent/components/messageList/__tests__/NotificationDivider.modelFallback.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/ChatAgent/components/messageList/__tests__/NotificationDivider.modelFallback.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/fixtures/direct_route_models.json",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/fixtures/direct_route_models.json"
+},
+{
+"term": "openai",
+"path": "tests/unit/ptc_agent/agent/middleware/provenance/test_provenance_body_hash_stability.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/provenance/test_provenance_body_hash_stability.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/llms/test_api_call_streaming.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_api_call_streaming.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/tools/test_fetch_client_isolation.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/tools/test_fetch_client_isolation.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_llm_constructor_boundary.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/test_llm_constructor_boundary.py"
+},
+{
+"term": "anthropic",
+"path": "web/e2e/effort-menu.focus.spec.js",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/e2e/effort-menu.focus.spec.js"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_anthropic_base_url.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_anthropic_base_url.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/services/runs/test_sse_producer_anthropic_tool_chunks.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/runs/test_sse_producer_anthropic_tool_chunks.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_api_keys_db.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/integration/test_api_keys_db.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_cache_markers.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_cache_markers.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_max_image_side.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_max_image_side.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_prompt_cache_key.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_prompt_cache_key.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/lib/__tests__/modelPayer.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/lib/__tests__/modelPayer.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/lib/__tests__/modelGroups.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/lib/__tests__/modelGroups.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_reasoning_lineage.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_reasoning_lineage.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/lib/__tests__/setupReturn.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/lib/__tests__/setupReturn.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_openrouter_dispatch.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_openrouter_dispatch.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/lib/__tests__/nameBesideMark.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/lib/__tests__/nameBesideMark.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_model_config_flatten.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_model_config_flatten.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/app/test_models_endpoint.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/app/test_models_endpoint.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/lib/__tests__/providerCatalog.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/lib/__tests__/providerCatalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_claude_oauth_cache_ttl.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_claude_oauth_cache_ttl.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_claude_code_hosted_db.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/integration/test_claude_code_hosted_db.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/_subagent_baseline.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/_subagent_baseline.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/claude_code/harness.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/claude_code/harness.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_model_pricing_inheritance.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_model_pricing_inheritance.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/hooks/__tests__/usePlatformModels.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/hooks/__tests__/usePlatformModels.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/services/llm/test_payers.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_payers.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/handlers/test_summary_handoff.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/test_summary_handoff.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/claude_code/fake_api.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/claude_code/fake_api.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_provider_compaction.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_provider_compaction.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_glm_dispatch.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_glm_dispatch.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_custom_model_reasoning_effort.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_custom_model_reasoning_effort.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/sandbox/test_claude_code_sandbox.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/integration/sandbox/test_claude_code_sandbox.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/api/__tests__/bots.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/api/__tests__/bots.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/claude_code/test_launcher.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/claude_code/test_launcher.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/services/llm/test_provider_models.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_provider_models.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_llm_call_metadata.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_llm_call_metadata.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/middleware/test_reasoning_compat.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/middleware/test_reasoning_compat.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_operator_channel.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_operator_channel.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/components/model/__tests__/ModelSelector.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/model/__tests__/ModelSelector.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_token_counter.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_token_counter.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_tool_surface.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_tool_surface.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/pages/Setup/steps/__tests__/DefaultsStep.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Setup/steps/__tests__/DefaultsStep.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/prefix_stability.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/prefix_stability.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_rebuild.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_rebuild.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/test_system_prompt_cache_breakpoint.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_system_prompt_cache_breakpoint.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_config_api.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/integration/test_config_api.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/components/ui/__tests__/chatInputModelPicker.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/ui/__tests__/chatInputModelPicker.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "web/src/components/modelAccess/__tests__/listedLevels.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/modelAccess/__tests__/listedLevels.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_input_modalities.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_input_modalities.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/services/llm/test_claude_code_routing.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_claude_code_routing.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_request_lock.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_request_lock.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_market_watch.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_market_watch.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_model_switch.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_model_switch.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/compaction/test_provider_compaction_path.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/compaction/test_provider_compaction_path.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/pages/Setup/steps/__tests__/suggestBackgroundModel.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Setup/steps/__tests__/suggestBackgroundModel.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/claude_code/test_tools_bridge.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/claude_code/test_tools_bridge.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/compaction/test_self_summary_path.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/compaction/test_self_summary_path.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_thinking_check.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_thinking_check.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/test_runtime_context.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_runtime_context.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_drop_visibility.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_drop_visibility.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/pages/ChatAgent/session/stream/__tests__/streamFailure.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/ChatAgent/session/stream/__tests__/streamFailure.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/components/ui/__tests__/chat-input.claudeCodeComputer.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/ui/__tests__/chat-input.claudeCodeComputer.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/services/llm/test_egress.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_egress.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/handlers/chat/test_custom_provider_sdk_inheritance.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/chat/test_custom_provider_sdk_inheritance.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_pricing_utils.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_pricing_utils.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/middleware/test_multimodal_strip.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/middleware/test_multimodal_strip.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/app/test_preferences_validation.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/app/test_preferences_validation.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/compaction/test_utils.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/compaction/test_utils.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/middleware/test_image_fit.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/middleware/test_image_fit.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/pages/Settings/panels/__tests__/ModelAccessSection.claudeCodeCloud.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Settings/panels/__tests__/ModelAccessSection.claudeCodeCloud.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/test_baseline_context.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_baseline_context.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_mid_turn_rebuild.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_mid_turn_rebuild.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/handlers/test_streaming_handler.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/test_streaming_handler.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/app/test_claude_code_status.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/app/test_claude_code_status.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_tier1_offload.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_tier1_offload.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/components/ui/__tests__/error-banner.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/ui/__tests__/error-banner.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/services/test_plugin_marketplace.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/test_plugin_marketplace.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/compaction/test_between_turns.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/compaction/test_between_turns.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/claude_code/test_runtime_cli.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/claude_code/test_runtime_cli.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/handlers/test_trigger_compaction.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/test_trigger_compaction.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/pages/ChatAgent/hooks/__tests__/useChatMessages.claudeCodeRefusal.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/ChatAgent/hooks/__tests__/useChatMessages.claudeCodeRefusal.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/pages/ChatAgent/components/messageList/__tests__/SubagentRun.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/ChatAgent/components/messageList/__tests__/SubagentRun.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_max_pdf_pages.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_max_pdf_pages.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_patches.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_patches.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/lib/__tests__/claudeCode.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/lib/__tests__/claudeCode.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_session_affinity.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_session_affinity.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/lib/__tests__/customModels.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/lib/__tests__/customModels.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_fable_block_binding.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_fable_block_binding.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_claude_code_catalog.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_claude_code_catalog.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_codex_client_headers.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_codex_client_headers.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/direct_routes.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/direct_routes.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_error_classification.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_error_classification.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/test_provider_cache_pin.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_provider_cache_pin.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/app/test_key_test.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/app/test_key_test.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/test_prompt_cache_breakpoint.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_prompt_cache_breakpoint.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/services/test_direct_tool_schema.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/test_direct_tool_schema.py"
+},
+{
+"term": "anthropic",
+"path": "src/gateway/wechat/test_channel.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/src/gateway/wechat/test_channel.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_tools.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_tools.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_images.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_images.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/components/modelAccess/__tests__/claudePaste.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/modelAccess/__tests__/claudePaste.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/handlers/test_streaming_handler_parse.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/test_streaming_handler_parse.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/test_platform_contract.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_platform_contract.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/components/modelAccess/__tests__/endpointTrust.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/modelAccess/__tests__/endpointTrust.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_resilience.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_resilience.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_provider_isolation.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_provider_isolation.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_system_provider_and_tiers.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_system_provider_and_tiers.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/app/test_api_keys.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/app/test_api_keys.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/pages/Setup/steps/__tests__/MethodStep.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Setup/steps/__tests__/MethodStep.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_threshold_pricing.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_threshold_pricing.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/hooks/__tests__/useFilteredModels.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/hooks/__tests__/useFilteredModels.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/components/ui/__tests__/chat-input.claudeCodeRows.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/ui/__tests__/chat-input.claudeCodeRows.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "web/src/lib/__tests__/modelTuning.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/lib/__tests__/modelTuning.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_audit.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_audit.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_idle_compaction.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_idle_compaction.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/test_mcp_registry_env.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/core/test_mcp_registry_env.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/pages/Plugins/components/subagents/__tests__/subagentText.basePin.test.ts",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Plugins/components/subagents/__tests__/subagentText.basePin.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/services/claude_code/test_hosted.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/claude_code/test_hosted.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_baseline.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_baseline.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/claude_code/test_bash32.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/integration/claude_code/test_bash32.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/utils/tracking/test_platform_usd_agreement.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/utils/tracking/test_platform_usd_agreement.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/services/llm/test_gateway_catalog.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_gateway_catalog.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/services/runs/test_claude_code_signed_out_frame.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/runs/test_claude_code_signed_out_frame.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_turn_start_rebuild.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_turn_start_rebuild.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/components/ui/__tests__/chat-input.chiefOfStaff.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/ui/__tests__/chat-input.chiefOfStaff.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/test_model_resilience.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_model_resilience.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/compaction/test_measure.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/compaction/test_measure.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_claude_code_cli_install.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/integration/test_claude_code_cli_install.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_reasoning_efforts_manifest.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_reasoning_efforts_manifest.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/test_compaction_profile_derivation.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_compaction_profile_derivation.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_compaction.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_compaction.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/claude_code/test_ssh_launcher.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/claude_code/test_ssh_launcher.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/components/model/__tests__/PerModelMatrix.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/model/__tests__/PerModelMatrix.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/claude_code/test_machine_token.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/claude_code/test_machine_token.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/components/modelAccess/__tests__/useModelPicker.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/components/modelAccess/__tests__/useModelPicker.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/handlers/chat/test_byok_candidate_walk.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/handlers/chat/test_byok_candidate_walk.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/compaction/test_attachment_fit.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/compaction/test_attachment_fit.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/middleware/test_compaction_request_shape.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_compaction_request_shape.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/middleware/test_multimodal_read.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/middleware/test_multimodal_read.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/pages/Setup/steps/__tests__/connectReturn.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Setup/steps/__tests__/connectReturn.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ptc_agent/agent/claude_code/test_sandbox_launcher.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/claude_code/test_sandbox_launcher.py"
+},
+{
+"term": "anthropic",
+"path": "web/src/pages/Settings/__tests__/Settings.defaultModels.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Settings/__tests__/Settings.defaultModels.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "web/src/pages/Settings/panels/modelAccess/__tests__/ClaudeCodeSheet.test.tsx",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/web/src/pages/Settings/panels/modelAccess/__tests__/ClaudeCodeSheet.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/fixtures/direct_route_models.json",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/fixtures/direct_route_models.json"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llms/golden/thread_render.json",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/golden/thread_render.json"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_llm_constructor_boundary.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/test_llm_constructor_boundary.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/services/test_plugin_conformance.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/test_plugin_conformance.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/test_main_state_db.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/integration/test_main_state_db.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/llms/test_codex_extension.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_codex_extension.py"
+},
+{
+"term": "langchain",
+"path": "tests/conftest.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/conftest.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/tools/wakeups/test_schema_snapshot.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/tools/wakeups/test_schema_snapshot.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/llms/test_input_transformations.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_input_transformations.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/llms/test_request_lock.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_request_lock.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/ptc_agent/agent/claude_code/test_agent.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/claude_code/test_agent.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/middleware/compaction/test_summary_stamp.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/compaction/test_summary_stamp.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/middleware/test_subagent_tracer_isolation.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_subagent_tracer_isolation.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/server/services/history/reader_graphs.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/history/reader_graphs.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_rebuild.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_rebuild.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/middleware/test_subagent_run_isolation.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_subagent_run_isolation.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/ptc_agent/agent/middleware/test_tool_surface.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_tool_surface.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_market_watch.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_market_watch.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_model_switch.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_model_switch.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/llms/test_prompt_cache_key.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_prompt_cache_key.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/llms/test_api_call_fallback.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_api_call_fallback.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/middleware/compaction/test_self_summary_path.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/compaction/test_self_summary_path.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/llms/test_reasoning_payload.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_reasoning_payload.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/server/services/history/test_wakeup_history.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/history/test_wakeup_history.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/ptc_agent/agent/middleware/test_prefix_thinking_check.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_prefix_thinking_check.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/ptc_agent/agent/middleware/compaction/test_summary_stream.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/compaction/test_summary_stream.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/server/services/history/test_market_target_history.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/history/test_market_target_history.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/llms/test_provider_compaction.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_provider_compaction.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/ptc_agent/agent/middleware/test_wakeup_quiet_guard.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_wakeup_quiet_guard.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/llms/test_pricing_utils.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/llms/test_pricing_utils.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/ptc_agent/agent/claude_code/test_existing_checkpoints.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/claude_code/test_existing_checkpoints.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/server/services/history/test_replay_steer_order.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/history/test_replay_steer_order.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/test_crossed_threads_db.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/integration/test_crossed_threads_db.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/server/services/llm/test_egress.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_egress.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/server/services/history/test_committed.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/history/test_committed.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/test_fmp_public_api_contract.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/integration/test_fmp_public_api_contract.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/ptc_agent/agent/test_transcript_render.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/test_transcript_render.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/ptc_agent/agent/middleware/test_mid_turn_rebuild.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/agent/middleware/test_mid_turn_rebuild.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/ptc_agent/middleware/test_image_fit.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/middleware/test_image_fit.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/test_steer_outbox_db.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/integration/test_steer_outbox_db.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/middleware/test_baseline_context.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_baseline_context.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/middleware/compaction/test_window.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/compaction/test_window.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/server/services/runs/test_finalize_outcome.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/runs/test_finalize_outcome.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/server/services/llm/test_thread_model.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/llm/test_thread_model.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/server/services/history/test_reader.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/history/test_reader.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/middleware/workflow/test_driver.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/workflow/test_driver.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/server/services/history/test_replay_provenance.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/server/services/history/test_replay_provenance.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/ptc_agent/middleware/test_multimodal_strip.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/ptc_agent/middleware/test_multimodal_strip.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/middleware/test_orchestrator_steering.py",
+"url": "https://raw.githubusercontent.com/roost-infra/dsalpha/1e0f0307bb23a19c09d052b79946adc9d997d0f1/tests/unit/middleware/test_orchestrator_steering.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:03:33Z"
+}

@@ -1,0 +1,1234 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AJD-Consultant%2FCaliburn+filename%3Aapi-tests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 206,
+"n_paths": 206,
+"test_paths": [
+"apps/backend/tests/unit/modules/agent/offline_openai.py",
+"apps/backend/tests/unit/modules/agent/test_openai_checkpoint_serializer.py",
+"apps/backend/tests/unit/modules/agent/test_openai_agent.py",
+"apps/backend/tests/unit/modules/agent/test_openai_model_step.py",
+"scripts/docker-compose.test.mjs",
+"apps/backend/tests/integration/agent/conftest.py",
+"apps/backend/tests/unit/modules/agent/conftest.py",
+"apps/backend/tests/unit/modules/agent/execution.py",
+"apps/backend/tests/unit/modules/agent/terminal_stream.py",
+"apps/backend/tests/unit/bundles/consultant/test_bundle.py",
+"apps/backend/tests/unit/modules/agent/test_diagnostics.py",
+"apps/backend/tests/integration/agent/checkpoint_process.py",
+"apps/backend/tests/unit/bundles/memory/test_memory_tools.py",
+"apps/backend/tests/unit/modules/agent/test_static_plugins.py",
+"apps/backend/tests/integration/agent/http_support.py",
+"apps/backend/tests/unit/test_consultant_composition.py",
+"apps/backend/tests/unit/modules/agent/test_streaming_loop.py",
+"apps/backend/tests/unit/modules/agent/test_working_request.py",
+"apps/backend/tests/unit/modules/agent/test_preparation.py",
+"apps/backend/tests/unit/test_import_boundaries.py",
+"apps/backend/tests/unit/bundles/human_questions/test_bundle.py",
+"apps/backend/tests/integration/agent/test_checkpoint_stream.py",
+"apps/backend/tests/unit/modules/agent/bundle_fixtures/window.py",
+"apps/backend/tests/unit/bundles/memory/test_role_composition.py",
+"apps/backend/tests/unit/modules/agent/test_legacy_tool_final.py",
+"apps/backend/tests/unit/bundles/context/test_plugin_selection.py",
+"apps/backend/tests/unit/modules/agent/test_bundle_cooperation.py",
+"apps/backend/tests/unit/bundles/context/test_window_providers.py",
+"apps/backend/tests/unit/modules/agent/test_interrupt_evidence.py",
+"apps/backend/tests/integration/agent/test_interrupt_checkpoint.py",
+"apps/backend/tests/integration/agent/memory_completion_support.py",
+"apps/backend/tests/unit/modules/agent/test_plugin_combinations.py",
+"apps/backend/tests/unit/bundles/memory/test_bundle_composition.py",
+"apps/backend/tests/integration/agent/interview_context_fixture.py",
+"apps/backend/tests/unit/bundles/context/test_request_compaction.py",
+"apps/backend/tests/unit/modules/agent/test_request_input_policy.py",
+"apps/backend/tests/unit/bundles/context/test_window_composition.py",
+"apps/backend/tests/unit/bundles/job_reference/test_tool_schemas.py",
+"apps/backend/tests/unit/bundles/interview/test_context_bundle.py",
+"apps/backend/tests/integration/agent/test_agent_http.py",
+"apps/backend/tests/unit/bundles/job_description/test_read_schema.py",
+"apps/backend/tests/unit/bundles/job_description/test_composition.py",
+"apps/backend/tests/unit/bundles/job_description/test_write_schema.py",
+"apps/backend/tests/unit/bundles/human_questions/test_model_schema.py",
+"apps/backend/tests/unit/modules/agent/test_previous_completed_turn.py",
+"apps/backend/tests/unit/bundles/plan/test_selection.py",
+"apps/backend/tests/unit/modules/agent/test_provider_error_boundaries.py",
+"apps/backend/tests/unit/modules/agent/test_state_declarations.py",
+"apps/backend/tests/unit/bundles/job_description/test_jd_review_regressions.py",
+"apps/backend/tests/integration/agent/test_tool_gate_checkpoint.py",
+"apps/backend/tests/unit/bundles/memory/test_coordinator_factory.py",
+"apps/backend/tests/unit/modules/agent/test_stream_terminal.py",
+"apps/backend/tests/unit/modules/agent/test_human_questions.py",
+"apps/backend/tests/unit/test_agent_http.py",
+"apps/backend/tests/integration/agent/plan_plugin_support.py",
+"apps/backend/tests/integration/agent/jd_bundle_support.py",
+"apps/backend/tests/integration/agent/test_lifecycle_checkpoint.py",
+"apps/backend/tests/unit/modules/agent/test_context_capabilities.py",
+"apps/backend/tests/unit/modules/agent/test_turn_resume.py",
+"apps/backend/tests/unit/modules/agent/test_completed_turn_id.py",
+"apps/backend/tests/unit/modules/agent/bundle_fixtures/memory_materials.py",
+"apps/backend/tests/integration/agent/test_terminal_checkpoint.py",
+"apps/backend/tests/integration/agent/test_plan_plugin_host.py",
+"apps/backend/tests/integration/agent/test_agent_http_steps.py",
+"apps/backend/tests/integration/agent/test_context_configuration.py",
+"apps/backend/tests/unit/modules/agent/test_plugin_preparation.py",
+"apps/backend/tests/unit/modules/agent/test_turn_flow.py",
+"apps/backend/tests/unit/modules/agent/test_compaction_usage.py",
+"apps/backend/tests/integration/agent/task_process.py",
+"apps/backend/tests/unit/modules/agent/test_agent_limits.py",
+"apps/backend/tests/unit/modules/agent/bundle_fixtures/summary_graph.py",
+"apps/backend/tests/integration/agent/interrupt_process.py",
+"apps/backend/tests/unit/modules/agent/test_request_graph.py",
+"apps/backend/tests/integration/agent/test_interview_read_http.py",
+"apps/backend/tests/integration/agent/test_agent_sample.py",
+"apps/backend/tests/integration/agent/interview_context_support.py",
+"apps/backend/tests/unit/modules/agent/test_tool_state.py",
+"apps/backend/tests/integration/agent/test_checkpoint_failures.py",
+"apps/backend/tests/integration/agent/test_compaction.py",
+"apps/backend/tests/unit/bundles/interview/test_read_tool.py",
+"apps/backend/tests/unit/modules/agent/test_bundle_lifecycle.py",
+"apps/backend/tests/unit/modules/agent/bundle_fixtures/snapshots.py",
+"apps/backend/tests/integration/agent/test_interview_dialogue.py",
+"apps/backend/tests/integration/agent/plugin_fixture.py",
+"apps/backend/tests/integration/agent/test_consultant_bundle.py",
+"apps/backend/tests/integration/agent/test_memory_window.py",
+"apps/backend/tests/unit/modules/agent/test_workspace_ownership.py",
+"apps/backend/tests/unit/bundles/interview/test_window.py",
+"apps/backend/tests/integration/agent/test_tool_command_checkpoint.py",
+"apps/backend/tests/integration/agent/test_reference_plugin_host.py",
+"apps/backend/tests/integration/agent/test_checkpoint_history.py",
+"apps/backend/tests/integration/agent/test_memory_tool_journey.py",
+"apps/backend/tests/unit/modules/agent/test_completion_callback.py",
+"apps/backend/tests/integration/agent/test_agent_http_capacity.py",
+"apps/backend/tests/unit/modules/agent/test_agent_lifecycle.py",
+"apps/backend/tests/integration/agent/test_agent_http_interrupts.py",
+"apps/backend/tests/integration/agent/test_removed_plugin_pending_turn.py",
+"apps/backend/tests/integration/agent/test_host_capacity_order.py",
+"apps/backend/tests/unit/modules/agent/test_tool_wrappers.py",
+"apps/backend/tests/integration/agent/test_context_combinations.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AJD-Consultant%2FCaliburn+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AJD-Consultant%2FCaliburn+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3AJD-Consultant%2FCaliburn+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AJD-Consultant%2FCaliburn+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 81,
+"n_paths": 81,
+"test_paths": [
+"apps/backend/tests/integration/agent/conftest.py",
+"apps/backend/tests/unit/modules/agent/conftest.py",
+"apps/backend/tests/integration/agent/tool_fixture.py",
+"apps/backend/tests/integration/agent/command_fixture.py",
+"apps/backend/tests/integration/agent/plan_plugin_fixture.py",
+"apps/backend/tests/integration/agent/human_question_fixture.py",
+"apps/backend/tests/unit/modules/agent/bundle_fixtures/tools.py",
+"apps/backend/tests/unit/bundles/job_reference/test_tool_schemas.py",
+"apps/backend/tests/integration/agent/task_process.py",
+"apps/backend/tests/unit/modules/agent/bundle_fixtures/capability.py",
+"apps/backend/tests/unit/bundles/plan/test_bundle.py",
+"apps/backend/tests/unit/modules/agent/test_diagnostics.py",
+"apps/backend/tests/integration/agent/test_tool_gate_checkpoint.py",
+"apps/backend/tests/unit/modules/agent/test_tool_state.py",
+"apps/backend/tests/unit/bundles/plan/test_read.py",
+"apps/backend/tests/unit/bundles/job_description/test_jd_review_regressions.py",
+"apps/backend/tests/unit/modules/agent/bundle_fixtures/cooperation.py",
+"apps/backend/tests/unit/modules/agent/bundle_fixtures/memory_materials.py",
+"apps/backend/tests/integration/agent/test_agent_http_steps.py",
+"apps/backend/tests/unit/modules/agent/test_static_plugins.py",
+"apps/backend/tests/unit/modules/agent/test_tool_wrappers.py",
+"apps/backend/tests/unit/bundles/job_reference/support.py",
+"apps/backend/tests/integration/agent/checkpoint_process.py",
+"apps/backend/tests/unit/bundles/memory/test_memory_tools.py",
+"apps/backend/tests/unit/modules/agent/offline_openai.py",
+"apps/backend/tests/integration/agent/test_native_cancellation_boundary.py",
+"apps/backend/tests/unit/bundles/interview/test_read_tool.py",
+"apps/backend/tests/unit/modules/agent/bundle_fixtures/snapshots.py",
+"apps/backend/tests/integration/agent/jd_bundle_support.py",
+"apps/backend/tests/unit/modules/agent/test_openai_agent.py",
+"apps/backend/tests/integration/agent/plugin_fixture.py",
+"apps/backend/tests/integration/agent/test_cancel_native_probe.py",
+"apps/backend/tests/integration/agent/interview_context_fixture.py",
+"apps/backend/tests/integration/agent/test_checkpoint_history.py",
+"apps/backend/tests/unit/modules/agent/test_previous_completed_turn.py",
+"apps/backend/tests/unit/modules/agent/test_legacy_tool_final.py",
+"apps/backend/tests/unit/modules/agent/test_agent_limits.py",
+"apps/backend/tests/integration/agent/test_lifecycle_checkpoint.py",
+"apps/backend/tests/integration/agent/test_cancel_core.py",
+"apps/backend/tests/integration/agent/test_jd_write_tools.py",
+"apps/backend/tests/unit/bundles/memory/test_tool_feedback.py",
+"apps/backend/tests/integration/agent/test_compaction.py",
+"apps/backend/tests/unit/modules/agent/test_streaming_loop.py",
+"apps/backend/tests/unit/modules/agent/test_turn_resume.py",
+"apps/backend/tests/unit/modules/agent/test_request_input_policy.py",
+"apps/backend/tests/integration/agent/answered_interrupt_process.py",
+"apps/backend/tests/integration/agent/test_cancel_core_recovery.py",
+"apps/backend/tests/unit/modules/agent/test_openai_model_step.py",
+"apps/backend/tests/integration/agent/test_resume_version_metadata.py",
+"apps/backend/tests/integration/agent/test_plugin_checkpoint.py",
+"apps/backend/tests/unit/bundles/memory/test_coordinator_factory.py",
+"apps/backend/tests/unit/modules/agent/test_human_questions.py",
+"apps/backend/tests/integration/agent/test_turn_initialization_checkpoint.py",
+"apps/backend/tests/unit/bundles/job_description/test_write_tools.py",
+"apps/backend/tests/integration/agent/test_cancellation_service_races.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AJD-Consultant%2FCaliburn+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AJD-Consultant%2FCaliburn+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AJD-Consultant%2FCaliburn+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AJD-Consultant%2FCaliburn+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/offline_openai.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/offline_openai.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_openai_checkpoint_serializer.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_openai_checkpoint_serializer.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_openai_agent.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_openai_agent.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_openai_model_step.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_openai_model_step.py"
+},
+{
+"term": "openai",
+"path": "scripts/docker-compose.test.mjs",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/scripts/docker-compose.test.mjs"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/conftest.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/conftest.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/conftest.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/conftest.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/execution.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/execution.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/terminal_stream.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/terminal_stream.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/consultant/test_bundle.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/consultant/test_bundle.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_diagnostics.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_diagnostics.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/checkpoint_process.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/checkpoint_process.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/memory/test_memory_tools.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/memory/test_memory_tools.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_static_plugins.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_static_plugins.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/http_support.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/http_support.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/test_consultant_composition.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/test_consultant_composition.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_streaming_loop.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_streaming_loop.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_working_request.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_working_request.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_preparation.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_preparation.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/test_import_boundaries.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/test_import_boundaries.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/human_questions/test_bundle.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/human_questions/test_bundle.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_checkpoint_stream.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_checkpoint_stream.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/bundle_fixtures/window.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/bundle_fixtures/window.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/memory/test_role_composition.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/memory/test_role_composition.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_legacy_tool_final.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_legacy_tool_final.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/context/test_plugin_selection.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/context/test_plugin_selection.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_bundle_cooperation.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_bundle_cooperation.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/context/test_window_providers.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/context/test_window_providers.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_interrupt_evidence.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_interrupt_evidence.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_interrupt_checkpoint.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_interrupt_checkpoint.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/memory_completion_support.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/memory_completion_support.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_plugin_combinations.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_plugin_combinations.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/memory/test_bundle_composition.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/memory/test_bundle_composition.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/interview_context_fixture.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/interview_context_fixture.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/context/test_request_compaction.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/context/test_request_compaction.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_request_input_policy.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_request_input_policy.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/context/test_window_composition.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/context/test_window_composition.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/job_reference/test_tool_schemas.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/job_reference/test_tool_schemas.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/interview/test_context_bundle.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/interview/test_context_bundle.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_agent_http.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_agent_http.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/job_description/test_read_schema.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/job_description/test_read_schema.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/job_description/test_composition.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/job_description/test_composition.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/job_description/test_write_schema.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/job_description/test_write_schema.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/human_questions/test_model_schema.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/human_questions/test_model_schema.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_previous_completed_turn.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_previous_completed_turn.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/plan/test_selection.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/plan/test_selection.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_provider_error_boundaries.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_provider_error_boundaries.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_state_declarations.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_state_declarations.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/job_description/test_jd_review_regressions.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/job_description/test_jd_review_regressions.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_tool_gate_checkpoint.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_tool_gate_checkpoint.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/memory/test_coordinator_factory.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/memory/test_coordinator_factory.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_stream_terminal.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_stream_terminal.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_human_questions.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_human_questions.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/test_agent_http.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/test_agent_http.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/plan_plugin_support.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/plan_plugin_support.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/jd_bundle_support.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/jd_bundle_support.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_lifecycle_checkpoint.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_lifecycle_checkpoint.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_context_capabilities.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_context_capabilities.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_turn_resume.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_turn_resume.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_completed_turn_id.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_completed_turn_id.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/bundle_fixtures/memory_materials.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/bundle_fixtures/memory_materials.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_terminal_checkpoint.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_terminal_checkpoint.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_plan_plugin_host.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_plan_plugin_host.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_agent_http_steps.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_agent_http_steps.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_context_configuration.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_context_configuration.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_plugin_preparation.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_plugin_preparation.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_turn_flow.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_turn_flow.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_compaction_usage.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_compaction_usage.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/task_process.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/task_process.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_agent_limits.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_agent_limits.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/bundle_fixtures/summary_graph.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/bundle_fixtures/summary_graph.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/interrupt_process.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/interrupt_process.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_request_graph.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_request_graph.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_interview_read_http.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_interview_read_http.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_agent_sample.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_agent_sample.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/interview_context_support.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/interview_context_support.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_tool_state.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_tool_state.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_checkpoint_failures.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_checkpoint_failures.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_compaction.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_compaction.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/interview/test_read_tool.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/interview/test_read_tool.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_bundle_lifecycle.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_bundle_lifecycle.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/bundle_fixtures/snapshots.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/bundle_fixtures/snapshots.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_interview_dialogue.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_interview_dialogue.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/plugin_fixture.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/plugin_fixture.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_consultant_bundle.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_consultant_bundle.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_memory_window.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_memory_window.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_workspace_ownership.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_workspace_ownership.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/interview/test_window.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/interview/test_window.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_tool_command_checkpoint.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_tool_command_checkpoint.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_reference_plugin_host.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_reference_plugin_host.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_checkpoint_history.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_checkpoint_history.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_memory_tool_journey.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_memory_tool_journey.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_completion_callback.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_completion_callback.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_agent_http_capacity.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_agent_http_capacity.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_agent_lifecycle.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_agent_lifecycle.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_agent_http_interrupts.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_agent_http_interrupts.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_removed_plugin_pending_turn.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_removed_plugin_pending_turn.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_host_capacity_order.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_host_capacity_order.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_tool_wrappers.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_tool_wrappers.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_context_combinations.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_context_combinations.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_resume_version.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_resume_version.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_human_questions_configuration.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_human_questions_configuration.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_cancel_core.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_cancel_core.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_invocation_metadata.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_invocation_metadata.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_agent_subscription_race.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_agent_subscription_race.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_plugin_phase_order.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_plugin_phase_order.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_plan_context_recovery.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_plan_context_recovery.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_bundle_bootstrap.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_bundle_bootstrap.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_memory_host.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_memory_host.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_memory_flow.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_memory_flow.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_agent_http_streaming.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_agent_http_streaming.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_compaction_usage.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_compaction_usage.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_previous_completed_turn.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_previous_completed_turn.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_interview_context.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_interview_context.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_interview_cancellation.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_interview_cancellation.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/modules/agent/test_plugin_services.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_plugin_services.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/answered_interrupt_process.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/answered_interrupt_process.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_cancel_core_recovery.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_cancel_core_recovery.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_jd_bundle_journey.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_jd_bundle_journey.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_resume_version_metadata.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_resume_version_metadata.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_plugin_checkpoint.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_plugin_checkpoint.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_interview_context_recovery.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_interview_context_recovery.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_jd_turn_history.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_jd_turn_history.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_agent_http_admission.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_agent_http_admission.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_memory_reference_scope.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_memory_reference_scope.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_disabled_bundle_cancellation.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_disabled_bundle_cancellation.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_jd_plugin_composition.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_jd_plugin_composition.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_plan_context_cancellation.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_plan_context_cancellation.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_human_answers_http.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_human_answers_http.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/test_jd_completed_turn_restore_http.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/test_jd_completed_turn_restore_http.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_turn_initialization_checkpoint.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_turn_initialization_checkpoint.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_consultant_prompt_comparison.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_consultant_prompt_comparison.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/unit/bundles/job_description/test_write_tools.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/job_description/test_write_tools.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_agent_http_cancellation.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_agent_http_cancellation.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_interview_context_refs.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_interview_context_refs.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_jd_citation_journey.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_jd_citation_journey.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_human_answer_recovery.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_human_answer_recovery.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_memory_completed_dialogue.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_memory_completed_dialogue.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_cancellation_service_races.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_cancellation_service_races.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_host_reconstruction_journey_support.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_host_reconstruction_journey_support.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_workspace_deletion_failures.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_workspace_deletion_failures.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_host_interview_navigation.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_host_interview_navigation.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_memory_revision_journey.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_memory_revision_journey.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_generic_interrupt_resume.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_generic_interrupt_resume.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_interview_context_cooperation.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_interview_context_cooperation.py"
+},
+{
+"term": "openai",
+"path": "apps/backend/tests/integration/agent/test_workspace_checkpoint_deletion.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_workspace_checkpoint_deletion.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/conftest.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/conftest.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/conftest.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/conftest.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/tool_fixture.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/tool_fixture.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/command_fixture.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/command_fixture.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/plan_plugin_fixture.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/plan_plugin_fixture.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/human_question_fixture.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/human_question_fixture.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/bundle_fixtures/tools.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/bundle_fixtures/tools.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/bundles/job_reference/test_tool_schemas.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/job_reference/test_tool_schemas.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/task_process.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/task_process.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/bundle_fixtures/capability.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/bundle_fixtures/capability.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/bundles/plan/test_bundle.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/plan/test_bundle.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/test_diagnostics.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_diagnostics.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_tool_gate_checkpoint.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_tool_gate_checkpoint.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/test_tool_state.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_tool_state.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/bundles/plan/test_read.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/plan/test_read.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/bundles/job_description/test_jd_review_regressions.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/job_description/test_jd_review_regressions.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/bundle_fixtures/cooperation.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/bundle_fixtures/cooperation.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/bundle_fixtures/memory_materials.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/bundle_fixtures/memory_materials.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_agent_http_steps.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_agent_http_steps.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/test_static_plugins.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_static_plugins.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/test_tool_wrappers.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_tool_wrappers.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/bundles/job_reference/support.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/job_reference/support.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/checkpoint_process.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/checkpoint_process.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/bundles/memory/test_memory_tools.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/memory/test_memory_tools.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/offline_openai.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/offline_openai.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_native_cancellation_boundary.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_native_cancellation_boundary.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/bundles/interview/test_read_tool.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/interview/test_read_tool.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/bundle_fixtures/snapshots.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/bundle_fixtures/snapshots.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/jd_bundle_support.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/jd_bundle_support.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/test_openai_agent.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_openai_agent.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/plugin_fixture.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/plugin_fixture.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_cancel_native_probe.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_cancel_native_probe.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/interview_context_fixture.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/interview_context_fixture.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_checkpoint_history.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_checkpoint_history.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/test_previous_completed_turn.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_previous_completed_turn.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/test_legacy_tool_final.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_legacy_tool_final.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/test_agent_limits.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_agent_limits.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_lifecycle_checkpoint.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_lifecycle_checkpoint.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_cancel_core.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_cancel_core.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_jd_write_tools.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_jd_write_tools.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/bundles/memory/test_tool_feedback.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/memory/test_tool_feedback.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_compaction.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_compaction.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/test_streaming_loop.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_streaming_loop.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/test_turn_resume.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_turn_resume.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/test_request_input_policy.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_request_input_policy.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/answered_interrupt_process.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/answered_interrupt_process.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_cancel_core_recovery.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_cancel_core_recovery.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/test_openai_model_step.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_openai_model_step.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_resume_version_metadata.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_resume_version_metadata.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_plugin_checkpoint.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_plugin_checkpoint.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/bundles/memory/test_coordinator_factory.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/memory/test_coordinator_factory.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/modules/agent/test_human_questions.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/modules/agent/test_human_questions.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_turn_initialization_checkpoint.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_turn_initialization_checkpoint.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/unit/bundles/job_description/test_write_tools.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/unit/bundles/job_description/test_write_tools.py"
+},
+{
+"term": "langchain",
+"path": "apps/backend/tests/integration/agent/test_cancellation_service_races.py",
+"url": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/apps/backend/tests/integration/agent/test_cancellation_service_races.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T09:41:39Z"
+}

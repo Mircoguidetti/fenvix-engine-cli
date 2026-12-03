@@ -1,0 +1,908 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ARodnaPamet%2Finflect-compliance+filename%3Aintegration-stress.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 50,
+"n_paths": 50,
+"test_paths": [
+"tests/unit/security/detect-secrets.test.ts",
+"tests/unit/agentic/harness-contract.test.ts",
+"tests/flue/driver-conformance.test.ts",
+"tests/guards/dependency-risk-review.test.ts",
+"tests/guards/flue-provider-is-never-set-per-run.test.ts",
+"tests/unit/ai/embedding-tei-provider.test.ts",
+"tests/helpers/agent-harness-fake-scanner.ts",
+"tests/unit/agentic/harness-findings.test.ts",
+"tests/guardrails/sub-processor-coverage.test.ts",
+"tests/rendered/agent-harness-matrix-tab.test.tsx",
+"tests/unit/observability/metrics-emission.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARodnaPamet%2Finflect-compliance+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 374,
+"n_paths": 374,
+"test_paths": [
+"tests/e2e/anthropic-workspace.spec.ts",
+"tests/unit/ai/anthropic-workspace-headers.test.ts",
+"tests/unit/ai/posture-providers.test.ts",
+"tests/unit/flue-caps-bind-mid-dispatch.test.ts",
+"tests/guardrails/rag-eval-workflow-pinning.test.ts",
+"tests/unit/agentic/managed-agents-provision.test.ts",
+"tests/guardrails/provider-fail-closed-coverage.test.ts",
+"tests/unit/agentic/managed-agents-definition.test.ts",
+"tests/integration/managed-agents-engine-run.test.ts",
+"tests/flue/external-provider-sends-workspace-header.test.ts",
+"tests/integration/agent-profile-provision-two-tenant.test.ts",
+"tests/integration/agent-driver-managed-agents-setting.test.ts",
+"tests/helpers/tenant-skill-fixture.ts",
+"tests/guards/every-ai-surface-honours-tenant-residency.test.ts",
+"tests/unit/security/detect-secrets.test.ts",
+"tests/guards/hosted-managed-agents-activation.test.ts",
+"tests/unit/rag-eval-answer-stage.test.ts",
+"tests/unit/no-fallbacks.test.ts",
+"tests/flue/providers-are-built-from-terms.test.ts",
+"tests/unit/knowledge-search-mount.test.ts",
+"tests/guardrails/sub-processor-coverage.test.ts",
+"tests/unit/ai/assistant-loop-bounds.test.ts",
+"tests/integration/managed-agents-workspace-switch.test.ts",
+"tests/guards/integration-bootstrap-runtime-wiring.test.ts",
+"tests/unit/flue-binding-turn-caps.test.ts",
+"tests/unit/flue-driver-refuses-before-it-boots.test.ts",
+"tests/unit/ai/llm-provider-call-timeouts.test.ts",
+"tests/integration/tool-runner-subagents.test.ts",
+"evals/inspect/tests/test_harness.py",
+"tests/integration/tool-runner-compaction.test.ts",
+"tests/unit/ai/assistant-history.test.ts",
+"tests/integration/tool-runner-skills.test.ts",
+"tests/unit/agentic-evidence-per-agent.test.ts",
+"tests/unit/agentic/external-residency-gate.test.ts",
+"tests/unit/agentic/tool-runner-compaction.test.ts",
+"tests/integration/agent-review-attribution.test.ts",
+"tests/integration/ad-hoc-question-round-trip.test.ts",
+"tests/unit/ai/assistant-turn-provider.test.ts",
+"tests/guardrails/ci-checks-unreachable-before-merge.json",
+"tests/unit/ai/anthropic-risk-provider.test.ts",
+"tests/integration/anthropic-workspace-connection.test.ts",
+"eslint-rules/__tests__/anthropic-client-single-seam.test.ts",
+"eslint-rules/__tests__/anthropic-client-single-seam.config.test.ts",
+"evals/rag/tests/test_end_to_end.py",
+"tests/unit/ai-inference-log.test.ts",
+"tests/e2e/managed-agents-engine.spec.ts",
+"tests/unit/flue-model-selection.test.ts",
+"tests/unit/commit-identities.test.ts",
+"tests/unit/agentic/tool-runner-client.test.ts",
+"tests/guards/ai-residency-enforcement.test.ts",
+"tests/unit/ai/decision-log.test.ts",
+"tests/guardrails/garak-workflow-pinning.test.ts",
+"tests/unit/flue-run-with-no-tools-says-so.test.ts",
+"tests/unit/ai/assistant-external-ai-transfer.test.ts",
+"tests/unit/ai/assistant-residency-concurrency.test.ts",
+"tests/flue/runtime-start-forwards-workspace-id.test.ts",
+"tests/unit/flue-driver-plan.test.ts",
+"tests/unit/ai/assistant-thinking-blocks-carried.test.ts",
+"tests/helpers/managed-agents-faux.ts",
+"tests/unit/flue-wiring.test.ts",
+"tests/unit/agentic/connect-wizard.test.ts",
+"tests/unit/flue-kill-switch-stops-the-model-call.test.ts",
+"tests/flue/driver-conformance.test.ts",
+"tests/rendered/org-evaluations-card.test.tsx",
+"tests/guards/dependency-risk-review.test.ts",
+"tests/guards/eslint-local-rules-wired.test.ts",
+"tests/integration/dsar-erase-command.test.ts",
+"tests/unit/observability/metrics-emission.test.ts",
+"tests/unit/evaluation-nightlies.test.ts",
+"tests/unit/ai/vendor-doc-extraction.test.ts",
+"tests/unit/agentic/hosted-session-usage.test.ts",
+"tests/integration/managed-agents-reconnect.test.ts",
+"tests/unit/ai/local-gateway-one-rule.test.ts",
+"tests/integration/rag-eval-retrieval-probe.test.ts",
+"tests/integration/a2a-synchronous-answer.test.ts",
+"tests/rendered/agent-decisions-page.test.tsx",
+"tests/unit/agentic/skill-mount-gate.test.ts",
+"tests/unit/epic19-coherence.test.ts",
+"tests/guards/ssrf-egress-coverage.test.ts",
+"tests/e2e/agent-profile-test-run.spec.ts",
+"tests/unit/agent-driver-setting.test.ts",
+"tests/rendered/admin-hosted-agents-section.test.tsx",
+"tests/helpers/driver-conformance.ts",
+"tests/unit/rag-evaluation-record.test.ts",
+"tests/integration/tool-runner-business-data-transfer.test.ts",
+"tests/helpers/agent-harness-fake-scanner.ts",
+"tests/integration/managed-agents-cleanup.test.ts",
+"tests/unit/agent-driver-mode-rollout.test.ts",
+"tests/integration/managed-agents-resume-reconnect.test.ts",
+"tests/unit/inspect-evaluation-record.test.ts",
+"tests/integration/agentic-evidence-emission.test.ts",
+"tests/integration/tenant-purge-ai-decision-log.test.ts",
+"tests/unit/anthropic-workspace-provider.test.ts",
+"tests/rendered/anthropic-workspace-card.test.tsx",
+"tests/unit/agentic/managed-agents-client.test.ts",
+"tests/guardrails/agent-evals-workflow-pinning.test.ts",
+"tests/unit/flue-worker-role-obeys-residency.test.ts",
+"tests/unit/flue-per-turn-accounting.test.ts",
+"tests/integration/hosted-managed-agents-own-workspace.test.ts",
+"tests/integration/agent-profile-test-run.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARodnaPamet%2Finflect-compliance+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3ARodnaPamet%2Finflect-compliance+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3ARodnaPamet%2Finflect-compliance+anthropic&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3ARodnaPamet%2Finflect-compliance+anthropic&per_page=100&page=4"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 17,
+"n_paths": 17,
+"test_paths": [
+"tests/unit/agentic/harness-findings.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARodnaPamet%2Finflect-compliance+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARodnaPamet%2Finflect-compliance+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARodnaPamet%2Finflect-compliance+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARodnaPamet%2Finflect-compliance+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/unit/security/detect-secrets.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/security/detect-secrets.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/agentic/harness-contract.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/harness-contract.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/flue/driver-conformance.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/flue/driver-conformance.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/guards/dependency-risk-review.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/dependency-risk-review.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/guards/flue-provider-is-never-set-per-run.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/flue-provider-is-never-set-per-run.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/ai/embedding-tei-provider.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/embedding-tei-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/helpers/agent-harness-fake-scanner.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/helpers/agent-harness-fake-scanner.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/agentic/harness-findings.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/harness-findings.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/guardrails/sub-processor-coverage.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guardrails/sub-processor-coverage.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/rendered/agent-harness-matrix-tab.test.tsx",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/rendered/agent-harness-matrix-tab.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/observability/metrics-emission.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/observability/metrics-emission.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/e2e/anthropic-workspace.spec.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/e2e/anthropic-workspace.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/anthropic-workspace-headers.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/anthropic-workspace-headers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/posture-providers.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/posture-providers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/flue-caps-bind-mid-dispatch.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/flue-caps-bind-mid-dispatch.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guardrails/rag-eval-workflow-pinning.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guardrails/rag-eval-workflow-pinning.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic/managed-agents-provision.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/managed-agents-provision.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guardrails/provider-fail-closed-coverage.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guardrails/provider-fail-closed-coverage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic/managed-agents-definition.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/managed-agents-definition.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/managed-agents-engine-run.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/managed-agents-engine-run.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/flue/external-provider-sends-workspace-header.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/flue/external-provider-sends-workspace-header.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/agent-profile-provision-two-tenant.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/agent-profile-provision-two-tenant.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/agent-driver-managed-agents-setting.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/agent-driver-managed-agents-setting.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/helpers/tenant-skill-fixture.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/helpers/tenant-skill-fixture.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guards/every-ai-surface-honours-tenant-residency.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/every-ai-surface-honours-tenant-residency.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/security/detect-secrets.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/security/detect-secrets.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guards/hosted-managed-agents-activation.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/hosted-managed-agents-activation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/rag-eval-answer-stage.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/rag-eval-answer-stage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/no-fallbacks.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/no-fallbacks.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/flue/providers-are-built-from-terms.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/flue/providers-are-built-from-terms.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/knowledge-search-mount.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/knowledge-search-mount.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guardrails/sub-processor-coverage.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guardrails/sub-processor-coverage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/assistant-loop-bounds.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/assistant-loop-bounds.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/managed-agents-workspace-switch.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/managed-agents-workspace-switch.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guards/integration-bootstrap-runtime-wiring.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/integration-bootstrap-runtime-wiring.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/flue-binding-turn-caps.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/flue-binding-turn-caps.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/flue-driver-refuses-before-it-boots.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/flue-driver-refuses-before-it-boots.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/llm-provider-call-timeouts.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/llm-provider-call-timeouts.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/tool-runner-subagents.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/tool-runner-subagents.test.ts"
+},
+{
+"term": "anthropic",
+"path": "evals/inspect/tests/test_harness.py",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/evals/inspect/tests/test_harness.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/tool-runner-compaction.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/tool-runner-compaction.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/assistant-history.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/assistant-history.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/tool-runner-skills.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/tool-runner-skills.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic-evidence-per-agent.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic-evidence-per-agent.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic/external-residency-gate.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/external-residency-gate.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic/tool-runner-compaction.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/tool-runner-compaction.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/agent-review-attribution.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/agent-review-attribution.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/ad-hoc-question-round-trip.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/ad-hoc-question-round-trip.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/assistant-turn-provider.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/assistant-turn-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guardrails/ci-checks-unreachable-before-merge.json",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guardrails/ci-checks-unreachable-before-merge.json"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/anthropic-risk-provider.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/anthropic-risk-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/anthropic-workspace-connection.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/anthropic-workspace-connection.test.ts"
+},
+{
+"term": "anthropic",
+"path": "eslint-rules/__tests__/anthropic-client-single-seam.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/eslint-rules/__tests__/anthropic-client-single-seam.test.ts"
+},
+{
+"term": "anthropic",
+"path": "eslint-rules/__tests__/anthropic-client-single-seam.config.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/eslint-rules/__tests__/anthropic-client-single-seam.config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "evals/rag/tests/test_end_to_end.py",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/evals/rag/tests/test_end_to_end.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai-inference-log.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai-inference-log.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/e2e/managed-agents-engine.spec.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/e2e/managed-agents-engine.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/flue-model-selection.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/flue-model-selection.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/commit-identities.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/commit-identities.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic/tool-runner-client.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/tool-runner-client.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guards/ai-residency-enforcement.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/ai-residency-enforcement.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/decision-log.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/decision-log.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guardrails/garak-workflow-pinning.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guardrails/garak-workflow-pinning.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/flue-run-with-no-tools-says-so.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/flue-run-with-no-tools-says-so.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/assistant-external-ai-transfer.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/assistant-external-ai-transfer.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/assistant-residency-concurrency.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/assistant-residency-concurrency.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/flue/runtime-start-forwards-workspace-id.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/flue/runtime-start-forwards-workspace-id.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/flue-driver-plan.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/flue-driver-plan.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/assistant-thinking-blocks-carried.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/assistant-thinking-blocks-carried.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/helpers/managed-agents-faux.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/helpers/managed-agents-faux.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/flue-wiring.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/flue-wiring.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic/connect-wizard.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/connect-wizard.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/flue-kill-switch-stops-the-model-call.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/flue-kill-switch-stops-the-model-call.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/flue/driver-conformance.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/flue/driver-conformance.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/rendered/org-evaluations-card.test.tsx",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/rendered/org-evaluations-card.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/guards/dependency-risk-review.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/dependency-risk-review.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guards/eslint-local-rules-wired.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/eslint-local-rules-wired.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/dsar-erase-command.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/dsar-erase-command.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/observability/metrics-emission.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/observability/metrics-emission.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/evaluation-nightlies.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/evaluation-nightlies.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/vendor-doc-extraction.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/vendor-doc-extraction.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic/hosted-session-usage.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/hosted-session-usage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/managed-agents-reconnect.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/managed-agents-reconnect.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/local-gateway-one-rule.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/local-gateway-one-rule.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/rag-eval-retrieval-probe.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/rag-eval-retrieval-probe.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/a2a-synchronous-answer.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/a2a-synchronous-answer.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/rendered/agent-decisions-page.test.tsx",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/rendered/agent-decisions-page.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic/skill-mount-gate.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/skill-mount-gate.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/epic19-coherence.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/epic19-coherence.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guards/ssrf-egress-coverage.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/ssrf-egress-coverage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/e2e/agent-profile-test-run.spec.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/e2e/agent-profile-test-run.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agent-driver-setting.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agent-driver-setting.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/rendered/admin-hosted-agents-section.test.tsx",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/rendered/admin-hosted-agents-section.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/helpers/driver-conformance.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/helpers/driver-conformance.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/rag-evaluation-record.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/rag-evaluation-record.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/tool-runner-business-data-transfer.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/tool-runner-business-data-transfer.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/helpers/agent-harness-fake-scanner.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/helpers/agent-harness-fake-scanner.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/managed-agents-cleanup.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/managed-agents-cleanup.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agent-driver-mode-rollout.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agent-driver-mode-rollout.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/managed-agents-resume-reconnect.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/managed-agents-resume-reconnect.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/inspect-evaluation-record.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/inspect-evaluation-record.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/agentic-evidence-emission.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/agentic-evidence-emission.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/tenant-purge-ai-decision-log.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/tenant-purge-ai-decision-log.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/anthropic-workspace-provider.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/anthropic-workspace-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/rendered/anthropic-workspace-card.test.tsx",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/rendered/anthropic-workspace-card.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic/managed-agents-client.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/managed-agents-client.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guardrails/agent-evals-workflow-pinning.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guardrails/agent-evals-workflow-pinning.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/flue-worker-role-obeys-residency.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/flue-worker-role-obeys-residency.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/flue-per-turn-accounting.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/flue-per-turn-accounting.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/hosted-managed-agents-own-workspace.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/hosted-managed-agents-own-workspace.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/agent-profile-test-run.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/agent-profile-test-run.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/ai/posture-parse.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/ai/posture-parse.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/rag-eval-gate-agreement.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/rag-eval-gate-agreement.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/run-decision-rows.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/run-decision-rows.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/hosted-managed-agents.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/hosted-managed-agents.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/rag-eval-answer-stage.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/rag-eval-answer-stage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/operator-abort-stops-the-run.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/operator-abort-stops-the-run.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic/managed-agents-driver.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/managed-agents-driver.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/rendered/admin-agent-engines.test.tsx",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/rendered/admin-agent-engines.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/guards/flue-provider-is-never-set-per-run.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/flue-provider-is-never-set-per-run.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guards/vm-check-workflow.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/vm-check-workflow.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/tool-runner-deferral.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/tool-runner-deferral.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/rendered/agent-decisions-outcome.test.tsx",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/rendered/agent-decisions-outcome.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic/tool-runner-driver.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/tool-runner-driver.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guards/agent-action-receipt.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/agent-action-receipt.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/run-lease-one-executor.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/run-lease-one-executor.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/rendered/agent-run-timeline.test.tsx",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/rendered/agent-run-timeline.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "evals/inspect/tests/test_unobserved_samples.py",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/evals/inspect/tests/test_unobserved_samples.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/ai-decision-log-settlement.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/ai-decision-log-settlement.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic/harness-findings.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/harness-findings.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/audit-workpaper-narrative.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/audit-workpaper-narrative.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/hosted-managed-agents-engine-run.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/hosted-managed-agents-engine-run.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/tool-runner-deferral-resume.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/tool-runner-deferral-resume.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/retried-segment-pauses.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/retried-segment-pauses.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guardrails/contended-json-format.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guardrails/contended-json-format.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guards/agentic-route-inbound-links.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/agentic-route-inbound-links.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/rendered/agent-skills-tenant-authoring.test.tsx",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/rendered/agent-skills-tenant-authoring.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agentic/tool-runner-locked-params.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/tool-runner-locked-params.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/agentic-art14-run-closes-the-loop.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/agentic-art14-run-closes-the-loop.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/workflow-run-records-its-engine.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/workflow-run-records-its-engine.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/tool-runner-continues-its-conversation.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/integration/tool-runner-continues-its-conversation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/guards/rag-evaluation-mount-unreachable.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/guards/rag-evaluation-mount-unreachable.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/garak-wire-cap-and-record.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/garak-wire-cap-and-record.test.ts"
+},
+{
+"term": "langchain",
+"path": "tests/unit/agentic/harness-findings.test.ts",
+"url": "https://raw.githubusercontent.com/RodnaPamet/inflect-compliance/785ce8ddb9271f127d7fc987831660a843a98a79/tests/unit/agentic/harness-findings.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:00:31Z"
+}
