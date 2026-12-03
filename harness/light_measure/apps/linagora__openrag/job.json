@@ -1,0 +1,71 @@
+{
+ "repo": "linagora/openrag",
+ "sha": "0ba4c6b924e58eec9c88fa869f3ad059ce7dddab",
+ "workflow": ".github/workflows/ci.yml",
+ "job": "api-tests (ci.yml#L287-386)",
+ "matrix_entry": null,
+ "toolchain": {
+  "python": "declared 3.12 (actions/setup-python, ci.yml#L304-307), used /usr/bin/python3.12 (same minor). The host Python only runs pytest + httpx against the API; the app itself runs in the openrag image on uv-managed CPython 3.12.7 (infra/docker/api.Dockerfile)",
+  "uv": "not used on the host by this job; the image copies uv 0.13.5 from ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39... (api.Dockerfile COPY --from)",
+  "docker compose": "declared v2.34.0 (docker/setup-compose-action, ci.yml#L299-302); used the machine's Docker Compose v5.7.1 with Docker Engine 29.9.3",
+  "gpu": "none needed: the LLM, embedder and VLM are mock-vllm (tests/integration/api/api_run/mock_vllm.py, deterministic MD5 embeddings), reranker disabled, IMAGE_CAPTIONING=false"
+ },
+ "services": [],
+ "postgres_mode": "docker",
+ "pg_version": "postgres:15 (service rdb of tests/integration/api/api_run/docker-compose.yaml, with etcd v3.5.25, pgsty/silo (minio) and milvusdb/milvus:v3.0.5), started by the workflow's own prepare step. Not docs/assets/compose_linux_gpu.yaml: that is the docs' GPU deployment file and CI does not use it",
+ "env_names": [
+  "OPENRAG_API_URL",
+  "AUTH_TOKEN"
+ ],
+ "secrets_emptied": [],
+ "install": [
+  "pip install pytest httpx pytest-timeout"
+ ],
+ "prepare": [
+  {
+   "run": "docker compose build\ndocker compose up -d\n\necho \"Waiting for services to be ready...\"\n\n# Wait for mock-vllm\necho \"Waiting for mock-vllm...\"\nif ! timeout 60 bash -c 'until curl -sf http://localhost:8000/health 2>/dev/null; do sleep 2; done'; then\n  echo \"Mock VLLM failed to start\"\n  docker compose logs mock-vllm\n  exit 1\nfi\n\n# Wait for OpenRAG API\necho \"Waiting for OpenRAG API...\"\n# /ready runs dependency checks, unlike /health_check, so bound each\n# request and the whole wait: a hung call must not run the job into\n# its own timeout, which would cancel it before the diagnosis below.\nready_curl=\"curl --connect-timeout 3 --max-time 10\"\npoll_deadline=$((SECONDS + 900))\nfor i in {1..180}; do\n  if $ready_curl -sf http://localhost:8080/ready 2>/dev/null; then\n    echo \"OpenRAG API ready after $i attempts\"\n    break\n  fi\n  if (( SECONDS >= poll_deadline )); then\n    echo \"Readiness polling timed out after 15 minutes\"\n    break\n  fi\n  echo \"Attempt $i/180 - waiting...\"\n  sleep 5\ndone\n\n# Final check\nif ! $ready_curl -sf http://localhost:8080/ready; then\n  echo \"OpenRAG API failed to start. /ready says:\"\n  # The body names the failing dependency, or reports\n  # startup=unavailable when the container never initialised \u2014 the\n  # diagnosis this gate used to hide behind a 200 from /health_check.\n  $ready_curl -s http://localhost:8080/ready || true\n  echo\n  docker compose logs openrag\n  exit 1\nfi\n\necho \"All services ready!\"",
+   "cwd": "tests/integration/api/api_run",
+   "service_step": true,
+   "name": "Build and start services (ci.yml#L313-361, as written: docker compose build; docker compose up -d; wait for mock-vllm /health and OpenRAG /ready, up to 15 min)"
+  }
+ ],
+ "dropped_prepare": [],
+ "cleanup": [
+  "bash /home/user/fenvix-engine-cli/harness/light_measure/apps/linagora__openrag/cleanup.sh"
+ ],
+ "workflow_test_cmd": "cd tests/integration/api && OPENRAG_API_URL=http://localhost:8080 python3 -m pytest . -v --timeout=120 --tb=short (ci.yml#L363-369, step env OPENRAG_API_URL, AUTH_TOKEN=test-admin-token; rootdir = repo root, pyproject.toml [tool.pytest.ini_options] addopts --strict-markers --tb=short; its env=/asyncio_mode keys are unknown without pytest-env/pytest-asyncio and only warn)",
+ "pinned_test_cmd": "<venv>/bin/python -m pytest . -v --timeout=120 --tb=short -p light_measure_plugin --durations=0 in tests/integration/api (no -n: xdist not installed; par: -n 4)",
+ "dropped_flags": [],
+ "g_scope": "uncertain (see notes): no single job can last 24.95 min",
+ "runner": "pytest",
+ "workdir": "tests/integration/api",
+ "python_minor": "3.12",
+ "python_bin": "/usr/bin/python3.12",
+ "xdist_installed": false,
+ "needs_docker": true,
+ "test_args": [
+  ".",
+  "-v",
+  "--timeout=120",
+  "--tb=short"
+ ],
+ "env": {
+  "OPENRAG_API_URL": "http://localhost:8080",
+  "AUTH_TOKEN": "test-admin-token",
+  "GITHUB_SHA": "0ba4c6b924e58eec9c88fa869f3ad059ce7dddab",
+  "CI": "true"
+ },
+ "unset_env": [
+  "FILE_FENCES",
+  "SUPER_ADMIN_MODE"
+ ],
+ "flags": [
+  "LIKELY BLOCKED at prepare, not verified (running docker was not allowed while drafting): `docker compose build` runs RUN steps that need the network from inside BuildKit containers: apt-get update/install from deb.debian.org (api.Dockerfile, Dockerfile.mock-vllm), pip install fastapi uvicorn pydantic (Dockerfile.mock-vllm), and `uv python install 3.12.7`, which downloads python-build-standalone from github.com release assets. /root/.ccr/README.md (docker build / docker run): processes inside containers cannot reach the 127.0.0.1 proxy nor trust its CA. dockerd's NO_PROXY lists pypi.org and files.pythonhosted.org (maybe direct egress), but not deb.debian.org or github.com. The workaround (build with network host + proxy args + CA layer) would change the app's Dockerfiles/compose file; not done.",
+  "Runtime install inside the openrag container: the image does not run uv sync (api.Dockerfile, commented out); infra/scripts/entrypoint.sh starts the app with `uv run --no-dev uvicorn ...` (UV_FROZEN=1), so every container start syncs the whole uv.lock (~396 PyPI packages incl. torch with the nvidia-*-cu12 CUDA wheels, several GB) inside the container before /ready answers. This is inside the timed prepare step on GitHub too, but it needs PyPI reachable from the container and several GB of disk per start (34 GB free on /var/lib/docker here).",
+  "Single-job mode re-runs prepare for collect-1..3 and importtime-1 (measure.py extra() with prepare=True): 4 more full stack builds/starts with the multi-GB runtime sync, which collection does not need (conftest only reads OPENRAG_API_URL / AUTH_TOKEN). A one-entry `subjobs` form would skip service_step prepare for collect/importtime (measure.py _measure_multi) at the cost of [subjob]-prefixed test ids.",
+  "BuildKit layer cache: cleanup.sh removes the built images (api_run-openrag, api_run-mock-vllm) but not the builder cache, so serial-2/3 builds reuse cached layers (apt, uv python install), unlike a fresh GitHub runner. `docker builder prune -af` would make each build cold but is machine-wide (another app is being timed); left to the coordinator.",
+  "par (-n 4) runs share one server: test_queue.py counters, DEFAULT_FILE_QUOTA=10 and RAY_POOL_SIZE=1 make cross-test interference likely; trunc runs may follow.",
+  "tests/integration/api/test_oidc_lifecycle.py importorskips respx (not installed by the job's pip line), so the module is skipped here as on GitHub."
+ ],
+ "notes": "The test command is the api-tests job's 'Run API tests' step (ci.yml#L363-369). pytest runs on the runner (python3 -m pytest in tests/integration/api), not inside a container, so the harness plugin attaches; the tests are HTTP black-box tests (httpx, conftest.py) against the OpenRAG API container on localhost:8080, so the server's own work (Ray indexing, Milvus/Postgres writes, mock-vllm calls) is inside the tests' call time. Install is the job's `pip install pytest httpx pytest-timeout` (ci.yml#L309-311; unpinned, as in CI) into the per-app venv. The 'Build and start services' step (ci.yml#L313-361) is the one prepare step, a service step, run as written in tests/integration/api/api_run: compose builds mock-vllm (python:3.12-slim + fastapi) and openrag (infra/docker/api.Dockerfile, repo root context; needs no submodule: extern/chainlit-datalayer is checked out by CI with submodules: true but not used by the build or tests) and starts rdb (postgres:15), etcd, minio (pgsty/silo pinned by digest), milvus v3.0.5 standalone, mock-vllm and openrag, then waits for /ready (up to 900 s). On GitHub this step runs after setup-python and the pip install, so prepare-after-install keeps the order. No secrets: every credential in the compose file is a published test value (ALLOW_INSECURE_SECRETS=true, API keys EMPTY, AUTH_TOKEN test-admin-token); no test calls an external API (URLs like idp.example.com in test_oidc_lifecycle are mocked and the module is skipped). FILE_FENCES and SUPER_ADMIN_MODE are unset so the compose defaults (ray, true) apply as in api-tests; AUTH_TOKEN in the job env equals the compose default. fast-langdetect may try to download its full model on first use inside the container and falls back to the bundled lite model when it cannot (openrag/services/inference/runtime.py#L44-50). The cleanup step (ci.yml#L382-386, docker compose down -v) is cleanup.sh, run before and after every run. G (DECLARED 24.95 min, n=5, push, job=null) cannot be one job: every job has timeout-minutes <= 20 (tests, api-tests, api-tests-postgres-fences, milvus-integration 20; postgres-ray-integration 15; ui-tests, docs-build 10; changes, unreleased-docs 5) and lint/layer-import-guard have none but run only ruff / a script; there is no matrix (the '(3.12)' names are spelled out, ci.yml#L87-90,L185-188). On push every job runs (changes reports true for all areas), so 24.95 min is most plausibly the workflow run's wall time (changes, then all jobs in parallel; the org's 20 shared runners (#1277, ci.yml#L4-5) can queue jobs) or a sum over some jobs, e.g. api-tests + api-tests-postgres-fences (identical steps via the &api-tests-steps anchor, ci.yml#L293,L398, the latter with FILE_FENCES=postgres), each bounded by 20 min (per-job times not read). The Target-20 evidence (ci.yml#L311) names the api-tests steps, which both of those jobs share; this job.json measures api-tests alone. If the coordinator decides G = api-tests + api-tests-postgres-fences, use subjobs with env {} and {\"FILE_FENCES\": \"postgres\"} (compose passes FILE_FENCES=${FILE_FENCES:-ray} to the openrag container); the unit-test job (uv sync + pytest tests/unit/, ~5 min per its comment ci.yml#L192) and the uv/Postgres/Milvus integration jobs are other candidates. Docker images are pulled on the first run of a boot."
+}
