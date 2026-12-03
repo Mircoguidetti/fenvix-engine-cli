@@ -1,0 +1,89 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+filename%3Achecks.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 8,
+"n_paths": 8,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 18,
+"n_paths": 18,
+"test_paths": [
+"app/tests/core/test_llm_client.py",
+"app/tests/scan/test_scan_dependencies.py",
+"app/tests/core/fakes.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAI-HealthCare-07%2Fda-ol+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "anthropic",
+"path": "app/tests/core/test_llm_client.py",
+"url": "https://raw.githubusercontent.com/AI-HealthCare-07/da-ol/567622d38227b5150f21cf29c4f21b7661bee60e/app/tests/core/test_llm_client.py"
+},
+{
+"term": "anthropic",
+"path": "app/tests/scan/test_scan_dependencies.py",
+"url": "https://raw.githubusercontent.com/AI-HealthCare-07/da-ol/567622d38227b5150f21cf29c4f21b7661bee60e/app/tests/scan/test_scan_dependencies.py"
+},
+{
+"term": "anthropic",
+"path": "app/tests/core/fakes.py",
+"url": "https://raw.githubusercontent.com/AI-HealthCare-07/da-ol/567622d38227b5150f21cf29c4f21b7661bee60e/app/tests/core/fakes.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T11:55:28Z"
+}
