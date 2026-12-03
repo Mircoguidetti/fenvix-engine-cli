@@ -1,0 +1,782 @@
+{
+"mode": "B",
+"route": "search",
+"entries": [
+{
+"repo": "botnote-dev/botnote",
+"sha": "5ad8599ff3acbd423040410182c1a66b1dfaf8ca",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"Typecheck,\\ Test,\\ Build"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Abotnote-dev%2Fbotnote+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 20,
+"n_paths": 20,
+"test_paths": [
+"tests/service.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abotnote-dev%2Fbotnote+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abotnote-dev%2Fbotnote+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abotnote-dev%2Fbotnote+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abotnote-dev%2Fbotnote+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abotnote-dev%2Fbotnote+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abotnote-dev%2Fbotnote+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/service.test.ts",
+"url": "https://raw.githubusercontent.com/botnote-dev/botnote/5ad8599ff3acbd423040410182c1a66b1dfaf8ca/tests/service.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T06:42:04Z"
+}
+},
+{
+"repo": "Bramble-World/bramble",
+"sha": "891ae51378b94b5924dc923c3b3b1811d41ac197",
+"default_branch": "dev",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"Migrations"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": false
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [
+"E2E\\ Tests( \\(.*\\))?"
+],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ABramble-World%2Fbramble+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 31,
+"n_paths": 31,
+"test_paths": [
+"src/lib/ai/generator.openai.test.ts",
+"src/app/.well-known/openai-apps-challenge/route.test.ts",
+"src/test/setup.ts",
+"src/lib/ai/index.test.ts",
+"src/lib/onboarding/safety.test.ts",
+"src/lib/ai/deadline.test.ts",
+"src/lib/ai/prompts/turn.prompt.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABramble-World%2Fbramble+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABramble-World%2Fbramble+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABramble-World%2Fbramble+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [
+"src/lib/ai/generator.openai.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABramble-World%2Fbramble+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABramble-World%2Fbramble+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABramble-World%2Fbramble+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "src/lib/ai/generator.openai.test.ts",
+"url": "https://raw.githubusercontent.com/Bramble-World/bramble/891ae51378b94b5924dc923c3b3b1811d41ac197/src/lib/ai/generator.openai.test.ts"
+},
+{
+"term": "openai",
+"path": "src/app/.well-known/openai-apps-challenge/route.test.ts",
+"url": "https://raw.githubusercontent.com/Bramble-World/bramble/891ae51378b94b5924dc923c3b3b1811d41ac197/src/app/.well-known/openai-apps-challenge/route.test.ts"
+},
+{
+"term": "openai",
+"path": "src/test/setup.ts",
+"url": "https://raw.githubusercontent.com/Bramble-World/bramble/891ae51378b94b5924dc923c3b3b1811d41ac197/src/test/setup.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/ai/index.test.ts",
+"url": "https://raw.githubusercontent.com/Bramble-World/bramble/891ae51378b94b5924dc923c3b3b1811d41ac197/src/lib/ai/index.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/onboarding/safety.test.ts",
+"url": "https://raw.githubusercontent.com/Bramble-World/bramble/891ae51378b94b5924dc923c3b3b1811d41ac197/src/lib/onboarding/safety.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/ai/deadline.test.ts",
+"url": "https://raw.githubusercontent.com/Bramble-World/bramble/891ae51378b94b5924dc923c3b3b1811d41ac197/src/lib/ai/deadline.test.ts"
+},
+{
+"term": "openai",
+"path": "src/lib/ai/prompts/turn.prompt.test.ts",
+"url": "https://raw.githubusercontent.com/Bramble-World/bramble/891ae51378b94b5924dc923c3b3b1811d41ac197/src/lib/ai/prompts/turn.prompt.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "src/lib/ai/generator.openai.test.ts",
+"url": "https://raw.githubusercontent.com/Bramble-World/bramble/891ae51378b94b5924dc923c3b3b1811d41ac197/src/lib/ai/generator.openai.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T06:42:49Z"
+}
+},
+{
+"repo": "BTreeMap/Flow",
+"sha": "a0449c62992f7c21704f0b71fbef10be5aa29798",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"backend\\-unit\\-integration \\(sqlite\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [
+"e2e( \\(.*\\))?",
+"e2e\\-compose( \\(.*\\))?"
+],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ABTreeMap%2FFlow+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 26,
+"n_paths": 26,
+"test_paths": [
+"api/tests/test_llm.py",
+"api/tests/test_diagnostics.py",
+"api/tests/test_api.py",
+"web/src/pages/Spark.test.tsx",
+"api/tests/test_api_schema_contracts.py",
+"api/tests/test_prompt_context.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABTreeMap%2FFlow+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABTreeMap%2FFlow+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 28,
+"n_paths": 28,
+"test_paths": [
+"api/tests/test_langchain_agents.py",
+"api/tests/test_langchain_tools.py",
+"api/tests/test_llm.py",
+"api/tests/test_prompt_context.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABTreeMap%2FFlow+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABTreeMap%2FFlow+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABTreeMap%2FFlow+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABTreeMap%2FFlow+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "api/tests/test_llm.py",
+"url": "https://raw.githubusercontent.com/BTreeMap/Flow/a0449c62992f7c21704f0b71fbef10be5aa29798/api/tests/test_llm.py"
+},
+{
+"term": "openai",
+"path": "api/tests/test_diagnostics.py",
+"url": "https://raw.githubusercontent.com/BTreeMap/Flow/a0449c62992f7c21704f0b71fbef10be5aa29798/api/tests/test_diagnostics.py"
+},
+{
+"term": "openai",
+"path": "api/tests/test_api.py",
+"url": "https://raw.githubusercontent.com/BTreeMap/Flow/a0449c62992f7c21704f0b71fbef10be5aa29798/api/tests/test_api.py"
+},
+{
+"term": "openai",
+"path": "web/src/pages/Spark.test.tsx",
+"url": "https://raw.githubusercontent.com/BTreeMap/Flow/a0449c62992f7c21704f0b71fbef10be5aa29798/web/src/pages/Spark.test.tsx"
+},
+{
+"term": "openai",
+"path": "api/tests/test_api_schema_contracts.py",
+"url": "https://raw.githubusercontent.com/BTreeMap/Flow/a0449c62992f7c21704f0b71fbef10be5aa29798/api/tests/test_api_schema_contracts.py"
+},
+{
+"term": "openai",
+"path": "api/tests/test_prompt_context.py",
+"url": "https://raw.githubusercontent.com/BTreeMap/Flow/a0449c62992f7c21704f0b71fbef10be5aa29798/api/tests/test_prompt_context.py"
+},
+{
+"term": "langchain",
+"path": "api/tests/test_langchain_agents.py",
+"url": "https://raw.githubusercontent.com/BTreeMap/Flow/a0449c62992f7c21704f0b71fbef10be5aa29798/api/tests/test_langchain_agents.py"
+},
+{
+"term": "langchain",
+"path": "api/tests/test_langchain_tools.py",
+"url": "https://raw.githubusercontent.com/BTreeMap/Flow/a0449c62992f7c21704f0b71fbef10be5aa29798/api/tests/test_langchain_tools.py"
+},
+{
+"term": "langchain",
+"path": "api/tests/test_llm.py",
+"url": "https://raw.githubusercontent.com/BTreeMap/Flow/a0449c62992f7c21704f0b71fbef10be5aa29798/api/tests/test_llm.py"
+},
+{
+"term": "langchain",
+"path": "api/tests/test_prompt_context.py",
+"url": "https://raw.githubusercontent.com/BTreeMap/Flow/a0449c62992f7c21704f0b71fbef10be5aa29798/api/tests/test_prompt_context.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T06:43:35Z"
+}
+},
+{
+"repo": "Buddy-presenter/Buddy",
+"sha": "56a8ddc311168321b07b4a221ba2ba68438e74d9",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"Backend\\ \\(Python\\ 3\\.12\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ABuddy-presenter%2FBuddy+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 5,
+"n_paths": 5,
+"test_paths": [
+"frontend/tests/test_preflight.py",
+"tests/fixtures/quality/search.json"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABuddy-presenter%2FBuddy+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 15,
+"n_paths": 15,
+"test_paths": [
+"backend/tests/processing/test_acceptance_safety.py",
+"backend/tests/validation/test_visual_qa.py",
+"backend/tests/analysis/test_provider.py",
+"backend/tests/analysis/test_processing.py",
+"infra/terraform/modules/environment/tests/boundaries.tftest.hcl"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABuddy-presenter%2FBuddy+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABuddy-presenter%2FBuddy+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABuddy-presenter%2FBuddy+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABuddy-presenter%2FBuddy+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABuddy-presenter%2FBuddy+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "frontend/tests/test_preflight.py",
+"url": "https://raw.githubusercontent.com/Buddy-presenter/Buddy/56a8ddc311168321b07b4a221ba2ba68438e74d9/frontend/tests/test_preflight.py"
+},
+{
+"term": "openai",
+"path": "tests/fixtures/quality/search.json",
+"url": "https://raw.githubusercontent.com/Buddy-presenter/Buddy/56a8ddc311168321b07b4a221ba2ba68438e74d9/tests/fixtures/quality/search.json"
+},
+{
+"term": "anthropic",
+"path": "backend/tests/processing/test_acceptance_safety.py",
+"url": "https://raw.githubusercontent.com/Buddy-presenter/Buddy/56a8ddc311168321b07b4a221ba2ba68438e74d9/backend/tests/processing/test_acceptance_safety.py"
+},
+{
+"term": "anthropic",
+"path": "backend/tests/validation/test_visual_qa.py",
+"url": "https://raw.githubusercontent.com/Buddy-presenter/Buddy/56a8ddc311168321b07b4a221ba2ba68438e74d9/backend/tests/validation/test_visual_qa.py"
+},
+{
+"term": "anthropic",
+"path": "backend/tests/analysis/test_provider.py",
+"url": "https://raw.githubusercontent.com/Buddy-presenter/Buddy/56a8ddc311168321b07b4a221ba2ba68438e74d9/backend/tests/analysis/test_provider.py"
+},
+{
+"term": "anthropic",
+"path": "backend/tests/analysis/test_processing.py",
+"url": "https://raw.githubusercontent.com/Buddy-presenter/Buddy/56a8ddc311168321b07b4a221ba2ba68438e74d9/backend/tests/analysis/test_processing.py"
+},
+{
+"term": "anthropic",
+"path": "infra/terraform/modules/environment/tests/boundaries.tftest.hcl",
+"url": "https://raw.githubusercontent.com/Buddy-presenter/Buddy/56a8ddc311168321b07b4a221ba2ba68438e74d9/infra/terraform/modules/environment/tests/boundaries.tftest.hcl"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T06:44:20Z"
+}
+},
+{
+"repo": "BuildItt-Inc/Remindam-bot",
+"sha": "d5189842f7b9083e0d32c3cf7b8464cf2c63ca3a",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"Test,\\ Lint\\ \\&\\ Check\\ Migrations"
+],
+"events": [
+{
+"event": "pull_request",
+"fork_ok": false
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ABuildItt-Inc%2FRemindam-bot+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABuildItt-Inc%2FRemindam-bot+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABuildItt-Inc%2FRemindam-bot+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABuildItt-Inc%2FRemindam-bot+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABuildItt-Inc%2FRemindam-bot+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABuildItt-Inc%2FRemindam-bot+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABuildItt-Inc%2FRemindam-bot+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T06:45:06Z"
+}
+},
+{
+"repo": "byu-ml-capstone/dinnerbell-product-manager",
+"sha": "a18abccdd6e1c1c70c1ea62363f3cf8918a7daca",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"test"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": false
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Abyu-ml-capstone%2Fdinnerbell-product-manager+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 18,
+"n_paths": 18,
+"test_paths": [
+"backend/tests/test_llm.py",
+"backend/tests/conftest.py",
+"backend/tests/ai_ui_preview.py",
+"backend/tests/fixtures/github/repo.json"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abyu-ml-capstone%2Fdinnerbell-product-manager+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abyu-ml-capstone%2Fdinnerbell-product-manager+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abyu-ml-capstone%2Fdinnerbell-product-manager+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abyu-ml-capstone%2Fdinnerbell-product-manager+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abyu-ml-capstone%2Fdinnerbell-product-manager+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abyu-ml-capstone%2Fdinnerbell-product-manager+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "backend/tests/test_llm.py",
+"url": "https://raw.githubusercontent.com/byu-ml-capstone/dinnerbell-product-manager/a18abccdd6e1c1c70c1ea62363f3cf8918a7daca/backend/tests/test_llm.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/conftest.py",
+"url": "https://raw.githubusercontent.com/byu-ml-capstone/dinnerbell-product-manager/a18abccdd6e1c1c70c1ea62363f3cf8918a7daca/backend/tests/conftest.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/ai_ui_preview.py",
+"url": "https://raw.githubusercontent.com/byu-ml-capstone/dinnerbell-product-manager/a18abccdd6e1c1c70c1ea62363f3cf8918a7daca/backend/tests/ai_ui_preview.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/fixtures/github/repo.json",
+"url": "https://raw.githubusercontent.com/byu-ml-capstone/dinnerbell-product-manager/a18abccdd6e1c1c70c1ea62363f3cf8918a7daca/backend/tests/fixtures/github/repo.json"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T06:45:51Z"
+}
+}
+]
+}
