@@ -1,0 +1,10 @@
+[analyze_m: analyze7 + M3a (unix connect ENOENT is a lookup) + M3c (lane-persistent writes are the lane's) + M4 (one classification); per-file processes 102, lane-persistent 94, lane writes 14 paths]
+hard-link names indexed 106237; job-start symlinks 16030; symlinks made in the job 0; runner main served 215 paths
+lane 1 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner, /home/runner/p4proj
+lane 2 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner, /home/runner/p4proj
+JOB -> WJ: lane 2 runner main exit 1 (prelude or teardown red)
+F0 lane 1 lookups 559 writes 2 leftover 0 -> PROVEN
+F1 lane 1 lookups 518 writes 0 leftover 0 -> PROVEN
+OF1 lane 2 lookups 559 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/p4 (looked up as any) | F0 wrote /tmp/p4/sock (looked up as any)
+F2 lane 2 lookups 521 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/p4 (looked up as /tmp/p4/sock) | F0 wrote /tmp/p4/sock (looked up as /tmp/p4/sock)
+F3 lane 2 lookups 519 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/p4 (looked up as any) | F0 wrote /tmp/p4/sock (looked up as any) | door: connect unix (abstract, unnamed or sendmsg) (R9-1: no own-endpoint exemption)

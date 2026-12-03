@@ -1,0 +1,14 @@
+analyze7: 5 files, PROVEN 2, UNPROVEN 3; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 102; lane-persistent forks: 92
+FP-1: lookups by lane-persistent processes after their pre hold: 72 distinct; network calls: 0
+table writers: 0 files; files with a door: 1
+  FP-1 a: F0 (lane 1) wrote /tmp/p4; a lane-persistent process looked it up as any
+files red in their lane: 1
+overlap runs: OF1=PROVEN
+boundary 2: FAILED: the verification lane did not reach the reset hold of F2
+unproven files: 2 of 5; with a network or AF_UNIX door (B4): 1
+  reason x2: F* wrote /tmp/p4
+  reason x2: F* wrote /tmp/p4/sock
+  reason x1: door: connect unix
+JOB -> WJ: boundary of slice 2 failed: the verification lane did not reach the reset hold of F2 | FP-1 a: F0 (lane 1) wrote /tmp/p4; a lane-persistent process looked it up as any | M6: 2 files unproven (F2: F0 wrote /tmp/p4 (looked up as /tmp/p4/sock) | F0 wrote /tmp/p4/sock (looked up as /tmp/p4/sock))
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 1, "analyze_m": 0, "prelude_teardown_red": 1, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}

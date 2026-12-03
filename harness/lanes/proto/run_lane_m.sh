@@ -58,7 +58,7 @@ while :; do
   [ "$id" = __exit ] && break
   if [ "$id" = R ]; then   # a reset hold, key in $rest
     case " $FIRSTS " in *" $rest "*)
-      [ -z "${NODB:-}" ] && python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/rfp-$rest.txt 2>&1; mark $S/rbytes-$rest.json
+      [ -z "${NODB:-}" ] && FP_ITEMS=$S/rfp-$rest.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/rfp-$rest.txt 2>&1; mark $S/rbytes-$rest.json
       python3 $H/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-R$rest.txt;;
     esac
     if [ "$MODE" = verify ]; then echo killed > $S/main-exit; kill -9 -1 2>/dev/null; break; fi

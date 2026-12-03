@@ -31,6 +31,8 @@ for line in open(JS):
     db, o, fn = line.split(); js[(db, o)] = fn
 fp2 = subprocess.run(['sh', os.path.join(H, 'fp2.sh'), HOST, PORT, USER, USER0], capture_output=True, text=True,
                      env=dict(ENV, FP_DETAIL='1'), check=True).stdout.splitlines()
+DETAIL = os.environ.get('FP_ITEMS')   # a file: every hashed item, to name what differs (diagnostic)
+if DETAIL: open(DETAIL, 'w').write('\n'.join(fp2) + '\n')
 for db in dbs:
     items = sorted(x for x in fp2 if x.startswith('item %s ' % db))
     md5 = lambda ls: hashlib.md5(('\n'.join(ls) + '\n').encode()).hexdigest()[:12]

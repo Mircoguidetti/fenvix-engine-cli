@@ -26,6 +26,7 @@ try:
     for k, v in json.load(open(api + '/node_modules/.vite/vitest/results.json'))['results']:
         dur[os.path.join(api, k.split(':', 1)[1])] = v.get('duration') or 0
 except (OSError, ValueError, KeyError): pass
+if not any(f in dur for f in order): dur = {}   # a cache that knows none of these files: equal weights
 w = [dur.get(f, 0) if dur else 1 for f in order]
 n = len(order); L = min(L, n)
 # linear partition: best[j][k] = smallest possible longest slice for the first j files in k slices

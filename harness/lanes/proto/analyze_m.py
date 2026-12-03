@@ -255,6 +255,8 @@ for t, h, p in ev:
 LP = JOBPIDS - PERFILE
 lp_written = set(); pf_written = set()   # M3c
 nlproto = {}   # M3b
+def nl_dump(pid, fd, typ, flags):   # M3b: a NETLINK_ROUTE GETLINK (18) or GETADDR (22) dump request
+    return nlproto.get((pid, fd)) == 0 and typ.isdigit() and int(typ) in (18, 22) and int(flags) & 0x300 == 0x300
 # snapshots (cached); store entries of type 'l' join JOBSL
 SNAPS = {}
 def snap(l, f):
@@ -440,8 +442,6 @@ for f in WIN:
         if k == 'p' and v in alias: extra |= {('p', n) for n in alias[v]}
         if k == 's': extra |= {('p', m) for n in alias if n.endswith('/' + v) for m in alias[n]}
     wr[f] |= extra
-def nl_dump(pid, fd, typ, flags):   # M3b: a NETLINK_ROUTE GETLINK (18) or GETADDR (22) dump request
-    return nlproto.get((pid, fd)) == 0 and typ.isdigit() and int(typ) in (18, 22) and int(flags) & 0x300 == 0x300
 def _perfile_left(line):   # M4: a leftover is a leak only when it is a per-file process (unknown host pid: a leak)
     m = re.search(r'host=(\d+)', line)
     return not m or int(m.group(1)) in PERFILE

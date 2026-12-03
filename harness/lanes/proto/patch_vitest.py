@@ -58,6 +58,18 @@ fp = s.index('function createForksPool(')
 iso_old = '  if (isolated) {\n    options.isolateWorkers = true;\n  }'
 i = s.index(iso_old, fp)
 s = s[:i] + '  if (isolated && !poolOptions.singleFork) {\n    options.isolateWorkers = true;\n  }' + s[i + len(iso_old):]
+# 1b. the per-file arm: no idle worker kept (tinypool's minThreads 0, so it spawns on demand), so each file's fresh fork
+#     is born inside that file's window (M4's classification: a pre-spawned fork would be born in the prelude or a gap and
+#     count as lane-persistent). Serial runs one fresh fork per file either way; only when the fork starts changes.
+cap_old = '''  if (poolOptions.singleFork || !ctx.config.fileParallelism) {
+    options.maxThreads = 1;
+    options.minThreads = 1;
+  }'''
+i = s.index(cap_old, fp)
+s = s[:i] + cap_old + '''
+  if (isolated && !poolOptions.singleFork) {
+    options.minThreads = 0;
+  }''' + s[i + len(cap_old):]
 # 2. the singleFork dispatch, one file at a time with the holds
 run_old = re.compile(r'''            const filenames = files2\.map\(\(f\) => f\.file\);
             await runFiles\(

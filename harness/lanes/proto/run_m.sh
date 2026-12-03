@@ -99,6 +99,7 @@ if [ "$NEXT" = wj ]; then   # M6: no PSR
   mkdir -p $O/rec/$MODE; (cd /lanes/$P && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$MODE/); cp /lanes/trace-$MODE.err /lanes/trace-v*.err $O/rec/ 2>/dev/null
   phase $MODE
 fi
+for t in /lanes/trace*.out; do gzip -c $t > $O/rec/$(basename $t).gz; done   # the records, for P2/P3 and the report
 python3 $H/merge.py $O > $O/merge.txt 2>&1
 echo "total $(( ($(now)-T0)/1000000 ))" >> $O/phases.txt
 for d in /lanes/*/root /lanes/*/pg/img; do umount -R $d 2>/dev/null; done; umount -R /lanes 2>/dev/null
