@@ -60,6 +60,7 @@ The queue: `harness/exam/run_queue.sh /root/exam/q1` (log `QUEUE.txt`).
 | Suite | Qualify (serial run 1) | Engine exam | Self-test |
 |---|---|---|---|
 | rekey-dev/rekey | FAIL: test step exit 1; 4006 passed, 2 failed, 3 skipped; wall 2374.5 s — MEASURED (4 vCPU Xeon @ 2.10GHz, 16 GiB) | extra, see below | not run |
+| plur-ai/plur | FAIL: test step exit 1; 12542 passed, 39 failed, 93 skipped; wall 4431.7 s — MEASURED | not run | not run |
 | getyak/capir | FAIL: db_prepare, step "Verify staged password recovery in real Next and Chromium (ci.yml:272-293)" exit 1; wall 204.6 s — MEASURED | not run | not run |
 
 Why rekey fails: `node_modules/.bin/vitest run --coverage ... --reporter=junit ...` in `apps/api` (spec
@@ -76,6 +77,16 @@ exists from git 2.44. This container has git 2.43.0 (`git --no-lazy-fetch versio
 Ubuntu PPA, kernel.org and github.com archives answer 403 through this session's proxy, and building one from a git
 clone (installing the curl headers, or without curl) was refused by this session's permission policy. Stopped item:
 capir qualifies on a machine with git >= 2.44; nothing in the project is changed.
+
+Why plur fails (second attempt, `/root/exam/q2/plur-engine/runs/serial-1`): 39 tests in 12 files, first assertion of
+each file (JUnit report): `folder-ask-unsafe-paths.test.ts` 18 (`win32 untrusted claude: expected '' to match /\[PLUR
+Memory — /`), `mcp/test/tools.test.ts` 4, `hook-force-exit-lock.test.ts` 4 (`expected [ 'engrams.yaml.lock', …(1) ] to
+deeply equal []`), `hook-inject-warm.test.ts` 4 (`expected 0 to be greater than or equal to 400`),
+`hybrid-search.test.ts` 2, and one each in `hook-session-guard`, `pglite-scope-pushdown`, `formal-apply-surface-argv`,
+`hook-session-end`, `learn-signal`, `formal-writepath-rescope` (`expected 'rescoped' to be 'error'`),
+`instruction-section` (`expected [Function] to throw an error`). Not diagnosed further (the order takes the next
+suite); the last two are what a permission check gives when run as root (this container's jobs run as root; GitHub's
+runner user is not root): UNKNOWN for the rest.
 
 plur first failed at checkout through an exam bug (`git fetch --tags <mirror path>` asks for the bare mirror's HEAD,
 which it has none of: `fatal: couldn't find remote ref HEAD`); fixed (`job.py`, fetch from `origin`), plur re-queued
