@@ -14,8 +14,11 @@ Per connectable database (shared catalogs only in the job's database, as fp2's S
 Server: pg_settings (name=setting), postgresql.auto.conf, pg_prepared_xacts, pg_replication_slots, pg_subscription.
 Also reported, not hashed: the number of unlogged relations per database.
 
-The engine connects to the lane server's own port (never through the lane's proxy, so it adds no hashed bytes) with
-the host's psql. Any error raises FingerprintError (fail-closed: the caller counts the boundary as failed).
+The engine connects to the lane server's own socket (never through the lane's proxy, so it adds no hashed bytes) with
+the service image's own psql, run inside the service's root (hook interface amendment 20261203 point 3: same version as
+the server, never the host's client): Conn.psql is that command, e.g. ['chroot', <image root>, '/usr/local/bin/psql'].
+The engine authenticates with the service's own credentials (point 4). Any error raises FingerprintError (fail-closed:
+the caller counts the boundary as failed).
 """
 from __future__ import annotations
 
@@ -34,19 +37,27 @@ class FingerprintError(Exception):
 
 @dataclass
 class Conn:
-    host: str
+    host: str              # a TCP host, or the server's socket directory as seen by `psql` (inside the service root)
     port: int
     user: str
     password: str
     database: str          # the job's database: shared catalogs are hashed only there (fp2's SHAREDDB)
+    psql: list             # the image's own psql command (required: there is no default client)
     timeout: float = 60.0
 
 
+def _uri(c: Conn, db: str) -> str:
+    from urllib.parse import quote
+    return 'postgresql://%s:%s@/%s?host=%s&port=%d&connect_timeout=10&application_name=fenvix-fingerprint' % (
+        quote(c.user, safe=''), quote(c.password or '', safe=''), quote(db, safe=''), quote(c.host, safe=''), c.port)
+
+
 def _q(c: Conn, db: str, sql: str) -> str:
-    env = dict(os.environ, PGPASSWORD=c.password, PGCONNECT_TIMEOUT='10', PGAPPNAME='fenvix-fingerprint')
+    if not c.psql:
+        raise FingerprintError('no psql command (the image has none: the job runs in one lane)')
     try:
-        r = subprocess.run(['psql', '-h', c.host, '-p', str(c.port), '-U', c.user, '-d', db, '-qAtX', '-v', 'ON_ERROR_STOP=1',
-                            '-c', sql], capture_output=True, text=True, env=env, timeout=c.timeout)
+        r = subprocess.run([*c.psql, '-d', _uri(c, db), '-qAtX', '-v', 'ON_ERROR_STOP=1', '-c', sql],
+                           capture_output=True, text=True, timeout=c.timeout)
     except (OSError, subprocess.TimeoutExpired) as e:
         raise FingerprintError('psql on %s:%s/%s: %s' % (c.host, c.port, db, e))
     if r.returncode != 0:
@@ -134,6 +145,12 @@ def fingerprint(c: Conn, js: dict, detail: bool = False) -> dict:
     if detail:
         out['items'] = items_out
     return out
+
+
+def digest(fp: dict, form: str = 'canon') -> str:
+    """The one string per service the hook contract carries (hook interface amendment point 1): every database's hash
+    in the given form and the server hash."""
+    return hashlib.sha256(repr((sorted(fp[form].items()), fp['server'])).encode()).hexdigest()[:32]
 
 
 def equal(a: dict, b: dict, form: str) -> bool:

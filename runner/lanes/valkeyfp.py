@@ -70,7 +70,7 @@ def _dbs(c: Client) -> list[int]:
     return sorted(int(l.split(':', 1)[0][2:]) for l in info.splitlines() if l.startswith('db') and ':' in l)
 
 
-def fingerprint(host, port, detail=False):
+def fingerprint(host, port, detail=False, password=None):
     """{db_index: hash} for every database that holds keys ({} for an empty server), or with detail=True
     {db_index: [(key, type, dump_sha256, ttl_set), ...]}."""
     try:
@@ -78,6 +78,8 @@ def fingerprint(host, port, detail=False):
     except OSError as e:
         raise FingerprintError('connect %s:%s: %s' % (host, port, e))
     try:
+        if password:
+            c.call('AUTH', password)
         out = {}
         for db in _dbs(c):
             c.call('SELECT', str(db))
@@ -101,3 +103,8 @@ def fingerprint(host, port, detail=False):
         raise FingerprintError('fingerprint %s:%s: %s' % (host, port, e))
     finally:
         c.close()
+
+
+def digest(fp: dict) -> str:
+    """The one string per service the hook contract carries (hook interface amendment point 1)."""
+    return hashlib.sha256(repr(sorted(fp.items())).encode()).hexdigest()[:32]

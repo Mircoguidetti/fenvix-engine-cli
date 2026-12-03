@@ -6,8 +6,10 @@ specs/20261203-method-change-amendment.md, database session), behind the hook in
 
 job_start (after the setup steps, before any lane): for every service, the copy and the image root.
   - Postgres (D1): `docker exec -u postgres <c> pg_basebackup -U <user> -D <dir> -X stream -c fast`, `docker cp`, the
-    image's postgres uid/gid, mode 700.
-  - Redis/Valkey (M2, probe P6): `docker exec <c> valkey-cli SAVE` (or redis-cli), `docker cp` of dump.rdb.
+    image's postgres uid/gid, mode 700. The copy's pg_hba `local` lines take the method the service applies to the job's
+    TCP connection (hook interface amendment point 4); the image's own psql is required (point 3).
+  - Redis/Valkey (M2, probe P6): `docker exec <c> valkey-cli SAVE` (or redis-cli), `docker cp` of dump.rdb; the
+    service's ACL users (requirepass included) are re-applied to the lane server (point 4).
   - The image's root filesystem: `docker create` + `docker export`, once per image id, cached.
   - Any failure: HookStart.one_lane with the reason (the job runs in one lane). ports = the services' job ports.
 lane_up: per service, in this (the engine's) mount namespace and under the lane store, never inside the lane root: an
@@ -19,9 +21,9 @@ lane_up: per service, in this (the engine's) mount namespace and under the lane 
 hold: closes each proxy's hash interval and records, per service and per connection, the hash of the bytes the
   service sent to the job since the previous hold (Postgres BackendKeyData left out). No fingerprint per hold (M2
   drops D2's per-hold machinery).
-fingerprints(lane): the services' fingerprints now (Postgres plain and canon, pgfp.py; Valkey, valkeyfp.py), for the
-  boundary check; byte_hashes(lane, hold): what hold recorded. These two are additions next to the contract, which is
-  unchanged.
+fingerprints(lane) -> {key: digest} and byte_hashes(lane, hold) -> {key: [{conn, sha256, bytes}]}: the boundary
+  check's two calls, part of the contract from the hook interface amendment (point 1; hooks.py itself follows when M0
+  ships it); keys are <kind>-<port>. fingerprints_detail(lane) gives the fingerprints behind the digests.
 verdicts: empty (D2's cross-lane writer rule is dropped).
 lane_down: stops the servers and proxies, unmounts, removes the service directories.
 
@@ -61,13 +63,14 @@ class Service:
     kind: str               # 'postgres' or 'valkey' (Redis images too)
     container: str          # the job's service container
     port: int               # the job's port for it
-    user: str | None = None         # Postgres: the service's superuser (POSTGRES_USER)
-    password: str | None = None
-    database: str | None = None     # Postgres: the job's database (POSTGRES_DB)
+    user: str | None = None         # Postgres: None = from the container's POSTGRES_USER (default postgres)
+    password: str | None = None     # Postgres: None = POSTGRES_PASSWORD; Valkey: the password the job uses (REDIS_URL)
+    database: str | None = None     # Postgres: None = POSTGRES_DB (default: the user)
 
     @property
     def key(self):
-        return '%s:%d' % (self.kind, self.port)
+        """The service key of the hook contract (hook interface amendment point 1): <kind>-<port>."""
+        return '%s-%d' % (self.kind, self.port)
 
 
 def _after(args, names):
@@ -77,6 +80,18 @@ def _after(args, names):
         if os.path.basename(a) in names:
             return args[i + 1:]
     return []
+
+
+class _OneLane(Exception):
+    """A cause that runs the job in one lane (its text is the reason)."""
+
+
+def _is_ip(a):
+    import ipaddress
+    try:
+        ipaddress.ip_address(a); return True
+    except ValueError:
+        return False
 
 
 def _run(args, **k):
@@ -109,7 +124,9 @@ class ServicesHook:
             for s in self.services:
                 if s.kind not in DATADIR:
                     return H.HookStart(one_lane='service %s: kind %s has no copy (it would be a door)' % (s.key, s.kind))
-                self.copies[s.key] = self._copy(s, os.path.join(work, s.key.replace(':', '-')))
+                self.copies[s.key] = self._copy(s, os.path.join(work, s.key))
+        except _OneLane as e:
+            return H.HookStart(one_lane=str(e))
         except (RuntimeError, OSError, ValueError) as e:
             return H.HookStart(one_lane='service copy failed: %s' % e)
         return H.HookStart(ports={s.port for s in self.services})
@@ -134,9 +151,17 @@ class ServicesHook:
     def _copy(self, s, d):
         shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
         image_id, root = self._image(s.container)
-        info = json.loads(_ok(['docker', 'inspect', s.container], 'docker inspect')) [0]
+        info = json.loads(_ok(['docker', 'inspect', s.container], 'docker inspect'))[0]
         args = list(info['Args'] or [])
+        cenv = dict(e.split('=', 1) for e in (info['Config'].get('Env') or []) if '=' in e)
         if s.kind == 'postgres':
+            # the service's own credentials, from the container (point 4: the engine authenticates as the service asks)
+            s.user = s.user or cenv.get('POSTGRES_USER') or 'postgres'
+            s.password = s.password if s.password is not None else cenv.get('POSTGRES_PASSWORD', '')
+            s.database = s.database or cenv.get('POSTGRES_DB') or s.user
+            psql = self._image_psql(root)
+            if not psql:
+                raise _OneLane("service %s: the image has no psql of its own (the fingerprint never uses the host's client)" % s.key)
             uid, gid = self._ids(root, 'postgres')
             _ok(['docker', 'exec', '-u', 'postgres', s.container, 'sh', '-c',
                  'rm -rf /tmp/fenvix-base && pg_basebackup -U "$1" -D /tmp/fenvix-base -X stream -c fast', 'sh', s.user],
@@ -144,24 +169,87 @@ class ServicesHook:
             _ok(['docker', 'cp', '-q', s.container + ':/tmp/fenvix-base', os.path.join(d, 'base')], 'docker cp')
             _run(['docker', 'exec', s.container, 'rm', '-rf', '/tmp/fenvix-base'])
             base = os.path.join(d, 'base')
+            self._hba_as_service(s, info, base)
             _ok(['chown', '-R', '%d:%d' % (uid, gid), base], 'chown'); os.chmod(base, 0o700)
             args = _after(args, ('postgres',))
             run_as = 'postgres'
+            extra = {'psql': psql}
         else:
             user = 'valkey' if self._has_user(root, 'valkey') else 'redis'
             uid, gid = self._ids(root, user)
             cli = 'valkey-cli' if os.path.exists(os.path.join(root, 'usr/local/bin/valkey-cli')) else 'redis-cli'
-            out = _ok(['docker', 'exec', s.container, cli, 'SAVE'], '%s SAVE in %s' % (cli, s.container))
+            # with the job's password when the service asks for one (a setup step's requirepass or ACL)
+            call = ['docker', 'exec', '-e', 'REDISCLI_AUTH=' + (s.password or ''), s.container, cli] if s.password else                 ['docker', 'exec', s.container, cli]
+            out = _ok(call + ['SAVE'], '%s SAVE in %s' % (cli, s.container))
+            if 'NOAUTH' in out or 'WRONGPASS' in out:
+                raise _OneLane("service %s asks for a password the engine does not have (the job's REDIS_URL)" % s.key)
             if 'OK' not in out:
                 raise RuntimeError('%s SAVE: %s' % (cli, out.strip()))
-            ddir = _ok(['docker', 'exec', s.container, cli, 'CONFIG', 'GET', 'dir'], 'CONFIG GET dir').split()[-1]
-            dbf = _ok(['docker', 'exec', s.container, cli, 'CONFIG', 'GET', 'dbfilename'], 'CONFIG GET dbfilename').split()[-1]
+            ddir = _ok(call + ['CONFIG', 'GET', 'dir'], 'CONFIG GET dir').split()[-1]
+            dbf = _ok(call + ['CONFIG', 'GET', 'dbfilename'], 'CONFIG GET dbfilename').split()[-1]
+            # the service's users and passwords (requirepass is the default user's): applied to the lane server with
+            # ACL SETUSER before the proxy opens, so the lane asks the job for what the service asks (point 4)
+            acl = [l for l in _ok(call + ['ACL', 'LIST'], 'ACL LIST').splitlines() if l.startswith('user ')]
             base = os.path.join(d, 'base'); os.makedirs(base)
             _ok(['docker', 'cp', '-q', '%s:%s/%s' % (s.container, ddir, dbf), os.path.join(base, 'dump.rdb')], 'docker cp')
             _ok(['chown', '-R', '%d:%d' % (uid, gid), base], 'chown')
             args = _after(args, ('valkey-server', 'redis-server'))
             run_as = user
-        return {'base': base, 'img': root, 'image': image_id, 'uid': uid, 'gid': gid, 'args': args, 'run_as': run_as}
+            extra = {'acl': acl}
+        return {'base': base, 'img': root, 'image': image_id, 'uid': uid, 'gid': gid, 'args': args, 'run_as': run_as, **extra}
+
+    def _image_psql(self, root):
+        import glob
+        cands = ['usr/local/bin/psql', 'usr/bin/psql'] + sorted(os.path.relpath(x, root) for x in glob.glob(os.path.join(root, 'usr/lib/postgresql/*/bin/psql')))
+        for c in cands:
+            if os.path.exists(os.path.join(root, c)):
+                return '/' + c
+        return None
+
+    def _hba_as_service(self, s, info, base):
+        """Point 4: the copy's `local` lines take the method of the service's pg_hba line that matches a TCP connection
+        from the job's address (the address the service sees for a published port: its network's gateway). A rule that
+        cannot be decided (no matching line for the job's database and user, pg_hba.conf outside the data directory)
+        runs the job in one lane."""
+        import ipaddress
+        hba = os.path.join(base, 'pg_hba.conf')
+        if not os.path.exists(hba):
+            raise _OneLane('service %s: pg_hba.conf is not in the data directory' % s.key)
+        nets = (info.get('NetworkSettings') or {}).get('Networks') or {}
+        gws = [n.get('Gateway') for n in nets.values() if n.get('Gateway')]
+        if not gws:
+            raise _OneLane("service %s: no network gateway: the job's address as the service sees it is unknown" % s.key)
+        addr = ipaddress.ip_address(gws[0])
+        lines = open(hba).read().splitlines()
+        method = None
+        for l in lines:
+            f = l.split('#', 1)[0].split()
+            if len(f) < 5 or f[0] not in ('host', 'hostnossl'):
+                continue
+            if f[1] not in ('all', s.database) or f[2] not in ('all', s.user):
+                continue
+            a, rest = f[3], f[4:]
+            if '/' in a:
+                ok = addr in ipaddress.ip_network(a, strict=False)
+            elif a == 'all':
+                ok = True
+            elif len(rest) >= 2 and _is_ip(a):        # address and netmask columns
+                ok = addr in ipaddress.ip_network('%s/%s' % (a, rest[0]), strict=False); rest = rest[1:]
+            else:
+                ok = False                            # host names, samehost, samenet: not decided here
+            if ok:
+                method = rest[0]
+                break
+        if not method:
+            raise _OneLane("service %s: no pg_hba line matches the job's address %s" % (s.key, addr))
+        out = []
+        for l in lines:
+            f = l.split('#', 1)[0].split()
+            if len(f) >= 4 and f[0] == 'local':
+                out.append('%s %s %s %s   # fenvix: as the service applies to the job (%s)' % (f[0], f[1], f[2], method, addr))
+            else:
+                out.append(l)
+        open(hba, 'w').write('\n'.join(out) + '\n')
 
     def _has_user(self, root, name):
         try:
@@ -178,7 +266,7 @@ class ServicesHook:
 
     # ---- lanes
     def _dir(self, lane, s):
-        return os.path.join(lane.store, 'services', s.key.replace(':', '-'))
+        return os.path.join(lane.store, 'services', s.key)
 
     def lane_up(self, job, lane):
         self.lanes[lane.n] = {}
@@ -195,7 +283,7 @@ class ServicesHook:
     def _lane_service(self, lane, s):
         c = self.copies[s.key]
         d = self._dir(lane, s)
-        st = {'dir': d, 'mounts': [], 'server': None, 'proxy': None}
+        st = {'dir': d, 'mounts': [], 'server': None, 'proxy': None, 'img': os.path.join(d, 'img')}
         self.lanes[lane.n][s.key] = st
         for x in ('iu', 'iw', 'du', 'dw', 'img'):
             os.makedirs(os.path.join(d, x), exist_ok=True)
@@ -236,6 +324,8 @@ class ServicesHook:
         self._wait(lambda: self._server_ready(s, st), 'server %s' % s.key, st['server'])
         if s.kind == 'postgres':
             st['jobstart'] = pgfp.jobstart(self._pgconn(s, st))
+        else:
+            self._apply_acl(s, st)
         ctl = os.path.join(d, 'proxy.ctl')
         st['ctl'] = ctl
         st['proxy'] = subprocess.Popen(['nsenter', '--net', '-t', str(lane.init_pid), sys.executable, os.path.join(_HERE, 'svcproxy.py'),
@@ -262,18 +352,36 @@ class ServicesHook:
         raise RuntimeError('%s not ready in %.0f s' % (what, READY_S))
 
     def _pgconn(self, s, st):
-        return pgfp.Conn(st['sockdir'], s.port, s.user, s.password or '', s.database)
+        # the image's own psql, inside the service root (point 3); the socket directory as the chroot sees it
+        c = self.copies[s.key]
+        return pgfp.Conn('/run/fenvix-svc', s.port, s.user, s.password or '', s.database,
+                         psql=['chroot', st['img'], '/usr/bin/env', '-i', 'LANG=C.UTF-8', c['psql']])
 
     def _server_ready(self, s, st):
         if not os.path.exists(st['sock']):
             return False
         if s.kind == 'postgres':
-            return _run(['pg_isready', '-q', '-h', st['sockdir'], '-p', str(s.port), '-U', s.user, '-d', s.database]).returncode == 0
+            try:
+                pgfp._q(self._pgconn(s, st), s.database, 'select 1')
+                return True
+            except pgfp.FingerprintError:
+                return False
         try:
             c = valkeyfp.Client(st['sock'], 0, timeout=1.0); r = c.call('PING'); c.close()
             return r == 'PONG'
         except (OSError, valkeyfp.FingerprintError):
             return False
+
+    def _apply_acl(self, s, st):
+        """Valkey: the service's users, the default user last (so this connection's own rights hold until the end).
+        Sent on the server's private socket before the proxy opens."""
+        c = valkeyfp.Client(st['sock'], 0)
+        try:
+            for l in sorted(self.copies[s.key]['acl'], key=lambda l: l.split()[1] == 'default'):
+                f = l.split()
+                c.call('ACL', 'SETUSER', f[1], 'reset', *f[2:])
+        finally:
+            c.close()
 
     def _proxy_ready(self, lane, s, st):
         if not os.path.exists(st['ctl']):
@@ -299,16 +407,25 @@ class ServicesHook:
         return H.HookHold()
 
     def byte_hashes(self, lane, hold_id):
-        return self.hashes.get((lane.n, hold_id))
+        """Hook contract (interface amendment point 1): service key -> [{conn, sha256, bytes}] for the interval that
+        ended at that hold ('reset' included, point 2); {} for a hold not recorded."""
+        return self.hashes.get((lane.n, hold_id), {})
 
     def fingerprints(self, lane):
+        """Hook contract (interface amendment point 1): service key -> canonical fingerprint digest, taken through the
+        server's private socket. A fingerprint that cannot be taken raises (the boundary fails closed)."""
+        return {k: (pgfp.digest(v) if k.startswith('postgres-') else valkeyfp.digest(v)) for k, v in self.fingerprints_detail(lane).items()}
+
+    def fingerprints_detail(self, lane):
+        """The fingerprints behind the digests: Postgres plain and canon per database and the server part (P5 measures
+        both forms), Valkey per database."""
         out = {}
         for s in self.services:
             st = self.lanes[lane.n][s.key]
             if s.kind == 'postgres':
                 out[s.key] = pgfp.fingerprint(self._pgconn(s, st), st['jobstart'])
             else:
-                out[s.key] = valkeyfp.fingerprint(st['sock'], 0)
+                out[s.key] = valkeyfp.fingerprint(st['sock'], 0, password=s.password)
         return out
 
     def server_pids(self, lane):
@@ -316,7 +433,7 @@ class ServicesHook:
 
     def lane_down(self, lane):
         for key, st in self.lanes.get(lane.n, {}).items():
-            for p, sig in ((st.get('proxy'), signal.SIGTERM), (st.get('server'), signal.SIGINT if key.startswith('postgres') else signal.SIGTERM)):
+            for p, sig in ((st.get('proxy'), signal.SIGTERM), (st.get('server'), signal.SIGINT if key.startswith('postgres-') else signal.SIGTERM)):
                 if p and p.poll() is None:
                     p.send_signal(sig)
                     try:

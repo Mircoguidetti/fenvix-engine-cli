@@ -4,7 +4,8 @@ Two forms, both callable (probe P5 measures with and without): 'plain', fp2's co
 rule11-iso-probes/d1docker/fp2.sh: live rows of user tables in ctid order, every sequence's value, every pg_catalog
 table minus the fixed volatile set, settings, postgresql.auto.conf, prepared transactions, replication slots,
 subscriptions), and 'canon', the same with pg_class.relfilenode written as 'jobstart' (equal to the value at job start
-for that oid) or 'new'. Runs against real PostgreSQL 16 (the job image postgres:16-alpine) through dockerd.
+for that oid) or 'new'. Runs against real PostgreSQL 16 (the job image postgres:16-alpine) through dockerd, with the
+image's own psql (hook interface amendment 20261203 point 3: never the host's client), reached here with `docker exec`.
 """
 import os
 import shutil
@@ -22,13 +23,13 @@ IMAGE = 'postgres:16-alpine'
 
 
 def _docker_ok():
-    if not shutil.which('docker') or not shutil.which('psql'):
+    if not shutil.which('docker'):
         return False
     r = subprocess.run(['docker', 'image', 'inspect', IMAGE], capture_output=True)
     return r.returncode == 0
 
 
-needs = pytest.mark.skipif(not _docker_ok(), reason='needs dockerd, the image postgres:16-alpine and psql')
+needs = pytest.mark.skipif(not _docker_ok(), reason='needs dockerd and the image postgres:16-alpine')
 
 SCHEMA = ("create table t (id serial primary key, v text); insert into t (v) values ('a'), ('b'); "
           "create table u (id serial primary key, w text)")
@@ -65,7 +66,8 @@ class Server:
 
     def conn(self):
         from lanes import pgfp
-        return pgfp.Conn('127.0.0.1', self.port, 'app', 'pw', 'appdb')
+        # the image's own psql, inside the server's own root (here: the container)
+        return pgfp.Conn('127.0.0.1', 5432, 'app', 'pw', 'appdb', psql=['docker', 'exec', '-i', self.name, 'psql'])
 
     def rm(self):
         subprocess.run(['docker', 'rm', '-f', self.name], capture_output=True)
@@ -193,4 +195,20 @@ def test_unreachable_server_raises():
     no_claim=timeouts on a hung server."""
     from lanes import pgfp
     with pytest.raises(pgfp.FingerprintError):
-        pgfp.fingerprint(pgfp.Conn('127.0.0.1', 1, 'app', 'pw', 'appdb'), {})
+        pgfp.fingerprint(pgfp.Conn('127.0.0.1', 1, 'app', 'pw', 'appdb', psql=['psql']), {})
+
+
+@needs
+def test_digest_is_one_string_for_the_contract(two):
+    """card: protects=digest() gives the one string per service the hook contract carries (canonical form: every
+    database's canon hash and the server hash), equal for equal states and different otherwise; fails_when=the digest
+    drops the server part or a database, or follows 'plain'; no_claim=nothing beyond fingerprint()."""
+    from lanes import pgfp
+    a, b = two
+    ja, jb = pgfp.jobstart(a.conn()), pgfp.jobstart(b.conn())
+    a.q("truncate t restart identity"); b.q("create table s (i int); drop table s; truncate t restart identity")
+    da, db_ = pgfp.digest(pgfp.fingerprint(a.conn(), ja)), pgfp.digest(pgfp.fingerprint(b.conn(), jb))
+    assert isinstance(da, str) and da == db_
+    b.q("begin; insert into u (w) values ('z'); prepare transaction 'fx2'")
+    assert pgfp.digest(pgfp.fingerprint(b.conn(), jb)) != da
+    b.q("rollback prepared 'fx2'")
