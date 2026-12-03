@@ -649,6 +649,21 @@ def wf2(name, run, cwd=None, paths=None, job="test"):
     return "\n".join(l) + "\n"
 
 
+class TreeReadError(unittest.TestCase):
+    def test_W22_a_tree_read_error_does_not_stop_plan_b(self):
+        """A row whose A tree read failed (404) can never be picked; plan_b skips it instead of stopping there."""
+        with World() as w:
+            bad = w.add(1, k3=K3_NO, a={"tree": {"status": 404, "url": "u", "message": "Not Found"}})
+            del w.picks[bad]
+            ok = w.add(2, k3=K3_NO)
+            self.assertEqual([e["repo"] for e in P.plan_b(50)[0]], [ok])
+        with World() as w:
+            nopick = w.add(1, k3=K3_NO)       # tree read fine, not picked yet: the plan still stops (star order)
+            del w.picks[nopick]
+            w.add(2, k3=K3_NO)
+            self.assertEqual(P.plan_b(50)[0], [])
+
+
 class LibraryJob(unittest.TestCase):
     """Amendment W2-A1 (coordinator, founder-approved): the job that counts tests the application itself."""
 

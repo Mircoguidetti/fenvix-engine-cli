@@ -596,6 +596,8 @@ def plan_b(n, dry=False):
             continue
         p = load_pick(r)
         if p is None:
+            if (A[r].get("tree") or {}).get("status") not in (None, 200):
+                continue  # W2-2: the A tree read failed (e.g. 404): never pickable, so it must not stop the plan
             break  # keep star order: stop at the first candidate not yet picked
         if p.get("none") or p.get("error"):
             continue
