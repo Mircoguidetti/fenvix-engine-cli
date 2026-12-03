@@ -1,0 +1,44 @@
+{
+"mode": "W",
+"entries": [
+{
+"repo": "twentyhq/twenty",
+"workflow_file": "ci-server.yaml",
+"event": "pull_request",
+"job_regex": "^server-integration-test / server-integration-test \\(\\d+\\)$",
+"n": 10,
+"why": "T3 extension: sharded serial suites (coordinator 2026-12-03)"
+},
+{
+"repo": "twentyhq/twenty",
+"workflow_file": "ci-server-integration-test-timings.yaml",
+"job_regex": "server-integration-test \\(\\d+\\)$",
+"n": 10,
+"why": "T3 extension: sharded serial suites (coordinator 2026-12-03)"
+},
+{
+"repo": "medusajs/medusa",
+"workflow_file": "action.yml",
+"branch": "develop",
+"job_regex": "^(Package Integration Tests \\((slow|fast)\\)|HTTP Integration Tests|Module Integration Tests) - Shard \\d+$",
+"n": 10,
+"why": "T3 extension: sharded serial suites (coordinator 2026-12-03)"
+},
+{
+"repo": "calcom/cal.com",
+"workflow_file": "pr.yml",
+"event": "pull_request_target",
+"job_regex": "^Tests / (Integration|E2E API v2 \\(\\d+/4\\))$",
+"n": 10,
+"why": "T3 extension: sharded serial suites (coordinator 2026-12-03)"
+},
+{
+"repo": "payloadcms/payload",
+"workflow_file": "main.yml",
+"branch": "main",
+"job_regex": "^int-(postgres(-custom-schema|-uuid|-uuidv7|-read-replica)?|supabase) \\(\\d/3\\)$",
+"n": 10,
+"why": "T3 extension: sharded serial suites (coordinator 2026-12-03)"
+}
+]
+}

@@ -1,0 +1,44 @@
+{
+"mode": "W",
+"entries": [
+{
+"repo": "triggerdotdev/trigger.dev",
+"workflow_file": "pr_checks.yml",
+"event": "merge_group",
+"job_regex": "^(webapp / 🧪 Unit Tests: Webapp \\(\\d, 6\\)|internal / 🧪 Unit Tests: Internal \\(\\d\\)|packages / 🧪 Unit Tests: Packages \\(\\d, 3\\))$",
+"n": 10,
+"why": "T3 extension: sharded serial suites (coordinator 2026-12-03)"
+},
+{
+"repo": "triggerdotdev/trigger.dev",
+"workflow_file": "publish.yml",
+"branch": "main",
+"job_regex": "^units / (webapp / 🧪 Unit Tests: Webapp \\(\\d, 6\\)|internal / 🧪 Unit Tests: Internal \\(\\d\\)|packages / 🧪 Unit Tests: Packages \\(\\d, 3\\))$",
+"n": 10,
+"why": "T3 extension: sharded serial suites (coordinator 2026-12-03)"
+},
+{
+"repo": "n8n-io/n8n",
+"workflow_file": "ci-pull-requests.yml",
+"event": "merge_group",
+"job_regex": "^DB Tests / Postgres \\d+ Integration \\(\\d/3\\)$",
+"n": 10,
+"why": "T3 extension: sharded serial suites (coordinator 2026-12-03)"
+},
+{
+"repo": "lightdash/lightdash",
+"workflow_file": "ai-agent-integration-tests.yml",
+"job_regex": "^ai-agent-tests \\(",
+"n": 10,
+"why": "T3 extension: sharded serial suites (coordinator 2026-12-03)"
+},
+{
+"repo": "formbricks/formbricks",
+"workflow_file": "integration-tests.yml",
+"event": "merge_group",
+"job_regex": "^Better Auth integration tests$",
+"n": 10,
+"why": "T3 extension: sharded serial suites (coordinator 2026-12-03)"
+}
+]
+}
