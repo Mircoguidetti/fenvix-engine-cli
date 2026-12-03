@@ -1,0 +1,110 @@
+NOT DONE
+
+# Block E: the exam machine — report
+
+Branch `claude/exam-machine` (from `claude/release-1` at 028dfbf65). Work order: new-brain
+`gstack/projects/Mircoguidetti-new-brain/specs/20261203-exam-machine.md` at 30bfb43. This file is updated as the
+suites run; the table section is filled when each exam finishes.
+
+## What exists
+
+| Piece | File |
+|---|---|
+| Entry point | `harness/exam/exam.py run --suite <name> --engine '<template>' --out <dir>`; also `qualify` (serial run 1 alone) and `render` |
+| Difference rule, unstable check, missing tests, ratio, fit | `harness/exam/rules.py` (pure; unit-tested) |
+| Per-test results (JUnit for Vitest/node:test, Jest JSON, fenvix `outcomes.json`) | `harness/exam/reports.py` |
+| One job from a clean checkout (checkout, services, install, database preparation, test step), phases timed | `harness/exam/job.py` |
+| GitHub median (last 10 successful runs of the job on the default branch, Actions API) | `harness/exam/github.py` + `ghclient.py` (copied from `claude/target-20` 2255ca7) |
+| Suite specs | `harness/exam/suites/{rekey,capir,plur,backenly,codex-multi-auth,ironcurtain}.json` |
+| Unattended queue (order of the work order; first 3 that pass serially; engine exam + self-test) | `harness/exam/run_queue.sh` |
+| Corpus (38 cases) and its runner | `harness/exam/corpus/{cases.json,run_corpus.py,probe_run.sh,probe/}` |
+| Manifests | `harness/exam/MANIFEST.sha256`, `harness/exam/corpus/MANIFEST.sha256`; `harness/exam/manifest.py write|check` |
+| CI guard | `.github/workflows/exam-guard.yml` |
+| Unit tests | `harness/exam/tests/test_rules.py` |
+
+## How a run is made (choices, founder rule 3)
+
+- Every one of the 3 serial and 3 engine runs is the whole job from a clean start: a fresh clone of the pinned commit
+  (from a local bare mirror), fresh service containers (a fresh database), cold package caches (npm, pnpm store, yarn,
+  XDG cache in the run's own directory), an empty engine cache (`FENVIX_CACHE_ROOT` per run), then install, the
+  database preparation steps, the test step. The arms differ only in the test command.
+- Phases: checkout, setup (starting the services and waiting for them), install, db_prepare (every workflow step
+  between install and the test step: build, lint, typecheck, migrations), test. Our wall = their sum.
+- Service images are pulled once outside the timed phases. Docker Hub answered `429 Too Many Requests` to anonymous
+  pulls from this network; the same image is then pulled from `mirror.gcr.io` and tagged with the job's name.
+- Variables of this agent session (`CLAUDE*`, `ANTHROPIC_*`, ...) are removed from the job's environment (light_measure
+  REPORT 4: tools react to them). Proxy variables stay.
+- Per-test results come from the runner's own report, written to a path outside the checkout (`{report}`). For
+  `fenvix-run node` the reporter arguments are passed through to detjs and the report is written (checked on the
+  light_measure F1 fixture); if an engine does not write it, its `outcomes.json` is read.
+- Differences: a test with the same outcome in the 3 serial runs and a different one in at least one engine run.
+  Each such file then runs 10 more times serially on serial run 3's kept checkout (fresh services and the prepare
+  steps marked `db` each time); a test whose outcome changes there (or that is absent) is unstable and not counted.
+  Missing: a test present in all 3 serial runs and absent from an engine run, or present in an engine run and in no
+  serial run; always counted, never cleared by the 10 runs. A test whose outcome already varies across the 3 serial
+  runs is listed as "variable in serial" and not counted.
+- "Pass serially" (choosing the suites): serial run 1 completes every phase and the test step exits 0.
+- The self-test reuses the 3 serial runs of the same suite's engine exam (`--serial-from`): same reference, the
+  engine arm is the serial command itself.
+- Toolchains: Node of the declared major, latest of that line from nodejs.org (as the light_measure job files).
+- Engine: `fenvix-run node` and detjs from this branch's tree (`runner/fenvix-run`, `node node/scripts/build.js`),
+  installed into `/root/exam/fenvix-home` as `runner/bootstrap.sh`'s `build_detjs` lays it out. Template:
+  `fenvix-run node --project {workdir} --runner {runner} --out {out} -- {serial_args}`.
+
+## Acceptance
+
+### 1-2. Exams and self-tests
+
+The queue: `harness/exam/run_queue.sh /root/exam/q1` (log `QUEUE.txt`).
+
+| Suite | Qualify (serial run 1) | Engine exam | Self-test |
+|---|---|---|---|
+| rekey-dev/rekey | FAIL: test step exit 1; 4006 passed, 2 failed, 3 skipped; wall 2374.5 s — MEASURED (4 vCPU Xeon @ 2.10GHz, 16 GiB) | not run | not run |
+
+Why rekey fails: `node_modules/.bin/vitest run --coverage ... --reporter=junit ...` in `apps/api` (spec
+`suites/rekey.json`); the 2 failing tests need public DNS (`plain http webhook URLs > the outbound guard refuses public
+http in production, ...` and `assertSafeUrlResolved returns the addresses it approved > returns at least one address
+for a public host`). This container resolves no public name: `getent hosts example.com` exits 2, Node's
+`dns.lookup('example.com')` gives `ENOTFOUND`. The project is not adapted; the next suite is taken.
+
+### 3. Manifest and CI guard
+
+- `python3 harness/exam/manifest.py write` -> 10 files in `harness/exam/MANIFEST.sha256`, 423 in
+  `harness/exam/corpus/MANIFEST.sha256` (first commit c3578439).
+- Test branch `claude/exam-guard-test` (commit 45cb9415): `echo "# guard test edit" >> harness/exam/exam.py`, committed
+  and pushed. Locally `python3 harness/exam/manifest.py check --ref origin/claude/exam-machine`:
+  ```
+  changed: harness/exam/exam.py (sha256 da5021f11032, manifest bd875d3fd71c)
+  exam guard: FAIL (1 difference(s) against the manifests of origin/claude/exam-machine)
+  ```
+  exit 1. On GitHub: run https://github.com/Mircoguidetti/fenvix-engine-cli/actions/runs/47101472564, job `guard`
+  failure (log: `branch claude/exam-guard-test, manifests of origin/claude/exam-machine`, the same two lines,
+  `##[error]Process completed with exit code 1.`). The same workflow on `claude/exam-machine` passes (run 47101435248).
+- **Deleting the test branch: BLOCKED.** `git push origin --delete claude/exam-guard-test` -> `error: RPC failed; HTTP
+  403` and `gh api -X DELETE repos/mircoguidetti/fenvix-engine-cli/git/refs/heads/claude/exam-guard-test` -> `Write access
+  to this GitHub API path is not permitted through this proxy. (HTTP 403)`. This session's network policy refuses ref
+  deletion. The branch is still on the remote (local copy deleted); it has to be deleted from outside this session.
+
+### 4. Corpus
+
+`python3 harness/exam/corpus/run_corpus.py --case e2e-j4-r10`:
+```
+== e2e-j4-r10: PASS
+   $ /usr/bin/python3 -I .../harness/exam/corpus/probe/analyze7.py .../harness/exam/corpus/probe/snaps (exit 0)
+   diff empty
+```
+The 37 isolated cases (`r7..r11-iso-*.txt`) are re-made by the probe itself (bpftrace 0.20.2 installed in this
+container, tracefs mounted, user `runner` 1001, `kernel.io_uring_disabled=2` during the corpus run only).
+
+## Stopped items (the order does not settle them; not invented)
+
+- **GitHub median: UNKNOWN for every suite.** The Actions API of a repository outside this session's scope answers
+  403 ("GitHub access to this repository is not enabled for this session"); `add_repo` with read access attaches nothing
+  for public repositories (git reads only), API access needs push access to a third-party repository, which this
+  session should not request. So ratio and fit are UNKNOWN (no fallback, as the order says). `github.py` is
+  unit-tested against a fake client and runs as is wherever the API answers.
+- **The CI guard runs only on branches that carry `.github/workflows/exam-guard.yml`.** Builders branch from the trunk,
+  which does not have it, and this branch never merges into the trunk. Where the workflow lives on the trunk is the
+  coordinator's decision.
+- **Matrix and multi-call jobs** (rekey's 4 shards, plur's Node matrix): the GitHub job regex and `sum`/`max` per run
+  are written in each suite spec; checked against no API answer (none available).
