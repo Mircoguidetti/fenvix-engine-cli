@@ -200,3 +200,77 @@ echo "== $(date -u +%FT%TZ) done $RD"
 ```
 
 It was launched for both apps as `setsid nohup bash -c "bash probe84.sh plur /srv/tri/plur-p84; bash probe84.sh capir /srv/tri/capir-p84; echo P84 END" > /srv/tri/p84-chain.log`. The groupings above were made from analyze_m.txt, decision.txt, rec/*/results.json and the traces by two scripts in the same scratch directory (sum84.py, kinds84.py).
+
+## The 11 of 1072
+
+The coordinator's item (22:38): plur's command runs 11 of the job's 1072 test files (files.txt `11 1072`). Why, and what would the full test step need?
+
+The source is plur 8a64cfd, in the job's checkout at /home/runner/plur after job.sh. The counts are MEASURED with `pnpm exec vitest list --filesOnly [--project P]`, as the job user with plur/testenv.sh's environment, the same way plur/files.sh counts. The file lists are in /tmp/claude-0/s/554967275221/scratchpad/plur-list/.
+
+### 1. What the job's `pnpm test` runs
+
+- **One command:** ci.yml:201 `pnpm test`, with `PLUR_TEST_POSTGRES_URL=postgres://plur_test:plur_test_only@127.0.0.1:5432/plur_test`. The root package.json defines `"test": "vitest run"`. That is one Vitest run at the root:
+  - no `pnpm -r`;
+  - no `--filter`;
+  - no per-package `test` scripts. The packages' own `vitest run` scripts are not called by this step.
+- **Projects:** the root vitest.config.ts declares `test.projects`, so that one run covers 12 Vitest projects (Vitest 4.1.x).
+- **Other runners:** none. This step has no node:test and no Jest. No test file under packages/ or scripts/ imports `node:test` or Jest.
+- **Not in this step:**
+  - the separate dsh job's `pnpm --filter @plur-ai/dsh test`;
+  - "Run examples" (`pnpm --filter @plur-ai/examples run all`, example scripts);
+  - the Python checks.
+
+| project | from | test files | file parallelism |
+|---|---|---|---|
+| @plur-ai/core | packages/core/vitest.config.ts (excludes PGLITE_SUITES) | 560 | Vitest default (parallel) |
+| @plur-ai/cli | packages/cli/vitest.config.ts (excludes SPAWN_SUITES) | 266 | default (parallel) |
+| @plur-ai/mcp | packages/mcp | 117 | default (parallel) |
+| @plur-ai/dsh | packages/dsh | 32 | default (parallel) |
+| @plur-ai/opencode | packages/opencode | 22 | default (parallel) |
+| @plur-ai/claw | packages/claw | 19 | default (parallel) |
+| @plur-ai/ui | packages/ui | 6 | default (parallel) |
+| @plur-ai/migrate | packages/migrate | 6 | default (parallel) |
+| @plur-ai/gateway | packages/gateway | 4 | default (parallel) |
+| release-scripts | inline, root `scripts`, `test/*.test.ts` | 5 | default (parallel) |
+| cli-spawn | inline, packages/cli, 13 named spawn suites | 13 | **`fileParallelism: false`** |
+| core-pglite | inline, packages/core, PGLite and Postgres suites | 22 | **`fileParallelism: false`** |
+| **total** | | **1072** | |
+
+The sum of the projects, 1072, equals the root listing (`vitest list --filesOnly` with no project: 1072 lines), so no file is in two projects.
+
+### 2. What our app folder leaves out, and why
+
+- **Our command:** plur/testenv.sh runs `pnpm exec vitest run --project core-pglite packages/core/test/postgres-`, which is **11 files**.
+- **Why:** the scan order (specs/20261203-provability-scan.md, point 7) named plur's subject as "the core-pglite project's Postgres-server files (postgres-\*.test.ts), with PLUR_TEST_POSTGRES_URL set to the lane's database". The 11 files are what that order chose.
+- **The 1061 files left out:**
+  - **11 other core-pglite files:** pglite-adapter, pglite-backend-selection, pglite-duplicate-ids, pglite-embeddings-export, pglite-precision, pglite-recall-wiring, pglite-scope-pushdown, pglite-vector-scope-dilution, sync-index-error, embedding-staleness-812, packs-url.
+    - They are in the same serial project, and use the WASM PGLite (and the BGE embedder), not the Postgres service.
+    - Only the order's filter leaves them out. They run in the same arm as our 11, so the engine's per-file arm could take them as they are. Not tried.
+  - **13 cli-spawn files.** This is the other serial project, which spawns real CLI processes. It is also per-file-arm shaped. It is left out by the order only.
+  - **1037 files in the 10 parallel projects** (core 560, cli 266, mcp 117, dsh 32, opencode 22, claw 19, ui 6, migrate 6, gateway 4, release-scripts 5). They are left out by the order, and see 3 below. Five of them also read PLUR_TEST_POSTGRES_URL:
+    - formal-r2-persist-shape;
+    - formal-r2-apply-persist-dupids;
+    - formal-r2-apply-persist-nothing-hidden;
+    - structured-body-search;
+    - audit-postgres-lock-loss.
+
+    So the order's "Postgres-server files" by name are not all of the step's files that use the Postgres service: these 5 run in the parallel @plur-ai/core project.
+
+### 3. What the harness would need to run the full test step under proto_m.sh
+
+- **Several Vitest runs in one step: not needed for plur.** The step is one `vitest run`, and Vitest is its only runner.
+- **The exact gap: a file-parallel arm.**
+  - **How the engine runs files:** patch_vitest4.py hooks executeTests. When every task holds one file and is isolated (`tasks.every((t) => t.context.files.length === 1 && t.isolate !== false)`), it hands all the tasks to `__fenvixHold`. That function runs them **one at a time** (`for (const f of files) { ... await run(f); ... hold(k); }`), with a hold after each file.
+  - **Why it needs that:** the per-file read-sets are windows in time between `start-<key>` and `end-<key>` of the one runner main ("processes of the job tree born in a file window"). They are only well defined when no two files run at once.
+  - **What happens to plur under proto_m.sh** (read from the code, not run):
+    - In Vitest 4, every plur project uses the default forks pool and is isolated, so the condition is met. The patched main would run all 1072 files serially in the lane.
+    - But the job runs 1037 of them file-parallel (10 projects with Vitest's default fileParallelism). The lane would then run a different arm from the job's configured arm, against which the serial reference is measured.
+    - Passing `--no-file-parallelism` to make them serial would change the job's arm, which the order does not allow.
+    - Neither way reproduces the job's test step.
+  - **So the engine needs one of two things:**
+    - an arm in which several files run at once in one lane, with read-sets attributed per file by process (worker) rather than by time window, and holds that keep the parallel shape;
+    - or a rule that lets a parallel project be measured against a serial reference.
+- **Mixed arms in one run.** The root run mixes 2 serial projects (35 files) with 10 parallel ones (1037 files). The hold function writes `order` and takes the pre hold once (`st.pre`), at its first call. I have not checked whether Vitest 4.1 sends all 12 projects' tasks through one executeTests call or through several. If several, the second batch's files would run after the pre hold, without a new order. That is a second gap to check.
+- **Services and doors for the full step.**
+  - **Postgres:** the job's Postgres service is the only service. The lane already proxies it on JOBPGPORT. The 5 parallel core files above would need it too.
+  - **The BGE embedder** downloads from huggingface.co through this container's egress proxy, 127.0.0.1:36659, which appears as a door in the probe. That port is this container's, not plur's: on a GitHub runner there is no such proxy. To keep it out of the result, the lane would need the model in the checkout's cache before the run (for example, in job.sh's untimed part) or the runner's own network path.
