@@ -1,0 +1,2535 @@
+{
+ "run": "/srv/scan/rekey-1/scan",
+ "files": 111,
+ "configured_serial_s": 404.917,
+ "perfile_file_time_sum_s": 774.872007619,
+ "per_file_cost": 1.9136563977778163,
+ "times_s": [
+  15.69130642,
+  12.489901003,
+  8.968844779,
+  7.793589341,
+  9.753632045,
+  9.808556159,
+  15.54874483,
+  8.559342252,
+  86.621382818,
+  7.683488502,
+  6.732770376,
+  7.090080542,
+  8.76675864,
+  8.215941888,
+  7.493640348,
+  6.169710012,
+  9.062165872,
+  8.411332159,
+  7.628565036,
+  14.731918007,
+  8.631065297,
+  9.954411672,
+  5.899160503,
+  5.6211124,
+  2.231852963,
+  5.160629207,
+  6.380780092,
+  7.688815816,
+  8.335074042,
+  5.195636075,
+  5.861351017,
+  6.738765574,
+  5.121658789,
+  5.676520694,
+  5.602214381,
+  7.39577051,
+  5.620489899,
+  6.950841976,
+  6.941232799,
+  6.966288297,
+  5.377241487,
+  8.11304708,
+  2.622541909,
+  2.734422802,
+  5.537362224,
+  6.040394536,
+  2.483691309,
+  5.710493426,
+  8.909827131,
+  6.627749401,
+  4.95754302,
+  5.257675945,
+  4.992053279,
+  7.14202794,
+  5.686650309,
+  5.229613094,
+  6.212247241,
+  6.21279917,
+  4.58015892,
+  1.985622709,
+  4.993715386,
+  5.486870243,
+  5.632765614,
+  7.237802013,
+  4.724754815,
+  5.494432584,
+  4.906696792,
+  9.535877087,
+  5.252454644,
+  2.46741823,
+  4.395828841,
+  4.990729702,
+  7.002456047,
+  5.131810983,
+  5.32350577,
+  8.945689164,
+  33.801202628,
+  9.410084277,
+  6.142539851,
+  6.845186554,
+  5.115994677,
+  5.003892788,
+  2.196808027,
+  4.043860881,
+  4.351254291,
+  4.403697491,
+  7.031605739,
+  4.486459799,
+  6.906911562,
+  4.776428581,
+  4.881196897,
+  6.147296222,
+  5.141745518,
+  4.335459174,
+  5.141995272,
+  4.864531353,
+  5.166478873,
+  4.670901108,
+  1.368525043,
+  3.878849586,
+  4.208436343,
+  4.554310209,
+  4.338278546,
+  4.211346164,
+  4.039587898,
+  4.196023266,
+  1.423084421,
+  1.160496383,
+  1.159543381,
+  1.106538051,
+  1.230142886
+ ],
+ "unflushed": [],
+ "cuts": {
+  "1": {
+   "k": 1,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_memberships",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    1
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "2": {
+   "k": 2,
+   "provable": false,
+   "differing": [
+    "public.security_events"
+   ],
+   "first_reader": [
+    "public.security_events",
+    2
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 233, 0, 0, 0, 260, 7, 2157, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0])"
+  },
+  "3": {
+   "k": 3,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys"
+   ],
+   "first_reader": [
+    "public.security_events",
+    3
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 277, 0, 0, 0, 330, 7, 2706, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [4, 2, 0, 0, 1, 0, 0, 0, 2, 3, 15, 0, 3, 1, 8] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23])"
+  },
+  "4": {
+   "k": 4,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    4
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 5, 29, 310, 0, 0, 0, 380, 7, 3136, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [4, 2, 0, 0, 1, 0, 0, 0, 2, 3, 15, 0, 3, 1, 8] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 17, 2, 1, 1, 0, 0, 4, 6, 83, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 1, 1, 2, 0, 0, 0, 2, 1, 6, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "5": {
+   "k": 5,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    5
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "6": {
+   "k": 6,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.plan_prices",
+    "public.plans",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    6
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)"
+  },
+  "7": {
+   "k": 7,
+   "provable": false,
+   "differing": [
+    "public.email_logs",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.email_logs",
+    7
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)"
+  },
+  "8": {
+   "k": 8,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    8
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 15, 91, 667, 0, 0, 0, 858, 7, 7887, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [4, 2, 0, 0, 1, 0, 0, 0, 2, 3, 15, 0, 3, 1, 8] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 19, 3, 3, 1, 0, 0, 7, 6, 109, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 1, 1, 2, 0, 0, 0, 2, 1, 6, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "9": {
+   "k": 9,
+   "provable": false,
+   "differing": [
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    9
+   ],
+   "why": "service fingerprint (canon) differs; read-set: pg_class differs and is not a user relation of rekey_test (catalog or unknown: doubt); relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 15, 91, 667, 0, 0, 0, 895, 7, 7887, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [4, 2, 0, 0, 1, 0, 0, 0, 2, 3, 15, 0, 3, 1, 8] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 19, 3, 3, 1, 0, 0, 7, 6, 109, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 1, 1, 2, 0, 0, 0, 2, 1, 6, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "10": {
+   "k": 10,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    10
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 15, 91, 686, 0, 0, 0, 921, 7, 8184, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [4, 2, 0, 0, 1, 0, 0, 0, 2, 3, 15, 0, 3, 1, 8] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 19, 3, 3, 1, 0, 0, 7, 6, 109, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 1, 1, 2, 0, 0, 0, 2, 1, 6, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "11": {
+   "k": 11,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.plan_prices",
+    "public.plans",
+    "public.refresh_tokens",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    11
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)"
+  },
+  "12": {
+   "k": 12,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    12
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "13": {
+   "k": 13,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.support_capabilities",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants",
+    "public.webhook_endpoints"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    13
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "14": {
+   "k": 14,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    14
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 44, 216, 920, 3, 0, 0, 1290, 7, 11539, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [4, 2, 0, 0, 1, 0, 0, 0, 2, 3, 15, 0, 3, 1, 8] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 19, 3, 8, 1, 0, 0, 12, 6, 163, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 10, 10, 5, 5, 0, 0, 34, 4, 106, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 11, 11, 7, 0, 0, 0, 22, 1, 26, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "15": {
+   "k": 15,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    15
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 44, 216, 920, 3, 0, 0, 1346, 7, 11539, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [4, 2, 0, 0, 1, 0, 0, 0, 2, 3, 15, 0, 3, 1, 8] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 19, 3, 8, 1, 0, 0, 12, 6, 163, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 10, 10, 5, 5, 0, 0, 34, 4, 106, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 11, 11, 7, 0, 0, 0, 22, 1, 26, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "16": {
+   "k": 16,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.support_capabilities",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants",
+    "public.webhook_endpoints"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    16
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "17": {
+   "k": 17,
+   "provable": false,
+   "differing": [
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.application_roles",
+    17
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "18": {
+   "k": 18,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    18
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 54, 236, 1199, 3, 0, 0, 1701, 7, 15615, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [4, 2, 0, 0, 1, 0, 0, 0, 2, 3, 15, 0, 3, 1, 8] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 19, 3, 15, 1, 0, 0, 19, 6, 229, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 24, 24, 12, 12, 0, 0, 83, 4, 164, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 25, 25, 14, 0, 0, 0, 50, 1, 53, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "19": {
+   "k": 19,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.refresh_tokens",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    19
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "20": {
+   "k": 20,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    20
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 55, 237, 1350, 3, 0, 0, 2113, 7, 17813, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 19, 3, 15, 1, 0, 0, 19, 6, 229, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 24, 24, 12, 12, 0, 0, 83, 4, 164, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 25, 25, 14, 0, 0, 0, 50, 1, 53, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "21": {
+   "k": 21,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    21
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 56, 237, 1392, 3, 0, 0, 2173, 7, 18428, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 19, 3, 15, 1, 0, 0, 19, 6, 229, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 24, 24, 12, 12, 0, 0, 83, 4, 164, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 25, 25, 14, 0, 0, 0, 50, 1, 53, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "22": {
+   "k": 22,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    22
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "23": {
+   "k": 23,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    23
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)"
+  },
+  "24": {
+   "k": 24,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    24
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 56, 237, 1442, 3, 0, 0, 2273, 7, 19209, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 19, 5, 0, 0, 38, 6, 272, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 30, 30, 15, 15, 0, 0, 104, 4, 186, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 31, 31, 17, 0, 0, 0, 62, 1, 64, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "25": {
+   "k": 25,
+   "provable": false,
+   "differing": [
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    25
+   ],
+   "why": "service fingerprint (canon) differs; read-set: pg_class differs and is not a user relation of rekey_test (catalog or unknown: doubt); relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 56, 237, 1442, 3, 0, 0, 2348, 7, 19209, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 19, 5, 0, 0, 38, 6, 272, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 30, 30, 15, 15, 0, 0, 104, 4, 186, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 31, 31, 17, 0, 0, 0, 62, 1, 64, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "26": {
+   "k": 26,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    26
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 56, 237, 1458, 3, 0, 0, 2383, 7, 19465, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 19, 5, 0, 0, 38, 6, 272, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 30, 30, 15, 15, 0, 0, 104, 4, 186, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 31, 31, 17, 0, 0, 0, 62, 1, 64, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "27": {
+   "k": 27,
+   "provable": false,
+   "differing": [
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.plan_prices",
+    "public.plans",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants",
+    "public.webhook_endpoints"
+   ],
+   "first_reader": [
+    "public.application_roles",
+    27
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)"
+  },
+  "28": {
+   "k": 28,
+   "provable": false,
+   "differing": [
+    "public.application_roles",
+    "public.applications",
+    "public.billing_events",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.plan_prices",
+    "public.plans",
+    "public.refresh_tokens",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.application_roles",
+    28
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (5 connections in the lane, 4 in the verification)"
+  },
+  "29": {
+   "k": 29,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    29
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 56, 237, 1592, 3, 0, 0, 2588, 7, 21457, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 19, 5, 0, 0, 38, 6, 272, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 30, 30, 15, 15, 0, 0, 104, 4, 186, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 31, 31, 17, 0, 0, 0, 62, 1, 64, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "30": {
+   "k": 30,
+   "provable": false,
+   "differing": [
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.application_roles",
+    30
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "31": {
+   "k": 31,
+   "provable": false,
+   "differing": [
+    "public.application_roles",
+    "public.applications",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.application_roles",
+    31
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)"
+  },
+  "32": {
+   "k": 32,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    32
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)"
+  },
+  "33": {
+   "k": 33,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    33
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [2, 1665, 62, 340, 1665, 3, 0, 0, 2885, 7, 22637, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 19, 5, 0, 0, 38, 6, 272, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 30, 30, 15, 15, 0, 0, 104, 4, 186, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 31, 31, 17, 0, 0, 0, 62, 1, 64, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "34": {
+   "k": 34,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    34
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [2, 1665, 64, 362, 1736, 3, 0, 0, 2995, 7, 23665, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 27, 5, 0, 0, 48, 6, 338, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 46, 46, 23, 23, 0, 0, 162, 4, 246, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 47, 47, 25, 0, 0, 0, 94, 1, 91, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "35": {
+   "k": 35,
+   "provable": false,
+   "differing": [
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.application_roles",
+    35
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "36": {
+   "k": 36,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    36
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [2, 1665, 64, 362, 1749, 3, 0, 0, 3017, 7, 23870, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 27, 5, 0, 0, 48, 6, 338, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 46, 46, 23, 23, 0, 0, 162, 4, 246, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 47, 47, 25, 0, 0, 0, 94, 1, 91, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "37": {
+   "k": 37,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    37
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [2, 1665, 66, 366, 1759, 3, 0, 0, 3115, 7, 24037, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 32, 5, 0, 0, 56, 6, 386, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 56, 56, 28, 28, 0, 0, 200, 4, 288, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 57, 57, 30, 0, 0, 0, 114, 1, 109, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "38": {
+   "k": 38,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.plan_prices",
+    "public.plans",
+    "public.refresh_tokens",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    38
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)"
+  },
+  "39": {
+   "k": 39,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants",
+    "public.webhook_endpoints"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    39
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "40": {
+   "k": 40,
+   "provable": false,
+   "differing": [
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.application_roles",
+    40
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "41": {
+   "k": 41,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.plan_prices",
+    "public.plans",
+    "public.refresh_tokens",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    41
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)"
+  },
+  "42": {
+   "k": 42,
+   "provable": false,
+   "differing": [
+    "public.application_roles",
+    "public.applications",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.application_roles",
+    42
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)"
+  },
+  "43": {
+   "k": 43,
+   "provable": false,
+   "differing": [
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    44
+   ],
+   "why": "service fingerprint (canon) differs; read-set: pg_class differs and is not a user relation of rekey_test (catalog or unknown: doubt); relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 68, 369, 1980, 3, 0, 0, 3542, 7, 27337, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 32, 5, 0, 0, 56, 6, 386, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 56, 56, 28, 28, 0, 0, 202, 4, 288, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 57, 57, 30, 0, 0, 0, 114, 1, 109, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "44": {
+   "k": 44,
+   "provable": false,
+   "differing": [
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    44
+   ],
+   "why": "service fingerprint (canon) differs; read-set: pg_class differs and is not a user relation of rekey_test (catalog or unknown: doubt); relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 68, 369, 1980, 3, 0, 0, 3542, 7, 27337, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 32, 5, 0, 0, 56, 6, 386, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 56, 56, 28, 28, 0, 0, 202, 4, 288, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 57, 57, 30, 0, 0, 0, 114, 1, 109, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "45": {
+   "k": 45,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants",
+    "public.webhook_endpoints"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    45
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "46": {
+   "k": 46,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    47
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 69, 370, 2020, 3, 0, 0, 3607, 7, 27962, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 32, 5, 0, 0, 56, 6, 386, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 56, 56, 28, 28, 0, 0, 202, 4, 288, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 57, 57, 30, 0, 0, 0, 114, 1, 109, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "47": {
+   "k": 47,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants",
+    "public.usage_meters"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    47
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "48": {
+   "k": 48,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    48
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 69, 370, 2032, 3, 0, 0, 3625, 7, 28172, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 32, 5, 0, 0, 56, 6, 386, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 56, 56, 28, 28, 0, 0, 202, 4, 288, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 57, 57, 30, 0, 0, 0, 114, 1, 109, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "49": {
+   "k": 49,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    49
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 69, 370, 2060, 3, 0, 0, 3743, 7, 28582, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 32, 5, 0, 0, 56, 6, 386, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 56, 56, 28, 28, 0, 0, 202, 4, 288, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 57, 57, 30, 0, 0, 0, 114, 1, 109, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "50": {
+   "k": 50,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    50
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 1 in the verification)"
+  },
+  "51": {
+   "k": 51,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    51
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 69, 370, 2095, 3, 0, 0, 3800, 7, 29125, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 32, 5, 0, 0, 56, 6, 386, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [16, 0, 56, 56, 28, 28, 0, 0, 202, 4, 288, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 57, 57, 30, 0, 0, 0, 114, 1, 109, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "52": {
+   "k": 52,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    52
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 70, 371, 2110, 3, 0, 0, 3821, 7, 29372, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 38, 5, 0, 0, 65, 6, 440, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [28, 378, 56, 56, 34, 34, 0, 0, 259, 4, 324, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 69, 69, 36, 0, 0, 0, 138, 1, 131, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "53": {
+   "k": 53,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.plan_prices",
+    "public.plans",
+    "public.refresh_tokens",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    53
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)"
+  },
+  "54": {
+   "k": 54,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    54
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)"
+  },
+  "55": {
+   "k": 55,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    55
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "56": {
+   "k": 56,
+   "provable": false,
+   "differing": [
+    "public.application_roles",
+    "public.applications",
+    "public.billing_events",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.plan_prices",
+    "public.plans",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.application_roles",
+    56
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)"
+  },
+  "57": {
+   "k": 57,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    57
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)"
+  },
+  "58": {
+   "k": 58,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    58
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 79, 388, 2245, 3, 0, 0, 4043, 7, 31447, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 38, 5, 0, 0, 65, 6, 440, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [28, 378, 56, 56, 34, 34, 0, 0, 259, 4, 324, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 69, 69, 36, 0, 0, 0, 138, 1, 131, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "59": {
+   "k": 59,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    60
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 79, 388, 2252, 3, 0, 0, 4053, 7, 31568, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 38, 5, 0, 0, 65, 6, 440, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [28, 378, 56, 56, 34, 34, 0, 0, 259, 4, 324, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 69, 69, 36, 0, 0, 0, 138, 1, 131, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "60": {
+   "k": 60,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "pg_class",
+    "public.refresh_tokens",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    60
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (3 connections in the lane, 3 in the verification)"
+  },
+  "61": {
+   "k": 61,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    61
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 81, 394, 2269, 3, 0, 0, 4079, 7, 31831, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 38, 5, 0, 0, 65, 6, 440, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [28, 378, 56, 56, 34, 34, 0, 0, 259, 4, 324, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 69, 69, 36, 0, 0, 0, 138, 1, 131, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "62": {
+   "k": 62,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    62
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 81, 394, 2300, 3, 0, 0, 4119, 7, 32292, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 39, 5, 0, 0, 67, 6, 452, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [30, 448, 56, 56, 35, 35, 0, 0, 269, 4, 332, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 71, 71, 37, 0, 0, 0, 142, 1, 135, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "63": {
+   "k": 63,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.coupon_amounts",
+    "public.coupons",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.plan_prices",
+    "public.plans",
+    "public.refresh_tokens",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    63
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)"
+  },
+  "64": {
+   "k": 64,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.refresh_tokens",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    64
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (3 connections in the lane, 3 in the verification)"
+  },
+  "65": {
+   "k": 65,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    65
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)"
+  },
+  "66": {
+   "k": 66,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    66
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 82, 396, 2386, 3, 0, 0, 4228, 7, 33609, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 39, 5, 0, 0, 67, 6, 452, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [30, 448, 56, 56, 35, 35, 0, 0, 269, 4, 332, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 71, 71, 37, 0, 0, 0, 142, 1, 135, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "67": {
+   "k": 67,
+   "provable": false,
+   "differing": [],
+   "first_reader": null,
+   "why": "fresh-at-67 did not reach the reset hold"
+  },
+  "68": {
+   "k": 68,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.email_logs",
+    "public.organization_roles",
+    "pg_class",
+    "public.plan_prices",
+    "public.plans",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    68
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)"
+  },
+  "69": {
+   "k": 69,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    70
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 82, 396, 2404, 3, 0, 0, 4369, 7, 33910, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 39, 5, 0, 0, 67, 6, 452, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [30, 448, 56, 56, 35, 35, 0, 0, 269, 4, 332, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 71, 71, 37, 0, 0, 0, 142, 1, 135, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "70": {
+   "k": 70,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.organization_roles",
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    70
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "71": {
+   "k": 71,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    71
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)"
+  },
+  "72": {
+   "k": 72,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.plan_prices",
+    "public.plans",
+    "public.refresh_tokens",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    72
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)"
+  },
+  "73": {
+   "k": 73,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    73
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 103, 397, 2450, 3, 0, 0, 4434, 7, 34672, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23]); relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 26, 10, 39, 5, 0, 0, 67, 6, 452, 0, 0, 0, 0] -> [1, 0, 26, 10, 42, 5, 0, 0, 71, 6, 476, 0, 0, 0, 0]); relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [30, 448, 56, 56, 35, 35, 0, 0, 269, 4, 332, 0, 0, 0, 0] -> [36, 670, 56, 56, 38, 38, 0, 0, 297, 4, 348, 0, 0, 0, 0]); relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 71, 71, 37, 0, 0, 0, 142, 1, 135, 0, 0, 0, 0] -> [1, 0, 77, 77, 40, 0, 0, 0, 154, 1, 146, 0, 0, 0, 0])"
+  },
+  "74": {
+   "k": 74,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    74
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 103, 397, 2463, 3, 0, 0, 4450, 7, 34877, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23])"
+  },
+  "75": {
+   "k": 75,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.plan_prices",
+    "public.plans",
+    "public.refresh_tokens",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    75
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)"
+  },
+  "76": {
+   "k": 76,
+   "provable": false,
+   "differing": [],
+   "first_reader": null,
+   "why": "fresh-at-76 did not reach the reset hold"
+  },
+  "77": {
+   "k": 77,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_grants",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_invitations",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    77
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "78": {
+   "k": 78,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    78
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 105, 401, 2534, 3, 0, 0, 4545, 7, 35940, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23])"
+  },
+  "79": {
+   "k": 79,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.plan_prices",
+    "public.plans",
+    "public.refresh_tokens",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    79
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)"
+  },
+  "80": {
+   "k": 80,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    80
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 105, 401, 2589, 3, 0, 0, 4617, 7, 36763, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23])"
+  },
+  "81": {
+   "k": 81,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    81
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 106, 402, 2602, 3, 0, 0, 4636, 7, 36968, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23])"
+  },
+  "82": {
+   "k": 82,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    85
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 106, 402, 2606, 3, 0, 0, 4642, 7, 37039, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23])"
+  },
+  "83": {
+   "k": 83,
+   "provable": false,
+   "differing": [
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    85
+   ],
+   "why": "service fingerprint (canon) differs; read-set: pg_class differs and is not a user relation of rekey_test (catalog or unknown: doubt); relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 106, 402, 2606, 3, 0, 0, 4642, 7, 37039, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23])"
+  },
+  "84": {
+   "k": 84,
+   "provable": false,
+   "differing": [
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    85
+   ],
+   "why": "service fingerprint (canon) differs; read-set: pg_class differs and is not a user relation of rekey_test (catalog or unknown: doubt); relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 106, 402, 2606, 3, 0, 0, 4642, 7, 37039, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23])"
+  },
+  "85": {
+   "k": 85,
+   "provable": false,
+   "differing": [
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    85
+   ],
+   "why": "service fingerprint (canon) differs; read-set: pg_class differs and is not a user relation of rekey_test (catalog or unknown: doubt); relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 106, 402, 2606, 3, 0, 0, 4642, 7, 37039, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23])"
+  },
+  "86": {
+   "k": 86,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients"
+   ],
+   "first_reader": [
+    "public.security_events",
+    87
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 106, 402, 2615, 3, 0, 0, 4653, 7, 37185, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23])"
+  },
+  "87": {
+   "k": 87,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.security_events",
+    87
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 106, 402, 2615, 3, 0, 0, 4653, 7, 37185, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23])"
+  },
+  "88": {
+   "k": 88,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_grants",
+    "public.application_roles",
+    "public.applications",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_invitations",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    88
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "89": {
+   "k": 89,
+   "provable": false,
+   "differing": [
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.email_logs",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.application_roles",
+    89
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "90": {
+   "k": 90,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.security_events",
+    90
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 146, 483, 2640, 3, 0, 0, 4749, 7, 37686, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23])"
+  },
+  "91": {
+   "k": 91,
+   "provable": false,
+   "differing": [
+    "public.api_keys",
+    "public.application_roles",
+    "public.applications",
+    "public.billing_credentials",
+    "public.billing_events",
+    "public.email_logs",
+    "public.end_users",
+    "public.organization_roles",
+    "public.plan_prices",
+    "public.plans",
+    "public.refresh_tokens",
+    "public.security_events",
+    "public.signing_keys",
+    "public.subscriptions",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.api_keys",
+    91
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)"
+  },
+  "92": {
+   "k": 92,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.security_events",
+    92
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 146, 483, 2680, 3, 0, 0, 4805, 7, 38293, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0]); relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [15, 13, 0, 0, 1, 0, 0, 0, 13, 3, 21, 0, 14, 1, 21] -> [16, 14, 0, 0, 1, 0, 0, 0, 14, 3, 24, 0, 15, 1, 23])"
+  },
+  "93": {
+   "k": 93,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.security_events",
+    93
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 146, 483, 2688, 3, 0, 0, 4814, 7, 38412, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0])"
+  },
+  "94": {
+   "k": 94,
+   "provable": false,
+   "differing": [
+    "public.email_logs",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_email_verification_tokens",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_memberships",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenant_refresh_tokens",
+    "public.tenant_users",
+    "public.tenants",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.email_logs",
+    94
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)"
+  },
+  "95": {
+   "k": 95,
+   "provable": false,
+   "differing": [
+    "public.application_roles",
+    "public.applications",
+    "public.organization_roles",
+    "public.plan_entitlements",
+    "public.plans",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenants",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.application_roles",
+    95
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)"
+  },
+  "96": {
+   "k": 96,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.security_events",
+    96
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 148, 485, 2696, 3, 0, 0, 4963, 7, 38579, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0])"
+  },
+  "97": {
+   "k": 97,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.security_events",
+    97
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 1 in the verification)"
+  },
+  "98": {
+   "k": 98,
+   "provable": false,
+   "differing": [
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.security_events",
+    99
+   ],
+   "why": "service fingerprint (canon) differs; read-set: pg_class differs and is not a user relation of rekey_test (catalog or unknown: doubt); relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 151, 485, 2708, 3, 0, 0, 4984, 7, 38790, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0])"
+  },
+  "99": {
+   "k": 99,
+   "provable": false,
+   "differing": [
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.security_events",
+    99
+   ],
+   "why": "service fingerprint (canon) differs; read-set: pg_class differs and is not a user relation of rekey_test (catalog or unknown: doubt); relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 151, 485, 2708, 3, 0, 0, 4984, 7, 38790, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0])"
+  },
+  "100": {
+   "k": 100,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.security_events",
+    102
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 1 in the verification)"
+  },
+  "101": {
+   "k": 101,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.security_events",
+    102
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 151, 485, 2711, 3, 0, 0, 4989, 7, 38846, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0])"
+  },
+  "102": {
+   "k": 102,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.security_events",
+    102
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 151, 485, 2711, 3, 0, 0, 4989, 7, 38846, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0])"
+  },
+  "103": {
+   "k": 103,
+   "provable": false,
+   "differing": [
+    "public.application_roles",
+    "public.applications",
+    "public.organization_roles",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.tenants",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.application_roles",
+    103
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)"
+  },
+  "104": {
+   "k": 104,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.security_events",
+    105
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)"
+  },
+  "105": {
+   "k": 105,
+   "provable": false,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": [
+    "public.security_events",
+    105
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.security_events differs and slice 2 read or wrote it (counters moved: [3, 3429, 151, 485, 2714, 3, 0, 0, 4995, 7, 38909, 0, 0, 0, 0] -> [3, 3429, 151, 485, 2736, 3, 0, 0, 5035, 7, 39275, 0, 0, 0, 0])"
+  },
+  "106": {
+   "k": 106,
+   "provable": true,
+   "differing": [
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": null,
+   "why": "held by the read-set rule: security_events, signing_keys, tenant_mcp_refresh_tokens, tenant_oauth_auth_codes, tenant_oauth_clients, webauthn_challenges differ, none read by slice 2"
+  },
+  "107": {
+   "k": 107,
+   "provable": false,
+   "differing": [
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": null,
+   "why": "service fingerprint (canon) differs; read-set: pg_class differs and is not a user relation of rekey_test (catalog or unknown: doubt)"
+  },
+  "108": {
+   "k": 108,
+   "provable": false,
+   "differing": [
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": null,
+   "why": "service fingerprint (canon) differs; read-set: pg_class differs and is not a user relation of rekey_test (catalog or unknown: doubt)"
+  },
+  "109": {
+   "k": 109,
+   "provable": false,
+   "differing": [
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": null,
+   "why": "service fingerprint (canon) differs; read-set: pg_class differs and is not a user relation of rekey_test (catalog or unknown: doubt)"
+  },
+  "110": {
+   "k": 110,
+   "provable": false,
+   "differing": [
+    "pg_class",
+    "public.security_events",
+    "public.signing_keys",
+    "public.tenant_mcp_refresh_tokens",
+    "public.tenant_oauth_auth_codes",
+    "public.tenant_oauth_clients",
+    "public.webauthn_challenges"
+   ],
+   "first_reader": null,
+   "why": "service fingerprint (canon) differs; read-set: pg_class differs and is not a user relation of rekey_test (catalog or unknown: doubt)"
+  }
+ },
+ "provable_cuts": 1,
+ "file_doors": {
+  "F3": [
+   "DNS"
+  ],
+  "F8": [
+   "Redis",
+   "loopback"
+  ],
+  "F12": [
+   "DNS"
+  ],
+  "F14": [
+   "DNS"
+  ],
+  "F17": [
+   "DNS"
+  ],
+  "F27": [
+   "DNS"
+  ],
+  "F39": [
+   "DNS"
+  ],
+  "F44": [
+   "DNS"
+  ],
+  "F45": [
+   "DNS"
+  ],
+  "F67": [
+   "Redis"
+  ],
+  "F69": [
+   "DNS"
+  ],
+  "F76": [
+   "Redis",
+   "loopback"
+  ],
+  "F98": [
+   "loopback"
+  ],
+  "F101": [
+   "DNS"
+  ]
+ },
+ "file_names": {
+  "F0": "checkout-provider-binding.test.ts",
+  "F1": "self-read-surface.test.ts",
+  "F2": "mcp-org-binding.test.ts",
+  "F3": "unverified-operator-claim.test.ts",
+  "F4": "operator-email-confirmation.test.ts",
+  "F5": "auth-me-include.test.ts",
+  "F6": "checkout-stripe-embedded.test.ts",
+  "F7": "app-lifecycle.test.ts",
+  "F8": "webhook-endpoint-isolation.test.ts",
+  "F9": "email-send-control.test.ts",
+  "F10": "operator-mcp-write.test.ts",
+  "F11": "stripe-webhook.test.ts",
+  "F12": "end-user-ban.test.ts",
+  "F13": "support-cases-surfaces.test.ts",
+  "F14": "billing-outbound-events.test.ts",
+  "F15": "operator-mcp-write-tier-escalation.test.ts",
+  "F16": "support-cases.test.ts",
+  "F17": "entitlement-overrides.test.ts",
+  "F18": "oidc-provider.test.ts",
+  "F19": "auth-email-recipient-cap.test.ts",
+  "F20": "custom-email-topics-and-recipients.test.ts",
+  "F21": "revocation-reaches-derived-tokens.test.ts",
+  "F22": "plan-provider-atomicity.test.ts",
+  "F23": "auth-body-limit.test.ts",
+  "F24": "provider-refunds.test.ts",
+  "F25": "uncovered-error-codes.test.ts",
+  "F26": "billing-log-read.test.ts",
+  "F27": "trial-lifecycle-events.test.ts",
+  "F28": "self-subscription-view.test.ts",
+  "F29": "workspace-bound-operator-invite.test.ts",
+  "F30": "devices.test.ts",
+  "F31": "portal.test.ts",
+  "F32": "list-pagination.test.ts",
+  "F33": "operator-mcp-org-members.test.ts",
+  "F34": "tenant-auth.test.ts",
+  "F35": "email-sender-identity.test.ts",
+  "F36": "operator-scopes-mcp.test.ts",
+  "F37": "email-address-change.test.ts",
+  "F38": "checkout-double-completion.test.ts",
+  "F39": "onboarding-skip.test.ts",
+  "F40": "entitlements.test.ts",
+  "F41": "checkout-preview-agreement.test.ts",
+  "F42": "pick-provider.test.ts",
+  "F43": "error-contract.test.ts",
+  "F44": "cancel-at-period-end.test.ts",
+  "F45": "auth-lifecycle-outbox.test.ts",
+  "F46": "auth-config-surface-parity.test.ts",
+  "F47": "usage-idempotency.test.ts",
+  "F48": "tenant-payment-read.test.ts",
+  "F49": "webhook-price-id.test.ts",
+  "F50": "request-log.test.ts",
+  "F51": "operator-mcp-admin.test.ts",
+  "F52": "app-stats.test.ts",
+  "F53": "billing-config-unavailable-currency.test.ts",
+  "F54": "auth.test.ts",
+  "F55": "license-org-key.test.ts",
+  "F56": "trial-eligibility.test.ts",
+  "F57": "users-me-update.test.ts",
+  "F58": "checkout-geo-routing.test.ts",
+  "F59": "organization-role-cache-pubsub.test.ts",
+  "F60": "email-failure-token-withhold.test.ts",
+  "F61": "operator-mcp-lists-and-profile.test.ts",
+  "F62": "contact-lists-tenant.test.ts",
+  "F63": "coupon-preview-currency.test.ts",
+  "F64": "step-up-passkey.test.ts",
+  "F65": "oauth-provider-list.test.ts",
+  "F66": "cancel-timing-contract.test.ts",
+  "F67": "analytics-cache.test.ts",
+  "F68": "billing-subject-exclusivity.test.ts",
+  "F69": "ssrf-guard.test.ts",
+  "F70": "license-org.test.ts",
+  "F71": "signup-mode.test.ts",
+  "F72": "checkout-return-url.test.ts",
+  "F73": "operator-mcp-members.test.ts",
+  "F74": "admin-tenant-members.test.ts",
+  "F75": "provider-currency-validation.test.ts",
+  "F76": "redis-stalled.test.ts",
+  "F77": "end-user-list-filters.test.ts",
+  "F78": "contact-lists-members.test.ts",
+  "F79": "provider-currencies-none.test.ts",
+  "F80": "cancellation-reason.test.ts",
+  "F81": "authorize-screen-branding.test.ts",
+  "F82": "razorpay-embedded-wire.test.ts",
+  "F83": "openapi-money-descriptions.test.ts",
+  "F84": "operator-account-enumeration.test.ts",
+  "F85": "end-user-mfa-enrolment.test.ts",
+  "F86": "passkey-start-rate-limit.test.ts",
+  "F87": "operator-sign-in-failure-events.test.ts",
+  "F88": "analytics-backfill.test.ts",
+  "F89": "checkout-status-panel.test.ts",
+  "F90": "access-control.test.ts",
+  "F91": "plan-catalogue-for-bound-buyers.test.ts",
+  "F92": "end-user-metadata-ceiling.test.ts",
+  "F93": "application-me-shape.test.ts",
+  "F94": "plans-without-stripe.test.ts",
+  "F95": "admin-plan-entitlements-read.test.ts",
+  "F96": "operator-mcp-analytics.test.ts",
+  "F97": "contact-lists-mcp.test.ts",
+  "F98": "smtp-delivery.test.ts",
+  "F99": "license-verify-and-revoke.test.ts",
+  "F100": "oauth-unverified-signup.test.ts",
+  "F101": "webhook-scheduler-teardown.test.ts",
+  "F102": "billing-log-diagnostic-coverage.test.ts",
+  "F103": "sign-up-verify-url.test.ts",
+  "F104": "credential-ciphertext-withheld.test.ts",
+  "F105": "billing-config-concurrent-writers.test.ts",
+  "F106": "operator-oauth-rekey-provider.test.ts",
+  "F107": "argon2-gate.test.ts",
+  "F108": "docker-image-node-env.test.ts",
+  "F109": "encryption-key-format.test.ts",
+  "F110": "billing-org-required.test.ts"
+ },
+ "job_doors": [
+  "DNS (prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53)"
+ ],
+ "result": {
+  "S": 1,
+  "cuts": [],
+  "longest": 774.872007619,
+  "total": 774.872007619,
+  "status": "does not fit (S < 4); doors also present",
+  "counted": false,
+  "door_kinds": [
+   "DNS",
+   "DNS (prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53)",
+   "Redis",
+   "loopback"
+  ],
+  "ceiling": 0.5225598499089095
+ }
+}

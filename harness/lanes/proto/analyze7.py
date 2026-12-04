@@ -196,7 +196,9 @@ def suffix_crosses(s):
             if p.endswith('/' + sub): return p
     return None
 ev = []
-for line in open(D + '/trace.out', errors='replace'):
+try: MAXLEN = int(open(D + '/strlen.txt').read().split()[0]) - 1   # Amendment 4: L from the run (strlen.txt); missing: 199
+except (OSError, ValueError, IndexError): MAXLEN = 199
+for line in open(D + '/trace.out', encoding='utf-8', errors='replace'):
     parts = line.rstrip('\n').split('\x1f'); head = parts[0].split(' ')
     if head[0] in 'PDNFECQR' and len(head) > 2: ev.append((int(head[1]), head, parts[1:]))
 ev.sort(key=lambda e: e[0])
@@ -347,7 +349,7 @@ for t, h, p in ev:
     for q in [path] + ([path2] if path2 is not None else []):
         if sc in ('symlink', 'symlinkat') and q == path: continue   # the target text is not a path the call looks up
         if q == '' and not (sc in EMPTY_OK and flags & 0x1000): fail[f].append('%s empty path' % sc)
-        if len(q) >= MAXLEN: fail[f].append('%s truncated path' % sc)
+        if len(q.encode('utf-8')) >= MAXLEN: fail[f].append('%s truncated path' % sc)
         full = resolve(q, pid, dfd); ra = rawabs(q, pid, dfd)
         real, crossed = walk(ra) if ra is not None else (None, [])
         for k, v in full:   # P3: /proc/<pid>/{cwd,root,fd,map_files}, before the /proc exclusion

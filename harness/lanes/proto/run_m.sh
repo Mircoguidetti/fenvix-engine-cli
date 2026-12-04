@@ -30,6 +30,8 @@ STORE=/srv/lanes-img/store-$APP-$$.ext4   # one store file per run: two runs (tw
 mkdir -p /lanes /srv/lanes-img; rm -f $STORE
 truncate -s 40G $STORE && mkfs.ext4 -q -F $STORE && mount -o loop $STORE /lanes
 phase store
+SENSOR_L=200   # the sensor's string limit L (bpftrace 0.20.2 refuses more); the analyzers read it (Amendment 4)
+echo $SENSOR_L > /lanes/strlen.txt
 [ -z "${NODB:-}" ] && [ ! -s $PGSRC/gateway ] && cp $PGSRC/gateway.check /lanes/no-lane-db   # E3: no lane database can start: WJ (decide_m)
 # --- index and listeners (job start)
 i=0; mkdir -p /lanes/idx
@@ -44,7 +46,7 @@ echo "index: $(wc -l < /lanes/hl.txt) hard-link names, $(wc -l < /lanes/sl.txt) 
 phase index
 sensor_start(){ # OUT ERR NS... : the sensor on up to three mount namespaces
   local o=$1 e=$2; shift 2; [ $# -gt 3 ] && { echo "more than 3 lanes: the probe sensor takes 3 namespaces" >&2; exit 1; }
-  BPFTRACE_MAX_STRLEN=200 bpftrace -B line -q $H/sensor2.bt ${1:-0} ${2:-0} ${3:-0} > $o 2>$e &
+  BPFTRACE_MAX_STRLEN=$SENSOR_L bpftrace -B line -q $H/sensor2.bt ${1:-0} ${2:-0} ${3:-0} > $o 2>$e &
   BP=$!; while ! grep -q . $o 2>/dev/null; do sleep 0.2; for u in $UPIDS; do nsenter -t $(pgrep -P $u | head -1) -m true 2>/dev/null; done; done; }
 sensor_stop(){ sleep 1; kill -INT $BP; for i in $(seq 1 40); do kill -0 $BP 2>/dev/null || break; sleep 0.5; done; kill -9 $BP 2>/dev/null; }
 # --- C1 (Probe Q): the prelude once, in its own lane from the job-start copy; the lanes and the verification lanes
@@ -98,9 +100,10 @@ if [ -n "${SCAN:-}" ]; then
   phase fresh
 fi
 # --- analysis and decision
-mkdir -p $O/rec; cp -a /lanes/plan.json /lanes/slices.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
+mkdir -p $O/rec; cp -a /lanes/strlen.txt /lanes/plan.json /lanes/slices.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
 for n in $LANESET $(cd /lanes && ls -d v[0-9]* p f[0-9]* 2>/dev/null); do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/; done
 python3 $H/analyze_m.py /lanes > $O/analyze_m.txt 2>&1
+rm -f $O/next.txt $O/decision.json   # no stale decision from an earlier run in this OUT (triangle review, Amendment 3)
 python3 $H/decide_m.py /lanes $O > $O/decision.txt 2>&1
 phase analysis
 NEXT=$(head -1 $O/next.txt 2>/dev/null || echo wj)
