@@ -46,6 +46,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     log = open(os.path.join(OUT, "log.txt"), "a")
     for qi, q0 in enumerate(QUERIES):
+        if "pytest" in q0:
+            continue  # W2-9 founder D2 = A (2026-12-04): pytest is off-target; the query is retired
         q = q0 + SUFFIX
         fn = os.path.join(OUT, f"q{qi + 1}.jsonl")
         if os.path.exists(fn + ".done"):

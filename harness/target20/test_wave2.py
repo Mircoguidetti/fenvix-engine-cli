@@ -688,10 +688,10 @@ class LibraryJob(unittest.TestCase):
     """Amendment W2-A1 (coordinator, founder-approved): the job that counts tests the application itself."""
 
     def test_W21_library_job_does_not_count(self):
-        app = wf2("app", "pytest tests")
+        app = wf2("app", "npx jest tests")
         # langwatch shape: an SDK workflow sorts before the app workflow and its job runs in sdks/python
-        rp = Stub({".github/workflows/a-python-ci.yml": wf2("py", "pytest", cwd="sdks/python"),
-                   ".github/workflows/b-sdk-ci.yml": wf2("sdk", "pytest"),
+        rp = Stub({".github/workflows/a-python-ci.yml": wf2("py", "npx jest", cwd="sdks/python"),
+                   ".github/workflows/b-sdk-ci.yml": wf2("sdk", "npx jest"),
                    ".github/workflows/server-ci.yml": app})
         p = rp.pick("main")
         self.assertEqual(p["workflow_file"], "server-ci.yml")
@@ -699,7 +699,7 @@ class LibraryJob(unittest.TestCase):
         self.assertTrue(any("b-sdk-ci.yml names" in x for x in p["library_skipped"]))
         # paths filter on a client package; test command targets an sdk dir; job id names the client
         for files in ({".github/workflows/a.yml": wf2("a", "npx jest", paths=["packages/js-client/**"])},
-                      {".github/workflows/a.yml": wf2("a", "pytest sdk/tests")},
+                      {".github/workflows/a.yml": wf2("a", "npx jest sdk/tests")},
                       {".github/workflows/a.yml": wf2("a", "npx jest", job="client-sdk-tests")}):
             p = Stub(files).pick("main")
             self.assertTrue(p.get("none"), files)
@@ -711,7 +711,7 @@ class LibraryJob(unittest.TestCase):
         self.assertEqual(P.pick_fail_reason({"none": True, "library_only": "only a library job: x"}),
                          "only a library job: x")
         # Correction W2-A1b: an SDK/client job counts when the job starts the app's backend (langwatch shape)
-        sdk = wf2("sdk", "pytest", cwd="sdks/python") + (
+        sdk = wf2("sdk", "npx jest", cwd="sdks/python") + (
             "      - run: |\n          pnpm --filter @app/api start > /tmp/server.log 2>&1 &\n"
             "          timeout 60 bash -c 'until curl -f http://localhost:5560/health; do sleep 1; done'\n")
         p = Stub({".github/workflows/a-python-ci.yml": sdk}).pick("main")
@@ -719,10 +719,10 @@ class LibraryJob(unittest.TestCase):
         self.assertIn("pnpm --filter @app/api start", p["jobs"][0]["backend_start"])
         self.assertIn("sdks/python", p["jobs"][0]["app_test"])
         # every counted job records its test target and the backend step or its absence
-        p = Stub({".github/workflows/a.yml": wf2("a", "pytest tests")}).pick("main")
+        p = Stub({".github/workflows/a.yml": wf2("a", "npx jest tests")}).pick("main")
         self.assertIsNone(p["jobs"][0]["backend_start"])
-        self.assertIn("pytest tests", p["jobs"][0]["app_test"])
-        p = Stub({".github/workflows/a.yml": wf2("a", "pytest", cwd="sdks/python")}).pick("main")
+        self.assertIn("npx jest tests", p["jobs"][0]["app_test"])
+        p = Stub({".github/workflows/a.yml": wf2("a", "npx jest", cwd="sdks/python")}).pick("main")
         self.assertIn("no step starts the app backend", p["library_only"])
     test_W21_library_job_does_not_count.__doc__ = card(
         "Amendment W2-A1 with Correction W2-A1b: a job that tests a library/SDK/client package of the repo (working "
@@ -788,7 +788,8 @@ class NodeFirstSearch(unittest.TestCase):
         """W2-4 Node first: the q8 sliced search reads the Vitest and node:test terms before jest and pytest."""
         import search_sliced as Q
         self.assertEqual(Q.TERMS[:2], ["vitest", '"node --test"'])
-        self.assertEqual(Q.TERMS[-2:], ["jest", "pytest"])
+        self.assertEqual(Q.TERMS[-1], "jest")
+        self.assertNotIn("pytest", Q.TERMS)  # W2-9
 
 
 class WorkflowShards(unittest.TestCase):
@@ -835,6 +836,35 @@ class T3Section(unittest.TestCase):
             self.assertEqual(RP.t3_section(d), ["", "# T3 extension", "", "| a |"])
         finally:
             shutil.rmtree(d, ignore_errors=True)
+
+
+class OffTarget(unittest.TestCase):
+    """W2-9 founder D2 = A (2026-12-04): the product's runners are Vitest, node:test and Jest; pytest jobs are off-target."""
+
+    def test_W29_pytest_job_is_not_picked(self):
+        import test_n1 as N
+        _, p = N.pick({N.WF: N.workflow("pytest -x tests/")})
+        self.assertIsNone(p)
+
+    def test_W29_jest_job_is_picked_next_to_a_pytest_job(self):
+        import test_n1 as N
+        wf = N.workflow("pytest -x tests/")
+        js = N.workflow("npx jest --runInBand").replace("name: ci", "name: js")
+        _, p = N.pick({N.WF: wf, ".github/workflows/js.yml": js})
+        self.assertEqual(p["runner"], "jest")
+
+
+class OffTargetList(unittest.TestCase):
+    def test_W29b_offtarget_repos_leave_the_pool(self):
+        """W2-9: a repo removed as off-target (offtarget.json) is skipped by prefiltered (so by evaluate and plan_b)."""
+        with World() as w:
+            py = w.add(1, k3=K3_NO)
+            js = w.add(2, k3=K3_NO)
+            f = os.path.join(w.tmp, "offtarget.json")
+            json.dump({"repos": [py]}, open(f, "w"))
+            with mock.patch.object(P, "OFFTARGET", f, create=True):
+                self.assertEqual([d["full_name"] for d in P.prefiltered()], [js])
+                self.assertEqual([e["repo"] for e in P.plan_b(50)[0]], [js])
 
 
 if __name__ == "__main__":

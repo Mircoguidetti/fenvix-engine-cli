@@ -17,7 +17,7 @@ import time
 
 import search as S
 
-TERMS = ["vitest", '"node --test"', '"npm test"', '"pnpm test"', '"yarn test"', "jest", "pytest"]  # W2-4 Node first
+TERMS = ["vitest", '"node --test"', '"npm test"', '"pnpm test"', '"yarn test"', "jest"]  # W2-4 Node first; W2-9: pytest retired
 BASE = "postgres services {t} language:YAML path:.github/workflows"
 CAP = 1000
 MAX_SIZE = 400000  # code search indexes files below 384 KB

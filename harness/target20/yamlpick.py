@@ -113,6 +113,10 @@ def on_of(wf):
     return on or {}
 
 
+# W2-9 founder D2 = A (2026-12-04): the product's runners. A pytest job is detected but never picked (off-target).
+TARGET_RUNNERS = ("jest", "vitest", "node:test")
+
+
 def runner_in(s):
     # node:test only: each ${{ ... }} is replaced by EXPR first (Amendment N1 item 1)
     found = [n for n, rx in RUNNER_RX.items()
@@ -540,7 +544,7 @@ class Repo:
                 if not isinstance(job, dict) or "steps" not in job:
                     continue
                 a = self.analyze_job(jid, job, p, t)
-                if a["postgres"] and a["runner"] and not a["e2e"]:
+                if a["postgres"] and a["runner"] in TARGET_RUNNERS and not a["e2e"]:
                     lib = wf_lib or a.get("library")
                     if lib and not a["backend_start"]:
                         lib_skipped.append(f"{p} job {jid}: {lib}; no step starts the app backend")

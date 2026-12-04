@@ -123,10 +123,17 @@ def time_base(d, key="read_at"):
     return NOW
 
 
+OFFTARGET = os.path.join(HERE, "offtarget.json")  # W2-9 founder D2 = A: repos removed as off-target (pytest only)
+
+
+def offtarget():
+    return {x.lower() for x in json.load(open(OFFTARGET))["repos"]} if os.path.exists(OFFTARGET) else set()
+
+
 def prefiltered():
-    """One row per lowercase full_name, star order."""
+    """One row per lowercase full_name, star order. W2-9: repos in offtarget.json are left out."""
     idx = a0_index()
-    out, seen = [], set()
+    out, seen = [], offtarget()
     for r in hits_repos():
         d = a0_of(r, idx)
         if not d or d.get("status") != 200 or d["full_name"].lower() in seen:
@@ -410,8 +417,9 @@ def cmd_next_a(n):
 def cmd_pick():
     A = results("A")
     idx = a0_index()
+    off = offtarget()
     for r, a in A.items():
-        if load_pick(r) is not None or "tree" not in a or not (a["tree"] or {}).get("kept"):
+        if r.lower() in off or load_pick(r) is not None or "tree" not in a or not (a["tree"] or {}).get("kept"):
             continue
         try:
             rp = Y.Repo(r, a["sha"], a["tree"]["kept"])
@@ -436,7 +444,7 @@ def pick_fail_reason(p):
     client package fails `runner` with "only a library job"."""
     if p.get("library_only"):
         return p["library_only"]
-    return ("Duration rule 1/3: no test job that starts Postgres and runs pytest/jest/vitest/node:test (not e2e)"
+    return ("Duration rule 1/3: no test job that starts Postgres and runs jest/vitest/node:test (not e2e; pytest is off-target, W2-9)"
             + (f" ({p.get('error')})" if p.get("error") else ""))
 
 

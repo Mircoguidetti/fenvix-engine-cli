@@ -1,0 +1,6 @@
+FAIL: test_W29_jest_job_is_picked_next_to_a_pytest_job (test_wave2.OffTarget.test_W29_jest_job_is_picked_next_to_a_pytest_job)
+AssertionError: 'pytest' != 'jest'
+FAIL: test_W29_pytest_job_is_not_picked (test_wave2.OffTarget.test_W29_pytest_job_is_not_picked)
+AssertionError: {'workflow_file': 'ci.yml', 'workflow_path': '.github/workflows/ci.yml', 'test_workflow_file': '.github/workflows/ci.yml', 'caller_job': None, 'test_job_names': ['test'], 'events': [{'event': 'push'}], 'jobs': [{'job_id': 'test', 'name': None, 'postgres': 'https://raw.githubusercontent.com/o/r/0000000000000000000000000000000000000000/.github/workflows/ci.yml#L10 services.postgres.image postgres:16', 'runner': 'pytest', 'e2e': False, 'evidence': {'runner': ['https://raw.githubusercontent.com/o/r/0000000000000000000000000000000000000000/.github/workflows/ci.yml#L15 step: pytest -x tests/']}, 'key_env': [], 'backend_start': None, 'cmd': 'pytest -x tests/', 'library': None, 'app_test': 'test target: `pytest -x tests/` in .', 'step_env': {}, 'env': {}, 'regex': 'test', 'matrix': {'shard_axes': [], 'first_entry': {}, 'dynamic': False, 'cmd_shard': False}}], 'runner': 'pytest', 'alternatives': [], 'library_skipped': []} is not None
+Ran 2 tests in 0.005s
+FAILED (failures=2)

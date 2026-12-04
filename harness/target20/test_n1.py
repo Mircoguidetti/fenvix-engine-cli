@@ -250,6 +250,10 @@ VALUES = [
 ]
 
 
+# W2-9 founder D2 = A (2026-12-04): pytest is off-target and never picked, so its serial-today cases are retired.
+VALUES = [v for v in VALUES if "pytest" not in v[0].lower() and "pytest" not in v[1] and v[1] != PYTEST]
+
+
 class SerialTodayValues(unittest.TestCase):
     pass
 
@@ -301,15 +305,6 @@ class SerialTodayPaths(unittest.TestCase):
         self.assertIn(line_url("api/vitest.config.ts", cfg, "fileParallelism"), d["evidence"])
     test_cd_api.__doc__ = card("step `cd api && npx vitest run` + api/vitest.config.ts fileParallelism: false = no, "
                                "evidence api/vitest.config.ts#L4")
-
-    def test_cd_a_cd_b_pytest(self):
-        ini = "[pytest]\naddopts = -n 4\n"
-        r, p = pick({WF: workflow("cd a && cd b && pytest"), "a/b/pytest.ini": ini, "pytest.ini": "[pytest]\n"})
-        d = Y.parallel_n1(p, r)
-        self.assertEqual(d["value"], "yes", d)
-        self.assertIn(line_url("a/b/pytest.ini", ini, "addopts"), d["evidence"])
-    test_cd_a_cd_b_pytest.__doc__ = card("`cd a && cd b && pytest` reads a/b/pytest.ini (addopts -n 4 = yes), "
-                                         "evidence a/b/pytest.ini#L2")
 
     def test_pnpm_script_package_jest_config_json(self):
         cfg = '{\n  "maxWorkers": 1\n}\n'
