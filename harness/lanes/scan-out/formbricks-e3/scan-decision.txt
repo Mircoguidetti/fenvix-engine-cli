@@ -1,0 +1,27 @@
+analyze7: 201 files, PROVEN 3, UNPROVEN 198; analyze7 JOB triggers kept: 5
+  analyze7 trigger: sensor lost events: Lost 171 events (and 4 more)
+  analyze7 trigger: between files door: sendmsg netlink 20 769 (M3b: not a GETLINK/GETADDR dump)
+  analyze7 trigger: between files fail-closed: openat path holds a newline or unit separator
+  analyze7 trigger: teardown door: connect job-start port 50051
+  analyze7 trigger: teardown of lane 1 (R10-2): connect inet 127.0.0.1:50051
+FP-1: processes of the job tree born in a file window (per-file): 3881; lane-persistent forks: 44
+FP-1: lookups by lane-persistent processes after their pre hold: 14329 distinct; network calls: 12
+table writers: 0 files; files with a door: 198
+  FP-1 a: F24 (lane 1) wrote /dev/shm/PostgreSQL.527293710; a lane-persistent process looked it up as any
+  FP-1 b: a lane-persistent network call after the pre hold (connect inet 127.0.0.1:15432 (pid 32561, gap window, lane 1); 12 in all)
+files red in their lane: 96
+overlap runs: none
+unproven files: 198 of 201; with a network or AF_UNIX door (B4): 198
+  reason x162: door: connect loopback 127.0.0.1:15432
+  reason x84: door: connect job-start port 50051
+  reason x68: door: connect loopback 127.0.0.1:15433
+  reason x53: door: connect job-start port 6379
+  reason x52: door: connect 8.8.4.4:53
+  reason x52: door: connect 8.8.8.8:53
+  reason x37: fail-closed: openat under /proc/<pid> magic link: /proc/self/fd
+  reason x29: fail-closed: openat path holds a newline or unit separator
+  reason x24: door: connect unix /lanes/1/proxy.sock
+  reason x11: door: shmget
+  reason x10: door: connect unix /var/run/postgresql/.s.PGSQL.15432
+JOB -> WJ: sensor lost events: Lost 171 events (and 4 more) | between files door: sendmsg netlink 20 769 (M3b: not a GETLINK/GETADDR dump) | between files fail-closed: openat path holds a newline or unit separator | teardown door: connect job-start port 50051 | teardown of lane 1 (R10-2): connect inet 127.0.0.1:50051 | FP-1 a: F24 (lane 1) wrote /dev/shm/PostgreSQL.527293710; a lane-persistent process looked it up as any | FP-1 b: a lane-persistent network call after the pre hold (connect inet 127.0.0.1:15432 (pid 32561, gap window, lane 1); 12 in all) | M6: 198 files unproven (F0: door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53 | door: connect job-start port 50051)
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 0, "analyze_m": 5, "prelude_teardown_red": 0, "FP-1a": 1, "FP-1b": 1, "FP-1c": 0, "FP-2": 0, "B4": 1}

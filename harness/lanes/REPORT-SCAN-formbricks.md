@@ -99,3 +99,75 @@ The `proto` wall was 12034561 ms, about 3 h 20 min.
 4. **Script fixes in the app folder** (dfb2b60), no new step:
    - `formbricks/setup.sh` copies the proxy CA to `/usr/local/share/proxy-ca.crt`, as `rekey/setup.sh` does;
    - it runs the job user's `git checkout` with `GIT_SSL_CAINFO` / `SSL_CERT_FILE` set to that readable copy. The agent CA under `/root` cannot be read by uid 1001.
+
+## E3: the analysis memory check, and the formbricks doors (2026-12-04)
+
+Ordered by the coordinator, inside the E3 scope.
+
+- **Engine.** `harness/lanes/proto` from origin/claude/m0-lanes at d43a728, which has no `harness/lanes/proto` diff from d4f9bddbe. It was extracted into a scratch directory (`/srv/e3b`) with `git archive`, not merged, and its engine code was not changed.
+- **Machine.** This container: 4 CPU, 15.7 GiB (MemTotal 16473424 kB), and nothing else running.
+- **Measurement.** `/usr/bin/time -v python3 -I <scratch>/analyze_m.py <rec>`, then `decide_m.py <rec> <out>`, each on a fresh copy with its traces unzipped. The outputs and time logs are in `harness/lanes/scan-out/formbricks-e3/`.
+
+| Trace (MEASURED size) | Step | Peak RSS | Wall | Exit |
+|---|---|---|---|---|
+| Probe, 2 lanes (`/srv/tri/formbricks-probe/out`): trace.out 1587330997 B, trace-wj.out 793110363 B, trace-v2.out 10735381 B | analyze_m.py | **542780 kB** | 2:41.48 | 0 |
+| (same) | decide_m.py | **554068 kB** | 2:40.58 | 0 |
+| Scan (`/srv/scan/formbricks-2/scan/rec`): trace.out 4268371489 B, trace-p.out 6282853 B | analyze_m.py | **659356 kB** | 12:29.34 | 0 |
+| (same) | decide_m.py | **673944 kB** | 11:15.19 | 0 |
+
+**All four runs are under the 4 GB bar.**
+
+For comparison, on the same machine:
+
+| Engine | Probe trace | Scan trace |
+|---|---|---|
+| b5130012f | OOM-killed at about 13.75 GB | OOM-killed at about 13.75 GB |
+| c5c03fc67 | 7909768 kB (analyze) and 7910604 kB (decide) | OOM-killed at 13754616 kB after 3:15 |
+
+**Probe trace, compared with c5c03fc67's outputs** (`cmp`):
+- `next.txt` is identical (`wj`).
+- `analyze_m.txt` and `decision.txt` differ, and only in one thing: the JOB line (and in decision.txt the trigger list and its counts) now also carry the new E2 trigger `the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)`.
+- Every per-file line is identical: the sorted diff is that JOB line only.
+
+### Door files on the scan trace
+
+The scan's lane is one lane with a hold at every file, on 201 files. analyze_m gives **198 of 201 files UNPROVEN, every one of them with a door; 3 are PROVEN**.
+
+Files per door kind (a file can have several):
+
+| Kind | Files | Record |
+|---|---|---|
+| loopback: the lane's own database | 167 | `connect loopback 127.0.0.1:15432` (162) / `:15433` (68), "R9-1: no own-endpoint exemption" |
+| SpiceDB | 84 | `connect job-start port 50051` |
+| Valkey / Redis | 53 | `connect job-start port 6379` |
+| DNS | 52 | `connect 8.8.4.4:53` and `8.8.8.8:53` |
+| unix: the lane proxy socket | 24 | `connect unix /lanes/1/proxy.sock` |
+| shmget | 11 | `shmget` |
+| unix: the lane database socket | 10 | `connect unix /var/run/postgresql/.s.PGSQL.15432` |
+
+Notes on these counts:
+- 64 files have no door except the lane's own database or proxy (loopback 1543x, proxy.sock, the PGSQL socket).
+- The scan does not exempt those connections (R9-1).
+- The grouping is mine, made from analyze_m's door strings. `scan.py`'s `door_kind` would class 50051, shmget and the 1543x loopback as "other"/"loopback": `harness/lanes/scan-out/formbricks-e3/scan-file-doors.json` holds its kinds per file.
+
+Fail-closed reasons that are not doors, on files that also have doors:
+- 37 × `openat under /proc/<pid> magic link`;
+- 29 × `openat path holds a newline or unit separator`.
+
+### Job-level doors and triggers on the scan trace
+
+From decision.txt, MEASURED:
+- **Lost events:** `sensor lost events: Lost 171 events (and 4 more)`. The scan's trace lost events, so its verdicts were read from an incomplete record.
+- **Between files:** `door: sendmsg netlink 20 769 (M3b: not a GETLINK/GETADDR dump)`.
+- **Between files:** `fail-closed: openat path holds a newline or unit separator`.
+- **Teardown door:** `connect job-start port 50051` (SpiceDB); teardown of lane 1 (R10-2) is `connect inet 127.0.0.1:50051`.
+- **FP-1 a:** F24 wrote `/dev/shm/PostgreSQL.527293710`, which a lane-persistent process looked up as any.
+- **FP-1 b:** 12 lane-persistent network calls after the pre hold (`connect inet 127.0.0.1:15432`).
+- **Trigger counts:** `{"overlap_unproven": 0, "boundaries_failed": 0, "analyze_m": 5, "prelude_teardown_red": 0, "FP-1a": 1, "FP-1b": 1, "FP-1c": 0, "FP-2": 0, "B4": 1}`.
+- **Result:** JOB -> WJ.
+
+### What this changes
+
+- formbricks' verdict stands: **does not fit (S = 2 < 4)**.
+- It now has doors at both levels, file and job, and they are measured.
+- The scan's `scan.json` was not regenerated, because the order changes no `scan.py` input. Its empty door lists are superseded by this section.
