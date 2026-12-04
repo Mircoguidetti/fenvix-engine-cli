@@ -296,3 +296,44 @@ def test_a_suite_with_services_declares_them_to_the_engine(tmp_path, monkeypatch
     assert env["FENVIX_JOB_SERVICES"] == "2"
     env = job.job_env({"sha": "x", "repo": "o/r"}, str(tmp_path / "run2"), str(tmp_path / "src"))
     assert "FENVIX_JOB_SERVICES" not in env or env["FENVIX_JOB_SERVICES"] == os.environ.get("FENVIX_JOB_SERVICES")
+
+
+def test_github_checkout_env(tmp_path, monkeypatch):
+    # capir (coordinator 2026-12-04): a suite with github_checkout gets a push run's GITHUB_* variables and the git
+    # toolchain first on PATH; a suite without it is unchanged
+    import job
+    monkeypatch.setattr(job, "WORK", str(tmp_path))
+    (tmp_path / "toolchains" / "git-2.53.0" / "bin").mkdir(parents=True)
+    spec = {"sha": "a" * 40, "repo": "getyak/capir", "github_checkout": {"ref": "refs/heads/main"}}
+    env = job.job_env(spec, str(tmp_path / "run"), str(tmp_path / "src"))
+    assert env["GITHUB_REPOSITORY"] == "getyak/capir" and env["GITHUB_REF"] == "refs/heads/main"
+    assert env["GITHUB_EVENT_NAME"] == "push" and env["GITHUB_SHA"] == "a" * 40
+    assert env["PATH"].split(":")[0] == str(tmp_path / "toolchains" / "git-2.53.0" / "bin")
+    plain = job.job_env({"sha": "b" * 40, "repo": "o/r"}, str(tmp_path / "run2"), str(tmp_path / "src"))
+    assert "GITHUB_REPOSITORY" not in plain and "git-2.53.0" not in plain["PATH"]
+
+
+def test_nonfatal_step_is_recorded_and_the_job_goes_on(tmp_path, monkeypatch):
+    # codex-multi-auth's audit step (coordinator 2026-12-04): its failure is recorded, the following steps and the test
+    # step run; a step without `nonfatal` still stops the job
+    import job
+    monkeypatch.setattr(job, "WORK", str(tmp_path))
+    monkeypatch.setattr(job, "mirror", lambda spec: str(tmp_path / "m.git"))
+    monkeypatch.setattr(job, "ensure_images", lambda spec, log: False)
+    monkeypatch.setattr(job, "start_services", lambda spec, log: False)
+    monkeypatch.setattr(job, "stop_services", lambda spec: None)
+    import subprocess
+    src = tmp_path / "w"
+    subprocess.run(["git", "init", "-q", str(src)], check=True)
+    (src / "f").write_text("x")
+    subprocess.run(["git", "-C", str(src), "add", "f"], check=True)
+    subprocess.run(["git", "-C", str(src), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "c"], check=True)
+    subprocess.run(["git", "clone", "-q", "--bare", str(src), str(tmp_path / "m.git")], check=True)
+    sha = subprocess.run(["git", "-C", str(src), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    spec = {"sha": sha, "repo": "o/r", "prepare": [{"run": "exit 3", "nonfatal": "app red today"}, "touch after"]}
+    rec = job.run_job(spec, str(tmp_path / "run"), "test -f after", keep_checkout=True)
+    assert rec["failed_at"] is None and rec["test_exit"] == 0, rec
+    assert rec["nonfatal_failed"] == [{"run": "exit 3", "exit": 3, "why": "app red today"}]
+    spec["prepare"] = ["exit 3", "touch after"]
+    rec = job.run_job(spec, str(tmp_path / "run2"), "test -f after")
+    assert rec["failed_at"] == "db_prepare: exit 3", rec

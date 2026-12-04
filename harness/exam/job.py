@@ -179,6 +179,13 @@ def job_env(spec: dict, run_dir: str, checkout: str) -> dict:
     if nb:
         path.append(nb)
     path.append(os.path.join(WORK, "fenvix-home", "bin"))
+    gh = spec.get("github_checkout")
+    if gh:
+        # GitHub's runner image has a current git (a step may use options git 2.43, this container's, lacks:
+        # capir's get350NextProtocol.ts calls `git --no-lazy-fetch`, git >= 2.44); built from Ubuntu's pool source
+        gt = os.path.join(WORK, "toolchains", "git-2.53.0", "bin")
+        if os.path.isdir(gt):
+            path.insert(0, gt)
     env.update({
         "PATH": ":".join(path + [env.get("PATH", "")]),
         "CI": "true", "GITHUB_ACTIONS": "true", "GITHUB_SHA": spec["sha"], "GITHUB_WORKSPACE": checkout,
@@ -203,6 +210,13 @@ def job_env(spec: dict, run_dir: str, checkout: str) -> dict:
     # a service "not proven: undeclared service". The suite spec's `services:` is the exam's services.sh.
     if spec.get("services"):
         env["FENVIX_JOB_SERVICES"] = str(len(spec["services"]))
+    if gh:
+        # the variables of a push run (actions/checkout on GitHub; coordinator decision 2026-12-04 on capir)
+        ref = gh.get("ref", "refs/heads/main")
+        owner = spec["repo"].split("/")[0]
+        env.update({"GITHUB_REPOSITORY": spec["repo"], "GITHUB_REPOSITORY_OWNER": owner, "GITHUB_REF": ref,
+                    "GITHUB_REF_NAME": ref.rsplit("/", 1)[-1], "GITHUB_REF_TYPE": "branch", "GITHUB_EVENT_NAME": "push",
+                    "GITHUB_SERVER_URL": "https://github.com", "GITHUB_WORKFLOW": gh.get("workflow", "CI")})
     env["GITHUB_ENV"] = os.path.join(tmp, "github_env")  # written by steps, not read back (as light_measure)
     env["GITHUB_PATH"] = os.path.join(tmp, "github_path")
     # a spec value may name the run's temp directory as $RUNNER_TEMP
@@ -257,6 +271,15 @@ def run_job(spec: dict, run_dir: str, test_cmd: str, *, keep_checkout: bool = Fa
                               stderr=subprocess.STDOUT).returncode
     code = code or subprocess.run(["git", "-C", checkout, "checkout", "-q", spec["sha"]], stdout=log,
                                   stderr=subprocess.STDOUT).returncode
+    gh = spec.get("github_checkout")
+    if not code and gh:
+        # as actions/checkout leaves it on a push run: the branch at the sha, origin = the GitHub URL (not timed:
+        # local bookkeeping, no network)
+        branch = gh.get("ref", "refs/heads/main").rsplit("/", 1)[-1]
+        code = subprocess.run(["git", "-C", checkout, "checkout", "-q", "-B", branch, spec["sha"]], stdout=log,
+                              stderr=subprocess.STDOUT).returncode
+        code = code or subprocess.run(["git", "-C", checkout, "remote", "set-url", "origin",
+                                       f"https://github.com/{spec['repo']}.git"], stdout=log, stderr=subprocess.STDOUT).returncode
     rec["phases"]["checkout"] = time.monotonic() - t0
     if code:
         rec["failed_at"] = "checkout"
@@ -276,6 +299,12 @@ def run_job(spec: dict, run_dir: str, test_cmd: str, *, keep_checkout: bool = Fa
             c, dt = sh(s["run"], cwd, env, log, timeout)
             total += dt
             rec["steps"].append({"phase": phase, "run": s["run"], "cwd": s.get("cwd", ""), "exit": c, "s": dt})
+            if c and s.get("nonfatal"):
+                # a step whose failure is the app's own today and runs no test (coordinator decision 2026-12-04 on
+                # codex-multi-auth's `npm run audit:ci`): recorded, not fatal, in every serial and engine run alike
+                rec.setdefault("nonfatal_failed", []).append({"run": s["run"], "exit": c, "why": s["nonfatal"]})
+                log.write(f"[exam] non-fatal step failed (exit {c}), recorded and continued: {s['nonfatal']}\n")
+                continue
             if c:
                 rec["phases"][phase] = total
                 rec["failed_at"] = f"{phase}: {s['run'][:200]}"

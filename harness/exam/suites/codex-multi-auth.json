@@ -1,44 +1,47 @@
 {
- "name": "codex-multi-auth",
- "repo": "ndycode/codex-multi-auth",
- "sha": "b9886168aafcebd8581d4e344daf7abd19b510ce",
- "workflow": ".github/workflows/ci.yml",
- "job": "test (Test on Node.js 22.x; matrix 22.x/24.x, the 22.x entry)",
- "github": {
-  "name_regex": "Test on Node\\.js 22\\.x",
-  "combine": "max",
-  "event": "push"
- },
- "source": "harness/parallel_measure/specs.json (M0 set) and ci.yml at the pinned commit",
- "postgres_http_api": "no Postgres",
- "runner": "vitest",
- "report_format": "junit",
- "toolchain": {
-  "node": "22"
- },
- "services": [],
- "env": {},
- "install": [
-  "npm ci"
- ],
- "prepare": [
-  "npm run clean:repo:check",
-  "npm run audit:ci",
-  "npm run test -- test/lockfile-version-floor.test.ts",
-  {
-   "run": "npm run audit:all || true",
-   "name": "Security audit (full tree), continue-on-error: true in ci.yml"
+  "name": "codex-multi-auth",
+  "repo": "ndycode/codex-multi-auth",
+  "sha": "b9886168aafcebd8581d4e344daf7abd19b510ce",
+  "workflow": ".github/workflows/ci.yml",
+  "job": "test (Test on Node.js 22.x; matrix 22.x/24.x, the 22.x entry)",
+  "github": {
+    "name_regex": "Test on Node\\.js 22\\.x",
+    "combine": "max",
+    "event": "push"
   },
-  "npm run typecheck",
-  "npm run build"
- ],
- "workdir": "",
- "serial": {
-  "bin": "node_modules/.bin/vitest",
-  "args": "run --coverage --maxWorkers=1 --reporter=default --reporter=junit --outputFile.junit={report}",
-  "one_file": "{serial} {file}",
-  "why": "'Run tests with coverage' = npm run coverage = npm run build && vitest run --coverage --maxWorkers=1 (the build is the prepare's last step); vitest.config.ts: pool forks, fileParallelism false: serial as written"
- },
- "test_user": "runner",
- "test_user_why": "GitHub runs the job as user runner, not root (backenly: initdb refuses root)"
+  "source": "harness/parallel_measure/specs.json (M0 set) and ci.yml at the pinned commit",
+  "postgres_http_api": "no Postgres",
+  "runner": "vitest",
+  "report_format": "junit",
+  "toolchain": {
+    "node": "22"
+  },
+  "services": [],
+  "env": {},
+  "install": [
+    "npm ci"
+  ],
+  "prepare": [
+    "npm run clean:repo:check",
+    {
+      "run": "npm run audit:ci",
+      "nonfatal": "app red at the audit step, today: npm audit checks today's advisory database against the pinned lockfile (4 advisories on 2026-12-04: undici x2, ws, zod; DECLARED by npm's output); it runs no test. Coordinator decision 2026-12-04: recorded, not fatal, in every run alike; the test step is examined."
+    },
+    "npm run test -- test/lockfile-version-floor.test.ts",
+    {
+      "run": "npm run audit:all || true",
+      "name": "Security audit (full tree), continue-on-error: true in ci.yml"
+    },
+    "npm run typecheck",
+    "npm run build"
+  ],
+  "workdir": "",
+  "serial": {
+    "bin": "node_modules/.bin/vitest",
+    "args": "run --coverage --maxWorkers=1 --reporter=default --reporter=junit --outputFile.junit={report}",
+    "one_file": "{serial} {file}",
+    "why": "'Run tests with coverage' = npm run coverage = npm run build && vitest run --coverage --maxWorkers=1 (the build is the prepare's last step); vitest.config.ts: pool forks, fileParallelism false: serial as written"
+  },
+  "test_user": "runner",
+  "test_user_why": "GitHub runs the job as user runner, not root (backenly: initdb refuses root)"
 }
