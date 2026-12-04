@@ -246,3 +246,183 @@ The lanes have private mount namespaces, so lane 2 cannot reach a path lane 1 wr
 - the measurements and their scripts: rss-peak.txt, sensor-stop.txt, lane-reds.txt, lanereds.py, probe.sh, rsspeak.sh.
 
 The run itself is at `/srv/tri/yourtal-probe-5fc-3`, local to this container. Its traces are kept.
+
+## Cross-lane writes (pgattr/pgwhy)
+
+The coordinator ordered this check on the trace of the probe above. The tools are M0's read-only `pgattr.py` and `pgwhy.py`, from claude/m0-lanes 35244787e. They were extracted with `git archive` into `/srv/m0t` and are unchanged. No code was changed.
+
+**Run conditions.**
+- The record directory is `/srv/tri/yourtal-probe-5fc-3/out/rec`. The order's path has no `/out`, so the tools were run on this one.
+- The tools ran under `nice -n 19` while the rekey determinism run used the machine. Their output does not depend on time.
+- Wall and peak RSS (`/usr/bin/time -v`, MEASURED): pgattr.py 28 s, 537540 kB; pgwhy.py 29 s, 537064 kB.
+
+**How the pids were chosen.** `writers.py` (in scan-out, read-only) lists the lane-1 writers by path class. For each class it gives the first writes and the parent of each writer, from the trace's `F` records. A write here means an `open`/`openat` with a write or create flag. The pids passed to pgwhy are:
+- the writers of the paths named in decision.json:
+  - `/lanes/1/stats-F128.json`: 23431;
+  - `/lanes/1/ps-F127.txt`: 23392;
+  - `/lanes/1/bytes-F66.json`: 1010;
+  - `/dev/shm/PostgreSQL.297640404`: 1000 and 1013;
+  - `base/21637/22669`: 1335 and 18736;
+- their parents: 21073 (lane 1's `run_lane_m.sh` bash) and 21848 (lane 1's postgres).
+
+### Findings
+
+1. **What put each charged writer in the job set: pid-number reuse.** analyze_m's job set is keyed by pid number, and the sensor records no exit. `pid_max` is 32768, and pid numbers wrapped 2 times in lane 1 and once in lane 2.
+   - 23431, 23392, 1010 and 18736 each entered the job set as real job processes, by a fork from a job pid down from the setpriv exec:
+     - 23431 and 1010: in lane 2, windows F135 and F246;
+     - 23392 and 18736: in lane 1, windows F0 and F36.
+   - Later the same number was forked by a process outside the job:
+     - 23431, 23392 and 1010: by 21073, the harness bash, which then exec'd python3;
+     - 18736: by 21848, the lane's postgres.
+   - pgwhy reports each of these as "in job set". pgattr counts 107 such forks:
+     - 71 by `/usr/local/bin/postgres` (bound 15432, the lane's server);
+     - the rest by the harness (date, python3, ss, psql, cat), gosu and pg_basebackup.
+   - pids 1000, 1013 and 1335 were never job pids. pgwhy shows them "in the job set: False", forked by 21848.
+2. **chroot and chdir.** 21848 runs `chroot /lanes/1/pg/img` (ret 0), `chdir /` (ret 0), exec postgres, then `chdir /var/lib/postgresql/18/docker` (ret 0). So for postgres itself, both were applied in the kernel.
+   - A backend forked from 21848 inherits that root and cwd, but 21848 is not in the job set, so analyze_m has no cwd for it.
+   - A backend whose pid number is a reused job number keeps the cwd of the number's earlier job process, `/home/runner/yourtal/apps/api`. That is how `base/21637/...`, `global/...` and `pg_wal/...` became `/home/runner/yourtal/apps/api/{base,global,pg_wal}/...`.
+   - `/dev/shm/PostgreSQL.*` is absolute. Inside the chroot it is `/lanes/1/pg/img/dev/shm`, but the record shows the path as the process saw it.
+3. **Who writes the `/lanes/1/*-F<n>` hold files:** short-lived children of 21073, the lane's `run_lane_m.sh` bash, outside the job. Each is forked at the hold, between files, then:
+   - exec's `/usr/bin/python3` for the snap, bytes and stats files;
+   - or runs a shell redirect for ps and ss (`ps`, `ss`).
+
+   writers.txt's first ones are 32237 (ps-F0), 32238 (snap-F0), 32239 (ss-F0), 32240 (bytes-F0) and 32241 (stats-F0), all forked by 21073. They are charged only when their number is a reused job number (finding 1).
+4. **The lane-2 lookup that analyze_m.py:575 matched.** Example: F134's reason "F128 wrote /lanes/1/stats-F128.json (looked up as any)".
+   - `conflict()` (analyze_m.py:487) matches every lookup of kind `any` against every write. A lookup is `any` when `resolve()` (:311) cannot place it: a relative path that is empty, `.` or `..` with no known cwd, or with a dirfd other than AT_FDCWD.
+   - So the match is to no path. It is the lookup class `any`, and the printed path is the writer's path.
+   - The record analyze_m used is not printed. The candidates are read from the trace in F134's window (lane 2, the `start-F134` statx at t=37672427145561 to `end-F134` at t=37678166776927). The first is pid 23131 (vitest's worker for F134), `statx dirfd 19 path ''` (AT_EMPTY_PATH) at t=37672462424654. Its kind repeats 429 times in the window.
+   - Other `any` candidates in the same window:
+
+     | Lookup | pid | Count |
+     |---|---|---|
+     | `statx dirfd 18 ''` | 22752 | 89 |
+     | `newfstatat '.'` with no known cwd | 23163 | 9 |
+     | `open '.'` | 23171 | 6 |
+     | `openat '.'` | 23271 | 4 |
+     | `statx` of an absolute path ending `/node_modules/..` | 23131 | 20 |
+
+   - **So any lane-2 file has an `any` lookup, and every write charged to an earlier lane-1 file makes it UNPROVEN.** Together with finding 1, that explains all 135 lane-2 files.
+
+**For M0 (not changed here):**
+- the job set keyed by pid number, without exits or a namespace-aware pid, admits non-job processes whose numbers were job numbers;
+- an `any` lookup matches writes made in another lane's private mount namespace.
+
+### pgattr.py output, in full
+
+```
+$ python3 pgattr.py /srv/tri/yourtal-probe-5fc-3/out/rec
+pid_max 32768; job-set pids 2717; trace not whole: ['a record of no known namespace: P 37659247915516 4026531832 21723 21723 newfstatat -100 0 0 7f6170ba55b0\x1f']
+pid number wraps per lane (a fork child number far below the one before): {1: 2, 2: 1}
+forks by a process outside the job set whose child number was already in the job set (pid reuse): 107
+  lane 1: parent exec /usr/local/bin/postgres -> child exec None: 71
+  lane 1: parent exec ? -> child exec /usr/bin/date: 14
+  lane 1: parent exec ? -> child exec /usr/local/bin/python3: 11
+  lane 1: parent exec ? -> child exec /usr/bin/ss: 3
+  lane 1: parent exec /usr/local/bin/python3 -> child exec /usr/bin/psql: 3
+  lane 1: parent exec ? -> child exec None: 2
+  lane 1: parent exec ? -> child exec /usr/bin/cat: 1
+  lane 1: parent exec /usr/local/bin/gosu -> child exec None: 1
+  lane 1: parent exec /usr/local/bin/pg_basebackup -> child exec None: 1
+  e.g. t=40158768596623 lane 1 parent 21848 (/usr/local/bin/postgres, bound [0, 15432]) forked 22741 (already in the job set), which exec'd None
+  e.g. t=40308815241122 lane 1 parent 21848 (/usr/local/bin/postgres, bound [0, 15432]) forked 24424 (already in the job set), which exec'd None
+  e.g. t=40351062434087 lane 1 parent 21848 (/usr/local/bin/postgres, bound [0, 15432]) forked 24897 (already in the job set), which exec'd None
+  e.g. t=40379666991698 lane 1 parent 21073 (?, bound -) forked 25196 (already in the job set), which exec'd /usr/local/bin/python3
+  e.g. t=40379722462796 lane 1 parent 21848 (/usr/local/bin/postgres, bound [0, 15432]) forked 25198 (already in the job set), which exec'd None
+  e.g. t=40379745658767 lane 1 parent 21073 (?, bound -) forked 25199 (already in the job set), which exec'd /usr/bin/date
+  e.g. t=40512227319604 lane 1 parent 21848 (/usr/local/bin/postgres, bound [0, 15432]) forked 26841 (already in the job set), which exec'd None
+  e.g. t=40512252956174 lane 1 parent 21848 (/usr/local/bin/postgres, bound [0, 15432]) forked 26843 (already in the job set), which exec'd None
+job-set pids that exec postgres: {}
+```
+
+### pgwhy.py output, in full
+
+```
+$ python3 pgwhy.py /srv/tri/yourtal-probe-5fc-3/out/rec 23431 23392 1010 1000 1013 1335 18736 21073 21848
+== pid 23431: in the job set: True
+   23431: forked by job pid 22752 (t=37678429408624)
+   22752: forked by job pid 22731 (t=37668646530880)
+   22731: the exec after setpriv (t=37668621558028)
+   the number 23431 was forked 2 times: [(37678429408624, 22752), (42872795227290, 21073)]
+   t=37678429408624 lane 2 window F135: forked by 22752 (job)
+   t=37678434560395 lane 2 window F135: exec /opt/node24/bin/node [in job set]
+   t=42872795227290 lane 1 window between files: forked by 21073 (not job)
+   t=42872795753193 lane 1 window between files: exec /usr/local/bin/python3 [in job set]
+== pid 23392: in the job set: True
+   23392: forked by job pid 23086 (t=37677960722713)
+   23086: forked by job pid 22723 (t=37671086968051)
+   22723: forked by job pid 22706 (t=37668608640378)
+   22706: the exec after setpriv (t=37668588126096)
+   the number 23392 was forked 2 times: [(37677960722713, 23086), (42871611675033, 21073)]
+   t=37677960722713 lane 1 window F0: forked by 23086 (job)
+   t=42871611675033 lane 1 window between files: forked by 21073 (not job)
+   t=42871612036976 lane 1 window between files: exec /usr/local/bin/python3 [in job set]
+== pid 1010: in the job set: True
+   1010: forked by job pid 1004 (t=38317650669311)
+   1004: forked by job pid 22752 (t=38317619144192)
+   22752: forked by job pid 22731 (t=37668646530880)
+   22731: the exec after setpriv (t=37668621558028)
+   the number 1010 was forked 2 times: [(38317650669311, 1004), (41089225780717, 21073)]
+   t=38317650669311 lane 2 window F246: forked by 1004 (job)
+   t=41089225780717 lane 1 window between files: forked by 21073 (not job)
+   t=41089226514629 lane 1 window between files: exec /usr/local/bin/python3 [in job set]
+== pid 1000: in the job set: False
+   the number 1000 was forked 2 times: [(38317518319998, 21074), (41089051420566, 21848)]
+   t=38317518319998 lane 2 window between files: forked by 21074 (not job)
+   t=38317519123297 lane 2 window between files: exec /usr/local/bin/python3
+   t=41089051420566 lane 1 window F66: forked by 21848 (not job)
+== pid 1013: in the job set: False
+   t=41089307621363 lane 1 window between files: forked by 21848 (not job)
+== pid 1335: in the job set: False
+   t=38325862974105 lane 1 window F2: forked by 21848 (not job)
+== pid 18736: in the job set: True
+   18736: forked by job pid 18732 (t=39830949454370)
+   18732: forked by job pid 22723 (t=39830941843950)
+   22723: forked by job pid 22706 (t=37668608640378)
+   22706: the exec after setpriv (t=37668588126096)
+   the number 18736 was forked 2 times: [(39830949454370, 18732), (42510144774467, 21848)]
+   t=39830949454370 lane 1 window F36: forked by 18732 (job)
+   t=42510144774467 lane 1 window F108: forked by 21848 (not job)
+== pid 21073: in the job set: False
+== pid 21848: in the job set: False
+   t=37660245152746 lane 1 window between files: forked by 21073 (not job)
+   t=37660248704279 lane 1 window between files: exec /usr/sbin/chroot
+   t=37660249397928 lane 1 window between files: chroot /lanes/1/pg/img ret 0
+   t=37660249402806 lane 1 window between files: chdir / ret 0
+   t=37660249660686 lane 1 window between files: exec /usr/bin/env
+   t=37660249964640 lane 1 window between files: exec /usr/local/bin/gosu
+   t=37660252412320 lane 1 window between files: exec /usr/local/bin/postgres
+   t=37660265858195 lane 1 window between files: chdir /var/lib/postgresql/18/docker ret 0
+```
+
+### writers.py output (lane-1 writers by path class)
+
+```
+$ python3 -I writers.py <trace.out of the probe>
+pgdir writer pids 1914
+  t=37660268248165 pid 21848 open global/pg_control  forked by [('21073', '37660245152746')]
+  t=37668138155976 pid 21876 open pg_wal/000000010000000000000005  forked by [('21848', '37660287767281')]
+  t=37668179896641 pid 21874 open pg_wal/000000010000000000000005  forked by [('21848', '37660287538949')]
+  t=37668185319629 pid 22651 open global/1262  forked by [('21848', '37668184713711')]
+  t=37668185607433 pid 22652 open global/6100  forked by [('21848', '37668184828841')]
+  t=37668185617795 pid 21871 open global/1262  forked by [('21848', '37660287149430')]
+  t=42881654849952 pid 23692 open base/21637/2601  forked by [('21848', '42881648827137')]
+  t=42881729211204 pid 23695 open base/21637/2601  forked by [('21848', '42881723007410')]
+shm writer pids 1912
+  t=37660277100641 pid 21848 open /dev/shm/PostgreSQL.178980724  forked by [('21073', '37660245152746')]
+  t=37668185332392 pid 22651 open /dev/shm/PostgreSQL.3110317940  forked by [('21848', '37668184713711')]
+  t=37668185635582 pid 22652 open /dev/shm/PostgreSQL.3110317940  forked by [('21848', '37668184828841')]
+  t=37668201696827 pid 22657 open /dev/shm/PostgreSQL.3110317940  forked by [('21848', '37668201019113')]
+  t=37668224663048 pid 22660 open /dev/shm/PostgreSQL.3110317940  forked by [('21848', '37668223968172')]
+  t=37668381968369 pid 22676 open /dev/shm/PostgreSQL.3110317940  forked by [('21848', '37668381188536')]
+  t=42881771781378 pid 21871 open /dev/shm/PostgreSQL.3110317940  forked by [('21848', '37660287149430')]
+  t=42881774540336 pid 21874 open /dev/shm/PostgreSQL.3110317940  forked by [('21848', '37660287538949')]
+hold writer pids 666
+  t=38249892394895 pid 32237 openat /lanes/1/ps-F0.txt  forked by [('21073', '38249892278295')]
+  t=38249912020777 pid 32238 openat /lanes/1/snap-F0.json  forked by [('21073', '38249911852728')]
+  t=38249974852599 pid 32239 openat /lanes/1/ss-F0.txt  forked by [('21073', '38249974683801')]
+  t=38250005725360 pid 32240 openat /lanes/1/bytes-F0.json  forked by [('21073', '38250005386469')]
+  t=38250027797204 pid 32241 openat /lanes/1/stats-F0.json  forked by [('21073', '38250027601345')]
+  t=38251462602506 pid 32298 openat /lanes/1/ps-F1.txt  forked by [('21073', '38251462490191')]
+  t=42878902065603 pid 23657 openat /lanes/1/bytes-F133.json  forked by [('21073', '42878901928702')]
+  t=42878922939578 pid 23658 openat /lanes/1/stats-F133.json  forked by [('21073', '42878922786934')]
+```

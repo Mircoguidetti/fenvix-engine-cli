@@ -1,0 +1,21 @@
+pid_max 32768; job-set pids 2717; trace not whole: ['a record of no known namespace: P 37659247915516 4026531832 21723 21723 newfstatat -100 0 0 7f6170ba55b0\x1f']
+pid number wraps per lane (a fork child number far below the one before): {1: 2, 2: 1}
+forks by a process outside the job set whose child number was already in the job set (pid reuse): 107
+  lane 1: parent exec /usr/local/bin/postgres -> child exec None: 71
+  lane 1: parent exec ? -> child exec /usr/bin/date: 14
+  lane 1: parent exec ? -> child exec /usr/local/bin/python3: 11
+  lane 1: parent exec ? -> child exec /usr/bin/ss: 3
+  lane 1: parent exec /usr/local/bin/python3 -> child exec /usr/bin/psql: 3
+  lane 1: parent exec ? -> child exec None: 2
+  lane 1: parent exec ? -> child exec /usr/bin/cat: 1
+  lane 1: parent exec /usr/local/bin/gosu -> child exec None: 1
+  lane 1: parent exec /usr/local/bin/pg_basebackup -> child exec None: 1
+  e.g. t=40158768596623 lane 1 parent 21848 (/usr/local/bin/postgres, bound [0, 15432]) forked 22741 (already in the job set), which exec'd None
+  e.g. t=40308815241122 lane 1 parent 21848 (/usr/local/bin/postgres, bound [0, 15432]) forked 24424 (already in the job set), which exec'd None
+  e.g. t=40351062434087 lane 1 parent 21848 (/usr/local/bin/postgres, bound [0, 15432]) forked 24897 (already in the job set), which exec'd None
+  e.g. t=40379666991698 lane 1 parent 21073 (?, bound -) forked 25196 (already in the job set), which exec'd /usr/local/bin/python3
+  e.g. t=40379722462796 lane 1 parent 21848 (/usr/local/bin/postgres, bound [0, 15432]) forked 25198 (already in the job set), which exec'd None
+  e.g. t=40379745658767 lane 1 parent 21073 (?, bound -) forked 25199 (already in the job set), which exec'd /usr/bin/date
+  e.g. t=40512227319604 lane 1 parent 21848 (/usr/local/bin/postgres, bound [0, 15432]) forked 26841 (already in the job set), which exec'd None
+  e.g. t=40512252956174 lane 1 parent 21848 (/usr/local/bin/postgres, bound [0, 15432]) forked 26843 (already in the job set), which exec'd None
+job-set pids that exec postgres: {}
