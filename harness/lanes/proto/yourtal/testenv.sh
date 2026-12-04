@@ -17,4 +17,5 @@ DATABASE_URL=postgres://yourtal_app:app_local_only@$YTH/$YTDB DATABASE_OWNER_URL
 TEST_DATABASE_URL=postgres://yourtal_app:app_local_only@$YTH/$YTDB TEST_DATABASE_NAME=$YTDB RATE_LIMIT_NAMESPACE=$YTDB \
 LEDGER_DATABASE_URL=postgres://yourtal_ledger:ledger_local_only@$YTH/$YTDB VOUCHER_DATABASE_URL=postgres://yourtal_voucher:voucher_local_only@$YTH/$YTDB"
 ARMARGS=""
-testcmd(){ echo "pnpm exec vitest run $ARMARGS --reporter=default --reporter=json --outputFile.json=$1"; }
+# FILES: one file for a rerun (a Vitest filter; default empty, the config's whole include, as the CI step)
+testcmd(){ echo "pnpm exec vitest run ${FILES:-} $ARMARGS --reporter=default --reporter=json --outputFile.json=$1"; }

@@ -1,0 +1,23 @@
+Set up job no GitHub-only (runner start); its time is added from GitHub's own (review Amendment 1 patch 2)
+Initialize containers no GitHub-only (the postgres service container); images are pulled before the timed steps here, GitHub's time is added (review Amendment 2 patch 10)
+Set up Go no actions/setup-go for the Go suites and binaries, which are not run here; the test step (apps/api) does not use Go
+packages/db yes a test step of the job (pnpm --filter @yourtal/db test), not the scanned step
+packages/idempotency yes a test step of the job, not the scanned step
+packages/paysim (Postgres store) yes a test step of the job, not the scanned step
+Assert apps/api reported nothing skipped no greps the apps/api step's log; the scan checks skipped tests in results.json instead
+Go ledger yes a test step of the job (Go), not the scanned step
+Go voucher yes a test step of the job (Go), not the scanned step
+Build ledger binary (F43) no builds a Go binary for the e2e steps, not run here
+Build voucher binary (F43) no builds a Go binary for the e2e steps, not run here
+Generate voucher signing keys (F43) no for the e2e steps, not run here
+Start live ledger + voucher (F43) no for the e2e steps, not run here
+Offline voucher e2e against a live ledger + voucher (6.9, F43) yes a test step of the job (Playwright), not the scanned step
+Ledger contract spec against the live Go ledger (1.28.d) yes a test step of the job, not the scanned step
+Every remaining suite yes a test step of the job (turbo sweep), not the scanned step
+Assert the sweep reported nothing skipped no greps the sweep's log, which is not run here
+Post Set up Node.js no GitHub-only post step (pnpm cache save)
+Post Set up Go no GitHub-only post step
+Post Set up pnpm no GitHub-only post step
+Post Checkout no GitHub-only post step
+Stop containers no GitHub-only (service containers)
+Complete job no GitHub-only
