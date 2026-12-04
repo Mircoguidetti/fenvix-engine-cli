@@ -94,30 +94,35 @@ END = b'Z end'   # engine findings E2: the sensor's END prints it as the trace's
 
 def _records(lines, nss, bad, z=None):
     """Whole records (bytes) in file order, continuation lines joined; None for a line that is not whole (reason in bad).
-    z: a dict told whether the trace ends with END ('end': the last line was END; any line after END clears it)."""
-    prev = None
-    if z is not None: z['end'] = False
-    for s in lines:
-        if z is not None:
-            if s == END:
-                if prev is not None: yield prev
-                prev = None; z['end'] = True; continue
-            z['end'] = False
+    z: a dict told whether the trace ends with END. A line equal to END is END only when it is the last non-blank line
+    (code review round 1, P1): it is held when seen; if any line follows, the held line goes through the ordinary path
+    (a continuation of the record before it, or a line of no record), so a path holding "\\nZ end" keeps its tail."""
+    st = {'prev': None}
+
+    def one(s):
+        prev = st['prev']
         if s.startswith(b'Lost'):
             if prev is not None: yield prev
-            bad.append('sensor lost events: ' + s[:120].decode('utf-8', 'replace')); prev = None; yield None; continue
+            bad.append('sensor lost events: ' + s[:120].decode('utf-8', 'replace')); st['prev'] = None; yield None; return
         h = _head(s)
         if h:
             if h[0] != b'Q' and h[2] not in nss:
                 if prev is not None: yield prev
-                bad.append('a record of no known namespace: ' + s[:100].decode('utf-8', 'replace')); prev = None; yield None; continue
+                bad.append('a record of no known namespace: ' + s[:100].decode('utf-8', 'replace')); st['prev'] = None; yield None; return
             if prev is not None: yield prev
-            prev = s; continue
-        if prev is not None and _joinable(prev): prev = prev + b'\n' + s
+            st['prev'] = s; return
+        if prev is not None and _joinable(prev): st['prev'] = prev + b'\n' + s
         else:
             if prev is not None: yield prev
-            bad.append('a line of no record: ' + s[:110].decode('utf-8', 'replace')); prev = None; yield None
-    if prev is not None: yield prev
+            bad.append('a line of no record: ' + s[:110].decode('utf-8', 'replace')); st['prev'] = None; yield None
+
+    held = False
+    for s in lines:
+        if held: yield from one(END); held = False
+        if s == END: held = True; continue
+        yield from one(s)
+    if st['prev'] is not None: yield st['prev']
+    if z is not None: z['end'] = held
 
 
 def read(path, namespaces, raw=False):
@@ -143,7 +148,7 @@ def read(path, namespaces, raw=False):
         pieces[key][i] = piece
     # pass 2: the records
     out, cut, used, rbad, intern = [], set(), set(), [], sys.intern
-    for s in _records(_lines(path), nss, [], {}):   # {}: the END line is not a record here either
+    for s in _records(_lines(path), nss, [], {}):   # the same END rule as pass 1
         if s is None or s[:1] == b'K': continue
         fd = _field(s) if pieces or s[:1] in (b'P', b'Q', b'E') else None
         if fd:
