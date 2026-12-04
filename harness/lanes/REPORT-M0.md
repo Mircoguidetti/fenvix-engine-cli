@@ -430,7 +430,9 @@ $ tail -c 64 trace.out | od -c
 $ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/cr
 JOB -> lanes (no WJ trigger)
 a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
-b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/d/f (looked up as /w/d)
+b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/d
+/f (looked up as /w/d
+)
 $ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/crlftr
 JOB -> lanes (no WJ trigger)
 a lane 1 lookups 2 writes 1 leftover 0 -> UNPROVEN: fail-closed: chdir path holds a newline or unit separator
@@ -601,4 +603,306 @@ passed Phase 2b acceptance — Plur on a Postgres primary store round-trips lear
 passed Phase 2b acceptance — Plur on a Postgres primary store persists across a NEW Plur instance sharing the same Postgres store
 passed Phase 2b acceptance — Plur on a Postgres primary store a write is visible to a reader that never saw the writer
 passed Phase 2b acceptance — Plur on a Postgres primary store fails loudly rather than skipping when the database is misconfigured
+```
+
+## Cap probe harness
+
+The order: new-brain `gstack/projects/Mircoguidetti-new-brain/specs/20261204-cap-probe-harness.md`, and its plan
+`main-eng-review-cap-work-list-20261204.md`, sections "Patch P" and "Amendment A1".
+
+- **Head: b3439cb**, which carries all of the code. The fixtures below ran on b3439cb, or on afb5765 where marked.
+  afb5765 differs from b3439cb only in run_m.sh's early-WJ keys line, which none of those runs reaches.
+- Every result is MEASURED. Machine: this container, 4 CPUs, 16 GB.
+- The ENGINE_PIN is 84942cf (rule 10, coordinator, 2026-12-04), so "the pin" below means 84942cf.
+
+### What changed, and the new variables
+
+| Variable | Where | Unset |
+|---|---|---|
+| `SERIAL2=1` | `assign_m.py`: every lane gets the full serial order, under the job's keys, with no overlap; one slice, so no verification lane; `plan.json` has `"serial2": true`. `run_lane_m.sh`: lane 2 waits for lane 1's `jobstart-fn.txt` and copies it, so both judge with the same file. Both lanes already start from the one C1 copy (LFROM). `scan_app.sh`: two lanes, with the fresh-at-k phase as today. `run_m.sh` writes `serial2.txt` to the run's rec. | nothing changes |
+| `FP_COUNTS` (set by `svcfp.py` whenever `FP_ITEMS` names an items file) | `fp2.sh` appends ` n=<count(*)>` to every relation item (user and catalog) and ` lv=<last_value>` to every sequence item. fp2's per-database hash and svcfp's plain and canon hashes are taken with those fields stripped, so the fingerprints stay as at the pin. readset.py is unchanged. It compares an item's whole text, and a count that differs implies a hash that differs. | fp2.sh's output is byte-identical to the pin's |
+| `CAPDUMP="KEY[:rel,rel…] …"` | `copyfp` in `run_lane_m.sh`: at a named hold, before the copy goes, it dumps the listed relations, or every user relation of the job's databases, to `rdump-KEY/<db>.<relation>.txt`, one sorted text row per line. This applies in the serial lanes and in fresh-at-k. | copyfp as today |
+| (A1a, always on in `run_m.sh` with C1, not under SCAN) | `prelude_wj.py` reads the prelude lane's trace with tracefile. A not-whole record, a killed sensor, or a truncated path or exec name in the prelude job's tree sends the job to WJ before the lanes start. The WJ lane then takes its keys from its own serial order, since there is no assignment. | the job runs as before when the prelude is clean |
+
+`classes.py` (new):
+- **`classes.py probe RUN [SCAN_JSON]`**, for a SERIAL2 run:
+  - classes each item at each cut, using serial A = rec/1, serial B = rec/2 and fresh = rec/f<k>;
+  - combines the classes over the cuts;
+  - with the scan.json, gives S under ub_fp_only with each class removed, through `scan.largest`.
+- **`classes.py runs DIR`**: the p5 layout.
+- **No count fields:** it falls back to classify3's empty/non-empty proxy, and to "needs-count".
+
+### Differences from the order
+
+- **Where the counts are made.** The order puts them in `fp2.sh` behind FP_ITEMS. fp2.sh itself sees no FP_ITEMS:
+  svcfp.py reads it and runs fp2.sh. So svcfp.py passes `FP_COUNTS=1` to fp2.sh exactly when FP_ITEMS is set.
+- **A1a and the scan.** A1a skips the scan (SCAN). The scan has no WJ, and the probe runs need their lanes.
+- **The toy needs its own port for a real WJ.** A toy WJ lane reaches the job's port on the host. That is why the
+  first A1a runs (`*-attempt1`, `TOYPORT` 25432 against job port 5432) ran a WJ lane that could not connect. The
+  A1a fixtures therefore run with `TOYPORT=JOBPGPORT=26444`, like fixtures 10 and 11.
+- **How fixture 1 is shown.** No two runs, even of the same commit, give byte-identical outputs: pids, ephemeral
+  ports and timings differ. So fixture 1 is shown in three ways:
+  - every stage that is deterministic given its input is byte-identical to the pin, on the same input (the analysis,
+    boundary and decision on the same records; fp2.sh and svcfp.py on the same database; assign_m.py on the same
+    orders);
+  - the proof files are unchanged since 84942cf;
+  - whole runs give the same verdicts: toy 11/11 and port 7/7; rekey 1/4 the same WJ causes as 84942cf's run.
+- **The A1a keys fix.** That first real-WJ run also showed the WJ lane needs `/lanes/keys.json`, which only the
+  assignment writes. Fixed in b3439cb.
+
+### Fixtures
+
+#### Fixture 1 (SERIAL2 and CAPDUMP unset: outputs as at the pin). Offline: the proof files, assign_m.py
+
+```
+$ git diff --stat 84942cf HEAD -- harness/lanes/proto/{boundary,readset,analyze_m,analyze7,decide_m,tracefile,scan,merge}.py  (proof and analysis code since the E1-E3 pin candidate)
+(empty: no change)
+$ git diff --stat b5130012f HEAD -- harness/lanes/proto/{boundary,readset}.py harness/lanes/proto/svcfp.py
+ harness/lanes/proto/boundary.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ assign_m.py (SERIAL2 unset) on 5 files, 1 lanes: this head against b5130012f
+  stdout identical
+  written files identical (tar md5)
+$ assign_m.py (SERIAL2 unset) on 5 files, 2 lanes: this head against b5130012f
+  stdout identical
+  written files identical (tar md5)
+$ assign_m.py (SERIAL2 unset) on 5 files, 3 lanes: this head against b5130012f
+  stdout identical
+  written files identical (tar md5)
+```
+
+#### Fixture 1: 84942cf against this head on the same records ($ e3prep.sh <run> W; for each tree: analyze_m.py; READSET=1 READSET_DB=<db> boundary.py; decide_m.py on the run's own boundary.json; cmp)
+
+```
+== rekey1 (harness/lanes/scan/cap/unset-rekey1/rec): 84942cf against this head, the same records (boundary.py with READSET_DB=rekey_test; decide_m.py on the run's own boundary.json)
+  analyze_m.txt: cmp-identical
+  boundary.txt: cmp-identical
+  boundary.json: cmp-identical
+  decision.txt: cmp-identical
+  offline boundary.json = the live run's
+== toy-fx6 (harness/lanes/scan/cap/unset-toy/v4.1.12-fx6/rec): 84942cf against this head, the same records (boundary.py with READSET_DB=toy_test; decide_m.py on the run's own boundary.json)
+  analyze_m.txt: cmp-identical
+  boundary.txt: cmp-identical
+  boundary.json: cmp-identical
+  decision.txt: cmp-identical
+  offline boundary.json = the live run's
+```
+
+#### Fixture 1: whole runs on afb5765, SERIAL2 and CAPDUMP unset ($ bash toy/run_all.sh <OUT> 4.1.12; $ bash proto_m.sh <OUT> 2 for rekey 1/4)
+
+```
+PASS 1 first-file-only reader unprovable: service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0
+PASS 2 last file, last statement reader unprovable: service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0
+PASS 3 fixed row by file k-1 provable: None
+PASS 4 conditional insert on earlier state unprovable: service fingerprint (canon) differs; read-set: relation public.w differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0
+PASS 5 four balanced cuts and a DNS door not counted: {"S": 8, "cuts": [1, 2, 3, 4, 5, 6, 7], "longest": 0.7536940890000001, "total": 5.890221886, "status": "fits pending doors", "counted": false, "door_kinds": ["DNS"], "ceiling":
+PASS 6 engine: boundary 2 held by the read-set rule, boundary 3 fails by I1: b2: held by the read-set rule: x differ, none read by slice 2 | b3: I1: slice 3 touched public.x, which differed at an earlier boundary held by the read-
+PASS 7 a table the reset empties is not differing: None
+PASS 8 a wrong password is refused in the lane as in serial: serial passed, lane passed
+PASS 9 all-trust service: no password accepted in the lane as in serial: serial passed, lane passed
+PASS 10 the job address not decided (host network): no lane database, the job runs WJ: next wj; JOB -> WJ: no lane database: gateway (docker inspect) 'invalid', job address as the service sees it '127.0.0.1'; WJ tests {'f0': 'pass
+PASS 11 a test file names pg_hba: the job runs WJ: next wj; JOB -> WJ: a test file names pg_hba: /home/runner/toy/v4.1.12/fx11/f1.test.mjs; WJ tests {'f0': 'passed', 'f1': 'passed'}
+PORT FIXTURES 1-7: 7/7 pass
+PORT PASSES Vitest 4.1.12
+--- rekey 1/4 (unset-rekey1), against 84942cf's own run (findings/e2-buf-line)
+JOB -> WJ: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53 | teardown door: connect job-start port 6379 | teardown of lane 1 (R10-2): connect inet 127.0.0.1:6379 | teardown of lane 2 (R10-2): connect inet 127.0.0.1:36457 | bo
+JOB -> WJ: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53 | teardown door: connect job-start port 6379 | teardown of lane 1 (R10-2): connect inet 127.0.0.1:6379 | teardown of lane 2 (R10-2): connect inet 127.0.0.1:42703 | bo
+trace.out wait-status 0 int-to-exit-ms 35785 buffer line records 2171001 write-syscalls 2380684 (last seen) sensor-s 338 lost-lines 0
+trace-v2.out wait-status 0 int-to-exit-ms 36596 buffer line records 89662 write-syscalls 299811 (last seen) sensor-s 55 lost-lines 0
+```
+
+#### Fixture 2 (SERIAL2=1): assign output, unit level
+
+```
+$ SERIAL2=1 python3 assign_m.py <lanes: 1/order = 2/order = a b c> /nonexistent 2
+orders equal across lanes: True (3 files)
+lane 1: the full serial order, F0..F2 (3 files) (SERIAL2=1)
+lane 2: the full serial order, F0..F2 (3 files) (SERIAL2=1)
+$ cat <lanes>/1/assign
+/w/a.test.ts
+/w/b.test.ts
+/w/c.test.ts
+$ cat <lanes>/2/assign
+/w/a.test.ts
+/w/b.test.ts
+/w/c.test.ts
+$ cat <lanes>/plan.json
+{"order": "F0 F1 F2", "lanes": {"1": "F0 F1 F2", "2": "F0 F1 F2"}, "serial": null, "serial2": true, "db_ports": [5432], "config": {"custom_reporter": false, "teardown": true}}
+$ cat <lanes>/slices.json
+[
+ {
+  "slice": 1,
+  "keys": [
+   "F0",
+   "F1",
+   "F2"
+  ],
+  "first": "F0",
+  "first_path": "/w/a.test.ts",
+  "overlap": null,
+  "prev_last": null
+ }
+]
+$ (SERIAL2 unset) python3 assign_m.py <same> /nonexistent 2
+orders equal across lanes: True (3 files)
+assignment: contiguous slices, linear partition on equal weights (no results cache at job start)
+lane 1: slice 1, files F0..F0 (1 files, 1.0 s by the cache)
+lane 2: slice 2, files F1..F2 (2 files, 2.0 s by the cache), overlap OF0 first
+$ cat <lanes>/1/assign
+/w/a.test.ts
+$ cat <lanes>/2/assign
+/w/a.test.ts
+/w/b.test.ts
+/w/c.test.ts
+```
+
+#### Fixture 2 (SERIAL2=1), a real run on afb5765 ($ APP=toy TOYV=4.1.12 TOYFIX=fx1 SERIAL2=1 CAPDUMP="F2 F3:x,t" bash scan_app.sh 1/1 <OUT>)
+
+```
+orders equal across lanes: True (4 files)
+lane 1: the full serial order, F0..F3 (4 files) (SERIAL2=1)
+lane 2: the full serial order, F0..F3 (4 files) (SERIAL2=1)
+jobstart-fn.txt: lane 1 = lane 2 (cmp)
+serial2.txt: 1; C1 prelude once: cap/serial2-fx1/scan/rec/p
+$ grep -E "^item toy_test (x|t|t_id_seq) " rec/{1,2,f2}/rfp-F2.items
+cap/serial2-fx1/scan/rec/1/rfp-F2.items:item toy_test t d41d8cd98f00b204e9800998ecf8427e n=0
+cap/serial2-fx1/scan/rec/1/rfp-F2.items:item toy_test t_id_seq 1false lv=1
+cap/serial2-fx1/scan/rec/1/rfp-F2.items:item toy_test x 35ad819f8cff4934fe3b3080a645dc58 n=1
+cap/serial2-fx1/scan/rec/2/rfp-F2.items:item toy_test t d41d8cd98f00b204e9800998ecf8427e n=0
+cap/serial2-fx1/scan/rec/2/rfp-F2.items:item toy_test t_id_seq 1false lv=1
+cap/serial2-fx1/scan/rec/2/rfp-F2.items:item toy_test x 35ad819f8cff4934fe3b3080a645dc58 n=1
+cap/serial2-fx1/scan/rec/f2/rfp-F2.items:item toy_test t d41d8cd98f00b204e9800998ecf8427e n=0
+cap/serial2-fx1/scan/rec/f2/rfp-F2.items:item toy_test t_id_seq 1false lv=1
+cap/serial2-fx1/scan/rec/f2/rfp-F2.items:item toy_test x d41d8cd98f00b204e9800998ecf8427e n=0
+$ ls rec/1/rdump-F2 rec/1/rdump-F3 rec/f2/rdump-F2 (CAPDUMP)
+cap/serial2-fx1/scan/rec/1/rdump-F2:
+toy_test.t.txt
+toy_test.u.txt
+toy_test.w.txt
+toy_test.x.txt
+
+cap/serial2-fx1/scan/rec/1/rdump-F3:
+toy_test.t.txt
+toy_test.x.txt
+
+cap/serial2-fx1/scan/rec/f2/rdump-F2:
+toy_test.t.txt
+toy_test.u.txt
+toy_test.w.txt
+toy_test.x.txt
+$ cat rec/1/rdump-F2/toy_test.x.txt; wc -l < rec/f2/rdump-F2/toy_test.x.txt
+(1,"from f0")
+0
+prep 161 pgcopy 2182 store 30 index 3342 prelude 50819 lanes 68357 verify 37 fresh 12161 analysis 8394 total 146144 
+```
+
+#### classes.py on that run
+
+```
+$ python3 harness/lanes/proto/classes.py probe <serial2-fx1>/scan <serial2-fx1>/scan.json
+toy_test x leftover cuts: F2:leftover F3:leftover
+ub_fp_only with noise removed: provable cuts 2, S 1, longest 0.8 s
+ub_fp_only with leftover or mixed removed: provable cuts 3, S 4, longest 0.3 s
+```
+
+#### Fixture 3 (FP_ITEMS: a table with 3 rows, a sequence after 2 nextval)
+
+```
+$ (fixture 3) a fresh postgres:16-alpine on 127.0.0.1:27432: create table t3 (3 rows); create sequence s2; nextval x2
+$ FP_ITEMS=<items> python3 svcfp.py 27432 <jobstart-fn>   (the fingerprint, with the items file)
+plain postgres e66eab7ee7b6
+canon postgres 1669b64f1fec
+plain template1 94ee712307f9
+canon template1 140b075262b3
+$ grep -E "^item postgres (t3|s2|t3_id_seq) " <items>
+item postgres s2 2true lv=2
+item postgres t3 3c5cf9e045dfc578652b0c7c6e34689f n=3
+item postgres t3_id_seq 3true lv=3
+$ grep -E "^item postgres pg_(class|attribute) " <items>   (catalog items carry count too)
+item postgres pg_attribute aab0a7e132e84bb1a95a38e69005dc2c n=3146
+item postgres pg_class 3249977536e3e434b390962d8f8369ac n=419
+$ python3 svcfp.py 27432 <jobstart-fn>   (no items file: FP_COUNTS unset)
+plain postgres e66eab7ee7b6
+canon postgres 1669b64f1fec
+plain template1 94ee712307f9
+canon template1 140b075262b3
+$ cmp <fingerprint with items file> <fingerprint without>
+identical: the hashes do not take the count fields
+$ fp2.sh (FP_DETAIL=1, FP_COUNTS unset) against the pin fp2.sh, seqio access counters left out (each read moves them)
+cmp-identical to b5130012f's fp2.sh
+$ fp2.sh with FP_COUNTS=1: the lines other than item and seqio against the pin
+per-database and server hash lines identical with FP_COUNTS=1
+```
+
+#### Fixture 4, A1a must-fail on b3439cb ($ APP=toy TOYV=4.1.12 TOYFIX=fx14 TOYPORT=26444 JOBPGPORT=26444 C1=1 ARM=perfile bash proto_m.sh <OUT> 2)
+
+```
+prep 571
+pgcopy 2018
+store 26
+index 3485
+prelude 50159
+wj 46381
+total 102765
+JOB -> WJ (A1a, decided at the prelude): A1a, at the prelude: prelude fail-closed: openat truncated path (pid 4253)
+A1a, at the prelude: prelude fail-closed: openat truncated path (pid 4253)
+next: wj
+merged: 2 files, 2 tests, from {'wj': 2}
+```
+
+#### Fixture 4, A1a must-pass on b3439cb (the same with TOYFIX=fx15)
+
+```
+prep 188
+pgcopy 1952
+store 28
+index 3766
+prelude 50382
+lanes 59501
+verify 49594
+analysis 5517
+total 171359
+JOB -> lanes, every file PROVEN
+early-wj.txt: 0 bytes; next: none
+merged: 2 files, 2 tests, from {'lane': 2}
+```
+
+#### A1a offline, on kept prelude traces ($ python3 prelude_wj.py <dir>)
+
+```
+# prelude_wj.py on kept prelude traces ("Z end" appended: they predate E2). pinplur: plur check j at b513001 (pieces.txt 1: the pin had no pieces), its lanes gave "prelude fail-closed: statx truncated path"
+$ python3 harness/lanes/proto/prelude_wj.py <pinplur>
+A1a, at the prelude: prelude fail-closed: statx truncated path (pid 32273) (x241)
+A1a, at the prelude: prelude fail-closed: openat truncated path (pid 32273) (x24)
+exit 1
+$ python3 harness/lanes/proto/prelude_wj.py <e1plur>
+exit 0
+$ python3 harness/lanes/proto/prelude_wj.py <e1capir>
+exit 0
+```
+
+#### Fixture 5 (classes.py on the p5 data; classify3.out is the reference)
+
+```
+$ python3 -I harness/lanes/proto/classes.py runs <new-brain>/fixtures/cap-work-list-probe/p5
+rekey pg_database noise SS LS:-
+rekey_test _prisma_migrations needs-count SS LS:r1,r2,r3,r-noov
+rekey_test pg_attrdef noise SS LS:-
+rekey_test pg_attribute needs-count SS LS:r1,r2,r3,r-noov
+rekey_test pg_class needs-count SS LS:r1,r2,r3,r-noov
+rekey_test pg_constraint noise SS LS:-
+rekey_test pg_depend noise SS LS:-
+rekey_test pg_enum noise SS LS:-
+rekey_test pg_index noise SS LS:-
+rekey_test pg_proc noise SS LS:-
+rekey_test pg_sequence noise SS LS:-
+rekey_test pg_trigger noise SS LS:-
+rekey_test pg_type noise SS LS:-
+rekey_test security_events mixed SS LS:r1,r2,r3,r-noov
+rekey_test signing_keys mixed SS LS:r1,r2,r3,r-noov
+rekey_test tenant_mcp_refresh_tokens mixed SS LS:r1,r2,r3,r-noov
+rekey_test tenant_oauth_auth_codes mixed SS LS:r1,r2,r3,r-noov
+rekey_test tenant_oauth_clients mixed SS LS:r1,r2,r3,r-noov
+$ diff <new-brain>/fixtures/cap-work-list-probe/classify3.out (output above)
+byte-identical to classify3.out
 ```
