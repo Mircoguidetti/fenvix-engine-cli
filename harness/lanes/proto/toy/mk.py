@@ -51,21 +51,48 @@ FIX['fx9'] = 'fx9'
 FIX['fx10'] = [["select 1"], ["select 1"]]
 # fx11 (E3): a test file that names pg_hba in its source; the job WJ.
 FIX['fx11'] = [["select 1"], ["select count(*) from pg_hba_file_rules"]]
-# fx12 (Amendment 4, check i): calibration under the real sensor: f0 opens an ASCII path of L + 100 = 300 bytes, f1 a
-# path of 300 bytes of 2-byte UTF-8 characters; both must end UNPROVEN on a truncated path.
+# fx12 (Amendment 4, check i; engine findings E1): calibration under the real sensor. f0 opens an ASCII path of 300 bytes,
+# f1 a path of 300 bytes of 2-byte UTF-8 characters, f2 and f3 the same at 1000 bytes, f4 an ASCII path of 1200 bytes.
+# With the sensor's pieces (SENSOR_PIECES=6, whole up to 1193 bytes) f0-f3 are read whole and PROVEN; f4 fails closed
+# (UNPROVEN, "truncated path").
 FIX['fx12'] = 'fx12'
+# fx13 (engine findings E1): a 2-byte character cut at byte 199. f0 writes '/tmp/sx/' + 100 x 'é' + '/f' + 50 x 'é'
+# (310 bytes) through the relative path from /tmp (cut at 199 on a character boundary); f1 reads it through its absolute
+# path (byte 199 falls inside an 'é'). f1 must be UNPROVEN: it reads what f0 wrote.
+FIX['fx13'] = 'fx13'
 for fx, files in FIX.items():
     if files == 'fx12':
         os.makedirs(D + '/fx12', exist_ok=True)
-        for i, path in enumerate(('/tmp/' + 'a' * 295, '/tmp/x' + '\u00e9' * 147)):
-            assert len(path.encode('utf-8')) == 300
+        for i, (path, n) in enumerate((('/tmp/' + 'a' * 295, 300), ('/tmp/x' + '\u00e9' * 147, 300), ('/tmp/' + 'a' * 995, 1000),
+                                       ('/tmp/x' + '\u00e9' * 497, 1000), ('/tmp/' + 'a' * 1195, 1200))):
+            assert len(path.encode('utf-8')) == n
             open(D + '/fx12/f%d.test.mjs' % i, 'w', encoding='utf-8').write('''import { it } from 'vitest';
 import fs from 'node:fs';
-it('f%d opens a 300-byte path', async () => {
+it('f%d opens a %d-byte path', async () => {
     try { fs.closeSync(fs.openSync(%s, 'r')); } catch {}
     await globalThis.db.query('select 1');
 });
-''' % (i, json.dumps(path)))
+''' % (i, n, json.dumps(path)))
+        continue
+    if files == 'fx13':
+        os.makedirs(D + '/fx13', exist_ok=True)
+        rel = 'sx/' + '\u00e9' * 100 + '/f' + '\u00e9' * 50
+        ab = '/tmp/' + rel
+        assert len(ab.encode()) == 310 and ab.encode()[198:200] == '\u00e9'.encode() and len(rel.encode()[:199].decode('utf-8')) > 0
+        open(D + '/fx13/f0.test.mjs', 'w', encoding='utf-8').write('''import { it } from 'vitest';
+import { execFileSync } from 'node:child_process';
+it('f0 writes a 310-byte path through its relative name', async () => {
+    execFileSync(process.execPath, ['-e', 'const fs = require("fs"), p = process.argv[1]; fs.mkdirSync(require("path").dirname(p), { recursive: true }); fs.writeFileSync(p, "from f0")', %s], { cwd: '/tmp' });
+    await globalThis.db.query('select 1');
+});
+''' % json.dumps(rel))
+        open(D + '/fx13/f1.test.mjs', 'w', encoding='utf-8').write('''import { it } from 'vitest';
+import fs from 'node:fs';
+it('f1 reads it through its absolute name', async () => {
+    let v = 'missing'; try { v = fs.readFileSync(%s, 'utf8'); } catch {}
+    await globalThis.db.query('insert into x values (13, $1) on conflict (id) do update set v = $1', [v]);
+});
+''' % json.dumps(ab))
         continue
     if files == 'fx9':
         os.makedirs(D + '/fx9', exist_ok=True)

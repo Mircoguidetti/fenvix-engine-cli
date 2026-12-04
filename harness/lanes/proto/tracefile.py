@@ -29,7 +29,7 @@ import os
 
 HEADS = ('P', 'D', 'N', 'F', 'E', 'C', 'Q', 'R', 'S', 'K')
 PIECE = 199
-PIECES = int(os.environ.get('SENSOR_PIECES', '5'))
+PIECES = int(os.environ.get('SENSOR_PIECES', '6'))
 
 
 def _head(s):
@@ -66,9 +66,9 @@ def _field(rec):
 
 
 def read(path, namespaces):
-    global PIECES   # the run's SENSOR_PIECES, from pieces.txt beside the trace (run_m.sh); else the environment or 5
+    global PIECES   # the run's SENSOR_PIECES, from pieces.txt beside the trace (run_m.sh); else the environment or 6
     try: PIECES = int(open(os.path.join(os.path.dirname(path), 'pieces.txt')).read().split()[0])
-    except (OSError, ValueError, IndexError): PIECES = int(os.environ.get('SENSOR_PIECES', '5'))
+    except (OSError, ValueError, IndexError): PIECES = int(os.environ.get('SENSOR_PIECES', '6'))
     nss = {n.encode() if isinstance(n, str) else n for n in namespaces}
     lines = open(path, 'rb').read().split(b'\n')
     while lines and not lines[-1].strip(): lines.pop()
@@ -105,11 +105,13 @@ def read(path, namespaces):
             if ps:
                 used.add(key)
                 ks = sorted(ps)
-                if ks != list(range(2, 2 + len(ks))): bad.append('pieces of %s are %s, not 2..k' % (key, ks))
-                elif not _full(base): bad.append('pieces of %s follow a field that is not full' % (key,))
-                elif any(not _full(ps[i]) for i in ks[:-1]): bad.append('a piece of %s before the last is not full' % (key,))
+                why = None
+                if ks != list(range(2, 2 + len(ks))): why = 'pieces of %s are %s, not 2..k' % (key, ks)
+                elif not _full(base): why = 'pieces of %s follow a field that is not full' % (key,)
+                elif any(not _full(ps[i]) for i in ks[:-1]): why = 'a piece of %s before the last is not full' % (key,)
                 joined = _content(base) + b''.join(_content(ps[i]) for i in ks)
-                if _full(ps[ks[-1]]) or len(ks) + 1 > PIECES: cut.add(key)
+                if why: bad.append(why); cut.add(key)   # the job is WJ and the field is not whole either
+                elif _full(ps[ks[-1]]) or len(ks) + 1 > PIECES: cut.add(key)
                 s = rebuild(joined)
             elif _full(base):
                 cut.add(key)

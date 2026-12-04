@@ -1,0 +1,68 @@
+== ecut-200 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: exec truncated name
+== ecut-996 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: exec truncated name
+== inter-200 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL/mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+== inter-996 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL/mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+== long1200-p5 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+== long1200 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+== miss (exit 0)
+JOB -> WJ: pieces of (22, '201', 'P') are [2, 4, 5, 6], not 2..k
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+== qcut-200 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+b lane 2 lookups 2 writes 2 leftover 0 -> UNPROVEN: fail-closed: link truncated path
+== qcut-996 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+b lane 2 lookups 2 writes 2 leftover 0 -> UNPROVEN: fail-closed: link truncated path
+== split199 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/xéééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+== utf8-200 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/xéééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+== utf8-996 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/xéééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+== whole1000a-p5 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+== whole1000a (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+== whole1000u-p5 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/xéééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+== whole1000u (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/xéééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+== whole300a (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

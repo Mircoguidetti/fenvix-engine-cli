@@ -23,7 +23,7 @@ F = 'curtask->nsproxy->mnt_ns->ns.inum'
 # printed only when the kernel finds piece i-1 full: a loop over its 199 bytes finds no NUL. Each piece is its own probe
 # on the same tracepoint, placed before the probe that prints the record and deletes the saved pointer (bpftrace
 # attaches, and the kernel runs, the probes of one tracepoint in script order); a per-field map carries "piece i-1 full".
-PIECES = int(sys.argv[1]) if len(sys.argv) > 1 else 5
+PIECES = int(sys.argv[1]) if len(sys.argv) > 1 else 6
 def pieces(tp, ptr, field, state, tkey, deref):
     r = []
     for i in range(2, PIECES + 1):

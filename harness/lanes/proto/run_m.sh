@@ -34,7 +34,7 @@ SENSOR_L=200   # the sensor's string limit L (bpftrace 0.20.2 refuses more); the
 echo $SENSOR_L > /lanes/strlen.txt
 SENSOR_RB=4096   # the sensor's perf buffer, pages per CPU: the largest of 4096, 2048, 1024 that loaded (lanes-auth spec Amendment 4, probed 2026-12-04)
 echo $SENSOR_RB > /lanes/rbpages.txt
-SENSOR_PIECES=5   # engine findings E1: a string field in up to 5 pieces of 199 bytes (995); the sensor is built with it (gen_sensor2.py 5)
+SENSOR_PIECES=6   # engine findings E1: a string field in up to 6 pieces of 199 bytes; whole up to 1193 bytes (the order says 5; 5 x 199 = 995 leaves a 995- or 1000-byte path cut, against its fixtures). The sensor is built with it (gen_sensor2.py 6)
 echo $SENSOR_PIECES > /lanes/pieces.txt
 ulimit -l unlimited 2>/dev/null || true; ulimit -l > /lanes/ulimit-l.txt   # the locked-memory limit the sensor runs with
 [ -z "${NODB:-}" ] && [ ! -s $PGSRC/gateway ] && cp $PGSRC/gateway.check /lanes/no-lane-db   # E3: no lane database can start: WJ (decide_m)
@@ -54,7 +54,13 @@ sensor_start(){ # OUT ERR NS... : the sensor on up to three mount namespaces
   SENSOR_OUT=$o; BPFTRACE_MAX_STRLEN=$SENSOR_L BPFTRACE_PERF_RB_PAGES=$SENSOR_RB BPFTRACE_MAX_PROBES=1024 bpftrace -B line -q $H/sensor2.bt ${1:-0} ${2:-0} ${3:-0} > $o 2>$e &
   BP=$!; while ! grep -q . $o 2>/dev/null; do sleep 0.2; kill -0 $BP 2>/dev/null || { echo "sensor died before its first record: $(head -c 300 $e)" >&2; exit 3; }   # Amendment 4
     for u in $UPIDS; do nsenter -t $(pgrep -P $u | head -1) -m true 2>/dev/null; done; done; }
-sensor_stop(){ sleep 1; kill -INT $BP; for i in $(seq 1 40); do kill -0 $BP 2>/dev/null || break; sleep 0.5; done; if kill -0 $BP 2>/dev/null; then kill -9 $BP 2>/dev/null; echo "$(basename ${SENSOR_OUT:-trace})" >> /lanes/sensor-killed; fi; }   # Amendment 4: a kill -9 may cut the record
+# sensor_stop: SIGINT, then up to SENSOR_STOP_S (300) seconds for bpftrace to drain and detach (the piece sensor has
+# about 600 probes); past that kill -9 and mark sensor-killed (Amendment 4: a kill -9 may cut the record). Engine
+# findings E2 (patch 7): the status of `wait $BP` and the seconds from SIGINT to exit go to /lanes/sensor-stop.txt.
+SENSOR_STOP_S=${SENSOR_STOP_S:-300}
+sensor_stop(){ sleep 1; local t0=$(date +%s%N) st k=""; kill -INT $BP; for i in $(seq 1 $((SENSOR_STOP_S * 5))); do kill -0 $BP 2>/dev/null || break; sleep 0.2; done
+  if kill -0 $BP 2>/dev/null; then kill -9 $BP 2>/dev/null; k=" kill-9"; echo "$(basename ${SENSOR_OUT:-trace})" >> /lanes/sensor-killed; fi
+  wait $BP; st=$?; echo "$(basename ${SENSOR_OUT:-trace}) wait-status $st int-to-exit-ms $((($(date +%s%N) - t0) / 1000000))$k" >> /lanes/sensor-stop.txt; }
 # --- C1 (Probe Q): the prelude once, in its own lane from the job-start copy; the lanes and the verification lanes
 # start from its database copy taken at the pre hold (LFROM; the verification lanes keep VFROM, lane i-1's copy)
 if [ -n "${C1:-}" ]; then
@@ -106,7 +112,7 @@ if [ -n "${SCAN:-}" ]; then
   phase fresh
 fi
 # --- analysis and decision
-mkdir -p $O/rec; cp -a /lanes/strlen.txt /lanes/pieces.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/plan.json /lanes/slices.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
+mkdir -p $O/rec; cp -a /lanes/sensor-stop.txt /lanes/strlen.txt /lanes/pieces.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/plan.json /lanes/slices.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
 for n in $LANESET $(cd /lanes && ls -d v[0-9]* p f[0-9]* 2>/dev/null); do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/; done
 python3 $H/analyze_m.py /lanes > $O/analyze_m.txt 2>&1
 rm -f $O/next.txt $O/decision.json   # no stale decision from an earlier run in this OUT (triangle review, Amendment 3)
