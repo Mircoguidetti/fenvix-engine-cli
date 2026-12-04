@@ -4,7 +4,7 @@
 # prefix, install, build. Not run: the Codex install and git identity steps (they serve other files of the job).
 set -eux
 C=${1:-8a64cfd}; B=/home/runner/plur; NODE=/opt/node24/bin
-[ -d $B/.git ] || { cp -a /home/user/plur-ai/plur $B; chown -R runner:runner $B; }
+[ -d $B/.git ] || { if [ -d /home/user/plur-ai/plur/.git ]; then cp -a /home/user/plur-ai/plur $B; else git clone -q --filter=blob:none https://github.com/plur-ai/plur $B; fi; chown -R runner:runner $B; }   # a local clone, else GitHub
 cd $B; runuser -u runner -- git -c advice.detachedHead=false checkout -q $C
 NETENV=$(env | grep -iE '^(https?|no)_proxy=' | tr '\n' ' ')
 RUN(){ runuser -u runner -- env -i HOME=/home/runner PATH=$NODE:/home/runner/.pl/bin:/usr/local/bin:/usr/bin:/bin CI=true \

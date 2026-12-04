@@ -5,8 +5,8 @@
 # so Node's fetch is pointed at it (NODE_USE_ENV_PROXY=1; CI has direct access): the i18n compile loads its plugins from
 # cdn.jsdelivr.net. The role, migrations and seed are app_prep (app.sh).
 set -eux
-C=${1:-e2df57d}; B=/home/runner/unitae; NODE=/opt/node22.22.0/bin
-[ -d $B/.git ] || { cp -a /home/user/apps/unitae $B; chown -R runner:runner $B; }
+C=${1:-e2df57d}; B=/home/runner/unitae; NODE=$(bash $(dirname $0)/../node.sh 22.22.0)
+[ -d $B/.git ] || { if [ -d /home/user/apps/unitae/.git ]; then cp -a /home/user/apps/unitae $B; else git clone -q --filter=blob:none https://github.com/Unitae/unitae $B; fi; chown -R runner:runner $B; }   # a local clone, else GitHub
 cd $B; runuser -u runner -- git -c advice.detachedHead=false checkout -q $C
 NETENV=$(env | grep -iE '^(https?|no)_proxy=' | tr '\n' ' ')
 RUN(){ runuser -u runner -- env -i HOME=/home/runner PATH=$NODE:/home/runner/.un/bin:/usr/local/bin:/usr/bin:/bin CI=true \
