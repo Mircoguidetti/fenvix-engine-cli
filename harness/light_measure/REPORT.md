@@ -1,4 +1,4 @@
-DONE: 10 measured, 6 failed of 18 apps
+DONE: 10 measured, 7 failed of 18 apps
 
 # light-measure report
 
@@ -144,6 +144,18 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **R3_lanes (ESTIMATED, information only, never read by L4):** UNKNOWN (s3 UNKNOWN)
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 130.878 ESTIMATED [4 x (I + P + Rep)]
 - **flags:** G scope unconfirmed: api-test runs as 4 matrix shards (each one serial singleFork) and G is taken as their sum; asked the coordinator; missing in table: runner vCPU, S_E, per-step times
+
+### getyak__capir
+
+- **app:** `getyak/capir@204497596661`
+- **runner and version:** vitest UNKNOWN (no serial run)
+- **FAILED:** prepare fails twice — `[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: tsx src/evaluation/get350NextProtocol.ts`
+- **GitHub duration:** 1593.00 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/getyak/capir/actions/runs/46931213753/jobs https://api.github.com/repos/getyak/capir/actions/runs/46921489678/jobs https://api.github.com/repos/getyak/capir/actions/runs/46916308459/jobs https://api.github.com/repos/getyak/capir/actions/runs/46911742423/jobs https://api.github.com/repos/getyak/capir/actions/runs/42552010422/jobs); runner ubuntu-latest (UNKNOWN vCPU)
+- **G used:** 1593.00 s (not_sharded); cold install I added on our side
+- **s3 (Vitest):** UNKNOWN (app failed: prepare fails twice); isolated median - s, no-isolate median - s
+- **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (serial runs missing); R3 UNKNOWN (serial runs missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos)
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
+- **flags:** second vitest call of the job (ci.yml:310, the Target-20 evidence step, 1 file) not timed: the harness has no multi-command Vitest job (see commands[1].why_not_timed); G unclear: TARGET20 G_s 1593 s with job null; that is above the web job's timeout-minutes 20 (ci.yml:231) and the backend job's 25 (ci.yml:405), so G is not one job's duration (likely the workflow run); G vs the web job cannot be compared as is; Postgres is used only by the prepare step (password protocol: backend build, migrate, Next + Chrome); no apps/web test reads DATABASE_URL or pg; missing in table: runner vCPU, S_E, per-step times
 
 ### Viindoo__odoo-semantic-server
 
@@ -318,10 +330,11 @@ counts: MEASURED 0, ESTIMATED 1, UNKNOWN 0, failed 0
 | app | s3 | R0 | R3 | notes |
 |---|---|---|---|---|
 | rekey-dev__rekey | UNKNOWN (noiso killed at 2x the isolated median) | 1.581 ESTIMATED [S_E=1.89 (P2 median, Node only, old non-Postgres repos); ratio leans low (pessimistic): our cold install included] | UNKNOWN (s3 UNKNOWN) | - |
+| getyak__capir | UNKNOWN (app failed: prepare fails twice) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | plur-ai__plur | UNKNOWN (app failed: BLOCKED: serial run (network policy 403)) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | Unitae__unitae | UNKNOWN (app failed: BLOCKED: prepare (network policy 403)) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 
-counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 2
+counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 3
 
 **other**
 
@@ -532,3 +545,14 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 1
   verified. G 8973 s DECLARED is most plausibly the sum of 9 shard jobs (see flags), so R0/R3 are not computed
   (UNKNOWN). serial-1.log also holds the earlier failed-install attempts and the attempt killed by the container
   restart (lines 1-79114); the counts above use only the measured run (from line 79115).
+- getyak/capir (batch 2): FAILED at prepare, not measured, not 0%. Driver: "prepare fails twice:
+  [ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: tsx src/evaluation/get350NextProtocol.ts" (the
+  workflow's "Verify staged password recovery in real Next and Chromium", ci.yml:272-293). Attempt 1 stops at phase
+  "actual Git source binding" with UNCLASSIFIED_ERROR: its gitRead runs `git --no-lazy-fetch ...`, and the machine's git
+  is 2.43.0 ("unknown option: --no-lazy-fetch"; the option exists from git 2.44; ubuntu-latest's git is newer, version
+  there not checked). Ubuntu noble offers only 2.43.0 (apt candidate 1:2.43.0-1ubuntu7.5); the git-core PPA
+  (ppa.launchpadcontent.net) answers 403 through this session's proxy, not routed around, and git was not patched or
+  wrapped. Attempt 2 (the driver's retry) stops earlier, at "admission", with ASSERT_79ba70301c9b "receipt directory
+  must start empty": the retry reuses the first attempt's $RUNNER_TEMP/get350-next-protocol-evidence. That is a
+  harness retry effect, but the first cause would still stop the run. The G doubt (G 1593 s is above both jobs'
+  timeouts) stays open. lint and typecheck passed (4 lint warnings).
