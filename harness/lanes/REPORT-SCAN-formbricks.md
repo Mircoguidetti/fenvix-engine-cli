@@ -171,3 +171,88 @@ From decision.txt, MEASURED:
 - formbricks' verdict stands: **does not fit (S = 2 < 4)**.
 - It now has doors at both levels, file and job, and they are measured.
 - The scan's `scan.json` was not regenerated, because the order changes no `scan.py` input. Its empty door lists are superseded by this section.
+
+## Probe on 5fc18d821 (scan-b, 2026-12-04)
+
+The coordinator ordered this: the six apps are re-measured after each engine step, and E1 (truncated paths) and E2 (the trace end) change the lanes.
+
+**Engine and app folder.**
+- **Engine:** `harness/lanes/proto` from claude/m0-lanes 5fc18d821, extracted with `git archive` into the scratch directory `/srv/p5fc`. It is not merged, and no engine file was changed.
+- **App folder:** the archive's `formbricks/` was replaced by claude/scan-b's (1c9ba07; the same folder at e7b3feb).
+
+**Run.** `/srv/p5fc/probe-fb.sh`, copied into `harness/lanes/scan-out/formbricks-5fc/probe.sh`:
+1. `docker rm -f` of every container, then `formbricks/services.sh`.
+2. `formbricks/job.sh`: 12 steps, all exit 0, files 201 201.
+3. `APP=formbricks proto_m.sh /srv/tri/formbricks-probe-5fc/out 2`, into a new OUT.
+
+**Measurement.** Peak RSS is `VmHWM`, sampled once a second (`rsspeak.sh`). Machine: this container, 4 CPU, 16087 MiB (`machine.json`). Every number is MEASURED on it.
+
+**Phases** (ms; the proto wall was 2624228 ms):
+
+| prep | pgcopy | store | index | lanes | verify | analysis | wj | total |
+|---|---|---|---|---|---|---|---|---|
+| 7005 | 2103 | 29 | 7244 | 1031054 | 54601 | 319375 | 1172755 | 2619052 |
+
+**Peak RSS:** analyze_m.py 546908 kB, decide_m.py 558032 kB. Neither was OOM-killed; on b5130012f both were killed at about 13.75 GB.
+
+**Sensor** (`rec/sensor-stop.txt`):
+- trace.out: 14489416 records, **lost-lines 0**, wait-status 0;
+- trace-v2.out: lost-lines 0;
+- **trace end:** no "Z end" trigger in decision.txt.
+
+**next.txt: `wj`.** The probe stops here; the six runs wait for the pin.
+
+**JOB lines and trigger counts.**
+
+decision.txt:
+
+> JOB -> WJ: boundary of slice 2 failed: service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification) | M6: 123 files unproven (F0: door: connect job-start port 6379)
+
+analyze_m.txt:
+
+> JOB -> WJ: lane 1 runner main exit 1 (prelude or teardown red) | lane 2 runner main exit 1 (prelude or teardown red)
+
+Trigger counts:
+
+```
+{"overlap_unproven": 1, "boundaries_failed": 1, "analyze_m": 0, "prelude_teardown_red": 1, "FP-1a": 0, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}
+```
+
+**Files.**
+- analyze7: 202 files (201 plus the overlap run OF99), **PROVEN 79, UNPROVEN 123**.
+- Per file in analyze_m.txt: 79 PROVEN, 122 UNPROVEN, plus OF99 UNPROVEN.
+- **Truncated path: 0** (`grep -c truncated`, on both files).
+
+Per-file reasons, grouped by kind (from decision.txt; a file can have several):
+
+| Kind | Files | Record |
+|---|---|---|
+| SpiceDB | 79 | `door: connect job-start port 50051` |
+| Valkey / Redis | 54 | `door: connect job-start port 6379` |
+| DNS | 52 | `door: connect 8.8.4.4:53` and `8.8.8.8:53` |
+| loopback: the lane's own database (R9-1) | **0** | none in this probe run. The scan's held lane had 167; this run is not a scan, so it has no per-file hold copies. |
+| any other reason | 0 | |
+
+**Door files by kind**, per-file lines only, without OF99: SpiceDB 79, Redis 53, DNS 52, the lane's own database (R9-1) 0. There is no job-level door. The job-level triggers are the slice-2 boundary and both lanes' main exit 1.
+
+**Lane reds and their serial check.**
+- **97 files are red in their lane:** 46 by message on SpiceDB, 36 on Valkey/Redis, and 15 with other assertion errors.
+- The full list is in `harness/lanes/scan-out/formbricks-5fc/lane-reds.txt`: per file, the lane, the counts, the first failure message, WJ, serial-1, serial-2, and the false-red test count.
+- **Every one of them is UNPROVEN on a door.**
+
+  | Doors | Files |
+  |---|---|
+  | DNS + SpiceDB | 45 |
+  | Redis | 42 |
+  | Redis + SpiceDB | 8 |
+  | DNS + Redis + SpiceDB | 2 |
+
+  No lane-red file is PROVEN.
+- The 15 "other" messages come from files whose doors are Redis or SpiceDB. For example, `better-auth-recovery-signin` fails with "Unable to store the SSO recovery intent" (Redis), and `forgot-password-sso-hint` fails an expected mail call.
+- **Serial check.** Each red test was compared with:
+  - this run's WJ (rec/wj, the whole job serially);
+  - claude/scan-b's host serial runs serial-1 and serial-2 (`/srv/tri/formbricks/serial-{1,2}`, same app and folder, MEASURED earlier today).
+
+  **In all 97 files, every lane-red or lane-skipped test passes in WJ and in both serial runs: 836 tests. They are false reds of ours, in the lane**: Redis 6379, SpiceDB 50051 and DNS cannot be reached from the lane's network namespace.
+- The one file red serially, `integration/management-api.integration.test.ts`, has 2 tests red in every serial run (DNS for example.com, the environment). Its other 6 lane-red tests pass serially and are counted in the 836.
+- The job stayed fail-closed. WJ is green apart from the serial reds, and merged.json comes from WJ.
