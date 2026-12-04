@@ -18,6 +18,20 @@ DOORS = ['mount','umount','unshare','setns','bpf','perf_event_open','clock_setti
   'shmget','semget','msgget','mq_open','sethostname','setdomainname','pivot_root','ptrace','process_vm_writev',
   'fsopen','fsmount','move_mount','open_tree','mount_setattr','fspick','name_to_handle_at']
 F = 'curtask->nsproxy->mnt_ns->ns.inum'
+# Engine findings E1 (review patches 1, 3, 5): a string field that fills its 199-byte piece is followed by piece records
+# "K <enter t> <ns> <tid> <field P|Q|E> <i>\x1f<piece>", i = 2 .. SENSOR_PIECES (argument 1, default 5). Piece i is
+# printed only when the kernel finds piece i-1 full: a loop over its 199 bytes finds no NUL. Each piece is its own probe
+# on the same tracepoint, placed before the probe that prints the record and deletes the saved pointer (bpftrace
+# attaches, and the kernel runs, the probes of one tracepoint in script order); a per-field map carries "piece i-1 full".
+PIECES = int(sys.argv[1]) if len(sys.argv) > 1 else 5
+def pieces(tp, ptr, field, state, tkey, deref):
+    r = []
+    for i in range(2, PIECES + 1):
+        start = 199 * (i - 2)
+        r.append('%s /@%s[tid] == %d/ { $p = (uint64)%s + %d; $j = 0; $full = 1; while ($j < 199) { if (*(uint8 *)%s($p + $j) == 0) { $full = 0; break; } $j++; } '
+                 'if ($full) { @%s[tid] = %d; printf("K %%llu %%u %%d %s %d\\x1f%%s\\n", %s, %s, tid, str(%s($p + 199))); } else { @%s[tid] = 0; } }'
+                 % (tp, state, i - 1, ptr, start, deref, state, i, field, i, tkey, F, deref, state))
+    return r
 NS = '(%s == $1 || %s == $2 || %s == $3)' % (F, F, F)
 out = []
 known = set(glob.glob('/sys/kernel/tracing/events/syscalls/sys_enter_*'))
@@ -34,10 +48,12 @@ for f in sorted(glob.glob('/sys/kernel/tracing/events/syscalls/sys_enter_*/forma
     has = lambda n: re.search(r'field:\S+ %s;' % n, txt)
     dfd = 'args.dfd' if has('dfd') else ('args.olddfd' if has('olddfd') else '-100')
     flg = 'args.flags' if has('flags') else ('args.flag' if has('flag') else ('args.mode' if sc in ('mknod','mknodat') else '0'))
-    save = ' '.join('@a%d[tid] = (uint64)args.%s;' % (i, x) for i, x in enumerate(paths[:2]))
+    save = ' '.join('@a%d[tid] = (uint64)args.%s;' % (i, x) for i, x in enumerate(paths[:2])) + ' @pf[tid] = 1;' + (' @qf[tid] = 1;' if len(paths) > 1 else '')
     out.append('tracepoint:syscalls:sys_enter_%s /%s/ { %s @d[tid] = (int64)%s; @f[tid] = (uint64)%s; @t[tid] = nsecs; }' % (sc, NS, save, dfd, flg))
     second = ('printf("Q %llu %d\\x1f%s\\n", @t[tid], tid, str(@a1[tid])); ' if len(paths) > 1 else '')
-    out.append('tracepoint:syscalls:sys_exit_%s /@t[tid]/ { printf("P %%llu %%u %%d %%d %s %%d %%d %%lld %%llx\\x1f%%s\\n", @t[tid], %s, pid, tid, @d[tid], @f[tid], args.ret, @a0[tid], str(@a0[tid])); %sdelete(@a0[tid]); delete(@a1[tid]); delete(@d[tid]); delete(@f[tid]); delete(@t[tid]); }' % (sc, sc, F, second))
+    out += pieces('tracepoint:syscalls:sys_exit_%s' % sc, '@a0[tid]', 'P', 'pf', '@t[tid]', 'uptr')
+    if len(paths) > 1: out += pieces('tracepoint:syscalls:sys_exit_%s' % sc, '@a1[tid]', 'Q', 'qf', '@t[tid]', 'uptr')
+    out.append('tracepoint:syscalls:sys_exit_%s /@t[tid]/ { printf("P %%llu %%u %%d %%d %s %%d %%d %%lld %%llx\\x1f%%s\\n", @t[tid], %s, pid, tid, @d[tid], @f[tid], args.ret, @a0[tid], str(@a0[tid])); %sdelete(@a0[tid]); delete(@a1[tid]); delete(@d[tid]); delete(@f[tid]); delete(@t[tid]); delete(@pf[tid]); delete(@qf[tid]); }' % (sc, sc, F, second))
 # network: connect/bind/sendto/sendmsg with AF_INET and AF_UNIX
 # round 4 BLOCKING 1: a bind is "bound" only when it returned 0, so bind keeps its enter time in @bt[tid] and its exit
 # prints an R line with the return value, keyed by the same time and pid (analyze4.py pairs them; no R line = not bound)
@@ -64,5 +80,7 @@ out[mi] = out[mi].replace('if ($m->msg_name != 0) { $s = (struct sockaddr_in *)$
 out.append('tracepoint:syscalls:sys_enter_sendmmsg /%s/ { printf("D %%llu %%u %%d %%d sendmmsg\\n", nsecs, %s, pid, tid); }' % (NS, F))
 out.append('tracepoint:syscalls:sys_enter_fchdir /%s/ { printf("C %%llu %%u %%d\\n", nsecs, %s, pid); }' % (NS, F))
 out.append('tracepoint:sched:sched_process_fork /%s/ { printf("F %%llu %%u %%d %%d\\n", nsecs, %s, pid, args.child_pid); }' % (NS, F))
-out.append('tracepoint:sched:sched_process_exec /%s/ { printf("E %%llu %%u %%d %%s\\n", nsecs, %s, pid, str(args.filename)); }' % (NS, F))
+out.append('tracepoint:sched:sched_process_exec /%s/ { @et[tid] = nsecs; @ef[tid] = 1; }' % NS)
+out += pieces('tracepoint:sched:sched_process_exec', 'args.filename', 'E', 'ef', '@et[tid]', 'kptr')   # the name is in kernel memory
+out.append('tracepoint:sched:sched_process_exec /@et[tid]/ { printf("E %%llu %%u %%d %%s\\n", @et[tid], %s, pid, str(args.filename)); delete(@et[tid]); delete(@ef[tid]); }' % F)
 print('\n'.join(out))

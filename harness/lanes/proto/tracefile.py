@@ -1,49 +1,123 @@
-# tracefile.py : the sensor record reader shared by analyze_m.py, analyze7.py and boundary.py (lanes-auth spec,
-# Amendment 4 = triangle review Amendment 5). The sensor prints one record per line, but a path or a name that holds a
-# newline splits its record over several lines (CPython opens "<python>\n._pth"). So:
-# - the file is read in file order with newline='\n' (a '\r' stays inside its line), before any sort;
+# tracefile.py : the sensor record reader shared by analyze_m.py, analyze7.py and boundary.py.
+#
+# Lanes-auth spec Amendment 4 (triangle review Amendment 5): a path or a name that holds a newline splits its record
+# over several lines (CPython opens "<python>\n._pth"). So:
+# - the file is read in file order, as bytes, before any sort; a '\r' stays inside its line;
 # - only blank lines at the very end of the file are dropped;
 # - a line that starts with "Lost" (the perf buffer dropped events) makes the record not whole;
 # - a line with a record head whose namespace field h[2] is not one of the trace's namespaces (any type but Q) makes
 #   the record not whole;
 # - any other line that is not a record head (a blank line included) is joined with '\n' to the string field of the
-#   record just before it, which must be P, Q, E or a unix N; otherwise the record is not whole.
-# read() returns (records, bad): records [(t, head, parts, raw)] in file order (parts: the string after the first 0x1f,
-# split once), and bad: the reasons the record is not whole. Any bad reason sends the job to WJ (the callers decide).
+#   record just before it, which must be P, Q, E, K or a unix N; otherwise the record is not whole.
+#
+# Engine findings E1 (review patches 1, 2, 3, 5): long strings in pieces. The sensor prints a string field (the P path,
+# the Q second path, the E name) as one str() of at most 199 bytes; bpftrace marks a cut string with "..". When the
+# kernel finds a piece full (199 bytes, no NUL), the sensor prints the next one:
+#     K <enter t> <ns> <tid> <field P|Q|E> <i>\x1f<piece>      (i = 2 .. SENSOR_PIECES; the record's own field is piece 1)
+# - pieces are joined only by the key (t, tid, field), never by their position in the file, as raw bytes; the field
+#   is decoded after the join (a 2-byte character split at byte 199 comes back whole);
+# - the pieces of a key must be numbered 2..k with no gap and no duplicate, and need their record; otherwise the record
+#   is not whole;
+# - a field is whole only if its last piece is shorter than 199 raw bytes and k <= SENSOR_PIECES; a field that is not
+#   whole is in `cut` (the analyzers fail it closed: "truncated path", "exec truncated name"). A field without pieces
+#   keeps the old limit: 199 bytes or more is cut. There is no global MAXLEN.
+#
+# read() returns (records, bad, cut): records [(t, head, parts, raw)] in file order, with every field whole-joined and
+# decoded (parts: the string after the first 0x1f); bad: the reasons the record is not whole (any: WJ); cut: the keys
+# (t, tid, field) of the fields that are not whole.
 import os
 
-HEADS = ('P', 'D', 'N', 'F', 'E', 'C', 'Q', 'R', 'S')
+HEADS = ('P', 'D', 'N', 'F', 'E', 'C', 'Q', 'R', 'S', 'K')
+PIECE = 199
+PIECES = int(os.environ.get('SENSOR_PIECES', '5'))
 
 
 def _head(s):
-    h = s.split('\x1f', 1)[0].split(' ')
-    return h if h[0] in HEADS and len(h) > 2 and h[1].isdigit() else None
+    h = s.split(b'\x1f', 1)[0].split(b' ')
+    return h if h[0].decode('ascii', 'replace') in HEADS and len(h) > 2 and h[1].isdigit() else None
 
 
 def _joinable(rec):
-    return rec[0] in 'PQE' or (rec.startswith('N ') and rec.split(' ')[5:6] == ['unix'])
+    return rec[:1] in (b'P', b'Q', b'E', b'K') or (rec.startswith(b'N ') and rec.split(b' ')[5:6] == [b'unix'])
+
+
+def _full(b):
+    return len(b) >= PIECE
+
+
+def _content(b):
+    """A printed piece's bytes: a full piece is its first 199 bytes (bpftrace adds '..' to a cut string)."""
+    return b[:PIECE] if _full(b) else b
+
+
+def _field(rec):
+    """(key, field bytes, rebuild) of a P, Q or E record; None for the other record types."""
+    t = rec[:1]
+    if t in (b'P', b'Q'):
+        head, _, s = rec.partition(b'\x1f')
+        f = head.split(b' ')
+        tid = f[4] if t == b'P' else f[2]
+        return (int(f[1]), tid.decode('ascii', 'replace'), t.decode()), s, lambda new: head + b'\x1f' + new
+    if t == b'E':
+        f = rec.split(b' ', 4)
+        if len(f) < 5: return None
+        return (int(f[1]), f[3].decode('ascii', 'replace'), 'E'), f[4], lambda new: b' '.join(f[:4]) + b' ' + new
+    return None
 
 
 def read(path, namespaces):
-    lines = open(path, encoding='utf-8', errors='replace', newline='\n').read().split('\n')
+    global PIECES   # the run's SENSOR_PIECES, from pieces.txt beside the trace (run_m.sh); else the environment or 5
+    try: PIECES = int(open(os.path.join(os.path.dirname(path), 'pieces.txt')).read().split()[0])
+    except (OSError, ValueError, IndexError): PIECES = int(os.environ.get('SENSOR_PIECES', '5'))
+    nss = {n.encode() if isinstance(n, str) else n for n in namespaces}
+    lines = open(path, 'rb').read().split(b'\n')
     while lines and not lines[-1].strip(): lines.pop()
     recs, bad = [], []
     for s in lines:
-        if s.startswith('Lost'): bad.append('sensor lost events: ' + s[:120]); recs.append(None); continue
+        if s.startswith(b'Lost'): bad.append('sensor lost events: ' + s[:120].decode('utf-8', 'replace')); recs.append(None); continue
         h = _head(s)
         if h:
-            if h[0] != 'Q' and h[2] not in namespaces:
-                bad.append('a record of no known namespace: ' + s[:100]); recs.append(None); continue
+            if h[0] != b'Q' and h[2] not in nss:
+                bad.append('a record of no known namespace: ' + s[:100].decode('utf-8', 'replace')); recs.append(None); continue
             recs.append(s); continue
         prev = recs[-1] if recs else None
-        if prev is not None and _joinable(prev): recs[-1] = prev + '\n' + s
-        else: bad.append('a line of no record: ' + s[:110]); recs.append(None)
-    out = []
+        if prev is not None and _joinable(prev): recs[-1] = prev + b'\n' + s
+        else: bad.append('a line of no record: ' + s[:110].decode('utf-8', 'replace')); recs.append(None)
+    # the pieces, by key
+    pieces = {}
     for s in recs:
-        if s is None: continue
-        parts = s.split('\x1f', 1); head = parts[0].split(' ')
-        out.append((int(head[1]), head, parts[1:], s))
-    return out, bad
+        if s is None or s[:1] != b'K': continue
+        head, _, piece = s.partition(b'\x1f')
+        f = head.split(b' ')
+        if len(f) != 6 or f[4] not in (b'P', b'Q', b'E') or not f[5].isdigit():
+            bad.append('a piece record not parsed: ' + s[:100].decode('utf-8', 'replace')); continue
+        key = (int(f[1]), f[3].decode('ascii', 'replace'), f[4].decode())
+        i = int(f[5])
+        if i in pieces.setdefault(key, {}): bad.append('piece %d of %s twice' % (i, key)); continue
+        pieces[key][i] = piece
+    out, cut, used = [], set(), set()
+    for s in recs:
+        if s is None or s[:1] == b'K': continue
+        fd = _field(s)
+        if fd:
+            key, base, rebuild = fd
+            ps = pieces.get(key)
+            if ps:
+                used.add(key)
+                ks = sorted(ps)
+                if ks != list(range(2, 2 + len(ks))): bad.append('pieces of %s are %s, not 2..k' % (key, ks))
+                elif not _full(base): bad.append('pieces of %s follow a field that is not full' % (key,))
+                elif any(not _full(ps[i]) for i in ks[:-1]): bad.append('a piece of %s before the last is not full' % (key,))
+                joined = _content(base) + b''.join(_content(ps[i]) for i in ks)
+                if _full(ps[ks[-1]]) or len(ks) + 1 > PIECES: cut.add(key)
+                s = rebuild(joined)
+            elif _full(base):
+                cut.add(key)
+        r = s.decode('utf-8', 'replace')
+        parts = r.split('\x1f', 1); head = parts[0].split(' ')
+        out.append((int(head[1]), head, parts[1:], r))
+    for key in set(pieces) - used: bad.append('pieces of %s without their record' % (key,))
+    return out, bad, cut
 
 
 def killed(d):
@@ -53,7 +127,7 @@ def killed(d):
 
 
 def raw(head, parts):
-    """The record's line again, from read()'s head and parts (lossless: split(' ') and split('\x1f', 1) are undone)."""
+    """The record's line again, from read()'s head and parts (lossless: split(' ') and split('\\x1f', 1) are undone)."""
     return ' '.join(head) + ('\x1f' + parts[0] if parts else '')
 
 

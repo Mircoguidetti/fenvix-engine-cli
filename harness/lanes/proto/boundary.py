@@ -32,7 +32,7 @@ def doors(v):
     ns = ns.strip()
     import glob
     known = {open(x).read().strip() for x in glob.glob('%s/*/ns' % D)} | {ns}   # the run's namespaces (every lane's and verification lane's)
-    recs, bad = tracefile.read('%s/trace-%s.out' % (D, v), known)
+    recs, bad, _cut = tracefile.read('%s/trace-%s.out' % (D, v), known)
     bad += tracefile.killed(D)
     if bad: return ['boundary not held: %s' % bad[0][:140]]   # a lost event, a line of no record, a killed sensor
     out = []; job = set(); after = set(); conn = {}

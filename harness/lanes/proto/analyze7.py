@@ -134,7 +134,7 @@ LANE_OF = {f: l for l, fs in LANES.items() for f in fs}; SERIAL = plan.get('seri
 DBPORTS = {int(x) for x in plan.get('db_ports', [])}
 NS = {open('%s/%d/ns' % (D, l)).read().strip(): l for l in LANES}
 JOBPORTS = {int(x) for x in open(D + '/jobstart-ports.txt').read().split()}
-ENGINE = '/run/fenvix'; MAXLEN = 199
+ENGINE = '/run/fenvix'
 LIVE = ('/var/lib/docker', '/run/docker', '/var/log')
 ALLOWED_DEV = {'/dev/null', '/dev/zero', '/dev/full', '/dev/random', '/dev/urandom', '/dev/tty', '/dev/ptmx'}
 PROCMAGIC = re.compile(r'^/proc/(self|thread-self|\d+)(/task/\d+)?/(cwd|root|fd|map_files)(/|$)')   # P3
@@ -196,10 +196,9 @@ def suffix_crosses(s):
             if p.endswith('/' + sub): return p
     return None
 ev = []; lost = []
-try: MAXLEN = int(open(D + '/strlen.txt').read().split()[0]) - 1   # Amendment 4: L from the run (strlen.txt); missing: 199
-except (OSError, ValueError, IndexError): MAXLEN = 199
+# engine findings E1: no global MAXLEN; a field is cut when tracefile.read says so (its pieces, or 199 bytes without)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tracefile   # lanes-auth spec Amendment 4: one reader
-_recs, _bad = tracefile.read(D + '/trace.out', set(NS))
+_recs, _bad, CUT = tracefile.read(D + '/trace.out', set(NS))   # CUT: (t, tid, field) not whole (engine findings E1)
 lost += _bad + tracefile.killed(D)   # 'Lost', a line of no record, a record of no known namespace, a killed sensor: WJ
 ev = [(t, h, p) for t, h, p, _ in _recs]
 ev.sort(key=lambda e: e[0])
@@ -353,10 +352,10 @@ for t, h, p in ev:
     writes = sc in MUT or (sc in OPENS and flags & WRFL)
     owner = f if f in ORDER else (last[lane] if f == 'gap' else None)   # who a write belongs to
     if sc in ('symlink', 'symlinkat') and owner: symw[owner].append('%s made %s' % (sc, path2))   # P2 / L3
-    for q in [path] + ([path2] if path2 is not None else []):
+    for qi, q in enumerate([path] + ([path2] if path2 is not None else [])):
         if sc in ('symlink', 'symlinkat') and q == path: continue   # the target text is not a path the call looks up
         if q == '' and not (sc in EMPTY_OK and flags & 0x1000): fail[f].append('%s empty path' % sc)
-        if len(q.encode('utf-8')) >= MAXLEN: fail[f].append('%s truncated path' % sc)
+        if (t, h[4], 'Q' if qi else 'P') in CUT: fail[f].append('%s truncated path' % sc)   # E1: the field's own pieces did not end it
         if '\n' in q or '\x1f' in q: fail[f].append('%s path holds a newline or unit separator' % sc)   # lanes-auth spec Amendment 4
         full = resolve(q, pid, dfd); ra = rawabs(q, pid, dfd)
         real, crossed = walk(ra) if ra is not None else (None, [])
