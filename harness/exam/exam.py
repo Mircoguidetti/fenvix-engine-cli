@@ -138,6 +138,7 @@ def run(a) -> int:
     # the 10-run check, on the kept checkout of the last serial run
     sres = [results_of(spec, r)[0] or {} for r in serial]
     eres = [results_of(spec, r)[0] or {} for r in engine]
+    eres = reports.align(eres, set().union(*sres))
     cand = rules.candidates(sres, eres)
     files = sorted({rules.file_of(t) for t in cand["outcome"]})
     keep = serial[-1]
@@ -206,7 +207,8 @@ def render(out: str, spec: dict | None = None) -> int:
     res = {k: [results_of(spec, r) for r in v] for k, v in runs.items()}
     rr = json.load(open(os.path.join(out, "reruns.json")))
     gh = json.load(open(os.path.join(out, "github.json")))
-    cand = rules.candidates([r[0] or {} for r in res["serial"]], [r[0] or {} for r in res["engine"]])
+    sres = [r[0] or {} for r in res["serial"]]
+    cand = rules.candidates(sres, reports.align([r[0] or {} for r in res["engine"]], set().union(*sres)))
     d = rules.differences(cand, rr["reruns"])
     m = job.machine()
     walls = {k: [r["wall"] if r.get("failed_at") is None else None for r in v] for k, v in runs.items()}

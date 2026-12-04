@@ -267,3 +267,10 @@ def test_test_user(tmp_path):
     code, _ = job.sh(f'test "$(id -un)" = runner && test "$HOME" = {run / "home"}', str(run), {**os.environ, **env},
                      log, user="runner")
     assert code == 0
+
+
+def test_fenvix_id_with_colons_in_the_name_is_aligned():
+    known = {"a.ts::d > accepts an explicit ::uuid cast", "a.ts::d > plain"}
+    eng = [{"a.ts::d > accepts an explicit  > uuid cast": "passed", "a.ts::d > plain": "passed", "a.ts::x > y": "failed"}]
+    assert reports.align(eng, known) == [{"a.ts::d > accepts an explicit ::uuid cast": "passed",
+                                          "a.ts::d > plain": "passed", "a.ts::x > y": "failed"}]

@@ -90,6 +90,27 @@ def parse_fenvix(path: str, base: str | None = None) -> dict:
     return res
 
 
+def align(runs: list[dict], known: set) -> list[dict]:
+    """fenvix ids join describe blocks and name with '::', so a test name that itself holds '::' (e.g. "an explicit
+    ::uuid cast") is read back split at the wrong place. Rename such an id to the one known id (from the serial
+    reports) that is the same text once every ' > ' is read as '::'. Only exact, unique matches are renamed; the
+    rest stay as they are and still count as missing."""
+    def key(t):
+        f, _, n = t.partition("::")
+        return f + "::" + n.replace(SEP, "::")
+    by_key: dict = {}
+    for t in known:
+        by_key.setdefault(key(t), []).append(t)
+    out = []
+    for res in runs:
+        new = {}
+        for t, o in res.items():
+            m = by_key.get(key(t), []) if t not in known else []
+            new[m[0] if len(m) == 1 else t] = o
+        out.append(new)
+    return out
+
+
 PARSERS = {"junit": parse_junit, "jest-json": parse_jest_json, "fenvix": parse_fenvix}
 
 

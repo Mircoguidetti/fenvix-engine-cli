@@ -55,14 +55,56 @@ suites run; the table section is filled when each exam finishes.
 
 ### 1-2. Exams and self-tests
 
-The queue: `harness/exam/run_queue.sh /root/exam/q1` (log `QUEUE.txt`).
+The queue: `harness/exam/run_queue.sh /root/exam/q1`, then `/root/exam/q2` (log `QUEUE.txt`).
 
 | Suite | Qualify (serial run 1) | Engine exam | Self-test |
 |---|---|---|---|
 | rekey-dev/rekey | FAIL: test step exit 1; 4006 passed, 2 failed, 3 skipped; wall 2374.5 s — MEASURED (4 vCPU Xeon @ 2.10GHz, 16 GiB) | extra, see below | not run |
 | plur-ai/plur | FAIL: test step exit 1; 12542 passed, 39 failed, 93 skipped; wall 4431.7 s — MEASURED | not run | not run |
-| backenly/backenly | PASS (third attempt): test exit 0; 4214 passed, 0 failed; wall 1651.5 s — MEASURED. Postgres suite whose tests call an HTTP API (PostgREST) | running | queued |
+| backenly/backenly | PASS (third attempt): test exit 0; 4214 passed, 0 failed; wall 1651.5 s — MEASURED. Postgres suite whose tests call an HTTP API (PostgREST) | 108 differences (88 fail in all 3 engine runs), 0 missing, 0 unstable; engine/serial wall 1.050; ratio UNKNOWN — see below | running |
 | getyak/capir | FAIL: db_prepare, step "Verify staged password recovery in real Next and Chromium (ci.yml:272-293)" exit 1; wall 204.6 s — MEASURED | not run | not run |
+
+#### backenly: the engine exam (`fenvix-run node`), full result `/root/exam/q2/backenly-engine/RESULT.md`
+
+Suite `backenly/backenly` at `6dd8ac86465746fdba3580e3a9270a1401c65657`, CI job `integration` of `ci.yml`; harness
+commit f48295971408; machine 4 CPU Xeon @ 2.30GHz, 16087 MiB. Every number below is MEASURED on that machine unless
+labelled otherwise.
+
+| | Serial arm (3 runs) | Engine arm (3 runs) |
+|---|---|---|
+| Tests per run | 4214, 4214, 4214 | 4214, 4214, 4214 |
+| Test step exit | 0, 0, 0 | 1, 1, 1 |
+| Failed tests | 0, 0, 0 | 102, 96, 97 (engine summary; includes its own reruns) |
+| Whole-job wall (s) | 1651.5, 1645.8, 1575.8; median 1645.8 | 1755.3, 1727.7, 1545.8; median 1727.7 |
+| Test step only (s) | 1513.0, 1538.5, 1463.4; median 1513.0 | 1652.1, 1622.5, 1446.2; median 1622.5 |
+| Engine / serial (whole wall) | | 1.050 |
+| Unproven (engine `not_proven`) | | 1, 1, 1 |
+
+| Rule | Count |
+|---|---|
+| Tests compared (same result in the 3 serial runs) | 4214 |
+| Differences (counted) | **108** = 108 outcome + 0 missing |
+| ... of which failed in all 3 engine runs | 88 |
+| ... in files | 30 (largest: `tests/integration/evolution-engine.spec.ts` 34, `evolution-engine-recovery.spec.ts` 13, `ai-credit-holds.spec.ts` 10, `structural-evolution-regional.spec.ts` 9, `pgrst-host.spec.ts` 6) |
+| Unstable (changed in the 10 extra serial runs of their file) | 0: every one of the 108 passed in all 10 extra serial runs |
+| Variable in serial | 0 |
+| GitHub median | UNKNOWN: the Actions API answers 403 (this session has no GitHub access to `backenly/backenly`) |
+| Ratio (GitHub median / our engine wall) | UNKNOWN, no fallback |
+| Fit | UNKNOWN (no GitHub median); non-test phases 105.2 s of 1727.7 s, largest `install` 88.4 s |
+
+Verdict for this suite: `fenvix-run node` changes the result of 108 tests that are stable serially (0 of them moved
+in 10 extra serial runs each) and makes the job slower (test step median 1622.5 s against 1513.0 s).
+
+What the failures look like (one example, `engine-1/job.log` line 28382, `ai-credit-holds.spec.ts:100`): "lets
+exactly one of two racing calls take the last credits" gets 2 fulfilled reservations instead of 1. detjs logs
+`serial execution (runInBand ...); network=open; timers=virtual; entropy=controlled` for the run; the same UUIDs
+(`90274eca-...`) appear in the first run and in detjs's own rerun of that test. Cause not established: controlled
+entropy or virtual timers are the candidates (ESTIMATED, not tested here).
+
+Harness fix found on this exam (before the table above): fenvix ids join describe blocks and name with `::`, so a
+test whose name holds `::` (`accepts the same value with an explicit ::uuid cast`) was read back split in two and
+counted as 4 missing tests. `reports.align` renames such an id to the one serial id it matches exactly; tested in
+`test_fenvix_id_with_colons_in_the_name_is_aligned`. Before the fix: 112 differences (108 + 4 missing).
 
 Why rekey fails: `node_modules/.bin/vitest run --coverage ... --reporter=junit ...` in `apps/api` (spec
 `suites/rekey.json`); the 2 failing tests need public DNS (`plain http webhook URLs > the outbound guard refuses public
