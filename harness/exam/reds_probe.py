@@ -50,6 +50,7 @@ def main(argv=None) -> int:
     p.add_argument("--det", default="", help="--det* arguments for detjs (runner arguments)")
     p.add_argument("--sequencer", help="file listing the test paths in the order to keep")
     p.add_argument("--runner-extra", default="", help="more runner arguments (e.g. -t '<name>' for one test)")
+    p.add_argument("--fenvix-home", help="another engine install (bin/detjs, bin/fenvix-run) than the exam's")
     p.add_argument("files", nargs="+")
     a = p.parse_args(argv)
     spec = exam.load_suite(a.suite)
@@ -68,6 +69,10 @@ def main(argv=None) -> int:
     runner_args = f"--runTestsByPath {files} --ci {flags}" + (f" {a.runner_extra}" if a.runner_extra else "")
     env = job.job_env(spec, keep, checkout)  # RUNNER_TEMP etc. of the kept run (PostgREST binary, PG_BINDIR)
     env["FENVIX_CACHE_ROOT"] = os.path.join(out, "cache", "fenvix")  # empty engine cache per probe
+    if a.fenvix_home:
+        home = os.path.abspath(a.fenvix_home)
+        env["PATH"] = env["PATH"].replace(env["FENVIX_HOME"] + "/bin", home + "/bin")
+        env["FENVIX_HOME"] = home
     os.makedirs(env["FENVIX_CACHE_ROOT"], exist_ok=True)
     if a.sequencer:
         seq = os.path.join(out, "keep-order-sequencer.js")
@@ -81,7 +86,7 @@ def main(argv=None) -> int:
     else:
         cmd = f"{spec['serial']['bin']} {runner_args}"
     log = open(os.path.join(out, "job.log"), "w")
-    rec = {"cmd": cmd, "files": a.files, "engine": a.engine, "det": a.det, "sequencer": a.sequencer, "runner_extra": a.runner_extra,
+    rec = {"cmd": cmd, "fenvix_home": env["FENVIX_HOME"], "files": a.files, "engine": a.engine, "det": a.det, "sequencer": a.sequencer, "runner_extra": a.runner_extra,
            "test_exit": None, "failed_at": None}
     if job.start_services(spec, log):
         rec["failed_at"] = "setup"

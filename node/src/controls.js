@@ -265,6 +265,9 @@ function installRealm(g, { sameRealm, vm = false }) {
   // Jest gives every test file its own process object with a copy of the environment
   if (!vm && g.process && g.process !== process && g.process.env) installEnvRecord(g.process);
   if (!vm) require('./facts').installRealm(PATCHER, g);
+  // ... whose dlopen is the host's, copied before the controls were installed: addons it loads (Prisma's engine)
+  // are tracked as through the host's (src/sched.js hookDlopen)
+  if (!vm && g.process && g.process !== process) require('./sched').hookDlopen(PATCHER, g.process);
   // A realm whose globals cannot be replaced keeps them: never silently (audit G-0181). The gap is noted in the
   // trace header, printed once, recorded as an `uncontrolled.level0` event in every later test of the process (the
   // verifier does not call such a test identical) and the cache does not reuse those tests.

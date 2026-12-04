@@ -217,12 +217,103 @@ function releaseOnError(patcher, b, c) {
   patcher.set(b, c, P);
 }
 
+// Native clients of a real service (H1/H3 of work order 20261204-backenly-reds): their connection lives in native
+// code, so no socket of theirs is an active handle. Prisma's library engine (`libquery_engine-*.so.node`, loaded with
+// process.dlopen) queries Postgres from its own threads: with nothing listed as pending, virtual timers ran fast past a
+// query in flight (H3), and the test read the virtual wall clock while talking to a database stamping rows with its
+// real now() (H1). Each method of the client's class that returns a promise counts as pending work until the promise
+// settles; the client counts as an open service from a successful `open` call until its `close` call.
+const NATIVE_SERVICE = [
+  {
+    name: 'prisma library engine',
+    match: (b) => typeof b.QueryEngine === 'function' && !!b.QueryEngine.prototype
+      && typeof b.QueryEngine.prototype.query === 'function' && typeof b.QueryEngine.prototype.connect === 'function',
+    cls: 'QueryEngine',
+    open: 'connect',
+    close: 'disconnect',
+  },
+];
+const SERVICES = new Set(); // WeakRefs of the native service clients open now
+
+function trackService(patcher, P, n) {
+  for (const k of Reflect.ownKeys(P)) {
+    if (k === 'constructor') continue;
+    const d = Object.getOwnPropertyDescriptor(P, k);
+    if (!d || typeof d.value !== 'function' || d.value.__detjsWork) continue;
+    const real = d.value;
+    const w = function (...a) {
+      const self = this;
+      if (k === n.close) for (const r of [...SERVICES]) { const o = r.deref(); if (o === undefined || o === self) SERVICES.delete(r); }
+      const p = real.apply(this, a);
+      if (!p || typeof p.then !== 'function') return p;
+      let done = false;
+      const release = () => { if (!done) { done = true; work -= 1; IN_FLIGHT.delete(release); } };
+      work += 1;
+      IN_FLIGHT.add(release);
+      p.then((v) => {
+        release();
+        if (k === n.open && self && typeof self === 'object') SERVICES.add(new WeakRef(self));
+        return v;
+      }, release);
+      return p;
+    };
+    Object.defineProperty(w, 'name', { value: real.name, configurable: true });
+    Object.defineProperty(w, '__detjsWork', { value: true });
+    patcher.set(P, k, w);
+  }
+}
+
 function nativeWork(patcher, b) {
   for (const n of NATIVE_WORK) {
     if (!n.match(b)) continue;
     for (const [c, names] of n.classes) if (b[c] && b[c].prototype) trackOwned(patcher, b[c].prototype, names);
     if (n.failing) releaseOnError(patcher, b, n.failing);
   }
+  for (const n of NATIVE_SERVICE) if (n.match(b)) trackService(patcher, b[n.cls].prototype, n);
+}
+
+/** Loopback addresses: a connection to a server of this same process is not a service. */
+const LOOPBACK = /^(?:127\.|::1$|::ffff:127\.|localhost$)/;
+
+/**
+ * Whether the running code talks to a real service now (H1): a native service client is open, or a TCP connection
+ * that has received bytes is open to a peer other than a listening server of this process (the server side of such a
+ * connection is not counted either). The runner's own connections are pipes and message ports, never TCP.
+ */
+function serviceOpen() {
+  for (const r of SERVICES) { if (r.deref() !== undefined) return true; SERVICES.delete(r); }
+  if (!HAS_HANDLES) return false;
+  mods();
+  const hs = process._getActiveHandles();
+  let own = null;
+  for (const h of hs) {
+    if (!(h instanceof net.Socket) || h.destroyed || h.server || h._server) continue;
+    if (!h._handle || !h._handle.constructor || h._handle.constructor.name !== 'TCP') continue;
+    if (!(h.bytesRead > 0)) continue;
+    if (own === null) {
+      own = new Set();
+      for (const x of hs) {
+        if (x instanceof net.Socket || typeof x.address !== 'function' || !x.listening) continue;
+        try { const a = x.address(); if (a && typeof a === 'object') own.add(a.port); } catch { /* ignore */ }
+      }
+    }
+    if (own.has(h.remotePort) && LOOPBACK.test(String(h.remoteAddress))) continue;
+    return true;
+  }
+  return false;
+}
+
+/** Track the addons loaded through `proc.dlopen` (the process, or a test realm's copy of it: Jest's). */
+function hookDlopen(patcher, proc) {
+  const realDlopen = proc.dlopen;
+  if (typeof realDlopen !== 'function' || realDlopen.__detjsNativeWork) return;
+  const d = function dlopen(m, ...rest) {
+    const r = realDlopen.call(this, m, ...rest);
+    if (m && m.exports && typeof m.exports === 'object') { try { nativeWork(patcher, m.exports); } catch { /* never break the load */ } }
+    return r;
+  };
+  Object.defineProperty(d, '__detjsNativeWork', { value: true });
+  patcher.set(proc, 'dlopen', d);
 }
 
 function installNativeWork(patcher) {
@@ -242,6 +333,8 @@ function installNativeWork(patcher) {
   }
   Object.defineProperty(w, '__detjsNativeWork', { value: true });
   patcher.set(Module, '_load', w);
+  // addons loaded with process.dlopen directly (Prisma's library engine)
+  hookDlopen(patcher, process);
   // already loaded (an earlier file of this process)
   for (const [file, mod] of Object.entries(require.cache)) {
     if (file.endsWith('.node') && mod && mod.exports && typeof mod.exports === 'object') { try { nativeWork(patcher, mod.exports); } catch { /* ignore */ } }
@@ -399,5 +492,5 @@ function ioChosen(site, kind, n) {
 
 module.exports = {
   installProcess, takeBaseline, pending, isPending, graceFor, timerChosen, ioChosen, startTest, setHeld,
-  kindOf, HAS_HANDLES, nativeWork, releaseFileWork,
+  kindOf, HAS_HANDLES, nativeWork, releaseFileWork, serviceOpen, hookDlopen,
 };

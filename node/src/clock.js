@@ -161,6 +161,21 @@ function virtualNowNs(op, monotonic = false) {
   return monotonic ? BigInt(Math.round(MONO_BASE_NS + e)) : BigInt(CLOCK.epochMs) * 1000000n + BigInt(Math.round(e - CLOCK.testStart));
 }
 
+// H1 (work order 20261204-backenly-reds): while the test talks to a real service (src/sched.js serviceOpen: an open
+// TCP connection to a peer outside this process, or an open native client such as Prisma's engine), the wall clock is
+// the real one. The service stamps and checks times with its own real clock (Postgres now(), a JWT's exp, a TTL);
+// the virtual day the clock restarts at would disagree with it by hours. The read is recorded as an input of the test
+// and the test's result is not reusable (it depends on when the run happens). Monotonic clocks and timers stay virtual.
+const SERVICE_WHY = 'the test read the wall clock while it talked to a real service (real time)';
+function realWallMs(op) {
+  if (!sched.serviceOpen()) return null;
+  const ms = REAL.dateNow();
+  STATE.record('time', op, `real:${ms}`);
+  if (STATE.onRealClock && REAL_WHY_TEST !== STATE.testId) { REAL_WHY_TEST = STATE.testId; STATE.onRealClock(SERVICE_WHY); }
+  return ms;
+}
+let REAL_WHY_TEST; // the test the reason was last given for (once per test)
+
 function makeDate(RealDate) {
   function Date(...args) {
     if (callerIsInfra()) {
@@ -170,15 +185,20 @@ function makeDate(RealDate) {
       }
       return new.target ? Reflect.construct(RealDate, args, new.target) : RealDate();
     }
-    if (!new.target) return new RealDate(CLOCK.wallMs(readFor('Date'))).toString();
-    if (args.length === 0) return Reflect.construct(RealDate, [Math.floor(CLOCK.wallMs(readFor('Date')))], new.target);
+    if (!new.target || args.length === 0) {
+      const real = realWallMs('Date');
+      const ms = real !== null ? real : Math.floor(CLOCK.wallMs(readFor('Date')));
+      if (!new.target) return new RealDate(ms).toString();
+      return Reflect.construct(RealDate, [ms], new.target);
+    }
     return Reflect.construct(RealDate, args, new.target);
   }
   Date.prototype = RealDate.prototype;
   Object.defineProperty(Date, 'length', { value: 7 });
   Date.now = function now() {
     if (callerIsInfra()) return fakeClockCaller() ? fakeNow('Date.now') : (RealDate === REAL.Date ? REAL.dateNow() : RealDate.now());
-    return Math.floor(CLOCK.wallMs(readFor('Date.now')));
+    const real = realWallMs('Date.now');
+    return real !== null ? real : Math.floor(CLOCK.wallMs(readFor('Date.now')));
   };
   Date.parse = RealDate.parse;
   Date.UTC = RealDate.UTC;
