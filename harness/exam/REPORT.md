@@ -61,7 +61,7 @@ The queue: `harness/exam/run_queue.sh /root/exam/q1`, then `/root/exam/q2` (log 
 |---|---|---|---|
 | rekey-dev/rekey | FAIL: test step exit 1; 4006 passed, 2 failed, 3 skipped; wall 2374.5 s — MEASURED (4 vCPU Xeon @ 2.10GHz, 16 GiB) | extra, see below | not run |
 | plur-ai/plur | FAIL: test step exit 1; 12542 passed, 39 failed, 93 skipped; wall 4431.7 s — MEASURED | not run | not run |
-| backenly/backenly | PASS (third attempt): test exit 0; 4214 passed, 0 failed; wall 1651.5 s — MEASURED. Postgres suite whose tests call an HTTP API (PostgREST) | 108 differences (88 fail in all 3 engine runs), 0 missing, 0 unstable; engine/serial wall 1.050; ratio UNKNOWN — see below | running |
+| backenly/backenly | PASS (third attempt): test exit 0; 4214 passed, 0 failed; wall 1651.5 s — MEASURED. Postgres suite whose tests call an HTTP API (PostgREST) | 108 differences (88 fail in all 3 engine runs), 0 missing, 0 unstable; engine/serial wall 1.050; ratio UNKNOWN — see below | 0 differences (4214 compared); wall ratio 0.876, not valid: the arms ran on two machines — see below |
 | getyak/capir | FAIL: db_prepare, step "Verify staged password recovery in real Next and Chromium (ci.yml:272-293)" exit 1; wall 204.6 s — MEASURED | not run | not run |
 
 #### backenly: the engine exam (`fenvix-run node`), full result `/root/exam/q2/backenly-engine/RESULT.md`
@@ -100,6 +100,23 @@ exactly one of two racing calls take the last credits" gets 2 fulfilled reservat
 `serial execution (runInBand ...); network=open; timers=virtual; entropy=controlled` for the run; the same UUIDs
 (`90274eca-...`) appear in the first run and in detjs's own rerun of that test. Cause not established: controlled
 entropy or virtual timers are the candidates (ESTIMATED, not tested here).
+
+#### backenly: the self-test (engine = the serial command), `/root/exam/q2/backenly-selftest/RESULT.md`
+
+- Differences: **0** (0 outcome, 0 missing, 0 unstable) over 4214 tests compared; the "engine" arm's 3 runs exit 0
+  with 4214 tests each — MEASURED. The difference rule passes the self-test.
+- Wall: serial median 1645.8 s, "engine" median 1442.2 s, ratio **0.876**, outside the 10% the order asks — MEASURED,
+  but not a valid comparison. The self-test reuses the exam's 3 serial runs (`--serial-from`), made on 2026-12-03
+  21:13-22:07 UTC; its own 3 runs were made on 2026-12-04 11:55-12:43 UTC, after a container restart (10:27 UTC) that
+  moved this session to another kernel (`6.18.44-fc-v1157` before, `6.18.44-fc-v1252` after, as reported by the
+  session's environment — DECLARED by the session platform). The same command was faster in every phase, install
+  included (77.2 / 70.3 / 78.4 s against 100.0 / 90.3 / 93.7 s), so the gap is the machine, not the arm.
+- Harness change from this: every run record now stores its machine (kernel, boot id) at run time, and RESULT.md
+  says "NOT COMPARABLE" when the arms ran on more than one machine, "UNKNOWN" when a run recorded none
+  (`exam.same_machine`, test `test_runs_on_different_machines_are_flagged`). The runs above predate the change: UNKNOWN.
+- Acceptance 2 for backenly is therefore open on its speed half: the self-test is to be run again with its own 3
+  serial runs (no `--serial-from`), all 6 on one machine, when the queue resumes (after step 2 of the backenly-reds
+  order, which pauses it). The exam's own serial and engine arms (2026-12-03 20:45 to 23:32 UTC) predate the restart.
 
 Harness fix found on this exam (before the table above): fenvix ids join describe blocks and name with `::`, so a
 test whose name holds `::` (`accepts the same value with an explicit ::uuid cast`) was read back split in two and

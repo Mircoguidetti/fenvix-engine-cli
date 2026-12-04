@@ -198,6 +198,26 @@ def fmt(x, nd=2):
     return "-" if x is None else f"{x:.{nd}f}"
 
 
+def same_machine(runs: dict) -> tuple[bool | None, str]:
+    """Did every serial and engine run record the same machine (kernel and boot id)? None when a run recorded none
+    (records written before 2026-12-04: the self-test of backenly reused serial runs from before a container restart
+    that moved the session to another kernel, and the walls were compared across machines)."""
+    seen, unknown = {}, []
+    for k, v in runs.items():
+        for i, r in enumerate(v, 1):
+            m = r.get("machine")
+            if not m:
+                unknown.append(f"{k}-{i}")
+                continue
+            seen.setdefault(f"{m.get('kernel')} boot {str(m.get('boot_id'))[:8]}", []).append(f"{k}-{i}")
+    text = "; ".join(f"{key}: {', '.join(v)}" for key, v in seen.items())
+    if unknown:
+        text = (text + "; " if text else "") + "not recorded: " + ", ".join(unknown)
+    if len(seen) > 1:
+        return False, text
+    return (None if unknown else True), text
+
+
 def render(out: str, spec: dict | None = None) -> int:
     inv = json.load(open(os.path.join(out, "invocation.json")))
     spec = spec or load_suite(os.path.join(os.path.dirname(os.path.dirname(HERE)), inv["suite"]))
@@ -224,6 +244,9 @@ def render(out: str, spec: dict | None = None) -> int:
     unproven = [s.get("not_proven") if s else None for s in summaries]
     machine_s = f"{m['cpus']} CPU, {m['cpu_model']}, {m['memory']}, boot {m['boot_id'][:8]}"
     meas = f"MEASURED (this container: {machine_s})"
+    same, run_machines = same_machine(runs)
+    speed_note = ("" if same else " — NOT COMPARABLE: the arms did not all run on one machine (" + run_machines + ")"
+                  if same is False else " — UNKNOWN whether the arms ran on one machine (" + run_machines + ")")
     result = {
         "suite": spec["name"], "suite_spec": spec["_path"], "app": f"{spec['repo']}@{spec['sha']}",
         "engine": inv["engine"], "engine_commit": inv["engine_commit"], "machine": m,
@@ -239,6 +262,7 @@ def render(out: str, spec: dict | None = None) -> int:
         "failed_at": {k: [r.get("failed_at") for r in v] for k, v in runs.items()},
         "github": gh, "ratio": ratio, "ratio_serial_arm": ratio_serial,
         "engine_over_serial_wall": (med["engine"] / med["serial"]) if med["engine"] and med["serial"] else None,
+        "same_machine": same, "run_machines": run_machines,
         "phases_engine_median_run": phases, "fit": fit,
     }
     json.dump(result, open(os.path.join(out, "result.json"), "w"), indent=1)
@@ -262,7 +286,8 @@ def render(out: str, spec: dict | None = None) -> int:
          "", "## Time", "",
          f"- **Serial walls (whole job, s):** {[fmt(x) for x in walls['serial']]}, median {fmt(med['serial'])} — {meas}",
          f"- **Engine walls (whole job, s):** {[fmt(x) for x in walls['engine']]}, median {fmt(med['engine'])} — {meas}",
-         f"- **Engine / serial wall:** {fmt(result['engine_over_serial_wall'], 3)} — {meas}",
+         f"- **Run machines (recorded at run time):** {run_machines}",
+         f"- **Engine / serial wall:** {fmt(result['engine_over_serial_wall'], 3)} — {meas}{speed_note}",
          f"- **GitHub median:** {fmt(gh.get('median_s'))} s — {gh['label']}"
          + (f"; {gh['reason']}" if gh.get("reason") else ""),
          f"- **Ratio (GitHub median / our engine wall):** {fmt(ratio, 3) if ratio is not None else 'UNKNOWN'}"

@@ -235,7 +235,7 @@ def run_job(spec: dict, run_dir: str, test_cmd: str, *, keep_checkout: bool = Fa
     os.makedirs(run_dir)
     checkout = os.path.join(run_dir, "src")
     log = open(os.path.join(run_dir, "job.log"), "w")
-    rec = {"run_dir": run_dir, "checkout": checkout, "phases": {}, "steps": [], "test_exit": None, "failed_at": None,
+    rec = {"machine": machine(), "run_dir": run_dir, "checkout": checkout, "phases": {}, "steps": [], "test_exit": None, "failed_at": None,
            "test_cmd": test_cmd}
     m = mirror(spec)
     if ensure_images(spec, log):
@@ -298,7 +298,7 @@ def rerun_file(spec: dict, checkout: str, run_dir: str, test_cmd: str, env_dir: 
     os.makedirs(run_dir, exist_ok=True)
     log = open(os.path.join(run_dir, "job.log"), "w")
     env = job_env(spec, env_dir, checkout)
-    rec = {"run_dir": run_dir, "test_exit": None, "failed_at": None}
+    rec = {"run_dir": run_dir, "machine": machine(), "test_exit": None, "failed_at": None}
     if start_services(spec, log):
         rec["failed_at"] = "setup"
     else:

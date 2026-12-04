@@ -274,3 +274,15 @@ def test_fenvix_id_with_colons_in_the_name_is_aligned():
     eng = [{"a.ts::d > accepts an explicit  > uuid cast": "passed", "a.ts::d > plain": "passed", "a.ts::x > y": "failed"}]
     assert reports.align(eng, known) == [{"a.ts::d > accepts an explicit ::uuid cast": "passed",
                                           "a.ts::d > plain": "passed", "a.ts::x > y": "failed"}]
+
+
+def test_runs_on_different_machines_are_flagged():
+    m1 = {"kernel": "6.18.44-fc-v1157", "boot_id": "aaaa1111"}
+    m2 = {"kernel": "6.18.44-fc-v1252", "boot_id": "bbbb2222"}
+    one = {"serial": [{"machine": m1}] * 3, "engine": [{"machine": m1}] * 3}
+    assert exam.same_machine(one)[0] is True
+    two = {"serial": [{"machine": m1}] * 3, "engine": [{"machine": m2}] * 3}
+    assert exam.same_machine(two)[0] is False
+    old = {"serial": [{}] * 3, "engine": [{"machine": m1}] * 3}
+    ok, text = exam.same_machine(old)
+    assert ok is None and "not recorded: serial-1, serial-2, serial-3" in text
