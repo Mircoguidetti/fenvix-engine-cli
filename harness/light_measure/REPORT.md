@@ -578,11 +578,18 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 1
   timeouts) stays open. lint and typecheck passed (4 lint warnings).
 - itambox-community/itambox-webapp (batch 2): FAILED, serial run exceeds its timeout (4577 s = 3 x G 1525.8 s), not
   measured, not 0%. serial-1 (boot ce7d6e14) was killed (exit -9) at about 75% of the suite (progress line after
-  extras/tests/test_queue_cutover.py): wall 4570.8 s, test wall 4415.7 s; partial phases MEASURED: install 4.7 s (warm uv
-  cache from the driver's install step), prepare 150.5 s (10 steps), p3 109.9 s, p4 169.3 s, p5 4136.5 s (partial).
+  extras/tests/test_queue_cutover.py): wall 4570.8 s, test wall 4415.7 s; partial phases MEASURED: install 4.7 s (cache state
+  not checked), prepare 150.5 s (10 steps), p3 109.9 s, p4 169.3 s, p5 4136.5 s (partial).
   6922 test results recorded before the kill: 6880 passed, 42 failed (e.g. extras/tests/test_events.py 5,
   extras/tests/test_events_retry.py 17). pytest prints failure details at the end of a session, so their causes are
   UNKNOWN. On GitHub the job runs xdist (`-n auto`, ubuntu-latest: 4 vCPU), so G is a parallel duration; the serial
   run here is single-process by the spec, so it exceeding 3 x G is not, by itself, a machine-speed signal. The
   driver stopped after this failure; par (expected to fail at start-up: conftest requires -m 'not serial_only' with -n)
   was not reached. uv 0.13.8 was fetched for this app (section 4).
+- Batch 2 close (2026-12-04): every "qualifies" row of candidates.csv @ claude/target-20 9a151fb8 (16 rows, re-pulled
+  after the last app, unchanged) is in apps/TARGET20.json and has a result. Table: 10 measured, 8 failed of 18 apps.
+  Batch 2 measured: odoo-semantic-server, backenly, rekey, OpenWhistle, pyvar, dristi-be, OneUptime (runner other).
+  Batch 2 failed, each with its error above: scale-agentex, SpeleoDB, Unitae, plur, yourtal, openrag (BLOCKED),
+  capir (prepare: git 2.43 lacks --no-lazy-fetch), itambox (serial run exceeds 3 x G). No gate verdict here (L4 is
+  the coordinator's). Images left: postgres:16 (held by the exited `lmtest` container, see above) and
+  testcontainers/ryuk:0.8.1.
