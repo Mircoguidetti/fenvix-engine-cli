@@ -1,0 +1,160 @@
+{
+"mode": "E",
+"entries": [
+{
+"repo": "OneUptime/oneuptime",
+"default_branch": "main",
+"workflows": [
+{
+"file": "build.yml",
+"job_names": [
+"docker\\-build\\-e2e( \\(.*\\))?"
+],
+"events": [
+{
+"event": "pull_request"
+},
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+}
+]
+},
+{
+"file": "compile.yml",
+"job_names": [
+"compile\\-services\\ \\(App,\\ Runner,\\ Probe,\\ Nginx,\\ Test\\ Server,\\ CLI,\\ E2E,\\ Infrastructure\\ Agent\\)( \\(.*\\))?"
+],
+"events": [
+{
+"event": "pull_request"
+},
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+}
+]
+},
+{
+"file": "crossplane-provider.yml",
+"job_names": [
+"Crossplane\\ provider.*?( \\(.*\\))?"
+],
+"events": [
+{
+"event": "pull_request"
+},
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+}
+]
+},
+{
+"file": "release.yml",
+"job_names": [
+"e2e\\-docker\\-image\\-build( \\(.*\\))?",
+"test\\-e2e\\-release\\-saas( \\(.*\\))?",
+"test\\-e2e\\-release\\-self\\-hosted( \\(.*\\))?",
+"test\\-e2e\\-release\\-enterprise( \\(.*\\))?"
+],
+"events": [
+{
+"event": "pull_request"
+},
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+}
+]
+},
+{
+"file": "terraform-provider-e2e.yml",
+"job_names": [
+"terraform\\-e2e\\-tests( \\(.*\\))?"
+],
+"events": [
+{
+"event": "pull_request"
+},
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+}
+]
+},
+{
+"file": "test-release.yaml",
+"job_names": [
+"e2e\\-docker\\-image\\-build( \\(.*\\))?",
+"e2e\\-docker\\-image\\-merge( \\(.*\\))?",
+"test\\-e2e\\-test\\-saas( \\(.*\\))?",
+"test\\-e2e\\-test\\-self\\-hosted( \\(.*\\))?",
+"test\\-e2e\\-test\\-enterprise( \\(.*\\))?"
+],
+"events": [
+{
+"event": "pull_request"
+},
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+}
+]
+},
+{
+"file": "test.kubernetes-agent-ebpf-e2e.yaml",
+"job_names": [
+"eBPF\\ e2e\\ \\(.*?,\\ .*?\\)( \\(.*\\))?"
+],
+"events": [
+{
+"event": "pull_request"
+},
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+}
+]
+}
+]
+},
+{
+"repo": "Team-Commonly/commonly",
+"default_branch": "main",
+"workflows": [
+{
+"file": "playwright.yml",
+"job_names": [
+"E2E\\ Tests( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+}
+]
+}
+]
+}
