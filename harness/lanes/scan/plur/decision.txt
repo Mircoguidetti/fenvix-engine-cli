@@ -1,0 +1,16 @@
+analyze7: 11 files, PROVEN 0, UNPROVEN 11; analyze7 JOB triggers kept: 1
+  analyze7 trigger: prelude fail-closed: statx truncated path
+FP-1: processes of the job tree born in a file window (per-file): 133; lane-persistent forks: 35
+FP-1: lookups by lane-persistent processes after their pre hold: 969 distinct; network calls: 0
+table writers: 0 files; files with a door: 5
+  FP-1 a: F0 (lane 1) wrote /tmp/plur-parity-fBDJsY; a lane-persistent process looked it up as any
+files red in their lane: 1
+overlap runs: none
+unproven files: 11 of 11; with a network or AF_UNIX door (B4): 5
+  reason x11: fail-closed: openat truncated path
+  reason x11: fail-closed: statx truncated path
+  reason x5: door: connect job-start port 33627
+  reason x5: fail-closed: access truncated path
+  reason x5: fail-closed: mkdir truncated path
+JOB -> WJ: prelude fail-closed: statx truncated path | FP-1 a: F0 (lane 1) wrote /tmp/plur-parity-fBDJsY; a lane-persistent process looked it up as any | M6: 11 files unproven (F0: fail-closed: openat truncated path | fail-closed: statx truncated path)
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 0, "analyze_m": 1, "prelude_teardown_red": 0, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}
