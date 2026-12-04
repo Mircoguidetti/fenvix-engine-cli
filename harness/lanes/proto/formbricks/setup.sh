@@ -1,0 +1,23 @@
+#!/bin/bash
+# formbricks/setup.sh COMMIT : formbricks' integration job up to its test step, as .github/workflows/integration-tests.yml
+# runs it (lines 96-196), without the service steps (services.sh, then app_prep in app.sh: SpiceDB, the test database,
+# the migrations, the shape SQL), as the job user in /home/runner/formbricks. Not run: the two "Verify online ..." steps (their
+# own vitest runs against the service, not setup of the integration step). Stated in the report.
+set -eux
+C=${1:-56e4b4a}; B=/home/runner/formbricks
+NODE=/opt/node26.13.1/bin
+[ -d $B/.git ] || { cp -a /home/user/apps/formbricks $B; chown -R runner:runner $B; }
+cd $B; runuser -u runner -- git -c advice.detachedHead=false checkout -q $C
+RUN(){ runuser -u runner -- env -i HOME=/home/runner PATH=$NODE:/home/runner/.fb/bin:/usr/local/bin:/usr/bin:/bin CI=true \
+  COREPACK_ENABLE_DOWNLOAD_PROMPT=0 NODE_EXTRA_CA_CERTS=/usr/local/share/proxy-ca.crt $NETENV bash -c "cd $B && $1"; }
+NETENV=$(env | grep -iE '^(https?|no)_proxy=' | tr '\n' ' ')
+RUN "npm install -g --prefix /home/runner/.fb pnpm@11.7.0 >/dev/null && pnpm --version"   # Node 26 has no corepack: the packageManager version, in its own prefix
+RUN "pnpm install --frozen-lockfile --config.platform=linux --config.architecture=x64"
+RUN "pnpm dev:setup"
+RUN "sed -i 's|REDIS_URL=.*|REDIS_URL=redis://localhost:6379|' .env && \
+  sed -i 's|DATABASE_URL=.*|DATABASE_URL=postgresql://postgres:postgres@localhost:5432/formbricks_ba_test?schema=public|' .env && \
+  sed -i 's|PASSWORD_RESET_DISABLED=.*|PASSWORD_RESET_DISABLED=0|' .env && \
+  sed -i 's|AUTHZED_CONSISTENCY=.*|AUTHZED_CONSISTENCY=fully_consistent|' .env"
+RUN "pnpm build --filter=@formbricks/web^..."
+RUN "cd apps/web && node integration/gen-boolean-client.mjs"
+echo setup done

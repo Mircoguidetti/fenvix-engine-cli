@@ -19,7 +19,8 @@ def cut(k, n, serial, fresh, stats, cat, db, unflushed=frozenset()):
     if k not in serial or serial[k] is None: out['why'] = 'the serial scan did not reach the reset hold of file %d' % k; return out
     held, why = boundary.judge(fresh[k]['fp'], serial[k]['fp'], fresh[k]['bytes'], serial[k]['bytes'], [])
     if held: out.update(provable=True, why=None); return out
-    out['differing'] = [nm for _, nm in readset.differing(fresh[k]['items'], serial[k]['items'])]
+    dbs = readset._dbs(db); pre_db = (lambda d, nm: '%s:%s' % (d, nm)) if len(dbs) > 1 else (lambda d, nm: nm)
+    out['differing'] = [pre_db(d, nm) for d, nm in readset.differing(fresh[k]['items'], serial[k]['items'])]
     prev = 'pre' if k == 0 else k - 1
     window = [prev] + list(range(k, n))
     bad = [h for h in window if h in unflushed]

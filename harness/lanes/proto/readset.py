@@ -49,13 +49,35 @@ def _q(host, port, user, password, db, sql):
     return json.loads(r.stdout)
 
 
+def _dbs(db):
+    return db.split(',') if isinstance(db, str) else list(db)
+
+
 def stats(host, port, user, password, db):
-    """Per-relation and per-sequence access counters of the server, as one dict (name -> list of counters)."""
-    return _q(host, port, user, password, db, STAT)
+    """Per-relation and per-sequence access counters of the server, as one dict (name -> list of counters). `db` with
+    several names (comma-separated or a list: every database the suite touches): each name prefixed '<db>:'."""
+    dbs = _dbs(db)
+    if len(dbs) == 1: return _q(host, port, user, password, dbs[0], STAT)
+    out = {}
+    for d in dbs:
+        for k, v in _q(host, port, user, password, d, STAT).items():
+            if k == '__track_counts': out[k] = v if out.get(k, 'on') == 'on' else out[k]
+            else: out['%s:%s' % (d, k)] = v
+    return out
 
 
 def catalog(host, port, user, password, db):
-    return _q(host, port, user, password, db, CAT)
+    dbs = _dbs(db)
+    if len(dbs) == 1: return _q(host, port, user, password, dbs[0], CAT)
+    out = {'rels': {}, 'fks': [], 'triggers': [], 'defaults': [], 'seqowner': {}}
+    for d in dbs:
+        c = _q(host, port, user, password, d, CAT); p = lambda x: '%s:%s' % (d, x)
+        out['rels'].update({p(k): [p(v[0]), v[1]] for k, v in (c.get('rels') or {}).items()})
+        out['fks'] += [[p(a), p(b)] for a, b in c.get('fks') or []]
+        out['triggers'] += [[p(r), t, src] for r, t, src in c.get('triggers') or []]
+        out['defaults'] += [[p(r), e] for r, e in c.get('defaults') or []]
+        out['seqowner'].update({p(k): p(v) for k, v in (c.get('seqowner') or {}).items()})
+    return out
 
 
 def differing(items_lane, items_verif):
@@ -100,11 +122,13 @@ def per_item(diff, db, before, after, cat):
         for y in adj.get(todo.pop(), ()):
             if y not in reach: reach.add(y); todo.append(y)
     out = []
+    dbs = _dbs(db); multi = len(dbs) > 1
     for d, name in diff:
-        if d != db: out.append((name, '?', 'database %s differs: %s (doubt)' % (d, name))); continue
+        if d not in dbs: out.append((name, '?', 'database %s differs: %s (doubt)' % (d, name))); continue
+        if multi: name = '%s:%s' % (d, name)
         if name not in rels: out.append((name, 'catalog', '%s differs and is not a user relation of %s (catalog or unknown: doubt)' % (name, db))); continue
         full, kind = rels[name]
-        short = full.split('.', 1)[1]
+        short = full.rsplit(':', 1)[-1].split('.', 1)[1]
         what = 'sequence' if kind == 'S' else 'relation'
         r = None
         if full in t: r = '%s %s differs and slice 2 read or wrote it (counters moved: %s)' % (what, full, _moved(before, after, full))
