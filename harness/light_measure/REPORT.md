@@ -1,4 +1,4 @@
-DONE: 9 measured, 5 failed of 18 apps
+DONE: 9 measured, 6 failed of 18 apps
 
 # light-measure report
 
@@ -162,6 +162,19 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 134.154 ESTIMATED [4 x (I + P + Rep)]
 - **flags:** missing in table: runner vCPU, S_E, per-step times
 
+### linagora__openrag
+
+- **app:** `linagora/openrag@0ba4c6b924e5`
+- **runner and version:** pytest UNKNOWN (no serial run)
+- **FAILED:** BLOCKED: prepare (network policy 403) — `docker compose build, target openrag: failed to solve: ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39... (api.Dockerfile COPY --from): failed to copy: httpReadSeeker: failed open: Get "https://pkg-containers.githubusercontent.com/ghcrblobs17/blobs/sha256:2ded3f95...": Forbidden`
+- **GitHub duration:** 1497.00 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/linagora/openrag/actions/runs/46688885619/jobs https://api.github.com/repos/linagora/openrag/actions/runs/46653111732/jobs https://api.github.com/repos/linagora/openrag/actions/runs/46630994228/jobs https://api.github.com/repos/linagora/openrag/actions/runs/46611870677/jobs https://api.github.com/repos/linagora/openrag/actions/runs/46454105374/jobs); runner ubuntu-latest (UNKNOWN vCPU)
+- **G used:** 1497.00 s (uncertain (see notes): no single job can last 24.95 min); cold install I added on our side
+- **s3 (Python):** UNKNOWN (app failed: BLOCKED: prepare (network policy 403)); T_last - s, T_single - s (serial launch-to-collection - s), removable_wall UNKNOWN, W UNKNOWN; par rule: None
+- **core-seconds (Python, ESTIMATED):** UNKNOWN
+- **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (serial runs missing); R3 UNKNOWN (serial runs missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
+- **flags:** LIKELY BLOCKED at prepare, not verified (running docker was not allowed while drafting): `docker compose build` runs RUN steps that need the network from inside BuildKit containers: apt-get update/install from deb.debian.org (api.Dockerfile, Dockerfile.mock-vllm), pip install fastapi uvicorn pydantic (Dockerfile.mock-vllm), and `uv python install 3.12.7`, which downloads python-build-standalone from github.com release assets. /root/.ccr/README.md (docker build / docker run): processes inside containers cannot reach the 127.0.0.1 proxy nor trust its CA. dockerd's NO_PROXY lists pypi.org and files.pythonhosted.org (maybe direct egress), but not deb.debian.org or github.com. The workaround (build with network host + proxy args + CA layer) would change the app's Dockerfiles/compose file; not done.; Runtime install inside the openrag container: the image does not run uv sync (api.Dockerfile, commented out); infra/scripts/entrypoint.sh starts the app with `uv run --no-dev uvicorn ...` (UV_FROZEN=1), so every container start syncs the whole uv.lock (~396 PyPI packages incl. torch with the nvidia-*-cu12 CUDA wheels, several GB) inside the container before /ready answers. This is inside the timed prepare step on GitHub too, but it needs PyPI reachable from the container and several GB of disk per start (34 GB free on /var/lib/docker here).; Single-job mode re-runs prepare for collect-1..3 and importtime-1 (measure.py extra() with prepare=True): 4 more full stack builds/starts with the multi-GB runtime sync, which collection does not need (conftest only reads OPENRAG_API_URL / AUTH_TOKEN). A one-entry `subjobs` form would skip service_step prepare for collect/importtime (measure.py _measure_multi) at the cost of [subjob]-prefixed test ids.; BuildKit layer cache: cleanup.sh removes the built images (api_run-openrag, api_run-mock-vllm) but not the builder cache, so serial-2/3 builds reuse cached layers (apt, uv python install), unlike a fresh GitHub runner. `docker builder prune -af` would make each build cold but is machine-wide (another app is being timed); left to the coordinator.; par (-n 4) runs share one server: test_queue.py counters, DEFAULT_FILE_QUOTA=10 and RAY_POOL_SIZE=1 make cross-test interference likely; trunc runs may follow.; tests/integration/api/test_oidc_lifecycle.py importorskips respx (not installed by the job's pip line), so the module is skipped here as on GitHub.; missing in table: runner vCPU, S_E, per-step times
+
 ### plur-ai__plur
 
 - **app:** `plur-ai/plur@b3d8337eae33`
@@ -268,11 +281,12 @@ counts: MEASURED 1, ESTIMATED 0, UNKNOWN 0, failed 0
 | scaleapi__scale-agentex | UNKNOWN (app failed: BLOCKED: the test job needs organization secrets (package token for the agent-image matrix, OpenAI gateway key and URL) and runs pytest inside pulled agent images) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | OpenSpeleo__SpeleoDB | UNKNOWN (app failed: install fails twice) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | Viindoo__odoo-semantic-server | 0.003 MEASURED [2.210 / 763.454] | 1.981 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 1.986 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
+| linagora__openrag | UNKNOWN (app failed: BLOCKED: prepare (network policy 403)) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | openwhistle__OpenWhistle | 0.008 ESTIMATED [1.466 / 192.736] | 3.826 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 3.850 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 | pucardotorg__dristi-be | 0.019 ESTIMATED [3.938 / 211.629] | 2.618 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 2.656 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 | fibtecltd__pyvar | 0.008 MEASURED [1.773 / 214.119] | 3.320 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 3.339 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 
-counts: MEASURED 4, ESTIMATED 2, UNKNOWN 0, failed 2
+counts: MEASURED 4, ESTIMATED 2, UNKNOWN 0, failed 3
 
 **jest**
 
@@ -461,3 +475,8 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 0, failed 1
   src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400 is parametrized with a uuid generated
   at import, so each xdist worker sees a different test id. The par rule marks par failed; s3 0.019 ESTIMATED from the
   serial wall / 4.
+- linagora/openrag (batch 2): BLOCKED at prepare, not measured, not 0%. The prepare step `docker compose build` (the
+  workflow's "Build and start services") fails twice: the openrag image copies uv from ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39...,
+  whose blob host pkg-containers.githubusercontent.com answers Forbidden through this session's proxy (same host as
+  yourtal's Cerbos image). Not routed around. Behind it, as flagged in the job: in-container apt/pip/uv downloads during
+  the build, and a multi-GB uv sync (torch + CUDA wheels) at every container start, neither verified here.
