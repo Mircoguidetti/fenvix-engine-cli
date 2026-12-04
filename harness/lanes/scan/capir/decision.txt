@@ -1,0 +1,23 @@
+analyze7: 41 files, PROVEN 0, UNPROVEN 41; analyze7 JOB triggers kept: 1
+  analyze7 trigger: prelude fail-closed: statx truncated path
+FP-1: processes of the job tree born in a file window (per-file): 704; lane-persistent forks: 39
+FP-1: lookups by lane-persistent processes after their pre hold: 1350 distinct; network calls: 0
+table writers: 0 files; files with a door: 11
+  FP-1 a: F0 (lane 1) wrote /tmp/capir-memory-content-lab-1uE6ic; a lane-persistent process looked it up as any
+files red in their lane: 1
+overlap runs: none
+unproven files: 41 of 41; with a network or AF_UNIX door (B4): 11
+  reason x41: fail-closed: openat truncated path
+  reason x41: fail-closed: statx truncated path
+  reason x2: fail-closed: access truncated path
+  reason x1: door: connect loopback 127.0.0.1:38025
+  reason x1: door: connect loopback 127.0.0.1:42427
+  reason x1: door: connect loopback 127.0.0.1:45281
+  reason x1: door: connect loopback 127.0.0.1:45579
+  reason x1: door: connect loopback 127.0.0.1:34157
+  reason x1: door: connect loopback 127.0.0.1:34241
+  reason x1: door: connect loopback 127.0.0.1:35759
+  reason x1: door: connect loopback 127.0.0.1:37349
+  reason x1: door: connect loopback 127.0.0.1:38271
+JOB -> WJ: prelude fail-closed: statx truncated path | FP-1 a: F0 (lane 1) wrote /tmp/capir-memory-content-lab-1uE6ic; a lane-persistent process looked it up as any | M6: 41 files unproven (F0: fail-closed: access truncated path | fail-closed: openat truncated path | fail-closed: statx truncated path)
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 0, "analyze_m": 1, "prelude_teardown_red": 0, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}
