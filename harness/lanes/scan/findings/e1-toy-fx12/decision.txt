@@ -1,0 +1,12 @@
+analyze7: 7 files, PROVEN 6, UNPROVEN 1; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 77; lane-persistent forks: 111
+FP-1: lookups by lane-persistent processes after their pre hold: 147 distinct; network calls: 0
+table writers: 0 files; files with a door: 0
+files red in their lane: 0
+overlap runs: OF0=PROVEN, OF2=PROVEN
+boundary 2: HELD
+boundary 3: HELD
+unproven files: 1 of 7; with a network or AF_UNIX door (B4): 0
+  reason x1: fail-closed: openat truncated path
+JOB -> WJ: M6: 1 files unproven (F4: fail-closed: openat truncated path)
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 0, "analyze_m": 0, "prelude_teardown_red": 0, "FP-1a": 0, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 0}
