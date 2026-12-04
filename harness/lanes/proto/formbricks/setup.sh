@@ -4,10 +4,11 @@
 # the migrations, the shape SQL), as the job user in /home/runner/formbricks. Not run: the two "Verify online ..." steps (their
 # own vitest runs against the service, not setup of the integration step). Stated in the report.
 set -eux
+[ -n "${NODE_EXTRA_CA_CERTS:-}" ] && install -m 644 "$NODE_EXTRA_CA_CERTS" /usr/local/share/proxy-ca.crt   # the proxy CA the job user can read (as rekey/setup.sh; this container only)
 C=${1:-56e4b4a}; B=/home/runner/formbricks
 NODE=$(bash $(dirname $0)/../node.sh 26.13.1)
 [ -d $B/.git ] || { if [ -d /home/user/apps/formbricks/.git ]; then cp -a /home/user/apps/formbricks $B; else git clone -q --filter=blob:none https://github.com/formbricks/formbricks $B; fi; chown -R runner:runner $B; }   # a local clone, else GitHub
-cd $B; runuser -u runner -- git -c advice.detachedHead=false checkout -q $C
+cd $B; runuser -u runner -- env GIT_SSL_CAINFO=/usr/local/share/proxy-ca.crt SSL_CERT_FILE=/usr/local/share/proxy-ca.crt git -c advice.detachedHead=false checkout -q $C
 RUN(){ runuser -u runner -- env -i HOME=/home/runner PATH=$NODE:/home/runner/.fb/bin:/usr/local/bin:/usr/bin:/bin CI=true \
   COREPACK_ENABLE_DOWNLOAD_PROMPT=0 NODE_EXTRA_CA_CERTS=/usr/local/share/proxy-ca.crt $NETENV bash -c "cd $B && $1"; }
 NETENV=$(env | grep -iE '^(https?|no)_proxy=' | tr '\n' ' ')
