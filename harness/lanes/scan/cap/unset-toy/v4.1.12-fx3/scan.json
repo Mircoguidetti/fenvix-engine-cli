@@ -1,0 +1,64 @@
+{
+ "run": "/home/user/fenvix-engine-cli/harness/lanes/scan/cap/unset-toy/v4.1.12-fx3/scan",
+ "files": 4,
+ "configured_serial_s": 1.169,
+ "perfile_file_time_sum_s": 0.909164369,
+ "per_file_cost": 0.7777282882805817,
+ "times_s": [
+  0.231974431,
+  0.22276383,
+  0.260599812,
+  0.193826296
+ ],
+ "unflushed": [],
+ "cuts": {
+  "1": {
+   "k": 1,
+   "provable": true,
+   "differing": [],
+   "first_reader": null,
+   "why": null
+  },
+  "2": {
+   "k": 2,
+   "provable": true,
+   "differing": [],
+   "first_reader": null,
+   "why": null
+  },
+  "3": {
+   "k": 3,
+   "provable": false,
+   "differing": [
+    "public.x"
+   ],
+   "first_reader": [
+    "public.x",
+    3
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [2, 1, 1, 0, 1, 0, 0, 0, 2, 1, 5, 0, 0, 0, 0] -> [3, 2, 1, 0, 1, 0, 0, 0, 3, 1, 6, 0, 0, 0, 0])"
+  }
+ },
+ "provable_cuts": 2,
+ "file_doors": {},
+ "file_names": {
+  "F0": "f0.test.mjs",
+  "F1": "f1.test.mjs",
+  "F2": "f2.test.mjs",
+  "F3": "f3.test.mjs"
+ },
+ "job_doors": [],
+ "result": {
+  "S": 3,
+  "cuts": [
+   1,
+   2
+  ],
+  "longest": 0.45442610800000005,
+  "total": 0.909164369,
+  "status": "does not fit (S < 4)",
+  "counted": false,
+  "door_kinds": [],
+  "ceiling": 2.5724754353242396
+ }
+}
