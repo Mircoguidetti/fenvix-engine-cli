@@ -596,3 +596,10 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 1
 - Final message not delivered: send_message "Report ready: harness/light_measure/REPORT.md at ffd7219e" to
   session_01YAF6DgzD5Ki3Ueb6Tc64iP was refused (2026-12-04): "Nothing was sent or changed for that session. The server
   cannot tell which conversation this session belongs to ... Do not retry." Tried once, not retried.
+- Coordinator answer (cross-session message from session_01YAF6DgzD5Ki3Ueb6Tc64iP, 2026-12-04 10:49Z): it states that
+  api.github.com, codeload.github.com, ghcr.io, pkg-containers.githubusercontent.com, huggingface.co,
+  cdn-lfs.huggingface.co, cas-bridge.xethub.hf.co and cdn.jsdelivr.net are now allowed, and asks for a re-measure of
+  SpeleoDB, openrag, plur, Unitae and yourtal (not scale-agentex, itambox or capir). NOT DONE: the first step, a
+  read of the five STATUS files plus one HTTPS probe of the newly allowed hosts, was denied by this session's
+  permission classifier ("[Unauthorized Access]"). Not worked around. The five apps keep their earlier results
+  (BLOCKED, network policy 403). Whether the hosts are now reachable from this session is UNKNOWN.
