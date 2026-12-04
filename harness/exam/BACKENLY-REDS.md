@@ -1,0 +1,209 @@
+# backenly engine-only reds: step 1 map (MEASURED)
+
+Work order `20261204-backenly-reds` (new-brain 4152c6d), step 1. Exam: `/root/exam/q2/backenly-engine` (engine-1..3 against serial-1..3, 108 engine-only reds in 30 files). Every number here is MEASURED from the probes below unless labelled otherwise.
+
+## Result
+
+- **108 of 108 reds turn green with the `time` control off**: in the one-file probe with only `time` off (step 1.3) and in the probe with every green-making switch off together. Verdict for all 108: **ours**. No test is `theirs (101%)`.
+- **No "order" group.** Step 1.4 (`--det-order`) is only for groups the switches leave red; there are none. The step 1.6 101% check is only for "order" groups, so it was not run.
+- Cause per test (switches that each alone turned it green, step 1.3):
+  - `time`: 64
+  - `time or timers`: 16
+  - `time (unstable all on)`: 12
+  - `seeds or time or timers or fs or net`: 7
+  - `seeds or time or timers`: 3
+  - `time or fs`: 2
+  - `seeds or time or fs or net`: 1
+  - `time or net`: 1
+  - `seeds or time or timers or fs`: 1
+  - `seeds or time`: 1
+- **Race test** `ai-credit-holds.spec.ts:100` ("lets exactly one of two racing calls take the last credits") alone, step 1.5: all on **failed** (307.6 s), seeds off **failed** (307.1 s), timers off **failed** (311.4 s), time off **passed** (8.8 s). Its cause is `time`, not `seeds` and not `timers`, so there is no H6 (seeds) rule to take from it.
+- **12 tests were green alone with every control on** in step 1.3, all in the 3 evolution files. Two more all-on runs of each of those files (`again/on-2`, `on-3`) give different results from run to run for the same file under the same engine: those files are **unstable under the engine with every control on** (the serial reruns found them stable: 0 unstable). With `time` off (step 1.3) and with every switch off together (combo) every test in them passed. The engine's virtual clock restarts at UTC midnight of the day (`--det-cache` epoch) while Postgres `now()` is the real clock, so the gap between the two moves with the hour of the run; that is the likely reason the all-on outcome changes between runs (ESTIMATED, not isolated by a probe). Cause recorded as `time (unstable all on)`.
+- **Whole suite under the engine in the serial run's order** (`--det-order=` the 4214 serial ids, every control on, one run): 100 failed, 83 of them among the 108; 25 of the 108 passed. 17 failures are new, outside the 108. Whole-suite order does not explain the reds; kept for the record only.
+- Every engine probe here exits 1 even when every test passed: the engine's own summary says `not proven 1`. That exit is not a test result; results are read from `engine-out/outcomes.json`.
+
+## Step 0
+
+`--det-disable=time` given as a runner argument (`fenvix-run node … -- --det-disable=time <args>`) reaches the Jest workers: a probe test printed virtual time `2026-12-04T00:00:00Z` with the control on and the real clock with it off (MEASURED, `/root/exam/reds/step0`).
+
+## Groups (by first failure line, engine-1..3)
+
+| Group | Tests | First failure line |
+|---|---|---|
+| G1 | 50 | `expect(received).toBe(expected) // Object.is equality` |
+| G2 | 13 | `expect(received).toMatchObject(expected)` |
+| G3 | 9 | `expect(received).toEqual(expected) // deep equality` |
+| G4 | 7 | `expect(received).rejects.toMatchObject()` |
+| G5 | 4 | `thrown: "Exceeded timeout of 20000 ms for a test.` |
+| G6 | 4 | `thrown: "Exceeded timeout of 60000 ms for a test.` |
+| G7 | 4 | `expect(received).toBeGreaterThan(expected)` |
+| G8 | 3 | `expect(received).toContain(expected) // indexOf` |
+| G9 | 3 | `expect(received).toMatch(expected)` |
+| G10 | 2 | `expect(received).toHaveLength(expected)` |
+| G11 | 2 | `expect(received).toBeLessThanOrEqual(expected)` |
+| G12 | 1 | `expect(received).rejects.toBeInstanceOf()` |
+| G13 | 1 | `expect(received).toBeLessThan(expected)` |
+| G14 | 1 | `expect(received).not.toBeNull()` |
+| G15 | 1 | `TypeError: Cannot read properties of undefined (reading 'id')` |
+| G16 | 1 | `This change was updated after you opened it. Review the current version before approving.` |
+| G17 | 1 | `There is nothing to undo for this change.` |
+| G18 | 1 | `TypeError: Cannot read properties of undefined (reading 'getTime')` |
+
+Per group, the switches that turn its tests green:
+
+| Group | Causes (tests) |
+|---|---|
+| G1 | `time` (30); `time (unstable all on)` (6); `time or timers` (4); `seeds or time or timers or fs or net` (4); `seeds or time or timers` (3); `seeds or time or fs or net` (1); `time or fs` (1); `seeds or time` (1) |
+| G2 | `time` (10); `time or timers` (1); `seeds or time or timers or fs or net` (1); `time (unstable all on)` (1) |
+| G3 | `time` (6); `time (unstable all on)` (2); `time or timers` (1) |
+| G4 | `time` (7) |
+| G5 | `time or timers` (4) |
+| G6 | `time or timers` (4) |
+| G7 | `time` (3); `time or timers` (1) |
+| G8 | `time` (1); `seeds or time or timers or fs` (1); `time (unstable all on)` (1) |
+| G9 | `seeds or time or timers or fs or net` (2); `time (unstable all on)` (1) |
+| G10 | `time` (2) |
+| G11 | `time` (2) |
+| G12 | `time` (1) |
+| G13 | `time` (1) |
+| G14 | `time or net` (1) |
+| G15 | `time or fs` (1) |
+| G16 | `time (unstable all on)` (1) |
+| G17 | `time` (1) |
+| G18 | `time or timers` (1) |
+
+## One row per test (108)
+
+Columns: on/seeds/time/timers/fs/net = the test's outcome in its file's step 1.3 probe with every control on / that one control off (P = passed, F = failed); combo = every switch that turned a test of the file green, off together; again = all-on reruns 2 and 3 (evolution files only); order = whole suite in serial order.
+
+| # | File | Test | Group | on | seeds | time | timers | fs | net | combo | again | order | Cause | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `tests/integration/account-emails-answer-at-once.spec.ts` | forgot-password > answers for an existing account before its email is sent, then sends it | G1 | F | F | P | P | F | F | time,timers: P | – | P | `time or timers` | ours |
+| 2 | `tests/integration/account-emails-answer-at-once.spec.ts` | resend verification > answers for an unverified account before its email is sent, then sends it | G1 | F | F | P | P | F | F | time,timers: P | – | P | `time or timers` | ours |
+| 3 | `tests/integration/brain-runs.spec.ts` | a request that outlasts the window > is charged and finished even when nobody collects it, and the next request hears how it went | G1 | F | F | P | P | F | F | time,timers: P | – | F | `time or timers` | ours |
+| 4 | `tests/integration/change-restore-dependents.spec.ts` | Health's undo of a fix whose restore point has expired > refuses and says why, instead of reporting the fix reverted | G1 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 5 | `tests/integration/console-realtime-sees-every-change.spec.ts` | the console realtime ticket > opens a stream that sees every change, which the anon key never could | G1 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 6 | `tests/integration/end-user-auth-me.spec.ts` | reads from one address > are limited, since no API key is needed here, and the refusal says when to try again | G1 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 7 | `tests/integration/evolution-engine-recovery.spec.ts` | "not now" from a stale tab > declines nothing once the change was approved | G1 | F | P | P | F | P | P | seeds,time,fs,net: P | P F | F | `seeds or time or fs or net` | ours |
+| 8 | `tests/integration/evolution-engine-recovery.spec.ts` | a change kept after a stop > is watched again from when it was kept, and can still reach stable | G1 | F | F | P | F | F | F | seeds,time,fs,net: P | F F | F | `time` | ours |
+| 9 | `tests/integration/evolution-engine-recovery.spec.ts` | a pause that lands while the change is running > stays the person's pause: no stop to decide on, and nothing walked over it | G1 | P | P | P | F | F | F | seeds,time,fs,net: P | F F | F | `time (unstable all on)` | ours |
+| 10 | `tests/integration/evolution-engine-recovery.spec.ts` | a proposal pass cut off part-way > leaves the decision stopped, and a later pass asks again | G1 | P | P | P | F | F | P | seeds,time,fs,net: P | P F | P | `time (unstable all on)` | ours |
+| 11 | `tests/integration/evolution-engine-recovery.spec.ts` | a request for a table that was dropped > is withdrawn from the queue, not left there to be refused forever | G1 | F | F | P | F | F | F | seeds,time,fs,net: P | F F | F | `time` | ours |
+| 12 | `tests/integration/evolution-engine-recovery.spec.ts` | a table that changes after its change was approved > is asked about again, in place, for the table as it is now — not sent through undo | G1 | F | F | P | F | F | F | seeds,time,fs,net: P | F F | F | `time` | ours |
+| 13 | `tests/integration/evolution-engine-recovery.spec.ts` | a table that changes after its change was approved > that already built part of itself is not asked about again over it: undo removes it | G1 | F | F | P | F | F | F | seeds,time,fs,net: P | F F | P | `time` | ours |
+| 14 | `tests/integration/evolution-engine-recovery.spec.ts` | an approval claim > is held by one attempt, and lapses when that attempt died | G1 | P | P | P | F | P | F | seeds,time,fs,net: P | F F | P | `time (unstable all on)` | ours |
+| 15 | `tests/integration/evolution-engine-recovery.spec.ts` | an undo that stops part-way > says what was removed, and offers only undo | G1 | F | F | P | F | F | F | seeds,time,fs,net: P | F F | F | `time` | ours |
+| 16 | `tests/integration/evolution-engine-recovery.spec.ts` | pausing > is recorded every time, not only the first | G1 | F | F | P | F | F | F | seeds,time,fs,net: P | F F | F | `time` | ours |
+| 17 | `tests/integration/evolution-engine-recovery.spec.ts` | undo > is claimed before anything is touched: a pass landing mid-undo is not a regression | G1 | F | F | P | F | F | F | seeds,time,fs,net: P | F F | F | `time` | ours |
+| 18 | `tests/integration/evolution-engine-recovery.spec.ts` | undo > refused while something is built on the new table: nothing removed, and it says so | G1 | F | F | P | F | F | F | seeds,time,fs,net: P | F F | F | `time` | ours |
+| 19 | `tests/integration/evolution-engine.spec.ts` | Backenly's own repairs wait while an architecture change carries itself out > finds the table the way the repair does, and holds a repair naming none that may act on every table | G1 | F | P | P | P | F | F | seeds,time,timers,fs,net: P | F P | P | `seeds or time or timers` | ours |
+| 20 | `tests/integration/evolution-engine.spec.ts` | Backenly's own repairs wait while an architecture change carries itself out > holds nothing for a change that waits on a person or stopped moving, and nothing else | G1 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 21 | `tests/integration/evolution-engine.spec.ts` | Backenly's own repairs wait while an architecture change carries itself out > holds the repair of the new table too, and a whole self-healing pass leaves both tables as approved | G1 | F | P | P | P | F | F | seeds,time,timers,fs,net: P | F P | P | `seeds or time or timers` | ours |
+| 22 | `tests/integration/evolution-engine.spec.ts` | Backenly's own repairs wait while an architecture change carries itself out > holds the repair that stopped the change on staging, leaving the finding open and the table as approved | G1 | F | P | P | P | F | F | seeds,time,timers,fs,net: P | F P | P | `seeds or time or timers` | ours |
+| 23 | `tests/integration/evolution-engine.spec.ts` | Backenly's own repairs wait while an architecture change carries itself out > keeps holding while the project's changes move: a ladder holding its lock, here or elsewhere, or another of their jobs | G1 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 24 | `tests/integration/evolution-engine.spec.ts` | Backenly's own repairs wait while an architecture change carries itself out > lets go of an undo that stopped, whatever else the project does | G1 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 25 | `tests/integration/evolution-engine.spec.ts` | Backenly's own repairs wait while an architecture change carries itself out > lets the backfill finish on the table exactly as approved; then the held repair runs and does change it | G1 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 26 | `tests/integration/evolution-engine.spec.ts` | a change that misbehaves under observation > stops on the first divergence and asks the owner to keep or undo it | G1 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 27 | `tests/integration/evolution-engine.spec.ts` | a change that misbehaves under observation > undoes losslessly when the divergence lost nothing: the host still holds every value | G1 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 28 | `tests/integration/evolution-engine.spec.ts` | a request waiting while the table changes > is withdrawn — not left in the queue — when the concern it was about is gone | G1 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 29 | `tests/integration/evolution-engine.spec.ts` | after a change is done, its outcome is looked at again, and a later problem is not hidden > a month on, takes "improved" back where the person reads it when the numbers no longer show it | G1 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 30 | `tests/integration/evolution-engine.spec.ts` | after a change is done, its outcome is looked at again, and a later problem is not hidden > kept on purpose, it is watched again from now | G1 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 31 | `tests/integration/evolution-engine.spec.ts` | after a change is done, its outcome is looked at again, and a later problem is not hidden > three months on, reconciles the data again, and stops the change for a person when it no longer matches | G1 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 32 | `tests/integration/evolution-engine.spec.ts` | asking only for a change that then finishes on its own > withdraws a request that was waiting when changes stopped carrying on here, as news rather than a failure | G1 | F | F | P | F | P | F | seeds,time,timers,fs,net: P | F F | P | `time or fs` | ours |
+| 33 | `tests/integration/evolution-engine.spec.ts` | one architecture change, from proposal to undo > becomes stable after the window with enough passes, and never claims more than it measured | G1 | F | P | P | P | P | P | seeds,time,timers,fs,net: P | P F | F | `seeds or time or timers or fs or net` | ours |
+| 34 | `tests/integration/evolution-engine.spec.ts` | one architecture change, from proposal to undo > pausing stops the backfill at its cursor; resuming continues from it | G1 | P | P | P | P | P | P | seeds,time,timers,fs,net: P | P P | F | `time (unstable all on)` | ours |
+| 35 | `tests/integration/evolution-engine.spec.ts` | one architecture change, from proposal to undo > undoes losslessly, and does not propose the same change again on the same evidence | G1 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 36 | `tests/integration/evolution-engine.spec.ts` | one architecture change, from proposal to undo > verifies, cuts over and starts watching | G1 | F | P | P | P | P | P | seeds,time,timers,fs,net: P | P P | F | `seeds or time or timers or fs or net` | ours |
+| 37 | `tests/integration/evolution-engine.spec.ts` | the scheduler > carries nothing on, and looks for nothing new, for a project that is not on the rollout list | G1 | F | P | P | P | P | P | seeds,time,timers,fs,net: P | P F | F | `seeds or time or timers or fs or net` | ours |
+| 38 | `tests/integration/evolution-engine.spec.ts` | the scheduler > runs nothing while it is off | G1 | F | P | P | P | P | P | seeds,time,timers,fs,net: P | P F | F | `seeds or time or timers or fs or net` | ours |
+| 39 | `tests/integration/pgrst-host.spec.ts` | the PostgREST host with the real postgrest binary > answers 503 DATA_PLANE_BUSY at the cap while every child is busy, then makes room | G1 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 40 | `tests/integration/pgrst-host.spec.ts` | the PostgREST host with the real postgrest binary > refuses project A’s token on project B’s path, at the host and in B’s own PostgREST | G1 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 41 | `tests/integration/pgrst-host.spec.ts` | the PostgREST host with the real postgrest binary > reloads only the child of the database a NOTIFY pgrst was sent in | G1 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 42 | `tests/integration/pgrst-host.spec.ts` | the PostgREST host with the real postgrest binary > serves two projects from two databases, each through a PostgREST of its own | G1 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 43 | `tests/integration/pgrst-host.spec.ts` | the PostgREST host with the real postgrest binary > starts a child killed with SIGKILL again on the next request | G1 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 44 | `tests/integration/pgrst-host.spec.ts` | the PostgREST host with the real postgrest binary > stops a child left idle, and its process is gone | G1 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 45 | `tests/integration/reset-link-opens-a-page.spec.ts` | a published project with no App URL > says plainly when a link is not valid or has expired | G1 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 46 | `tests/integration/shared-key-rate-limits.spec.ts` | presence writes > are refused after 60 a minute for one user, on both runtimes, and another user is untouched | G1 | F | P | P | F | F | F | seeds,time: P | – | P | `seeds or time` | ours |
+| 47 | `tests/integration/shared-key-rate-limits.spec.ts` | presence writes > are refused after 600 a minute from one address, before the key is looked up, on both runtimes | G1 | F | F | P | F | F | F | seeds,time: P | – | F | `time` | ours |
+| 48 | `tests/integration/structural-evolution-regional.spec.ts` | the engine, for a project kept in us-east-1 > is not approved while a repair holds the build lock, and approves once it is done | G1 | P | P | P | P | P | P | seeds,time,timers,fs,net: P | P P | P | `time (unstable all on)` | ours |
+| 49 | `tests/integration/structural-evolution-regional.spec.ts` | the engine, for a project kept in us-east-1 > runs nothing against the tables of a paused project, and says so | G1 | F | F | P | P | F | F | seeds,time,timers,fs,net: P | F F | F | `time or timers` | ours |
+| 50 | `tests/integration/structural-evolution-regional.spec.ts` | the engine, for a project kept in us-east-1 > waits out another change running on the project, then starts | G1 | P | P | P | P | P | P | seeds,time,timers,fs,net: P | P P | P | `time (unstable all on)` | ours |
+| 51 | `tests/integration/ai-credit-holds.spec.ts` | AI credit holds > lets exactly one of two racing calls take the last credits | G10 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 52 | `tests/integration/regional-bootstrap.spec.ts` | a project with a database of its own, from creation to purge, through the platform > is dropped again when the platform row that would name it cannot be written | G10 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 53 | `tests/integration/ai-credit-holds.spec.ts` | a charge > leaves room for what other turns used and are not yet charged for, so turns closing at once stay within the cap | G11 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 54 | `tests/integration/auth-rate-windows.spec.ts` | home's rules, counted in the region > allows up to the limit, then refuses with how long to wait, writing nothing home | G11 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 55 | `tests/integration/agent-version-restore.spec.ts` | an agent's rollback to a published version > is refused at once, with nothing queued, for a version never published or one nothing has changed since | G12 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 56 | `tests/integration/auth-rate-windows.spec.ts` | the mirror > writes each window's count and last use home once, and again only after the next use | G13 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 57 | `tests/integration/evolution-engine-recovery.spec.ts` | a table that changes after its change was approved > is judged part-built by the ladder's own record when its trail missed the rungs that ran | G14 | F | F | P | F | F | P | seeds,time,fs,net: P | F P | F | `time or net` | ours |
+| 58 | `tests/integration/evolution-engine.spec.ts` | asking only for a change that then finishes on its own > says plainly why an approved change waits, and never offers pause and resume together | G15 | F | F | P | F | P | F | seeds,time,timers,fs,net: P | F F | F | `time or fs` | ours |
+| 59 | `tests/integration/structural-evolution-regional.spec.ts` | the engine, for a project kept in us-east-1 > is approved at home and started by the region, never from the request that approved it | G16 | P | P | P | P | P | P | seeds,time,timers,fs,net: P | P P | P | `time (unstable all on)` | ours |
+| 60 | `tests/integration/structural-evolution-regional.spec.ts` | the engine, for a project kept in us-east-1 > is undone by the region, never from the request that asked for it | G17 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 61 | `tests/integration/structural-evolution-regional.spec.ts` | the engine, for a project kept in us-east-1 > is watched from the region until it is stable | G18 | F | F | P | P | F | F | seeds,time,timers,fs,net: P | F F | F | `time or timers` | ours |
+| 62 | `tests/integration/agent-version-restore.spec.ts` | an agent's rollback to a published version > is parked with Backenly's list of what it would undo; an admin's approval restores exactly that and records v1 as current | G2 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 63 | `tests/integration/brain-runs.spec.ts` | a request that finishes inside the window > answers in one call with its result, and its run is recorded and heard | G2 | F | F | P | P | F | F | time,timers: P | – | P | `time or timers` | ours |
+| 64 | `tests/integration/evolution-engine.spec.ts` | a step that does not finish > "not now" leaves the change as it is and hands the decision to the card | G2 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 65 | `tests/integration/evolution-engine.spec.ts` | a step that does not finish > is told by what it was doing, never by a job id or the database's words, and a vanished job is not the table changing | G2 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 66 | `tests/integration/evolution-engine.spec.ts` | after a change is done, its outcome is looked at again, and a later problem is not hidden > keeps watching, instead of calling it done, while its outcome cannot be measured | G2 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 67 | `tests/integration/evolution-engine.spec.ts` | after a change is done, its outcome is looked at again, and a later problem is not hidden > says existing apps kept working, and that it improved things, when the numbers show both | G2 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 68 | `tests/integration/evolution-engine.spec.ts` | the scheduler > carries the change on at the first pass after the incident | G2 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 69 | `tests/integration/evolution-engine.spec.ts` | the scheduler > holds an approved change where it is while the project is mid-incident, and says so | G2 | F | P | P | P | P | P | seeds,time,timers,fs,net: P | P F | F | `seeds or time or timers or fs or net` | ours |
+| 70 | `tests/integration/mcp-acceptance-cases.spec.ts` | approvals > DEPLOY-ROLLBACK-MEASURED: a rollback parks Backenly's list of what it would undo; a version never published is refused | G2 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 71 | `tests/integration/project-region.spec.ts` | realtime listens and notifies on the project’s own database > burns a realtime ticket once, on the regional ledger, and mints none without a connection | G2 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 72 | `tests/integration/realtime-ticket-broadcast.spec.ts` | RT-11: SSE tickets are single-use and bound > a ticket redeems once and only once | G2 | F | F | P | F | F | F | time,timers: P | – | F | `time` | ours |
+| 73 | `tests/integration/regional-bootstrap.spec.ts` | a project with a database of its own, from creation to purge, through the platform > is read over v1 and v2 from its own PostgREST on the region’s host, and never from the region’s shared one | G2 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 74 | `tests/integration/structural-evolution-regional.spec.ts` | the engine, for a project kept in us-east-1 > is paused and resumed at home, and the start still waiting carries the resumed change | G2 | P | P | P | P | P | P | seeds,time,timers,fs,net: P | P P | P | `time (unstable all on)` | ours |
+| 75 | `__tests__/database/realtime-row-visibility.test.ts` | a burst > is one query per identity for all its rows, and each stream gets only the rows it can read, in order | G3 | F | F | P | P | F | F | time,timers: P | – | F | `time or timers` | ours |
+| 76 | `tests/bench/build-lock-advisory.spec.ts` | a live holder keeps the lock > says so when a holder has kept it past ten minutes, and still does not take it | G3 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 77 | `tests/integration/agent-version-restore.spec.ts` | an agent's rollback to a published version > runs nothing when the history changed after it was approved | G3 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 78 | `tests/integration/ai-credit-holds.spec.ts` | a turn’s price > counts what other turns hold, not what its own turn holds, and says when other work is in the way | G3 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 79 | `tests/integration/confirmed-build-holds-its-price.spec.ts` | a confirmed build > keeps the last credits for itself while it runs: its own model calls go on, another turn’s are refused | G3 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 80 | `tests/integration/connection-health-counts.spec.ts` | counts the whole day by origin, kind and key shape, as the activity card reads it | G3 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 81 | `tests/integration/evolution-engine.spec.ts` | one architecture change, from proposal to undo > with mutations on, expands and hands the backfill to the queue | G3 | P | P | P | P | P | P | seeds,time,timers,fs,net: P | P P | P | `time (unstable all on)` | ours |
+| 82 | `tests/integration/import-sandbox-end-to-end.spec.ts` | what a task may not do > keeps one write of a job at a time, and gives back only its own lease | G3 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 83 | `tests/integration/structural-evolution-regional.spec.ts` | the engine, for a project kept in us-east-1 > is rehearsed again in the region when its table moved before the approval | G3 | P | P | P | P | P | P | seeds,time,timers,fs,net: P | P P | P | `time (unstable all on)` | ours |
+| 84 | `tests/integration/ai-credit-holds.spec.ts` | AI credit holds > expires each hold on its own, so a busy account never keeps a stranded one alive | G4 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 85 | `tests/integration/ai-credit-holds.spec.ts` | AI credit holds > keeps a finished call counted until its turn is charged, so no second call slips into the gap | G4 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 86 | `tests/integration/ai-credit-holds.spec.ts` | AI credit holds > keeps the holds counted when the charge fails, so a billing fault never frees credits | G4 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 87 | `tests/integration/ai-credit-holds.spec.ts` | AI credit holds > starts the last call while any credit is left, and refuses the next one, unsent | G4 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 88 | `tests/integration/ai-credit-holds.spec.ts` | AI credit holds > stops counting a used hold whose turn never closed once it expires | G4 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 89 | `tests/integration/ai-credit-holds.spec.ts` | a turn’s price > covers the turn’s own calls, which hold nothing more, while another turn’s are refused | G4 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 90 | `tests/integration/ai-credit-holds.spec.ts` | a turn’s price > is held whole when it fits, as used, and the turn is charged it like any other hold | G4 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 91 | `__tests__/auth/deployment-claim.test.ts` | what the signup page is told > the endpoint answers yes or no, and never with the token | G5 | F | F | P | P | F | F | time,timers: P | – | P | `time or timers` | ours |
+| 92 | `__tests__/auth/email-code-routes.test.ts` | signup proves the address before the account exists > mails a code and creates nothing until it is entered | G5 | F | F | P | P | F | F | time,timers: P | – | P | `time or timers` | ours |
+| 93 | `tests/integration/admin-keys-server-only.spec.ts` | an admin-role key already issued with the browser-safe prefix > is served to a browser until a date is set, and the use is recorded | G5 | F | F | P | P | F | F | time,timers: P | – | P | `time or timers` | ours |
+| 94 | `tests/integration/delete-trigger-scope.spec.ts` | the REST routes answer 404 for a trigger that is not in the project > Next.js: 404 for another project's id and the trigger survives; 200 for its own | G5 | F | F | P | P | F | F | time,timers: P | – | P | `time or timers` | ours |
+| 95 | `tests/integration/agent-doors-agree.spec.ts` | AUTH-F5: a password reset is not parked on one door and run on the other > RESET_PASSWORD is low risk, so the executor gate never parks it | G6 | F | F | P | P | F | F | time,timers: P | – | P | `time or timers` | ours |
+| 96 | `tests/integration/delete-trigger-scope.spec.ts` | an approved delete_trigger deletes the trigger it names, or nothing > an approved call naming no trigger deletes nothing, where it used to delete every trigger in the project | G6 | F | F | P | P | F | F | time,timers: P | – | P | `time or timers` | ours |
+| 97 | `tests/integration/delete-trigger-scope.spec.ts` | an approved delete_trigger deletes the trigger it names, or nothing > an approved call with another project's trigger id is recorded as failed, not executed | G6 | F | F | P | P | F | F | time,timers: P | – | P | `time or timers` | ours |
+| 98 | `tests/integration/realtime-ticket-broadcast.spec.ts` | RT-11: broadcast enforces its payload cap for real > a payload above the cap answers 413 | G6 | F | F | P | P | F | F | time,timers: P | – | F | `time or timers` | ours |
+| 99 | `tests/integration/signin-enumeration.spec.ts` | the timing oracle: an unknown address costs what a known one costs > spends bcrypt work on an address that does not exist | G7 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 100 | `tests/integration/structural-evolution-regional.spec.ts` | the engine, for a project kept in us-east-1 > is expanded and backfilled in the region, and its step ledger at home keeps no statement | G7 | F | F | P | P | F | F | seeds,time,timers,fs,net: P | F F | F | `time or timers` | ours |
+| 101 | `tests/integration/usage-storage-measured-on-read.spec.ts` | keeps a reading taken in the last five minutes, and says how old it is | G7 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 102 | `tests/integration/usage-storage-measured-on-read.spec.ts` | measures a reading more than five minutes old before saying how much is used, and says when | G7 | F | F | P | F | F | F | – | – | F | `time` | ours |
+| 103 | `tests/integration/evolution-engine.spec.ts` | asking only for a change that then finishes on its own > asks for nothing when autonomy is off for the project, and says why | G8 | F | F | P | F | F | F | seeds,time,timers,fs,net: P | F F | F | `time` | ours |
+| 104 | `tests/integration/evolution-engine.spec.ts` | asking only for a change that then finishes on its own > asks for nothing when nothing carries changes on here, and says why | G8 | F | P | P | P | P | F | seeds,time,timers,fs,net: P | P P | F | `seeds or time or timers or fs` | ours |
+| 105 | `tests/integration/evolution-engine.spec.ts` | asking only for a change that then finishes on its own > asks for nothing when the project is not on the rollout list, and says why | G8 | P | F | P | F | F | F | seeds,time,timers,fs,net: P | F P | F | `time (unstable all on)` | ours |
+| 106 | `tests/integration/evolution-engine.spec.ts` | declining a request > is remembered, said where the person reads it, and the same change is not asked for again on the same evidence | G9 | P | F | P | F | P | P | seeds,time,timers,fs,net: P | F F | P | `time (unstable all on)` | ours |
+| 107 | `tests/integration/evolution-engine.spec.ts` | one architecture change, from proposal to undo > does not call it done before the window, however clean the passes | G9 | F | P | P | P | P | P | seeds,time,timers,fs,net: P | P P | F | `seeds or time or timers or fs or net` | ours |
+| 108 | `tests/integration/evolution-engine.spec.ts` | one architecture change, from proposal to undo > reaches the Autonomy page as plain sentences, and the engine's notebook does not | G9 | F | P | P | P | P | P | seeds,time,timers,fs,net: P | P P | F | `seeds or time or timers or fs or net` | ours |
+
+## Commands
+
+Every probe is `python3 harness/exam/reds_probe.py --suite backenly --exam /root/exam/q2/backenly-engine --out <dir> --engine --det=<det args> [--runner-extra=<args>] <files>`: serial run 3's kept checkout, fresh Postgres/PostgREST containers, the `db` prepare steps, an empty engine cache. The command it runs is recorded in `<dir>/probe.json` (`cmd`); stderr is kept in `<dir>/job.log`. Examples:
+
+```
+# step 1.3, one control off (time) for one file
+fenvix-run node --project /root/exam/q2/backenly-engine/runs/serial-3/src/ --runner jest --out /root/exam/reds/p1/__tests___auth_deployment-claim.test.ts/time/engine-out -- --det-disable=time --runTestsByPath __tests__/auth/deployment-claim.test.ts --ci --maxWorkers=1 --workerIdleMemoryLimit=1GB --verbose --forceExit --json --outputFile=/root/exam/reds/p1/__tests___auth_deployment-claim.test.ts/time/report.json
+# step 1.3, every control on: the same with nothing before --runTestsByPath
+# step 1.3, combined: --det-disable=time,timers (etc., per file in batch2.sh)
+# step 1.5, the race test alone with timers off
+fenvix-run node --project /root/exam/q2/backenly-engine/runs/serial-3/src/ --runner jest --out /root/exam/reds/p2/race/timers/engine-out -- --det-disable=timers --runTestsByPath tests/integration/ai-credit-holds.spec.ts --ci --maxWorkers=1 --workerIdleMemoryLimit=1GB --verbose --forceExit --json --outputFile=/root/exam/reds/p2/race/timers/report.json -t 'lets exactly one of two racing calls take the last credits'
+# whole suite in serial order
+fenvix-run node --project /root/exam/q2/backenly-engine/runs/serial-3/src/ --runner jest --out /root/exam/reds/p2/order/whole/engine-out -- --det-order=/root/exam/reds/serial-order.txt --runTestsByPath <the 418 files of serial-3, in its order> --ci --maxWorkers=1 --workerIdleMemoryLimit=1GB --verbose --forceExit --json --outputFile=/root/exam/reds/p2/order/whole/report.json
+```
+
+Scripts and data, in `harness/exam/backenly-reds/`: `rows.py` (the 108 rows and first failure lines from engine-1..3), `batch1.sh` (step 1.3: 30 files × on/seeds/time/timers/fs/net, 180 probes), `batch2.sh` (combos, the race test, all-on repeats, whole suite in serial order), `analyze1.py`, `analyze2.py` → `step1.json`, `write_md.py` → this file.
+
+## Next (step 2)
+
+Every cause includes `time`, so the step 2 fix is H1 (the real clock while a test exchanges bytes with a socket that existed when its file started), with H3 for the tests that also go green with `timers` off. One Jest fixture first, red before the fix.
