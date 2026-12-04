@@ -240,8 +240,424 @@ So every syscall the sensor records is read by some reader. `Lost` stays WJ.
 
 ## Checks a–n on the pin candidate
 
-CHECKS_PLACEHOLDER
+Run from a worktree of 84942cf (`scan/findings/an/an.sh`):
+- `bash toy/run_all.sh <OUT> <V>` for V = 4.1.12, 5.0.5 and 5.1.2;
+- then the guard, `TOYPORT=26432 bash toy/run_all.sh <OUT> 4.1.12`.
+
+| Run | Toy checks (Amendments 2-4, fixtures 1-11) | Port fixtures |
+|---|---|---|
+| Vitest 4.1.12 | 11/11 PASS | 7/7, PORT PASSES |
+| Vitest 5.0.5 | 11/11 PASS | 7/7, PORT PASSES |
+| Vitest 5.1.2 | 11/11 PASS | 7/7, PORT PASSES |
+| guard, TOYPORT=26432, 4.1.12 | 11/11 PASS | 7/7, PORT PASSES |
+
+The other checks:
+- **Checks g and l** (the A4 and A5 fixtures): 5/5 and 16/16 recorded verdicts (`check_gl.sh`).
+- **Checks i and k** (the toy calibration under the real sensor): superseded by E1's fx12, whose verdicts the order
+  changes: 300 and 1000 bytes are now read whole.
+- **Check m** (rekey 1/4, 0 `Lost`): rerun as E1's rekey run and E2's three buffering runs, all 0 `Lost`.
+- **Check j** (plur): rerun as E1's plur scan lane.
 
 ## Appendix: outputs
 
-APPENDIX_PLACEHOLDER
+Built by `scan/findings/mkappendix.sh` from the saved outputs; lines are cut at 240 characters.
+
+### e1-fixtures.txt ($ bash harness/lanes/proto/toy/ef/run_ef.sh <OUT>)
+
+```
+== e2-afterend (exit 0)
+JOB -> WJ: the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+== e2-noend (exit 0)
+JOB -> WJ: the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+== ecut-200 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: exec truncated name
+== ecut-996 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: exec truncated name
+== inter-200 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL/mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+== inter-996 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL/mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+== long1200-p5 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+== long1200 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+== miss (exit 0)
+JOB -> WJ: pieces of (22, '201', 'P') are [2, 4, 5, 6], not 2..k
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+== qcut-200 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+b lane 2 lookups 2 writes 2 leftover 0 -> UNPROVEN: fail-closed: link truncated path
+== qcut-996 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+b lane 2 lookups 2 writes 2 leftover 0 -> UNPROVEN: fail-closed: link truncated path
+== split199 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/xéééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+== utf8-200 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/xéééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+== utf8-996 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/xéééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+== whole1000a-p5 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+== whole1000a (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+== whole1000u-p5 (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/xéééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+== whole1000u (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/xéééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+== whole300a (exit 0)
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+```
+
+### e1-toy-fx12 ($ APP=toy TOYV=4.1.12 TOYFIX=fx12 NOWJ=1 C1=1 ARM=perfile bash harness/lanes/proto/proto_m.sh <OUT> 3; head 801c851)
+
+```
+JOB -> lanes (no WJ trigger)
+F0 lane 1 lookups 433 writes 0 leftover 0 -> PROVEN
+F1 lane 2 lookups 401 writes 0 leftover 0 -> PROVEN
+F2 lane 2 lookups 401 writes 0 leftover 0 -> PROVEN
+F3 lane 3 lookups 401 writes 0 leftover 0 -> PROVEN
+F4 lane 3 lookups 401 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+trace-p.out wait-status 0 int-to-exit-ms 35333
+trace.out wait-status 0 int-to-exit-ms 32933
+trace-v2.out wait-status 0 int-to-exit-ms 33152
+trace-v3.out wait-status 0 int-to-exit-ms 33340
+prep 344
+pgcopy 2515
+store 34
+index 14778
+prelude 51561
+lanes 60532
+verify 93834
+analysis 12827
+total 237140
+```
+
+### e1-toy-fx13 ($ … TOYFIX=fx13 … proto_m.sh <OUT> 2; head 51437df)
+
+```
+JOB -> lanes (no WJ trigger)
+F0 lane 1 lookups 436 writes 3 leftover 0 -> PROVEN
+F1 lane 2 lookups 401 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/sx (looked up as /tmp/sx/ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+trace-p.out wait-status 0 int-to-exit-ms 34505
+trace.out wait-status 0 int-to-exit-ms 32674
+trace-v2.out wait-status 0 int-to-exit-ms 32933
+```
+
+### e1-rekey1 ($ bash harness/lanes/proto/proto_m.sh <OUT> 2; head 25e0a65)
+
+```
+e1-rekey1/analyze_m.txt:JOB -> WJ: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53 | teardown door: connect job-start port 6379 | lane 1 runner main exit 1 (prelude or teardown red) | lane 2 runner main exit 1 (prelude or teardown red)
+e1-rekey1/decision.txt:JOB -> WJ: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53 | teardown door: connect job-start port 6379 | teardown of lane 1 (R10-2): connect inet 127.0.0.1:6379 | teardown of lane 2 (R10-2): connect inet 127.0.0
+trace.out wait-status 0 int-to-exit-ms 33094
+trace-v2.out wait-status 0 int-to-exit-ms 33106
+e1-rekey1/rec/trace-v2.out.gz Lost 0
+e1-rekey1/rec/trace-wj.out.gz Lost 0
+e1-rekey1/rec/trace.out.gz Lost 0
+truncated lines in analyze_m.txt: 0
+```
+
+### e1-plur ($ APP=plur bash harness/lanes/proto/scan_app.sh 1/1 <OUT>; head 25e0a65)
+
+```
+e1-plur/scan/analyze_m.txt:JOB -> lanes (no WJ trigger)
+e1-plur/scan/decision.txt:JOB -> WJ: FP-1 a: F0 (lane 1) wrote /tmp/plur-parity-CIySbT; a lane-persistent process looked it up as any | M6: 5 files unproven (F1: door: connect job-start port 43691)
+truncated lines in analyze_m.txt: 0
+e1-plur/scan/rec/trace-p.out.gz Lost 0
+e1-plur/scan/rec/trace.out.gz Lost 0
+```
+
+### e1-capir ($ APP=capir bash harness/lanes/proto/scan_app.sh 1/1 <OUT>; worktree of c5c03fc)
+
+```
+e1-capir/scan/analyze_m.txt:JOB -> lanes (no WJ trigger)
+e1-capir/scan/decision.txt:JOB -> WJ: FP-1 a: F0 (lane 1) wrote /tmp/capir-memory-content-lab-87sCY0; a lane-persistent process looked it up as any | M6: 11 files unproven (F1: door: connect loopback 127.0.0.1:36423 (R9-1: no own-endpoint e
+truncated lines in analyze_m.txt: 0
+e1-capir/scan/rec/trace-p.out.gz Lost 0
+e1-capir/scan/rec/trace.out.gz Lost 0
+```
+
+### e1-pathstats.txt ($ python3 harness/lanes/proto/toy/ef/pathstats.py <run>/rec)
+
+```
+e1-capir/scan/rec: records 6997917 | not whole 1 ['the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)'] | cut fields 0 | longest P/Q path 222 bytes | P/Q paths >= 199 bytes 16670
+e1-plur/scan/rec: records 493265 | not whole 1 ['the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)'] | cut fields 0 | longest P/Q path 376 bytes | P/Q paths >= 199 bytes 8042
+e1-rekey1/rec: records 2143969 | not whole 1 ['the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)'] | cut fields 1 | longest P/Q path 205 bytes | P/Q paths >= 199 bytes 1
+e1-toy-fx12/rec: records 354963 | not whole 1 ['the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)'] | cut fields 1 | longest P/Q path 1194 bytes | P/Q paths >= 199 bytes 7
+e1-toy-fx13/rec: records 216719 | not whole 1 ['the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)'] | cut fields 0 | longest P/Q path 322 bytes | P/Q paths >= 199 bytes 25
+```
+
+### e3/tm-pin-plurj-analyze_m.txt ($ python3 tm.py <top> <pin>/analyze_m.py <plur j>)
+
+```
+traced at exit 690.2 MiB, peak 717.6 MiB
+/srv/pin/harness/lanes/proto/tracefile.py:44: size=277 MiB, count=5179170, average=56 B
+/srv/pin/harness/lanes/proto/analyze_m.py:171: size=229 MiB, count=1804394, average=133 B
+/srv/pin/harness/lanes/proto/tracefile.py:45: size=81.9 MiB, count=1940298, average=44 B
+/srv/pin/harness/lanes/proto/tracefile.py:28: size=66.8 MiB, count=486593, average=144 B
+/srv/pin/harness/lanes/proto/analyze_m.py:173: size=14.7 MiB, count=1, average=14.7 MiB
+/srv/pin/harness/lanes/proto/analyze_m.py:179: size=6740 KiB, count=61896, average=112 B
+/srv/pin/harness/lanes/proto/analyze_m.py:238: size=4495 KiB, count=63133, average=73 B
+/srv/pin/harness/lanes/proto/analyze_m.py:298: size=2722 KiB, count=30584, average=91 B
+/usr/local/lib/python3.13/json/decoder.py:361: size=1702 KiB, count=32910, average=53 B
+/srv/pin/harness/lanes/proto/analyze_m.py:184: size=1001 KiB, count=15337, average=67 B
+<frozen importlib._bootstrap_external>:781: size=840 KiB, count=8008, average=107 B
+/srv/pin/harness/lanes/proto/analyze_m.py:415: size=584 KiB, count=13, average=44.9 KiB
+/srv/pin/harness/lanes/proto/analyze_m.py:404: size=528 KiB, count=7750, average=70 B
+<frozen posixpath>:171: size=414 KiB, count=7666, average=55 B
+<frozen runpy>:266: size=297 KiB, count=2357, average=129 B
+<frozen posixpath>:88: size=165 KiB, count=1256, average=134 B
+/srv/pin/harness/lanes/proto/analyze_m.py:428: size=128 KiB, count=1, average=128 KiB
+/srv/pin/harness/lanes/proto/analyze_m.py:221: size=125 KiB, count=1997, average=64 B
+/srv/pin/harness/lanes/proto/analyze_m.py:431: size=74.0 KiB, count=6, average=12.3 KiB
+<frozen abc>:106: size=70.7 KiB, count=284, average=255 B
+```
+
+### e3/tm-pin-toy-analyze_m.txt
+
+```
+traced at exit 443.0 MiB, peak 457.0 MiB
+/srv/pin/harness/lanes/proto/analyze_m.py:171: size=229 MiB, count=1802744, average=133 B
+/srv/pin/harness/lanes/proto/tracefile.py:44: size=122 MiB, count=2283517, average=56 B
+/srv/pin/harness/lanes/proto/tracefile.py:45: size=35.7 MiB, count=845304, average=44 B
+/srv/pin/harness/lanes/proto/tracefile.py:28: size=29.5 MiB, count=212186, average=146 B
+/srv/pin/harness/lanes/proto/analyze_m.py:173: size=14.7 MiB, count=1, average=14.7 MiB
+/srv/pin/harness/lanes/proto/analyze_m.py:179: size=6626 KiB, count=60306, average=113 B
+/srv/pin/harness/lanes/proto/analyze_m.py:238: size=1203 KiB, count=19248, average=64 B
+/srv/pin/harness/lanes/proto/analyze_m.py:184: size=985 KiB, count=15337, average=66 B
+<frozen importlib._bootstrap_external>:781: size=840 KiB, count=8008, average=107 B
+/srv/pin/harness/lanes/proto/analyze_m.py:298: size=602 KiB, count=7502, average=82 B
+<frozen posixpath>:171: size=414 KiB, count=7666, average=55 B
+<frozen runpy>:266: size=297 KiB, count=2357, average=129 B
+/srv/pin/harness/lanes/proto/analyze_m.py:231: size=176 KiB, count=112, average=1608 B
+/srv/pin/harness/lanes/proto/analyze_m.py:221: size=125 KiB, count=1997, average=64 B
+/usr/local/lib/python3.13/json/decoder.py:361: size=121 KiB, count=2401, average=52 B
+/srv/pin/harness/lanes/proto/analyze_m.py:415: size=112 KiB, count=5, average=22.5 KiB
+<frozen abc>:106: size=70.7 KiB, count=284, average=255 B
+<frozen importlib._bootstrap>:488: size=41.7 KiB, count=556, average=77 B
+/usr/local/lib/python3.13/locale.py:1498: size=18.1 KiB, count=2, average=9256 B
+/srv/pin/harness/lanes/proto/analyze_m.py:225: size=14.1 KiB, count=223, average=65 B
+```
+
+### e3/rss.txt (c5c03fc, streamed reader)
+
+```
+toy pin analyze: 521428 KB 4.1 s exit 0  new analyze: 364612 KB 2.9 s exit 0
+toy pin decide: 521496 KB 4.2 s exit 0  new decide: 365324 KB 2.9 s exit 0
+plurj pin analyze: 817648 KB 46.3 s exit 0  new analyze: 580684 KB 29.7 s exit 0
+plurj pin decide: 817952 KB 45.1 s exit 0  new decide: 580288 KB 41.9 s exit 0
+rekey1 pin analyze: 2585092 KB 27.9 s exit 0  new analyze: 1380024 KB 22.2 s exit 0
+rekey1 pin decide: 2585728 KB 28.8 s exit 0  new decide: 1370060 KB 23.3 s exit 0
+toy: analyze_m.txt and decision.txt cmp identical to b5130012f
+plurj: analyze_m.txt and decision.txt cmp identical to b5130012f
+rekey1: analyze_m.txt and decision.txt cmp identical to b5130012f
+```
+
+### e3/rss-spill.txt ($ e3/run.sh W pin <pin>; e3/run.sh W-z new <head>; cmp)
+
+```
+# head d4f9bdd (tracefile.Records, disk spill). Traces: the kept b513001 runs plus 'Z end' (zend.py); pin = b5130012f on the original traces
+toy pin analyze: 521428 KB 4.1 s exit 0 | pin decide: 521496 KB 4.2 s exit 0 | now analyze: 318108 KB 2.9 s exit 0 | now decide: 318404 KB 2.6 s exit 0
+toy: analyze_m.txt and decision.txt cmp-identical to the pin
+plurj pin analyze: 817648 KB 46.3 s exit 0 | pin decide: 817952 KB 45.1 s exit 0 | now analyze: 366464 KB 39.9 s exit 0 | now decide: 364196 KB 31.3 s exit 0
+plurj: analyze_m.txt and decision.txt cmp-identical to the pin
+rekey1 pin analyze: 2585092 KB 27.9 s exit 0 | pin decide: 2585728 KB 28.8 s exit 0 | now analyze: 536968 KB 20.0 s exit 0 | now decide: 537680 KB 21.0 s exit 0
+rekey1: analyze_m.txt and decision.txt cmp-identical to the pin
+```
+
+### e3/sortrun.txt ($ TRACE_SORTRUN=<n> e3/run.sh …)
+
+```
+toy TRACE_SORTRUN=1000: analyze_m.txt and decision.txt IDENTICAL to the pin; analyze 318184 KB 17.1 s exit 0
+toy TRACE_SORTRUN=1000000: analyze_m.txt and decision.txt IDENTICAL to the pin; analyze 318292 KB 3.0 s exit 0
+rekey1 TRACE_SORTRUN=1000: analyze_m.txt and decision.txt IDENTICAL to the pin; analyze 541580 KB 149.9 s exit 0
+rekey1 TRACE_SORTRUN=1000000: analyze_m.txt and decision.txt IDENTICAL to the pin; analyze 516912 KB 22.7 s exit 0
+```
+
+### e3/rss-synthetic-4.47GB.txt ($ python3 e3/mksyn.py <rekey1+Z end> <syn> 20; e3/run.sh <syn> new <head>)
+
+```
+synthetic (mksyn.py rekey1+Z end, P/Q x20): trace.out 4473033934 B; head d4f9bdd (spill)
+analyze_m.py: 564060 KB 405.4 s exit 0
+decide_m.py: 564908 KB 417.3 s exit 0
+lowest free disk during the run (df every 5 s): 796 MB
+```
+
+### e3-chunk.txt ($ bash harness/lanes/proto/toy/ef/run_e3_chunk.sh <OUT> <A5 fixtures>)
+
+```
+e3chunk: trace 1223 bytes, chunk sizes 1..1224: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 3 writes 0 leftover 0 -> UNPROVEN: a wrote /tmp/qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+a5-cr: trace 506 bytes, chunk sizes 1..507: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/d
+/f (looked up as /w/d
+)
+a5-crlftr: trace 986 bytes, chunk sizes 1..987: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat path holds a newline or unit
+a5-eus: trace 491 bytes, chunk sizes 1..492: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/f (looked up as /w/f)
+a5-exus: trace 490 bytes, chunk sizes 1..491: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/ab (looked up as /w/ab) | fail-clos
+a5-forge: trace 515 bytes, chunk sizes 1..516: 0 differ; JOB -> WJ: a record of no known namespace: E 1 2 (and 1 more) | b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/d/f (looked up as /w/d)
+a5-forge2: trace 516 bytes, chunk sizes 1..517: 0 differ; JOB -> WJ: a record of no known namespace: E 1 2/f (and 1 more) | b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/d (looked up as /w/d)
+a5-forge3: trace 530 bytes, chunk sizes 1..531: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/d (looked up as /w/d)
+a5-lost: trace 479 bytes, chunk sizes 1..480: 0 differ; JOB -> WJ: sensor lost events: Lost 3 events | b lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+a5-mapdump: trace 688 bytes, chunk sizes 1..689: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: no complete window in the record
+a5-nl: trace 467 bytes, chunk sizes 1..468: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+a5-nlend: trace 506 bytes, chunk sizes 1..507: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/d
+a5-nnl: trace 526 bytes, chunk sizes 1..527: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/f (looked up as /w/f)
+a5-nus: trace 526 bytes, chunk sizes 1..527: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/f (looked up as /w/f)
+a5-plain: trace 465 bytes, chunk sizes 1..466: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/f (looked up as /w/f)
+a5-pth: trace 599 bytes, chunk sizes 1..600: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+a5-us: trace 507 bytes, chunk sizes 1..508: 0 differ; JOB -> lanes (no WJ trigger) | b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/dx/f (looked up as /w/dx/f) | fail-
+```
+
+### check-gl.txt ($ bash harness/lanes/proto/toy/ef/check_gl.sh <OUT> <A4 fixtures> <A5 fixtures>)
+
+```
+check g: every fixture gives its recorded verdict (5 fixtures)
+check l: every fixture gives its recorded verdict (16 fixtures)
+```
+
+### e2-zend.txt ($ bash harness/lanes/proto/toy/ef/run_zend.sh <OUT> <new-brain>/fixtures/m0-e2-zend)
+
+```
+== noz: JOB -> WJ: the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)
+   P paths holding a newline: ['/w/py\n._pth', '/w/py\n._pth'] | bad: ['the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)']
+== zmid: JOB -> lanes (no WJ trigger)
+   P paths holding a newline: ['/w/py\n._pth', '/run/fenvix/m/end-a\nZ end', '/w/py\n._pth'] | bad: []
+== zpath: JOB -> lanes (no WJ trigger)
+   P paths holding a newline: ['/w/py\nZ end', '/w/py\nZ end'] | bad: []
+```
+
+### e2 buffering ($ SENSOR_BUF=<b> bash harness/lanes/proto/proto_m.sh <OUT> 2; worktree of 7a721b9)
+
+```
+== line
+trace.out wait-status 0 int-to-exit-ms 37127 buffer line records 2129639 write-syscalls 2339321 (last seen) sensor-s 332 lost-lines 0
+trace-v2.out wait-status 0 int-to-exit-ms 38517 buffer line records 89143 write-syscalls 299291 (last seen) sensor-s 58 lost-lines 0
+JOB -> WJ: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53 | teardown door: connect job-start port 6379 | teardown of lane 1 (R10-2): connect inet 127.0.0.
+== full
+trace.out wait-status 0 int-to-exit-ms 39909 buffer full records 3083049 write-syscalls 286825 (last seen) sensor-s 360 lost-lines 0
+trace-v2.out wait-status 0 int-to-exit-ms 37776 buffer full records 89121 write-syscalls 212794 (last seen) sensor-s 57 lost-lines 0
+JOB -> WJ: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53 | teardown door: connect job-start port 6379 | teardown of lane 1 (R10-2): connect inet 127.0.0.
+== none
+trace.out wait-status 0 int-to-exit-ms 35899 buffer none records 2117941 write-syscalls 2327624 (last seen) sensor-s 344 lost-lines 0
+trace-v2.out wait-status 0 int-to-exit-ms 35549 buffer none records 89102 write-syscalls 299251 (last seen) sensor-s 56 lost-lines 0
+JOB -> WJ: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53 | teardown door: connect job-start port 6379 | teardown of lane 1 (R10-2): connect inet 127.0.0.
+```
+
+### e2-kill ($ bash /srv/e2kill.sh: the watcher kills the lanes sensor with -9, 45 s after it starts)
+
+```
+prelude sensor 8414 exited; lanes sensor 10298: kill -9 at 19:54:06.240908035 (bpftrace -B line -q /srv/head-e2/harness/lanes/proto/sensor2.bt 4026532327 4026532385 4026532386 )
+trace-p.out wait-status 0 int-to-exit-ms 35497 buffer line records 56035 write-syscalls 266187 (last seen) sensor-s 51 lost-lines 0
+trace.out wait-status 137 int-to-exit-ms 35951 buffer line records 346416 write-syscalls 556500 (last seen) sensor-s 61 lost-lines 0
+trace-v2.out wait-status 0 int-to-exit-ms 35905 buffer line records 37630 write-syscalls 247778 (last seen) sensor-s 47 lost-lines 0
+trace-v3.out wait-status 0 int-to-exit-ms 35437 buffer line records 38283 write-syscalls 248432 (last seen) sensor-s 47 lost-lines 0
+e2-kill/analyze_m.txt:JOB -> WJ: the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)
+e2-kill/decision.txt:JOB -> WJ: the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2) | M6: 1 files unproven (F4: fail-closed: openat truncated path)
+next.txt: wj
+```
+
+### an/check-4.1.12.txt
+
+```
+PASS 1 first-file-only reader unprovable: service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0
+PASS 2 last file, last statement reader unprovable: service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0
+PASS 3 fixed row by file k-1 provable: None
+PASS 4 conditional insert on earlier state unprovable: service fingerprint (canon) differs; read-set: relation public.w differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0
+PASS 5 four balanced cuts and a DNS door not counted: {"S": 8, "cuts": [1, 2, 3, 4, 5, 6, 7], "longest": 0.756672358, "total": 5.881446969, "status": "fits pending doors", "counted": false, "door_kinds": ["DNS"], "ceiling": 7.90831056101563
+PASS 6 engine: boundary 2 held by the read-set rule, boundary 3 fails by I1: b2: held by the read-set rule: x differ, none read by slice 2 | b3: I1: slice 3 touched public.x, which differed at an earlier boundary held by the read-set rule
+PASS 7 a table the reset empties is not differing: None
+PASS 8 a wrong password is refused in the lane as in serial: serial passed, lane passed
+PASS 9 all-trust service: no password accepted in the lane as in serial: serial passed, lane passed
+PASS 10 the job address not decided (host network): no lane database, the job runs WJ: next wj; JOB -> WJ: no lane database: gateway (docker inspect) 'invalid', job address as the service sees it '127.0.0.1'; WJ tests {'f0': 'passed', 'f1':
+PASS 11 a test file names pg_hba: the job runs WJ: next wj; JOB -> WJ: a test file names pg_hba: /home/runner/toy/v4.1.12/fx11/f1.test.mjs; WJ tests {'f0': 'passed', 'f1': 'passed'}
+PORT FIXTURES 1-7: 7/7 pass
+PORT PASSES Vitest 4.1.12
+```
+
+### an/check-5.0.5.txt
+
+```
+PASS 1 first-file-only reader unprovable: service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0
+PASS 2 last file, last statement reader unprovable: service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0
+PASS 3 fixed row by file k-1 provable: None
+PASS 4 conditional insert on earlier state unprovable: service fingerprint (canon) differs; read-set: relation public.w differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0
+PASS 5 four balanced cuts and a DNS door not counted: {"S": 8, "cuts": [1, 2, 3, 4, 5, 6, 7], "longest": 0.7275272500000001, "total": 5.604983941, "status": "fits pending doors", "counted": false, "door_kinds": ["DNS"], "ceiling": 8.1261560
+PASS 6 engine: boundary 2 held by the read-set rule, boundary 3 fails by I1: b2: held by the read-set rule: x differ, none read by slice 2 | b3: I1: slice 3 touched public.x, which differed at an earlier boundary held by the read-set rule
+PASS 7 a table the reset empties is not differing: None
+PASS 8 a wrong password is refused in the lane as in serial: serial passed, lane passed
+PASS 9 all-trust service: no password accepted in the lane as in serial: serial passed, lane passed
+PASS 10 the job address not decided (host network): no lane database, the job runs WJ: next wj; JOB -> WJ: no lane database: gateway (docker inspect) 'invalid', job address as the service sees it '127.0.0.1'; WJ tests {'f0': 'passed', 'f1':
+PASS 11 a test file names pg_hba: the job runs WJ: next wj; JOB -> WJ: a test file names pg_hba: /home/runner/toy/v5.0.5/fx11/f1.test.mjs; WJ tests {'f0': 'passed', 'f1': 'passed'}
+PORT FIXTURES 1-7: 7/7 pass
+PORT PASSES Vitest 5.0.5
+```
+
+### an/check-5.1.2.txt
+
+```
+PASS 1 first-file-only reader unprovable: service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0
+PASS 2 last file, last statement reader unprovable: service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0
+PASS 3 fixed row by file k-1 provable: None
+PASS 4 conditional insert on earlier state unprovable: service fingerprint (canon) differs; read-set: relation public.w differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0
+PASS 5 four balanced cuts and a DNS door not counted: {"S": 8, "cuts": [1, 2, 3, 4, 5, 6, 7], "longest": 0.7217934780000002, "total": 5.562786366, "status": "fits pending doors", "counted": false, "door_kinds": ["DNS"], "ceiling": 7.7861606
+PASS 6 engine: boundary 2 held by the read-set rule, boundary 3 fails by I1: b2: held by the read-set rule: x differ, none read by slice 2 | b3: I1: slice 3 touched public.x, which differed at an earlier boundary held by the read-set rule
+PASS 7 a table the reset empties is not differing: None
+PASS 8 a wrong password is refused in the lane as in serial: serial passed, lane passed
+PASS 9 all-trust service: no password accepted in the lane as in serial: serial passed, lane passed
+PASS 10 the job address not decided (host network): no lane database, the job runs WJ: next wj; JOB -> WJ: no lane database: gateway (docker inspect) 'invalid', job address as the service sees it '127.0.0.1'; WJ tests {'f0': 'passed', 'f1':
+PASS 11 a test file names pg_hba: the job runs WJ: next wj; JOB -> WJ: a test file names pg_hba: /home/runner/toy/v5.1.2/fx11/f1.test.mjs; WJ tests {'f0': 'passed', 'f1': 'passed'}
+PORT FIXTURES 1-7: 7/7 pass
+PORT PASSES Vitest 5.1.2
+```
+
+### an/check-guard-26432-4.1.12.txt
+
+```
+PASS 1 first-file-only reader unprovable: service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0
+PASS 2 last file, last statement reader unprovable: service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0
+PASS 3 fixed row by file k-1 provable: None
+PASS 4 conditional insert on earlier state unprovable: service fingerprint (canon) differs; read-set: relation public.w differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0
+PASS 5 four balanced cuts and a DNS door not counted: {"S": 8, "cuts": [1, 2, 3, 4, 5, 6, 7], "longest": 0.7671066309999999, "total": 5.840991768, "status": "fits pending doors", "counted": false, "door_kinds": ["DNS"], "ceiling": 7.8255092
+PASS 6 engine: boundary 2 held by the read-set rule, boundary 3 fails by I1: b2: held by the read-set rule: x differ, none read by slice 2 | b3: I1: slice 3 touched public.x, which differed at an earlier boundary held by the read-set rule
+PASS 7 a table the reset empties is not differing: None
+PASS 8 a wrong password is refused in the lane as in serial: serial passed, lane passed
+PASS 9 all-trust service: no password accepted in the lane as in serial: serial passed, lane passed
+PASS 10 the job address not decided (host network): no lane database, the job runs WJ: next wj; JOB -> WJ: no lane database: gateway (docker inspect) 'invalid', job address as the service sees it '127.0.0.1'; WJ tests {'f0': 'passed', 'f1':
+PASS 11 a test file names pg_hba: the job runs WJ: next wj; JOB -> WJ: a test file names pg_hba: /home/runner/toy/v4.1.12/fx11/f1.test.mjs; WJ tests {'f0': 'passed', 'f1': 'passed'}
+PORT FIXTURES 1-7: 7/7 pass
+PORT PASSES Vitest 4.1.12
+```
+
