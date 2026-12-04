@@ -1,4 +1,4 @@
-DONE: 10 measured, 8 failed of 18 apps
+DONE: 4 measured, 4 failed of 8 apps
 
 # light-measure report
 
@@ -51,67 +51,6 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 20.650 ESTIMATED [4 x (I + P + Rep)]
 - **flags:** our own app, not a customer; timeout: G missing, 90 min; step 1: workflow runs parallel: --test-concurrency default; step 3: workflow runs isolation none: removable 0; step 5: workflow runs parallel: --test-concurrency default; step without lanes: possible gain is lanes, not removed setup (R3_lanes); missing in table: GitHub duration, runner vCPU, S_E, per-step times
 
-### Sefaria__Sefaria-Project
-
-- **app:** `Sefaria/Sefaria-Project@9f05fbbcf685`
-- **runner and version:** pytest 7.4.4
-- **files and tests (serial median run):** files -; tests 3065: passed 2996 / failed 3 / skipped 66 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473216 kB, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a, commit ce611d34e29c, engine not used)
-- **GitHub duration:** 2533.80 s DECLARED (n=4, jobs API of runs 46390191015, 46384020689, 45769216864, 45639620416 (sum of the 4 test jobs, 42.23 min)); runner UNKNOWN (UNKNOWN vCPU)
-- **G used:** 2533.80 s (summed); cold install I added on our side
-- **phases (median of 3, s, cold install):** 1 install 513.97 | 2 prepare 402.97 | 3 runner start-up 168.31 | 4 per-file setup 1299.44 | 5 test bodies 1138.01 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473216 kB, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a, commit ce611d34e29c, engine not used)
-- **phase 3 sub-columns (s):** start-up 137.17 | in-runner DB setup 7.51 | session fixtures 0.00 | rest 23.80
-- **isolation (phase 4 minus first file's, information):** -
-- **prepare per step (s, median):** `bash build/ci/prepare-pytest-runner.sh` 0.05; `bash build/ci/restore-test-mongo.sh` 402.72
-- **sub-jobs (median s: test command / install / prepare; exits of the 3 runs):** pytest-no-mongo-job: 486.13 / 130.58 / 0.05 (exits [1, 1, 1]); pytest-job: 626.40 / 125.39 / 0.10 (exits [0, 0, 0]); pytest-linker-job: 26.63 / 118.09 / 0.05 (exits [0, 0, 0]); pytest-corpus-job: 1457.99 / 113.84 / 402.77 (exits [1, 1, 1])
-- **s3 (Python):** 0.011 MEASURED [11.666 / 1045.005]; T_last 110.43 s, T_single 98.76 s (serial launch-to-collection 137.17 s), removable_wall 11.666 MEASURED [110.429 - 98.763], W 1045.005 MEASURED [median par test-command wall]; par rule: ok
-- **core-seconds (Python, ESTIMATED):** 296.288 ESTIMATED [(4 - 1) x 98.763]
-- **R0 / R3 (ESTIMATED, the gate values):** R0 1.291 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 1.298 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
-- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 234.847 ESTIMATED [4 x (I + P + Rep)]
-- **flags:** missing in table: runner label, runner vCPU, S_E, per-step times
-
-### langwatch__langwatch
-
-- **app:** `langwatch/langwatch@68899439176f`
-- **runner and version:** pytest 9.1.1
-- **files and tests (serial median run):** files -; tests 972: passed 970 / failed 2 / skipped 0 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473216 kB, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a, commit a4f9adbb62a1, engine not used)
-- **GitHub duration:** 705.00 s DECLARED (n=3, runs 46589398155, 46568142036, 46468544215 (11.75 min)); runner UNKNOWN (UNKNOWN vCPU)
-- **G used:** 705.00 s (not_sharded); cold install I added on our side
-- **phases (median of 3, s, cold install):** 1 install 10.86 | 2 prepare 0.00 | 3 runner start-up 34.40 | 4 per-file setup 13.10 | 5 test bodies 124.24 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473216 kB, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a, commit a4f9adbb62a1, engine not used)
-- **phase 3 sub-columns (s):** start-up 27.44 | in-runner DB setup 0 | session fixtures 0.05 | rest 6.74
-- **isolation (phase 4 minus first file's, information):** -
-- **prepare per step (s, median):** none
-- **s3 (Python):** 0.085 MEASURED [7.815 / 92.381]; T_last 21.37 s, T_single 13.56 s (serial launch-to-collection 27.44 s), removable_wall 7.815 MEASURED [21.374 - 13.559], W 92.381 MEASURED [median par test-command wall]; par rule: ok
-- **core-seconds (Python, ESTIMATED):** 40.676 ESTIMATED [(4 - 1) x 13.559]
-- **R0 / R3 (ESTIMATED, the gate values):** R0 6.829 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 7.328 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
-- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 12.092 ESTIMATED [4 x (I + P + Rep)]
-- **flags:** missing in table: runner label, runner vCPU, S_E, per-step times
-
-### scaleapi__scale-agentex
-
-- **app:** `scaleapi/scale-agentex@f3197b03a1f6`
-- **runner and version:** pytest UNKNOWN (no serial run)
-- **FAILED:** BLOCKED: the test job needs organization secrets (package token for the agent-image matrix, OpenAI gateway key and URL) and runs pytest inside pulled agent images — `integration-tests.yml: matrix from api.github.com/orgs/scaleapi/packages with secrets.PACKAGE_TOKEN; test step env OPENAI_API_KEY=secrets.TUTORIAL_SMIG_API_KEY, OPENAI_BASE_URL=secrets.TUTORIAL_OPENAI_BASE_URL; docker exec <agent container> pytest tests/test_agent.py -v`
-- **GitHub duration:** 7009.20 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/44580916223/jobs https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/42041676975/jobs https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/42037667783/jobs https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/40774786787/jobs https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/36050679799/jobs); runner ubuntu-latest (UNKNOWN vCPU)
-- **G used:** 7009.20 s (not_sharded); cold install I added on our side
-- **s3 (Python):** UNKNOWN (app failed: BLOCKED: the test job needs organization secrets (package token for the agent-image matrix, OpenAI gateway key and URL) and runs pytest inside pulled agent images); T_last - s, T_single - s (serial launch-to-collection - s), removable_wall UNKNOWN, W UNKNOWN; par rule: None
-- **core-seconds (Python, ESTIMATED):** UNKNOWN
-- **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (serial runs missing); R3 UNKNOWN (serial runs missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
-- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
-- **flags:** not run: secrets and organization packages required; missing in table: runner vCPU, S_E, per-step times
-
-### OpenSpeleo__SpeleoDB
-
-- **app:** `OpenSpeleo/SpeleoDB@19004823571c`
-- **runner and version:** pytest UNKNOWN (no serial run)
-- **FAILED:** install fails twice — `error: GET https://api.github.com/repos/DEKHTIARJonathan/maplibre-gl-js/tarball/0566606 - 403`
-- **GitHub duration:** 2299.20 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46832957688/jobs https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46829037590/jobs https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46780848180/jobs https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46568559064/jobs https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46497869416/jobs); runner ubuntu-latest (UNKNOWN vCPU)
-- **G used:** 2299.20 s (not_sharded); cold install I added on our side
-- **s3 (Python):** UNKNOWN (app failed: install fails twice); T_last - s, T_single - s (serial launch-to-collection - s), removable_wall UNKNOWN, W UNKNOWN; par rule: None
-- **core-seconds (Python, ESTIMATED):** UNKNOWN
-- **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (serial runs missing); R3 UNKNOWN (serial runs missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
-- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
-- **flags:** GitLab secrets not available: GitLab-backed tests run against gitlab.invalid; missing in table: runner vCPU, S_E, per-step times
-
 ### backenly__backenly
 
 - **app:** `backenly/backenly@6dd8ac864657`
@@ -157,55 +96,6 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
 - **flags:** second vitest call of the job (ci.yml:310, the Target-20 evidence step, 1 file) not timed: the harness has no multi-command Vitest job (see commands[1].why_not_timed); G unclear: TARGET20 G_s 1593 s with job null; that is above the web job's timeout-minutes 20 (ci.yml:231) and the backend job's 25 (ci.yml:405), so G is not one job's duration (likely the workflow run); G vs the web job cannot be compared as is; Postgres is used only by the prepare step (password protocol: backend build, migrate, Next + Chrome); no apps/web test reads DATABASE_URL or pg; missing in table: runner vCPU, S_E, per-step times
 
-### Viindoo__odoo-semantic-server
-
-- **app:** `Viindoo/odoo-semantic-server@ec1ec2e9b413`
-- **runner and version:** pytest 9.1.0
-- **files and tests (serial median run):** files -; tests 2988: passed 2974 / failed 1 / skipped 13 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit d02981ae1b6f, engine not used)
-- **GitHub duration:** 1548.00 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/45299926197/jobs https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/45169942248/jobs https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/45154065480/jobs https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/41192416145/jobs https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/40257077614/jobs); runner ubuntu-latest (UNKNOWN vCPU)
-- **G used:** 1548.00 s (not_sharded); cold install I added on our side
-- **phases (median of 3, s, cold install):** 1 install 2.86 | 2 prepare 15.26 | 3 runner start-up 32.08 | 4 per-file setup 941.88 | 5 test bodies 1020.21 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit d02981ae1b6f, engine not used)
-- **phase 3 sub-columns (s):** start-up 20.23 | in-runner DB setup 0 | session fixtures 0.67 | rest 11.94
-- **isolation (phase 4 minus first file's, information):** -
-- **prepare per step (s, median):** `cp .env.example .env / docker compose up -d --wait --wait-timeout 120` 15.26
-- **s3 (Python):** 0.003 MEASURED [2.210 / 763.454]; T_last 7.20 s, T_single 4.99 s (serial launch-to-collection 20.23 s), removable_wall 2.210 MEASURED [7.197 - 4.987], W 763.454 MEASURED [median par test-command wall]; par rule: ok
-- **core-seconds (Python, ESTIMATED):** 14.961 ESTIMATED [(4 - 1) x 4.987]
-- **R0 / R3 (ESTIMATED, the gate values):** R0 1.981 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 1.986 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
-- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 134.154 ESTIMATED [4 x (I + P + Rep)]
-- **flags:** missing in table: runner vCPU, S_E, per-step times
-
-### itambox-community__itambox-webapp
-
-- **app:** `itambox-community/itambox-webapp@8cf7af738f1a`
-- **runner and version:** pytest 9.1.1
-- **FAILED:** serial run exceeds its timeout (4577 s) — ``
-- **files and tests (serial median run):** files -; tests 6922: passed 6880 / failed 42 / skipped 0 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473424 kB, boot ce7d6e14-5358-4ed7-ae86-d8c3d7242205, commit 678c144227f9, engine not used)
-- **GitHub duration:** 1525.80 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44419025744/jobs https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44221270187/jobs https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44219891071/jobs https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44215180903/jobs https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44214882961/jobs); runner ubuntu-latest (UNKNOWN vCPU)
-- **G used:** 1525.80 s (not_sharded); cold install I added on our side
-- **phases (median of 3, s, cold install):** 1 install 4.67 | 2 prepare 150.48 | 3 runner start-up 109.89 | 4 per-file setup 169.34 | 5 test bodies 4136.45 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473424 kB, boot ce7d6e14-5358-4ed7-ae86-d8c3d7242205, commit 678c144227f9, engine not used)
-- **phase 3 sub-columns (s):** start-up 20.84 | in-runner DB setup 65.24 | session fixtures 0.10 | rest 23.71
-- **isolation (phase 4 minus first file's, information):** -
-- **prepare per step (s, median):** `python -m unittest discover --start-directory scripts/tests --top-level-director` ... 39.54; `python scripts/migration_audit.py --check` 0.20; `uv run --locked --no-sync python -c "import ldap, magic; print(ldap.__version__)` ... 0.25; `uv run --locked --no-sync python scripts/check_typing_policy.py` 10.49; `PYTHONPATH= PYTHONHASHSEED=0 uv run --locked --no-sync python scripts/check_open` ... 18.28; `uv run --locked --no-sync python manage.py makemigrations --check --dry-run` 3.57; `uv run --locked --no-sync python manage.py migrate --noinput` 57.40; `uv run --locked --no-sync python manage.py migration_baseline_preflight --format` ... 3.31; `uv run --locked --no-sync python manage.py check` 3.16; `mkdir -p ../artifacts && uv run --locked --no-sync pytest --collect-only -q -o a` ... 14.26
-- **sub-jobs (median s: test command / install / prepare; exits of the 3 runs):** test: 4415.68 / 4.67 / 150.48 (exits [-9])
-- **s3 (Python):** UNKNOWN (app failed: serial run exceeds its timeout (4577 s)); T_last - s, T_single - s (serial launch-to-collection - s), removable_wall UNKNOWN, W UNKNOWN; par rule: None
-- **core-seconds (Python, ESTIMATED):** UNKNOWN
-- **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (serial runs missing); R3 UNKNOWN (serial runs missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
-- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
-- **flags:** par/trunc runs (-n 4 over the whole suite without -m 'not serial_only') are refused by the app: itambox/conftest.py _validate_xdist_marker_selection raises UsageError "xdist runs require an explicit -m 'not serial_only' selection"; pyproject says plain -n auto over the whole suite is banned. Expect par to fail at start-up unless the coordinator sets xdist_incompatible or decides otherwise.; uv 0.13.8 must be placed at /root/lm/toolchains/uv-0.13.8 before the first run (project required-version ==0.13.8).; libldap2-dev and libsasl2-dev must be installed on the machine before the first run (python-ldap sdist build in uv sync); xmlsec1 optional (its check is dropped).; missing in table: runner vCPU, S_E, per-step times
-
-### linagora__openrag
-
-- **app:** `linagora/openrag@0ba4c6b924e5`
-- **runner and version:** pytest UNKNOWN (no serial run)
-- **FAILED:** BLOCKED: prepare (network policy 403) — `docker compose build, target openrag: failed to solve: ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39... (api.Dockerfile COPY --from): failed to copy: httpReadSeeker: failed open: Get "https://pkg-containers.githubusercontent.com/ghcrblobs17/blobs/sha256:2ded3f95...": Forbidden`
-- **GitHub duration:** 1497.00 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/linagora/openrag/actions/runs/46688885619/jobs https://api.github.com/repos/linagora/openrag/actions/runs/46653111732/jobs https://api.github.com/repos/linagora/openrag/actions/runs/46630994228/jobs https://api.github.com/repos/linagora/openrag/actions/runs/46611870677/jobs https://api.github.com/repos/linagora/openrag/actions/runs/46454105374/jobs); runner ubuntu-latest (UNKNOWN vCPU)
-- **G used:** 1497.00 s (uncertain (see notes): no single job can last 24.95 min); cold install I added on our side
-- **s3 (Python):** UNKNOWN (app failed: BLOCKED: prepare (network policy 403)); T_last - s, T_single - s (serial launch-to-collection - s), removable_wall UNKNOWN, W UNKNOWN; par rule: None
-- **core-seconds (Python, ESTIMATED):** UNKNOWN
-- **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (serial runs missing); R3 UNKNOWN (serial runs missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
-- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
-- **flags:** LIKELY BLOCKED at prepare, not verified (running docker was not allowed while drafting): `docker compose build` runs RUN steps that need the network from inside BuildKit containers: apt-get update/install from deb.debian.org (api.Dockerfile, Dockerfile.mock-vllm), pip install fastapi uvicorn pydantic (Dockerfile.mock-vllm), and `uv python install 3.12.7`, which downloads python-build-standalone from github.com release assets. /root/.ccr/README.md (docker build / docker run): processes inside containers cannot reach the 127.0.0.1 proxy nor trust its CA. dockerd's NO_PROXY lists pypi.org and files.pythonhosted.org (maybe direct egress), but not deb.debian.org or github.com. The workaround (build with network host + proxy args + CA layer) would change the app's Dockerfiles/compose file; not done.; Runtime install inside the openrag container: the image does not run uv sync (api.Dockerfile, commented out); infra/scripts/entrypoint.sh starts the app with `uv run --no-dev uvicorn ...` (UV_FROZEN=1), so every container start syncs the whole uv.lock (~396 PyPI packages incl. torch with the nvidia-*-cu12 CUDA wheels, several GB) inside the container before /ready answers. This is inside the timed prepare step on GitHub too, but it needs PyPI reachable from the container and several GB of disk per start (34 GB free on /var/lib/docker here).; Single-job mode re-runs prepare for collect-1..3 and importtime-1 (measure.py extra() with prepare=True): 4 more full stack builds/starts with the multi-GB runtime sync, which collection does not need (conftest only reads OPENRAG_API_URL / AUTH_TOKEN). A one-entry `subjobs` form would skip service_step prepare for collect/importtime (measure.py _measure_multi) at the cost of [subjob]-prefixed test ids.; BuildKit layer cache: cleanup.sh removes the built images (api_run-openrag, api_run-mock-vllm) but not the builder cache, so serial-2/3 builds reuse cached layers (apt, uv python install), unlike a fresh GitHub runner. `docker builder prune -af` would make each build cold but is machine-wide (another app is being timed); left to the coordinator.; par (-n 4) runs share one server: test_queue.py counters, DEFAULT_FILE_QUOTA=10 and RAY_POOL_SIZE=1 make cross-test interference likely; trunc runs may follow.; tests/integration/api/test_oidc_lifecycle.py importorskips respx (not installed by the job's pip line), so the module is skipped here as on GitHub.; missing in table: runner vCPU, S_E, per-step times
-
 ### plur-ai__plur
 
 - **app:** `plur-ai/plur@b3d8337eae33`
@@ -229,57 +119,6 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (serial runs missing); R3 UNKNOWN (serial runs missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos)
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
 - **flags:** G scope unclear: TARGET20 G_s 1009.8 s (16.83 min, n=5, job null, pull_request). The workflow has 7 jobs, none with timeout-minutes or a matrix: lint, file-sizes, typecheck, test (unit), integration run in parallel; build needs all four (#L209); e2e needs build (#L249). 16.8 min fits either the integration job alone (cold install + 174 migrations + seed + 239 *.integration.test.ts files run serially, fileParallelism false) or the workflow run's critical path (slowest of the 4 parallel jobs + build + e2e). Per-job times from the 5 runs' /jobs URLs would settle it; if G is the workflow run, it is not comparable to the integration job measured here; devEngines.runtime node >=24.11.0 onFail error (package.json#L193-L197) vs declared Node 22: the workflow passes on 22, so pnpm 10.26.1 apparently does not enforce it on install; if install or pnpm exec refuses Node 22 here, switch node_bin to /root/lm/toolchains/node-v24.23.0-linux-x64/bin and record it; prisma 7.10.1: @prisma/engines postinstall / migrate deploy may fetch the schema engine from binaries.prisma.sh; if the proxy refuses that host, install or the migrate step fails; redis service mirrors the workflow; no integration test appears to connect to Redis (data-transfer.integration.test.ts#L591 inlines a helper to avoid redis/bullmq side effects); missing in table: runner vCPU, S_E, per-step times
-
-### openwhistle__OpenWhistle
-
-- **app:** `openwhistle/OpenWhistle@7653dabfad76`
-- **runner and version:** pytest 9.1.1
-- **files and tests (serial median run):** files -; tests 2749: passed 2743 / failed 0 / skipped 6 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit 7b27463fc385, engine not used)
-- **GitHub duration:** 790.20 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/46804153963/jobs https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/46573966623/jobs https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/46346455797/jobs https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/46211056783/jobs https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/45928342372/jobs); runner ubuntu-latest (UNKNOWN vCPU)
-- **G used:** 790.20 s (not_sharded); cold install I added on our side
-- **phases (median of 3, s, cold install):** 1 install 13.82 | 2 prepare 0.00 | 3 runner start-up 44.83 | 4 per-file setup 65.41 | 5 test bodies 660.39 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit 7b27463fc385, engine not used)
-- **phase 3 sub-columns (s):** start-up 8.23 | in-runner DB setup 0 | session fixtures 1.20 | rest 34.97
-- **isolation (phase 4 minus first file's, information):** -
-- **prepare per step (s, median):** none
-- **s3 (Python):** 0.008 ESTIMATED [1.466 / 192.736]; T_last 4.23 s, T_single 2.76 s (serial launch-to-collection 8.23 s), removable_wall 1.466 MEASURED [4.230 - 2.764], W 192.736 ESTIMATED [serial(3+4+5) 770.944 / 4]; par rule: par hung past 2x the serial median (killed)
-- **core-seconds (Python, ESTIMATED):** 8.292 ESTIMATED [(4 - 1) x 2.764]
-- **R0 / R3 (ESTIMATED, the gate values):** R0 3.826 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 3.850 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
-- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 52.317 ESTIMATED [4 x (I + P + Rep)]
-- **flags:** helm is missing here (preinstalled on ubuntu-latest): tests/test_helm_chart.py#L68,L75 and tests/test_v160_ops.py#L75 skip, and tests/test_infra_bounty.py#L87 takes its no-helm branch. tests/test_tls.py#L89 skips because the harness runs as root (GitHub's runner user is not root). With CI=true, tests/ci_skip_guard.py turns any non-allow-listed skip into exit status 1 (TESTS_FAILED) even when every test passes; per-test outcomes are unaffected.; --cov-fail-under=90 (pyproject addopts) can also set a non-zero exit if skipped tests lower coverage.; missing in table: runner vCPU, S_E, per-step times
-
-### pucardotorg__dristi-be
-
-- **app:** `pucardotorg/dristi-be@48bbcab9ceb7`
-- **runner and version:** pytest 9.2.0
-- **files and tests (serial median run):** files -; tests 5338: passed 5333 / failed 3 / skipped 2 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit d917460cfbf0, engine not used)
-- **GitHub duration:** 646.20 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46833145726/jobs https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46823245829/jobs https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46817935120/jobs https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46758787775/jobs https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46583809940/jobs); runner ubuntu-latest (UNKNOWN vCPU)
-- **G used:** 646.20 s (not_sharded); cold install I added on our side
-- **phases (median of 3, s, cold install):** 1 install 25.85 | 2 prepare 9.34 | 3 runner start-up 89.91 | 4 per-file setup 192.08 | 5 test bodies 561.17 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit d917460cfbf0, engine not used)
-- **phase 3 sub-columns (s):** start-up 16.37 | in-runner DB setup 55.33 | session fixtures 0.32 | rest 17.87
-- **isolation (phase 4 minus first file's, information):** -
-- **prepare per step (s, median):** `ruff check .` 0.10; `ruff format --check .` 0.10; `DJANGO_SETTINGS_MODULE=config.settings.test SCRUTINY_ESTABLISHMENT_ID=00000000-0` ... 5.62; `set -a / source ../.env.ci / set +a / export CDAC_ESIGN_KEYSTORE_PATH="$RUNNER_TEMP/ci` ... 3.61
-- **s3 (Python):** 0.019 ESTIMATED [3.938 / 211.629]; T_last 12.61 s, T_single 8.68 s (serial launch-to-collection 16.37 s), removable_wall 3.938 MEASURED [12.614 - 8.676], W 211.629 ESTIMATED [serial(3+4+5) 846.515 / 4]; par rule: par fails more than 10% of the reference set
-- **core-seconds (Python, ESTIMATED):** 26.028 ESTIMATED [(4 - 1) x 8.676]
-- **R0 / R3 (ESTIMATED, the gate values):** R0 2.618 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 2.656 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
-- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 58.780 ESTIMATED [4 x (I + P + Rep)]
-- **flags:** Coverage gate: pyproject [tool.coverage.report] fail_under = 85 (pyproject.toml:44) is read through --cov-config, so pytest exits non-zero if total coverage is below 85% even when every test passes; the per-test outcomes are unaffected.; missing in table: runner vCPU, S_E, per-step times
-
-### fibtecltd__pyvar
-
-- **app:** `fibtecltd/pyvar@f6d2258e7451`
-- **runner and version:** pytest 9.2.0
-- **files and tests (serial median run):** files -; tests 4244: passed 4244 / failed 0 / skipped 0 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit 75a8f4fa0e36, engine not used)
-- **GitHub duration:** 913.20 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 50ffd65c: https://api.github.com/repos/fibtecltd/pyvar/actions/runs/47096139156/jobs https://api.github.com/repos/fibtecltd/pyvar/actions/runs/47079596384/jobs https://api.github.com/repos/fibtecltd/pyvar/actions/runs/46956534828/jobs https://api.github.com/repos/fibtecltd/pyvar/actions/runs/46873561137/jobs https://api.github.com/repos/fibtecltd/pyvar/actions/runs/46688757975/jobs); runner ubuntu-latest (UNKNOWN vCPU)
-- **G used:** 913.20 s (not_sharded); cold install I added on our side
-- **phases (median of 3, s, cold install):** 1 install 60.95 | 2 prepare 0.00 | 3 runner start-up 65.10 | 4 per-file setup 43.48 | 5 test bodies 734.49 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit 75a8f4fa0e36, engine not used)
-- **phase 3 sub-columns (s):** start-up 20.94 | in-runner DB setup 0 | session fixtures 0.00 | rest 44.16
-- **isolation (phase 4 minus first file's, information):** -
-- **prepare per step (s, median):** none
-- **s3 (Python):** 0.008 MEASURED [1.773 / 214.119]; T_last 8.85 s, T_single 7.08 s (serial launch-to-collection 20.94 s), removable_wall 1.773 MEASURED [8.849 - 7.076], W 214.119 MEASURED [median par test-command wall]; par rule: ok
-- **core-seconds (Python, ESTIMATED):** 21.228 ESTIMATED [(4 - 1) x 7.076]
-- **R0 / R3 (ESTIMATED, the gate values):** R0 3.320 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 3.339 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
-- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 60.194 ESTIMATED [4 x (I + P + Rep)]
-- **flags:** G may not be this job's duration: TARGET20 lists job=null; the test job is a 2-entry matrix (3.11, 3.12; ci.yml#L86-88) running in parallel with lint, security, cdk-synth and docker (no `needs:` in ci.yml#L30-214). G=913.2 s could be one matrix entry, the slower of the two, or the workflow wall (the docker build, ci.yml#L182-214, could be the critical path). UNKNOWN which.; --cov-fail-under=80 (ci.yml#L139) can set a non-zero exit if skipped tests (e.g. node tests if node were missing) lower coverage; per-test outcomes are unaffected.; missing in table: runner vCPU, S_E, per-step times
 
 ### gaiadabali__yourtal
 
@@ -319,23 +158,6 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 | Mircoguidetti__fenvix-app | 0.346 MEASURED [sum of removable over the steps with lanes 81.736 / Rep 236.372] | UNKNOWN (G missing) | UNKNOWN (G missing) | step without lanes: possible gain is lanes, not removed setup (R3_lanes) |
 
 counts: MEASURED 1, ESTIMATED 0, UNKNOWN 0, failed 0
-
-**pytest**
-
-| app | s3 | R0 | R3 | notes |
-|---|---|---|---|---|
-| Sefaria__Sefaria-Project | 0.011 MEASURED [11.666 / 1045.005] | 1.291 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 1.298 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
-| langwatch__langwatch | 0.085 MEASURED [7.815 / 92.381] | 6.829 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 7.328 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
-| scaleapi__scale-agentex | UNKNOWN (app failed: BLOCKED: the test job needs organization secrets (package token for the agent-image matrix, OpenAI gateway key and URL) and runs pytest inside pulled agent images) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
-| OpenSpeleo__SpeleoDB | UNKNOWN (app failed: install fails twice) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
-| Viindoo__odoo-semantic-server | 0.003 MEASURED [2.210 / 763.454] | 1.981 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 1.986 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
-| itambox-community__itambox-webapp | UNKNOWN (app failed: serial run exceeds its timeout (4577 s)) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
-| linagora__openrag | UNKNOWN (app failed: BLOCKED: prepare (network policy 403)) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
-| openwhistle__OpenWhistle | 0.008 ESTIMATED [1.466 / 192.736] | 3.826 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 3.850 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
-| pucardotorg__dristi-be | 0.019 ESTIMATED [3.938 / 211.629] | 2.618 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 2.656 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
-| fibtecltd__pyvar | 0.008 MEASURED [1.773 / 214.119] | 3.320 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 3.339 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
-
-counts: MEASURED 4, ESTIMATED 2, UNKNOWN 0, failed 4
 
 **jest**
 
@@ -609,3 +431,9 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 1
   OpenWhistle, dristi-be, pyvar) from apps/, runs/ and the report, then regenerate the table. NOT DONE: deleting
   measured results on the strength of a message relayed from another session alone is held for the founder's direct
   confirmation. Nothing was deleted; the report is unchanged apart from this note.
+- Off-target apps removed (2026-12-04, founder decision D2 = A, confirmed by the founder in this session): the
+  product's runners are now only Vitest, node:test and Jest. The 10 pytest apps (Sefaria, langwatch, scale-agentex,
+  SpeleoDB, odoo-semantic-server, itambox, openrag, OpenWhistle, dristi-be, pyvar) were deleted from apps/, runs/ and
+  apps/TARGET20.json, and the table above was regenerated with table.py from what remains (no re-measure). The
+  coordinator's earlier re-measure request is void. Notes about those apps elsewhere in sections 4 and 5 are history;
+  their run files stay in this branch's git history before this commit.
