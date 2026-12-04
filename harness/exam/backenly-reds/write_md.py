@@ -3,6 +3,72 @@ import collections, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 rows = json.load(open(os.path.join(HERE, "step1.json")))
 S2 = json.load(open(os.path.join(HERE, "step2.json")))
+
+
+def clock_rule():
+    """The clock rule section (Amendment 1); exam numbers from exam-clock/result.json, gate item 8 from gate8.json."""
+    E = json.load(open(os.path.join(HERE, "exam-clock", "result.json")))
+    g8p = os.path.join(HERE, "gate8.json")
+    G8 = json.load(open(g8p)) if os.path.exists(g8p) else None
+    L = ["## Clock rule (Amendment 1, new-brain e80c663)\n",
+         "### What the engine does now\n",
+         "1. **Declared service job.** With `FENVIX_JOB_SERVICES=n` (n ≥ 1) the run is `--det-disable=time` (`session.js`): real wall clock "
+         "and real timers (`config.js`: `time` off takes `timers` with it), no mixed mode, cache off for the whole job. Header field "
+         "`service_job=n`. The exam harness sets the variable (`job.py` `job_env`) from the suite spec's `services:` list; backenly has no "
+         "`services.sh`, so its spec's 2 services give `FENVIX_JOB_SERVICES=2`.",
+         "2. **Honest header.** With `time` off, `timers` is not listed among the controls, and each test records 5 `uncontrolled.level0` marks "
+         "(`controls.js` `timeOffMarks`): wall clock and timers real; SQLite/WASI randomness; inode/device numbers; file times; `timeOrigin`.",
+         "3. **Undeclared-service guard** (`svcguard.js`, runs without the variable). It trips on a `net` stream to a peer that is not a server "
+         "of this process (TCP or `unix:`, `network.js`), on a native service client (Prisma's library engine, pg-native: `sched.js` "
+         "`NATIVE_SERVICE`, hooked through the realm's `process.dlopen`), and on a descendant process holding an outbound TCP or Unix "
+         "connection (read from `/proc`: at each test end after a child was started, and by a sampler thread while a child of the test "
+         "lives). On a trip the run goes on, then ends `not proven: undeclared service: <what>`: header `undeclared_service`, every test "
+         "not proven, the not-proven exit.",
+         "4. **Removed:** `--det-service-clock=open` and the H1 pending-exchange rule (`clock.js`, `jest/environment.js` back to release-1; the "
+         "socket exchange code in `sched.js`). Kept: H3 for native clients (a Prisma/pg-native call in flight is pending I/O).",
+         "5. **`fenvix-run`** (`service_job_exempt`): a run whose header has `service_job ≥ 1` with the cache off is not refused for `time`/`timers` "
+         "being off (C2).\n",
+         "### Gate (MEASURED, this container, Postgres in Docker; fixtures in `node/test/` and new-brain `fixtures/clock-rule`)\n",
+         "| # | Item | Result |", "|---|---|---|",
+         "| 1 | F2 with the variable | 2 passed; `BUG=1 -t false-green`: 1 failed (a serial red stays red) |",
+         "| 2 | F3b `BUG=1`, no variable, Postgres over a Unix socket | `not_proven=1 passed=0`, exit 1 |",
+         "| 3 | F3b over Prisma only (`service-guard.test.js`) | never passed: not proven, `native service client: prisma library engine` |",
+         "| 4 | psql child reading the database clock | not proven 10/10 over a Unix socket, 5/5 over TCP; no-trip case (pipes, fork IPC, local http) 0/5 false trips |",
+         "| 5 | `service-clock.test.js`, `service-clock-jwt.test.js` with the variable | green: serial outcomes (`failed 3 / passed 4`; the PostgREST token accepted); without it: not proven, exit 1 |",
+         "| 6 | the file with no service | reads the virtual day and is reused with proof |",
+         "| 7 | F4, `time` off | no `timers` in the header; 5 `uncontrolled.level0` marks per test |",
+    ]
+    if G8:
+        L.append(f"| 8 | engine suite (`cd node && npm test`) against release-1 | {G8['text']} |")
+    else:
+        L.append("| 8 | engine suite against release-1 | not run yet |")
+    L += ["",
+          "### Code review\n",
+          "- **C1** (round 1): after a trip, a test that failed stayed `failed`, so the job read red instead of not proven. Fixed: a trip makes "
+          "every test not proven (`session.js` `stampStatus`). Checked: F2 without the variable gives `failed=0 not_proven=2`, exit 1, also with `BUG=1 -t false-green`.",
+          "- **C2** (round 2): `fenvix-run` refused a service job because `time` and `timers` were off. Fixed with `service_job_exempt` (needs the "
+          "cache off as well). Checked: R1 with the signal exit 0 (exit 1 before the fix); a serial red with the signal: failed 1, exit 1; F2 `BUG=1` "
+          "with the signal: failed 1, exit 1; F3b without the signal: not proven 1, exit 1. Test in `tests/test_runner_proof.py`.\n",
+          "### backenly's 3-run engine exam with the variable\n",
+          f"Exam `/root/exam/q3/backenly-clock` (copy in `harness/exam/backenly-reds/exam-clock/`), engine commit `{E['engine_commit'][:12]}`, "
+          "serial runs reused from `/root/exam/q2/backenly-engine` (`exam.py run --serial-from`).\n",
+          "| | Value |", "|---|---|",
+          f"| Tests per run, serial / engine | {E['tests_per_run']['serial']} / {E['tests_per_run']['engine']} — MEASURED |",
+          f"| Tests compared | {E['tests_compared']} — MEASURED |",
+          f"| **Engine-only reds (differences)** | **{E['difference_count']}** (outcome {len(E['differences'])}, missing {len(E['missing'])}) — MEASURED; bar 0: **met** |",
+          f"| Unstable / variable in serial | {len(E['unstable'])} / {len(E['serial_variable'])} — MEASURED |",
+          "| Engine status per run | `failed=0 not_proven=0 passed=4214` ×3 — MEASURED (job logs) |",
+          "| Header | `service_job=2`, controls `fs,isolation,net,order,seeds`, `undeclared_service` empty — MEASURED (engine-1 trace) |",
+          f"| Engine walls (s) | {', '.join(f'{w:.0f}' for w in E['walls']['engine'])}; serial {', '.join(f'{w:.0f}' for w in E['walls']['serial'])} — MEASURED; serial walls have no machine record (run before machines were recorded), so same machine is UNKNOWN |",
+          "",
+          "Was 108 engine-only reds in 30 files (`/root/exam/q2/backenly-engine`, every control on); now 0. The engine exits 1 in all 3 runs: "
+          "its summary's `not_proven 1` is run-level (`provable_absent`: the accounting table was not audited against node20), as in the q2 exam; "
+          "it is not a test result.\n",
+          "### Other suites at their next exam run\n",
+          "- Declared services, so run with the variable (real clock, cache off): **rekey** (Postgres + Valkey, Prisma), **capir**, **plur**.",
+          "- No service declared, so the guard decides: codex-multi-auth, drydock, ironcurtain, lerna-lite. A trip there shows as "
+          "`not proven: undeclared service`, never as a red or a green.\n"]
+    return L
 def left(r):
     """What is left of the test after step 2: green under the order's rule, or the class it is left in."""
     if S2["order"][r["id"]] == "passed": return "green (order H1+H3)"
@@ -14,11 +80,13 @@ def cause(r):
     return " or ".join(r["green_with_off"]) if r["probe"]["on"] != "passed" else "time (unstable all on)"
 def esc(s): return s.replace("|", "\\|").replace("\n", " ")
 L = []
-L.append("# backenly engine-only reds: step 1 map (MEASURED)\n")
+L.append("# backenly engine-only reds: step 1 map, step 2, clock rule (MEASURED)\n")
 L.append("Work order `20261204-backenly-reds` (new-brain 4152c6d), step 1. Exam: `/root/exam/q2/backenly-engine` "
          "(engine-1..3 against serial-1..3, 108 engine-only reds in 30 files). Every number here is MEASURED from the probes below "
          "unless labelled otherwise.\n")
 L.append("## Result\n")
+L.append("- **Clock rule (Amendment 1): backenly's 3-run engine exam with `FENVIX_JOB_SERVICES` gives 0 engine-only reds of 4214 tests** (was 108). "
+         "Gate and details in the last section.")
 L.append("- **108 of 108 reds turn green with the `time` control off**: in the one-file probe with only `time` off (step 1.3) and in the probe with every "
          "green-making switch off together. Verdict for all 108: **ours**. No test is `theirs (101%)`.")
 L.append("- **No \"order\" group.** Step 1.4 (`--det-order`) is only for groups the switches leave red; there are none. The step 1.6 101% check "
@@ -106,11 +174,8 @@ L.append("- **H3, Prisma** (`sched.js` NATIVE_SERVICE, `hookDlopen`; `controls.j
          "no longer jump past a query in flight.")
 L.append("- **H3, sockets** (`sched.js` pending): a TCP connection that existed when the file started counts while bytes written on it have no "
          "answer yet. A Jest environment's own connections (opened in its setup, `jest/environment.js` getVmContext) count as existing at file start.")
-L.append("- **H1, as the order writes it** (`clock.js` realWallMs, `sched.js` exchangePending): `Date`/`Date.now` read while such an exchange is "
-         "pending (or a request is in flight on a native client open at file start) return the real clock; the read is recorded and the test is "
-         "not reusable.")
-L.append("- **Candidate, off by default** (`--det-service-clock=open`, `sched.js` serviceOpen): real clock whenever a service connection is open. "
-         "Not the fix: input of the clock `/plan-eng-review`.\n")
+L.append("- **H1, as the order writes it** and the **candidate** `--det-service-clock=open`: measured here (table above), then **removed** by "
+         "Amendment 1 (the clock rule, below). Neither is in the engine at the commit of this report.\n")
 L.append("### Fixtures (`node/test/`, real Postgres in Docker)\n")
 L.append("- `service-clock.test.js` (pg, Prisma, a Jest environment holding a connection): red on the release-1 engine (the pending read and "
          "the Prisma race fail), green at de3d8437. It also shows: the file with no service reads the virtual day and is reused with proof; "
@@ -124,8 +189,7 @@ L.append("- H3 Prisma and H1 (Prisma): **rekey** (Postgres + Valkey, Prisma; its
 L.append("- H1/H3 sockets (Postgres from the test process): **capir** (postgres:18), **plur** (pgvector pg16), rekey.")
 L.append("- JWT class (left for the review): the same Postgres suites, where a token signed in the test is checked by a separate service.")
 L.append("- Not concerned (no service declared): codex-multi-auth, drydock, ironcurtain, lerna-lite.\n")
-L.append("### Not done yet\n")
-L.append("- backenly's 3-run engine exam: not re-run, since 79 reds are left until the clock review decides the rule.")
-L.append("- Scripts: `batch3.sh` (candidate), `batch4.sh` (order), `analyze3.py` → `step2.json`.")
+L.append("- Scripts: `batch3.sh` (candidate), `batch4.sh` (order), `analyze3.py` → `step2.json`.\n")
+L.extend(clock_rule())
 open(os.path.join(HERE, "..", "BACKENLY-REDS.md"), "w").write("\n".join(L) + "\n")
 print(dict(cc))
