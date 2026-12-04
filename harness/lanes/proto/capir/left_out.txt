@@ -1,0 +1,12 @@
+Set up job no the runner's own job setup (action downloads); no equivalent on this machine
+Exercise saved regression lifecycle with a synthetic provider no after the database test steps (tsx evaluation scripts, not the test runner)
+Verify feedback and observation deletion across database connections yes after ci.yml:564 (vitest run of feedback, runtimeObservationLifecycle, productRuns integration files; not in the order's subject)
+Verify Lab workspace feedback cleanup yes after ci.yml:564 (pnpm --filter @talent-signal/backend test:lab-workspaces; not in the order's subject)
+Preserve Lab regression fixture metadata no upload-artifact (if: always()); no artifact store here
+Consume the selected Lab regression no if: unresolved (github.event_name == 'workflow_dispatch' and its inputs)
+Preserve selected Lab regression consumption metadata no if: unresolved (github.event_name == 'workflow_dispatch' and its inputs)
+Post Set up Node.js no post step after the test steps (pnpm cache save)
+Post Set up pnpm no post step after the test steps
+Post Check out repository no post step after the test steps
+Stop containers no after the test steps (the service's teardown)
+Complete job no the runner's own job end
