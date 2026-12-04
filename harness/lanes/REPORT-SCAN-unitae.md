@@ -115,3 +115,84 @@ There are no DNS, SpiceDB or loopback doors on this trace.
 - the prelude truncated path;
 - the slice-2 boundary;
 - lane 2's main exit 1.
+
+## Probe on 5fc18d821 (scan-b, 2026-12-04)
+
+The coordinator ordered a re-scan where the lanes change: engine findings E1 (the sensor's truncated paths) and E2 (the trace end) are on m0-lanes 5fc18d821 and not in b5130012f.
+
+**Engine and app folder.**
+- **Engine:** `harness/lanes/proto` from 5fc18d821, extracted with `git archive` into the scratch directory `/srv/p5fc`; not merged, and no engine file changed.
+- **App folder:** the archive's `unitae/` was replaced by claude/scan-b's (e7f090b; HEAD e1070e2 has the same folder). This is the triangle's rule that only app folders differ.
+
+**Run.** `/srv/p5fc/probe.sh`, a copy of which is in `harness/lanes/scan-out/unitae-5fc/`:
+1. `docker rm -f` of every container, then `unitae/services.sh`.
+2. `unitae/job.sh` (6 steps, all exit 0; files 272 272).
+3. `APP=unitae proto_m.sh /srv/tri/unitae-probe-5fc/out 2`, into a new OUT.
+4. A sampler (`rsspeak.sh`) reads `VmHWM` of `analyze_m.py` and `decide_m.py` once a second, because proto_m runs them itself.
+
+**Machine.** This container: 4 CPU (Intel Xeon @ 2.30GHz), 16087 MiB, `machine.json`. All numbers are MEASURED on it.
+
+**Phases** (ms; the proto wall was 2583650 ms):
+
+| prep | pgcopy | store | index | lanes | verify | analysis | wj | total |
+|---|---|---|---|---|---|---|---|---|
+| 7628 | 1957 | 28 | 10295 | 807510 | 50046 | 403875 | 1258511 | 2575449 |
+
+**Peak RSS:** analyze_m.py 1671444 kB, decide_m.py 1686852 kB, both under 4 GB. Neither was OOM-killed.
+
+**Sensor.** `rec/sensor-stop.txt`:
+- trace.out: wait-status 0, 12348690 records, `lost-lines 0`, SIGINT to exit 35850 ms;
+- trace-v2.out: wait-status 0, `lost-lines 0`.
+
+**next.txt: `wj`.** As ordered, the probe stops here; the six runs wait for the pin.
+
+**JOB line and triggers.**
+
+decision.txt:
+
+> JOB -> WJ: boundary of slice 2 failed: service fingerprint (canon) differs | M6: 31 files unproven (F1: door: connect job-start port 6379)
+
+analyze_m.txt:
+
+> JOB -> WJ: lane 2 runner main exit 1 (prelude or teardown red)
+
+Trigger counts:
+
+```
+{"overlap_unproven": 0, "boundaries_failed": 1, "analyze_m": 0, "prelude_teardown_red": 1, "FP-1a": 0, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}
+```
+
+The slice-2 boundary (at F136, verification v2) failed on the canonical service fingerprint. The service bytes were equal, with 0 connections on both sides.
+
+**Files.**
+- analyze7 reports 273 files: **PROVEN 242, UNPROVEN 31**. The lanes held 136 and 137 files, and the overlap run OF135 is PROVEN.
+- **Truncated path: 0**, by `grep -c truncated` on analyze_m.txt and decision.txt (against 273 of 273 files on b5130012f).
+- No JOB trigger from the trace end, so the E2 trace-end check passes.
+
+Per-file reasons, grouped by kind:
+
+| Kind | Files |
+|---|---|
+| door: Redis, `connect job-start port 6379` | 31 |
+| any other reason | 0 |
+
+**Door files by kind.**
+- Redis (6379): 31 files. 18 are in lane 1 and 13 in lane 2; the list is in `door-files.json`.
+- No DNS, SpiceDB, loopback or unix doors.
+- No job-level door. The job-level triggers are the slice-2 boundary and lane 2's main exit 1.
+
+**The file red in its lane.**
+- **Where:** lane 2, `app/features/authentication/server/request-password-reset.server.integration.test.ts` (F235).
+- **Failure:** the suite fails with `Reached the max retries per request limit (which is 0). Refer to "maxRetriesPerRequest" option for details.` (ioredis), and its 2 tests are reported `skipped`.
+- **Cause:** Redis on the host (job-start port 6379) cannot be reached from the lane's network namespace; the lane console shows `ECONNREFUSED 127.0.0.1:6379`. The file is UNPROVEN on its Redis door.
+- **Serially:**
+  - in this run's WJ (rec/wj, the whole job serially), the file `passed`, 2 of 2 tests;
+  - alone on the host, with `FILES=<that file> unitae/serial.sh /srv/tri/unitae-probe-5fc/serial-check-rpr` after `docker rm -f` and services.sh, it `passed`, 2 of 2, exit 0, 14079 ms.
+- **Verdict: this is a false red of ours, in the lane.** The lane makes the file red where serial passes.
+- In this run the job went to WJ, so the job's result (merged.json, from WJ) carries the serial outcome: green.
+
+**Skipped tests.**
+- Lane 1 and WJ each have 1 pending test, the app's own `describe.skip` in `app/features/settings/server/data-transfer.integration.test.ts` (scan-c's VOID cause).
+- Lane 2's 2 skipped tests are the red file's, above.
+
+Outputs (analyze_m.txt, decision.txt, phases, boundary, RSS peaks, sensor-stop, door-files.json, steps, files, machine) are in `harness/lanes/scan-out/unitae-5fc/`.
