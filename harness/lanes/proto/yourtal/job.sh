@@ -38,9 +38,9 @@ step "Set up Node.js" node_ || fail "Set up Node.js"
 cd $B
 step "Install dependencies" RUN bash -c "cd $B && pnpm install --frozen-lockfile" || fail install
 # --- untimed: files.txt, n = files our test command runs, m = files the GitHub step's vitest runs (apps/api `vitest run`;
-# with-test-db.mjs only wraps it), both from `vitest list --filesOnly` in apps/api
+# with-test-db.mjs only wraps it), both from `vitest list --filesOnly` in apps/api; *.test.* and *.spec.* (2 contract specs)
 . $H/yourtal/testenv.sh
-n=$(RUN bash -c "cd $B/apps/api && $(testcmd /dev/null | sed 's/ vitest run / vitest list --filesOnly /; s/ --reporter=.*//')" 2>>$O/job.log | grep -c '\.test\.')
-m=$(RUN bash -c "cd $B/apps/api && pnpm exec vitest list --filesOnly" 2>>$O/job.log | grep -c '\.test\.')
+n=$(RUN bash -c "cd $B/apps/api && $(testcmd /dev/null | sed 's/ vitest run / vitest list --filesOnly /; s/ --reporter=.*//')" 2>>$O/job.log | grep -cE '\.(test|spec)\.')
+m=$(RUN bash -c "cd $B/apps/api && pnpm exec vitest list --filesOnly" 2>>$O/job.log | grep -cE '\.(test|spec)\.')
 echo "$n $m" > $O/files.txt
 echo "job.sh: done; $(wc -l < $O/steps.txt) steps; files $n $m; exits: $(awk '{print $NF}' $O/job-exit.txt | tr '\n' ' ')"
