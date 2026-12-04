@@ -127,8 +127,10 @@ def ensure_images(spec: dict, log) -> int:
 
 
 def stop_services(spec: dict) -> None:
+    # -v: the image's anonymous volumes go with the container (postgres:16 declares one per run; 882 of them filled
+    # the session's disk on 2026-12-04, 31.5 GB)
     for s in spec.get("services", []):
-        subprocess.run(["docker", "rm", "-f", f"exam-{s['name']}"], capture_output=True)
+        subprocess.run(["docker", "rm", "-f", "-v", f"exam-{s['name']}"], capture_output=True)
 
 
 def start_services(spec: dict, log) -> int:
