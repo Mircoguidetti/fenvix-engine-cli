@@ -1,4 +1,4 @@
-DONE: 10 measured, 7 failed of 18 apps
+DONE: 10 measured, 8 failed of 18 apps
 
 # light-measure report
 
@@ -174,6 +174,25 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 134.154 ESTIMATED [4 x (I + P + Rep)]
 - **flags:** missing in table: runner vCPU, S_E, per-step times
 
+### itambox-community__itambox-webapp
+
+- **app:** `itambox-community/itambox-webapp@8cf7af738f1a`
+- **runner and version:** pytest 9.1.1
+- **FAILED:** serial run exceeds its timeout (4577 s) — ``
+- **files and tests (serial median run):** files -; tests 6922: passed 6880 / failed 42 / skipped 0 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473424 kB, boot ce7d6e14-5358-4ed7-ae86-d8c3d7242205, commit 678c144227f9, engine not used)
+- **GitHub duration:** 1525.80 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44419025744/jobs https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44221270187/jobs https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44219891071/jobs https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44215180903/jobs https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44214882961/jobs); runner ubuntu-latest (UNKNOWN vCPU)
+- **G used:** 1525.80 s (not_sharded); cold install I added on our side
+- **phases (median of 3, s, cold install):** 1 install 4.67 | 2 prepare 150.48 | 3 runner start-up 109.89 | 4 per-file setup 169.34 | 5 test bodies 4136.45 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473424 kB, boot ce7d6e14-5358-4ed7-ae86-d8c3d7242205, commit 678c144227f9, engine not used)
+- **phase 3 sub-columns (s):** start-up 20.84 | in-runner DB setup 65.24 | session fixtures 0.10 | rest 23.71
+- **isolation (phase 4 minus first file's, information):** -
+- **prepare per step (s, median):** `python -m unittest discover --start-directory scripts/tests --top-level-director` ... 39.54; `python scripts/migration_audit.py --check` 0.20; `uv run --locked --no-sync python -c "import ldap, magic; print(ldap.__version__)` ... 0.25; `uv run --locked --no-sync python scripts/check_typing_policy.py` 10.49; `PYTHONPATH= PYTHONHASHSEED=0 uv run --locked --no-sync python scripts/check_open` ... 18.28; `uv run --locked --no-sync python manage.py makemigrations --check --dry-run` 3.57; `uv run --locked --no-sync python manage.py migrate --noinput` 57.40; `uv run --locked --no-sync python manage.py migration_baseline_preflight --format` ... 3.31; `uv run --locked --no-sync python manage.py check` 3.16; `mkdir -p ../artifacts && uv run --locked --no-sync pytest --collect-only -q -o a` ... 14.26
+- **sub-jobs (median s: test command / install / prepare; exits of the 3 runs):** test: 4415.68 / 4.67 / 150.48 (exits [-9])
+- **s3 (Python):** UNKNOWN (app failed: serial run exceeds its timeout (4577 s)); T_last - s, T_single - s (serial launch-to-collection - s), removable_wall UNKNOWN, W UNKNOWN; par rule: None
+- **core-seconds (Python, ESTIMATED):** UNKNOWN
+- **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (serial runs missing); R3 UNKNOWN (serial runs missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
+- **flags:** par/trunc runs (-n 4 over the whole suite without -m 'not serial_only') are refused by the app: itambox/conftest.py _validate_xdist_marker_selection raises UsageError "xdist runs require an explicit -m 'not serial_only' selection"; pyproject says plain -n auto over the whole suite is banned. Expect par to fail at start-up unless the coordinator sets xdist_incompatible or decides otherwise.; uv 0.13.8 must be placed at /root/lm/toolchains/uv-0.13.8 before the first run (project required-version ==0.13.8).; libldap2-dev and libsasl2-dev must be installed on the machine before the first run (python-ldap sdist build in uv sync); xmlsec1 optional (its check is dropped).; missing in table: runner vCPU, S_E, per-step times
+
 ### linagora__openrag
 
 - **app:** `linagora/openrag@0ba4c6b924e5`
@@ -310,12 +329,13 @@ counts: MEASURED 1, ESTIMATED 0, UNKNOWN 0, failed 0
 | scaleapi__scale-agentex | UNKNOWN (app failed: BLOCKED: the test job needs organization secrets (package token for the agent-image matrix, OpenAI gateway key and URL) and runs pytest inside pulled agent images) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | OpenSpeleo__SpeleoDB | UNKNOWN (app failed: install fails twice) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | Viindoo__odoo-semantic-server | 0.003 MEASURED [2.210 / 763.454] | 1.981 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 1.986 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
+| itambox-community__itambox-webapp | UNKNOWN (app failed: serial run exceeds its timeout (4577 s)) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | linagora__openrag | UNKNOWN (app failed: BLOCKED: prepare (network policy 403)) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | openwhistle__OpenWhistle | 0.008 ESTIMATED [1.466 / 192.736] | 3.826 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 3.850 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 | pucardotorg__dristi-be | 0.019 ESTIMATED [3.938 / 211.629] | 2.618 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 2.656 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 | fibtecltd__pyvar | 0.008 MEASURED [1.773 / 214.119] | 3.320 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 3.339 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 
-counts: MEASURED 4, ESTIMATED 2, UNKNOWN 0, failed 3
+counts: MEASURED 4, ESTIMATED 2, UNKNOWN 0, failed 4
 
 **jest**
 
@@ -556,3 +576,13 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 1
   must start empty": the retry reuses the first attempt's $RUNNER_TEMP/get350-next-protocol-evidence. That is a
   harness retry effect, but the first cause would still stop the run. The G doubt (G 1593 s is above both jobs'
   timeouts) stays open. lint and typecheck passed (4 lint warnings).
+- itambox-community/itambox-webapp (batch 2): FAILED, serial run exceeds its timeout (4577 s = 3 x G 1525.8 s), not
+  measured, not 0%. serial-1 (boot ce7d6e14) was killed (exit -9) at about 75% of the suite (progress line after
+  extras/tests/test_queue_cutover.py): wall 4570.8 s, test wall 4415.7 s; partial phases MEASURED: install 4.7 s (warm uv
+  cache from the driver's install step), prepare 150.5 s (10 steps), p3 109.9 s, p4 169.3 s, p5 4136.5 s (partial).
+  6922 test results recorded before the kill: 6880 passed, 42 failed (e.g. extras/tests/test_events.py 5,
+  extras/tests/test_events_retry.py 17). pytest prints failure details at the end of a session, so their causes are
+  UNKNOWN. On GitHub the job runs xdist (`-n auto`, ubuntu-latest: 4 vCPU), so G is a parallel duration; the serial
+  run here is single-process by the spec, so it exceeding 3 x G is not, by itself, a machine-speed signal. The
+  driver stopped after this failure; par (expected to fail at start-up: conftest requires -m 'not serial_only' with -n)
+  was not reached. uv 0.13.8 was fetched for this app (section 4).
