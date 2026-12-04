@@ -3,6 +3,8 @@
 # files: Node 24 (one entry of the job's [22, 24, 26] matrix), pnpm 9 (the job's pnpm/action-setup version) in its own
 # prefix, install, build. Not run: the Codex install and git identity steps (they serve other files of the job).
 set -eux
+# The machine's egress proxy CA, readable by the job user (this container only; as rekey/setup.sh)
+[ -n "${NODE_EXTRA_CA_CERTS:-}" ] && install -m 644 "$NODE_EXTRA_CA_CERTS" /usr/local/share/proxy-ca.crt
 C=${1:-8a64cfd}; B=/home/runner/plur; NODE=/opt/node24/bin
 [ -d $B/.git ] || { if [ -d /home/user/plur-ai/plur/.git ]; then cp -a /home/user/plur-ai/plur $B; else git clone -q --filter=blob:none https://github.com/plur-ai/plur $B; fi; chown -R runner:runner $B; }   # a local clone, else GitHub
 cd $B; runuser -u runner -- git -c advice.detachedHead=false checkout -q $C
