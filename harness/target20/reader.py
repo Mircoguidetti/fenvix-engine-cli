@@ -513,7 +513,39 @@ def mode_w(c, e):
     return out
 
 
-CAPS = {"R": 10, "A0": 3000, "A": 300, "B": 50, "H": 300, "E": 50, "W": 5}  # wave 2 item 8: A0 300 -> 3,000
+def mode_s(c, e):
+    """Per-step times (coordinator order 20261204-target20-steps, A3): for given runs, every job matching job_regex
+    with its matrix entry, duration and steps[] (name, started_at, completed_at, duration). DECLARED (GitHub's data)."""
+    r, rx = e["repo"], re.compile(e["job_regex"])
+    out = {"repo": r, "job_regex": e["job_regex"], "label": "DECLARED", "runs": []}
+    for rid in e["run_ids"]:
+        jobs, urls = jobs_of(c, r, rid)
+        x = {"run_id": rid, "run_url": f"https://github.com/{r}/actions/runs/{rid}", "jobs_urls": urls, "jobs": []}
+        if jobs is None:
+            x["error"] = "jobs read failed"
+        for j in jobs or []:
+            if not rx.search(j.get("name") or ""):
+                continue
+            m = re.search(r"\(([^()]*)\)\s*$", j.get("name") or "")
+            steps = [{"number": s.get("number"), "name": s.get("name"), "conclusion": s.get("conclusion"),
+                      "started_at": s.get("started_at"), "completed_at": s.get("completed_at"), "dur_s": dur(s)}
+                     for s in j.get("steps") or []]
+            ssum = sum(s["dur_s"] for s in steps if s["dur_s"] is not None)
+            jd = dur(j)
+            x["jobs"].append({"name": j.get("name"), "matrix": m.group(1) if m else None, "html_url": j.get("html_url"),
+                              "conclusion": j.get("conclusion"), "started_at": j.get("started_at"),
+                              "completed_at": j.get("completed_at"), "job_s": jd, "steps": steps,
+                              "steps_all_timestamps": bool(steps) and all(s["dur_s"] is not None for s in steps),
+                              "steps_sum_s": ssum,
+                              "steps_within_5pct": bool(jd) and abs(ssum - jd) <= 0.05 * jd})
+        out["runs"].append(x)
+    js = [j["job_s"] for x in out["runs"] for j in x["jobs"] if j["job_s"] is not None]
+    out["job_median_s"] = statistics.median(js) if js else None
+    out["n_jobs"] = len(js)
+    return out
+
+
+CAPS = {"R": 10, "A0": 3000, "A": 300, "B": 50, "H": 300, "E": 50, "W": 5, "S": 10}  # wave 2 item 8: A0 300 -> 3,000
 
 
 def check_batch(mode, n):
@@ -536,7 +568,7 @@ def main():
         try:
             res = {"R": lambda: mode_r(c, e), "A0": lambda: mode_a0(c, e), "A": lambda: mode_a(c, e, route),
                    "B": lambda: mode_b(c, e, route), "H": lambda: mode_h(e),
-                   "E": lambda: mode_e(c, e), "W": lambda: mode_w(c, e)}[mode]()
+                   "E": lambda: mode_e(c, e), "W": lambda: mode_w(c, e), "S": lambda: mode_s(c, e)}[mode]()
         except Exception as ex:  # one entry's crash is recorded, the batch goes on
             res = {"repo": e["repo"], "error": repr(ex)[:500]}
         res["mode"] = mode

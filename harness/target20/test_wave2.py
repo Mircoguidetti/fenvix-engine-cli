@@ -883,5 +883,35 @@ class ZeroPrice(unittest.TestCase):
             self.assertTrue(c["pass"])
 
 
+class StepTimes(unittest.TestCase):
+    """Coordinator order 20261204-target20-steps (A3): reader mode S keeps each job's steps[] with both timestamps."""
+
+    def test_W211_mode_s_keeps_steps(self):
+        def ts(x):
+            return f"2026-12-01T00:{x // 60:02d}:{x % 60:02d}Z"
+
+        def step(n, name, a, b):
+            return {"number": n, "name": name, "status": "completed", "conclusion": "success",
+                    "started_at": ts(a), "completed_at": ts(b)}
+        jobs = [{"name": "API tests (1/4)", "html_url": "j1", "started_at": ts(0), "completed_at": ts(400),
+                 "conclusion": "success", "steps": [step(1, "Set up job", 0, 10), step(2, "Run tests", 10, 398)]},
+                {"name": "lint", "html_url": "j2", "started_at": ts(0), "completed_at": ts(60), "steps": []}]
+
+        class C:
+            def pages(self, path, params=None, **k):
+                assert path == "repos/o/r/actions/runs/7/jobs", path
+                yield 1, jobs, 200, "uj"
+        out = R.mode_s(C(), {"repo": "o/r", "run_ids": [7], "job_regex": r"^API tests \(1/4\)$"})
+        run = out["runs"][0]
+        self.assertEqual(run["run_url"], "https://github.com/o/r/actions/runs/7")
+        j = run["jobs"][0]
+        self.assertEqual((j["name"], j["matrix"], j["job_s"]), ("API tests (1/4)", "1/4", 400.0))
+        self.assertEqual([(s["name"], s["dur_s"]) for s in j["steps"]], [("Set up job", 10.0), ("Run tests", 388.0)])
+        self.assertEqual(j["steps_sum_s"], 398.0)
+        self.assertTrue(j["steps_within_5pct"])
+        self.assertEqual(out["job_median_s"], 400.0)
+        self.assertEqual(R.CAPS["S"], 10)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
