@@ -83,4 +83,8 @@ out.append('tracepoint:sched:sched_process_fork /%s/ { printf("F %%llu %%u %%d %
 out.append('tracepoint:sched:sched_process_exec /%s/ { @et[tid] = nsecs; @ef[tid] = 1; }' % NS)
 out += pieces('tracepoint:sched:sched_process_exec', 'args.filename', 'E', 'ef', '@et[tid]', 'kptr')   # the name is in kernel memory
 out.append('tracepoint:sched:sched_process_exec /@et[tid]/ { printf("E %%llu %%u %%d %%s\\n", @et[tid], %s, pid, str(args.filename)); delete(@et[tid]); delete(@ef[tid]); }' % F)
+# Engine findings E2 (patch 6): the sensor's last line is "Z end", printed by END after every map is cleared (bpftrace
+# prints the maps left at exit, after END); tracefile.read requires it as the last line, else the record is not whole.
+maps = sorted(set(re.findall(r'@([a-z0-9_]+)\[', '\n'.join(out))))
+out.append('END { %s printf("Z end\\n"); }' % ' '.join('clear(@%s);' % m for m in maps))
 print('\n'.join(out))

@@ -22,6 +22,9 @@
 #   whole is in `cut` (the analyzers fail it closed: "truncated path", "exec truncated name"). A field without pieces
 #   keeps the old limit: 199 bytes or more is cut. There is no global MAXLEN.
 #
+# Engine findings E2 (patch 6): the sensor's END prints "Z end" as its last line; a trace whose last non-blank line is
+# not exactly "Z end" (bpftrace died, was killed, or printed after END) is not whole. The END line is not a record.
+#
 # read() returns (records, bad, cut): records [(t, head, parts)] in file order ([(t, head, parts, raw)] with raw=True), with every field whole-joined and
 # decoded (parts: the string after the first 0x1f); bad: the reasons the record is not whole (any: WJ); cut: the keys
 # (t, tid, field) of the fields that are not whole.
@@ -86,10 +89,20 @@ def _lines(path):
         yield rest
 
 
-def _records(lines, nss, bad):
-    """Whole records (bytes) in file order, continuation lines joined; None for a line that is not whole (reason in bad)."""
+END = b'Z end'   # engine findings E2: the sensor's END prints it as the trace's last line
+
+
+def _records(lines, nss, bad, z=None):
+    """Whole records (bytes) in file order, continuation lines joined; None for a line that is not whole (reason in bad).
+    z: a dict told whether the trace ends with END ('end': the last line was END; any line after END clears it)."""
     prev = None
+    if z is not None: z['end'] = False
     for s in lines:
+        if z is not None:
+            if s == END:
+                if prev is not None: yield prev
+                prev = None; z['end'] = True; continue
+            z['end'] = False
         if s.startswith(b'Lost'):
             if prev is not None: yield prev
             bad.append('sensor lost events: ' + s[:120].decode('utf-8', 'replace')); prev = None; yield None; continue
@@ -117,7 +130,8 @@ def read(path, namespaces, raw=False):
     bad, kbad = [], []
     # pass 1: the pieces, by key
     pieces = {}
-    for s in _records(_lines(path), nss, bad):
+    z = {}
+    for s in _records(_lines(path), nss, bad, z):
         if s is None or s[:1] != b'K': continue
         head, _, piece = s.partition(b'\x1f')
         f = head.split(b' ')
@@ -129,7 +143,7 @@ def read(path, namespaces, raw=False):
         pieces[key][i] = piece
     # pass 2: the records
     out, cut, used, rbad, intern = [], set(), set(), [], sys.intern
-    for s in _records(_lines(path), nss, []):
+    for s in _records(_lines(path), nss, [], {}):   # {}: the END line is not a record here either
         if s is None or s[:1] == b'K': continue
         fd = _field(s) if pieces or s[:1] in (b'P', b'Q', b'E') else None
         if fd:
@@ -154,6 +168,7 @@ def read(path, namespaces, raw=False):
         head = [x if i == 1 else intern(x) for i, x in enumerate(head)]
         out.append((t, head, parts[1:], r) if raw else (t, head, parts[1:]))
     for key in set(pieces) - used: rbad.append('pieces of %s without their record' % (key,))
+    if not z.get('end'): rbad.append('the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)')
     return out, bad + kbad + rbad, cut
 
 

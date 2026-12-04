@@ -33,6 +33,8 @@ SENSOR_L=200   # the sensor's string limit L (bpftrace 0.20.2 refuses more); the
 echo $SENSOR_L > /lanes/strlen.txt
 SENSOR_RB=4096   # the sensor's perf buffer, pages per CPU: the largest of 4096, 2048, 1024 that loaded (lanes-auth spec Amendment 4, probed 2026-12-04)
 echo $SENSOR_RB > /lanes/rbpages.txt
+SENSOR_BUF=${SENSOR_BUF:-line}   # engine findings E2: bpftrace -B line|full|none (the probe picks the one with the fewest Lost lines)
+echo $SENSOR_BUF > /lanes/buffer.txt
 SENSOR_PIECES=6   # engine findings E1: a string field in up to 6 pieces of 199 bytes; whole up to 1193 bytes (the order says 5; 5 x 199 = 995 leaves a 995- or 1000-byte path cut, against its fixtures). The sensor is built with it (gen_sensor2.py 6)
 echo $SENSOR_PIECES > /lanes/pieces.txt
 ulimit -l unlimited 2>/dev/null || true; ulimit -l > /lanes/ulimit-l.txt   # the locked-memory limit the sensor runs with
@@ -49,16 +51,16 @@ phase index
 # --- lanes
 sensor_start(){ # OUT ERR NS... : the sensor on up to three mount namespaces
   local o=$1 e=$2; shift 2; [ $# -gt 3 ] && { echo "more than 3 lanes: the probe sensor takes 3 namespaces" >&2; exit 1; }
-  SENSOR_OUT=$o; BPFTRACE_MAX_STRLEN=$SENSOR_L BPFTRACE_PERF_RB_PAGES=$SENSOR_RB BPFTRACE_MAX_PROBES=1024 bpftrace -B line -q $H/sensor2.bt ${1:-0} ${2:-0} ${3:-0} > $o 2>$e &
-  BP=$!; while ! grep -q . $o 2>/dev/null; do sleep 0.2; kill -0 $BP 2>/dev/null || { echo "sensor died before its first record: $(head -c 300 $e)" >&2; exit 3; }   # Amendment 4
+  SENSOR_OUT=$o; BPFTRACE_MAX_STRLEN=$SENSOR_L BPFTRACE_PERF_RB_PAGES=$SENSOR_RB BPFTRACE_MAX_PROBES=1024 bpftrace -B $SENSOR_BUF -q $H/sensor2.bt ${1:-0} ${2:-0} ${3:-0} > $o 2>$e &
+  BP=$!; SENSOR_T0=$(date +%s%N); while ! grep -q . $o 2>/dev/null; do sleep 0.2; kill -0 $BP 2>/dev/null || { echo "sensor died before its first record: $(head -c 300 $e)" >&2; exit 3; }   # Amendment 4
     for u in $UPIDS; do nsenter -t $(pgrep -P $u | head -1) -m true 2>/dev/null; done; done; }
 # sensor_stop: SIGINT, then up to SENSOR_STOP_S (300) seconds for bpftrace to drain and detach (the piece sensor has
 # about 600 probes); past that kill -9 and mark sensor-killed (Amendment 4: a kill -9 may cut the record). Engine
 # findings E2 (patch 7): the status of `wait $BP` and the seconds from SIGINT to exit go to /lanes/sensor-stop.txt.
 SENSOR_STOP_S=${SENSOR_STOP_S:-300}
-sensor_stop(){ sleep 1; local t0=$(date +%s%N) st k=""; kill -INT $BP; for i in $(seq 1 $((SENSOR_STOP_S * 5))); do kill -0 $BP 2>/dev/null || break; sleep 0.2; done
+sensor_stop(){ sleep 1; local t0=$(date +%s%N) st k="" w=$(awk '/^syscw/{print $2}' /proc/$BP/io 2>/dev/null); kill -INT $BP; for i in $(seq 1 $((SENSOR_STOP_S * 5))); do kill -0 $BP 2>/dev/null || break; w=$(awk '/^syscw/{print $2}' /proc/$BP/io 2>/dev/null || echo $w); sleep 0.2; done
   if kill -0 $BP 2>/dev/null; then kill -9 $BP 2>/dev/null; k=" kill-9"; echo "$(basename ${SENSOR_OUT:-trace})" >> /lanes/sensor-killed; fi
-  wait $BP; st=$?; echo "$(basename ${SENSOR_OUT:-trace}) wait-status $st int-to-exit-ms $((($(date +%s%N) - t0) / 1000000))$k" >> /lanes/sensor-stop.txt; }
+  wait $BP; st=$?; echo "$(basename ${SENSOR_OUT:-trace}) wait-status $st int-to-exit-ms $((($(date +%s%N) - t0) / 1000000))$k buffer $SENSOR_BUF records $(grep -ac . ${SENSOR_OUT:-/dev/null}) write-syscalls ${w:-?} (last seen) sensor-s $((($(date +%s%N) - SENSOR_T0) / 1000000000)) lost-lines $(grep -ac '^Lost' ${SENSOR_OUT:-/dev/null})" >> /lanes/sensor-stop.txt; }
 LANESET=$(seq 1 $L | tr '\n' ' ')
 declare -A LP; for n in $LANESET; do unshare -m -p -f -n --propagation private bash $H/run_lane.sh $n lane > /lanes/l$n.log 2>&1 & LP[$n]=$!; done
 for n in $LANESET; do while [ ! -s /lanes/$n/ns ]; do sleep 0.1; done; done
@@ -72,7 +74,7 @@ for n in $LANESET; do wait ${LP[$n]}; done
 sensor_stop
 phase lanes
 # --- analysis and decision
-mkdir -p $O/rec; cp -a /lanes/sensor-stop.txt /lanes/strlen.txt /lanes/pieces.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/plan.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
+mkdir -p $O/rec; cp -a /lanes/buffer.txt /lanes/sensor-stop.txt /lanes/strlen.txt /lanes/pieces.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/plan.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
 for n in $LANESET; do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/; done
 python3 $H/analyze7.py /lanes > $O/analyze7.txt 2>&1
 python3 $H/decide.py /lanes $O > $O/decision.txt 2>&1
