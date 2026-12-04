@@ -2,6 +2,12 @@
 import collections, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 rows = json.load(open(os.path.join(HERE, "step1.json")))
+S2 = json.load(open(os.path.join(HERE, "step2.json")))
+def left(r):
+    """What is left of the test after step 2: green under the order's rule, or the class it is left in."""
+    if S2["order"][r["id"]] == "passed": return "green (order H1+H3)"
+    if S2["candidate"][r["id"]] == "passed": return "left red: clock read on a connection the file opened, nothing pending (candidate turns it green)"
+    return "left red: JWT signed on the virtual clock, checked by a real PostgREST (neither rule)"
 groups = {g: f"G{i+1}" for i, (g, _) in enumerate(collections.Counter(r["first_line"] for r in rows).most_common())}
 SW = ["seeds", "time", "timers", "fs", "net"]
 def cause(r):
@@ -51,15 +57,15 @@ L.append("\n## One row per test (108)\n")
 L.append("Columns: on/seeds/time/timers/fs/net = the test's outcome in its file's step 1.3 probe with every control on / that one control off "
          "(P = passed, F = failed); combo = every switch that turned a test of the file green, off together; again = all-on reruns 2 and 3 "
          "(evolution files only); order = whole suite in serial order.\n")
-L.append("| # | File | Test | Group | on | seeds | time | timers | fs | net | combo | again | order | Cause | Verdict |")
-L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+L.append("| # | File | Test | Group | on | seeds | time | timers | fs | net | combo | again | order | Cause | Verdict | Step 2: order H1+H3 | Step 2: candidate |")
+L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 ab = lambda v: {"passed": "P", "failed": "F"}.get(v, v)
 for i, r in enumerate(sorted(rows, key=lambda r: (groups[r["first_line"]], r["id"])), 1):
     name = r["id"].split("::", 1)[1]
     combo = "; ".join(f"{k}: {ab(v)}" for k, v in r["combo"].items()) or "–"
     again = " ".join(ab(v) for v in r["again"].values()) or "–"
     L.append(f"| {i} | `{r['file']}` | {esc(name)} | {groups[r['first_line']]} | " + " | ".join(ab(r["probe"][c]) for c in ["on"] + SW)
-             + f" | {combo} | {again} | {ab(r['order_whole'])} | `{cause(r)}` | ours |")
+             + f" | {combo} | {again} | {ab(r['order_whole'])} | `{cause(r)}` | ours | {ab(S2['order'][r['id']])} | {ab(S2['candidate'][r['id']])} |")
 L.append("\n## Commands\n")
 L.append("Every probe is `python3 harness/exam/reds_probe.py --suite backenly --exam /root/exam/q2/backenly-engine --out <dir> --engine "
          "--det=<det args> [--runner-extra=<args>] <files>`: serial run 3's kept checkout, fresh Postgres/PostgREST containers, the `db` prepare "
@@ -80,8 +86,46 @@ L.append("```\n# step 1.3, one control off (time) for one file\nfenvix-run node 
 L.append("Scripts and data, in `harness/exam/backenly-reds/`: `rows.py` (the 108 rows and first failure lines from engine-1..3), `batch1.sh` "
          "(step 1.3: 30 files × on/seeds/time/timers/fs/net, 180 probes), `batch2.sh` (combos, the race test, all-on repeats, whole suite in "
          "serial order), `analyze1.py`, `analyze2.py` → `step1.json`, `write_md.py` → this file.\n")
-L.append("## Next (step 2)\n")
-L.append("Every cause includes `time`, so the step 2 fix is H1 (the real clock while a test exchanges bytes with a socket that existed when its file "
-         "started), with H3 for the tests that also go green with `timers` off. One Jest fixture first, red before the fix.")
+L.append("## Step 2: fixes and what they leave (MEASURED)\n")
+n_o = sum(1 for v in S2["order"].values() if v == "passed"); n_c = sum(1 for v in S2["candidate"].values() if v == "passed")
+L.append("Each of the 30 files alone under the engine, every control on, fresh database (`reds_probe.py --fenvix-home`), one run per file "
+         "(the 3 evolution files are unstable all on, step 1: their counts are one run). Columns `Step 2: …` in the table above.\n")
+L.append("| Engine | Rule | Green of the 108 | New reds outside the 108 |\n|---|---|---|---|")
+L.append(f"| de3d8437 (default) | the order's H1 (real clock only while an exchange is pending on a connection open at file start) + H3 (a Prisma query in flight, or a request pending on such a connection, is pending I/O) | **{n_o}** | {len(S2['new_reds']['order'])} |")
+L.append(f"| 9a13b12 (`--det-service-clock=open` in de3d8437) | CANDIDATE: real clock whenever a service connection is open | **{n_c}** | {len(S2['new_reds']['candidate'])} |")
+L.append("\nSerial reds turned green by the candidate: **not measurable on backenly**: every one of its 4214 tests passes in all 3 serial "
+         "runs (0 serial reds). The fixtures carry that check instead: a test red serially stays red under the engine with either rule.\n")
+cl = collections.Counter(left(r) for r in rows)
+L.append("What is left, per test (the last columns), by class:\n")
+for k, v in cl.most_common(): L.append(f"- {k}: {v}")
+L.append("")
+L.append("### Fixes (engine code, `node/src/`)\n")
+L.append("- **H3, Prisma** (`sched.js` NATIVE_SERVICE, `hookDlopen`; `controls.js` installRealm): Prisma's library engine is loaded with the Jest "
+         "realm's own `process.dlopen` (a copy made before the controls were installed), and keeps its Postgres connection in native code. Each "
+         "promise-returning method of its `QueryEngine` now counts as pending I/O until it settles, so virtual timers (and a runner deadline) "
+         "no longer jump past a query in flight.")
+L.append("- **H3, sockets** (`sched.js` pending): a TCP connection that existed when the file started counts while bytes written on it have no "
+         "answer yet. A Jest environment's own connections (opened in its setup, `jest/environment.js` getVmContext) count as existing at file start.")
+L.append("- **H1, as the order writes it** (`clock.js` realWallMs, `sched.js` exchangePending): `Date`/`Date.now` read while such an exchange is "
+         "pending (or a request is in flight on a native client open at file start) return the real clock; the read is recorded and the test is "
+         "not reusable.")
+L.append("- **Candidate, off by default** (`--det-service-clock=open`, `sched.js` serviceOpen): real clock whenever a service connection is open. "
+         "Not the fix: input of the clock `/plan-eng-review`.\n")
+L.append("### Fixtures (`node/test/`, real Postgres in Docker)\n")
+L.append("- `service-clock.test.js` (pg, Prisma, a Jest environment holding a connection): red on the release-1 engine (the pending read and "
+         "the Prisma race fail), green at de3d8437. It also shows: the file with no service reads the virtual day and is reused with proof; "
+         "the tests red serially stay red; the two `candidate` tests (a clock read before or after a query on a connection the file opened) stay "
+         "red under the order's rule and are green only under the candidate. Class of the 73 tests the candidate alone turns green.")
+L.append("- `service-clock-jwt.test.js` (Postgres + PostgREST): a JWT signed with `exp` from the wall clock while no connection is open, "
+         "checked by PostgREST's real clock: green serially, red under the engine with either rule. Class of the 6 `pgrst-host.spec.ts` "
+         "tests. No fix invented (order: a cause outside the rules goes to `/plan-eng-review` with its fixture).\n")
+L.append("### Other suites to check at their next exam run\n")
+L.append("- H3 Prisma and H1 (Prisma): **rekey** (Postgres + Valkey, Prisma; its engine exam is still to resume).")
+L.append("- H1/H3 sockets (Postgres from the test process): **capir** (postgres:18), **plur** (pgvector pg16), rekey.")
+L.append("- JWT class (left for the review): the same Postgres suites, where a token signed in the test is checked by a separate service.")
+L.append("- Not concerned (no service declared): codex-multi-auth, drydock, ironcurtain, lerna-lite.\n")
+L.append("### Not done yet\n")
+L.append("- backenly's 3-run engine exam: not re-run, since 79 reds are left until the clock review decides the rule.")
+L.append("- Scripts: `batch3.sh` (candidate), `batch4.sh` (order), `analyze3.py` → `step2.json`.")
 open(os.path.join(HERE, "..", "BACKENLY-REDS.md"), "w").write("\n".join(L) + "\n")
 print(dict(cc))
