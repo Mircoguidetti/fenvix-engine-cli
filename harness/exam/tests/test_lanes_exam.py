@@ -139,7 +139,8 @@ def test_lane_sources_are_read_per_file_and_reruns_need_one_file(tmp_path):
     fr = c["corners"]["false_reds"]
     assert not fr["ok"] and fr["entries"][0]["id"] == f"{b}::y" and fr["entries"][0]["engine"] == ["failed", "passed", "passed"]
     sp = c["corners"]["speed"]
-    assert sp["serial_median_ms"] == 1100 and sp["engine_median_ms"] == 400 and sp["next"] == ["lanes"] * 3
+    # Amendment 1: wall_ms alone is not our wall (no steps.txt, no phases.txt here): UNKNOWN, no ratio
+    assert sp["status"].startswith("UNKNOWN") and sp["engine_over_serial"] is None and sp["next"] == ["lanes"] * 3
     assert sp["github"]["value_s"] is None
 
 
@@ -152,3 +153,79 @@ def test_cli_writes_corners_files(tmp_path):
     j = json.load(open(os.path.join(app, "CORNERS.json")))
     assert j["corners"]["false_greens"]["ok"] and j["corners"]["false_reds"]["ok"]
     assert open(os.path.join(app, "CORNERS.md")).readline().startswith("# Corners")
+
+
+# --- Amendment 1 (new-brain 53d842a): one machine, the whole job's wall, partial jobs -------------------------------
+
+M1 = {"cpus": 4, "cpu_model": "Xeon", "memory": "16087 MiB", "kernel": "6.18.44-fc-v1252", "boot_id": "aaaa-1"}
+
+
+def _job(app, machines=None, files=None, left_out=None, serial_parts=(100, 20, 1000), engine_parts=(100, 20, 400)):
+    """3 serial and 3 engine runs with the amendment's files: machine.json (flat job.machine()), steps.txt,
+    wall_ms / phases.txt, files.txt; serial parts = (steps, prep, test ms), engine parts = (steps, prep, total-prep)."""
+    f = "/w/apps/api/test/a.test.ts"
+    _serial(app, {f: [([], "x", "passed")]}, walls=[serial_parts[2]] * 3)
+    for i in (1, 2, 3):
+        _engine_wj(app, i, {f: [([], "x", "passed")]}, [f])
+    for k, arm in enumerate(["serial"] * 3 + ["engine"] * 3):
+        i = k % 3 + 1
+        d = os.path.join(app, f"{arm}-{i}")
+        st, prep, test = serial_parts if arm == "serial" else engine_parts
+        lines = [f"step Set up job {st // 2}", f"step Install {st - st // 2}"]
+        if arm == "serial":
+            lines.append(f"step prep {prep}")
+        else:
+            open(os.path.join(d, "phases.txt"), "w").write(f"prep {prep}\nlanes {test}\ntotal {prep + test}\n")
+            open(os.path.join(d, "wall_ms"), "w").write(f"{prep + test + 7}\n")  # proto_m.sh's own wall: not used
+        open(os.path.join(d, "steps.txt"), "w").write("\n".join(lines) + "\n")
+        m = (machines or [M1] * 6)[k]
+        if m is not None:
+            open(os.path.join(d, "machine.json"), "w").write(json.dumps(m))
+        open(os.path.join(d, "files.txt"), "w").write(f"{(files or (5, 5))[0]} {(files or (5, 5))[1]}\n")
+    if left_out:
+        open(os.path.join(app, "left_out.txt"), "w").write(left_out)
+    return _corners(app)["corners"]["speed"]
+
+
+def test_amend_comparable_on_one_machine(tmp_path):
+    sp = _job(str(tmp_path))
+    assert sp["status"] == "comparable" and abs(sp["engine_over_serial"] - 520 / 1120) < 1e-9
+    assert sp["cpu_ram"] == ["4 CPU Xeon, 16087 MiB"]
+
+
+def test_amend_another_boot_is_not_comparable_machines(tmp_path):
+    sp = _job(str(tmp_path), machines=[M1] * 5 + [{**M1, "boot_id": "bbbb-2"}])
+    assert sp["status"] == "NOT COMPARABLE: machines" and sp["engine_over_serial"] is None
+
+
+def test_amend_missing_machine_json_is_unknown(tmp_path):
+    sp = _job(str(tmp_path), machines=[M1] * 5 + [None])
+    assert sp["status"].startswith("UNKNOWN") and sp["engine_over_serial"] is None
+
+
+def test_amend_record_shaped_machine_json_is_unknown(tmp_path):
+    # the reviewer's B1: a {"machine": ...} file wrapped again would read as one machine; it counts as not recorded
+    sp = _job(str(tmp_path), machines=[{"machine": M1}] * 3 + [{"machine": {**M1, "boot_id": "bbbb-2"}}] * 3)
+    assert sp["status"].startswith("UNKNOWN") and sp["engine_over_serial"] is None
+
+
+def test_amend_wall_is_steps_plus_prep_plus_test_for_both_arms(tmp_path):
+    sp = _job(str(tmp_path), serial_parts=(300, 40, 1000), engine_parts=(300, 60, 500))
+    s = [r for r in sp["runs"] if r["arm"] == "serial"][0]
+    e = [r for r in sp["runs"] if r["arm"] == "engine"][0]
+    assert (s["steps_ms"], s["prep_ms"], s["test_ms"], s["wall_ms"]) == (300, 40, 1000, 1340)
+    assert (e["steps_ms"], e["prep_ms"], e["test_ms"], e["wall_ms"]) == (300, 60, 500, 860)
+    assert s["steps"] == {"Set up job": 150, "Install": 150}
+    assert sp["serial_median_ms"] == 1340 and sp["engine_median_ms"] == 860
+
+
+def test_amend_fewer_files_than_github_is_not_comparable(tmp_path):
+    sp = _job(str(tmp_path), files=(3, 41))
+    assert sp["status"] == "not comparable: 3 of 41 test files" and sp["engine_over_serial"] is None
+
+
+def test_amend_left_out_step_that_runs_tests_is_not_comparable(tmp_path):
+    sp = _job(str(tmp_path), left_out="Upload coverage no artifact upload\nE2E tests yes needs a browser\n")
+    assert sp["status"] == "not comparable: a left-out step runs tests" and sp["engine_over_serial"] is None
+    assert sp["left_out"] == [{"step": "Upload coverage", "runs_tests": False, "reason": "artifact upload"},
+                              {"step": "E2E tests", "runs_tests": True, "reason": "needs a browser"}]
