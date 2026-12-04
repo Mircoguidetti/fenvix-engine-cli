@@ -20,6 +20,15 @@ if [ ! -f $O/img/.done ] || [ "$(cat $O/img/.done)" != "$IMG" ]; then
   echo "$IMG" > $O/img/.done; echo "pgcopy img $(ms $t)"
 fi
 echo "$PUID:$PGID" > $O/owner
+# the service's own pg_hba.conf and the job's address as the service sees it (its network's gateway): lane_hba.py
+cp $O/base/pg_hba.conf $O/pg_hba.orig
+# E3 (main-eng-review-triangle-coverage-20261204): the gateway is measured, not assumed: the address the service sees
+# for a client at the job's own position (the host, the job's published port HOSTPGPORT) must equal the gateway docker
+# names; else no gateway is recorded, lane_hba.py exits 1, no lane database starts and the job runs WJ.
+GW=$(docker inspect $C --format '{{range .NetworkSettings.Networks}}{{.Gateway}} {{end}}' | awk '{print $1}')
+SEEN=$(PGPASSWORD=$DBPASS psql -h localhost -p ${HOSTPGPORT:-5432} -U $DBUSER -d $DBMAINT -qAtX -c "select host(inet_client_addr())" 2>&1)
+echo "gateway (docker inspect) '$GW', job address as the service sees it '$SEEN'" > $O/gateway.check
+if [ -n "$GW" ] && [ "$GW" = "$SEEN" ]; then echo $GW > $O/gateway; else : > $O/gateway; echo "pgcopy gateway mismatch: $(cat $O/gateway.check)"; fi
 # the image's own PGDATA, major version and privilege-dropping tool (alpine: su-exec; debian: gosu), for the lane server
 docker image inspect $IMG --format '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^PGDATA=//p' > $O/pgdata
 docker image inspect $IMG --format '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^PG_MAJOR=//p' > $O/major

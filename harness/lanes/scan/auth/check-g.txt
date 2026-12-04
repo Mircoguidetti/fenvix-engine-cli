@@ -1,0 +1,20 @@
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a4/fx/ascii0
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a4/fx/short0
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/eeeeeeeeeeeeeeeeeeee/eeeeeeeeeeeeeeeeeeee/node_modules_pkg_x_y_z_qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq.js (looked up as /w/eeeeeeeeeee
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a4/fx/utf80
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a4/fx/utf81
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a4/fx/lost
+JOB -> WJ: sensor lost events: Lost 1 events
+a lane 1 lookups 1 writes 0 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> PROVEN

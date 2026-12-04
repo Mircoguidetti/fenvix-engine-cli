@@ -29,6 +29,11 @@ bash $H/pgcopy.sh rk-pg postgres:16-alpine $PGSRC > $O/pgcopy.txt 2>&1; phase pg
 mkdir -p /lanes /srv/lanes-img; rm -f /srv/lanes-img/store.ext4
 truncate -s 40G /srv/lanes-img/store.ext4 && mkfs.ext4 -q -F /srv/lanes-img/store.ext4 && mount -o loop /srv/lanes-img/store.ext4 /lanes
 phase store
+SENSOR_L=200   # the sensor's string limit L (bpftrace 0.20.2 refuses more); the analyzers read it (Amendment 4)
+echo $SENSOR_L > /lanes/strlen.txt
+SENSOR_RB=4096   # the sensor's perf buffer, pages per CPU: the largest of 4096, 2048, 1024 that loaded (lanes-auth spec Amendment 4, probed 2026-12-04)
+echo $SENSOR_RB > /lanes/rbpages.txt
+ulimit -l unlimited 2>/dev/null || true; ulimit -l > /lanes/ulimit-l.txt   # the locked-memory limit the sensor runs with
 # --- index and listeners (job start)
 i=0; mkdir -p /lanes/idx
 for M in $(findmnt -rn -o TARGET,FSTYPE | awk '$2 ~ /^(ext[234]|xfs|btrfs|tmpfs|squashfs|vfat|overlay)$/ {print $1}') /dev/shm; do
@@ -42,9 +47,10 @@ phase index
 # --- lanes
 sensor_start(){ # OUT ERR NS... : the sensor on up to three mount namespaces
   local o=$1 e=$2; shift 2; [ $# -gt 3 ] && { echo "more than 3 lanes: the probe sensor takes 3 namespaces" >&2; exit 1; }
-  BPFTRACE_MAX_STRLEN=200 bpftrace -B line -q $H/sensor2.bt ${1:-0} ${2:-0} ${3:-0} > $o 2>$e &
-  BP=$!; while ! grep -q . $o 2>/dev/null; do sleep 0.2; for u in $UPIDS; do nsenter -t $(pgrep -P $u | head -1) -m true 2>/dev/null; done; done; }
-sensor_stop(){ sleep 1; kill -INT $BP; for i in $(seq 1 40); do kill -0 $BP 2>/dev/null || break; sleep 0.5; done; kill -9 $BP 2>/dev/null; }
+  SENSOR_OUT=$o; BPFTRACE_MAX_STRLEN=$SENSOR_L BPFTRACE_PERF_RB_PAGES=$SENSOR_RB bpftrace -B line -q $H/sensor2.bt ${1:-0} ${2:-0} ${3:-0} > $o 2>$e &
+  BP=$!; while ! grep -q . $o 2>/dev/null; do sleep 0.2; kill -0 $BP 2>/dev/null || { echo "sensor died before its first record: $(head -c 300 $e)" >&2; exit 3; }   # Amendment 4
+    for u in $UPIDS; do nsenter -t $(pgrep -P $u | head -1) -m true 2>/dev/null; done; done; }
+sensor_stop(){ sleep 1; kill -INT $BP; for i in $(seq 1 40); do kill -0 $BP 2>/dev/null || break; sleep 0.5; done; if kill -0 $BP 2>/dev/null; then kill -9 $BP 2>/dev/null; echo "$(basename ${SENSOR_OUT:-trace})" >> /lanes/sensor-killed; fi; }   # Amendment 4: a kill -9 may cut the record
 LANESET=$(seq 1 $L | tr '\n' ' ')
 declare -A LP; for n in $LANESET; do unshare -m -p -f -n --propagation private bash $H/run_lane.sh $n lane > /lanes/l$n.log 2>&1 & LP[$n]=$!; done
 for n in $LANESET; do while [ ! -s /lanes/$n/ns ]; do sleep 0.1; done; done
@@ -58,7 +64,7 @@ for n in $LANESET; do wait ${LP[$n]}; done
 sensor_stop
 phase lanes
 # --- analysis and decision
-mkdir -p $O/rec; cp -a /lanes/plan.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
+mkdir -p $O/rec; cp -a /lanes/strlen.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/plan.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
 for n in $LANESET; do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/; done
 python3 $H/analyze7.py /lanes > $O/analyze7.txt 2>&1
 python3 $H/decide.py /lanes $O > $O/decision.txt 2>&1

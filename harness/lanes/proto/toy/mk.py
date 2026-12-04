@@ -42,7 +42,59 @@ FIX = {
  'fx6': [["insert into x values (1, 'slice 1')"], ["select 1"], ["select 1"], ["select 1"], ["select v from x"], ["select 1"]],
  'fx7': [["insert into t(v) values ('a'), ('b')"], ["insert into t(v) values ('c')"], ["select count(*) from t"], ["select 1"]],
 }
+# fx8 (pg_hba, coordinator 2026-12-04): a connection with a wrong password must be refused, as the job's service refuses
+# it to the job's client (serial: through Docker's NAT, scram-sha-256). Red in a lane whose database trusts the proxy.
+FIX['fx8'] = None
+# fx9 (all-trust, E3): with a service whose every host line is trust, a connection with no password stays accepted.
+FIX['fx9'] = 'fx9'
+# fx10 (E3, the job's address not decided): a plain suite; the fixture is the service shape (TOYNET=host), the job WJ.
+FIX['fx10'] = [["select 1"], ["select 1"]]
+# fx11 (E3): a test file that names pg_hba in its source; the job WJ.
+FIX['fx11'] = [["select 1"], ["select count(*) from pg_hba_file_rules"]]
+# fx12 (Amendment 4, check i): calibration under the real sensor: f0 opens an ASCII path of L + 100 = 300 bytes, f1 a
+# path of 300 bytes of 2-byte UTF-8 characters; both must end UNPROVEN on a truncated path.
+FIX['fx12'] = 'fx12'
 for fx, files in FIX.items():
+    if files == 'fx12':
+        os.makedirs(D + '/fx12', exist_ok=True)
+        for i, path in enumerate(('/tmp/' + 'a' * 295, '/tmp/x' + '\u00e9' * 147)):
+            assert len(path.encode('utf-8')) == 300
+            open(D + '/fx12/f%d.test.mjs' % i, 'w', encoding='utf-8').write('''import { it } from 'vitest';
+import fs from 'node:fs';
+it('f%d opens a 300-byte path', async () => {
+    try { fs.closeSync(fs.openSync(%s, 'r')); } catch {}
+    await globalThis.db.query('select 1');
+});
+''' % (i, json.dumps(path)))
+        continue
+    if files == 'fx9':
+        os.makedirs(D + '/fx9', exist_ok=True)
+        open(D + '/fx9/f0.test.mjs', 'w').write('''import { it, expect } from 'vitest';
+import pg from 'pg';
+it('a connection with no password is accepted', async () => {
+    const u = new URL(process.env.TEST_DATABASE_URL); u.password = '';
+    const c = new pg.Client({ connectionString: u.toString() });
+    await c.connect(); expect((await c.query('select 1 as one')).rows[0].one).toBe(1); await c.end();
+});
+''')
+        open(D + '/fx9/f1.test.mjs', 'w').write('''import { it } from 'vitest';
+it('f1', async () => { await globalThis.db.query('select 1'); });
+''')
+        continue
+    if files is None:
+        os.makedirs(D + '/fx8', exist_ok=True)
+        open(D + '/fx8/f0.test.mjs', 'w').write('''import { it, expect } from 'vitest';
+import pg from 'pg';
+it('a wrong password is refused', async () => {
+    const u = new URL(process.env.TEST_DATABASE_URL); u.password = 'wrong-password';
+    const c = new pg.Client({ connectionString: u.toString() });
+    await expect(c.connect()).rejects.toThrow(/password authentication failed/);
+});
+''')
+        open(D + '/fx8/f1.test.mjs', 'w').write('''import { it } from 'vitest';
+it('f1', async () => { await globalThis.db.query('select 1'); });
+''')
+        continue
     os.makedirs(D + '/' + fx, exist_ok=True)
     for i, sqls in enumerate(files):
         dns = "await (await import('node:dns')).promises.lookup('example.com').catch(() => null);\n    " if fx == 'fx5' and i == 5 else ''

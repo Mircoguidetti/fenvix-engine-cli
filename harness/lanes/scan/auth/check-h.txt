@@ -1,0 +1,59 @@
+$ grep -c '^Lost' on every trace*.out(.gz) and trace*.err in this container's records (rekey: /srv/scan/rekey-*/scan/rec, /srv/s1/*/rec, /srv/sq/q1/rec; plur: /srv/pghba/plur-f9/rec; capir: none run here)
+0  /srv/scan/rekey-1/scan/rec/trace-p.out.gz
+19  /srv/scan/rekey-1/scan/rec/trace.out.gz
+0  /srv/scan/rekey-1/scan/rec/trace.err
+0  /srv/scan/rekey-2/scan/rec/trace-p.out.gz
+30  /srv/scan/rekey-2/scan/rec/trace.out.gz
+0  /srv/scan/rekey-2/scan/rec/trace.err
+0  /srv/scan/rekey-3/scan/rec/trace-p.out.gz
+6  /srv/scan/rekey-3/scan/rec/trace.out.gz
+0  /srv/scan/rekey-3/scan/rec/trace.err
+0  /srv/scan/rekey-4/scan/rec/trace-p.out.gz
+10  /srv/scan/rekey-4/scan/rec/trace.out.gz
+0  /srv/scan/rekey-4/scan/rec/trace.err
+0  /srv/s1/r1/rec/trace-v2.out.gz
+1  /srv/s1/r1/rec/trace-wj.out.gz
+15  /srv/s1/r1/rec/trace.out.gz
+0  /srv/s1/r1/rec/trace-v2.err
+0  /srv/s1/r1/rec/trace-wj.err
+0  /srv/s1/r1/rec/trace.err
+0  /srv/s1/r2/rec/trace-v2.out.gz
+0  /srv/s1/r2/rec/trace-wj.out.gz
+5  /srv/s1/r2/rec/trace.out.gz
+0  /srv/s1/r2/rec/trace-v2.err
+0  /srv/s1/r2/rec/trace-wj.err
+0  /srv/s1/r2/rec/trace.err
+0  /srv/s1/r3/rec/trace-v2.out.gz
+0  /srv/s1/r3/rec/trace-wj.out.gz
+10  /srv/s1/r3/rec/trace.out.gz
+0  /srv/s1/r3/rec/trace-v2.err
+0  /srv/s1/r3/rec/trace-wj.err
+0  /srv/s1/r3/rec/trace.err
+0  /srv/s1/r-noov/rec/trace-v2.out.gz
+1  /srv/s1/r-noov/rec/trace-wj.out.gz
+7  /srv/s1/r-noov/rec/trace.out.gz
+0  /srv/s1/r-noov/rec/trace-v2.err
+0  /srv/s1/r-noov/rec/trace-wj.err
+0  /srv/s1/r-noov/rec/trace.err
+0  /srv/s1/clean/proto/rec/trace-v2.out.gz
+0  /srv/s1/clean/proto/rec/trace-wj.out.gz
+4  /srv/s1/clean/proto/rec/trace.out.gz
+0  /srv/s1/clean/proto/rec/trace-v2.err
+0  /srv/s1/clean/proto/rec/trace-wj.err
+0  /srv/s1/clean/proto/rec/trace.err
+0  /srv/sq/q1/rec/trace-p.out.gz
+0  /srv/sq/q1/rec/trace-v2.out.gz
+0  /srv/sq/q1/rec/trace-wj.out.gz
+2  /srv/sq/q1/rec/trace.out.gz
+0  /srv/sq/q1/rec/trace-v2.err
+0  /srv/sq/q1/rec/trace-wj.err
+0  /srv/sq/q1/rec/trace.err
+0  /srv/pghba/plur-f9/rec/trace-p.out.gz
+1  /srv/pghba/plur-f9/rec/trace.out.gz
+0  /srv/pghba/plur-f9/rec/trace.err
+$ distinct lines of every trace*.err above (count, line)
+     35 tracepoint:syscalls:sys_enter_socket /(curtask->nsproxy->mnt_ns->ns.inum == $1 || curtask->nsproxy->mnt_ns->ns.inum == $2 || curtask->nsproxy->mnt_ns->ns.inum == $3) && args.family == 16/ { @s
+     35 ERROR: Unknown error -1: couldn't set RLIMIT_MEMLOCK for bpftrace. If your program is not loading, you can try "ulimit -l 8192" to fix the problem
+     35                                                                                                                                                                       ~~
+     32 /home/user/fenvix-engine-cli/harness/lanes/proto/sensor2.bt:188:167-169: WARNING: Addrspace mismatch
+      3 /srv/proto-rekey/sensor2.bt:188:167-169: WARNING: Addrspace mismatch

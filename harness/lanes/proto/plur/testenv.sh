@@ -7,4 +7,5 @@ TESTENV="HOME=/home/runner PATH=/opt/node24/bin:/home/runner/.pl/bin:/usr/local/
 PLUR_TEST_POSTGRES_URL=postgresql://plur_test:plur_test_only@localhost:5432/plur_test \
 NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/usr/local/share/proxy-ca.crt $(env | grep -iE '^(https?|no)_proxy=' | tr '\n' ' ')"
 ARMARGS=""
-testcmd(){ echo "pnpm exec vitest run --project core-pglite packages/core/test/postgres- $ARMARGS --reporter=default --reporter=json --outputFile.json=$1"; }
+PLURFILES=${PLURFILES:-packages/core/test/postgres-}   # a narrower filter for a one-file check
+testcmd(){ echo "pnpm exec vitest run --project core-pglite $PLURFILES $ARMARGS --reporter=default --reporter=json --outputFile.json=$1"; }

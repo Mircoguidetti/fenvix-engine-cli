@@ -26,10 +26,18 @@ def by(p, i):
     try: return [(c[i], c[2]) for c in json.load(open(p))]
     except (OSError, ValueError): return None
 def doors(v):
-    ns = rd('%s/%s/ns' % (D, v)); tr = rd('%s/trace-%s.out' % (D, v))
-    if ns is None or tr is None: return ['no record of the verification lane']
-    ns = ns.strip(); out = []; job = set(); after = set(); conn = {}
-    lines = [l.split('\x1f')[0].split(' ') for l in tr.splitlines()]
+    import tracefile   # lanes-auth spec Amendment 4: the reader shared with the analyzers (newline='\n', continuation lines joined)
+    ns = rd('%s/%s/ns' % (D, v))
+    if ns is None or not os.path.exists('%s/trace-%s.out' % (D, v)): return ['no record of the verification lane']
+    ns = ns.strip()
+    import glob
+    known = {open(x).read().strip() for x in glob.glob('%s/*/ns' % D)} | {ns}   # the run's namespaces (every lane's and verification lane's)
+    recs, bad = tracefile.read('%s/trace-%s.out' % (D, v), known)
+    bad += tracefile.killed(D)
+    if bad: return ['boundary not held: %s' % bad[0][:140]]   # a lost event, a line of no record, a killed sensor
+    out = []; job = set(); after = set(); conn = {}
+    lines = [h for t, h, p, _ in recs]
+    raws = {id(h): r for t, h, p, r in recs}
     nlp = {}
     for h in lines:
         if h[0] == 'R' and len(h) > 5 and h[4] == 'connect': conn[(h[1], h[3])] = int(h[5])
@@ -44,10 +52,15 @@ def doors(v):
         if pid not in job: continue
         if h[0] == 'D': out.append('door syscall %s' % h[5])
         if h[0] == 'N':
-            sc, fam, addr, port = h[4], h[5], h[6], h[7]
+            sc, fam = h[4], h[5]
+            if fam == 'unix':
+                try: addr, port = tracefile.unix_addr(raws[id(h)]); port = str(port)
+                except (ValueError, IndexError): out.append('%s unix record not parsed' % sc); continue
+                if '\n' in addr or '\x1f' in addr: out.append('%s unix path holds a newline or unit separator' % sc); continue
+            else: addr, port = h[6], h[7]
             if fam == 'fam16' and (sc == 'bind' or (len(h) > 8 and nlp.get((h[3], h[8])) == 0 and addr.isdigit() and int(addr) in (18, 22) and int(port) & 0x300 == 0x300)): continue   # M3b
             if sc == 'bind': out.append('bind %s %s:%s' % (fam, addr, port)); continue
-            if fam == 'inet' and addr == '127.0.0.1' and port == '5432': continue
+            if fam == 'inet' and addr == '127.0.0.1' and port == os.environ.get('JOBPGPORT', '5432'): continue
             if fam == 'unix' and sc == 'connect' and conn.get((h[1], h[3])) == -2: continue
             out.append('%s %s %s:%s' % (sc, fam, addr, port))
     return out

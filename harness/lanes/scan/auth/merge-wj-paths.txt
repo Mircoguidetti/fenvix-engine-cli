@@ -1,0 +1,12 @@
+Triangle review round 2, patch 2: merge.py on the reviewer's fixture (new-brain 1c7e22e fixtures/triangle-r2/wjout), MEASURED.
+Path 1: no next.txt (decide_m crash). Path 2: next.txt=wj, no decision.json, rec/plan.json, rec/keys.json (orders differ / lane dead before pre).
+== before (merge.py at 04a65bb), path 1:
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/wjout/wjout/next.txt'
+== before, path 2:
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/wjout2/decision.json'
+== after, path 1: python3 harness/lanes/proto/merge.py <wjout>
+merged: 1 files, 2 tests, from {'wj': 1}
+merged.json: {"/tmp/claude-0/-home-user/8ae3d65a-ea89-594a-b548-7e3144fdfefd/scratchpad/r2/vt/apps/web/test/dup.test.js": {"store other": "failed","store saves": "passed"}}
+== after, path 2:
+merged: 1 files, 2 tests, from {'wj': 1}
+merged.json: {"/tmp/claude-0/-home-user/8ae3d65a-ea89-594a-b548-7e3144fdfefd/scratchpad/r2/vt/apps/web/test/dup.test.js": {"store other": "failed","store saves": "passed"}}

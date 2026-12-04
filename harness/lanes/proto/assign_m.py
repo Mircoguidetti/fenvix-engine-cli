@@ -66,5 +66,5 @@ for s_i, sl in enumerate(slices, 1):
 for n_ in range(L + 1, len(orders) + 1):   # more lanes than files: the extra lanes run nothing
     open('%s/%d/assign' % (D, n_), 'w').write(''); json.dump(keys, open('%s/%d/keys.json' % (D, n_), 'w'))
 plan = {'order': ' '.join(plan_order), 'lanes': {str(i): ' '.join(ks) for i, ks in lanes.items()}, 'serial': None,
-        'db_ports': [5432], 'config': {'custom_reporter': False, 'teardown': True}}
+        'db_ports': [int(os.environ.get('JOBPGPORT', '5432'))], 'config': {'custom_reporter': False, 'teardown': True}}
 json.dump(plan, open(D + '/plan.json', 'w')); json.dump(meta, open(D + '/slices.json', 'w'), indent=1)

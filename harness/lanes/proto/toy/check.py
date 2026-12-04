@@ -22,4 +22,24 @@ b2 = next((e for e in b if e.get('slice') == 2), {}); b3 = next((e for e in b if
 check('6 engine: boundary 2 held by the read-set rule, boundary 3 fails by I1', bool(b) and b2.get('held') is True and 'read-set' in (b2.get('why') or '') and b3.get('held') is False and 'I1' in (b3.get('why') or ''), 'b2: %s | b3: %s' % (str(b2.get('why'))[:120], str(b3.get('why'))[:160]))
 d = scan('fx7'); c = (d or {}).get('cuts', {}).get('2', {})
 check('7 a table the reset empties is not differing', bool(d) and c.get('provable') is True and 'public.t' not in c.get('differing', ['public.t']), str(c.get('why'))[:160])
+def tests(p):
+    try: return {a['title']: a['status'] for r in json.load(open(p))['testResults'] for a in r['assertionResults']}
+    except (OSError, ValueError, KeyError): return {}
+ser, lane = tests('%s/v%s-fx8/serial/results.json' % (O, V)), tests('%s/v%s-fx8/scan/rec/1/results.json' % (O, V))
+t = 'a wrong password is refused'
+check('8 a wrong password is refused in the lane as in serial', ser.get(t) == 'passed' and lane.get(t) == 'passed', 'serial %s, lane %s' % (ser.get(t), lane.get(t)))
+ser, lane = tests('%s/v%s-fx9/serial/results.json' % (O, V)), tests('%s/v%s-fx9/scan/rec/1/results.json' % (O, V))
+t = 'a connection with no password is accepted'
+check('9 all-trust service: no password accepted in the lane as in serial', ser.get(t) == 'passed' and lane.get(t) == 'passed', 'serial %s, lane %s' % (ser.get(t), lane.get(t)))
+def job(fx):
+    d = '%s/v%s-%s' % (O, V, fx)
+    nxt = (open(d + '/next.txt').read().split() or ['?'])[0] if os.path.exists(d + '/next.txt') else '?'
+    dec = open(d + '/decision.txt').read() if os.path.exists(d + '/decision.txt') else ''
+    wj = tests(d + '/rec/wj/results.json')
+    return nxt, dec, wj
+nxt, dec, wj = job('fx10')
+check('10 the job address not decided (host network): no lane database, the job runs WJ', nxt == 'wj' and 'no lane database' in dec and wj and all(v == 'passed' for v in wj.values()), 'next %s; %s; WJ tests %s' % (nxt, (dec.splitlines() or [''])[0][:150], wj))
+nxt, dec, wj = job('fx11')
+check('11 a test file names pg_hba: the job runs WJ', nxt == 'wj' and 'names pg_hba' in dec and wj and all(v == 'passed' for v in wj.values()), 'next %s; %s; WJ tests %s' % (nxt, (dec.splitlines() or [''])[0][:150], wj))
+print('PORT FIXTURES 1-7: %d/7 pass' % sum(res[:7]))
 print('PORT PASSES' if all(res) else 'PORT FAILS', 'Vitest', V)
