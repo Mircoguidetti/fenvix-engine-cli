@@ -1,0 +1,31 @@
+$ (toy fx16, 2 lanes, 84942cf+) APP=toy TOYV=4.1.12 TOYFIX=fx16 NOWJ=1 C1=1 ARM=perfile bash harness/lanes/proto/proto_m.sh <OUT> 2
+orders equal across lanes: True (4 files)
+assignment: contiguous slices, linear partition on equal weights (no results cache at job start)
+lane 1: slice 1, files F0..F1 (2 files, 2.0 s by the cache)
+lane 2: slice 2, files F2..F3 (2 files, 2.0 s by the cache), overlap OF1 first
+JOB -> lanes (no WJ trigger)
+F0 lane 1 lookups 433 writes 1 leftover 0 -> PROVEN
+F1 lane 1 lookups 400 writes 0 leftover 0 -> PROVEN
+OF1 lane 2 lookups 432 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/fx16-written-by-f0 (looked up as any)
+F2 lane 2 lookups 488 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/fx16-written-by-f0 (looked up as any) | fail-closed: openat path holds a newline or unit separator
+F3 lane 2 lookups 400 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/fx16-written-by-f0 (looked up as any)
+
+$ a copy of analyze_m.py that prints every lookup of kind any (look[f] |= r with ("any","") in r), on the same records; counted by (window, syscall, path, path2, dfd)
+    246 ANYDBG pre statx '' None 17 <pid> cwd 
+     68 ANYDBG OF1 statx '' None 19 <pid> cwd 
+     68 ANYDBG F0 statx '' None 19 <pid> cwd 
+     61 ANYDBG F3 statx '' None 19 <pid> cwd 
+     57 ANYDBG F2 statx '' None 19 <pid> cwd 
+     57 ANYDBG F1 statx '' None 19 <pid> cwd 
+     18 ANYDBG pre statx '' None 18 <pid> cwd 
+      4 ANYDBG F2 statx '' None 18 <pid> cwd 
+      4 ANYDBG F1 statx '' None 18 <pid> cwd 
+      2 ANYDBG pre statx '' None 21 <pid> cwd 
+      2 ANYDBG pre statx '' None 20 <pid> cwd 
+      2 ANYDBG pre statx '' None 19 <pid> cwd 
+      1 ANYDBG F2 newstat '.' None -100 <pid> cwd 
+
+$ the statx records behind them (flags 0x1000 = AT_EMPTY_PATH), lane 2 trace sample
+P 211728904525 4026532327 3910 3910 statx 17 4096 0 3f534e8
+P 211735928217 4026532369 3913 3913 statx 17 4096 0 3f534e8
+P 211774254410 4026532327 3910 3910 statx 17 4096 0 3f534e8

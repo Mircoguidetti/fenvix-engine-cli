@@ -1039,3 +1039,146 @@ scan/cap/unset-rekey1: lines naming Postgres data files in analyze_m.txt: 0
 scan/findings/e2-buf-line: lines naming Postgres data files in analyze_m.txt: 0
 scan/findings/e1-toy-fx12: lines naming Postgres data files in analyze_m.txt: 0
 ```
+
+## Cross-lane rule (analyze_m.py:575)
+
+The order came by message from the coordinator. scan-b's yourtal probe on 5fc18d821 (REPORT-SCAN-yourtal.md) puts all
+135 lane-2 files UNPROVEN by the rule "an earlier file in another lane wrote a path this file looked up". Lane 2
+"looked them up as any". This section is a code read, plus one toy fixture (fx16). No engine code is changed.
+Line numbers are those of this head, which equal 84942cf's in these parts. analyze_m.py:575 at 5fc18d821 is this
+head's analyze_m.py:569-576.
+
+### 1. What "looked up as any" matches
+
+**The path does not need to be the same string. A lookup of kind `any` matches every write.**
+- **The rule.** analyze_m.py:569-576: for each earlier file x in another lane, and for each write w of x:
+  `conflict(w, k)`.
+- **The match.** In `conflict` (analyze_m.py:477-489), `if lk == 'any': hits.append(('any', P))`. Every lookup of
+  kind `any` in file k matches every write P of every earlier file in the other lane.
+- **What gets printed.** The UNPROVEN line names the writer's first write in sorted order: `x wrote P (looked up as
+  any)`. That is not a path the reader looked up. So the yourtal paths are lane 1's writes, and say nothing about
+  what lane 2 read.
+
+**Where `any` comes from.** It is `resolve()` (analyze_m.py:301-311):
+- an absolute path ending in `..`;
+- or a relative path whose cwd the analysis does not know (dfd not AT_FDCWD, or the cwd unknown after fchdir), when
+  what is left is '', `.` or `..`.
+
+**The common case (MEASURED on fx16 below): `statx(fd, "", AT_EMPTY_PATH)`.** That is fstat on an open descriptor,
+which Node does for nearly every file. The path is empty:
+- analyze_m.py:404 does not fail it closed (it is in EMPTY_OK, with flag 0x1000);
+- but `resolve('')` still returns `any`, which goes into `look[f]` (analyze_m.py:420-422).
+
+So every file that fstats anything conflicts with every write of every earlier file in the other lane. The rarer
+case is a lookup of `.` after fchdir (fx16's F2: `newstat '.'`, cwd unknown).
+
+### 2. Who writes `/lanes/<n>/{ps,stats,bytes,snap,ss}-F<n>.*` in a file's window
+
+**The writers.** Those are exactly the lane's hold outputs, written by `run_lane_m.sh` and the tools it runs at
+each hold, on the store and outside the lane's chroot:
+- `ps-<id>.txt`, the process list;
+- `stats-<id>.json` (readset.py);
+- `bytes-<id>.json` (proxy mark);
+- `snap-<id>.json` (snap.py);
+- `ss-<id>.txt`.
+
+**How a path enters `wr[f]`.** There are three ways:
+- **(a)** a write syscall by a pid in the job set, in f's window, or in the gap after f (analyze_m.py:432-437);
+- **(b)** the store diff between f's end hold and the one before (analyze_m.py:438-457). snap.py walks only the
+  lane's overlay uppers. `/lanes` is not overlaid (mklane.sh skips it), so a write by the lane script to the real
+  `/lanes/1/...` is not in any upper;
+- **(c)** hard-link expansion through hl.txt (analyze_m.py:459-466). hl.txt is the job-start index, taken before
+  the lanes exist.
+
+**The conclusion.** The hold files can be charged to a file only through (a), which means a process of the lane
+script's (the script itself, a subshell, or a tool it runs) was in the job set. That is the same question as scan-c's
+capir Postgres process: copyfp's server and the lane's server are both forked by the lane script.
+
+**Not shown here.** In fx16 the lane script's writes are not charged: F0 has 1 write, its own `/tmp` path. In my
+capir and rekey runs, no lane-script child is in the job set (pgattr and pgwhy, the previous section).
+`pgwhy.py <rec> <pid of the writer of /lanes/1/stats-F0.json>` on scan-b's yourtal trace names the record that put
+it in the job set.
+
+### 3. Namespaces, and what is shared
+
+**The rule uses the path string only.** No namespace and no lane enter `conflict`. That is the rule's intent: it
+asks what file k would have seen in the serial order, where every file shares one filesystem. So a real path
+written in lane 1 and read in lane 2 must keep counting, as the coordinator says.
+
+**What the lanes share on disk** (mklane.sh, run_lane_m.sh:29-31): nothing that holds a test's data.
+- **Private:**
+  - every data mount of the host is a per-lane overlay with its own upper: `/`, the checkout under it, `/tmp`;
+  - so is `/dev/shm`, as its own overlay (mklane.sh:17-19);
+  - so is the lane database (pg/iu, pg/du).
+- **Not overlaid:**
+  - `/proc`, `/sys`, `/dev`;
+  - LIVE (`/var/lib/docker`, `/run/docker`);
+  - `/lanes`: the engine's store; each lane writes only its own `/lanes/<n>`.
+
+**What follows for the paths in question:**
+- `/lanes/<n>/...` paths are engine-only and never exist in the serial run, so they can never be a serial dependency.
+- Postgres data files under the test's cwd (`<checkout>/base/...`) are the lane server's own files, resolved
+  against the wrong cwd (previous section).
+- `/dev/shm/PostgreSQL.*` is the lane server's shared memory, in the lane's private `/dev/shm`. The serial job's
+  Postgres is the service container's, outside the job.
+- `/tmp/yt-oidc-*` are real test writes and must count.
+
+### 4. Toy fixture (fx16), MEASURED
+
+`toy/mk.py` fx16 has 4 files on 2 lanes:
+- f0 writes `/tmp/fx16-written-by-f0`;
+- f2 runs `python3 -c "…os.fchdir(fd); os.stat('.')"`;
+- f1 and f3 only query the database.
+
+Expected from the rule's intent: only a lane-2 file that reads f0's path, and none does.
+
+MEASURED: every lane-2 file (OF1, F2 and F3) is UNPROVEN "F0 wrote /tmp/fx16-written-by-f0 (looked up as any)".
+Printing each `any` lookup with a copy of analyze_m.py (`scan/crosslane/analyze_m-anydbg.diff`) shows the cause:
+- 61-68 per file are `statx '' dfd 19/17/18` (fstat, AT_EMPTY_PATH), in every file, both lanes, and the prelude;
+- F2 also has its one `newstat '.'` after fchdir.
+
+The fixture reproduces the class without Postgres and without the lane script. Any lane-1 write at all sends every
+lane-2 file to UNPROVEN.
+
+**For /plan-eng-review, as facts:**
+- An `any` lookup from an fd-relative empty path (fstat) is a lookup of the object the fd already names, which was
+  looked up when it was opened. Dropping it is safe only if that open, and the fd's path, is known.
+- An fd inherited from before the window (the prelude) names an object whose state could have been written by lane
+  1. Mapping fd to path, or failing closed on fds of unknown origin, keeps a real shared path counting.
+- No change is made here.
+
+Outputs: `scan/crosslane/fx16/`, `scan/crosslane/fx16-probe.txt` (below).
+
+```
+$ (toy fx16, 2 lanes, 84942cf+) APP=toy TOYV=4.1.12 TOYFIX=fx16 NOWJ=1 C1=1 ARM=perfile bash harness/lanes/proto/proto_m.sh <OUT> 2
+orders equal across lanes: True (4 files)
+assignment: contiguous slices, linear partition on equal weights (no results cache at job start)
+lane 1: slice 1, files F0..F1 (2 files, 2.0 s by the cache)
+lane 2: slice 2, files F2..F3 (2 files, 2.0 s by the cache), overlap OF1 first
+JOB -> lanes (no WJ trigger)
+F0 lane 1 lookups 433 writes 1 leftover 0 -> PROVEN
+F1 lane 1 lookups 400 writes 0 leftover 0 -> PROVEN
+OF1 lane 2 lookups 432 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/fx16-written-by-f0 (looked up as any)
+F2 lane 2 lookups 488 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/fx16-written-by-f0 (looked up as any) | fail-closed: openat path holds a newline or unit separator
+F3 lane 2 lookups 400 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/fx16-written-by-f0 (looked up as any)
+
+$ a copy of analyze_m.py that prints every lookup of kind any (look[f] |= r with ("any","") in r), on the same records; counted by (window, syscall, path, path2, dfd)
+    246 ANYDBG pre statx '' None 17 <pid> cwd 
+     68 ANYDBG OF1 statx '' None 19 <pid> cwd 
+     68 ANYDBG F0 statx '' None 19 <pid> cwd 
+     61 ANYDBG F3 statx '' None 19 <pid> cwd 
+     57 ANYDBG F2 statx '' None 19 <pid> cwd 
+     57 ANYDBG F1 statx '' None 19 <pid> cwd 
+     18 ANYDBG pre statx '' None 18 <pid> cwd 
+      4 ANYDBG F2 statx '' None 18 <pid> cwd 
+      4 ANYDBG F1 statx '' None 18 <pid> cwd 
+      2 ANYDBG pre statx '' None 21 <pid> cwd 
+      2 ANYDBG pre statx '' None 20 <pid> cwd 
+      2 ANYDBG pre statx '' None 19 <pid> cwd 
+      1 ANYDBG F2 newstat '.' None -100 <pid> cwd 
+
+$ the statx records behind them (flags 0x1000 = AT_EMPTY_PATH), lane 2 trace sample
+P 211728904525 4026532327 3910 3910 statx 17 4096 0 3f534e8
+P 211735928217 4026532369 3913 3913 statx 17 4096 0 3f534e8
+P 211774254410 4026532327 3910 3910 statx 17 4096 0 3f534e8
+```

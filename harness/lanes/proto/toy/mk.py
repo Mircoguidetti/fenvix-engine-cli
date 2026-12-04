@@ -63,6 +63,10 @@ FIX['fx12'] = 'fx12'
 # goes WJ at the prelude, with no lanes phase; fx15's prelude is clean and the lanes start.
 FIX['fx14'] = [["select 1"], ["select 1"]]
 FIX['fx15'] = [["select 1"], ["select 1"]]
+# fx16 (cross-lane rule, analyze_m.py "an earlier file in another lane wrote a path this file looked up"): with 2 lanes,
+# f0 (lane 1) writes /tmp/fx16-written-by-f0; f2 (lane 2) looks up "." after fchdir (cwd unknown to the analysis, so
+# the lookup is kind 'any') and never touches that path. f2 comes out UNPROVEN on f0's write, "looked up as any".
+FIX['fx16'] = 'fx16'
 # fx13 (engine findings E1): a 2-byte character cut at byte 199. f0 writes '/tmp/sx/' + 100 x 'é' + '/f' + 50 x 'é'
 # (310 bytes) through the relative path from /tmp (cut at 199 on a character boundary); f1 reads it through its absolute
 # path (byte 199 falls inside an 'é'). f1 must be UNPROVEN: it reads what f0 wrote.
@@ -80,6 +84,20 @@ it('f%d opens a %d-byte path', async () => {
     await globalThis.db.query('select 1');
 });
 ''' % (i, n, json.dumps(path)))
+        continue
+    if files == 'fx16':
+        os.makedirs(D + '/fx16', exist_ok=True)
+        body = {0: "fs.writeFileSync('/tmp/fx16-written-by-f0', 'x');",
+                2: "execFileSync('python3', ['-c', \"import os; fd = os.open('/', os.O_RDONLY); os.fchdir(fd); os.stat('.')\"]);"}
+        for i in range(4):
+            open(D + '/fx16/f%d.test.mjs' % i, 'w').write('''import { it } from 'vitest';
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+it('f%d', async () => {
+    %s
+    await globalThis.db.query('select 1');
+});
+''' % (i, body.get(i, '')))
         continue
     if files == 'fx13':
         os.makedirs(D + '/fx13', exist_ok=True)

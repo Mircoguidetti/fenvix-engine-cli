@@ -1,0 +1,13 @@
+analyze7: 5 files, PROVEN 2, UNPROVEN 3; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 56; lane-persistent forks: 74
+FP-1: lookups by lane-persistent processes after their pre hold: 126 distinct; network calls: 0
+table writers: 0 files; files with a door: 0
+  FP-1 a: F0 (lane 1) wrote /tmp/fx16-written-by-f0; a lane-persistent process looked it up as any
+files red in their lane: 0
+overlap runs: OF1=PROVEN
+boundary 2: HELD
+unproven files: 2 of 5; with a network or AF_UNIX door (B4): 0
+  reason x2: F* wrote /tmp/fx16-written-by-f0
+  reason x1: fail-closed: openat path holds a newline or unit separator
+JOB -> WJ: FP-1 a: F0 (lane 1) wrote /tmp/fx16-written-by-f0; a lane-persistent process looked it up as any | M6: 2 files unproven (F2: F0 wrote /tmp/fx16-written-by-f0 (looked up as any) | fail-closed: openat path holds a newline or unit separator)
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 0, "analyze_m": 0, "prelude_teardown_red": 0, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 0}
