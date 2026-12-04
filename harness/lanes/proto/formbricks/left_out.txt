@@ -1,0 +1,11 @@
+Set up job no GitHub-only (runner start); its time is added from GitHub's own (review Amendment 1 patch 2)
+Initialize containers no GitHub-only (service containers); images are pulled before the timed steps here, GitHub's time is added (review Amendment 2 patch 10)
+Harden the runner (Audit all outbound calls) no step-security/harden-runner egress audit of GitHub's runner; no equivalent on this machine
+Output AuthZed logs no if: unresolved (failure() && present): runs only after a failed step; prints docker logs, no tests
+Post Setup Node.js (version from .nvmrc) no GitHub-only post step (pnpm cache save)
+Post Install pnpm no GitHub-only post step
+Post Run ./.github/actions/dangerous-git-checkout no GitHub-only post step
+Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 no GitHub-only post step
+Post Harden the runner (Audit all outbound calls) no GitHub-only post step
+Stop containers no GitHub-only (service containers)
+Complete job no GitHub-only

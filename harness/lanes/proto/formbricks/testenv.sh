@@ -7,4 +7,5 @@
 SHARD=${SHARD:-1/1}
 TESTENV="HOME=/home/runner PATH=/opt/node26.13.1/bin:/home/runner/.fb/bin:/usr/local/bin:/usr/bin:/bin CI=true TEST_DB_PROVISIONED=1"
 ARMARGS=""
-testcmd(){ echo "pnpm exec dotenv -e ../../.env -- vitest run --config vitest.integration.config.mts $ARMARGS --reporter=default --reporter=json --outputFile.json=$1"; }
+# FILES: one file for a rerun (a Vitest filter; default empty, the config's whole include, as the CI step)
+testcmd(){ echo "pnpm exec dotenv -e ../../.env -- vitest run --config vitest.integration.config.mts ${FILES:-} $ARMARGS --reporter=default --reporter=json --outputFile.json=$1"; }
