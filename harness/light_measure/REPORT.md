@@ -484,3 +484,9 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 0, failed 1
   whose blob host pkg-containers.githubusercontent.com answers Forbidden through this session's proxy (same host as
   yourtal's Cerbos image). Not routed around. Behind it, as flagged in the job: in-container apt/pip/uv downloads during
   the build, and a multi-GB uv sync (torch + CUDA wheels) at every container start, neither verified here.
+- Container restart (2026-12-04 ~00:40Z): the session's container was restarted while OneUptime's first serial run was
+  installing; the driver was killed and the boot id changed from 7b29fc4f-8883-4c5a-b0f8-6264a0b52072 to
+  ce7d6e14-5358-4ed7-ae86-d8c3d7242205 (same spec: Intel Xeon @ 2.10GHz, 4 vCPU, MemTotal ~16.47 GB). OneUptime had no
+  run files and was restarted from scratch on the new boot; every other app's runs are on boot 7b29fc4f. Whether the
+  new boot is the same physical host is UNKNOWN, so OneUptime is not directly comparable to the others at the
+  machine level (each app's own runs are all on one boot).
