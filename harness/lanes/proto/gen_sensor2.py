@@ -19,7 +19,7 @@ DOORS = ['mount','umount','unshare','setns','bpf','perf_event_open','clock_setti
   'fsopen','fsmount','move_mount','open_tree','mount_setattr','fspick','name_to_handle_at']
 F = 'curtask->nsproxy->mnt_ns->ns.inum'
 # Engine findings E1 (review patches 1, 3, 5): a string field that fills its 199-byte piece is followed by piece records
-# "K <enter t> <ns> <tid> <field P|Q|E> <i>\x1f<piece>", i = 2 .. SENSOR_PIECES (argument 1, default 5). Piece i is
+# "K <enter t> <ns> <tid> <field P|Q|E> <i>\x1f<piece>", i = 2 .. SENSOR_PIECES (argument 1, default 6). Piece i is
 # printed only when the kernel finds piece i-1 full: a loop over its 199 bytes finds no NUL. Each piece is its own probe
 # on the same tracepoint, placed before the probe that prints the record and deletes the saved pointer (bpftrace
 # attaches, and the kernel runs, the probes of one tracepoint in script order); a per-field map carries "piece i-1 full".
