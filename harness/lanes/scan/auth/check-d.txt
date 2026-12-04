@@ -1,0 +1,7 @@
+$ (check d) one-off probe of decide_m.py res_path, the function only (exec of its def with a cwd table)
+/a/b/..  absolute               now ('any', '')            before ('p', '/a')
+/a/../b  absolute               now ('any', '')            before ('p', '/b')
+../x     relative, cwd /w/app   now ('any', '')            before ('p', '/w/x')
+../x     relative, no cwd       now ('s', 'x')             before ('s', 'x')
+/a/b     absolute, no ..        now ('p', '/a/b')          before ('p', '/a/b')
+x/y      relative, cwd, no ..   now ('p', '/w/app/x/y')    before ('p', '/w/app/x/y')
