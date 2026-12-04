@@ -681,3 +681,17 @@ def test_wrapper_non_numeric_status_writes_the_summary_and_exits_2(stubjob, stat
     assert "Traceback" not in log, log
     assert s["status_error"] and "not whole numbers" in s["status_error"], s
     assert "proof" not in s
+
+
+def test_a_declared_service_job_does_not_require_time_and_timers():
+    """protects=clock-rule code review round 2, C2: a job with FENVIX_JOB_SERVICES (meta.service_job >= 1) runs time
+    off by rule with its cache off; time and timers are then not required; fails_when=such a run is NOT PROVEN for
+    `time` off, or the exemption holds with the cache on, without the declaration, or for another control;
+    no_claim=the runner-side detection of services (block D)."""
+    off = [c for c in CONTROLS if c not in ("time", "timers")]
+    m = {"provable": dict(SENSOR), "controls": off, "service_job": 2}
+    assert W.engine_signals(m, cache_off=True) == (None, 0)
+    assert "`time` off" in W.engine_signals(m, cache_off=False)[0]
+    assert "`time` off" in W.engine_signals({**m, "service_job": 0}, cache_off=True)[0]
+    assert "`time` off" in W.engine_signals({**m, "service_job": True}, cache_off=True)[0]
+    assert "`seeds` off" in W.engine_signals({**m, "controls": [c for c in off if c != "seeds"]}, cache_off=True)[0]

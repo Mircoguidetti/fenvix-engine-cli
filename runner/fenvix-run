@@ -808,7 +808,15 @@ def _required_controls(sensor: str) -> tuple[str, ...]:
     return tuple(dict.fromkeys(_PY_CONTROLS + _NODE_CONTROLS))
 
 
-def sensor_refusal(meta: dict) -> str | None:
+def service_job_exempt(meta: dict, cache_off: bool) -> bool:
+    """A job that declared its outside services (``meta.service_job`` >= 1: FENVIX_JOB_SERVICES) runs on the real clock
+    and real timers by rule, with its cache off (work order 20261204-backenly-reds, Amendment 1; clock-rule code review
+    round 2, C2): then `time` and `timers` are not required controls. Only with the cache off: nothing is reused."""
+    sj = meta.get("service_job")
+    return cache_off and isinstance(sj, int) and not isinstance(sj, bool) and sj >= 1
+
+
+def sensor_refusal(meta: dict, cache_off: bool = False) -> str | None:
     """Why the header's ``meta.provable`` does not stand as "watched" (None when it does): judge's clauses 1-3."""
     p = meta.get("provable")
     if not isinstance(p, dict):
@@ -826,13 +834,14 @@ def sensor_refusal(meta: dict) -> str | None:
         return f"the accounting table was not audited against {runtime!r}"
     controls = meta.get("controls")
     on = [c for c in controls if isinstance(c, str)] if isinstance(controls, list) else []
+    exempt = ("time", "timers") if service_job_exempt(meta, cache_off) else ()
     for need in _required_controls(sensor):
-        if need not in on:
+        if need not in on and need not in exempt:
             return f"the run had the control `{need}` off, and the engine's accounting rests on it"
     return None
 
 
-def engine_signals(meta: dict) -> tuple[str | None, int]:
+def engine_signals(meta: dict, cache_off: bool = False) -> tuple[str | None, int]:
     """(provable_absent, not_proven_outside) of the trace header (module docstring)."""
     pa = meta.get("provable_absent")
     if pa is not None and not isinstance(pa, str):
@@ -843,7 +852,7 @@ def engine_signals(meta: dict) -> tuple[str | None, int]:
         # neither a sensor nor a reason (node/src/session.js provableField returns {} when no process declared one),
         # or a declaration the core would refuse (an unknown sensor, a required control off: C4): the run cannot
         # show what tests touched
-        pa = sensor_refusal(meta)
+        pa = sensor_refusal(meta, cache_off)
     npo = meta.get("not_proven_outside_tests")
     n = len(npo) if isinstance(npo, list) else (1 if npo else 0)
     return pa, n
@@ -1127,7 +1136,7 @@ def cmd_node(a: argparse.Namespace, extra: list[str]) -> int:
         log(f"proof incomplete: {incomplete}: the run is NOT PROVEN")
         not_proven = max(not_proven or 0, 1)
         code = 1 if code == 0 else code
-    provable_absent, np_outside = engine_signals(meta)
+    provable_absent, np_outside = engine_signals(meta, cache_off=bool(cs.get("disabled")))
     if provable_absent or np_outside:
         log(f"NOT PROVEN: {'the run could not watch what tests touched (' + provable_absent + ')' if provable_absent else ''}"
             f"{'; ' if provable_absent and np_outside else ''}"
