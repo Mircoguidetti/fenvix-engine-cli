@@ -124,13 +124,13 @@ for s in (slices[1:] if __name__ == '__main__' else []):
         diff = readset.differing(il, iv)
         log = rd('%s/pg.log' % a) or ''
         e['readset'] = []
-        for name, kind, r in readset.per_item(diff, 'rekey_test', before, after, cat):
+        for name, kind, r in readset.per_item(diff, os.environ.get('READSET_DB', 'rekey_test'), before, after, cat):
             files = readset.attribute(name, samples) if kind in ('relation', 'sequence') else []
             short = name.split('.', 1)[-1]
             qs = [l for l in log.splitlines() if 'statement:' in l and _re.search(r'\b%s\b' % _re.escape(short), l)]
             e['readset'].append({'item': name, 'kind': kind, 'proven_unread': r is None, 'why': r, 'files': files,
                                  'statements': len(qs), 'first_statement': qs[0][:400] if qs else None})
-        e['held'], e['why'] = readset.judge_boundary(e['held'], e['why'], il, iv, before, after, cat, 'rekey_test')
+        e['held'], e['why'] = readset.judge_boundary(e['held'], e['why'], il, iv, before, after, cat, os.environ.get('READSET_DB', 'rekey_test'))
         if e['held'] and e['why'] and e['why'].startswith('held by the read-set rule'):
             e['carried'] = [r['item'] for r in e['readset']]
         LANESTATS[i] = (before, after, cat)

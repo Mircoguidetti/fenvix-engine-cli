@@ -20,3 +20,7 @@ if [ ! -f $O/img/.done ] || [ "$(cat $O/img/.done)" != "$IMG" ]; then
   echo "$IMG" > $O/img/.done; echo "pgcopy img $(ms $t)"
 fi
 echo "$PUID:$PGID" > $O/owner
+# the image's own PGDATA, major version and privilege-dropping tool (alpine: su-exec; debian: gosu), for the lane server
+docker image inspect $IMG --format '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^PGDATA=//p' > $O/pgdata
+docker image inspect $IMG --format '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^PG_MAJOR=//p' > $O/major
+if [ -x $O/img/usr/local/bin/su-exec ] || [ -x $O/img/sbin/su-exec ]; then echo su-exec; else echo gosu; fi > $O/suexec

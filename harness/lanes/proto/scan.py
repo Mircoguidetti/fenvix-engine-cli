@@ -65,7 +65,7 @@ def largest(times, prov, file_doors, job_doors):
             best = {'S': S, 'cuts': cuts, 'longest': max(pre[y] - pre[x] for x, y in zip(b, b[1:]))}
             break
     door = bool(job_doors) or any(file_doors.values())
-    status = 'fits pending doors' if door else ('candidate (confirming run)' if best['S'] >= 4 else 'does not fit (S < 4)')
+    status = ('does not fit (S < 4)' + ('; doors also present' if door else '')) if best['S'] < 4 else ('fits pending doors' if door else 'candidate (confirming run)')
     return dict(best, total=tot, status=status, counted=False,
                 door_kinds=sorted({x for v in file_doors.values() for x in v} | set(job_doors)))
 
@@ -94,7 +94,7 @@ if __name__ == '__main__':
     stats = {'pre': ld(A + '/stats-pre.json')}; stats.update({i: ld('%s/stats-%s.json' % (A, order[i])) for i in range(n)})
     unfl = {('pre' if h == 'pre' else order.index(h)) for h in (rd(A + '/unflushed') or '').split() if h == 'pre' or h in order}
     cat = ld(A + '/catalog.json') or {}
-    cuts = {k: cut(k, n, serial, fresh, stats, cat, 'rekey_test', unfl) for k in range(1, n)}
+    cuts = {k: cut(k, n, serial, fresh, stats, cat, os.environ.get('READSET_DB', 'rekey_test'), unfl) for k in range(1, n)}
     # file times (per-file arm, holds excluded): from hold arrival/ack times
     ht = {}
     for l in (rd(A + '/holdtimes') or '').splitlines():

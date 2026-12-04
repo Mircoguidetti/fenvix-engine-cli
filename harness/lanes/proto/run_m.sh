@@ -14,27 +14,21 @@
 # OUT/results.json is the job's per-test result: each file's tests from the lane that ran it if PROVEN, from PSR if
 # it went to PSR, and every file from WJ if the job went to WJ.
 set -u
-H=$(cd $(dirname $0) && pwd); . $H/rekey/testenv.sh
+H=$(cd $(dirname $0) && pwd); export APP=${APP:-rekey}; . $H/$APP/testenv.sh; . $H/$APP/app.sh   # APP: the app's directory beside this script
 O=$1; L=${2:-2}; mkdir -p $O; : > $O/phases.txt
-B=/home/runner/rekey
-export APIDIR=${APIDIR:-$B/apps/api}
-export VCHUNK=$(readlink -f $B/apps/api/node_modules/vitest)/dist/chunks/resolveConfig.rBxzbVsl.js
-export PGSRC=/srv/s0/pg
-export RCHUNK=$(readlink -f $B/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js)
+export APIDIR VCHUNK RCHUNK VPKG PGSRC; export READSET_DB=$DBNAME
 now(){ date +%s%N; }; T0=$(now); PT=$T0
 phase(){ local t=$(now); echo "$1 $(( (t-PT)/1000000 ))" >> $O/phases.txt; PT=$t; }
 # --- prep (same job-start state as the serial reference)
 if [ -z "${NODB:-}" ]; then
-bash $H/rekey/services.sh >&2 || { echo "services down: run refused" >&2; exit 3; }
-PGPASSWORD=rekey psql -h localhost -U rekey -d rekey -qc "DROP DATABASE IF EXISTS rekey_test WITH (FORCE)" -c "CREATE DATABASE rekey_test"
-docker exec rk-redis valkey-cli flushall >/dev/null
-setpriv --reuid=1001 --regid=1001 --init-groups env -i $TESTENV sh -c "cd $B/apps/api && pnpm run test:prepare >/dev/null 2>&1"
+app_prep || { echo "services down or prep failed: run refused" >&2; exit 3; }
 phase prep
-bash $H/pgcopy.sh rk-pg postgres:16-alpine $PGSRC > $O/pgcopy.txt 2>&1; phase pgcopy
+bash $H/pgcopy.sh $PGC $PGIMG $PGSRC > $O/pgcopy.txt 2>&1; phase pgcopy
 fi
 # --- store
-mkdir -p /lanes /srv/lanes-img; rm -f /srv/lanes-img/store.ext4
-truncate -s 40G /srv/lanes-img/store.ext4 && mkfs.ext4 -q -F /srv/lanes-img/store.ext4 && mount -o loop /srv/lanes-img/store.ext4 /lanes
+STORE=/srv/lanes-img/store-$APP-$$.ext4   # one store file per run: two runs (two apps) can overlap in time
+mkdir -p /lanes /srv/lanes-img; rm -f $STORE
+truncate -s 40G $STORE && mkfs.ext4 -q -F $STORE && mount -o loop $STORE /lanes
 phase store
 # --- index and listeners (job start)
 i=0; mkdir -p /lanes/idx
@@ -109,7 +103,8 @@ python3 $H/analyze_m.py /lanes > $O/analyze_m.txt 2>&1
 python3 $H/decide_m.py /lanes $O > $O/decision.txt 2>&1
 phase analysis
 NEXT=$(head -1 $O/next.txt 2>/dev/null || echo wj)
-[ -n "${SCAN:-}" ] && NEXT=scan   # the scan has no WJ: the configured serial is timed apart (serial.sh)
+[ -n "${SCAN:-}" ] && NEXT=scan
+[ -n "${NOWJ:-}" ] && NEXT=nowj   # a probe run whose services are not the host's (the toy suite): no WJ lane   # the scan has no WJ: the configured serial is timed apart (serial.sh)
 if [ "$NEXT" = wj ]; then   # M6: no PSR
   P=9; LANESET=$P; MODE=$NEXT
   # PSR and WJ start from the job-start state of the services they use (WJ: the job's real services, untouched by
@@ -129,5 +124,5 @@ fi
 for t in /lanes/trace*.out; do gzip -c $t > $O/rec/$(basename $t).gz; done   # the records, for P2/P3 and the report
 python3 $H/merge.py $O > $O/merge.txt 2>&1
 echo "total $(( ($(now)-T0)/1000000 ))" >> $O/phases.txt
-for d in /lanes/*/root /lanes/*/pg/img; do umount -R $d 2>/dev/null; done; umount -R /lanes 2>/dev/null
+for d in /lanes/*/root /lanes/*/pg/img; do umount -R $d 2>/dev/null; done; umount -R /lanes 2>/dev/null; rm -f $STORE
 cat $O/phases.txt

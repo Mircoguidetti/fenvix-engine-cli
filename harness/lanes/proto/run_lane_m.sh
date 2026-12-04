@@ -21,14 +21,16 @@
 # the proxy interval (rbytes-<key>.json); other reset holds are acked at once.
 set -u
 n=$1; MODE=$2; S=/lanes/$n; R=$S/root; H=$(cd $(dirname $0) && pwd)
-. $H/rekey/testenv.sh
-APIDIR=${APIDIR:-/home/runner/rekey/apps/api}   # the project directory (a probe fixture project for P4)
+. $H/${APP:-rekey}/testenv.sh; . $H/${APP:-rekey}/app.sh   # APIDIR from the caller wins (a probe fixture project for P4)
+export FP_USER=$DBUSER FP_PASSWORD=$DBPASS FP_DB=$DBMAINT READSET_DB=$DBNAME
 PG=${PGSRC:-/srv/s0/pg}
+SUEX=$(cat $PG/suexec 2>/dev/null || echo su-exec); PGD=$(cat $PG/pgdata 2>/dev/null || echo /var/lib/postgresql/data)   # from pgcopy.sh: the image's own
 sh $H/mklane.sh $n
 [ "$MODE" != wj ] && { ip link set lo up; python3 $H/mirror_if.py /lanes/hostif.json > $S/mirror.log 2>&1 || echo "M3b mirror failed" > $S/error; }   # M3b
 [ "$MODE" = wj ] && mount --bind /dev/pts $R/dev/pts
 C=$S/ctl; mkdir -p $C/m $C/out; mkfifo $C/hold $C/ack $C/rack; chmod -R 777 $C; mkdir -p $R/run/fenvix; mount --bind $C $R/run/fenvix
-python3 $H/patch_vitest.py $R "$VCHUNK" "$RCHUNK" > $S/patch.log 2>&1 || { echo "patch failed" > $S/error; }
+if [ -n "${VPKG:-}" ]; then python3 $H/patch_vitest4.py $R "$VPKG" > $S/patch.log 2>&1 || { echo "patch failed" > $S/error; }
+else python3 $H/patch_vitest.py $R "$VCHUNK" "$RCHUNK" > $S/patch.log 2>&1 || { echo "patch failed" > $S/error; }; fi
 readlink /proc/self/ns/mnt | tr -dc 0-9 > $S/ns; while [ ! -e $S/go ]; do sleep 0.1; done
 python3 $H/snap.py $S > $S/snap-0.json
 cat /proc/sys/net/ipv4/ip_local_port_range > $S/portrange.txt
@@ -36,17 +38,17 @@ cat /proc/sys/net/ipv4/ip_local_port_range > $S/portrange.txt
 stats(){ [ "$MODE" = lane ] && [ -z "${NODB:-}" ] || return 0
   if [ -n "${SCAN:-}" ] && [ -n "${3:-}" ]; then   # the scan: sample only when no client backend is left (30 s at most), else mark the hold unflushed
     local i k; for i in $(seq 1 300); do
-      k=$(PGPASSWORD=rekey psql -h 127.0.0.1 -p 15432 -U rekey -d rekey -qAtX -c "select count(*) from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid()" 2>/dev/null)
+      k=$(PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15432 -U $DBUSER -d $DBMAINT -qAtX -c "select count(*) from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid()" 2>/dev/null)
       [ "$k" = 0 ] && break; sleep 0.1; done
     [ "$k" = 0 ] || echo "$3" >> $S/unflushed
     echo "$3 $i" >> $S/flushwait; fi
-  PGPASSWORD=rekey python3 $H/readset.py ${2:-stats} 127.0.0.1 15432 rekey rekey_test > $1 2>&1; return 0; }
+  PGPASSWORD=$DBPASS python3 $H/readset.py ${2:-stats} 127.0.0.1 15432 $DBUSER $DBNAME > $1 2>&1; return 0; }
 ht(){ echo "$1 $2 $(date +%s%N)" >> $S/holdtimes; }
 copyfp(){ # KEY : the lane's fingerprint at a reset hold, from a copy of its database (no read in the lane's server)
   local c=/var/lib/postgresql/rsnap-$1; local t=$(date +%s%N)
-  chroot $D/img su-exec postgres pg_basebackup -h /var/run/postgresql -p 15432 -U rekey -D $c -X stream -c fast > $S/rsnap-$1.log 2>&1
+  chroot $D/img $SUEX postgres pg_basebackup -h /var/run/postgresql -p 15432 -U $DBUSER -D $c -X stream -c fast > $S/rsnap-$1.log 2>&1
   rm -f $D/img$c/postmaster.pid
-  chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin su-exec postgres postgres -D $c -c listen_addresses=127.0.0.1 -p 15433 -c unix_socket_directories=/tmp >> $S/rsnap-$1.log 2>&1 & local cp=$!
+  chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/lib/postgresql/$(cat $PG/major 2>/dev/null)/bin $SUEX postgres postgres -D $c -c listen_addresses=127.0.0.1 -p 15433 -c unix_socket_directories=/tmp >> $S/rsnap-$1.log 2>&1 & local cp=$!
   for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15433 && break; sleep 0.05; done
   FP_ITEMS=$S/rfp-$1.items python3 $H/svcfp.py 15433 $S/jobstart-fn.txt > $S/rfp-$1.txt 2>&1
   kill -INT $cp; wait $cp 2>/dev/null; rm -rf $D/img$c
@@ -58,14 +60,15 @@ if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project w
   mkdir -p $D/iu $D/iw $D/du $D/dw $D/img
   chown $(cat $PG/owner) $D/du; chmod 700 $D/du
   mount -t overlay pgroot$n -o lowerdir=$PG/img,upperdir=$D/iu,workdir=$D/iw $D/img
-  mount -t overlay pgdata$n -o lowerdir=$LOWER,upperdir=$D/du,workdir=$D/dw $D/img/var/lib/postgresql/data
+  mkdir -p $D/img$PGD; chown $(cat $PG/owner) $D/img$PGD
+  mount -t overlay pgdata$n -o lowerdir=$LOWER,upperdir=$D/du,workdir=$D/dw $D/img$PGD
   mount -t proc proc $D/img/proc; mount -t tmpfs -o mode=755 pgdev$n $D/img/dev
   for d in null zero random urandom; do touch $D/img/dev/$d; mount --bind /dev/$d $D/img/dev/$d; done
   mkdir -p $D/img/dev/shm; mount -t tmpfs -o mode=1777 pgshm$n $D/img/dev/shm
-  rm -f $D/img/var/lib/postgresql/data/postmaster.pid
+  rm -f $D/img$PGD/postmaster.pid
   PGLOG=""; [ "$MODE" = lane ] && [ -n "${C1:-}" ] && [ -z "${SCAN:-}" ] && PGLOG="-c log_statement=all -c log_line_prefix=%m_[%p]_"   # Probe Q: the query that read a differing relation
-  chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin PGDATA=/var/lib/postgresql/data \
-    su-exec postgres postgres -D /var/lib/postgresql/data -c listen_addresses=127.0.0.1 -p 15432 $PGLOG > $S/pg.log 2>&1 &
+  chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/lib/postgresql/$(cat $PG/major 2>/dev/null)/bin PGDATA=$PGD \
+    $SUEX postgres postgres -D $PGD -c listen_addresses=127.0.0.1 -p 15432 $PGLOG > $S/pg.log 2>&1 &
   PGPID=$!
   for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15432 && break; sleep 0.05; done
   if ! pg_isready -q -h 127.0.0.1 -p 15432; then   # no database within 60 s: the lane ends, its boundary or file fails
@@ -101,7 +104,7 @@ while :; do
   mark $S/bytes-$id.json
   if [ "$id" = pre ] && [ "$MODE" = prelude ]; then   # C1: the prelude has run; fingerprint and copy, then end the lane
     FP_ITEMS=$S/prefp.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/prefp.txt 2>&1
-    t=$(date +%s%N); chroot $D/img su-exec postgres pg_basebackup -h /var/run/postgresql -p 15432 -U rekey -D /var/lib/postgresql/snap -X stream -c fast > $S/snap-db.log 2>&1
+    t=$(date +%s%N); chroot $D/img $SUEX postgres pg_basebackup -h /var/run/postgresql -p 15432 -U $DBUSER -D /var/lib/postgresql/snap -X stream -c fast > $S/snap-db.log 2>&1
     echo "db copy after the prelude: exit $? $(( ($(date +%s%N)-t)/1000000 )) ms" >> $S/snap-db.log
     rm -f $D/iu/var/lib/postgresql/snap/postmaster.pid
     echo killed > $S/main-exit; kill -9 -1 2>/dev/null; break
@@ -120,7 +123,7 @@ while :; do
   fi
   if [ "$MODE" = lane ] && [ -z "${NODB:-}" ] && [ -n "$LAST" ] && [ "$id" = "$LAST" ]; then
     t=$(date +%s%N)
-    chroot $D/img su-exec postgres pg_basebackup -h /var/run/postgresql -p 15432 -U rekey -D /var/lib/postgresql/snap -X stream -c fast > $S/snap-db.log 2>&1
+    chroot $D/img $SUEX postgres pg_basebackup -h /var/run/postgresql -p 15432 -U $DBUSER -D /var/lib/postgresql/snap -X stream -c fast > $S/snap-db.log 2>&1
     echo "db copy at the last hold: exit $? $(( ($(date +%s%N)-t)/1000000 )) ms" >> $S/snap-db.log
   fi
   ht ack $id; echo ok > $C/ack
@@ -128,7 +131,7 @@ done
 while [ ! -e $S/main-exit ]; do sleep 0.1; done
 if [ "$MODE" = lane ] && [ -z "${NODB:-}" ]; then   # the end of the slice: wait for the job's backends to exit (their counters flush), then read
   for i in $(seq 1 300); do
-    n=$(PGPASSWORD=rekey psql -h 127.0.0.1 -p 15432 -U rekey -d rekey -qAtX -c "select count(*) from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid()" 2>/dev/null)
+    n=$(PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15432 -U $DBUSER -d $DBMAINT -qAtX -c "select count(*) from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid()" 2>/dev/null)
     [ "$n" = 0 ] && break; sleep 0.1; done
   echo "client backends left at the end: ${n:-?}" > $S/stats-end.log
   stats $S/stats-end.json; stats $S/catalog.json catalog
