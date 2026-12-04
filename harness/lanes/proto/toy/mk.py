@@ -1,0 +1,54 @@
+# toy/mk.py DIR VITEST_VERSION : a toy Vitest project for the port check (provability scan, point 7.2): the 7 must-fail
+# fixtures of tests/test_lanes_corpus_scan.py as real Vitest files against the lane's Postgres (rekey's service, database
+# rekey_test, the job's port 5432), one fixture per directory, picked by TOYFIX. globalSetup creates the tables (idempotent,
+# so C1's second run changes nothing); setupFiles' beforeEach is the suite's reset (truncate t). Files run in name order
+# (a name-sorting sequencer), so key F<i> is file f<i>.
+import json, os, sys
+D, V = sys.argv[1], sys.argv[2]
+os.makedirs(D, exist_ok=True)
+json.dump({'name': 'fenvix-toy', 'private': True, 'type': 'module', 'devDependencies': {'vitest': V, 'pg': '8.13.1'}},
+          open(D + '/package.json', 'w'), indent=1)
+open(D + '/vitest.config.mjs', 'w').write('''import { defineConfig } from 'vitest/config';
+import { BaseSequencer } from 'vitest/node';
+class ByName extends BaseSequencer { async sort(files) { return [...files].sort((a, b) => a.moduleId.localeCompare(b.moduleId)); } }
+export default defineConfig({ test: { include: [process.env.TOYFIX + '/*.test.mjs'], globalSetup: ['./global-setup.mjs'],
+  setupFiles: ['./setup.mjs'], sequence: { sequencer: ByName }, testTimeout: 30000, hookTimeout: 30000 } });
+''')
+URL = "process.env.TEST_DATABASE_URL"
+open(D + '/db.mjs', 'w').write('''import pg from 'pg';
+export const client = () => { const c = new pg.Client({ connectionString: %s }); return c; };
+''' % URL)
+open(D + '/global-setup.mjs', 'w').write('''import { client } from './db.mjs';
+export default async function () {
+  const c = client(); await c.connect();
+  await c.query(`create table if not exists t(id serial primary key, v text); create table if not exists x(id int primary key, v text);
+    create table if not exists u(id int primary key); create table if not exists w(id serial primary key, v text)`);
+  await c.end();
+}
+''')
+open(D + '/setup.mjs', 'w').write('''import { beforeEach, afterAll } from 'vitest';
+import { client } from './db.mjs';
+const c = client(); await c.connect();
+globalThis.db = c;
+beforeEach(async () => { await c.query('truncate t restart identity'); });
+afterAll(async () => { await c.end(); });
+''')
+FIX = {
+ 'fx1': [["insert into x values (1, 'from f0')"], ["insert into t(v) values ('a')"], ["select v from x"], ["select 1"]],
+ 'fx2': [["insert into x values (1, 'from f0')"], ["select 1"], ["select 1"], ["insert into w(v) values ('w')", "select v from x"]],
+ 'fx3': [["select 1"], ["insert into x values (7, 'fixed') on conflict do nothing"], ["select v from x"], ["select count(*) from x"]],
+ 'fx4': [["insert into u values (1)"], ["select 1"], ["insert into w(v) select 'only-if-u-empty' where not exists (select 1 from u)"], ["select count(*) from w"]],
+ 'fx5': [["select pg_sleep(0.5)"]] * 8,
+ 'fx6': [["insert into x values (1, 'slice 1')"], ["select 1"], ["select 1"], ["select 1"], ["select v from x"], ["select 1"]],
+ 'fx7': [["insert into t(v) values ('a'), ('b')"], ["insert into t(v) values ('c')"], ["select count(*) from t"], ["select 1"]],
+}
+for fx, files in FIX.items():
+    os.makedirs(D + '/' + fx, exist_ok=True)
+    for i, sqls in enumerate(files):
+        dns = "await (await import('node:dns')).promises.lookup('example.com').catch(() => null);\n    " if fx == 'fx5' and i == 5 else ''
+        open('%s/%s/f%d.test.mjs' % (D, fx, i), 'w').write('''import { it } from 'vitest';
+it('f%d', async () => {
+    %sfor (const q of %s) await globalThis.db.query(q);
+});
+''' % (i, dns, json.dumps(sqls)))
+print('toy project', D, 'vitest', V)
