@@ -76,7 +76,7 @@ if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project w
   for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15432 && break; sleep 0.05; done
   if ! pg_isready -q -h 127.0.0.1 -p 15432; then   # no database within 60 s: the lane ends, its boundary or file fails
     echo "lane database did not start" > $S/error; echo nodb > $S/main-exit; kill -9 $PGPID 2>/dev/null; exit 1; fi
-  python3 $H/proxy.py 5432 15432 $S/proxy.sock > $S/proxy.log 2>&1 & PXPID=$!
+  python3 $H/proxy.py ${JOBPGPORT:-5432} 15432 $S/proxy.sock > $S/proxy.log 2>&1 & PXPID=$!
   for i in $(seq 1 1200); do [ -S $S/proxy.sock ] && break; sleep 0.05; done
   echo "$PGPID $PXPID" > $S/hookpids
   # relfilenodes at job start: from this lane's own copy of the job-start data; a verification lane uses lane 1's

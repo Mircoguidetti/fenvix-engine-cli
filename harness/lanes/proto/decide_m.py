@@ -32,6 +32,22 @@ from collections import Counter
 D, O = sys.argv[1], sys.argv[2]
 H = os.path.dirname(os.path.abspath(__file__))
 def emit(*a): print(*a, flush=True)
+if os.path.exists(D + '/no-lane-db'):   # E3: the job's address could not be decided: no lane database started
+    emit('JOB -> WJ: no lane database: %s' % open(D + '/no-lane-db').read().strip())
+    open(O + '/next.txt', 'w').write('wj\n'); sys.exit(0)
+def _names_pg_hba():   # E3: a job any of whose test files names pg_hba in its source runs WJ (its tests read the auth config)
+    try: files = [x for x in open(D + '/1/order').read().split('\n') if x]
+    except OSError: return []
+    out = []
+    for f in files:
+        try:
+            if 'pg_hba' in open(f, errors='replace').read(): out.append(f)
+        except OSError: out.append(f + ' (unreadable: doubt)')
+    return out
+_pghba = _names_pg_hba()
+if _pghba:
+    emit('JOB -> WJ: a test file names pg_hba: %s' % ', '.join(_pghba[:5]))
+    open(O + '/next.txt', 'w').write('wj\n'); sys.exit(0)
 if os.path.exists(D + '/orders-differ'):
     emit('JOB -> WJ: the lanes computed different serial orders (R7-2 cannot hold: row 8)')
     open(O + '/next.txt', 'w').write('wj\n'); sys.exit(0)

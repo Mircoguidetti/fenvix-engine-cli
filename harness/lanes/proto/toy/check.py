@@ -28,4 +28,18 @@ def tests(p):
 ser, lane = tests('%s/v%s-fx8/serial/results.json' % (O, V)), tests('%s/v%s-fx8/scan/rec/1/results.json' % (O, V))
 t = 'a wrong password is refused'
 check('8 a wrong password is refused in the lane as in serial', ser.get(t) == 'passed' and lane.get(t) == 'passed', 'serial %s, lane %s' % (ser.get(t), lane.get(t)))
+ser, lane = tests('%s/v%s-fx9/serial/results.json' % (O, V)), tests('%s/v%s-fx9/scan/rec/1/results.json' % (O, V))
+t = 'a connection with no password is accepted'
+check('9 all-trust service: no password accepted in the lane as in serial', ser.get(t) == 'passed' and lane.get(t) == 'passed', 'serial %s, lane %s' % (ser.get(t), lane.get(t)))
+def job(fx):
+    d = '%s/v%s-%s' % (O, V, fx)
+    nxt = (open(d + '/next.txt').read().split() or ['?'])[0] if os.path.exists(d + '/next.txt') else '?'
+    dec = open(d + '/decision.txt').read() if os.path.exists(d + '/decision.txt') else ''
+    wj = tests(d + '/rec/wj/results.json')
+    return nxt, dec, wj
+nxt, dec, wj = job('fx10')
+check('10 the job address not decided (host network): no lane database, the job runs WJ', nxt == 'wj' and 'no lane database' in dec and wj and all(v == 'passed' for v in wj.values()), 'next %s; %s; WJ tests %s' % (nxt, (dec.splitlines() or [''])[0][:150], wj))
+nxt, dec, wj = job('fx11')
+check('11 a test file names pg_hba: the job runs WJ', nxt == 'wj' and 'names pg_hba' in dec and wj and all(v == 'passed' for v in wj.values()), 'next %s; %s; WJ tests %s' % (nxt, (dec.splitlines() or [''])[0][:150], wj))
+print('PORT FIXTURES 1-7: %d/7 pass' % sum(res[:7]))
 print('PORT PASSES' if all(res) else 'PORT FAILS', 'Vitest', V)

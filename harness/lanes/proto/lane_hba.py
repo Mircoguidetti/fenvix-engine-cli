@@ -8,6 +8,7 @@
 # engine's pg_basebackup over the unix socket) stay as they are. A host line this cannot decide (host names, samehost,
 # samenet, an include) fails: exit 1, the lane's database does not start (fail-closed).
 import ipaddress, sys
+if len(sys.argv) < 3 or not sys.argv[2].strip(): sys.exit("no job address: the measured address differs from docker's gateway (pgcopy.sh gateway.check)")
 orig, addr = sys.argv[1], ipaddress.ip_address(sys.argv[2])
 out = ['# fenvix lane: host lines as the service applies them to the job at %s, seen here from the proxy' % addr]
 for l in open(orig).read().splitlines():

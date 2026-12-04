@@ -47,7 +47,7 @@ def doors(v):
             sc, fam, addr, port = h[4], h[5], h[6], h[7]
             if fam == 'fam16' and (sc == 'bind' or (len(h) > 8 and nlp.get((h[3], h[8])) == 0 and addr.isdigit() and int(addr) in (18, 22) and int(port) & 0x300 == 0x300)): continue   # M3b
             if sc == 'bind': out.append('bind %s %s:%s' % (fam, addr, port)); continue
-            if fam == 'inet' and addr == '127.0.0.1' and port == '5432': continue
+            if fam == 'inet' and addr == '127.0.0.1' and port == os.environ.get('JOBPGPORT', '5432'): continue
             if fam == 'unix' and sc == 'connect' and conn.get((h[1], h[3])) == -2: continue
             out.append('%s %s %s:%s' % (sc, fam, addr, port))
     return out
