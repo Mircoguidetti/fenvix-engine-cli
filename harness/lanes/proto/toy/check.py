@@ -22,4 +22,10 @@ b2 = next((e for e in b if e.get('slice') == 2), {}); b3 = next((e for e in b if
 check('6 engine: boundary 2 held by the read-set rule, boundary 3 fails by I1', bool(b) and b2.get('held') is True and 'read-set' in (b2.get('why') or '') and b3.get('held') is False and 'I1' in (b3.get('why') or ''), 'b2: %s | b3: %s' % (str(b2.get('why'))[:120], str(b3.get('why'))[:160]))
 d = scan('fx7'); c = (d or {}).get('cuts', {}).get('2', {})
 check('7 a table the reset empties is not differing', bool(d) and c.get('provable') is True and 'public.t' not in c.get('differing', ['public.t']), str(c.get('why'))[:160])
+def tests(p):
+    try: return {a['title']: a['status'] for r in json.load(open(p))['testResults'] for a in r['assertionResults']}
+    except (OSError, ValueError, KeyError): return {}
+ser, lane = tests('%s/v%s-fx8/serial/results.json' % (O, V)), tests('%s/v%s-fx8/scan/rec/1/results.json' % (O, V))
+t = 'a wrong password is refused'
+check('8 a wrong password is refused in the lane as in serial', ser.get(t) == 'passed' and lane.get(t) == 'passed', 'serial %s, lane %s' % (ser.get(t), lane.get(t)))
 print('PORT PASSES' if all(res) else 'PORT FAILS', 'Vitest', V)
