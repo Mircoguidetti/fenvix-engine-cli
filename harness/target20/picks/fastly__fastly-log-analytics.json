@@ -4,7 +4,6 @@
  "test_workflow_file": ".github/workflows/ci.yml",
  "caller_job": null,
  "test_job_names": [
-  "Backend\\ \\(Python\\)",
   "Frontend\\ \\(Node\\)"
  ],
  "events": [
@@ -22,42 +21,6 @@
   }
  ],
  "jobs": [
-  {
-   "job_id": "backend",
-   "name": "Backend (Python)",
-   "postgres": "https://raw.githubusercontent.com/fastly/fastly-log-analytics/f6667ceb4664096ed5e4c04872bac7a915bbbece/.github/workflows/ci.yml#L31 services.postgres.image postgres:16-alpine",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/fastly/fastly-log-analytics/f6667ceb4664096ed5e4c04872bac7a915bbbece/.github/workflows/ci.yml#L247 step: uv run pytest -n auto -m \"not terraform_cli and not flaky_quarantine\" --cov=backend --cov-report="
-    ]
-   },
-   "key_env": [],
-   "backend_start": null,
-   "cmd": "uv run pytest -n auto -m \"not terraform_cli and not flaky_quarantine\" --cov=backend --cov-report=",
-   "library": null,
-   "app_test": "test target: `uv run pytest -n auto -m \"not terraform_cli and not flaky_quarantine\" --cov=backend --cov-report=` in .",
-   "step_env": {
-    "FALCO_REQUIRED": "1",
-    "TERRAFORM_VALIDATE": "1",
-    "TFLINT_REQUIRED": "1"
-   },
-   "env": {
-    "METADATA_DSN": "postgresql://fla:fla_test_password@localhost:5432/ducklake_test",
-    "DUCKLAKE_CATALOG": "postgresql://fla:fla_test_password@localhost:5432/ducklake_test",
-    "FALCO_REQUIRED": "1",
-    "TERRAFORM_VALIDATE": "1",
-    "TFLINT_REQUIRED": "1"
-   },
-   "regex": "Backend\\ \\(Python\\)",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {},
-    "dynamic": false,
-    "cmd_shard": false
-   }
-  },
   {
    "job_id": "frontend",
    "name": "Frontend (Node)",
@@ -88,13 +51,14 @@
    }
   }
  ],
- "runner": "pytest",
+ "runner": "vitest",
  "alternatives": [],
  "library_skipped": [],
  "ci_parallel": [
   "yes",
-  "pytest -n auto https://raw.githubusercontent.com/fastly/fastly-log-analytics/f6667ceb4664096ed5e4c04872bac7a915bbbece/.github/workflows/ci.yml#L247",
-  "",
-  ""
- ]
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/fastly/fastly-log-analytics/f6667ceb4664096ed5e4c04872bac7a915bbbece/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/fastly/fastly-log-analytics/f6667ceb4664096ed5e4c04872bac7a915bbbece/frontend/vitest.config.ts",
+  "config without a serial key"
+ ],
+ "w2_9": "re-picked: the pytest job is off-target"
 }

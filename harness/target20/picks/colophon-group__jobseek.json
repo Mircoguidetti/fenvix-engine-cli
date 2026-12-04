@@ -4,7 +4,6 @@
  "test_workflow_file": ".github/workflows/ci.yml",
  "caller_job": null,
  "test_job_names": [
-  "Native\\ ordinary\\ execution\\ \\(queue\\)",
   "Test\\ Company\\ Reference\\ Contract",
   "Migration\\ Drift",
   "Test\\ Web\\ PostgreSQL\\ Retirement"
@@ -24,42 +23,6 @@
  ],
  "jobs": [
   {
-   "job_id": "test-go-ordinary",
-   "name": "Native ordinary execution (${{ matrix.lane }})",
-   "postgres": "https://raw.githubusercontent.com/colophon-group/jobseek/73a86b1410e7a91f35f1acb58336a4d8386d81c3/.github/workflows/ci.yml#L402 services.postgres.image docker.io/library/postgres:17-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/colophon-group/jobseek/73a86b1410e7a91f35f1acb58336a4d8386d81c3/.github/workflows/ci.yml#L566 step: uv run --frozen pytest -q tests/test_ordinary_ownership.py tests/test_ordinary_go_cutover.py"
-    ]
-   },
-   "key_env": [],
-   "cmd": "uv run --frozen pytest -q tests/test_ordinary_ownership.py tests/test_ordinary_go_cutover.py",
-   "step_env": {},
-   "env": {
-    "NATIVE_GO_MODULES": "${{ matrix.modules }}",
-    "NATIVE_GO_TEST_TIMEOUT": "${{ matrix.test_timeout }}",
-    "LOCAL_DATABASE_URL": "postgresql://crawler:crawler@127.0.0.1:5432/jobseek_ordinary_worker_test",
-    "JOBSEEK_ORDINARY_QUEUE_TEST_DATABASE_URL": "postgresql://crawler:crawler@127.0.0.1:5432/jobseek_ordinary_worker_test",
-    "JOBSEEK_ORDINARY_QUEUE_REQUIRE_POSTGRES": "1",
-    "JOBSEEK_ORDINARY_QUEUE_REQUIRE_REDIS": "1"
-   },
-   "regex": "Native\\ ordinary\\ execution\\ \\(queue\\)",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {
-     "lane": "queue",
-     "modules": "api-sniffer-monitor oracle-hcm ordinary-queue typesense-exporter",
-     "test_timeout": "40m"
-    },
-    "dynamic": false,
-    "cmd_shard": false
-   },
-   "app_test": "test target: `uv run --frozen pytest -q tests/test_ordinary_ownership.py tests/test_ordinary_go_cutover.py` in apps/crawler",
-   "backend_start": null
-  },
-  {
    "job_id": "test-company-reference",
    "name": "Test Company Reference Contract",
    "postgres": "https://raw.githubusercontent.com/colophon-group/jobseek/73a86b1410e7a91f35f1acb58336a4d8386d81c3/.github/workflows/ci.yml#L402 services.postgres.image docker.io/library/postgres:17-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193",
@@ -71,7 +34,10 @@
     ]
    },
    "key_env": [],
+   "backend_start": null,
    "cmd": "node --test scripts/company-reference-rehearsal.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/company-reference-rehearsal.test.mjs` in .",
    "step_env": {
     "WEB_POSTGRES_BACKUP_LOCAL_RESTORE": "1"
    },
@@ -86,9 +52,7 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   },
-   "app_test": "test target: `node --test scripts/company-reference-rehearsal.test.mjs` in .",
-   "backend_start": null
+   }
   },
   {
    "job_id": "migration-drift",
@@ -102,7 +66,10 @@
     ]
    },
    "key_env": [],
+   "backend_start": null,
    "cmd": "pnpm --filter @jobseek/web exec vitest run src/db/__tests__/mcp-feedback-migration.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @jobseek/web exec vitest run src/db/__tests__/mcp-feedback-migration.test.ts` in .",
    "step_env": {
     "MCP_FEEDBACK_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/jobseek_auth_fixture"
    },
@@ -118,9 +85,7 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   },
-   "app_test": "test target: `pnpm --filter @jobseek/web exec vitest run src/db/__tests__/mcp-feedback-migration.test.ts` in .",
-   "backend_start": null
+   }
   },
   {
    "job_id": "test-web-postgresql-retirement",
@@ -134,7 +99,10 @@
     ]
    },
    "key_env": [],
+   "backend_start": null,
    "cmd": "node --experimental-strip-types --test scripts/test-narrowed-worker-role.mjs",
+   "library": null,
+   "app_test": "test target: `node --experimental-strip-types --test scripts/test-narrowed-worker-role.mjs` in .",
    "step_env": {
     "WEB_DB_TEST_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres?sslmode=disable"
    },
@@ -147,18 +115,17 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   },
-   "app_test": "test target: `node --experimental-strip-types --test scripts/test-narrowed-worker-role.mjs` in .",
-   "backend_start": null
+   }
   }
  ],
- "runner": "pytest",
+ "runner": "node:test",
  "alternatives": [],
+ "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/colophon-group/jobseek/73a86b1410e7a91f35f1acb58336a4d8386d81c3/.github/workflows/ci.yml#L566",
-  "https://raw.githubusercontent.com/colophon-group/jobseek/73a86b1410e7a91f35f1acb58336a4d8386d81c3/apps/crawler/pyproject.toml",
-  "config without -n"
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/colophon-group/jobseek/73a86b1410e7a91f35f1acb58336a4d8386d81c3/.github/workflows/ci.yml#L1484",
+  "",
+  ""
  ],
- "library_skipped": []
+ "w2_9": "re-picked: the pytest job is off-target"
 }

@@ -1,15 +1,12 @@
 {
- "workflow_file": "sdk-python-ci.yml",
- "workflow_path": ".github/workflows/sdk-python-ci.yml",
- "test_workflow_file": ".github/workflows/sdk-python-ci.yml",
- "caller_job": null,
+ "workflow_file": "pr.yml",
+ "workflow_path": ".github/workflows/pr.yml",
+ "test_workflow_file": ".github/workflows/langwatch-app-ci.yml",
+ "caller_job": "app",
  "test_job_names": [
-  "test"
+  "app / package\\-suites\\ \\(.+?/.*?\\)"
  ],
  "events": [
-  {
-   "event": "push"
-  },
   {
    "event": "merge_group"
   },
@@ -17,81 +14,89 @@
    "event": "pull_request",
    "fork_ok": true,
    "branches": null
-  },
-  {
-   "event": "pull_request_target",
-   "fork_ok": true,
-   "branches": null
   }
  ],
  "jobs": [
   {
-   "job_id": "test",
-   "name": null,
-   "postgres": "https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/.github/workflows/sdk-python-ci.yml#L148 services.postgres.image postgres:16",
-   "runner": "pytest",
+   "job_id": "package-suites",
+   "name": "package-suites (${{ matrix.shard }}/${{ strategy.job-total }})",
+   "postgres": "https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/.github/workflows/langwatch-app-ci.yml#L1201 step: docker run -d --name postgres",
+   "runner": "vitest",
    "e2e": false,
    "evidence": {
     "runner": [
-     "https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/.github/workflows/sdk-python-ci.yml#L182 step: make test-unit",
-     "https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/sdks/python/Makefile#L3 make test-unit"
+     "https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/.github/workflows/langwatch-app-ci.yml#L1404 step: pnpm exec nx run-many -t test:repo --outputStyle=static",
+     "https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/modules/authz/process/package.json#L28 nx @langwatch/authz-process:test:repo: vitest run --config vitest.repo.config.ts"
     ]
    },
-   "key_env": [
-    "AZURE_OPENAI_API_KEY",
-    "OPENAI_API_KEY"
-   ],
-   "cmd": "make test-unit",
-   "step_env": {
-    "LANGWATCH_DEBUG": "true"
-   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/.github/workflows/langwatch-app-ci.yml#L1205 step `Start Postgres and Redis in the background`: postgres:16 &",
+   "cmd": "pnpm exec nx run-many -t test:repo --outputStyle=static",
+   "library": null,
+   "app_test": "test target: `pnpm exec nx run-many -t test:repo --outputStyle=static` in .",
+   "step_env": {},
    "env": {
-    "DATABASE_URL": "",
-    "BASE_HOST": "http://localhost:5560",
+    "BUILD_TIME": "true",
+    "BASE_HOST": "localhost:3000",
     "NEXTAUTH_SECRET": "nextauth-secret-for-ci-testing",
-    "NEXTAUTH_URL": "http://localhost:5560",
+    "NEXTAUTH_URL": "http://localhost:3000",
     "API_TOKEN_JWT_SECRET": "api-jwt-secret-for-ci-testing",
-    "CLICKHOUSE_URL": "http://default:ci_password@localhost:8123/langwatch",
+    "DATABASE_URL": "postgresql://langwatch_ci:ci_password@localhost:5432/langwatch_test",
+    "CLICKHOUSE_URL": "http://default:ci_password@localhost:8123/test_langwatch",
     "REDIS_URL": "redis://localhost:6379",
-    "NODE_ENV": "test",
-    "SKIP_ENV_VALIDATION": "true",
-    "OPS_PII_STRICT_PRESIDIO_REDACTION_DISABLED": "1",
-    "LANGWATCH_LICENSE_PUBLIC_KEY": "${{ secrets.TEST_LICENSE_PUBLIC_KEY }}",
-    "LANGWATCH_LOCAL_STORAGE_PATH": "/tmp/langwatch-test-storage",
-    "LANGWATCH_DEBUG": "true",
-    "HAVEN_SEED_LANGWATCH_API_KEY": "sk-lw-local-development-key",
-    "LANGWATCH_API_KEY": "sk-lw-local-development-key",
-    "LEGACY_PROJECT_KEY_FULL_ACCESS": "1",
-    "LANGWATCH_ENDPOINT": "http://localhost:5560",
-    "LANGWATCH_PROMPT_ID": "${{ secrets.PYTHON_SDK_LANGWATCH_PROMPT_ID }}",
-    "TEST_EVALUATION_SLUG": "test-evaluation",
-    "AZURE_OPENAI_API_KEY": "${{ secrets.PYTHON_SDK_AZURE_OPENAI_API_KEY }}",
-    "AZURE_OPENAI_ENDPOINT": "${{ secrets.PYTHON_SDK_AZURE_OPENAI_ENDPOINT }}",
-    "OPENAI_API_KEY": "${{ secrets.PYTHON_SDK_GATEWAY_VIRTUAL_KEY }}",
-    "OPENAI_BASE_URL": "https://gateway.langwatch.ai/v1",
-    "OPENAI_API_BASE": "https://gateway.langwatch.ai/v1"
+    "CI_REDIS_URL": "redis://localhost:6379",
+    "CI_CLICKHOUSE_URL": "http://default:ci_password@localhost:8123/test_langwatch",
+    "LANGWATCH_TEST_DATABASE_URL": "postgresql://langwatch_ci:ci_password@localhost:5432/langwatch_test",
+    "LANGWATCH_TEST_REDIS_URL": "redis://localhost:6379",
+    "LANGWATCH_TEST_CLICKHOUSE_URL": "http://default:ci_password@localhost:8123",
+    "LANGWATCH_NLP_SERVICE": "http://localhost:5561",
+    "LANGWATCH_ENDPOINT": "http://localhost:3000",
+    "VITEST_ISOLATE_WORKER_REDIS": "1",
+    "VITEST_FS_MODULE_CACHE_DIR": "${{ github.workspace }}/node_modules/.vitest-cache",
+    "CI": "true",
+    "INSTALL": "${{ inputs.install }}",
+    "EVENT": "${{ github.event_name }}",
+    "REF": "${{ github.ref }}",
+    "SAME_REPO": "${{ github.event.pull_request.head.repo.full_name == github.repository }}",
+    "ACTOR": "${{ github.actor }}",
+    "ACCOUNT_ID": "${{ inputs.account-id }}",
+    "NX_CACHE_AWS_ACCESS_KEY_ID": "${{ steps.aws.outputs.aws-access-key-id }}",
+    "NX_CACHE_AWS_SECRET_ACCESS_KEY": "${{ steps.aws.outputs.aws-secret-access-key }}",
+    "NX_CACHE_AWS_SESSION_TOKEN": "${{ steps.aws.outputs.aws-session-token }}",
+    "NX_CACHE_AWS_CREDENTIAL_EXPIRATION": "${{ steps.aws.outputs.aws-expiration }}",
+    "CLICKHOUSE_PASSWORD": "ci_password",
+    "GH_TOKEN": "${{ github.token }}",
+    "GH_REPO": "${{ github.repository }}",
+    "CACHE_REF": "${{ github.ref }}",
+    "CACHE_PREFIX": "${{ inputs.prefix }}",
+    "CACHE_SHA": "${{ github.sha }}",
+    "NX_CACHE_DIRECTORY": "${{ github.workspace }}/.nx/suites/cache",
+    "NX_WORKSPACE_DATA_DIRECTORY": "${{ github.workspace }}/.nx/suites/data",
+    "REQUIRE_HELM_TESTS": "1",
+    "PACKAGE_SUITES_SHARD": "${{ matrix.shard }}/${{ strategy.job-total }}",
+    "PACKAGE_SUITES_CONCURRENCY": "2",
+    "PACKAGE_SUITES_ONLY": "${{ needs.affected.outputs.projects }}",
+    "TEST_READS_OUT": "${{ runner.temp }}/test-reads"
    },
-   "regex": "test",
+   "regex": "app / package\\-suites\\ \\(.+?/.*?\\)",
    "matrix": {
-    "shard_axes": [],
+    "shard_axes": [
+     "shard"
+    ],
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   },
-   "app_test": "test target: `make test-unit` in sdks/python; library target (workflow file sdk-python-ci.yml names a library/SDK/client package) counts: the job starts the app backend",
-   "backend_start": "https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/.github/workflows/sdk-python-ci.yml#L262 step `Start LangWatch server and worker`: API_PORT=5560 NODE_ENV=production pnpm --filter @langwatch/platform-api start > /tmp/langwatch-server.log 2>&1 &"
+   }
   }
  ],
- "runner": "pytest",
- "alternatives": [
-  [
-   "pr.yml",
-   ".github/workflows/langwatch-app-ci.yml"
-  ]
- ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/sdks/python/Makefile#L3"
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/modules/authz/process/package.json#L28",
+  "",
+  ""
  ],
- "library_skipped": []
+ "w2_9": "re-picked: the pytest job is off-target"
 }

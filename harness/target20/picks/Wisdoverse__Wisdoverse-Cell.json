@@ -4,7 +4,6 @@
  "test_workflow_file": ".github/workflows/ci.yml",
  "caller_job": null,
  "test_job_names": [
-  "Migration\\ round\\-trip",
   "Frontend\\ lint,\\ tests,\\ audit"
  ],
  "events": [
@@ -18,50 +17,6 @@
   }
  ],
  "jobs": [
-  {
-   "job_id": "migrations",
-   "name": "Migration round-trip",
-   "postgres": "https://raw.githubusercontent.com/Wisdoverse/Wisdoverse-Cell/01657d1fc36dba83391b5c715eb06974686bce1e/.github/workflows/ci.yml#L122 services.postgres.image postgres:18",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/Wisdoverse/Wisdoverse-Cell/01657d1fc36dba83391b5c715eb06974686bce1e/.github/workflows/ci.yml step: python -m pytest -q    tests/control_plane/test_execution_governance.py    tests/control_plane/test_outcome_acceptance.py    tests/control_plane/test_parent_del"
-    ]
-   },
-   "key_env": [],
-   "backend_start": null,
-   "cmd": "python -m pytest -q    tests/control_plane/test_execution_governance.py    tests/control_plane/test_outcome_acceptance.py    tests/control_plane/test_parent_delivery.py    tests/control_plane/test_work_item_use_cases.py    shared/evolution/tests/test_skill_release_postgres.py    tests/integration/test_control_plane_command_connections.py    -k postgres --junitxml=/tmp/execution-concurrency.xml",
-   "library": null,
-   "app_test": "test target: `python -m pytest -q    tests/control_plane/test_execution_governance.py    tests/control_plane/test_outcome_acceptance.py    tests/control_plane/test_parent_del` in .",
-   "step_env": {
-    "TEST_DATABASE_URL": "postgresql+asyncpg://wisdoverse_cell:wisdoverse_cell@127.0.0.1:5433/wisdoverse_cell_migration_test"
-   },
-   "env": {
-    "PGHOST": "127.0.0.1",
-    "PGPORT": "5433",
-    "PGDATABASE": "wisdoverse_cell_migration_test",
-    "PGUSER": "wisdoverse_cell",
-    "PGPASSWORD": "wisdoverse_cell",
-    "TEST_DATABASE_URL": "postgresql+asyncpg://wisdoverse_cell:wisdoverse_cell@127.0.0.1:5433/wisdoverse_cell_migration_test",
-    "TEST_QA_VERIFIED_DATABASE_URL": "postgresql+asyncpg://wisdoverse_cell:wisdoverse_cell@127.0.0.1:5433/wisdoverse_cell_migration_test",
-    "TEST_REDIS_URL": "redis://127.0.0.1:6379/0",
-    "POSTGRES_HOST": "127.0.0.1",
-    "POSTGRES_PORT": "5433",
-    "POSTGRES_USER": "wisdoverse_cell",
-    "POSTGRES_PASSWORD": "wisdoverse_cell",
-    "POSTGRES_DB": "wisdoverse_cell_migration_test",
-    "CONTROL_PLANE_ENABLED": "true",
-    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}"
-   },
-   "regex": "Migration\\ round\\-trip",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {},
-    "dynamic": false,
-    "cmd_shard": false
-   }
-  },
   {
    "job_id": "frontend",
    "name": "Frontend lint, tests, audit",
@@ -97,13 +52,14 @@
    }
   }
  ],
- "runner": "pytest",
+ "runner": "vitest",
  "alternatives": [],
  "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/Wisdoverse/Wisdoverse-Cell/01657d1fc36dba83391b5c715eb06974686bce1e/.github/workflows/ci.yml",
-  "https://raw.githubusercontent.com/Wisdoverse/Wisdoverse-Cell/01657d1fc36dba83391b5c715eb06974686bce1e/pyproject.toml",
-  "config without -n"
- ]
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Wisdoverse/Wisdoverse-Cell/01657d1fc36dba83391b5c715eb06974686bce1e/frontend/package.json#L12",
+  "https://raw.githubusercontent.com/Wisdoverse/Wisdoverse-Cell/01657d1fc36dba83391b5c715eb06974686bce1e/frontend/vitest.config.ts",
+  "config without a serial key"
+ ],
+ "w2_9": "re-picked: the pytest job is off-target"
 }

@@ -4,7 +4,6 @@
  "test_workflow_file": ".github/workflows/ci.yml",
  "caller_job": "ci",
  "test_job_names": [
-  "ci / control\\-plane",
   "ci / ui"
  ],
  "events": [
@@ -13,36 +12,6 @@
   }
  ],
  "jobs": [
-  {
-   "job_id": "control-plane",
-   "name": null,
-   "postgres": "https://raw.githubusercontent.com/lumewarp/lumewarp/27973ada2a38e986293819606b9a54acd2e173ee/.github/workflows/ci.yml#L355 services.postgres.image postgres:16",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/lumewarp/lumewarp/27973ada2a38e986293819606b9a54acd2e173ee/.github/workflows/ci.yml#L376 step: uv run pytest"
-    ]
-   },
-   "key_env": [],
-   "backend_start": null,
-   "cmd": "uv run pytest",
-   "library": null,
-   "app_test": "test target: `uv run pytest` in control-plane",
-   "step_env": {},
-   "env": {
-    "PYTHONDONTWRITEBYTECODE": "1",
-    "E2E_GATEWAY_BIN": "/nonexistent",
-    "E2E_MOCK_BIN": "/nonexistent"
-   },
-   "regex": "ci / control\\-plane",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {},
-    "dynamic": false,
-    "cmd_shard": false
-   }
-  },
   {
    "job_id": "ui",
    "name": null,
@@ -73,13 +42,14 @@
    }
   }
  ],
- "runner": "pytest",
+ "runner": "node:test",
  "alternatives": [],
  "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/lumewarp/lumewarp/27973ada2a38e986293819606b9a54acd2e173ee/.github/workflows/ci.yml#L376",
-  "https://raw.githubusercontent.com/lumewarp/lumewarp/27973ada2a38e986293819606b9a54acd2e173ee/control-plane/pyproject.toml",
-  "config without -n"
- ]
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/lumewarp/lumewarp/27973ada2a38e986293819606b9a54acd2e173ee/ui/package.json#L11",
+  "",
+  ""
+ ],
+ "w2_9": "re-picked: the pytest job is off-target"
 }

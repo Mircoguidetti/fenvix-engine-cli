@@ -4,7 +4,6 @@
  "test_workflow_file": ".github/workflows/ci.yml",
  "caller_job": null,
  "test_job_names": [
-  "test\\-ai \\(3\\.12\\)",
   "test\\-db"
  ],
  "events": [
@@ -18,34 +17,6 @@
   }
  ],
  "jobs": [
-  {
-   "job_id": "test-ai",
-   "name": null,
-   "postgres": "https://raw.githubusercontent.com/push-dot/push-be/300eecb834c8bef2985284968c3ca718ec3be99e/.github/workflows/ci.yml#L96 services.postgres.image postgres:16.15@sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/push-dot/push-be/300eecb834c8bef2985284968c3ca718ec3be99e/.github/workflows/ci.yml#L122 step: uv run --no-sync python -m pytest --cov=app --cov=push_bot --cov=push_agent --cov-report=term"
-    ]
-   },
-   "key_env": [],
-   "backend_start": null,
-   "cmd": "uv run --no-sync python -m pytest --cov=app --cov=push_bot --cov=push_agent --cov-report=term",
-   "library": null,
-   "app_test": "test target: `uv run --no-sync python -m pytest --cov=app --cov=push_bot --cov=push_agent --cov-report=term` in services/ai",
-   "step_env": {},
-   "env": {},
-   "regex": "test\\-ai \\(3\\.12\\)",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {
-     "python": "3.12"
-    },
-    "dynamic": false,
-    "cmd_shard": false
-   }
-  },
   {
    "job_id": "test-db",
    "name": null,
@@ -86,13 +57,14 @@
    }
   }
  ],
- "runner": "pytest",
+ "runner": "node:test",
  "alternatives": [],
  "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/push-dot/push-be/300eecb834c8bef2985284968c3ca718ec3be99e/.github/workflows/ci.yml#L122",
-  "https://raw.githubusercontent.com/push-dot/push-be/300eecb834c8bef2985284968c3ca718ec3be99e/services/ai/pyproject.toml",
-  "config without -n"
- ]
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/push-dot/push-be/300eecb834c8bef2985284968c3ca718ec3be99e/.github/workflows/ci.yml#L253",
+  "",
+  ""
+ ],
+ "w2_9": "re-picked: the pytest job is off-target"
 }

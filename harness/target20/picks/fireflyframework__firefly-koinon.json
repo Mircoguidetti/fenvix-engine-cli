@@ -4,7 +4,6 @@
  "test_workflow_file": ".github/workflows/product.yml",
  "caller_job": null,
  "test_job_names": [
-  "native\\-installation\\-postgres",
   "frontend"
  ],
  "events": [
@@ -18,42 +17,6 @@
   }
  ],
  "jobs": [
-  {
-   "job_id": "native-installation-postgres",
-   "name": null,
-   "postgres": "https://raw.githubusercontent.com/fireflyframework/firefly-koinon/3957a32048bd5a461cb5aa51b27c3a967f410534/.github/workflows/product.yml#L46 services.postgres.image pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/fireflyframework/firefly-koinon/3957a32048bd5a461cb5aa51b27c3a967f410534/.github/workflows/product.yml#L180 step: .venv/bin/python -m pytest -q tests/installation/test_installation_native_postgres.py tests/catalog/test_retired_system_folders.py tests/knowledge/test_search_b"
-    ]
-   },
-   "key_env": [],
-   "backend_start": null,
-   "cmd": ".venv/bin/python -m pytest -q tests/installation/test_installation_native_postgres.py tests/catalog/test_retired_system_folders.py tests/knowledge/test_search_batch_postgres.py tests/knowledge/test_index_publication_postgres.py tests/knowledge/test_native_readiness_postgres.py tests/answers/test_release_postgres.py tests/assistants/test_memory_authority_postgres.py tests/assistants/test_chat_navigation_pool_postgres.py tests/assistants/test_chat_output_pool_postgres.py tests/knowledge/bulk/test_bulk_pinned_postgres.py tests/knowledge/bulk/test_parallel_workers_postgres.py tests/knowledge/bulk/test_nested_destinations_postgres.py tests/knowledge/bulk_queries/test_nested_history_postgres.py tests/operations/test_bulk_ingestion_authority_postgres.py tests/knowledge/bulk/test_bulk_processing_recovery_postgres.py tests/knowledge/bulk/test_document_lineage_roundtrip_postgres.py tests/communications/test_email_recovery_postgres.py tests/profiles/test_preferences_postgres.py tests/security/test_oidc_session_postgres.py ../deploy/tests/test_operator_contact_cli.py ../deploy/tests/test_operator_cli_postgres.py tests/knowledge/test_mode_generations_postgres.py tests/knowledge/test_mode_activation_postgres.py tests/knowledge/test_mode_migration_postgres.py",
-   "library": null,
-   "app_test": "test target: `.venv/bin/python -m pytest -q tests/installation/test_installation_native_postgres.py tests/catalog/test_retired_system_folders.py tests/knowledge/test_search_b` in backend",
-   "step_env": {},
-   "env": {
-    "PYTHONPATH": "src:../packages/canon/src:../packages/structured/src",
-    "KOINON_INSTALLATION_ANN_TEST_PG_URL": "postgresql://postgres@127.0.0.1:5439/postgres",
-    "KOINON_ANSWER_RELEASE_TEST_PG_URL": "postgresql://postgres@127.0.0.1:5439/postgres",
-    "KOINON_ANSWER_PROOF_TEST_PG_URL": "postgresql://postgres@127.0.0.1:5439/postgres",
-    "KOINON_MEMORY_AUTHORITY_TEST_PG_URL": "postgresql://postgres@127.0.0.1:5439/postgres",
-    "KOINON_TEST_BULK_POSTGRES_URL": "postgresql://postgres@127.0.0.1:5439/postgres",
-    "KOINON_EMAIL_RECOVERY_TEST_PG_URL": "postgresql://postgres@127.0.0.1:5439/postgres",
-    "KOINON_PROFILE_PREFERENCES_TEST_PG_URL": "postgresql://postgres@127.0.0.1:5439/postgres",
-    "KOINON_KNOWLEDGE_OWNED_POSTGRES": "1"
-   },
-   "regex": "native\\-installation\\-postgres",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {},
-    "dynamic": false,
-    "cmd_shard": false
-   }
-  },
   {
    "job_id": "frontend",
    "name": null,
@@ -86,15 +49,14 @@
    }
   }
  ],
- "runner": "pytest",
+ "runner": "node:test",
  "alternatives": [],
- "library_skipped": [
-  ".github/workflows/product.yml job backend: test command targets tools/sdk/tests/test_folder_contract.py; no step starts the app backend"
- ],
+ "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/fireflyframework/firefly-koinon/3957a32048bd5a461cb5aa51b27c3a967f410534/.github/workflows/product.yml#L180",
-  "https://raw.githubusercontent.com/fireflyframework/firefly-koinon/3957a32048bd5a461cb5aa51b27c3a967f410534/backend/pyproject.toml",
-  "config without -n"
- ]
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/fireflyframework/firefly-koinon/3957a32048bd5a461cb5aa51b27c3a967f410534/frontend/package.json#L25",
+  "",
+  ""
+ ],
+ "w2_9": "re-picked: the pytest job is off-target"
 }

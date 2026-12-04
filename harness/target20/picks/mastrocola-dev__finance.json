@@ -4,7 +4,6 @@
  "test_workflow_file": ".github/workflows/ci.yml",
  "caller_job": null,
  "test_job_names": [
-  "test",
   "images"
  ],
  "events": [
@@ -21,39 +20,6 @@
  ],
  "jobs": [
   {
-   "job_id": "test",
-   "name": null,
-   "postgres": "https://raw.githubusercontent.com/mastrocola-dev/finance/242b0a0b4cdfafd9bec51ea1a11f90941c7acdd1/.github/workflows/ci.yml#L22 services.postgres.image postgres:16",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/mastrocola-dev/finance/242b0a0b4cdfafd9bec51ea1a11f90941c7acdd1/.github/workflows/ci.yml#L72 step: npm run ingest:test",
-     "https://raw.githubusercontent.com/mastrocola-dev/finance/242b0a0b4cdfafd9bec51ea1a11f90941c7acdd1/package.json#L26 ingest:test: uv --directory ingest run pytest"
-    ]
-   },
-   "key_env": [],
-   "cmd": "npm run ingest:test",
-   "step_env": {},
-   "env": {
-    "CI": "true",
-    "DATABASE_URL": "postgres://postgres:local@localhost:5432/finance",
-    "IMPORT_TOKEN_CAP": "400000",
-    "IMPORT_UPLOADS": ".imports",
-    "AUTH_MODE": "local",
-    "SERVICE_AGENT_REQUIRED": "true"
-   },
-   "regex": "test",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {},
-    "dynamic": false,
-    "cmd_shard": false
-   },
-   "app_test": "test target: `npm run ingest:test` in .",
-   "backend_start": null
-  },
-  {
    "job_id": "images",
    "name": null,
    "postgres": "https://raw.githubusercontent.com/mastrocola-dev/finance/242b0a0b4cdfafd9bec51ea1a11f90941c7acdd1/.github/workflows/ci.yml#L22 services.postgres.image postgres:16",
@@ -65,7 +31,10 @@
     ]
    },
    "key_env": [],
+   "backend_start": null,
    "cmd": "docker run --rm -e SERVICE_AGENT_REQUIRED=true -v \"$PWD/test:/app/test:ro\" -v \"$PWD/ingest/tests/fixtures:/app/ingest/tests/fixtures:ro\" finance-api node --test test/import/service-agent-contract.test.ts",
+   "library": null,
+   "app_test": "test target: `docker run --rm -e SERVICE_AGENT_REQUIRED=true -v \"$PWD/test:/app/test:ro\" -v \"$PWD/ingest/tests/fixtures:/app/ingest/tests/fixtures:ro\" finance-api node --test` in .",
    "step_env": {},
    "env": {
     "DATABASE_URL": "postgres://postgres:local@localhost:5432/finance",
@@ -79,18 +48,17 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   },
-   "app_test": "test target: `docker run --rm -e SERVICE_AGENT_REQUIRED=true -v \"$PWD/test:/app/test:ro\" -v \"$PWD/ingest/tests/fixtures:/app/ingest/tests/fixtures:ro\" finance-api node --test` in .",
-   "backend_start": null
+   }
   }
  ],
- "runner": "pytest",
+ "runner": "node:test",
  "alternatives": [],
+ "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/mastrocola-dev/finance/242b0a0b4cdfafd9bec51ea1a11f90941c7acdd1/package.json#L26",
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/mastrocola-dev/finance/242b0a0b4cdfafd9bec51ea1a11f90941c7acdd1/.github/workflows/ci.yml#L127",
   "",
   ""
  ],
- "library_skipped": []
+ "w2_9": "re-picked: the pytest job is off-target"
 }

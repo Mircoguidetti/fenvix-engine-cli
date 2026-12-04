@@ -1,10 +1,10 @@
 {
- "workflow_file": "pytest.yml",
- "workflow_path": ".github/workflows/pytest.yml",
- "test_workflow_file": ".github/workflows/pytest.yml",
+ "workflow_file": "zap.yml",
+ "workflow_path": ".github/workflows/zap.yml",
+ "test_workflow_file": ".github/workflows/zap.yml",
  "caller_job": null,
  "test_job_names": [
-  "pytest\\-postgres"
+  "zap\\-baseline"
  ],
  "events": [
   {
@@ -13,61 +13,54 @@
   {
    "event": "pull_request",
    "fork_ok": true,
-   "branches": null
+   "branches": [
+    "main"
+   ]
   }
  ],
  "jobs": [
   {
-   "job_id": "pytest-postgres",
+   "job_id": "zap-baseline",
    "name": null,
-   "postgres": "https://raw.githubusercontent.com/Trustpoint-Project/trustpoint/49a618e1abfd130523fa578a976b39dea0ad2c17/.github/workflows/pytest.yml#L105 services.postgres.image postgres:18.7",
-   "runner": "pytest",
+   "postgres": "https://raw.githubusercontent.com/Trustpoint-Project/trustpoint/49a618e1abfd130523fa578a976b39dea0ad2c17/.github/workflows/zap.yml#L55 compose step: docker compose up (postgres image in docker-compose.softhsm.yml)",
+   "runner": "node:test",
    "e2e": false,
    "evidence": {
     "runner": [
-     "https://raw.githubusercontent.com/Trustpoint-Project/trustpoint/49a618e1abfd130523fa578a976b39dea0ad2c17/.github/workflows/pytest.yml step: uv run pytest    trustpoint/users/tests/test_service_accounts.py    trustpoint/devices/tests/test_gds_push_audit_regressions.py    trustpoint/workflows2/tests/t"
+     "https://raw.githubusercontent.com/Trustpoint-Project/trustpoint/49a618e1abfd130523fa578a976b39dea0ad2c17/.github/workflows/zap.yml#L84 step: node --test tests/docker_security/browser_diagnostics.test.cjs"
     ]
    },
    "key_env": [],
-   "cmd": "uv run pytest    trustpoint/users/tests/test_service_accounts.py    trustpoint/devices/tests/test_gds_push_audit_regressions.py    trustpoint/workflows2/tests/test_dispatch.py    trustpoint/workflows2/tests/test_worker.py    trustpoint/workflows2/tests/test_crash_recovery.py    -q -o md_report=false",
-   "step_env": {},
-   "env": {
-    "TRUSTPOINT_OPERATIONAL_DATABASE": "postgresql",
-    "DATABASE_ENGINE": "django.db.backends.postgresql",
-    "DATABASE_HOST": "127.0.0.1",
-    "DATABASE_PORT": "5432",
-    "POSTGRES_DB": "trustpoint_db",
-    "DATABASE_USER": "admin",
-    "DATABASE_PASSWORD": "testing321",
-    "PYTHON_PATH": "${{ steps.python.outputs.python-path }}"
+   "backend_start": null,
+   "cmd": "node --test tests/docker_security/browser_diagnostics.test.cjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/docker_security/browser_diagnostics.test.cjs` in .",
+   "step_env": {
+    "TP_CSP_USERNAME": "zap-admin",
+    "TP_CSP_PASSWORD": "synthetic-zap-ci-password-321"
    },
-   "regex": "pytest\\-postgres",
+   "env": {
+    "ZAP_IMAGE": "ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af",
+    "TP_CSP_USERNAME": "zap-admin",
+    "TP_CSP_PASSWORD": "synthetic-zap-ci-password-321"
+   },
+   "regex": "zap\\-baseline",
    "matrix": {
     "shard_axes": [],
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   },
-   "app_test": "test target: `uv run pytest    trustpoint/users/tests/test_service_accounts.py    trustpoint/devices/tests/test_gds_push_audit_regressions.py    trustpoint/workflows2/tests/t` in .",
-   "backend_start": null
+   }
   }
  ],
- "runner": "pytest",
- "alternatives": [
-  [
-   "zap.yml",
-   ".github/workflows/zap.yml"
-  ],
-  [
-   "test-migrations-compatibility.yml",
-   ".github/workflows/test-migrations-compatibility.yml"
-  ]
- ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/Trustpoint-Project/trustpoint/49a618e1abfd130523fa578a976b39dea0ad2c17/.github/workflows/pytest.yml",
-  "https://raw.githubusercontent.com/Trustpoint-Project/trustpoint/49a618e1abfd130523fa578a976b39dea0ad2c17/pyproject.toml",
-  "config without -n"
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Trustpoint-Project/trustpoint/49a618e1abfd130523fa578a976b39dea0ad2c17/.github/workflows/zap.yml#L84",
+  "",
+  ""
  ],
- "library_skipped": []
+ "w2_9": "re-picked: the pytest job is off-target"
 }

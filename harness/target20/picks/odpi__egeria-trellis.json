@@ -1,10 +1,10 @@
 {
- "workflow_file": "egeria-advisor.yml",
- "workflow_path": ".github/workflows/egeria-advisor.yml",
- "test_workflow_file": ".github/workflows/egeria-advisor.yml",
+ "workflow_file": "resource-explorer.yml",
+ "workflow_path": ".github/workflows/resource-explorer.yml",
+ "test_workflow_file": ".github/workflows/resource-explorer.yml",
  "caller_job": null,
  "test_job_names": [
-  "ea\\-tests"
+  "re\\-tests"
  ],
  "events": [
   {
@@ -18,18 +18,22 @@
  ],
  "jobs": [
   {
-   "job_id": "ea-tests",
-   "name": "ea-tests",
-   "postgres": "https://raw.githubusercontent.com/odpi/egeria-trellis/e98f1c53b83950bd3873dd6424ef99ba57ca29e4/.github/workflows/egeria-advisor.yml#L46 services.postgres.image pgvector/pgvector:pg17",
-   "runner": "pytest",
+   "job_id": "re-tests",
+   "name": "re-tests",
+   "postgres": "https://raw.githubusercontent.com/odpi/egeria-trellis/e98f1c53b83950bd3873dd6424ef99ba57ca29e4/.github/workflows/resource-explorer.yml#L85 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "node:test",
    "e2e": false,
    "evidence": {
     "runner": [
-     "https://raw.githubusercontent.com/odpi/egeria-trellis/e98f1c53b83950bd3873dd6424ef99ba57ca29e4/.github/workflows/egeria-advisor.yml#L147 step: uv run pytest tests/unit -q --no-header -rs"
+     "https://raw.githubusercontent.com/odpi/egeria-trellis/e98f1c53b83950bd3873dd6424ef99ba57ca29e4/.github/workflows/resource-explorer.yml#L224 step: npm run test:harness",
+     "https://raw.githubusercontent.com/odpi/egeria-trellis/e98f1c53b83950bd3873dd6424ef99ba57ca29e4/packages/resource-explorer/frontend-build/package.json#L10 test:harness: node --test test-harness/*.test.mjs"
     ]
    },
    "key_env": [],
-   "cmd": "uv run pytest tests/unit -q --no-header -rs",
+   "backend_start": null,
+   "cmd": "npm run test:harness",
+   "library": null,
+   "app_test": "test target: `npm run test:harness` in packages/resource-explorer/frontend-build",
    "step_env": {},
    "env": {
     "PGVECTOR_HOST": "localhost",
@@ -37,37 +41,32 @@
     "PGVECTOR_DBNAME": "egeria_advisor",
     "PGVECTOR_USER": "egeria_advisor",
     "PGVECTOR_PASSWORD": "advisor",
-    "EA_SKIP_LIVE": "1",
-    "MLFLOW_TRACKING_URI": "http://127.0.0.1:1",
-    "PHOENIX_ENABLE": "false",
-    "EA_RENDER_HARNESS_REQUIRED": "1",
-    "EA_JSDOM_DIR": "${{ github.workspace }}/packages/resource-explorer/frontend-build/node_modules",
+    "REGISTRY_DATABASE_URL": "postgresql://egeria_advisor:advisor@localhost:5442/egeria_advisor?options=-csearch_path%3Dresource_explorer",
+    "FEEDBACK_DATABASE_URL": "postgresql://egeria_advisor:advisor@localhost:5442/egeria_advisor?options=-csearch_path%3Dresource_explorer",
+    "METRICS_DATABASE_URL": "postgresql://egeria_advisor:advisor@localhost:5442/egeria_advisor?options=-csearch_path%3Dresource_explorer",
+    "RE_REQUIRE_POSTGRES": "1",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
     "EVENT": "${{ github.event_name }}",
-    "BASE": "${{ github.event.pull_request.base.sha }}"
+    "BASE": "${{ github.event.pull_request.base.sha }}",
+    "TRELLIS_FEEDBACK_TEST_PG_URL": "postgresql://egeria_advisor:advisor@localhost:5442/egeria_advisor"
    },
-   "regex": "ea\\-tests",
+   "regex": "re\\-tests",
    "matrix": {
     "shard_axes": [],
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   },
-   "app_test": "test target: `uv run pytest tests/unit -q --no-header -rs` in .",
-   "backend_start": null
+   }
   }
  ],
- "runner": "pytest",
- "alternatives": [
-  [
-   "resource-explorer.yml",
-   ".github/workflows/resource-explorer.yml"
-  ]
- ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/odpi/egeria-trellis/e98f1c53b83950bd3873dd6424ef99ba57ca29e4/.github/workflows/egeria-advisor.yml#L147",
-  "https://raw.githubusercontent.com/odpi/egeria-trellis/e98f1c53b83950bd3873dd6424ef99ba57ca29e4/packages/egeria-advisor/pyproject.toml",
-  "config without -n"
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/odpi/egeria-trellis/e98f1c53b83950bd3873dd6424ef99ba57ca29e4/packages/resource-explorer/frontend-build/package.json#L10",
+  "",
+  ""
  ],
- "library_skipped": []
+ "w2_9": "re-picked: the pytest job is off-target"
 }

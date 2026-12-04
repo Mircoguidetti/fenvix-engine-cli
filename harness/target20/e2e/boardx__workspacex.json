@@ -1,5 +1,42 @@
 {
  "repo": "boardx/workspacex",
- "jobs": [],
+ "jobs": [
+  {
+   "job_id": "fullstack-smoke",
+   "name": "fullstack-smoke",
+   "file": ".github/workflows/harness-acceptance.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/harness-acceptance.yml",
+   "regex": "fullstack\\-smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-full",
+   "name": "e2e-full",
+   "file": ".github/workflows/harness-acceptance.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/harness-acceptance.yml",
+   "regex": "e2e\\-full( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "organization-create",
+   "name": "organization-create",
+   "file": ".github/workflows/harness-acceptance.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/harness-acceptance.yml",
+   "regex": "organization\\-create( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
  "other_workflows": []
 }

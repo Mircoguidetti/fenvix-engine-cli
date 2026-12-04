@@ -186,7 +186,8 @@ def company_product(repo, sha, kept, a0, homepage):
             if m:
                 return cell(True, raw_url(repo, sha, rd) + f"#L{i}", f"Organization; README: '{m.group(0)}'")
     if homepage:
-        if homepage.get("pricing_status") == 200 and homepage.get("pricing_match"):
+        pm = homepage.get("pricing_match") or ""
+        if homepage.get("pricing_status") == 200 and pm and re.search(r"[1-9]", pm):  # W2-10: '$ 0' is no paid offer
             return cell(True, homepage["pricing_url"], f"Organization; pricing page: '{homepage['pricing_match']}'")
         if homepage.get("status") == 200 and str(homepage.get("match") or "").startswith("/"):
             return unknown(homepage["url"], f"Organization; homepage only links {homepage['match']} "

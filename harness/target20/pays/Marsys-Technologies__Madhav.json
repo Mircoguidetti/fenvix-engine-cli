@@ -3,25 +3,9 @@
  "kind": "expression",
  "label": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
  "runs_on": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
- "job_id": "kala-db-tests",
- "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L451",
+ "job_id": "db-integration-tests",
+ "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L622",
  "jobs": [
-  {
-   "value": "unknown",
-   "kind": "expression",
-   "label": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "runs_on": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "job_id": "kala-db-tests",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L451"
-  },
-  {
-   "value": "no",
-   "kind": "github-hosted",
-   "label": "ubuntu-24.04",
-   "runs_on": "ubuntu-24.04",
-   "job_id": "k3-sealed-db-tests",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L548"
-  },
   {
    "value": "unknown",
    "kind": "expression",
@@ -29,134 +13,6 @@
    "runs_on": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
    "job_id": "db-integration-tests",
    "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L622"
-  },
-  {
-   "value": "unknown",
-   "kind": "expression",
-   "label": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "runs_on": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "job_id": "gochara-a55-replace-chain",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L1814"
-  },
-  {
-   "value": "unknown",
-   "kind": "expression",
-   "label": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "runs_on": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "job_id": "gochara-a55-slice-transitions",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L1903"
-  },
-  {
-   "value": "unknown",
-   "kind": "expression",
-   "label": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "runs_on": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "job_id": "gochara-a55-teardown",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L1967"
-  },
-  {
-   "value": "unknown",
-   "kind": "expression",
-   "label": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "runs_on": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "job_id": "gochara-a55-teardown-round2",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L2050"
-  },
-  {
-   "value": "unknown",
-   "kind": "expression",
-   "label": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "runs_on": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "job_id": "gochara-a55-teardown-round3",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L2113"
-  },
-  {
-   "value": "no",
-   "kind": "github-hosted",
-   "label": "ubuntu-24.04",
-   "runs_on": "ubuntu-24.04",
-   "job_id": "gochara-a55-measuring-build",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L2196"
-  },
-  {
-   "value": "no",
-   "kind": "github-hosted",
-   "label": "ubuntu-24.04",
-   "runs_on": "ubuntu-24.04",
-   "job_id": "gochara-j5s-full-class-seal",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L2258"
-  },
-  {
-   "value": "unknown",
-   "kind": "expression",
-   "label": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "runs_on": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "job_id": "gochara-a55-dispatch",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L2317"
-  },
-  {
-   "value": "no",
-   "kind": "github-hosted",
-   "label": "ubuntu-24.04",
-   "runs_on": "ubuntu-24.04",
-   "job_id": "gochara-a55-g12-mutations",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L2374"
-  },
-  {
-   "value": "no",
-   "kind": "github-hosted",
-   "label": "ubuntu-24.04",
-   "runs_on": "ubuntu-24.04",
-   "job_id": "gochara-a55-final-rules",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L2434"
-  },
-  {
-   "value": "no",
-   "kind": "github-hosted",
-   "label": "ubuntu-24.04",
-   "runs_on": "ubuntu-24.04",
-   "job_id": "gochara-a55-p06-legacy",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L2497"
-  },
-  {
-   "value": "unknown",
-   "kind": "expression",
-   "label": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "runs_on": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "job_id": "gochara-a55-round2-runner",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L2562"
-  },
-  {
-   "value": "unknown",
-   "kind": "expression",
-   "label": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "runs_on": "${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(needs.db-runner-probe.outputs.runs_on || '\"ubuntu-24.04\"') || 'ubuntu-24.04' }}",
-   "job_id": "gochara-a55-verifier-fixes",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L2650"
-  },
-  {
-   "value": "no",
-   "kind": "github-hosted",
-   "label": "ubuntu-24.04",
-   "runs_on": "ubuntu-24.04",
-   "job_id": "pratijna-v4-fixture-property-tests",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L2758"
-  },
-  {
-   "value": "no",
-   "kind": "github-hosted",
-   "label": "ubuntu-24.04",
-   "runs_on": "ubuntu-24.04",
-   "job_id": "governance-tool-tests-shard",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L3244"
-  },
-  {
-   "value": "no",
-   "kind": "github-hosted",
-   "label": "ubuntu-24.04",
-   "runs_on": "ubuntu-24.04",
-   "job_id": "governance-readback-tests",
-   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L3388"
   },
   {
    "value": "no",

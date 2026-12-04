@@ -4,7 +4,6 @@
  "test_workflow_file": ".github/workflows/pytest-unit-tests.yml",
  "caller_job": "qualify",
  "test_job_names": [
-  "qualify / backend\\-matrix \\(.+?\\)",
   "qualify / omnigent\\-exact\\-artifact"
  ],
  "events": [
@@ -13,40 +12,6 @@
   }
  ],
  "jobs": [
-  {
-   "job_id": "backend-matrix",
-   "name": null,
-   "postgres": "https://raw.githubusercontent.com/MoonLadderStudios/MoonMind/729d562a3b8d71fb983f3b4943886ecf7ebc9981/.github/workflows/pytest-unit-tests.yml#L505 compose step: docker compose -p moonmind-test-reliability-${{ matrix.suite }} -f tests/integration/reliability/compose.yaml up (postgres image in docker-compose.yaml)",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/MoonLadderStudios/MoonMind/729d562a3b8d71fb983f3b4943886ecf7ebc9981/.github/workflows/pytest-unit-tests.yml#L736 step: effective_command=\"python -m pytest tests/unit -m unit_fast -v --tb=short -n auto --dist loadfile --durations=25 --timeout 60 -o faulthandler_timeout=45 --maxfa"
-    ]
-   },
-   "key_env": [],
-   "cmd": "effective_command=\"python -m pytest tests/unit -m unit_fast -v --tb=short -n auto --dist loadfile --durations=25 --timeout 60 -o faulthandler_timeout=45 --maxfail=1 (ordinary; omitted on schedule)\"",
-   "step_env": {
-    "PYTHONUNBUFFERED": "1"
-   },
-   "env": {
-    "MOONMIND_CI_RECEIPT": "artifacts/${{ matrix.suite }}.receipt.json",
-    "MOONMIND_CI_SUITE": "${{ matrix.suite }}",
-    "MOONMIND_FAULTLAB_DIAGNOSTICS_DIR": "artifacts/faultlab-generated",
-    "PYTHONUNBUFFERED": "1",
-    "MOONMIND_FORCE_LOCAL_TESTS": "1",
-    "RECEIPTS": "artifacts/${{ matrix.suite }}.receipt.json"
-   },
-   "regex": "qualify / backend\\-matrix \\(.+?\\)",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {},
-    "dynamic": true,
-    "cmd_shard": false
-   },
-   "app_test": "test target: `effective_command=\"python -m pytest tests/unit -m unit_fast -v --tb=short -n auto --dist loadfile --durations=25 --timeout 60 -o faulthandler_timeout=45 --maxfa` in .",
-   "backend_start": null
-  },
   {
    "job_id": "omnigent-exact-artifact",
    "name": null,
@@ -59,7 +24,10 @@
     ]
    },
    "key_env": [],
+   "backend_start": null,
    "cmd": "pnpm --filter web exec vitest run src/shell/AppShell.test.tsx",
+   "library": null,
+   "app_test": "test target: `pnpm --filter web exec vitest run src/shell/AppShell.test.tsx` in .",
    "step_env": {},
    "env": {
     "CANDIDATE_IMAGE": "${{ steps.digest.outputs.runnable }}",
@@ -75,12 +43,10 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   },
-   "app_test": "test target: `pnpm --filter web exec vitest run src/shell/AppShell.test.tsx` in .",
-   "backend_start": null
+   }
   }
  ],
- "runner": "pytest",
+ "runner": "vitest",
  "alternatives": [
   [
    "docker-publish.yml",
@@ -95,11 +61,12 @@
    ".github/workflows/pytest-unit-tests.yml"
   ]
  ],
+ "library_skipped": [],
  "ci_parallel": [
   "yes",
-  "pytest -n auto https://raw.githubusercontent.com/MoonLadderStudios/MoonMind/729d562a3b8d71fb983f3b4943886ecf7ebc9981/.github/workflows/pytest-unit-tests.yml#L736",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/MoonLadderStudios/MoonMind/729d562a3b8d71fb983f3b4943886ecf7ebc9981/.github/workflows/pytest-unit-tests.yml#L1859",
   "",
   ""
  ],
- "library_skipped": []
+ "w2_9": "re-picked: the pytest job is off-target"
 }

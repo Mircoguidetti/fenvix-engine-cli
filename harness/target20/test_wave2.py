@@ -867,5 +867,21 @@ class OffTargetList(unittest.TestCase):
                 self.assertEqual([e["repo"] for e in P.plan_b(50)[0]], [js])
 
 
+class ZeroPrice(unittest.TestCase):
+    def test_W210_a_zero_price_is_no_paid_offer(self):
+        """W2-10: a /pricing page whose only price is zero ('$ 0', steel-so/steel) is no paid-offer evidence."""
+        import rules as RL2
+        org = {"owner_type": "Organization", "homepage": "https://x.io", "url": "https://api.github.com/repos/o/r"}
+        with mock.patch.object(RL2, "raw", lambda repo, sha, path: "# X\nA tool.\n"):
+            c = RL2.company_product("o/r", SHA, ["README.md"], org,
+                                    {"status": 200, "url": "https://x.io", "pricing_status": 200, "match": None,
+                                     "pricing_url": "https://x.io/pricing", "pricing_match": "$ 0"})
+            self.assertIsNot(c["pass"], True, c)
+            c = RL2.company_product("o/r", SHA, ["README.md"], org,
+                                    {"status": 200, "url": "https://x.io", "pricing_status": 200, "match": None,
+                                     "pricing_url": "https://x.io/pricing", "pricing_match": "\u20ac1"})
+            self.assertTrue(c["pass"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

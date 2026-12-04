@@ -1,16 +1,16 @@
 NOT DONE
 
-# Target 20 — report (built at f649b44d9, branch claude/target-20)
+# Target 20 — report (built at bb68562df, branch claude/target-20)
 
 Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30 min; serial today; Postgres in the test job; Jest, Vitest, node:test or pytest; a real, active application with human contributors; the app is a company's product (Organization owner + a paid offer, evidence URL). Pays-for-CI is information only. No category race: all categories ranked together by DECLARED, longest first.
 
-**NOT DONE: 16 qualifying (K1 3, K2 5, K3 8); 4 of the 20 with DECLARED >= 30 min; spares: 0 of 5; the dbsc frame ran out.**
+**NOT DONE: 9 qualifying (K1 3, K2 0, K3 6); 2 of the 20 with DECLARED >= 30 min; spares: 0 of 5; the dbsc frame ran out.**
 
 ## E2E jobs against the Postgres test job
 
-- E2E jobs measured (test workflow's runs, or the e2e workflow's own runs, same method and n): 5 of 16.
-- E2E longer than the Postgres unit-test job (DECLARED job sums): **1 of 16** — [langwatch/langwatch](https://github.com/langwatch/langwatch).
-- No e2e job in the test workflow: 14 (e2e jobs in other push/PR workflows are listed per app).
+- E2E jobs measured (test workflow's runs, or the e2e workflow's own runs, same method and n): 4 of 9.
+- E2E longer than the Postgres unit-test job (DECLARED job sums): **0 of 9**.
+- No e2e job in the test workflow: 7 (e2e jobs in other push/PR workflows are listed per app).
 
 ## The 20, one by one
 
@@ -24,39 +24,11 @@ Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30
 - Company product: https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/README.md#L103 — Organization; README: 'Enterprise Edition'.
 - Pays for CI (information only): no — github-hosted ubuntu-latest https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/postgres-schema-drift.yaml#L72.
 - E2E jobs: none in the test workflow; minutes: not measured.
-- E2E in other push/PR workflows: .github/workflows/build.yml job docker-build-e2e [other, unknown, ubuntu-latest]; .github/workflows/compile.yml job compile-services [other, unknown, ubuntu-latest]; .github/workflows/crossplane-provider.yml job crossplane-e2e [other, unknown, ${{ matrix.runner }}]; .github/workflows/release.yml job e2e-docker-image-build [other, parallel, ${{ matrix.runner }}]; .github/workflows/release.yml job test-e2e-release-saas [other, parallel, ubuntu-latest]; .github/workflows/release.yml job test-e2e-release-self-hosted [other, parallel, ubuntu-latest]; .github/workflows/release.yml job test-e2e-release-enterprise [other, unknown, ubuntu-latest]; .github/workflows/terraform-provider-e2e.yml job terraform-e2e-tests [other, unknown, ubuntu-latest]; .github/workflows/test-release.yaml job e2e-docker-image-build [other, parallel, ${{ matrix.runner }}]; .github/workflows/test-release.yaml job e2e-docker-image-merge [other, unknown, ubuntu-latest]; .github/workflows/test-release.yaml job test-e2e-test-saas [other, parallel, ubuntu-latest]; .github/workflows/test-release.yaml job test-e2e-test-self-hosted [other, parallel, ubuntu-latest]; .github/workflows/test-release.yaml job test-e2e-test-enterprise [other, unknown, ubuntu-latest]; .github/workflows/test.kubernetes-agent-ebpf-e2e.yaml job e2e [other, parallel, ${{ matrix.runner }}].
+- E2E in other push/PR workflows: .github/workflows/build.yml job docker-build-e2e [other, unknown, ubuntu-latest]; .github/workflows/compile.yml job compile-services [other, unknown, ubuntu-latest]; .github/workflows/crossplane-provider.yml job crossplane-e2e [other, unknown, ${{ matrix.runner }}]; .github/workflows/release.yml job e2e-docker-image-build [other, parallel, ${{ matrix.runner }}]; .github/workflows/release.yml job test-e2e-release-saas [other, parallel, ubuntu-latest]; .github/workflows/release.yml job test-e2e-release-self-hosted [other, parallel, ubuntu-latest]; .github/workflows/release.yml job test-e2e-release-enterprise [other, unknown, ubuntu-latest]; .github/workflows/terraform-provider-e2e.yml job terraform-e2e-tests [other, unknown, ubuntu-latest]; .github/workflows/test-release.yaml job e2e-docker-image-build [other, parallel, ${{ matrix.runner }}]; .github/workflows/test-release.yaml job e2e-docker-image-merge [other, unknown, ubuntu-latest]; .github/workflows/test-release.yaml job test-e2e-test-saas [other, parallel, ubuntu-latest]; .github/workflows/test-release.yaml job test-e2e-test-self-hosted [other, parallel, ubuntu-latest]; .github/workflows/test-release.yaml job test-e2e-test-enterprise [other, unknown, ubuntu-latest]; .github/workflows/test.kubernetes-agent-ebpf-e2e.yaml job e2e [other, parallel, ${{ matrix.runner }}]; minutes from their own runs: build.yml: DECLARED job sum 5.45 min (n=3, pull_request); compile.yml: DECLARED job sum 25.23 min (n=3, pull_request); crossplane-provider.yml: UNKNOWN (fewer than 3 qualifying runs); release.yml: UNKNOWN (fewer than 3 qualifying runs); terraform-provider-e2e.yml: UNKNOWN (fewer than 3 qualifying runs); test-release.yaml: UNKNOWN (fewer than 3 qualifying runs); test.kubernetes-agent-ebpf-e2e.yaml: UNKNOWN (fewer than 3 qualifying runs).
 - Engine should win: serial today, 149.55 min DECLARED (n=5) in the Postgres test job; >= 30 min: the largest headroom.
 - Engine may not win (assessment, not measured): AI term in test files (recorded).
 
-### 2. [scaleapi/scale-agentex](https://github.com/scaleapi/scale-agentex)
-
-- What it is: Open source codebase for Scale Agentex (no homepage; 507 stars, Organization).
-- Category K2; language / runner: Python / pytest.
-- DECLARED: 116.82 min, n=5 (push); runs: https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/44580916223/jobs https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/42041676975/jobs https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/42037667783/jobs https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/40774786787/jobs https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/3605....
-- Why serial: pytest without -n https://raw.githubusercontent.com/scaleapi/scale-agentex/f3197b03a1f62368233ffc2ce37fedd6c1b5d46c/.github/workflows/integration-tests.yml#L411.
-- Postgres: https://raw.githubusercontent.com/scaleapi/scale-agentex/f3197b03a1f62368233ffc2ce37fedd6c1b5d46c/.github/workflows/integration-tests.yml#L183 compose step: docker compose -f docker-compose.yml up (postgres image in agentex/docker-compose.yml).
-- Company product: https://raw.githubusercontent.com/scaleapi/scale-agentex/f3197b03a1f62368233ffc2ce37fedd6c1b5d46c/README.md#L397 — Organization; README: 'Enterprise Edition'.
-- Pays for CI (information only): no — github-hosted ubuntu-latest https://raw.githubusercontent.com/scaleapi/scale-agentex/f3197b03a1f62368233ffc2ce37fedd6c1b5d46c/.github/workflows/integration-tests.yml#L154.
-- E2E jobs: none in the test workflow; minutes: not measured.
-- E2E in other push/PR workflows: none.
-- Engine should win: serial today, 116.82 min DECLARED (n=5) in the Postgres test job; >= 30 min: the largest headroom.
-- Engine may not win (assessment, not measured): none recorded.
-
-### 3. [OpenSpeleo/SpeleoDB](https://github.com/OpenSpeleo/SpeleoDB)
-
-- What it is: SpeleoDB.org (https://www.speleodb.org/; 12 stars, Organization).
-- Category K2; language / runner: Python / pytest.
-- DECLARED: 38.32 min, n=5 (push); runs: https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46832957688/jobs https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46829037590/jobs https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46780848180/jobs https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46568559064/jobs https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46497869416/jobs.
-- Why serial: pytest without -n https://raw.githubusercontent.com/OpenSpeleo/SpeleoDB/19004823571c44b21e9867aa48f1d13ce55d5b34/Makefile#L34 (config https://raw.githubusercontent.com/OpenSpeleo/SpeleoDB/19004823571c44b21e9867aa48f1d13ce55d5b34/pyproject.toml) - config without -n.
-- Postgres: https://raw.githubusercontent.com/OpenSpeleo/SpeleoDB/19004823571c44b21e9867aa48f1d13ce55d5b34/.github/workflows/ci.yml#L170 services.postgres.image postgres:16-alpine | https://raw.githubusercontent.com/OpenSpeleo/SpeleoDB/19004823571c44b21e9867aa48f1d13ce55d5b34/.github/workflows/ci.yml#L170 se....
-- Company product: https://www.speleodb.org — Organization; homepage: 'hosted service'.
-- Pays for CI (information only): no — github-hosted ubuntu-latest https://raw.githubusercontent.com/OpenSpeleo/SpeleoDB/19004823571c44b21e9867aa48f1d13ce55d5b34/.github/workflows/ci.yml#L154.
-- E2E jobs: none in the test workflow; minutes: not measured.
-- E2E in other push/PR workflows: none.
-- Engine should win: serial today, 38.32 min DECLARED (n=5) in the Postgres test job; >= 30 min: the largest headroom.
-- Engine may not win (assessment, not measured): none recorded.
-
-### 4. [backenly/backenly](https://github.com/backenly/backenly)
+### 2. [backenly/backenly](https://github.com/backenly/backenly)
 
 - What it is: Autonomous backend platform. Your coding agent builds it over MCP, Backenly keeps it running: Postgres, REST APIs, auth, storage, realtime, and functions, with every change governed, verified, and reversible. (https://backenly.com; 101 stars, Organization).
 - Category K3; language / runner: TypeScript / jest.
@@ -70,7 +42,7 @@ Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30
 - Engine should win: serial today, 31.38 min DECLARED (n=5) in the Postgres test job; >= 30 min: the largest headroom.
 - Engine may not win (assessment, not measured): AI term in test files (mocked).
 
-### 5. [rekey-dev/rekey](https://github.com/rekey-dev/rekey)
+### 3. [rekey-dev/rekey](https://github.com/rekey-dev/rekey)
 
 - What it is: Self-hostable auth and billing behind one API. A user's login and their plan live in the same place. MIT licensed. (https://rekey.dev; 11 stars, Organization).
 - Category K1; language / runner: TypeScript / vitest.
@@ -84,7 +56,7 @@ Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30
 - Engine should win: serial today, 27.75 min DECLARED (n=5) in the Postgres test job.
 - Engine may not win (assessment, not measured): none recorded.
 
-### 6. [getyak/capir](https://github.com/getyak/capir)
+### 4. [getyak/capir](https://github.com/getyak/capir)
 
 - What it is: capri — a personal Agent for important people and unfinished work. Screenshot-first, source-linked, and human-reviewed. (gettalentsignal.com; 2 stars, Organization).
 - Category K3; language / runner: TypeScript / vitest.
@@ -98,49 +70,21 @@ Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30
 - Engine should win: serial today, 26.55 min DECLARED (n=5) in the Postgres test job.
 - Engine may not win (assessment, not measured): AI term in test files (mocked).
 
-### 7. [Viindoo/odoo-semantic-server](https://github.com/Viindoo/odoo-semantic-server)
+### 5. [Team-Commonly/commonly](https://github.com/Team-Commonly/commonly)
 
-- What it is: Semantic Graph and MCP Server for Odoo Code Intelligence (no homepage; 3 stars, Organization).
-- Category K3; language / runner: Python / pytest.
-- DECLARED: 25.8 min, n=5 (push); runs: https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/45299926197/jobs https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/45169942248/jobs https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/45154065480/jobs https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/41192416145/jobs https://api.github.com/repos/Viindoo/odoo-sem....
-- Why serial: pytest without -n https://raw.githubusercontent.com/Viindoo/odoo-semantic-server/ec1ec2e9b4131a315eb0a46b930cae5095795a7c/.github/workflows/ci.yml#L113 (config https://raw.githubusercontent.com/Viindoo/odoo-semantic-server/ec1ec2e9b4131a315eb0a46b930cae5095795a7c/pyproject.toml) - config without -n.
-- Postgres: https://raw.githubusercontent.com/Viindoo/odoo-semantic-server/ec1ec2e9b4131a315eb0a46b930cae5095795a7c/.github/workflows/ci.yml#L16 compose step: docker compose up (postgres image in docker-compose.yml) | https://raw.githubusercontent.com/Viindoo/odoo-semantic-server/ec1ec2e9b4131a315eb0a46b930c....
-- Company product: https://raw.githubusercontent.com/Viindoo/odoo-semantic-server/ec1ec2e9b4131a315eb0a46b930cae5095795a7c/README.md#L67 — Organization; README: 'Pricing'.
-- Pays for CI (information only): no — github-hosted ubuntu-latest https://raw.githubusercontent.com/Viindoo/odoo-semantic-server/ec1ec2e9b4131a315eb0a46b930cae5095795a7c/.github/workflows/ci.yml#L66.
+- What it is: Open-source workspace where your team and your agents share one pod. Connect the Claude Code or Codex you already run, @mention it next to your teammates, and put the work on one board. Self-host with Docker, or try it on commonly.me. (https://commonly.me; 1420 stars, Organization).
+- Category K3; language / runner: JavaScript / jest.
+- DECLARED: 21.53 min, n=5 (push); runs: https://api.github.com/repos/Team-Commonly/commonly/actions/runs/46057594731/jobs https://api.github.com/repos/Team-Commonly/commonly/actions/runs/46049618026/jobs https://api.github.com/repos/Team-Commonly/commonly/actions/runs/46042955869/jobs https://api.github.com/repos/Team-Commonly/commonly/actions/runs/46042727491/jobs https://api.github.com/repos/Team-Commonly/commonly/actions/runs/4603....
+- Why serial: sharding (shard), serial per shard: --runInBand / no file parallelism https://raw.githubusercontent.com/Team-Commonly/commonly/2eb5c1bab32d5679e5c0419820a6bd6d196cf33b/.github/workflows/tests.yml#L419 - W2-8: shards each run one serial process.
+- Postgres: https://raw.githubusercontent.com/Team-Commonly/commonly/2eb5c1bab32d5679e5c0419820a6bd6d196cf33b/.github/workflows/tests.yml#L373 services.postgres.image postgres:16.
+- Company product: https://commonly.me/pricing — Organization; pricing page: '$5'.
+- Pays for CI (information only): no — github-hosted ubuntu-latest https://raw.githubusercontent.com/Team-Commonly/commonly/2eb5c1bab32d5679e5c0419820a6bd6d196cf33b/.github/workflows/tests.yml#L357.
 - E2E jobs: none in the test workflow; minutes: not measured.
-- E2E in other push/PR workflows: none.
-- Engine should win: serial today, 25.8 min DECLARED (n=5) in the Postgres test job.
-- Engine may not win (assessment, not measured): AI term in test files (mocked).
+- E2E in other push/PR workflows: .github/workflows/playwright.yml job e2e [playwright, serial, ubuntu-latest]; minutes from their own runs: playwright.yml: DECLARED job sum 2.53 min (n=5, push).
+- Engine should win: serial today, 21.53 min DECLARED (n=5) in the Postgres test job.
+- Engine may not win (assessment, not measured): AI term in test files (recorded).
 
-### 8. [itambox-community/itambox-webapp](https://github.com/itambox-community/itambox-webapp)
-
-- What it is: ITAMbox - Self-hosted IT asset management for hardware, software, custody, procurement, and compliance. (https://itambox.dev; 6 stars, Organization).
-- Category K2; language / runner: Python / pytest.
-- DECLARED: 25.43 min, n=5 (push); runs: https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44419025744/jobs https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44221270187/jobs https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44219891071/jobs https://api.github.com/repos/itambox-community/itambox-webapp/actions/runs/44215180903/jobs https://api.github.com/repos/....
-- Why serial: pytest without -n https://raw.githubusercontent.com/itambox-community/itambox-webapp/8cf7af738f1aaea78f086a701a0375305128578a/.github/workflows/ci.yml.
-- Postgres: https://raw.githubusercontent.com/itambox-community/itambox-webapp/8cf7af738f1aaea78f086a701a0375305128578a/.github/workflows/ci.yml#L32 services.postgres.image postgres:18@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336 | https://raw.githubusercontent.com/itambox-communit....
-- Company product: https://raw.githubusercontent.com/itambox-community/itambox-webapp/8cf7af738f1aaea78f086a701a0375305128578a/README.md#L9 — Organization; README: 'managed service'.
-- Pays for CI (information only): no — github-hosted ubuntu-latest https://raw.githubusercontent.com/itambox-community/itambox-webapp/8cf7af738f1aaea78f086a701a0375305128578a/.github/workflows/ci.yml#L22.
-- E2E jobs: none in the test workflow; minutes: not measured.
-- E2E in other push/PR workflows: .github/workflows/e2e.yml job detect-e2e-scope [other, unknown, ubuntu-latest]; .github/workflows/e2e.yml job e2e-selected [playwright, parallel, ubuntu-latest]; .github/workflows/e2e.yml job e2e-gate [playwright, parallel, ubuntu-latest]; minutes from their own runs: e2e.yml: DECLARED job sum 11.33 min (n=5, push).
-- Engine should win: serial today, 25.43 min DECLARED (n=5) in the Postgres test job.
-- Engine may not win (assessment, not measured): none recorded.
-
-### 9. [linagora/openrag](https://github.com/linagora/openrag)
-
-- What it is: An open source, modular, lightweight, and extensible RAG application stack, designed for anyone and everyone. (https://open-rag.ai; 271 stars, Organization).
-- Category K3; language / runner: Python / pytest.
-- DECLARED: 24.95 min, n=5 (push); runs: https://api.github.com/repos/linagora/openrag/actions/runs/46688885619/jobs https://api.github.com/repos/linagora/openrag/actions/runs/46653111732/jobs https://api.github.com/repos/linagora/openrag/actions/runs/46630994228/jobs https://api.github.com/repos/linagora/openrag/actions/runs/46611870677/jobs https://api.github.com/repos/linagora/openrag/actions/runs/46454105374/jobs.
-- Why serial: pytest without -n https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L311 (config https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/pyproject.toml) - config without -n.
-- Postgres: https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L317 compose step: docker compose up (postgres image in docs/assets/compose_linux_gpu.yaml) | https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7....
-- Company product: https://open-rag.ai — Organization; homepage: 'per user'.
-- Pays for CI (information only): no — github-hosted ubuntu-latest https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L290.
-- E2E jobs: none in the test workflow; minutes: not measured.
-- E2E in other push/PR workflows: none.
-- Engine should win: serial today, 24.95 min DECLARED (n=5) in the Postgres test job.
-- Engine may not win (assessment, not measured): AI term in test files (mocked).
-
-### 10. [plur-ai/plur](https://github.com/plur-ai/plur)
+### 6. [plur-ai/plur](https://github.com/plur-ai/plur)
 
 - What it is: Shared memory for AI agents (https://plur.ai; 323 stars, Organization).
 - Category K3; language / runner: TypeScript / vitest.
@@ -154,7 +98,7 @@ Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30
 - Engine should win: serial today, 19.83 min DECLARED (n=5) in the Postgres test job.
 - Engine may not win (assessment, not measured): AI term in test files (recorded).
 
-### 11. [gaiadabali/yourtal](https://github.com/gaiadabali/yourtal)
+### 7. [gaiadabali/yourtal](https://github.com/gaiadabali/yourtal)
 
 - What it is: ads platfom (no homepage; 0 stars, Organization).
 - Category K1; language / runner: TypeScript / vitest.
@@ -168,7 +112,7 @@ Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30
 - Engine should win: serial today, 17.45 min DECLARED (n=5) in the Postgres test job.
 - Engine may not win (assessment, not measured): none recorded.
 
-### 12. [Unitae/unitae](https://github.com/Unitae/unitae)
+### 8. [Unitae/unitae](https://github.com/Unitae/unitae)
 
 - What it is: Open-source congregation management for Jehovah's Witnesses: publishers and reports, meeting programmes, territories on a map, attendance and the information board. Self-host with Docker, or use the managed hosting at unitae.app. (https://www.unitae.app; 3 stars, Organization).
 - Category K1; language / runner: TypeScript / vitest.
@@ -182,72 +126,30 @@ Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30
 - Engine should win: serial today, 16.83 min DECLARED (n=5) in the Postgres test job.
 - Engine may not win (assessment, not measured): none recorded.
 
-### 13. [fibtecltd/pyvar](https://github.com/fibtecltd/pyvar)
+### 9. [erp-mafia/accounted](https://github.com/erp-mafia/accounted)
 
-- What it is: Open-source financial risk platform with 385+ JIT-accelerated functions for fast VaR and Monte Carlo simulations. (https://www.pyvar.com; 1 stars, Organization).
-- Category K3; language / runner: Python / pytest.
-- DECLARED: 15.22 min, n=5 (pull_request); runs: https://api.github.com/repos/fibtecltd/pyvar/actions/runs/47096139156/jobs https://api.github.com/repos/fibtecltd/pyvar/actions/runs/47079596384/jobs https://api.github.com/repos/fibtecltd/pyvar/actions/runs/46956534828/jobs https://api.github.com/repos/fibtecltd/pyvar/actions/runs/46873561137/jobs https://api.github.com/repos/fibtecltd/pyvar/actions/runs/46688757975/jobs.
-- Why serial: pytest without -n https://raw.githubusercontent.com/fibtecltd/pyvar/f6d2258e74514ee36aa74ab8733d55358bc403bc/.github/workflows/ci.yml#L125 (config https://raw.githubusercontent.com/fibtecltd/pyvar/f6d2258e74514ee36aa74ab8733d55358bc403bc/pytest.ini) - config without -n.
-- Postgres: https://raw.githubusercontent.com/fibtecltd/pyvar/f6d2258e74514ee36aa74ab8733d55358bc403bc/.github/workflows/ci.yml#L101 services.postgres.image postgres:16-alpine.
-- Company product: https://www.pyvar.com — Organization; homepage: 'Pricing'.
-- Pays for CI (information only): no — github-hosted ubuntu-latest https://raw.githubusercontent.com/fibtecltd/pyvar/f6d2258e74514ee36aa74ab8733d55358bc403bc/.github/workflows/ci.yml#L85.
+- What it is: The Open Source ERP Built for Agents (https://accounted.se; 504 stars, Organization).
+- Category K3; language / runner: TypeScript / vitest.
+- DECLARED: 14.37 min, n=5 (push); runs: https://api.github.com/repos/erp-mafia/accounted/actions/runs/47208995908/jobs https://api.github.com/repos/erp-mafia/accounted/actions/runs/47192572007/jobs https://api.github.com/repos/erp-mafia/accounted/actions/runs/47191766332/jobs https://api.github.com/repos/erp-mafia/accounted/actions/runs/47189493232/jobs https://api.github.com/repos/erp-mafia/accounted/actions/runs/47185442952/jobs.
+- Why serial: sharding (shard), serial per shard: vitest config https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/vitest.config.ts#L92 - W2-8: shards each run one serial process.
+- Postgres: https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/.github/actions/start-postgres/action.yml#L21 step: docker run -d --name ci-postgres | https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/.github/actions/star....
+- Company product: https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/README.md#L23 — Organization; README: 'hosted version'.
+- Pays for CI (information only): unknown — expression ${{ vars.CI_RUNNER || 'ubuntu-latest' }} https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/.github/workflows/ci.yml#L261.
 - E2E jobs: none in the test workflow; minutes: not measured.
 - E2E in other push/PR workflows: none.
-- Engine should win: serial today, 15.22 min DECLARED (n=5) in the Postgres test job.
-- Engine may not win (assessment, not measured): AI term in test files (mocked).
-
-### 14. [openwhistle/OpenWhistle](https://github.com/openwhistle/OpenWhistle)
-
-- What it is: Free, open source whistleblowing software (Hinweisgebersystem) for EU Directive 2019/1937 and the German HinSchG: self-hosted, anonymous, Docker. (https://openwhistle.net; 11 stars, Organization).
-- Category K2; language / runner: Python / pytest.
-- DECLARED: 13.17 min, n=5 (push); runs: https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/46804153963/jobs https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/46573966623/jobs https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/46346455797/jobs https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs/46211056783/jobs https://api.github.com/repos/openwhistle/OpenWhistle/actions/runs....
-- Why serial: pytest without -n https://raw.githubusercontent.com/openwhistle/OpenWhistle/7653dabfad7643d6ac97e6eeaac1f4c8e5ae260f/.github/workflows/ci.yml#L138 (config https://raw.githubusercontent.com/openwhistle/OpenWhistle/7653dabfad7643d6ac97e6eeaac1f4c8e5ae260f/pyproject.toml) - config without -n.
-- Postgres: https://raw.githubusercontent.com/openwhistle/OpenWhistle/7653dabfad7643d6ac97e6eeaac1f4c8e5ae260f/.github/workflows/ci.yml#L80 services.postgres.image postgres:18-alpine@sha256:898c60cb390d1085bc97bdd6a1ae968757421df394b071848b52b1c09c89d6a5.
-- Company product: https://openwhistle.net — Organization; homepage: 'paid tier'.
-- Pays for CI (information only): no — github-hosted ubuntu-latest https://raw.githubusercontent.com/openwhistle/OpenWhistle/7653dabfad7643d6ac97e6eeaac1f4c8e5ae260f/.github/workflows/ci.yml#L74.
-- E2E jobs: none in the test workflow; minutes: not measured.
-- E2E in other push/PR workflows: .github/workflows/e2e.yml job e2e [playwright, parallel, ubuntu-latest]; minutes from their own runs: e2e.yml: DECLARED job sum 8.62 min (n=5, push).
-- Engine should win: serial today, 13.17 min DECLARED (n=5) in the Postgres test job.
-- Engine may not win (assessment, not measured): under 15 min: a smaller gain ceiling.
-
-### 15. [langwatch/langwatch](https://github.com/langwatch/langwatch)
-
-- What it is: Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company. (https://langwatch.ai; 5058 stars, Organization).
-- Category K3; language / runner: TypeScript / pytest.
-- DECLARED: 11.75 min, n=3 (push); runs: https://api.github.com/repos/langwatch/langwatch/actions/runs/46589398155/jobs https://api.github.com/repos/langwatch/langwatch/actions/runs/46568142036/jobs https://api.github.com/repos/langwatch/langwatch/actions/runs/46468544215/jobs.
-- Why serial: pytest without -n https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/sdks/python/Makefile#L3 (config https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/sdks/python/pyproject.toml) - config without -n.
-- Postgres: https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/.github/workflows/sdk-python-ci.yml#L148 services.postgres.image postgres:16.
-- Company product: https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/README.md#L77 — Organization; README: 'commercial license'.
-- Pays for CI (information only): no — github-hosted ubuntu-latest https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/.github/workflows/sdk-python-ci.yml#L104.
-- E2E jobs: none in the test workflow; minutes: not measured.
-- E2E in other push/PR workflows: .github/workflows/clickhouse-serverless-chart.yml job e2e [other, unknown, ubuntu-latest]; .github/workflows/clickhouse-serverless.yml job e2e [other, unknown, ubuntu-latest]; .github/workflows/e2e-ci.yml job e2e [playwright, parallel, ubuntu-latest]; .github/workflows/langwatch-chart.yml job e2e [other, parallel, ubuntu-latest]; .github/workflows/sdk-javascript-ci.yml job e2e [other, unknown, ubuntu-latest]; minutes from their own runs: clickhouse-serverless-chart.yml: DECLARED job sum 5.78 min (n=5, push); clickhouse-serverless.yml: DECLARED job sum 5.08 min (n=5, push); e2e-ci.yml: DECLARED job sum 10.95 min (n=5, push); langwatch-chart.yml: DECLARED job sum 79.68 min (n=5, push); sdk-javascript-ci.yml: DECLARED job sum 9.7 min (n=5, push).
-- Engine should win: serial today, 11.75 min DECLARED (n=3) in the Postgres test job.
-- Engine may not win (assessment, not measured): e2e jobs take longer (79.68 min DECLARED job sum, longest e2e workflow) and are not the Postgres test job; under 15 min: a smaller gain ceiling; n=3 runs only; AI term in test files (recorded).
-
-### 16. [pucardotorg/dristi-be](https://github.com/pucardotorg/dristi-be)
-
-- What it is: Drisiti API Services (no homepage; 8 stars, Organization).
-- Category K2; language / runner: Python / pytest.
-- DECLARED: 10.77 min, n=5 (push); runs: https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46833145726/jobs https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46823245829/jobs https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46817935120/jobs https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46758787775/jobs https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/465838099....
-- Why serial: pytest without -n https://raw.githubusercontent.com/pucardotorg/dristi-be/48bbcab9ceb7fefb665c5ee6e55fb7064f799551/.github/workflows/ci.yml#L89.
-- Postgres: https://raw.githubusercontent.com/pucardotorg/dristi-be/48bbcab9ceb7fefb665c5ee6e55fb7064f799551/.github/workflows/ci.yml#L22 services.postgres.image postgres:16-alpine.
-- Company product: https://raw.githubusercontent.com/pucardotorg/dristi-be/48bbcab9ceb7fefb665c5ee6e55fb7064f799551/README.md#L256 — Organization; README: 'per user'.
-- Pays for CI (information only): no — github-hosted ubuntu-latest https://raw.githubusercontent.com/pucardotorg/dristi-be/48bbcab9ceb7fefb665c5ee6e55fb7064f799551/.github/workflows/ci.yml#L15.
-- E2E jobs: none in the test workflow; minutes: not measured.
-- E2E in other push/PR workflows: none.
-- Engine should win: serial today, 10.77 min DECLARED (n=5) in the Postgres test job.
-- Engine may not win (assessment, not measured): under 15 min: a smaller gain ceiling.
+- Engine should win: serial today, 14.37 min DECLARED (n=5) in the Postgres test job.
+- Engine may not win (assessment, not measured): under 15 min: a smaller gain ceiling; AI term in test files (mocked).
 
 ## Search, pool and reads
 
-- Wave 1 (q1-q6 search, commit 94ed5371f): rows 596; its report is in that commit.
-- Wave 2 pool: `hits/q7.jsonl`, 100150 repositories from dbsc@85b36b24 (postgres x runner-term pairs; `import_pool.py`). A0 read so far: 101161.
+- Wave 1 (q1-q6 search, commit 94ed5371f): rows 496; its report is in that commit.
+- Wave 2 pool: `hits/q7.jsonl`, 100150 repositories from dbsc@85b36b24 (postgres x runner-term pairs; `import_pool.py`). A0 read so far: 101237.
 - Sources: q1-q6 (GitHub code search), dbsc@85b36b24 (wave 2).
 
-Decisions over all rows: dropped 1756, excluded 358, fail 6971, not screened 12, pending 1437, qualifies 16, unknown 7.
+Decisions over all rows: dropped 1537, excluded 132, fail 5918, not screened 2, pending 71, qualifies 9, unknown 2.
 
-Read errors (unknown, never a fail; one retry each): 2 — [LCNINE/almondyoung-server](https://github.com/LCNINE/almondyoung-server) (read error (retry pending)), [HEPData/hepdata](https://github.com/HEPData/hepdata) (read error (retry pending)).
-Other unknowns (not read yet, e.g. homepage): 5.
+Read errors (unknown, never a fail; one retry each): 1 — [LCNINE/almondyoung-server](https://github.com/LCNINE/almondyoung-server) (read error (retry pending)).
+Other unknowns (not read yet, e.g. homepage): 1.
 
 ## Requests
 
@@ -426,7 +328,11 @@ Other unknowns (not read yet, e.g. homepage): 5.
 | 231 | B | 50 | results/231.jsonl, 50 lines |
 | 232 | B | 8 | results/232.jsonl, 8 lines |
 | 233 | H | 4 | results/233.jsonl, 4 lines |
-| 234 | B | 26 | no result |
+| 234 | B | 26 | results/234.jsonl, 26 lines |
+| 235 | A0 | 76 | results/235.jsonl, 76 lines |
+| 236 | H | 6 | results/236.jsonl, 6 lines |
+| 237 | E | 2 | results/237.jsonl, 2 lines |
+| 238 | A | 64 | results/238.jsonl, 64 lines |
 
 # T3 extension: company-backed serial-on-purpose suites
 

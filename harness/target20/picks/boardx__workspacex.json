@@ -1,46 +1,97 @@
 {
- "workflow_file": "deep-agent-tests.yml",
- "workflow_path": ".github/workflows/deep-agent-tests.yml",
- "test_workflow_file": ".github/workflows/deep-agent-tests.yml",
- "caller_job": null,
+ "workflow_file": "harness-acceptance.yml",
+ "workflow_path": ".github/workflows/harness-acceptance.yml",
+ "test_workflow_file": ".github/workflows/backend-gates.yml",
+ "caller_job": "backend-full",
  "test_job_names": [
-  "pytest"
+  "backend\\-full / gates\\-test \\(.+?\\)",
+  "backend\\-full / native\\-document\\-chain",
+  "backend\\-full / native\\-runtime\\-lane"
  ],
- "events": [
-  {
-   "event": "push"
-  },
-  {
-   "event": "pull_request",
-   "fork_ok": true,
-   "branches": [
-    "develop"
-   ]
-  }
- ],
+ "events": [],
  "jobs": [
   {
-   "job_id": "pytest",
+   "job_id": "gates-test",
    "name": null,
-   "postgres": "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/deep-agent-tests.yml#L45 services.postgres.image postgres:16-alpine",
-   "runner": "pytest",
+   "postgres": "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/backend-gates.yml#L212 compose step: docker compose -f apps/api/docker-compose.dev.yml -p workspacex-kernel up (postgres image in apps/api/docker-compose.deploy.yml)",
+   "runner": "vitest",
    "e2e": false,
    "evidence": {
     "runner": [
-     "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/deep-agent-tests.yml#L64 step: uv run --extra dev pytest tests -v"
+     "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/backend-gates.yml#L215 step: pnpm --filter api exec vitest run --shard=${{ matrix.shard }}/${{ needs.api-test-plan.outputs.count }} --bail=1"
     ]
    },
    "key_env": [],
    "backend_start": null,
-   "cmd": "uv run --extra dev pytest tests -v",
+   "cmd": "pnpm --filter api exec vitest run --shard=${{ matrix.shard }}/${{ needs.api-test-plan.outputs.count }} --bail=1",
    "library": null,
-   "app_test": "test target: `uv run --extra dev pytest tests -v` in apps/deep-agent-service",
+   "app_test": "test target: `pnpm --filter api exec vitest run --shard=${{ matrix.shard }}/${{ needs.api-test-plan.outputs.count }} --bail=1` in .",
    "step_env": {},
    "env": {
-    "DEEP_AGENT_TEST_POSTGRES_URL": "postgresql://postgres:postgres@127.0.0.1:5432/deep_agent_ci",
-    "GUIDED_RESEARCH_TEST_POSTGRES_URL": "postgresql://postgres:postgres@127.0.0.1:5432/deep_agent_ci"
+    "WORKSPACEX_DB": "wsx_ci_${{ github.run_id }}_test_${{ matrix.shard }}"
    },
-   "regex": "pytest",
+   "regex": "backend\\-full / gates\\-test \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "native-document-chain",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/backend-gates.yml#L248 compose step: docker compose -p wx-native-document -f apps/skill-sandbox/docker-compose.sessions.yml -f apps/skill-sandbox/security/compose.apparmor-ci.yml up (postgres image in apps/api/docker-compose.deploy.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/backend-gates.yml#L265 step: pnpm --filter api exec vitest run --config vitest.native-document.config.ts --bail=1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter api exec vitest run --config vitest.native-document.config.ts --bail=1",
+   "library": null,
+   "app_test": "test target: `pnpm --filter api exec vitest run --config vitest.native-document.config.ts --bail=1` in .",
+   "step_env": {},
+   "env": {
+    "WORKSPACEX_DB": "wsx_ci_${{ github.run_id }}_native_document",
+    "WX_NATIVE_SANDBOX_CONTAINER": "wx-native-document-skill-sandbox-sessions-1"
+   },
+   "regex": "backend\\-full / native\\-document\\-chain",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "native-runtime-lane",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/backend-gates.yml#L320 compose step: docker compose -p wx-native-runtime -f apps/skill-sandbox/docker-compose.sessions.yml -f apps/skill-sandbox/security/compose.apparmor-ci.yml up (postgres image in apps/api/docker-compose.deploy.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/backend-gates.yml#L332 step: pnpm --filter @repo/api exec vitest run --config vitest.native-runtime-lane.config.ts --bail=1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @repo/api exec vitest run --config vitest.native-runtime-lane.config.ts --bail=1",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @repo/api exec vitest run --config vitest.native-runtime-lane.config.ts --bail=1` in .",
+   "step_env": {},
+   "env": {
+    "WORKSPACEX_DB": "wsx_ci_${{ github.run_id }}_native_runtime",
+    "WX_NATIVE_SANDBOX_CONTAINER": "wx-native-runtime-skill-sandbox-sessions-1",
+    "KERNEL_NATIVE_RUNTIME": "1"
+   },
+   "regex": "backend\\-full / native\\-runtime\\-lane",
    "matrix": {
     "shard_axes": [],
     "first_entry": {},
@@ -49,12 +100,8 @@
    }
   }
  ],
- "runner": "pytest",
+ "runner": "vitest",
  "alternatives": [
-  [
-   "harness-acceptance.yml",
-   ".github/workflows/backend-gates.yml"
-  ],
   [
    "harness-acceptance.yml",
    ".github/workflows/cn-content-sync-tests.yml"
@@ -62,9 +109,10 @@
  ],
  "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/deep-agent-tests.yml#L64",
-  "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/apps/deep-agent-service/pyproject.toml",
-  "config without -n"
- ]
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/backend-gates.yml#L215",
+  "",
+  ""
+ ],
+ "w2_9": "re-picked: the pytest job is off-target"
 }

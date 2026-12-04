@@ -1,10 +1,10 @@
 {
- "workflow_file": "python-test.yml",
- "workflow_path": ".github/workflows/python-test.yml",
- "test_workflow_file": ".github/workflows/python-test.yml",
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
  "caller_job": null,
  "test_job_names": [
-  "testing\\ python@3\\.13,\\ postgres@16"
+  "testing\\ node@lts/\\*,\\ postgres@16"
  ],
  "events": [
   {
@@ -15,41 +15,37 @@
    "fork_ok": false,
    "branches": [
     "master",
-    "next"
+    "feat/v6"
    ]
   }
  ],
  "jobs": [
   {
-   "job_id": "python-postgres",
-   "name": "testing python@${{ matrix.python-version }}, postgres@${{ matrix.postgres-version }}",
-   "postgres": "https://raw.githubusercontent.com/taskforcesh/bullmq/813115f4b8c7fa8942fe2020b9b0752afb0cee9f/.github/workflows/python-test.yml#L198 services.postgres.image postgres:${{ matrix.postgres-version }}-alpine",
-   "runner": "pytest",
+   "job_id": "postgres",
+   "name": "testing node@${{ matrix.node-version }}, postgres@${{ matrix.postgres-version }}",
+   "postgres": "https://raw.githubusercontent.com/taskforcesh/bullmq/813115f4b8c7fa8942fe2020b9b0752afb0cee9f/.github/workflows/test.yml#L381 services.postgres.image postgres:${{ matrix.postgres-version }}-alpine",
+   "runner": "vitest",
    "e2e": false,
    "evidence": {
     "runner": [
-     "https://raw.githubusercontent.com/taskforcesh/bullmq/813115f4b8c7fa8942fe2020b9b0752afb0cee9f/.github/workflows/python-test.yml#L239 step: pytest -v tests/metrics_test.py tests/postgres_backend_test.py"
+     "https://raw.githubusercontent.com/taskforcesh/bullmq/813115f4b8c7fa8942fe2020b9b0752afb0cee9f/.github/workflows/test.yml#L379 step: yarn test:postgres",
+     "https://raw.githubusercontent.com/taskforcesh/bullmq/813115f4b8c7fa8942fe2020b9b0752afb0cee9f/package.json#L78 test:postgres: vitest run --config vitest.postgres.config.ts"
     ]
    },
    "key_env": [],
    "backend_start": null,
-   "cmd": "pytest -v tests/metrics_test.py tests/postgres_backend_test.py",
+   "cmd": "yarn test:postgres",
    "library": null,
-   "app_test": "test target: `pytest -v tests/metrics_test.py tests/postgres_backend_test.py` in .",
-   "step_env": {
-    "BULLMQ_TEST_BACKEND": "postgres",
-    "BULLMQ_PG_URL": "host=localhost port=5432 dbname=bullmq_test user=postgres password=postgres"
-   },
+   "app_test": "test target: `yarn test:postgres` in .",
+   "step_env": {},
    "env": {
-    "should_run": "${{ needs.changes.outputs.should_run }}",
-    "BULLMQ_TEST_BACKEND": "postgres",
-    "BULLMQ_PG_URL": "host=localhost port=5432 dbname=bullmq_test user=postgres password=postgres"
+    "should_run": "${{ needs.changes.outputs.node == 'true' || needs.changes.outputs.lua == 'true' }}"
    },
-   "regex": "testing\\ python@3\\.13,\\ postgres@16",
+   "regex": "testing\\ node@lts/\\*,\\ postgres@16",
    "matrix": {
     "shard_axes": [],
     "first_entry": {
-     "python-version": "3.13",
+     "node-version": "lts/*",
      "postgres-version": 16
     },
     "dynamic": false,
@@ -57,18 +53,14 @@
    }
   }
  ],
- "runner": "pytest",
- "alternatives": [
-  [
-   "test.yml",
-   ".github/workflows/test.yml"
-  ]
- ],
+ "runner": "vitest",
+ "alternatives": [],
  "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/taskforcesh/bullmq/813115f4b8c7fa8942fe2020b9b0752afb0cee9f/.github/workflows/python-test.yml#L239",
-  "",
-  ""
- ]
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/taskforcesh/bullmq/813115f4b8c7fa8942fe2020b9b0752afb0cee9f/package.json#L78",
+  "https://raw.githubusercontent.com/taskforcesh/bullmq/813115f4b8c7fa8942fe2020b9b0752afb0cee9f/vitest.postgres.config.ts",
+  "config without a serial key"
+ ],
+ "w2_9": "re-picked: the pytest job is off-target"
 }

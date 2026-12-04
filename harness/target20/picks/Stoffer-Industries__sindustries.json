@@ -4,7 +4,6 @@
  "test_workflow_file": ".github/workflows/ci.yml",
  "caller_job": null,
  "test_job_names": [
-  "cto\\-craft\\-tweet\\-drafts\\ tests",
   "tasks\\-api\\ tests\\ \\(unit\\ \\+\\ db\\ integration\\)",
   "content\\-scheduler\\-api\\ tests\\ \\(vitest\\)",
   "content\\-scheduler\\-api\\ db\\ integration\\ \\(real\\ Postgres\\)",
@@ -25,35 +24,6 @@
   }
  ],
  "jobs": [
-  {
-   "job_id": "cto-craft-tweet-drafts-tests",
-   "name": "cto-craft-tweet-drafts tests",
-   "postgres": "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L163 services.postgres.image postgres:16",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L196 step: uv run --frozen --extra dev pytest"
-    ]
-   },
-   "key_env": [],
-   "backend_start": null,
-   "cmd": "uv run --frozen --extra dev pytest",
-   "library": null,
-   "app_test": "test target: `uv run --frozen --extra dev pytest` in agents/workflows/cto-craft-tweet-drafts",
-   "step_env": {},
-   "env": {
-    "CTO_CRAFT_LANGGRAPH_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/cto_craft_langgraph",
-    "OTEL_SDK_DISABLED": "1"
-   },
-   "regex": "cto\\-craft\\-tweet\\-drafts\\ tests",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {},
-    "dynamic": false,
-    "cmd_shard": false
-   }
-  },
   {
    "job_id": "tasks-api-tests",
    "name": "tasks-api tests (unit + db integration)",
@@ -211,13 +181,14 @@
    }
   }
  ],
- "runner": "pytest",
+ "runner": "vitest",
  "alternatives": [],
  "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L196",
-  "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/agents/workflows/cto-craft-tweet-drafts/pyproject.toml",
-  "config without -n"
- ]
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/services/tasks-api/package.json#L12",
+  "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/services/tasks-api/vitest.config.ts",
+  "config without a serial key"
+ ],
+ "w2_9": "re-picked: the pytest job is off-target"
 }

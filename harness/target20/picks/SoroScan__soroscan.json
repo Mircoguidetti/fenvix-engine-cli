@@ -1,11 +1,10 @@
 {
- "workflow_file": "django.yml",
- "workflow_path": ".github/workflows/django.yml",
- "test_workflow_file": ".github/workflows/django.yml",
+ "workflow_file": "sdk-integration-tests.yml",
+ "workflow_path": ".github/workflows/sdk-integration-tests.yml",
+ "test_workflow_file": ".github/workflows/sdk-integration-tests.yml",
  "caller_job": null,
  "test_job_names": [
-  "Tests\\ \\&\\ coverage",
-  "Migration\\ rollback\\ tests"
+  "TypeScript\\ SDK\\ integration"
  ],
  "events": [
   {
@@ -22,94 +21,40 @@
  ],
  "jobs": [
   {
-   "job_id": "test",
-   "name": "Tests & coverage",
-   "postgres": "https://raw.githubusercontent.com/SoroScan/soroscan/a32aacc7f3b49c18a2701c099499f27e084ecba5/.github/workflows/django.yml#L38 services.postgres.image postgres:15",
-   "runner": "pytest",
+   "job_id": "typescript-sdk-integration",
+   "name": "TypeScript SDK integration",
+   "postgres": "https://raw.githubusercontent.com/SoroScan/soroscan/a32aacc7f3b49c18a2701c099499f27e084ecba5/.github/workflows/sdk-integration-tests.yml#L109 services.postgres.image postgres:15",
+   "runner": "vitest",
    "e2e": false,
    "evidence": {
     "runner": [
-     "https://raw.githubusercontent.com/SoroScan/soroscan/a32aacc7f3b49c18a2701c099499f27e084ecba5/.github/workflows/django.yml step: python -m pytest    --cov=soroscan    --cov-report=xml    --cov-report=term-missing    --cov-report=html    --cov-report=json    --cov-fail-under=80"
+     "https://raw.githubusercontent.com/SoroScan/soroscan/a32aacc7f3b49c18a2701c099499f27e084ecba5/.github/workflows/sdk-integration-tests.yml#L418 step: npx vitest run test/integration.test.ts --reporter=verbose"
     ]
    },
    "key_env": [],
-   "backend_start": null,
-   "cmd": "python -m pytest    --cov=soroscan    --cov-report=xml    --cov-report=term-missing    --cov-report=html    --cov-report=json    --cov-fail-under=80",
-   "library": null,
-   "app_test": "test target: `python -m pytest    --cov=soroscan    --cov-report=xml    --cov-report=term-missing    --cov-report=html    --cov-report=json    --cov-fail-under=80` in ./django-backend",
+   "backend_start": "https://raw.githubusercontent.com/SoroScan/soroscan/a32aacc7f3b49c18a2701c099499f27e084ecba5/.github/workflows/sdk-integration-tests.yml#L203 step `Install backend and start it`: python manage.py runserver 0.0.0.0:8000 &",
+   "cmd": "npx vitest run test/integration.test.ts --reporter=verbose",
+   "library": "job `TypeScript SDK integration` names a library/SDK/client package",
+   "app_test": "test target: `npx vitest run test/integration.test.ts --reporter=verbose` in sdk/typescript; library target (workflow file sdk-integration-tests.yml names a library/SDK/client package) counts: the job starts the app backend",
    "step_env": {
-    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_soroscan",
-    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_soroscan",
+    "SOROSCAN_INTEGRATION_TEST_URL": "http://localhost:8000",
+    "SOROSCAN_INTEGRATION_API_KEY": "${{ env.INTEGRATION_API_KEY }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/soroscan_integration",
     "REDIS_URL": "redis://localhost:6379/0",
-    "SECRET_KEY": "test-secret-key-for-ci",
-    "DEBUG": "False",
-    "DJANGO_SETTINGS_MODULE": "soroscan.settings_test",
-    "CELERY_TASK_ALWAYS_EAGER": "True",
+    "SECRET_KEY": "integration-test-secret-key-at-least-50-characters-long-for-ci-security-check",
+    "DEBUG": "True",
+    "DJANGO_SETTINGS_MODULE": "soroscan.settings",
     "SOROBAN_RPC_URL": "https://soroban-testnet.stellar.org",
     "STELLAR_NETWORK_PASSPHRASE": "Test SDF Network ; September 2015",
     "SOROSCAN_CONTRACT_ID": "CCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-    "WEBHOOK_DELIVERY_RETENTION_DAYS": "30",
-    "LOG_FORMAT": "",
-    "SENTRY_DSN": ""
-   },
-   "env": {
-    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_soroscan",
-    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_soroscan",
-    "REDIS_URL": "redis://localhost:6379/0",
-    "SECRET_KEY": "test-secret-key-for-ci",
-    "DEBUG": "False",
-    "DJANGO_SETTINGS_MODULE": "soroscan.settings_test",
     "CELERY_TASK_ALWAYS_EAGER": "True",
-    "SOROBAN_RPC_URL": "https://soroban-testnet.stellar.org",
-    "STELLAR_NETWORK_PASSPHRASE": "Test SDF Network ; September 2015",
-    "SOROSCAN_CONTRACT_ID": "CCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-    "WEBHOOK_DELIVERY_RETENTION_DAYS": "30",
-    "LOG_FORMAT": "",
-    "SENTRY_DSN": ""
+    "SENTRY_DSN": "",
+    "SOROSCAN_INTEGRATION_TEST_URL": "http://localhost:8000",
+    "SOROSCAN_INTEGRATION_API_KEY": "${{ env.INTEGRATION_API_KEY }}"
    },
-   "regex": "Tests\\ \\&\\ coverage",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {},
-    "dynamic": false,
-    "cmd_shard": false
-   }
-  },
-  {
-   "job_id": "migration-rollbacks",
-   "name": "Migration rollback tests",
-   "postgres": "https://raw.githubusercontent.com/SoroScan/soroscan/a32aacc7f3b49c18a2701c099499f27e084ecba5/.github/workflows/django.yml#L38 services.postgres.image postgres:15",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/SoroScan/soroscan/a32aacc7f3b49c18a2701c099499f27e084ecba5/.github/workflows/django.yml#L199 step: python -m pytest -m migration -v"
-    ]
-   },
-   "key_env": [],
-   "backend_start": null,
-   "cmd": "python -m pytest -m migration -v",
-   "library": null,
-   "app_test": "test target: `python -m pytest -m migration -v` in ./django-backend",
-   "step_env": {
-    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_soroscan",
-    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_soroscan",
-    "REDIS_URL": "redis://localhost:6379/0",
-    "SECRET_KEY": "test-secret-key-for-ci",
-    "DEBUG": "False",
-    "DJANGO_SETTINGS_MODULE": "soroscan.settings_test",
-    "CELERY_TASK_ALWAYS_EAGER": "True"
-   },
-   "env": {
-    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_soroscan",
-    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_soroscan",
-    "REDIS_URL": "redis://localhost:6379/0",
-    "SECRET_KEY": "test-secret-key-for-ci",
-    "DEBUG": "False",
-    "DJANGO_SETTINGS_MODULE": "soroscan.settings_test",
-    "CELERY_TASK_ALWAYS_EAGER": "True"
-   },
-   "regex": "Migration\\ rollback\\ tests",
+   "regex": "TypeScript\\ SDK\\ integration",
    "matrix": {
     "shard_axes": [],
     "first_entry": {},
@@ -118,26 +63,14 @@
    }
   }
  ],
- "runner": "pytest",
- "alternatives": [
-  [
-   "failover-tests.yml",
-   ".github/workflows/failover-tests.yml"
-  ],
-  [
-   "pact-tests.yml",
-   ".github/workflows/pact-tests.yml"
-  ],
-  [
-   "sdk-integration-tests.yml",
-   ".github/workflows/sdk-integration-tests.yml"
-  ]
- ],
+ "runner": "vitest",
+ "alternatives": [],
  "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/SoroScan/soroscan/a32aacc7f3b49c18a2701c099499f27e084ecba5/.github/workflows/django.yml",
-  "https://raw.githubusercontent.com/SoroScan/soroscan/a32aacc7f3b49c18a2701c099499f27e084ecba5/django-backend/pytest.ini",
-  "config without -n"
- ]
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/SoroScan/soroscan/a32aacc7f3b49c18a2701c099499f27e084ecba5/.github/workflows/sdk-integration-tests.yml#L418",
+  "https://raw.githubusercontent.com/SoroScan/soroscan/a32aacc7f3b49c18a2701c099499f27e084ecba5/sdk/typescript/vitest.config.ts",
+  "config without a serial key"
+ ],
+ "w2_9": "re-picked: the pytest job is off-target"
 }

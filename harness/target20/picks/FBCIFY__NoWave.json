@@ -4,7 +4,6 @@
  "test_workflow_file": ".github/workflows/checks.yml",
  "caller_job": null,
  "test_job_names": [
-  "PostGIS",
   "Web"
  ],
  "events": [
@@ -21,37 +20,6 @@
   }
  ],
  "jobs": [
-  {
-   "job_id": "postgis",
-   "name": "PostGIS",
-   "postgres": "https://raw.githubusercontent.com/FBCIFY/NoWave/4871bbfccbf1a088d7ee0285d6b6190322d7285b/.github/workflows/checks.yml#L129 compose step: docker compose up (postgres image in compose.yaml)",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/FBCIFY/NoWave/4871bbfccbf1a088d7ee0285d6b6190322d7285b/.github/workflows/checks.yml#L131 step: python -m pytest backend/tests/database -q --junitxml=test-results/database.xml"
-    ]
-   },
-   "key_env": [],
-   "backend_start": null,
-   "cmd": "python -m pytest backend/tests/database -q --junitxml=test-results/database.xml",
-   "library": null,
-   "app_test": "test target: `python -m pytest backend/tests/database -q --junitxml=test-results/database.xml` in .",
-   "step_env": {},
-   "env": {
-    "COMPOSE_FILE": "compose.test.yaml",
-    "COMPOSE_PROJECT_NAME": "nowave-ci-${{ github.run_id }}-${{ github.run_attempt }}",
-    "NOWAVE_TEST_ADMIN_URL": "postgresql://nowave_ci:ci-test-only@127.0.0.1:55433/nowave_ci",
-    "PYTHON": "python"
-   },
-   "regex": "PostGIS",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {},
-    "dynamic": false,
-    "cmd_shard": false
-   }
-  },
   {
    "job_id": "web",
    "name": "Web",
@@ -82,13 +50,14 @@
    }
   }
  ],
- "runner": "pytest",
+ "runner": "node:test",
  "alternatives": [],
  "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/FBCIFY/NoWave/4871bbfccbf1a088d7ee0285d6b6190322d7285b/.github/workflows/checks.yml#L131",
-  "https://raw.githubusercontent.com/FBCIFY/NoWave/4871bbfccbf1a088d7ee0285d6b6190322d7285b/pyproject.toml",
-  "config without -n"
- ]
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/FBCIFY/NoWave/4871bbfccbf1a088d7ee0285d6b6190322d7285b/web/package.json#L10",
+  "",
+  ""
+ ],
+ "w2_9": "re-picked: the pytest job is off-target"
 }
