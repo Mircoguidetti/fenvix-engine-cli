@@ -290,8 +290,7 @@ def nextfile(lane, f):   # R10-1: the file whose window comes next in this lane,
 def resolve(path, pid, dfd):
     if path.startswith('/'):
         n = pp.normpath(path); out = {('p', n)}
-        if '/../' in path + '/':   # a path ending in '..' leaves no suffix: it may name any file (conservative)
-            sfx = (path + '/').rsplit('../', 1)[1].rstrip('/'); out.add(('s', sfx) if sfx else ('any', ''))
+        if '/../' in path + '/': out.add(('s', path.rsplit('../', 1)[1]))
         return out
     c = cwd.get(pid)
     if dfd == -100 and c: return resolve(pp.join(c, path), pid, -100)
