@@ -241,7 +241,7 @@ for t, h, p in ev:
         elif ' '.join(h[4:]).endswith('/setpriv'): after_setpriv.add(pid)
     if h[0] == 'F' and pid in job: job.add(int(h[4]))
     jev.append(pid in job)   # as the record list kept it: Q always, else a record of the job's tree
-ev = tracefile.Records(ev.buf, ev.off, ev.t, ev.idx[__import__('numpy').frombuffer(bytes(jev), dtype=bool)]); del jev
+ev = ev.mask(jev); del jev   # the records the list kept (engine findings E3: a new spill file)
 JOBPIDS = set(job)
 bindret = {(t, int(h[3])): int(h[5]) for t, h, p in ev if h[0] == 'R' and h[4] == 'bind'}   # R7-1: bind return values
 connret = {(t, int(h[3])): int(h[5]) for t, h, p in ev if h[0] == 'R' and h[4] == 'connect'}   # M3a: connect return values

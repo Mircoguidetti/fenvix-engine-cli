@@ -28,7 +28,7 @@
 # read() returns (records, bad, cut): records [(t, head, parts)] in file order ([(t, head, parts, raw)] with raw=True), with every field whole-joined and
 # decoded (parts: the string after the first 0x1f); bad: the reasons the record is not whole (any: WJ); cut: the keys
 # (t, tid, field) of the fields that are not whole.
-import os, sys
+import atexit, heapq, os, struct, sys, tempfile
 
 HEADS = ('P', 'D', 'N', 'F', 'E', 'C', 'Q', 'R', 'S', 'K')
 PIECE = 199
@@ -126,34 +126,116 @@ def _records(lines, nss, bad, z=None):
 
 
 class Records:
-    """Engine findings E3 (formbricks): the records of read(..., compact=True), held as one byte buffer and numpy arrays
-    (time, offset, order), not as Python objects. Iterating decodes each record, in the current order, as (t, head,
-    parts), exactly as read() builds them; nothing is kept between passes. sort_t() is the stable sort by time
-    (list.sort(key=t) on the file order); select(pred) keeps the records pred(t, head, parts) is true for."""
+    """Engine findings E3 (formbricks: memory must not grow with the trace): the records of read(..., compact=True),
+    spilled to a file sorted by time and streamed on every pass. Each record is stored as <t:int64><n:uint32><n bytes>,
+    the bytes read() would decode; iterating yields (t, head, parts) exactly as read() builds them, in time order.
+    The sort is stable on the file order (sorted runs of consecutive records, merged by heapq.merge, which keeps ties
+    in run order), so the order is list.sort(key=t) on the record list. select(pred) and mask(bits) write a new spill
+    file with the records kept. Files live in TRACE_SPILL (default: the trace's directory) and go at exit."""
+    _H = struct.Struct('<qI')
 
-    def __init__(self, buf, off, t, idx=None):
-        import numpy as np
-        self.buf, self.off, self.t = buf, off, t
-        self.idx = np.arange(len(t), dtype=np.int64) if idx is None else idx
+    def __init__(self, path, n):
+        self.path, self.n = path, n
+        _spills.append(path)
 
-    def __len__(self): return len(self.idx)
+    def __len__(self): return self.n
+
+    def __del__(self):   # a spill file goes when its Records goes (ev = ev.select(...) frees the one before)
+        try: os.unlink(self.path); _spills.remove(self.path)
+        except (OSError, ValueError): pass
+
+    def _raw(self):
+        H, size = self._H, self._H.size
+        with open(self.path, 'rb', buffering=1 << 20) as f:
+            while True:
+                h = f.read(size)
+                if not h: return
+                t, n = H.unpack(h)
+                yield t, f.read(n)
 
     def __iter__(self):
-        mv, off, t = memoryview(self.buf), self.off, self.t
-        for i in self.idx:
-            r = bytes(mv[off[i]:off[i + 1]]).decode('utf-8', 'replace')
+        for t, s in self._raw():
+            r = s.decode('utf-8', 'replace')
             parts = r.split('\x1f', 1); head = parts[0].split(' ')
-            yield int(t[i]), head, parts[1:]
+            yield t, head, parts[1:]
 
     def sort_t(self):
-        import numpy as np
-        self.idx = self.idx[np.argsort(self.t[self.idx], kind='stable')]
+        """The records are in time order from read() on; kept so callers name the sort where list.sort(key=t) was."""
         return self
 
+    def _write(self, keep):
+        path = _spill_name(self.path); n = 0
+        with open(path, 'wb', buffering=1 << 20) as o:
+            for (t, s), k in zip(self._raw(), keep):
+                if k: o.write(self._H.pack(t, len(s)) + s); n += 1
+        return Records(path, n)
+
     def select(self, pred):
-        import numpy as np
-        keep = np.fromiter((bool(pred(t, h, p)) for t, h, p in self), dtype=bool, count=len(self.idx))
-        return Records(self.buf, self.off, self.t, self.idx[keep])
+        return self._write(pred(t, h, p) for t, h, p in self)
+
+    def mask(self, bits):
+        """bits: one byte per record, in this order; nonzero keeps it."""
+        return self._write(iter(bits))
+
+
+_spills = []
+
+
+def _spill_name(near):
+    d = os.environ.get('TRACE_SPILL') or os.path.dirname(os.path.abspath(near))
+    fd, p = tempfile.mkstemp(prefix='.trace-spill-', dir=d); os.close(fd)
+    return p
+
+
+@atexit.register
+def _unspill():
+    for p in _spills:
+        try: os.unlink(p)
+        except OSError: pass
+
+
+FANIN = 64   # runs merged at once
+SORTRUN = 64 << 20   # bytes of records sorted in memory at a time (engine findings E3); TRACE_SORTRUN overrides it
+
+
+def _spill_sorted(recs, near):
+    """recs: (t, bytes) in file order -> a Records file in stable time order, through sorted runs of at most SORTRUN
+    bytes merged by heapq.merge (equal times keep run order, and a run keeps file order)."""
+    H = Records._H; lim = int(os.environ.get('TRACE_SORTRUN', SORTRUN))
+    runs, cur, size, n = [], [], 0, 0
+
+    def flush():
+        cur.sort(key=lambda x: x[0])   # stable
+        p = _spill_name(near); _spills.append(p)
+        with open(p, 'wb', buffering=1 << 20) as o:
+            for t, s in cur: o.write(H.pack(t, len(s)) + s)
+        runs.append(p); cur.clear()
+
+    for t, s in recs:
+        cur.append((t, s)); size += len(s) + 64; n += 1
+        if size >= lim: flush(); size = 0
+    if cur or not runs: flush()
+
+    def stream(p):
+        with open(p, 'rb', buffering=1 << 20) as f:
+            while True:
+                h = f.read(H.size)
+                if not h: return
+                t, k = H.unpack(h)
+                yield t, f.read(k)
+
+    def merge(group):   # consecutive runs into one; heapq.merge keeps ties in run order, so the sort stays stable
+        p = _spill_name(near); _spills.append(p)
+        with open(p, 'wb', buffering=1 << 20) as o:
+            for t, s in heapq.merge(*[stream(r) for r in group], key=lambda x: x[0]):
+                o.write(H.pack(t, len(s)) + s)
+        for r in group:
+            os.unlink(r); _spills.remove(r)
+        return p
+
+    while len(runs) > 1:   # at most FANIN runs open at a time
+        runs = [merge(runs[i:i + FANIN]) if len(runs[i:i + FANIN]) > 1 else runs[i] for i in range(0, len(runs), FANIN)]
+    out = Records(runs[0], n); _spills.remove(runs[0]); return out
 
 
 def read(path, namespaces, raw=False, compact=False):
@@ -177,42 +259,42 @@ def read(path, namespaces, raw=False, compact=False):
         i = int(f[5])
         if i in pieces.setdefault(key, {}): kbad.append('piece %d of %s twice' % (i, key)); continue
         pieces[key][i] = piece
-    # pass 2: the records
+    # pass 2: the records, whole (pieces joined); joined() yields each record's bytes in file order
     out, cut, used, rbad, intern = [], set(), set(), [], sys.intern
-    if compact:
-        import array
-        buf, off, ts = bytearray(), array.array('q', [0]), array.array('q')
-    for s in _records(_lines(path), nss, [], {}):   # the same END rule as pass 1
-        if s is None or s[:1] == b'K': continue
-        fd = _field(s) if pieces or s[:1] in (b'P', b'Q', b'E') else None
-        if fd:
-            key, base, rebuild = fd
-            ps = pieces.get(key)
-            if ps:
-                used.add(key)
-                ks = sorted(ps)
-                why = None
-                if ks != list(range(2, 2 + len(ks))): why = 'pieces of %s are %s, not 2..k' % (key, ks)
-                elif not _full(base): why = 'pieces of %s follow a field that is not full' % (key,)
-                elif any(not _full(ps[i]) for i in ks[:-1]): why = 'a piece of %s before the last is not full' % (key,)
-                joined = _content(base) + b''.join(_content(ps[i]) for i in ks)
-                if why: rbad.append(why); cut.add(key)   # the job is WJ and the field is not whole either
-                elif _full(ps[ks[-1]]) or len(ks) + 1 > PIECES: cut.add(key)
-                s = rebuild(joined)
-            elif _full(base):
-                cut.add(key)
-        if compact:   # the record's bytes as read() would decode them; the time as read() parses it
-            ts.append(int(s.split(b' ', 2)[1])); buf += s; off.append(len(buf)); continue
-        r = s.decode('utf-8', 'replace')
-        parts = r.split('\x1f', 1); head = parts[0].split(' ')
-        t = int(head[1])
-        head = [x if i == 1 else intern(x) for i, x in enumerate(head)]
-        out.append((t, head, parts[1:], r) if raw else (t, head, parts[1:]))
+
+    def joined():
+        for s in _records(_lines(path), nss, [], {}):   # the same END rule as pass 1
+            if s is None or s[:1] == b'K': continue
+            fd = _field(s) if pieces or s[:1] in (b'P', b'Q', b'E') else None
+            if fd:
+                key, base, rebuild = fd
+                ps = pieces.get(key)
+                if ps:
+                    used.add(key)
+                    ks = sorted(ps)
+                    why = None
+                    if ks != list(range(2, 2 + len(ks))): why = 'pieces of %s are %s, not 2..k' % (key, ks)
+                    elif not _full(base): why = 'pieces of %s follow a field that is not full' % (key,)
+                    elif any(not _full(ps[i]) for i in ks[:-1]): why = 'a piece of %s before the last is not full' % (key,)
+                    joined_ = _content(base) + b''.join(_content(ps[i]) for i in ks)
+                    if why: rbad.append(why); cut.add(key)   # the job is WJ and the field is not whole either
+                    elif _full(ps[ks[-1]]) or len(ks) + 1 > PIECES: cut.add(key)
+                    s = rebuild(joined_)
+                elif _full(base):
+                    cut.add(key)
+            yield s
+
+    if compact:   # engine findings E3: spilled to disk in time order, the time parsed as below
+        out = _spill_sorted(((int(s.split(b' ', 2)[1]), s) for s in joined()), path)
+    else:
+        for s in joined():
+            r = s.decode('utf-8', 'replace')
+            parts = r.split('\x1f', 1); head = parts[0].split(' ')
+            t = int(head[1])
+            head = [x if i == 1 else intern(x) for i, x in enumerate(head)]
+            out.append((t, head, parts[1:], r) if raw else (t, head, parts[1:]))
     for key in set(pieces) - used: rbad.append('pieces of %s without their record' % (key,))
     if not z.get('end'): rbad.append('the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)')
-    if compact:
-        import numpy as np
-        out = Records(buf, np.frombuffer(off, dtype=np.int64), np.frombuffer(ts, dtype=np.int64))
     return out, bad + kbad + rbad, cut
 
 

@@ -1,0 +1,95 @@
+2026-12-04 19:07:44.428 UTC [192] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-04 19:07:44.428 UTC [192] LOG:  listening on IPv4 address "127.0.0.1", port 15432
+2026-12-04 19:07:44.429 UTC [192] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.15432"
+2026-12-04 19:07:44.431 UTC [209] LOG:  database system was interrupted; last known up at 2026-12-04 19:07:27 UTC
+2026-12-04 19:07:44.432 UTC [209] LOG:  starting backup recovery with redo LSN 0/37000028, checkpoint LSN 0/37000060, on timeline ID 1
+2026-12-04 19:07:44.434 UTC [209] LOG:  redo starts at 0/37000028
+2026-12-04 19:07:44.435 UTC [209] LOG:  completed backup recovery with redo LSN 0/37000028 and end LSN 0/37000100
+2026-12-04 19:07:44.435 UTC [209] LOG:  consistent recovery state reached at 0/37000100
+2026-12-04 19:07:44.435 UTC [209] LOG:  redo done at 0/37000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-04 19:07:44.442 UTC [207] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-04 19:07:44.476 UTC [211] FATAL:  the database system is not yet accepting connections
+2026-12-04 19:07:44.476 UTC [211] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-04 19:07:44.489 UTC [207] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.004 s, sync=0.001 s, total=0.048 s; sync files=0, longest=0.000 s, average=0.000 s; distance=16384 kB, estimate=16384 kB; lsn=0/38000028, redo lsn=0/38000028
+2026-12-04 19:07:44.492 UTC [192] LOG:  database system is ready to accept connections
+2026-12-04 19:07:57.771 UTC [509] ERROR:  duplicate key value violates unique constraint "end_users_application_id_email_key"
+2026-12-04 19:07:57.771 UTC [509] DETAIL:  Key (application_id, email)=(cmx9cw51300127d9s7n3yi8gp, alice@example.com) already exists.
+2026-12-04 19:07:57.771 UTC [509] STATEMENT:  INSERT INTO "public"."end_users" ("id","application_id","email","email_verified","password_hash","role","welcome_email_pending","sign_in_count","platforms_seen","profile","created_via","created_at","updated_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."end_users"."id", "public"."end_users"."application_id", "public"."end_users"."email", "public"."end_users"."email_verified", "public"."end_users"."password_hash", "public"."end_users"."role", "public"."end_users"."metadata", "public"."end_users"."erased_at", "public"."end_users"."erased_by", "public"."end_users"."banned_at", "public"."end_users"."banned_by", "public"."end_users"."ban_reason", "public"."end_users"."sessions_invalid_before", "public"."end_users"."welcome_email_pending", "public"."end_users"."first_signed_in_at", "public"."end_users"."last_signed_in_at", "public"."end_users"."last_sign_in_via", "public"."end_users"."sign_in_count", "public"."end_users"."last_active_on", "public"."end_users"."activity_bits", "public"."end_users"."last_platform", "public"."end_users"."platforms_seen", "public"."end_users"."last_country", "public"."end_users"."profile", "public"."end_users"."onboarding_completed_at", "public"."end_users"."onboarding_skipped_at", "public"."end_users"."created_via", "public"."end_users"."created_at", "public"."end_users"."updated_at"
+2026-12-04 19:08:02.504 UTC [542] LOG:  skipping analyze of "api_keys" --- lock not available
+2026-12-04 19:08:02.504 UTC [542] LOG:  skipping analyze of "organization_roles" --- lock not available
+2026-12-04 19:08:13.836 UTC [622] ERROR:  duplicate key value violates unique constraint "contact_lists_application_id_key_key"
+2026-12-04 19:08:13.836 UTC [622] DETAIL:  Key (application_id, key)=(cmx9cwhgu01aa7d9slvejvl3f, newsletter) already exists.
+2026-12-04 19:08:13.836 UTC [622] STATEMENT:  INSERT INTO "public"."contact_lists" ("id","application_id","key","name","kind","field_schema","lawful_basis","consent_version","public_capture","block_disposable","created_at","updated_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING "public"."contact_lists"."id", "public"."contact_lists"."application_id", "public"."contact_lists"."key", "public"."contact_lists"."name", "public"."contact_lists"."description", "public"."contact_lists"."kind", "public"."contact_lists"."field_schema", "public"."contact_lists"."lawful_basis", "public"."contact_lists"."consent_text", "public"."contact_lists"."consent_version", "public"."contact_lists"."public_capture", "public"."contact_lists"."block_disposable", "public"."contact_lists"."submission_retention_days", "public"."contact_lists"."archived_at", "public"."contact_lists"."created_at", "public"."contact_lists"."updated_at"
+2026-12-04 19:09:48.449 UTC [991] ERROR:  canceling statement due to statement timeout
+2026-12-04 19:09:48.449 UTC [991] STATEMENT:  
+	        SELECT to_char(ur."occurred_at", 'YYYY-MM-DD') AS day, ur."meter_id" AS meter, sum(ur."quantity") AS n
+	          FROM "usage_meters" AS um
+	          JOIN "usage_records" AS ur ON ur."meter_id" = um."id"
+	         WHERE um."application_id" = $1 AND ur."occurred_at" >= $2 AND ur."occurred_at" < $3
+	         GROUP BY 1, 2
+2026-12-04 19:09:48.459 UTC [991] ERROR:  canceling statement due to statement timeout
+2026-12-04 19:09:48.459 UTC [991] STATEMENT:  
+	        SELECT to_char(ur."occurred_at", 'YYYY-MM-DD') AS day, ur."meter_id" AS meter, sum(ur."quantity") AS n
+	          FROM "usage_meters" AS um
+	          JOIN "usage_records" AS ur ON ur."meter_id" = um."id"
+	         WHERE um."application_id" = $1 AND ur."occurred_at" >= $2 AND ur."occurred_at" < $3
+	         GROUP BY 1, 2
+2026-12-04 19:10:04.152 UTC [1138] ERROR:  insert or update on table "email_logs" violates foreign key constraint "email_logs_application_id_fkey"
+2026-12-04 19:10:04.152 UTC [1138] DETAIL:  Key (application_id)=(app-smtp-delivery) is not present in table "applications".
+2026-12-04 19:10:04.152 UTC [1138] STATEMENT:  INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+2026-12-04 19:10:04.185 UTC [1138] ERROR:  insert or update on table "email_logs" violates foreign key constraint "email_logs_application_id_fkey"
+2026-12-04 19:10:04.185 UTC [1138] DETAIL:  Key (application_id)=(app-smtp-delivery) is not present in table "applications".
+2026-12-04 19:10:04.185 UTC [1138] STATEMENT:  INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+2026-12-04 19:10:04.211 UTC [1138] ERROR:  insert or update on table "email_logs" violates foreign key constraint "email_logs_application_id_fkey"
+2026-12-04 19:10:04.211 UTC [1138] DETAIL:  Key (application_id)=(app-smtp-delivery) is not present in table "applications".
+2026-12-04 19:10:04.211 UTC [1138] STATEMENT:  INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+2026-12-04 19:10:11.942 UTC [1203] ERROR:  deadlock detected
+2026-12-04 19:10:11.942 UTC [1203] DETAIL:  Process 1203 waits for ShareLock on transaction 170691; blocked by process 1205.
+	Process 1205 waits for ShareLock on transaction 170692; blocked by process 1203.
+	Process 1203: INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+	Process 1205: 
+	DO $delete$
+	DECLARE
+	  reached regclass;
+	  owned regclass;
+	BEGIN
+	  IF NOT (SELECT rolsuper FROM pg_roles WHERE rolname = current_user) OR EXISTS (
+	    SELECT 1 FROM pg_stat_activity
+	    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'
+	  ) THEN
+	    TRUNCATE TABLE "application_activity_days", "application_population_snapshots", "idempotency_keys", "api_request_logs", "email_logs", "email_templates", "custom_email_template_versions", "custom_email_templates", "contact_submissions", "contact_list_members", "contact_list_consent_versions", "contacts", "contact_lists", "webhook_events", "coupon_redemptions", "coupons", "organization_free_tier_claims", "usage_records", "usage_meters", "license_activations", "licenses", "devices", "dunning_cases", "unapplied_payments", "checkout_sessions", "payments", "subscriptions", "plans", "mfa_credentials", "oauth_identities", "password_reset_tokens", "refresh_tokens", "webauthn_credentials", "magic_link_tokens", "impersonation_audits", "suppor
+2026-12-04 19:10:11.942 UTC [1203] HINT:  See server log for query details.
+2026-12-04 19:10:11.942 UTC [1203] CONTEXT:  while locking tuple (0,1) in relation "tenants"
+	SQL statement "SELECT 1 FROM ONLY "public"."tenants" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+2026-12-04 19:10:11.942 UTC [1203] STATEMENT:  INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+2026-12-04 19:10:11.943 UTC [1204] ERROR:  deadlock detected
+2026-12-04 19:10:11.943 UTC [1204] DETAIL:  Process 1204 waits for ShareLock on transaction 170691; blocked by process 1205.
+	Process 1205 waits for ShareLock on transaction 170693; blocked by process 1204.
+	Process 1204: INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+	Process 1205: 
+	DO $delete$
+	DECLARE
+	  reached regclass;
+	  owned regclass;
+	BEGIN
+	  IF NOT (SELECT rolsuper FROM pg_roles WHERE rolname = current_user) OR EXISTS (
+	    SELECT 1 FROM pg_stat_activity
+	    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'
+	  ) THEN
+	    TRUNCATE TABLE "application_activity_days", "application_population_snapshots", "idempotency_keys", "api_request_logs", "email_logs", "email_templates", "custom_email_template_versions", "custom_email_templates", "contact_submissions", "contact_list_members", "contact_list_consent_versions", "contacts", "contact_lists", "webhook_events", "coupon_redemptions", "coupons", "organization_free_tier_claims", "usage_records", "usage_meters", "license_activations", "licenses", "devices", "dunning_cases", "unapplied_payments", "checkout_sessions", "payments", "subscriptions", "plans", "mfa_credentials", "oauth_identities", "password_reset_tokens", "refresh_tokens", "webauthn_credentials", "magic_link_tokens", "impersonation_audits", "suppor
+2026-12-04 19:10:11.943 UTC [1204] HINT:  See server log for query details.
+2026-12-04 19:10:11.943 UTC [1204] CONTEXT:  while locking tuple (0,1) in relation "tenants"
+	SQL statement "SELECT 1 FROM ONLY "public"."tenants" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+2026-12-04 19:10:11.943 UTC [1204] STATEMENT:  INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+2026-12-04 19:10:17.125 UTC [1298] ERROR:  insert or update on table "billing_events" violates foreign key constraint "billing_events_application_id_fkey"
+2026-12-04 19:10:17.125 UTC [1298] DETAIL:  Key (application_id)=(app_org) is not present in table "applications".
+2026-12-04 19:10:17.125 UTC [1298] STATEMENT:  INSERT INTO "public"."billing_events" ("id","application_id","type","tier","occurred_at","recorded_at","dedupe_key","actor_type","actor_id","end_user_id","subscription_id","checkout_session_id","payment_id","refund_id","plan_id","plan_price_id","coupon_id","provider","provider_event_id","currency","amount","data") VALUES ($1,$2,$3,CAST($4::text AS "public"."BillingEventTier"),$5,$6,$7,CAST($8::text AS "public"."BillingEventActor"),$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22) ON CONFLICT DO NOTHING
+2026-12-04 19:10:17.316 UTC [207] LOG:  checkpoint starting: immediate force wait
+2026-12-04 19:10:17.734 UTC [207] LOG:  checkpoint complete: wrote 783 buffers (4.8%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.005 s, sync=0.002 s, total=0.418 s; sync files=0, longest=0.000 s, average=0.000 s; distance=32768 kB, estimate=32768 kB; lsn=0/3A000060, redo lsn=0/3A000028
+2026-12-04 19:10:20.172 UTC [192] LOG:  received fast shutdown request
+2026-12-04 19:10:20.172 UTC [192] LOG:  aborting any active transactions
+2026-12-04 19:10:20.175 UTC [192] LOG:  background worker "logical replication launcher" (PID 215) exited with exit code 1
+2026-12-04 19:10:20.175 UTC [207] LOG:  shutting down
+2026-12-04 19:10:20.175 UTC [207] LOG:  checkpoint starting: shutdown immediate
+2026-12-04 19:10:20.178 UTC [207] LOG:  checkpoint complete: wrote 301 buffers (1.8%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.001 s, total=0.003 s; sync files=0, longest=0.000 s, average=0.000 s; distance=16384 kB, estimate=31129 kB; lsn=0/3B000110, redo lsn=0/3B000110
+2026-12-04 19:10:20.183 UTC [192] LOG:  database system is shut down
