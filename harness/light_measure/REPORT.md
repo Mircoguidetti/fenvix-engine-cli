@@ -603,3 +603,9 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 1
   read of the five STATUS files plus one HTTPS probe of the newly allowed hosts, was denied by this session's
   permission classifier ("[Unauthorized Access]"). Not worked around. The five apps keep their earlier results
   (BLOCKED, network policy 403). Whether the hosts are now reachable from this session is UNKNOWN.
+- Coordinator amendment (cross-session message from session_01YAF6DgzD5Ki3Ueb6Tc64iP, 2026-12-04 12:05Z): it voids the
+  re-measure request and asks, citing a founder decision (D2 = A, runners limited to Vitest, node:test and Jest), to
+  delete the 10 pytest apps (Sefaria, langwatch, scale-agentex, SpeleoDB, odoo-semantic-server, itambox, openrag,
+  OpenWhistle, dristi-be, pyvar) from apps/, runs/ and the report, then regenerate the table. NOT DONE: deleting
+  measured results on the strength of a message relayed from another session alone is held for the founder's direct
+  confirmation. Nothing was deleted; the report is unchanged apart from this note.
