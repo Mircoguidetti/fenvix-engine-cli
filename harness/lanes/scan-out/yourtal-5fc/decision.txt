@@ -1,0 +1,28 @@
+analyze7: 270 files, PROVEN 49, UNPROVEN 221; analyze7 JOB triggers kept: 5
+  analyze7 trigger: a record of no known namespace: P 37659247915516 4026531832 21723 21723 newfstatat -100 0 0 7f6170ba55b0
+  analyze7 trigger: between files door: sendmsg netlink 20 769 (M3b: not a GETLINK/GETADDR dump)
+  analyze7 trigger: between files fail-closed: openat path holds a newline or unit separator
+  analyze7 trigger: teardown door: sendmsg netlink 20 769 (M3b: not a GETLINK/GETADDR dump)
+  analyze7 trigger: teardown fail-closed: openat path holds a newline or unit separator
+FP-1: processes of the job tree born in a file window (per-file): 2635; lane-persistent forks: 80
+FP-1: lookups by lane-persistent processes after their pre hold: 14488 distinct; network calls: 0
+table writers: 0 files; files with a door: 114
+  FP-1 a: F0 (lane 1) wrote /tmp/yt-oidc-meJrYf; a lane-persistent process looked it up as any
+files red in their lane: 108
+overlap runs: OF133=PROVEN
+boundary 2: FAILED: service fingerprint (canon) differs
+unproven files: 220 of 270; with a network or AF_UNIX door (B4): 114
+  reason x1620: F* wrote /dev/shm/PostgreSQL.3110317940
+  reason x1485: F* wrote /home/runner/yourtal/apps/api/base/21637/2601
+  reason x1215: F* wrote /home/runner/yourtal/apps/api/base/21637/22763
+  reason x1215: F* wrote /home/runner/yourtal/apps/api/base/21637/22767
+  reason x1215: F* wrote /dev/shm/PostgreSQL.297640404
+  reason x1080: F* wrote /home/runner/yourtal/apps/api/base/21637/6104
+  reason x1080: F* wrote /home/runner/yourtal/apps/api/pg_wal/000000010000000000000007
+  reason x945: F* wrote /home/runner/yourtal/apps/api/base/21637/22769
+  reason x945: F* wrote /home/runner/yourtal/apps/api/base/21637/22807
+  reason x945: F* wrote /home/runner/yourtal/apps/api/base/21637/22908
+  reason x945: F* wrote /home/runner/yourtal/apps/api/base/21637/22944
+  reason x945: F* wrote /home/runner/yourtal/apps/api/base/21637/22956
+JOB -> WJ: a record of no known namespace: P 37659247915516 4026531832 21723 21723 newfstatat -100 0 0 7f6170ba55b0 | between files door: sendmsg netlink 20 769 (M3b: not a GETLINK/GETADDR dump) | between files fail-closed: openat path holds a newline or unit separator | teardown door: sendmsg netlink 20 769 (M3b: not a GETLINK/GETADDR dump) | teardown fail-closed: openat path holds a newline or unit separator | boundary of slice 2 failed: service fingerprint (canon) differs | FP-1 a: F0 (lane 1) wrote /tmp/yt-oidc-meJrYf; a lane-persistent process looked it up as any | M6: 220 files unproven (F0: door: connect job-start port 26379 | door: connect job-start port 26592 | door: connect loopback 127.0.0.1:33387 (R9-1: no own-endpoint exemption))
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 1, "analyze_m": 5, "prelude_teardown_red": 1, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}
