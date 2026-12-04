@@ -9,4 +9,5 @@ DB_URL=postgresql://unitae:unitae@localhost:5432/unitae_test DB_RUNTIME_URL=post
 UNITAE_SESSION_SECRET=ci-test-secret-at-least-32-characters-long RESEND_API_KEY=re_test REDIS_HOST=localhost REDIS_PORT=6379 \
 NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/usr/local/share/proxy-ca.crt $(env | grep -iE '^(https?|no)_proxy=' | tr '\n' ' ')"   # Node fetch through the agent proxy (cdn.jsdelivr.net), as setup.sh
 ARMARGS=""
-testcmd(){ echo "pnpm exec vitest run --config app/tests/vitest.config.integration.ts $ARMARGS --reporter=default --reporter=json --outputFile.json=$1"; }
+# FILES: one file for a rerun (a Vitest filter; default empty, the config's whole include, as the CI step)
+testcmd(){ echo "pnpm exec vitest run --config app/tests/vitest.config.integration.ts ${FILES:-} $ARMARGS --reporter=default --reporter=json --outputFile.json=$1"; }
