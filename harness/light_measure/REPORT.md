@@ -412,6 +412,13 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 1
   "${GITHUB_WORKSPACE}/Scripts/GHA/npm_install.sh" from the package directory. The harness sets no GITHUB_WORKSPACE, so
   the job calls it relative to each step's directory (../../ in packages/Common and packages/App, ../ in ee). The first
   draft used a root-relative path and failed install twice ("No such file or directory"); STATUS cleared and re-run.
+- capir and itambox, held so far over doubts the coordinator never received (section 5), are measured after every
+  other app, as founder rule 4 says ("send the doubt and continue meanwhile"). The doubts stay as flags: capir's G
+  (1593 s) is above both jobs' timeouts, so it is not the measured job's duration; itambox's CI already runs xdist, and
+  its conftest refuses `-n 4` without `-m 'not serial_only'`, so par is expected to fail and is left to fail as
+  measured, with no marker added. uv 0.13.8 (itambox's required-version) was fetched from the astral-sh/uv GitHub
+  release into /root/lm/toolchains/uv-0.13.8, the same way as uv 0.13.12 for SpeleoDB; libldap2-dev and libsasl2-dev
+  were already installed.
 
 ## 5. What could not be checked
 
