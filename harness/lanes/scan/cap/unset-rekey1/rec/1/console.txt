@@ -1,0 +1,1994 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+Applying migration `0_init`
+Applying migration `20260505165052_refresh_tokens_and_billing`
+Applying migration `20260505172103_coupons`
+Applying migration `20260505175417_password_reset_tokens`
+Applying migration `20260505194145_tenant_users_workspaces`
+Applying migration `20260505203049_byo_creds_oauth_mfa_licenses_usage`
+Applying migration `20260505223710_multi_billing_provider`
+Applying migration `20260506181132_billing_credentials_mode`
+Applying migration `20260506234528_end_user_role`
+Applying migration `20260507080817_end_user_roles_catalog`
+Applying migration `20260507104655_plan_kind`
+Applying migration `20260518222302_email_templates_and_verification`
+Applying migration `20260518225401_sessions_ua_ip`
+Applying migration `20260518230329_outbound_webhooks`
+Applying migration `20260518233012_coupon_redemption_idempotency`
+Applying migration `20260518234500_magic_link_tokens`
+Applying migration `20260518234900_account_lockout`
+Applying migration `20260519010000_webauthn_credentials`
+Applying migration `20260519020000_impersonation_audit`
+Applying migration `20260519030000_end_user_organizations`
+Applying migration `20260519140000_tenant_webauthn_credentials`
+Applying migration `20260523101314_credits_and_credit_plans`
+Applying migration `20260527120000_webauthn_challenge_store`
+Applying migration `20260527130000_app_token_generation`
+Applying migration `20260527140000_security_events`
+Applying migration `20260527150000_operator_lockout`
+Applying migration `20260527160000_mfa_throttle`
+Applying migration `20260527170000_app_ip_allowlist_cors`
+Applying migration `20260527180000_mcp_oauth`
+Applying migration `20260527190000_refresh_token_kind`
+Applying migration `20260527200000_billing_enabled_grandfather`
+Applying migration `20260527210000_email_log`
+Applying migration `20260529000000_plan_entitlements`
+Applying migration `20260529010000_org_billing`
+Applying migration `20260529020000_usage_org`
+Applying migration `20260529030000_license_org`
+Applying migration `20260529040000_active_org`
+Applying migration `20260529050000_tenant_magic_link`
+Applying migration `20260531000000_operator_pat`
+Applying migration `20260531040000_api_request_log`
+Applying migration `20260531180000_retention_indexes`
+Applying migration `20260531230000_operator_mcp_oauth`
+Applying migration `20260611004353_jwks_signing_keys`
+Applying migration `20260611013305_idempotency_keys`
+Applying migration `20260611020002_dunning_cases`
+Applying migration `20260611024259_test_live_data_mode`
+Applying migration `20260611062931_application_grants`
+Applying migration `20260611105835_end_user_erasure`
+Applying migration `20260611120000_usage_record_idempotency`
+Applying migration `20260629120000_publishable_key_rotation`
+Applying migration `20260629130000_hosted_portal`
+Applying migration `20260630120000_operator_invites`
+Applying migration `20260630173500_operator_mcp_refresh_scope`
+Applying migration `20260729155909_tenant_limits`
+Applying migration `20260729184644_app_environments_drop_data_mode`
+Applying migration `20260729215440_drop_end_user_lockout_columns`
+Applying migration `20260801120000_oidc_provider`
+Applying migration `20260801160000_coupon_redemption_per_checkout_session`
+Applying migration `20260801170000_scope_billing_provider_keys_by_application`
+Applying migration `20260801170100_app_scoped_list_indexes`
+Applying migration `20260802120000_coupon_redemption_reservations`
+Applying migration `20260802140000_oauth_identity_per_application`
+Applying migration `20260802160000_oauth_identity_index_name`
+Applying migration `20260802170000_grant_scoped_member_default`
+Applying migration `20260802180000_plan_registration_status`
+Applying migration `20260805224307_usage_credit_pricing`
+Applying migration `20260805225843_usage_entitlement_pricing`
+Applying migration `20260805231500_usage_subject_scoped_idempotency`
+Applying migration `20260808090000_trials`
+Applying migration `20260809060000_grant_term_backfill`
+Applying migration `20260809124511_perf_audit_indexes`
+Applying migration `20260818020000_unapplied_payments`
+Applying migration `20260820113000_organization_role_catalog`
+Applying migration `20260820190000_organization_role_disabled`
+Applying migration `20260820200000_application_promote_and_disable`
+Applying migration `20260822233150_trial_redemptions`
+Applying migration `20260823130043_license_entitlement_key`
+Applying migration `20260823140000_credit_idempotency_per_subject`
+Applying migration `20260902120000_devices`
+Applying migration `20260903120000_license_activation_application_fk`
+Applying migration `20260905120000_email_control`
+Applying migration `20260905130000_subscription_import`
+Applying migration `20260906100000_operator_scopes`
+Applying migration `20260906110000_request_log_admitted_scope`
+Applying migration `20260906110500_clear_promoted_scopes`
+Applying migration `20260906120000_workspace_operator_mcp_switch`
+Applying migration `20260907100000_sessions_invalid_before`
+Applying migration `20260912100000_security_event_subject`
+Applying migration `20260914100000_log_retention_indexes`
+Applying migration `20260915100000_refresh_token_session_id`
+Applying migration `20260915120000_refresh_token_session_head_index`
+Applying migration `20260915130000_import_run_heartbeat`
+Applying migration `20260915140000_free_tier_claims`
+Applying migration `20260915160000_email_logs_to_address_index`
+Applying migration `20260919143000_dashboard_hot_path_indexes`
+Applying migration `20260922120000_mcp_grant_organization`
+Applying migration `20260923120000_operator_refresh_active_tenant`
+Applying migration `20260926120000_custom_email_templates`
+Applying migration `20260926180000_email_unsubscribe_category`
+Applying migration `20260927000510_hosted_checkout_sessions`
+Applying migration `20260927013324_webhook_event_mode`
+Applying migration `20260927135137_end_user_welcome_email_pending`
+Applying migration `20260927141304_lifecycle_first_sign_in_and_trial_will_end`
+Applying migration `20260928095906_operator_invite_workspace_binding`
+Applying migration `20260928100124_mfa_used_backup_code_hashes`
+Applying migration `20260928102404_org_free_tier_claims`
+Applying migration `20260928102922_billing_credentials_secrets_updated_at`
+Applying migration `20260928114500_org_free_tier_claim_survives_plan_delete`
+Applying migration `20260929022614_end_user_sign_in_counters`
+Applying migration `20260929022615_end_user_last_sign_in_desc_index`
+Applying migration `20260929022650_end_user_ban`
+Applying migration `20260929024139_end_user_daily_activity`
+Applying migration `20260929025448_session_client_platform`
+Applying migration `20260929030658_end_user_profile_fields`
+Applying migration `20260929030659_profile_schema_version`
+Applying migration `20260929041500_contact_lists`
+Applying migration `20260929050545_contact_erasure_tombstones`
+Applying migration `20260929211359_onboarding_skipped_at`
+Applying migration `20260929222101_end_user_created_via`
+Applying migration `20260929223019_application_reporting_timezone`
+Applying migration `20260929230642_analytics_rollups`
+Applying migration `20260929230643_refresh_tokens_app_live_head_idx`
+Applying migration `20260929234841_refresh_tokens_app_created_at_idx`
+Applying migration `20260930043535_api_key_reveals_end_user_ips`
+Applying migration `20261002182512_dunning_one_open_case`
+Applying migration `20261009103820_checkout_session_buyer_country`
+Applying migration `20261010174118_subscription_price_snapshot`
+Applying migration `20261010174119_subscription_price_backfill`
+Applying migration `20261010183635_billing_credentials_currencies`
+Applying migration `20261010185015_plan_prices`
+Applying migration `20261011023423_coupon_redemption_currency`
+Applying migration `20261011023425_coupon_redemption_currency_backfill`
+Applying migration `20261011024313_support_cases`
+Applying migration `20261011041338_support_case_notes`
+Applying migration `20261011100001_money_v2_01_plan_default_price`
+Applying migration `20261011100002_money_v2_02_money_columns`
+Applying migration `20261011100003_money_v2_03_billing_events`
+Applying migration `20261011100004_money_v2_04_backfill_default_prices`
+Applying migration `20261011100005_money_v2_05_backfill_plan_is_free`
+Applying migration `20261011100006_money_v2_06_backfill_subscription_prices`
+Applying migration `20261011100008_money_v2_08_backfill_payment_prices`
+Applying migration `20261011100009_money_v2_09_backfill_checkout_amounts`
+Applying migration `20261011100010_money_v2_10_backfill_coupon_amounts`
+Applying migration `20261011100011_money_v2_11_backfill_provider_currencies`
+Applying migration `20261011100012_money_v2_12_backfill_refunds`
+Applying migration `20261011100013_money_v2_13_backfill_credit_payments`
+Applying migration `20261011100020_money_v2_20_billing_outbox_retry`
+Applying migration `20261011100030_money_v2_30_payment_currency_no_default`
+Applying migration `20261011100040_money_v2_40_coupon_basis_points`
+Applying migration `20261011100041_money_v2_41_backfill_coupon_basis_points`
+Applying migration `20261011100050_money_v2_50_billing_log_read_indexes`
+Applying migration `20261011100051_money_v2_51_reporting_currency`
+Applying migration `20261013100010_operator_email_confirmation`
+Applying migration `20261014100001_price_and_coupon_column_drop_checks`
+Applying migration `20261014100002_subscription_price_snapshot_constraints`
+Applying migration `20261014100003_currency_lists_not_null`
+Applying migration `20261014100004_remove_billing_config_currency_key`
+Applying migration `20261014100005_plan_prices_live_on_price_rows`
+Applying migration `20261014100006_coupon_terms_live_on_rate_and_amount_rows`
+Applying migration `20261014100007_drop_unused_lockout_columns`
+Applying migration `20261023202912_email_topic_opt_outs`
+Applying migration `20261023220638_subscription_cancel_reason`
+Applying migration `20261024043609_scheduled_email_sends`
+Applying migration `20261024094131_invitation_app_grants`
+Applying migration `20261110132835_portal_domain_verification`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 0_init/
+    └─ migration.sql
+  └─ 20260505165052_refresh_tokens_and_billing/
+    └─ migration.sql
+  └─ 20260505172103_coupons/
+    └─ migration.sql
+  └─ 20260505175417_password_reset_tokens/
+    └─ migration.sql
+  └─ 20260505194145_tenant_users_workspaces/
+    └─ migration.sql
+  └─ 20260505203049_byo_creds_oauth_mfa_licenses_usage/
+    └─ migration.sql
+  └─ 20260505223710_multi_billing_provider/
+    └─ migration.sql
+  └─ 20260506181132_billing_credentials_mode/
+    └─ migration.sql
+  └─ 20260506234528_end_user_role/
+    └─ migration.sql
+  └─ 20260507080817_end_user_roles_catalog/
+    └─ migration.sql
+  └─ 20260507104655_plan_kind/
+    └─ migration.sql
+  └─ 20260518222302_email_templates_and_verification/
+    └─ migration.sql
+  └─ 20260518225401_sessions_ua_ip/
+    └─ migration.sql
+  └─ 20260518230329_outbound_webhooks/
+    └─ migration.sql
+  └─ 20260518233012_coupon_redemption_idempotency/
+    └─ migration.sql
+  └─ 20260518234500_magic_link_tokens/
+    └─ migration.sql
+  └─ 20260518234900_account_lockout/
+    └─ migration.sql
+  └─ 20260519010000_webauthn_credentials/
+    └─ migration.sql
+  └─ 20260519020000_impersonation_audit/
+    └─ migration.sql
+  └─ 20260519030000_end_user_organizations/
+    └─ migration.sql
+  └─ 20260519140000_tenant_webauthn_credentials/
+    └─ migration.sql
+  └─ 20260523101314_credits_and_credit_plans/
+    └─ migration.sql
+  └─ 20260527120000_webauthn_challenge_store/
+    └─ migration.sql
+  └─ 20260527130000_app_token_generation/
+    └─ migration.sql
+  └─ 20260527140000_security_events/
+    └─ migration.sql
+  └─ 20260527150000_operator_lockout/
+    └─ migration.sql
+  └─ 20260527160000_mfa_throttle/
+    └─ migration.sql
+  └─ 20260527170000_app_ip_allowlist_cors/
+    └─ migration.sql
+  └─ 20260527180000_mcp_oauth/
+    └─ migration.sql
+  └─ 20260527190000_refresh_token_kind/
+    └─ migration.sql
+  └─ 20260527200000_billing_enabled_grandfather/
+    └─ migration.sql
+  └─ 20260527210000_email_log/
+    └─ migration.sql
+  └─ 20260529000000_plan_entitlements/
+    └─ migration.sql
+  └─ 20260529010000_org_billing/
+    └─ migration.sql
+  └─ 20260529020000_usage_org/
+    └─ migration.sql
+  └─ 20260529030000_license_org/
+    └─ migration.sql
+  └─ 20260529040000_active_org/
+    └─ migration.sql
+  └─ 20260529050000_tenant_magic_link/
+    └─ migration.sql
+  └─ 20260531000000_operator_pat/
+    └─ migration.sql
+  └─ 20260531040000_api_request_log/
+    └─ migration.sql
+  └─ 20260531180000_retention_indexes/
+    └─ migration.sql
+  └─ 20260531230000_operator_mcp_oauth/
+    └─ migration.sql
+  └─ 20260611004353_jwks_signing_keys/
+    └─ migration.sql
+  └─ 20260611013305_idempotency_keys/
+    └─ migration.sql
+  └─ 20260611020002_dunning_cases/
+    └─ migration.sql
+  └─ 20260611024259_test_live_data_mode/
+    └─ migration.sql
+  └─ 20260611062931_application_grants/
+    └─ migration.sql
+  └─ 20260611105835_end_user_erasure/
+    └─ migration.sql
+  └─ 20260611120000_usage_record_idempotency/
+    └─ migration.sql
+  └─ 20260629120000_publishable_key_rotation/
+    └─ migration.sql
+  └─ 20260629130000_hosted_portal/
+    └─ migration.sql
+  └─ 20260630120000_operator_invites/
+    └─ migration.sql
+  └─ 20260630173500_operator_mcp_refresh_scope/
+    └─ migration.sql
+  └─ 20260729155909_tenant_limits/
+    └─ migration.sql
+  └─ 20260729184644_app_environments_drop_data_mode/
+    └─ migration.sql
+  └─ 20260729215440_drop_end_user_lockout_columns/
+    └─ migration.sql
+  └─ 20260801120000_oidc_provider/
+    └─ migration.sql
+  └─ 20260801160000_coupon_redemption_per_checkout_session/
+    └─ migration.sql
+  └─ 20260801170000_scope_billing_provider_keys_by_application/
+    └─ migration.sql
+  └─ 20260801170100_app_scoped_list_indexes/
+    └─ migration.sql
+  └─ 20260802120000_coupon_redemption_reservations/
+    └─ migration.sql
+  └─ 20260802140000_oauth_identity_per_application/
+    └─ migration.sql
+  └─ 20260802160000_oauth_identity_index_name/
+    └─ migration.sql
+  └─ 20260802170000_grant_scoped_member_default/
+    └─ migration.sql
+  └─ 20260802180000_plan_registration_status/
+    └─ migration.sql
+  └─ 20260805224307_usage_credit_pricing/
+    └─ migration.sql
+  └─ 20260805225843_usage_entitlement_pricing/
+    └─ migration.sql
+  └─ 20260805231500_usage_subject_scoped_idempotency/
+    └─ migration.sql
+  └─ 20260808090000_trials/
+    └─ migration.sql
+  └─ 20260809060000_grant_term_backfill/
+    └─ migration.sql
+  └─ 20260809124511_perf_audit_indexes/
+    └─ migration.sql
+  └─ 20260818020000_unapplied_payments/
+    └─ migration.sql
+  └─ 20260820113000_organization_role_catalog/
+    └─ migration.sql
+  └─ 20260820190000_organization_role_disabled/
+    └─ migration.sql
+  └─ 20260820200000_application_promote_and_disable/
+    └─ migration.sql
+  └─ 20260822233150_trial_redemptions/
+    └─ migration.sql
+  └─ 20260823130043_license_entitlement_key/
+    └─ migration.sql
+  └─ 20260823140000_credit_idempotency_per_subject/
+    └─ migration.sql
+  └─ 20260902120000_devices/
+    └─ migration.sql
+  └─ 20260903120000_license_activation_application_fk/
+    └─ migration.sql
+  └─ 20260905120000_email_control/
+    └─ migration.sql
+  └─ 20260905130000_subscription_import/
+    └─ migration.sql
+  └─ 20260906100000_operator_scopes/
+    └─ migration.sql
+  └─ 20260906110000_request_log_admitted_scope/
+    └─ migration.sql
+  └─ 20260906110500_clear_promoted_scopes/
+    └─ migration.sql
+  └─ 20260906120000_workspace_operator_mcp_switch/
+    └─ migration.sql
+  └─ 20260907100000_sessions_invalid_before/
+    └─ migration.sql
+  └─ 20260912100000_security_event_subject/
+    └─ migration.sql
+  └─ 20260914100000_log_retention_indexes/
+    └─ migration.sql
+  └─ 20260915100000_refresh_token_session_id/
+    └─ migration.sql
+  └─ 20260915120000_refresh_token_session_head_index/
+    └─ migration.sql
+  └─ 20260915130000_import_run_heartbeat/
+    └─ migration.sql
+  └─ 20260915140000_free_tier_claims/
+    └─ migration.sql
+  └─ 20260915160000_email_logs_to_address_index/
+    └─ migration.sql
+  └─ 20260919143000_dashboard_hot_path_indexes/
+    └─ migration.sql
+  └─ 20260922120000_mcp_grant_organization/
+    └─ migration.sql
+  └─ 20260923120000_operator_refresh_active_tenant/
+    └─ migration.sql
+  └─ 20260926120000_custom_email_templates/
+    └─ migration.sql
+  └─ 20260926180000_email_unsubscribe_category/
+    └─ migration.sql
+  └─ 20260927000510_hosted_checkout_sessions/
+    └─ migration.sql
+  └─ 20260927013324_webhook_event_mode/
+    └─ migration.sql
+  └─ 20260927135137_end_user_welcome_email_pending/
+    └─ migration.sql
+  └─ 20260927141304_lifecycle_first_sign_in_and_trial_will_end/
+    └─ migration.sql
+  └─ 20260928095906_operator_invite_workspace_binding/
+    └─ migration.sql
+  └─ 20260928100124_mfa_used_backup_code_hashes/
+    └─ migration.sql
+  └─ 20260928102404_org_free_tier_claims/
+    └─ migration.sql
+  └─ 20260928102922_billing_credentials_secrets_updated_at/
+    └─ migration.sql
+  └─ 20260928114500_org_free_tier_claim_survives_plan_delete/
+    └─ migration.sql
+  └─ 20260929022614_end_user_sign_in_counters/
+    └─ migration.sql
+  └─ 20260929022615_end_user_last_sign_in_desc_index/
+    └─ migration.sql
+  └─ 20260929022650_end_user_ban/
+    └─ migration.sql
+  └─ 20260929024139_end_user_daily_activity/
+    └─ migration.sql
+  └─ 20260929025448_session_client_platform/
+    └─ migration.sql
+  └─ 20260929030658_end_user_profile_fields/
+    └─ migration.sql
+  └─ 20260929030659_profile_schema_version/
+    └─ migration.sql
+  └─ 20260929041500_contact_lists/
+    └─ migration.sql
+  └─ 20260929050545_contact_erasure_tombstones/
+    └─ migration.sql
+  └─ 20260929211359_onboarding_skipped_at/
+    └─ migration.sql
+  └─ 20260929222101_end_user_created_via/
+    └─ migration.sql
+  └─ 20260929223019_application_reporting_timezone/
+    └─ migration.sql
+  └─ 20260929230642_analytics_rollups/
+    └─ migration.sql
+  └─ 20260929230643_refresh_tokens_app_live_head_idx/
+    └─ migration.sql
+  └─ 20260929234841_refresh_tokens_app_created_at_idx/
+    └─ migration.sql
+  └─ 20260930043535_api_key_reveals_end_user_ips/
+    └─ migration.sql
+  └─ 20261002182512_dunning_one_open_case/
+    └─ migration.sql
+  └─ 20261009103820_checkout_session_buyer_country/
+    └─ migration.sql
+  └─ 20261010174118_subscription_price_snapshot/
+    └─ migration.sql
+  └─ 20261010174119_subscription_price_backfill/
+    └─ migration.sql
+  └─ 20261010183635_billing_credentials_currencies/
+    └─ migration.sql
+  └─ 20261010185015_plan_prices/
+    └─ migration.sql
+  └─ 20261011023423_coupon_redemption_currency/
+    └─ migration.sql
+  └─ 20261011023425_coupon_redemption_currency_backfill/
+    └─ migration.sql
+  └─ 20261011024313_support_cases/
+    └─ migration.sql
+  └─ 20261011041338_support_case_notes/
+    └─ migration.sql
+  └─ 20261011100001_money_v2_01_plan_default_price/
+    └─ migration.sql
+  └─ 20261011100002_money_v2_02_money_columns/
+    └─ migration.sql
+  └─ 20261011100003_money_v2_03_billing_events/
+    └─ migration.sql
+  └─ 20261011100004_money_v2_04_backfill_default_prices/
+    └─ migration.sql
+  └─ 20261011100005_money_v2_05_backfill_plan_is_free/
+    └─ migration.sql
+  └─ 20261011100006_money_v2_06_backfill_subscription_prices/
+    └─ migration.sql
+  └─ 20261011100008_money_v2_08_backfill_payment_prices/
+    └─ migration.sql
+  └─ 20261011100009_money_v2_09_backfill_checkout_amounts/
+    └─ migration.sql
+  └─ 20261011100010_money_v2_10_backfill_coupon_amounts/
+    └─ migration.sql
+  └─ 20261011100011_money_v2_11_backfill_provider_currencies/
+    └─ migration.sql
+  └─ 20261011100012_money_v2_12_backfill_refunds/
+    └─ migration.sql
+  └─ 20261011100013_money_v2_13_backfill_credit_payments/
+    └─ migration.sql
+  └─ 20261011100020_money_v2_20_billing_outbox_retry/
+    └─ migration.sql
+  └─ 20261011100030_money_v2_30_payment_currency_no_default/
+    └─ migration.sql
+  └─ 20261011100040_money_v2_40_coupon_basis_points/
+    └─ migration.sql
+  └─ 20261011100041_money_v2_41_backfill_coupon_basis_points/
+    └─ migration.sql
+  └─ 20261011100050_money_v2_50_billing_log_read_indexes/
+    └─ migration.sql
+  └─ 20261011100051_money_v2_51_reporting_currency/
+    └─ migration.sql
+  └─ 20261013100010_operator_email_confirmation/
+    └─ migration.sql
+  └─ 20261014100001_price_and_coupon_column_drop_checks/
+    └─ migration.sql
+  └─ 20261014100002_subscription_price_snapshot_constraints/
+    └─ migration.sql
+  └─ 20261014100003_currency_lists_not_null/
+    └─ migration.sql
+  └─ 20261014100004_remove_billing_config_currency_key/
+    └─ migration.sql
+  └─ 20261014100005_plan_prices_live_on_price_rows/
+    └─ migration.sql
+  └─ 20261014100006_coupon_terms_live_on_rate_and_amount_rows/
+    └─ migration.sql
+  └─ 20261014100007_drop_unused_lockout_columns/
+    └─ migration.sql
+  └─ 20261023202912_email_topic_opt_outs/
+    └─ migration.sql
+  └─ 20261023220638_subscription_cancel_reason/
+    └─ migration.sql
+  └─ 20261024043609_scheduled_email_sends/
+    └─ migration.sql
+  └─ 20261024094131_invitation_app_grants/
+    └─ migration.sql
+  └─ 20261110132835_portal_domain_verification/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+[90mstderr[2m | test/checkout-provider-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-provider-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-provider-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/checkout-provider-binding.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 9912[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mrefuses an upgrade routed to a different processor, which is the case that bills twice [33m4017[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mroutes a pinned buyer to the bound processor while an unbound one follows the geo router [33m307[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mbinds on a checkout that is still open, so two tabs cannot complete on two processors [33m358[2mms[22m[39m
+[90mstderr[2m | test/self-read-surface.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/self-read-surface.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/self-read-surface.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/self-read-surface.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 6398[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /users/me/licenses[2m > [22mlists the caller's own licences, newest first, without key material or operator notes [33m481[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /users/me/licenses[2m > [22minclude=licenses equals the dedicated route on /auth/me and /users/me [33m339[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /billing/plans checkout readiness[2m > [22mcosts one extra query per page, however many plans are on it [33m823[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /billing/plans checkout readiness[2m > [22mthe published schema declares checkout.ready, and a real response validates against it [33m346[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mauth:read reads your own account; auth:write is still needed to change it[2m > [22mevery GET answers an auth:read key; every other method refuses it and admits auth:write [33m1037[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /billing/entitlements/features/:key[2m > [22manswers each key with the value GET /billing/entitlements holds for it [33m338[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /billing/entitlements/features/:key[2m > [22mthe published schema matches the wire, for every value type [33m337[2mms[22m[39m
+[90mstderr[2m | test/mcp-org-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/mcp-org-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/mcp-org-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/mcp-org-binding.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 4303[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22masks which account to act for, offering only organizations the user can act for in this Application [33m497[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22mbinds the chosen organization into the code, the access token and every refresh [33m315[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22min an org-billed Application every billing tool answers for the bound organization [33m320[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22min a user-billed Application the billing tools stay personal; get_profile still names the organization [33m301[2mms[22m[39m
+[90mstderr[2m | test/unverified-operator-claim.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/unverified-operator-claim.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/unverified-operator-claim.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/unverified-operator-claim.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 3968[2mms[22m[39m
+   [33m[2m✓[22m[39m Claiming an unverified operator account[2m > [22ma magic-link sign-in ends every credential set before the mailbox was proven [33m425[2mms[22m[39m
+   [33m[2m✓[22m[39m Claiming an unverified operator account[2m > [22mwhat the first registrant planted in the workspace: their keys and endpoints go, other members are named to the owner [33m317[2mms[22m[39m
+   [33m[2m✓[22m[39m Claiming an unverified operator account[2m > [22ma reset that claims the account says so by mail when it removed more than the password, and stays quiet when it did not [33m370[2mms[22m[39m
+[90mstderr[2m | test/operator-email-confirmation.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-email-confirmation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/operator-email-confirmation.test.ts [2m([22m[2m41 tests[22m[2m)[22m[33m 4234[2mms[22m[39m
+   [33m[2m✓[22m[39m Operator email confirmation[2m > [22mthe confirmation link[2m > [22msign-up mails one, pointing at the panel, with the same warning as the end-user verification mail [33m317[2mms[22m[39m
+[90mstderr[2m | test/auth-me-include.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-me-include.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/auth-me-include.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 3769[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mwithout include[2m > [22mreturns exactly the previous keys, and `include=` / `include=,` return the same bytes [33m416[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mthe published contract[2m > [22mdeclares the parameter and every included property, and a full response validates against it [33m593[2mms[22m[39m
+[90mstderr[2m | test/checkout-stripe-embedded.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-stripe-embedded.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/checkout-stripe-embedded.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 6704[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mthe page view[2m > [22msends the publishable key and the session client secret, never the secret key [33m452[2mms[22m[39m
+[90mstderr[2m | test/app-lifecycle.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/app-lifecycle.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/app-lifecycle.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/app-lifecycle.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 3104[2mms[22m[39m
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+[webhooks] delivery gate could not reach Redis; limiting sends with per-process caps (2 per endpoint, 4 per Application) until it is back Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the cap across two replicas sharing Redis
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mturned-away attempts back off further the more of them there are
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2ma slot whose holder crashed comes back when its lease runs out
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2ma slot whose holder crashed comes back when its lease runs out
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2ma slot whose holder crashed comes back when its lease runs out
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2ma slot whose holder crashed comes back when its lease runs out
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2ma slot whose holder crashed comes back when its lease runs out
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2ma slot whose holder crashed comes back when its lease runs out
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mthe breaker opens at the threshold, half-opens, re-opens on a failure and closes on a success
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mthe breaker opens at the threshold, half-opens, re-opens on a failure and closes on a success
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mthe breaker opens at the threshold, half-opens, re-opens on a failure and closes on a success
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mthe breaker opens at the threshold, half-opens, re-opens on a failure and closes on a success
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mthe breaker opens at the threshold, half-opens, re-opens on a failure and closes on a success
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mthe breaker opens at the threshold, half-opens, re-opens on a failure and closes on a success
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mthe breaker opens at the threshold, half-opens, re-opens on a failure and closes on a success
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mthe breaker opens at the threshold, half-opens, re-opens on a failure and closes on a success
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the Application cap across two replicas while another Application proceeds
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the Application cap across two replicas while another Application proceeds
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the Application cap across two replicas while another Application proceeds
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the Application cap across two replicas while another Application proceeds
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the Application cap across two replicas while another Application proceeds
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the Application cap across two replicas while another Application proceeds
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mholds the Application cap across two replicas while another Application proceeds
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2man Application slot whose holder crashed comes back when its lease runs out
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2man Application slot whose holder crashed comes back when its lease runs out
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2man Application slot whose holder crashed comes back when its lease runs out
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+[webhooks] delivery gate could not reach Redis; limiting sends with per-process caps (2 per endpoint, 4 per Application) until it is back Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2man Application slot whose holder crashed comes back when its lease runs out
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2man Application slot whose holder crashed comes back when its lease runs out
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mfalls back only for the call that failed, and gives back a Redis slot taken before the error
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mfalls back only for the call that failed, and gives back a Redis slot taken before the error
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mfalls back only for the call that failed, and gives back a Redis slot taken before the error
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate[2m > [22m[2mfalls back only for the call that failed, and gives back a Redis slot taken before the error
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-endpoint-isolation.test.ts[2m > [22m[2mRedis endpoint gate
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [31m❯[39m test/webhook-endpoint-isolation.test.ts [2m([22m[2m19 tests[22m[2m | [22m[31m7 failed[39m[2m)[22m[33m 82069[2mms[22m[39m
+   [33m[2m✓[22m[39m webhook endpoint isolation (delivery path)[2m > [22ma hung endpoint is capped and another tenant is delivered promptly from the same poll [33m418[2mms[22m[39m
+   [33m[2m✓[22m[39m webhook endpoint isolation (delivery path)[2m > [22muses the configured request timeout [33m1027[2mms[22m[39m
+   [33m[2m✓[22m[39m webhook endpoint isolation (delivery path)[2m > [22mdatabase lanes bound the delivery path without serialising the sends [33m404[2mms[22m[39m
+[31m   [31m×[31m Redis endpoint gate[2m > [22mholds the cap across two replicas sharing Redis[33m 4573[2mms[22m[31m[39m
+[31m     → expected false to be true // Object.is equality[39m
+[31m   [31m×[31m Redis endpoint gate[2m > [22mturned-away attempts back off further the more of them there are[33m 15026[2mms[22m[31m[39m
+[31m     → Test timed out in 15000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[31m   [31m×[31m Redis endpoint gate[2m > [22ma slot whose holder crashed comes back when its lease runs out[33m 8499[2mms[22m[31m[39m
+[31m     → expected false to be true // Object.is equality[39m
+[31m   [31m×[31m Redis endpoint gate[2m > [22mthe breaker opens at the threshold, half-opens, re-opens on a failure and closes on a success[33m 15027[2mms[22m[31m[39m
+[31m     → Test timed out in 15000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[31m   [31m×[31m Redis endpoint gate[2m > [22mholds the Application cap across two replicas while another Application proceeds[33m 15025[2mms[22m[31m[39m
+[31m     → Test timed out in 15000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[31m   [31m×[31m Redis endpoint gate[2m > [22man Application slot whose holder crashed comes back when its lease runs out[33m 8945[2mms[22m[31m[39m
+[31m     → expected false to be true // Object.is equality[39m
+[31m   [31m×[31m Redis endpoint gate[2m > [22mfalls back only for the call that failed, and gives back a Redis slot taken before the error[33m 7983[2mms[22m[31m[39m
+[31m     → Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.[39m
+[90mstderr[2m | test/email-send-control.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/email-send-control.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/email-send-control.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/email-send-control.test.ts[2m > [22m[2memail send control[2m > [22m[2ma suppressed reset STILL withholds the token — the alarm guard must not open that door
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/email-send-control.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 2906[2mms[22m[39m
+   [33m[2m✓[22m[39m email send control[2m > [22memail off and password sign-in on, fired together, never both land [33m496[2mms[22m[39m
+   [33m[2m✓[22m[39m email send control[2m > [22mthe per-event switch takes the same lock: password_reset off and password sign-in on never both land [33m473[2mms[22m[39m
+[90mstderr[2m | test/operator-mcp-write.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-write.test.ts
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/operator-mcp-write.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-write.test.ts[2m > [22m[2mOperator MCP write tools[2m > [22m[2mthe READ tools that live in this file are grant-scoped, like their REST twins[2m > [22m[2mallows the same read once the MEMBER is granted that Application
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/operator-mcp-write.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 2139[2mms[22m[39m
+[90mstderr[2m | test/stripe-webhook.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/stripe-webhook.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/stripe-webhook.test.ts[2m > [22m[2mPOST /api/v1/billing/webhook/stripe/:slug[2m > [22m[2mprocesses an event once, marks duplicate replays as already-seen
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/stripe-webhook.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 3100[2mms[22m[39m
+   [33m[2m✓[22m[39m POST /api/v1/billing/webhook/stripe/:slug[2m > [22mrejects requests with no stripe-signature header [33m345[2mms[22m[39m
+[90mstderr[2m | test/end-user-ban.test.ts
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/end-user-ban.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/end-user-ban.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/end-user-ban.test.ts[2m > [22m[2mend-user ban[2m > [22m[2ma ban keeps a pending email change in reach of the export and a later erasure
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/end-user-ban.test.ts[2m > [22m[2mend-user ban[2m > [22m[2mracing sign-ins and refreshes: every session minted around the ban is refused on use
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/end-user-ban.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 3786[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user ban[2m > [22mrecords reason and operator, ends every session, and refuses sign-in [33m370[2mms[22m[39m
+[90mstderr[2m | test/support-cases-surfaces.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/support-cases-surfaces.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/support-cases-surfaces.test.ts[2m > [22m[2msupport cases and the rest of the system[2m > [22m[2mreleasing the only device of a DEVICES case closes it
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/support-cases-surfaces.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2923[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases and the rest of the system[2m > [22ma ban closes the open case in the same transaction, and a banned user cannot get one [33m405[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases and the rest of the system[2m > [22mreleasing one of two devices shrinks the case, and that device stays out when it comes back [33m305[2mms[22m[39m
+[90mstderr[2m | test/billing-outbound-events.test.ts
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/billing-outbound-events.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-outbound-events.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-outbound-events.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-outbound-events.test.ts[2m > [22m[2mOutbound billing webhook events[2m > [22m[2mstripe handler[2m > [22m[2mcustomer.subscription.deleted emits subscription.canceled on the actual transition only
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/billing-outbound-events.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 3299[2mms[22m[39m
+   [33m[2m✓[22m[39m Outbound billing webhook events[2m > [22mstripe handler[2m > [22mcheckout.session.completed emits subscription.activated once — replays do not re-emit [33m675[2mms[22m[39m
+   [33m[2m✓[22m[39m Outbound billing webhook events[2m > [22mstripe handler[2m > [22minvoice.paid emits payment.succeeded once per payment row [33m470[2mms[22m[39m
+   [33m[2m✓[22m[39m Outbound billing webhook events[2m > [22mstripe handler[2m > [22mcustomer.subscription.deleted emits subscription.canceled on the actual transition only [33m383[2mms[22m[39m
+   [33m[2m✓[22m[39m Outbound billing webhook events[2m > [22mpaypal handler[2m > [22mBILLING.SUBSCRIPTION.ACTIVATED emits subscription.activated once — replay is silent [33m422[2mms[22m[39m
+   [33m[2m✓[22m[39m Outbound billing webhook events[2m > [22mpaypal handler[2m > [22mPAYMENT.SALE.COMPLETED emits payment.succeeded once per sale id [33m455[2mms[22m[39m
+[90mstderr[2m | test/operator-mcp-write-tier-escalation.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-write-tier-escalation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-write-tier-escalation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-write-tier-escalation.test.ts[2m > [22m[2moperator MCP write tier cannot reach admin tier
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/operator-mcp-write-tier-escalation.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1871[2mms[22m[39m
+   [33m[2m✓[22m[39m operator MCP write tier cannot reach admin tier[2m > [22ma PAT with applications:write, and a write-only OAuth token, cannot reach OWNER or admin power by any write tool [33m443[2mms[22m[39m
+[90mstderr[2m | unknown test
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/support-cases.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/support-cases.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/support-cases.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/support-cases.test.ts[2m > [22m[2msupport cases[2m > [22m[2mending a case turns it off on the next read, delivers support.closed, and ending again is a no-op
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/support-cases.test.ts[2m > [22m[2msupport cases[2m > [22m[2msecret key: GET /users/:id/support with and without deviceId
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/support-cases.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 3809[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases[2m > [22ma USER case is active on every device and on a session with no device [33m459[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases[2m > [22mrefuses another end-user's device, another application's device and a released device [33m348[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases[2m > [22meight changes racing eight first sign-ins on new devices do not deadlock [33m459[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases[2m > [22msecret key: GET /users/:id/support with and without deviceId [33m331[2mms[22m[39m
+[90mstderr[2m | test/entitlement-overrides.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/entitlement-overrides.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/entitlement-overrides.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/entitlement-overrides.test.ts[2m > [22m[2mPer-subscription entitlement overrides[2m > [22m[2mquantity bounds[2m > [22m[2maccepts 0 on a PRICED USAGE row, where it does mean "charge from unit one"
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/entitlement-overrides.test.ts[2m > [22m[2mPer-subscription entitlement overrides[2m > [22m[2memits NOTHING when the write changes no entitlement
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/entitlement-overrides.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 3388[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-subscription entitlement overrides[2m > [22mlicence quantity[2m > [22mrefuses a quantity on a licence that has no seats [33m332[2mms[22m[39m
+[90mstderr[2m | test/oidc-provider.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/oidc-provider.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/oidc-provider.test.ts[2m > [22m[2mOIDC provider[2m > [22m[2msub is stable across grants and differs per application for the same email
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/oidc-provider.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 3257[2mms[22m[39m
+   [33m[2m✓[22m[39m OIDC provider[2m > [22mopenid-configuration 404s unless oidcEnabled (MCP alone is not enough) [33m348[2mms[22m[39m
+[90mstderr[2m | unknown test
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts[2m > [22m[2mPer-recipient cap on auth email[2m > [22m[2m/auth/forgot-password from a browser key[2m > [22m[2mwith the counter unreachable, known and unknown addresses both get the same 503
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts[2m > [22m[2mPer-recipient cap on auth email[2m > [22m[2m/auth/magic-link/request from a browser key[2m > [22m[2mwith the counter unreachable, known and unknown addresses both get the same 503
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts[2m > [22m[2mPer-recipient cap on auth email[2m > [22m[2m/auth/resend-verification from a browser key[2m > [22m[2mwith the counter unreachable, known and unknown addresses both get the same 503
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts[2m > [22m[2mPer-recipient cap on auth email[2m > [22m[2mrequests that send nothing[2m > [22m[2ma secret key meets the 429 after the same number of requests whether or not the address has an account
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+[webhooks] delivery gate could not reach Redis; limiting sends with per-process caps (2 per endpoint, 4 per Application) until it is back Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.
+
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts[2m > [22m[2mPer-recipient cap on auth email[2m > [22m[2ma sign-up over the cap still creates the account, with no mail
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts[2m > [22m[2mPer-recipient cap on auth email[2m > [22m[2moperator mail[2m > [22m[2m/tenant/auth/forgot-password: the sixth mail to the address mints nothing and answers like an unknown address
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/auth-email-recipient-cap.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 12159[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/forgot-password from a browser key[2m > [22mthe sixth request in an hour sends nothing, and known and unknown addresses answer alike throughout [33m569[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/forgot-password from a browser key[2m > [22mwith the counter unreachable, known and unknown addresses both get the same 503 [33m1260[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/magic-link/request from a browser key[2m > [22mthe sixth request in an hour sends nothing, and known and unknown addresses answer alike throughout [33m307[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/magic-link/request from a browser key[2m > [22mwith the counter unreachable, known and unknown addresses both get the same 503 [33m1247[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/resend-verification from a browser key[2m > [22mthe sixth request in an hour sends nothing, and known and unknown addresses answer alike throughout [33m311[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/resend-verification from a browser key[2m > [22mwith the counter unreachable, known and unknown addresses both get the same 503 [33m1266[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mrequests that send nothing[2m > [22m/auth/forgot-password for an address with no account does not use up the allowance of mail to it [33m335[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mrequests that send nothing[2m > [22m/auth/resend-verification for an address with no account does not use up the allowance of mail to it [33m321[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mrequests that send nothing[2m > [22ma verified address asked for a verification mail it will never get keeps its allowance [33m307[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mrequests that send nothing[2m > [22man operator address with no account is not capped by reset requests that mailed nothing [33m713[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mten callers on ten addresses share the one allowance [33m304[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mthe three routes draw on one allowance, not five each [33m318[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22ma sign-up over the cap still creates the account, with no mail [33m621[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mrecords one security event per recipient per hour, naming a hash and never the address [33m302[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mthe signed-in resend is capped too, and says so [33m1176[2mms[22m[39m
+[90mstderr[2m | test/custom-email-topics-and-recipients.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/custom-email-topics-and-recipients.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/custom-email-topics-and-recipients.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/custom-email-topics-and-recipients.test.ts[2m > [22m[2mcustom email topics and recipients[2m > [22m[2mtopics[2m > [22m[2mleaving a topic stops only that topic; other notification and critical mail keep arriving
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/custom-email-topics-and-recipients.test.ts[2m > [22m[2mcustom email topics and recipients[2m > [22m[2memail.unsubscribed webhook[2m > [22m[2mfires once per change with the topic, the end user, and no topic when they left everything
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/custom-email-topics-and-recipients.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 4431[2mms[22m[39m
+   [33m[2m✓[22m[39m custom email topics and recipients[2m > [22mtopics[2m > [22mleaving a topic stops only that topic; other notification and critical mail keep arriving [33m535[2mms[22m[39m
+[90mstderr[2m | test/revocation-reaches-derived-tokens.test.ts
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/revocation-reaches-derived-tokens.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/revocation-reaches-derived-tokens.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/revocation-reaches-derived-tokens.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/revocation-reaches-derived-tokens.test.ts[2m > [22m[2mrevocation reaches every token derived from a session[2m > [22m[2moperator MCP OAuth[2m > [22m[2msign-out everywhere revokes the MCP refresh token and refuses the issued access token
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/revocation-reaches-derived-tokens.test.ts[2m > [22m[2mrevocation reaches every token derived from a session[2m > [22m[2moperator MCP OAuth[2m > [22m[2ma password reset does the same
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/revocation-reaches-derived-tokens.test.ts[2m > [22m[2mrevocation reaches every token derived from a session[2m > [22m[2mend-user MCP[2m > [22m[2man access token issued before sign-out everywhere is refused
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/revocation-reaches-derived-tokens.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 6403[2mms[22m[39m
+   [33m[2m✓[22m[39m revocation reaches every token derived from a session[2m > [22mimpersonation[2m > [22mclear-active-organization refuses an impersonation token and mints nothing [33m372[2mms[22m[39m
+   [33m[2m✓[22m[39m revocation reaches every token derived from a session[2m > [22moperator MCP OAuth[2m > [22msign-out everywhere revokes the MCP refresh token and refuses the issued access token [33m1243[2mms[22m[39m
+   [33m[2m✓[22m[39m revocation reaches every token derived from a session[2m > [22moperator MCP OAuth[2m > [22ma password reset does the same [33m1209[2mms[22m[39m
+   [33m[2m✓[22m[39m revocation reaches every token derived from a session[2m > [22moperator MCP OAuth[2m > [22ma single-session revoke leaves MCP working [33m1246[2mms[22m[39m
+   [33m[2m✓[22m[39m revocation reaches every token derived from a session[2m > [22mend-user MCP[2m > [22man access token issued before sign-out everywhere is refused [33m1270[2mms[22m[39m
+[90mstderr[2m | test/plan-provider-atomicity.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/plan-provider-atomicity.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/plan-provider-atomicity.test.ts[2m > [22m[2mplan provider registration is atomic and repairable[2m > [22m[2ma plan whose provider registration is refused is never committed on sale
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/plan-provider-atomicity.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2106[2mms[22m[39m
+   [33m[2m✓[22m[39m plan provider registration is atomic and repairable[2m > [22ma plan whose provider registration is refused is never committed on sale [33m483[2mms[22m[39m
+[90mstderr[2m | test/auth-body-limit.test.ts
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/auth-body-limit.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-body-limit.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-body-limit.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-body-limit.test.ts[2m > [22m[2mcredential routes cap their body size (#555)[2m > [22m[2mlets a representative passkey attestation reach the handler
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/auth-body-limit.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 2152[2mms[22m[39m
+ [32m✓[39m test/provider-refunds.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 884[2mms[22m[39m
+   [33m[2m✓[22m[39m capability declaration matches implementation[2m > [22mstripe: declares refunds iff its provider implements it [33m304[2mms[22m[39m
+[90mstderr[2m | test/uncovered-error-codes.test.ts
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/uncovered-error-codes.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/uncovered-error-codes.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/uncovered-error-codes.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/uncovered-error-codes.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1564[2mms[22m[39m
+[90mstderr[2m | test/billing-log-read.test.ts
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/billing-log-read.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-log-read.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-log-read.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-log-read.test.ts[2m > [22m[2mbilling log read side[2m > [22m[2mwho may read it[2m > [22m[2mfollows per-application grants and the billing:read scope
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/billing-log-read.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2513[2mms[22m[39m
+   [33m[2m✓[22m[39m billing log read side[2m > [22mpaging[2m > [22mwalks the whole log newest first on the cursor, and an event written mid-walk neither repeats nor displaces an entry [33m441[2mms[22m[39m
+[90mstderr[2m | test/trial-lifecycle-events.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/trial-lifecycle-events.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/trial-lifecycle-events.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/trial-lifecycle-events.test.ts[2m > [22m[2mTrial lifecycle webhooks[2m > [22m[2msubscription.trial_started[2m > [22m[2ma granted trial announces itself once, with its end date
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/trial-lifecycle-events.test.ts[2m > [22m[2mTrial lifecycle webhooks[2m > [22m[2msubscription.trial_will_end[2m > [22m[2ma re-dated trial is announced again for its new end
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/trial-lifecycle-events.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 3440[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_started[2m > [22ma granted trial announces itself once, with its end date [33m598[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_started from hosted checkout[2m > [22ma checkout that completes on a trial announces it [33m306[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_will_end[2m > [22mfires once when the trial end comes within 3 days, and not for later trials [33m315[2mms[22m[39m
+[90mstderr[2m | test/self-subscription-view.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/self-subscription-view.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/self-subscription-view.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/self-subscription-view.test.ts[2m > [22m[2mthe end-user view of their own subscriptions[2m > [22m[2mno raw metadata on any end-user subscription response[2m > [22m[2mGET /billing/subscription
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/self-subscription-view.test.ts[2m > [22m[2mthe end-user view of their own subscriptions[2m > [22m[2ma buyer holding two live subscriptions[2m > [22m[2mcan cancel the one it names, leaving the other live
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/self-subscription-view.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 3753[2mms[22m[39m
+   [33m[2m✓[22m[39m the end-user view of their own subscriptions[2m > [22mno raw metadata on any end-user subscription response[2m > [22mGET /billing/subscription [33m497[2mms[22m[39m
+   [33m[2m✓[22m[39m the end-user view of their own subscriptions[2m > [22ma buyer holding two live subscriptions[2m > [22mbreaks a createdAt tie by id, so the answer never flips between reads [33m315[2mms[22m[39m
+[90mstderr[2m | test/workspace-bound-operator-invite.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/workspace-bound-operator-invite.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/workspace-bound-operator-invite.test.ts[2m > [22m[2mworkspace-bound operator invites[2m > [22m[2mminting[2m > [22m[2mbinds a key to the workspace, defaults to OWNER, expires in 7 days, stores only the hash
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/workspace-bound-operator-invite.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 1756[2mms[22m[39m
+[90mstderr[2m | test/devices.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/devices.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/devices.test.ts[2m > [22m[2mdevices service[2m > [22m[2mregisters, refreshes, and reactivates a device without double-counting
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/devices.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2103[2mms[22m[39m
+   [33m[2m✓[22m[39m devices service[2m > [22mregisters, refreshes, and reactivates a device without double-counting [33m431[2mms[22m[39m
+[90mstderr[2m | test/portal.test.ts
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/portal.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/portal.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/portal.test.ts[2m > [22m[2mPortal V2 API[2m > [22m[2mself-service still REQUIRES the user token (publishable key alone is not enough)
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/portal.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 2129[2mms[22m[39m
+   [33m[2m✓[22m[39m Portal V2 API[2m > [22mGET /portal/config/:slug → 404 when the app has not opted in [33m324[2mms[22m[39m
+[90mstderr[2m | test/list-pagination.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/list-pagination.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/list-pagination.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/list-pagination.test.ts[2m > [22m[2mlist endpoints report truncation[2m > [22m[2man empty list is still an envelope, not an empty array
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/list-pagination.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1681[2mms[22m[39m
+   [33m[2m✓[22m[39m list endpoints report truncation[2m > [22ma list bigger than the default page says so — total > items.length, hasMore true [33m345[2mms[22m[39m
+[90mstderr[2m | test/operator-mcp-org-members.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-org-members.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-org-members.test.ts[2m > [22m[2mOperator MCP organization membership tools[2m > [22m[2madds a member with a catalog role, changes it, and audits both
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/operator-mcp-org-members.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2031[2mms[22m[39m
+   [33m[2m✓[22m[39m Operator MCP organization membership tools[2m > [22madds a member with a catalog role, changes it, and audits both [33m435[2mms[22m[39m
+[90mstderr[2m | test/tenant-auth.test.ts
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/tenant-auth.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/tenant-auth.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/tenant-auth.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/tenant-auth.test.ts
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/tenant-auth.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 1950[2mms[22m[39m
+[90mstderr[2m | test/email-sender-identity.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/email-sender-identity.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/email-sender-identity.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/email-sender-identity.test.ts[2m > [22m[2memail sender identity[2m > [22m[2msaving credentials with sender fields still overrides them
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/email-sender-identity.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 2875[2mms[22m[39m
+   [33m[2m✓[22m[39m email sender identity[2m > [22mstores the three fields and reads them back on email-config [33m327[2mms[22m[39m
+[90mstderr[2m | test/operator-scopes-mcp.test.ts
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/operator-scopes-mcp.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-scopes-mcp.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-scopes-mcp.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-scopes-mcp.test.ts[2m > [22m[2moperator scopes over MCP[2m > [22m[2mper-app counts are overview data: omitted without overview:read, present with it
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/operator-scopes-mcp.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2088[2mms[22m[39m
+   [33m[2m✓[22m[39m operator scopes over MCP[2m > [22ma tool the membership does not admit is neither listed nor callable [33m463[2mms[22m[39m
+   [33m[2m✓[22m[39m operator scopes over MCP[2m > [22mthe tool-call security event records the admitting scope [33m305[2mms[22m[39m
+[90mstderr[2m | test/email-address-change.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/email-address-change.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/email-address-change.test.ts[2m > [22m[2mchanging an email address[2m > [22m[2mconfirms with the current password where no session comes with the link, verifying the new address
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+[webhooks] delivery gate could not reach Redis; limiting sends with per-process caps (2 per endpoint, 4 per Application) until it is back Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.
+
+ [32m✓[39m test/email-address-change.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2674[2mms[22m[39m
+   [33m[2m✓[22m[39m changing an email address[2m > [22mmails a link to the new address and a notice to the old one, then changes the address when confirmed in the session [33m438[2mms[22m[39m
+[90mstderr[2m | test/checkout-double-completion.test.ts
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/checkout-double-completion.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-double-completion.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-double-completion.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-double-completion.test.ts[2m > [22m[2ma subscription row that has two completable checkout sessions[2m > [22m[2mlets a genuine resubscribe write a new provider subscription id
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/checkout-double-completion.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2334[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription row that has two completable checkout sessions[2m > [22mnames the processor that actually completed, not the last one a checkout was opened at [33m507[2mms[22m[39m
+[90mstderr[2m | test/onboarding-skip.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/onboarding-skip.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/onboarding-skip.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/onboarding-skip.test.ts[2m > [22m[2mOnboarding skip[2m > [22m[2m8 racing skips store one time and emit one event
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/onboarding-skip.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2798[2mms[22m[39m
+   [33m[2m✓[22m[39m Onboarding skip[2m > [22mrecords a skip once, with nothing answered, and announces it once [33m384[2mms[22m[39m
+   [33m[2m✓[22m[39m Onboarding skip[2m > [22mevery read surface carries the same status [33m314[2mms[22m[39m
+   [33m[2m✓[22m[39m Onboarding skip[2m > [22mthe DSAR export carries the skip time and erasure clears it [33m333[2mms[22m[39m
+[90mstderr[2m | unknown test
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/entitlements.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/entitlements.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/entitlements.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/entitlements.test.ts[2m > [22m[2mPlan entitlements + provisioner[2m > [22m[2mentitlementOverrides[2m > [22m[2mtypes an added FEATURE by its value, so consumers get a number and not a string
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/entitlements.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1902[2mms[22m[39m
+   [33m[2m✓[22m[39m Plan entitlements + provisioner[2m > [22mattaches a bundle (CREDIT + LICENSE + FEATURE) via the tenant route [33m353[2mms[22m[39m
+[90mstderr[2m | test/checkout-preview-agreement.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-preview-agreement.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-preview-agreement.test.ts[2m > [22m[2mpreviews agree with the checkout they predict[2m > [22m[2mGET /billing/providers?planSlug=[2m > [22m[2mroutes a buyer in India to the provider that charges the local price, as an unnamed checkout does
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/checkout-preview-agreement.test.ts[2m > [22m[2mpreviews agree with the checkout they predict[2m > [22m[2mPOST /billing/coupons/validate[2m > [22m[2mrefuses an organization on an Application that bills per user, as checkout does
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/checkout-preview-agreement.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 3633[2mms[22m[39m
+   [33m[2m✓[22m[39m previews agree with the checkout they predict[2m > [22mGET /billing/providers?planSlug=[2m > [22mroutes a buyer in India to the provider that charges the local price, as an unnamed checkout does [33m622[2mms[22m[39m
+   [33m[2m✓[22m[39m previews agree with the checkout they predict[2m > [22mPOST /billing/coupons/validate[2m > [22mquotes at the price the named provider can charge, as the checkout that names it does [33m403[2mms[22m[39m
+   [33m[2m✓[22m[39m previews agree with the checkout they predict[2m > [22mPOST /billing/coupons/validate[2m > [22mfor an Application that bills per organization[2m > [22mquotes in the currency the organization already pays in, as its checkout charges [33m526[2mms[22m[39m
+   [33m[2m✓[22m[39m previews agree with the checkout they predict[2m > [22mthe visitor country hint an SDK forwards from the operator's server[2m > [22mselects the local price once the Application sets `localPrices` to `any` [33m339[2mms[22m[39m
+[90mstderr[2m | test/pick-provider.test.ts[2m > [22m[2mresolveBuyerCountry[2m > [22m[2mrejects Cloudflare's unknown and Tor codes, and anything that is not two letters
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/pick-provider.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 1057[2mms[22m[39m
+   [33m[2m✓[22m[39m pickProvider (billing geo router)[2m > [22mrefuses when the Application has no credentials at all [33m328[2mms[22m[39m
+ [32m✓[39m test/error-contract.test.ts [2m([22m[2m31 tests[22m[2m)[22m[33m 892[2mms[22m[39m
+[90mstderr[2m | test/cancel-at-period-end.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/cancel-at-period-end.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/cancel-at-period-end.test.ts[2m > [22m[2mcancel at period end without a payment provider[2m > [22m[2mschedules rather than terminating, and the buyer keeps what they paid for
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/cancel-at-period-end.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1435[2mms[22m[39m
+[90mstderr[2m | test/auth-lifecycle-outbox.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-lifecycle-outbox.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-lifecycle-outbox.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-lifecycle-outbox.test.ts[2m > [22m[2mAuth lifecycle webhooks are transactional[2m > [22m[2muser.created is on disk when sign-up returns, with the payload consumers read
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/auth-lifecycle-outbox.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2060[2mms[22m[39m
+   [33m[2m✓[22m[39m Auth lifecycle webhooks are transactional[2m > [22muser.created is on disk when sign-up returns, with the payload consumers read [33m433[2mms[22m[39m
+[90mstderr[2m | test/auth-config-surface-parity.test.ts
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/auth-config-surface-parity.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 558[2mms[22m[39m
+   [33m[2m✓[22m[39m auth-config write surfaces agree on their fields[2m > [22mthe route accepts every storable field except the ones listed as gaps [33m344[2mms[22m[39m
+[90mstderr[2m | test/usage-idempotency.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/usage-idempotency.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/usage-idempotency.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/usage-idempotency.test.ts[2m > [22m[2mUsage — record idempotency[2m > [22m[2ma replayed quantity does not double-charge the included quota
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/usage-idempotency.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1924[2mms[22m[39m
+   [33m[2m✓[22m[39m Usage — record idempotency[2m > [22meight concurrent records with one key and mixed quantities (application): one wins, mismatches get 409 [33m342[2mms[22m[39m
+[90mstderr[2m | test/tenant-payment-read.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/tenant-payment-read.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/tenant-payment-read.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/tenant-payment-read.test.ts[2m > [22m[2mreading one payment as an operator[2m > [22m[2mreturns the payment with every field of the list row, its provider and whether it can be refunded
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/tenant-payment-read.test.ts[2m > [22m[2mreading one payment as an operator[2m > [22m[2manswers 404 for an unknown id and for a payment of another Application, and 403 without billing:read
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/tenant-payment-read.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 3636[2mms[22m[39m
+   [33m[2m✓[22m[39m reading one payment as an operator[2m > [22mreturns the payment with every field of the list row, its provider and whether it can be refunded [33m455[2mms[22m[39m
+   [33m[2m✓[22m[39m reading one payment as an operator[2m > [22mlists a page of payments in the same number of queries for one payment as for many [33m861[2mms[22m[39m
+[90mstderr[2m | test/webhook-price-id.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/webhook-price-id.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/webhook-price-id.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/webhook-price-id.test.ts[2m > [22m[2mthe provider price id on a normalised payment[2m > [22m[2mnames no price for an invoice that bills two, or none
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/webhook-price-id.test.ts[2m > [22m[2ma renewal for another provider price[2m > [22m[2mStripe, on the default price[2m > [22m[2mrecords an invoice for the registered price, and flags one for another without dropping it
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/webhook-price-id.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2680[2mms[22m[39m
+   [33m[2m✓[22m[39m the provider price id on a normalised payment[2m > [22mreads the price of a Stripe invoice in both API shapes [33m318[2mms[22m[39m
+   [33m[2m✓[22m[39m a renewal for another provider price[2m > [22mRazorpay, on an additional price[2m > [22mrecords a charge for the plan the price is registered as [33m388[2mms[22m[39m
+   [33m[2m✓[22m[39m a renewal for another provider price[2m > [22mRazorpay, on an additional price[2m > [22mrecords a charge for another plan, since the money was taken, and names both ids on the receipt [33m390[2mms[22m[39m
+   [33m[2m✓[22m[39m a renewal for another provider price[2m > [22mRazorpay, on an additional price[2m > [22mcompares nothing when the price was never registered with the provider [33m321[2mms[22m[39m
+   [33m[2m✓[22m[39m a renewal for another provider price[2m > [22mRazorpay, on an additional price[2m > [22mreads the additional price's registration, not the plan's [33m302[2mms[22m[39m
+   [33m[2m✓[22m[39m a renewal for another provider price[2m > [22mStripe, on the default price[2m > [22mrecords an invoice for the registered price, and flags one for another without dropping it [33m345[2mms[22m[39m
+[90mstderr[2m | test/request-log.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/request-log.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/request-log.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/request-log.test.ts[2m > [22m[2mAPI request log[2m > [22m[2mGET /tenant/applications/:id/requests returns this app's requests
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/request-log.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1346[2mms[22m[39m
+   [33m[2m✓[22m[39m API request log[2m > [22mrecords an API-key request with applicationId + tenantId, operator null [33m364[2mms[22m[39m
+[90mstderr[2m | test/operator-mcp-admin.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-admin.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-admin.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-admin.test.ts[2m > [22m[2mOperator MCP admin tools + get_end_user[2m > [22m[2mget_end_user resolves by email and is workspace-scoped
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/operator-mcp-admin.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1502[2mms[22m[39m
+   [33m[2m✓[22m[39m Operator MCP admin tools + get_end_user[2m > [22ma write-but-not-admin token cannot see or call admin tools [33m364[2mms[22m[39m
+[90mstderr[2m | test/app-stats.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/app-stats.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/app-stats.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/app-stats.test.ts[2m > [22m[2mper-app overview stats[2m > [22m[2mcounts every tile from seeded rows, in one statement
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/app-stats.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1548[2mms[22m[39m
+   [33m[2m✓[22m[39m per-app overview stats[2m > [22maggregates end-user totals, a 30-day signup trend, and a billing snapshot [33m425[2mms[22m[39m
+   [33m[2m✓[22m[39m per-app overview stats[2m > [22mcounts every tile from seeded rows, in one statement [33m486[2mms[22m[39m
+[90mstderr[2m | test/billing-config-unavailable-currency.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-config-unavailable-currency.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-config-unavailable-currency.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-config-unavailable-currency.test.ts[2m > [22m[2mthe Application default for a currency that cannot be charged[2m > [22m[2mthe setting[2m > [22m[2mreads `fallback` on an Application that never set it, and what was set afterwards
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/billing-config-unavailable-currency.test.ts[2m > [22m[2mthe Application default for a currency that cannot be charged[2m > [22m[2mwith the default left at fallback[2m > [22m[2mcharges the default price for a named currency nobody can charge, and refuses when the request asks to
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/billing-config-unavailable-currency.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 2755[2mms[22m[39m
+   [33m[2m✓[22m[39m the Application default for a currency that cannot be charged[2m > [22mthe setting[2m > [22mreads `fallback` on an Application that never set it, and what was set afterwards [33m560[2mms[22m[39m
+   [33m[2m✓[22m[39m the Application default for a currency that cannot be charged[2m > [22mwith the default set to refuse, and a named currency nobody can charge[2m > [22mrefuses a checkout that names no rule of its own, and the fix it gives works [33m352[2mms[22m[39m
+[90mstderr[2m | test/auth.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth.test.ts[2m > [22m[2mEndUser auth — POST /sign-up, POST /sign-in, GET /users/me[2m > [22m[2msigns an existing user in with the correct password
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [32m✓[39m test/auth.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1816[2mms[22m[39m
+   [33m[2m✓[22m[39m EndUser auth — POST /sign-up, POST /sign-in, GET /users/me[2m > [22msigns up a new user and returns a JWT + redacted user [33m366[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Suites 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m test/webhook-endpoint-isolation.test.ts[2m > [22mRedis endpoint gate
+[31m[1mMaxRetriesPerRequestError[22m: Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.[39m
+[90m [2m❯[22m Socket.<anonymous> ../../node_modules/.pnpm/ioredis@5.11.0/node_modules/ioredis/built/redis/event_handler.js:[2m207:37[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 7 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m test/webhook-endpoint-isolation.test.ts[2m > [22mRedis endpoint gate[2m > [22mholds the cap across two replicas sharing Redis
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m test/webhook-endpoint-isolation.test.ts:[2m541:65[22m[39m
+    [90m539| [39m    [35mconst[39m s0 [33m=[39m slots[[34m0[39m][33m![39m[33m;[39m
+    [90m540| [39m    [35mif[39m ([32m'release'[39m [35min[39m s0) [35mawait[39m s0[33m.[39m[34mrelease[39m()[33m;[39m
+    [90m541| [39m    [34mexpect[39m([32m'release'[39m [35min[39m ([35mawait[39m replicaB[33m.[39m[34mtryAcquire[39m(ep[33m,[39m appId)))[33m.[39m[34mtoBe[39m([35mt[39m…
+    [90m   | [39m                                                                [31m^[39m
+    [90m542| [39m  })[33m;[39m
+    [90m543| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m test/webhook-endpoint-isolation.test.ts[2m > [22mRedis endpoint gate[2m > [22mturned-away attempts back off further the more of them there are
+[31m[1m[7m FAIL [27m[22m[39m test/webhook-endpoint-isolation.test.ts[2m > [22mRedis endpoint gate[2m > [22mthe breaker opens at the threshold, half-opens, re-opens on a failure and closes on a success
+[31m[1m[7m FAIL [27m[22m[39m test/webhook-endpoint-isolation.test.ts[2m > [22mRedis endpoint gate[2m > [22mholds the Application cap across two replicas while another Application proceeds
+[31m[1mError[22m: Test timed out in 15000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m test/webhook-endpoint-isolation.test.ts[2m > [22mRedis endpoint gate[2m > [22ma slot whose holder crashed comes back when its lease runs out
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m test/webhook-endpoint-isolation.test.ts:[2m564:63[22m[39m
+    [90m562| [39m    [35mconst[39m gate [33m=[39m [34mcreateRedisEndpointGate[39m(redis[33m,[39m { leaseMs[33m:[39m [34m300[39m })[33m;[39m
+    [90m563| [39m    [35mfor[39m ([35mlet[39m i [33m=[39m [34m0[39m[33m;[39m i [33m<[39m [33mENDPOINT_MAX_IN_FLIGHT[39m[33m;[39m i[33m++[39m) {
+    [90m564| [39m      [34mexpect[39m([32m'release'[39m [35min[39m ([35mawait[39m gate[33m.[39m[34mtryAcquire[39m(ep[33m,[39m appId)))[33m.[39m[34mtoBe[39m([35mtru[39m…
+    [90m   | [39m                                                              [31m^[39m
+    [90m565| [39m    }
+    [90m566| [39m    [34mexpect[39m([32m'retryInMs'[39m [35min[39m ([35mawait[39m gate[33m.[39m[34mtryAcquire[39m(ep[33m,[39m appId)))[33m.[39m[34mtoBe[39m([35mtru[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m test/webhook-endpoint-isolation.test.ts[2m > [22mRedis endpoint gate[2m > [22man Application slot whose holder crashed comes back when its lease runs out
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m test/webhook-endpoint-isolation.test.ts:[2m631:68[22m[39m
+    [90m629| [39m    [34mexpect[39m([32m'release'[39m [35min[39m ([35mawait[39m gate[33m.[39m[34mtryAcquire[39m([34mfresh[39m()[33m,[39m appId)))[33m.[39m[34mtoBe[39m(…
+    [90m630| [39m    [34mexpect[39m([32m'release'[39m [35min[39m ([35mawait[39m gate[33m.[39m[34mtryAcquire[39m([34mfresh[39m()[33m,[39m appId)))[33m.[39m[34mtoBe[39m(…
+    [90m631| [39m    [34mexpect[39m([32m'retryInMs'[39m [35min[39m ([35mawait[39m gate[33m.[39m[34mtryAcquire[39m([34mfresh[39m()[33m,[39m appId)))[33m.[39m[34mtoB[39m…
+    [90m   | [39m                                                                   [31m^[39m
+    [90m632| [39m    [35mawait[39m [35mnew[39m [33mPromise[39m((r) [33m=>[39m [34msetTimeout[39m(r[33m,[39m [34m400[39m))[33m;[39m
+    [90m633| [39m    [34mexpect[39m([32m'release'[39m [35min[39m ([35mawait[39m gate[33m.[39m[34mtryAcquire[39m([34mfresh[39m()[33m,[39m appId)))[33m.[39m[34mtoBe[39m(…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m test/webhook-endpoint-isolation.test.ts[2m > [22mRedis endpoint gate[2m > [22mfalls back only for the call that failed, and gives back a Redis slot taken before the error
+[31m[1mMaxRetriesPerRequestError[22m: Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.[39m
+[90m [2m❯[22m Socket.<anonymous> ../../node_modules/.pnpm/ioredis@5.11.0/node_modules/ioredis/built/redis/event_handler.js:[2m207:37[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m54 passed[39m[22m[90m (55)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m774 passed[39m[22m[90m (781)[39m
+[2m   Start at [22m 22:43:41
+[2m   Duration [22m 292.97s[2m (transform 3.57s, setup 2.49s, collect 23.57s, tests 247.51s, environment 2ms, prepare 86ms)[22m
+
+JSON report written to /run/fenvix/out/results.json

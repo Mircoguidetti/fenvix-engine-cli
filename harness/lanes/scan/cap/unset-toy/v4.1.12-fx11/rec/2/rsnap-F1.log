@@ -1,0 +1,25 @@
+2026-12-04 22:37:16.271 UTC [661] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-04 22:37:16.271 UTC [661] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-04 22:37:16.273 UTC [661] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-04 22:37:16.276 UTC [673] LOG:  database system was interrupted; last known up at 2026-12-04 22:37:14 UTC
+2026-12-04 22:37:16.345 UTC [675] FATAL:  the database system is starting up
+2026-12-04 22:37:16.420 UTC [678] FATAL:  the database system is starting up
+2026-12-04 22:37:16.496 UTC [681] FATAL:  the database system is starting up
+2026-12-04 22:37:16.538 UTC [673] LOG:  starting backup recovery with redo LSN 0/1A000028, checkpoint LSN 0/1A000060, on timeline ID 1
+2026-12-04 22:37:16.541 UTC [673] LOG:  redo starts at 0/1A000028
+2026-12-04 22:37:16.541 UTC [673] LOG:  completed backup recovery with redo LSN 0/1A000028 and end LSN 0/1A000100
+2026-12-04 22:37:16.541 UTC [673] LOG:  consistent recovery state reached at 0/1A000100
+2026-12-04 22:37:16.541 UTC [673] LOG:  redo done at 0/1A000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-04 22:37:16.570 UTC [671] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-04 22:37:16.572 UTC [684] FATAL:  the database system is not yet accepting connections
+2026-12-04 22:37:16.572 UTC [684] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-04 22:37:16.583 UTC [671] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.001 s, total=0.014 s; sync files=2, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/1B000028, redo lsn=0/1B000028
+2026-12-04 22:37:16.586 UTC [661] LOG:  database system is ready to accept connections
+2026-12-04 22:37:17.782 UTC [661] LOG:  received fast shutdown request
+2026-12-04 22:37:17.787 UTC [661] LOG:  aborting any active transactions
+2026-12-04 22:37:17.791 UTC [661] LOG:  background worker "logical replication launcher" (PID 688) exited with exit code 1
+2026-12-04 22:37:17.791 UTC [671] LOG:  shutting down
+2026-12-04 22:37:17.794 UTC [671] LOG:  checkpoint starting: shutdown immediate
+2026-12-04 22:37:17.817 UTC [671] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.005 s, sync=0.004 s, total=0.027 s; sync files=3, longest=0.003 s, average=0.002 s; distance=0 kB, estimate=14745 kB; lsn=0/1B0000A0, redo lsn=0/1B0000A0
+2026-12-04 22:37:17.821 UTC [661] LOG:  database system is shut down
+reset fingerprint from a copy: 3500 ms
