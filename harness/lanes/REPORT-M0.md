@@ -906,3 +906,136 @@ rekey_test tenant_oauth_clients mixed SS LS:r1,r2,r3,r-noov
 $ diff <new-brain>/fixtures/cap-work-list-probe/classify3.out (output above)
 byte-identical to classify3.out
 ```
+
+## Postgres attribution probe
+
+The order came by message from the coordinator. scan-c's capir probe on 84942cf (REPORT-SCAN-capir.md, "Probe on
+84942cf", claude/scan-c 9740122) puts all 22 lane-2 files UNPROVEN, partly on lookups of Postgres data files. Those
+files were "written" by F14, F17 and F19 through a Postgres process, pid 15152, whose relative paths resolve under the
+test's directory. No code was changed for this probe.
+
+Two read-only tools are new: `proto/pgattr.py` and `proto/pgwhy.py`. Both follow analyze_m.py's own job rule
+(analyze_m.py:234-245).
+- **pgattr.py RUN_REC:**
+  - pid numbers forked by a process outside the job set while they were still in it (reuse: the sensor records no
+    exit, so a reused number would stay "the job");
+  - job pids that exec postgres;
+  - pid wraps.
+- **pgwhy.py RUN_REC PID…:**
+  - how each pid entered the job set (the setpriv exec, or the fork chain);
+  - its execs, chdir/chroot/fchdir and fork records;
+  - the file window at each.
+
+**Result: not reproduced here, so questions 1-3 are open on scan-c's trace, which only scan-c can read.**
+
+1. **Which process.** In my capir 2-lane run on 84942cf (`APP=capir proto_m.sh <OUT> 2`, from a worktree of
+   84942cf), both lane servers reach Postgres by the same chain scan-c describes:
+   - the lane script forks a child;
+   - the child execs `/usr/sbin/chroot`, `chroot /lanes/<n>/pg/img`, `/usr/bin/env`, `/usr/local/bin/gosu`,
+     `/usr/local/bin/postgres`;
+   - the server then does `chdir /var/lib/postgresql/18/docker`.
+
+   copyfp's copy server takes the same chain (run_lane_m.sh:51). So "exec'd through chroot and env by the lane
+   script" fits both. The port tells them apart: the lane server binds 15432, the copy server 15433.
+2. **Why in a file's window.** In my run, no Postgres process is in the job set (pgwhy: "in the job set: False" for
+   every postgres pid). Two causes are excluded here by measurement:
+   - **pid reuse:** 0 forks of a number already in the job set. 5176 forks in the lanes' trace, child pids 15169 to
+     22607, no wrap; pid_max 32768;
+   - **the setpriv rule:** the image's `gosu` is a Go binary, not a setpriv wrapper, and no postgres exec follows
+     a setpriv exec.
+
+   On scan-c's trace, `pgwhy.py <OUT>/rec 15152 15125 13773` names the record that put 15152 in the job set.
+3. **Why the test's cwd.** analyze_m.py's cwd follows the process:
+   - a fork copies the parent's cwd (analyze_m.py:323);
+   - chdir sets it (analyze_m.py:395); chroot sets "/" (analyze_m.py:396).
+
+   A Postgres process resolved under the test's directory therefore has its cwd from a job ancestor, and its own
+   chroot and chdir records were not applied. Both fit a pid that the analysis took for a job process: the chdir
+   to the data directory happens in the postmaster, which then is, or is not, the job pid in question. pgwhy's
+   output lists exactly those records for 15152 and its parent.
+4. **rekey 1/4 and unitae.**
+   - rekey 1/4 (2 lanes, afb5765, SERIAL2 unset): 0 reuse, no postgres pid in the job set, 0 lines naming Postgres
+     data files. The same holds for 84942cf's rekey run (e2-buf-line) and the toy calibration.
+   - unitae was not run here.
+   - scan-b's unitae measurement on 5fc18d821 (coordinator, 23:07) gives 242/273 PROVEN, and lists no Postgres-file
+     reads among its causes.
+
+**To settle 1-3 on the trace that shows it**, scan-c runs, from claude/m0-lanes:
+
+    python3 harness/lanes/proto/pgattr.py /srv/tri/capir-p84/rec
+    python3 harness/lanes/proto/pgwhy.py /srv/tri/capir-p84/rec 15152 15125 13773
+
+The first says whether a pid reuse or a postgres exec put Postgres in the job set. The second gives the chain and
+the window.
+
+My own run differs from scan-c's in the app folder:
+- Node 22.23.5 against 22.22.0;
+- `pnpm backend:ci` in job.sh;
+- the same engine and the same command.
+
+Until the chain is known, no exemption is proposed. The lane server's writes are the database state that the canon
+fingerprint covers, so the fix goes to /plan-eng-review on these facts.
+
+Outputs: `scan/pgattr/probe.txt` (below) and `scan/pgattr/capir-2lanes/`.
+
+```
+$ (capir, 2 lanes, 84942cf) postgres pids (E records): 15237 15240 17944 18396 
+$ python3 harness/lanes/proto/pgattr.py scan/pgattr/capir-2lanes/rec
+pid_max 32768; job-set pids 826; trace not whole: []
+pid number wraps per lane (a fork child number far below the one before): {}
+forks by a process outside the job set whose child number was already in the job set (pid reuse): 0
+job-set pids that exec postgres: {}
+$ python3 harness/lanes/proto/pgwhy.py scan/pgattr/capir-2lanes/rec <those pids>
+== pid 15237: in the job set: False
+   t=23727510616663 lane 1 window between files: forked by 14581 (not job)
+   t=23727512600369 lane 1 window between files: exec /usr/sbin/chroot
+   t=23727513293475 lane 1 window between files: chroot /lanes/1/pg/img ret 0
+   t=23727513299718 lane 1 window between files: chdir / ret 0
+   t=23727516614668 lane 1 window between files: exec /usr/bin/env
+   t=23727524725075 lane 1 window between files: exec /usr/local/bin/gosu
+   t=23727533976679 lane 1 window between files: exec /usr/local/bin/postgres
+   t=23727574587654 lane 1 window between files: chdir /var/lib/postgresql/18/docker ret 0
+== pid 15240: in the job set: False
+   t=23727510865842 lane 2 window between files: forked by 14582 (not job)
+   t=23727513549398 lane 2 window between files: exec /usr/sbin/chroot
+   t=23727514245000 lane 2 window between files: chroot /lanes/2/pg/img ret 0
+   t=23727514250642 lane 2 window between files: chdir / ret 0
+   t=23727516287473 lane 2 window between files: exec /usr/bin/env
+   t=23727524718428 lane 2 window between files: exec /usr/local/bin/gosu
+   t=23727532883902 lane 2 window between files: exec /usr/local/bin/postgres
+   t=23727574601893 lane 2 window between files: chdir /var/lib/postgresql/18/docker ret 0
+== pid 17944: in the job set: False
+   t=23762956240869 lane 1 window F0: forked by 14581 (not job)
+   t=23762958620073 lane 1 window F0: exec /usr/sbin/chroot
+   t=23762959450015 lane 1 window F0: chroot /lanes/1/pg/img ret 0
+   t=23762959457147 lane 1 window F0: chdir / ret 0
+   t=23762959591722 lane 1 window F0: exec /usr/bin/env
+   t=23762959800950 lane 1 window F0: exec /usr/local/bin/gosu
+   t=23762961504533 lane 1 window F0: exec /usr/local/bin/postgres
+   t=23762970442190 lane 1 window F0: chdir /var/lib/postgresql/rsnap-F0 ret 0
+== pid 18396: in the job set: False
+   t=23771159697197 lane 2 window F20: forked by 14582 (not job)
+   t=23771162399564 lane 2 window F20: exec /usr/sbin/chroot
+   t=23771163101881 lane 2 window F20: chroot /lanes/2/pg/img ret 0
+   t=23771163126742 lane 2 window F20: chdir / ret 0
+   t=23771163243879 lane 2 window F20: exec /usr/bin/env
+   t=23771163458025 lane 2 window F20: exec /usr/local/bin/gosu
+   t=23771164952552 lane 2 window F20: exec /usr/local/bin/postgres
+   t=23771173286586 lane 2 window F20: chdir /var/lib/postgresql/rsnap-F20 ret 0
+$ grep -cE 'base/[0-9]+|pg_wal|pg_internal|PostgreSQL\.' analyze_m.txt
+0
+$ forks, child pid range, wraps per trace (awk over F records)
+trace.out.gz forks 5176 child pid min 15169 max 22607 wraps 0
+trace-v2.out.gz forks 776 child pid min 23622 max 24448 wraps 0
+$ phases
+prep 13017 pgcopy 8919 store 29 index 3794 lanes 749136 verify 62643 analysis 49121 wj 764224 total 1654594 
+JOB -> WJ: teardown of lane 1 (R10-2): F21 (lane 2) wrote /tmp/capir-legacy-short-lab-3NTb4J, looked up as any | teardown of lane 2 (R10-2): F0 (lane 1) wrote /tmp/capir-memory-content-lab-0I2iW6, looked up as any | boundary of sl
+$ python3 harness/lanes/proto/pgattr.py scan/cap/unset-rekey1/rec  (rekey 1/4, 2 lanes, afb5765)
+pid_max 32768; job-set pids 314; trace not whole: []
+pid number wraps per lane (a fork child number far below the one before): {}
+forks by a process outside the job set whose child number was already in the job set (pid reuse): 0
+job-set pids that exec postgres: {}
+scan/cap/unset-rekey1: lines naming Postgres data files in analyze_m.txt: 0
+scan/findings/e2-buf-line: lines naming Postgres data files in analyze_m.txt: 0
+scan/findings/e1-toy-fx12: lines naming Postgres data files in analyze_m.txt: 0
+```

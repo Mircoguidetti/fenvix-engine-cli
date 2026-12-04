@@ -1,0 +1,59 @@
+$ (capir, 2 lanes, 84942cf) postgres pids (E records): 15237 15240 17944 18396 
+$ python3 harness/lanes/proto/pgattr.py scan/pgattr/capir-2lanes/rec
+pid_max 32768; job-set pids 826; trace not whole: []
+pid number wraps per lane (a fork child number far below the one before): {}
+forks by a process outside the job set whose child number was already in the job set (pid reuse): 0
+job-set pids that exec postgres: {}
+$ python3 harness/lanes/proto/pgwhy.py scan/pgattr/capir-2lanes/rec <those pids>
+== pid 15237: in the job set: False
+   t=23727510616663 lane 1 window between files: forked by 14581 (not job)
+   t=23727512600369 lane 1 window between files: exec /usr/sbin/chroot
+   t=23727513293475 lane 1 window between files: chroot /lanes/1/pg/img ret 0
+   t=23727513299718 lane 1 window between files: chdir / ret 0
+   t=23727516614668 lane 1 window between files: exec /usr/bin/env
+   t=23727524725075 lane 1 window between files: exec /usr/local/bin/gosu
+   t=23727533976679 lane 1 window between files: exec /usr/local/bin/postgres
+   t=23727574587654 lane 1 window between files: chdir /var/lib/postgresql/18/docker ret 0
+== pid 15240: in the job set: False
+   t=23727510865842 lane 2 window between files: forked by 14582 (not job)
+   t=23727513549398 lane 2 window between files: exec /usr/sbin/chroot
+   t=23727514245000 lane 2 window between files: chroot /lanes/2/pg/img ret 0
+   t=23727514250642 lane 2 window between files: chdir / ret 0
+   t=23727516287473 lane 2 window between files: exec /usr/bin/env
+   t=23727524718428 lane 2 window between files: exec /usr/local/bin/gosu
+   t=23727532883902 lane 2 window between files: exec /usr/local/bin/postgres
+   t=23727574601893 lane 2 window between files: chdir /var/lib/postgresql/18/docker ret 0
+== pid 17944: in the job set: False
+   t=23762956240869 lane 1 window F0: forked by 14581 (not job)
+   t=23762958620073 lane 1 window F0: exec /usr/sbin/chroot
+   t=23762959450015 lane 1 window F0: chroot /lanes/1/pg/img ret 0
+   t=23762959457147 lane 1 window F0: chdir / ret 0
+   t=23762959591722 lane 1 window F0: exec /usr/bin/env
+   t=23762959800950 lane 1 window F0: exec /usr/local/bin/gosu
+   t=23762961504533 lane 1 window F0: exec /usr/local/bin/postgres
+   t=23762970442190 lane 1 window F0: chdir /var/lib/postgresql/rsnap-F0 ret 0
+== pid 18396: in the job set: False
+   t=23771159697197 lane 2 window F20: forked by 14582 (not job)
+   t=23771162399564 lane 2 window F20: exec /usr/sbin/chroot
+   t=23771163101881 lane 2 window F20: chroot /lanes/2/pg/img ret 0
+   t=23771163126742 lane 2 window F20: chdir / ret 0
+   t=23771163243879 lane 2 window F20: exec /usr/bin/env
+   t=23771163458025 lane 2 window F20: exec /usr/local/bin/gosu
+   t=23771164952552 lane 2 window F20: exec /usr/local/bin/postgres
+   t=23771173286586 lane 2 window F20: chdir /var/lib/postgresql/rsnap-F20 ret 0
+$ grep -cE 'base/[0-9]+|pg_wal|pg_internal|PostgreSQL\.' analyze_m.txt
+0
+$ forks, child pid range, wraps per trace (awk over F records)
+trace.out.gz forks 5176 child pid min 15169 max 22607 wraps 0
+trace-v2.out.gz forks 776 child pid min 23622 max 24448 wraps 0
+$ phases
+prep 13017 pgcopy 8919 store 29 index 3794 lanes 749136 verify 62643 analysis 49121 wj 764224 total 1654594 
+JOB -> WJ: teardown of lane 1 (R10-2): F21 (lane 2) wrote /tmp/capir-legacy-short-lab-3NTb4J, looked up as any | teardown of lane 2 (R10-2): F0 (lane 1) wrote /tmp/capir-memory-content-lab-0I2iW6, looked up as any | boundary of slice 2 failed: service fingerprint (canon) differs | FP-1 a: F0 (lane 1
+$ python3 harness/lanes/proto/pgattr.py scan/cap/unset-rekey1/rec  (rekey 1/4, 2 lanes, afb5765)
+pid_max 32768; job-set pids 314; trace not whole: []
+pid number wraps per lane (a fork child number far below the one before): {}
+forks by a process outside the job set whose child number was already in the job set (pid reuse): 0
+job-set pids that exec postgres: {}
+scan/cap/unset-rekey1: lines naming Postgres data files in analyze_m.txt: 0
+scan/findings/e2-buf-line: lines naming Postgres data files in analyze_m.txt: 0
+scan/findings/e1-toy-fx12: lines naming Postgres data files in analyze_m.txt: 0
