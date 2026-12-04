@@ -86,6 +86,39 @@ def clock_rule():
               "the local server's `Date` header is the real date, not the virtual 2025-01-01) and G-1421 handshake keys and frame masks "
               "(`:416`, 0 of 2 stable): both assume the virtual clock. Declaring a service per test file is therefore not a drop-in fix for these "
               "suites either.\n"]
+    G8b = G8.get("third") if G8 else None
+    if G8b:
+        L += ["", "### Gate item 8, amendment: the replay path and the net-flag tests (review guard-net-flags, new-brain)\n",
+              "Decided in `main-eng-review-guard-net-flags-20261204.md`: fix 1 (engine), decision A (`--det-record` and `--det-allow-host` "
+              "are not a declaration), finding 3 (each test declares its live step only). Commit bca30e78.\n",
+              "**Fix 1.** A replayed socket connects to `startReplayServer`'s pipe, a server of this process, but the guard judged its "
+              "recorded label. `network.js` `track()` now passes the endpoint the socket really reached (the net replay pipe; the TLS replay "
+              "through `REPLAY_PIPES`), and `svcguard.noteStream` judges it: a pipe of this process's replay servers is not a trip "
+              "(`network.js` `isReplayPipe`: the servers are unref'd, so `process._getActiveHandles()` does not list them: MEASURED, the "
+              "first version of the fix compared with `ownServers()` and still tripped). Live sockets are judged as before.\n",
+              "**Fixtures, run alone before the third suite run (MEASURED at bca30e78; logs `netflag-logs/fx*.log`, `replay-*.log`):**\n",
+              "| # | Fixture | Command | Result |", "|---|---|---|---|",
+              "| 1 | G-1421 (vitest, jest) and G-0129 (vitest) cassettes replayed, nothing listening on the cassette port, no variable | `detjs <runner> --det --det-epoch=fixed --det-net=closed` in the fixture | proven, exit 0, `passed=2` each (before the fix: `not proven: undeclared service: stream ws.detjs.test:<port>`) |",
+              "| 2 | G-1420/G-2165 HTTP/2 over TLS replay (vitest, jest), no variable | same | proven, exit 0, `passed=2` each |",
+              "| 3 | G-0129 record run (vitest, jest), no variable, counter live | `… --det --det-record …` | `not proven: undeclared service: t/a.test.mjs: stream counter.detjs.test:<port>`, exit 1 |",
+              "| 4 | F3b `BUG=1` (Postgres over a Unix socket), I4 psql child (Unix, TCP), no signal; Prisma-only F3b (`service-guard.test.js`) | new-brain `fixtures/clock-rule` | F3b `not_proven=1 passed=0` (`stream unix:<abs>/.s.PGSQL.5432`); psql `descendant … (psql) unix socket …` and `… tcp 127.0.0.1:55432`, `not_proven=1`; service-guard.test.js passes |",
+              "| 5 | F2 `BUG=1 -t false-green` with the signal | `FENVIX_JOB_SERVICES=1 … jest --det --ci t/expiry-env -t false-green` | `failed=1`, exit 1 |",
+              "| 6 | the 13 tests alone, per runner, with finding 3's changes | `node --test --test-name-pattern=<id> test/<file>` | all pass (G-1420 after declaring its `-t strict` live run too, below) |",
+              "",
+              "**Test changes (finding 3), each with its line at bca30e78 and the rule:** every change adds `FENVIX_JOB_SERVICES=1` "
+              "(`SERVICE_JOB`) to one live engine run (rule: clock rule D1, a job with a service declares it; decision A, the net flags do not):",
+              "- `cache-p041.test.js` G-2222: the two record runs (r1, r2). The reason string changes (rule: D1, the service job's cache is off "
+              "for the whole job, `proof.js` `disabled`) from `not_cached_detail` ~ \"network recording (--det-record)\" to `summary.disabled` = "
+              "\"Level 0 control(s) off: time (--det-disable); results would depend on unrecorded sources\". Its subject holds: nothing is reused.",
+              "- `network-p041.test.js` G-1416: the two allow-host runs. G-1417 G-1419: the two record runs (the replays are not declared). "
+              "G-1418: the record run (the max-age and cache runs are not). G-1420 G-2165: the record run and the `-t strict` run (it opens a "
+              "live connection to the counter's TLS server, another process; found by fixture 6: `stream 127.0.0.1:<port>`); the replay is not. "
+              "G-1421 (ws replay): the record run.",
+              "- `node-p041.test.js` G-0129 G-0131 and G-0130: the record runs.",
+              "- `parallel-proof-gaps.test.js` (a-neg): the live run.",
+              "- Unchanged: G-1415 and the G-1421 handshake test. Nothing skipped or loosened beyond the G-2222 string.",
+              "",
+              f"**Third suite run** (gate item 8's third and last, `BUILD.md`): {G8b}\n"]
     L += ["",
           "### Code review\n",
           "- **C1** (round 1): after a trip, a test that failed stayed `failed`, so the job read red instead of not proven. Fixed: a trip makes "
