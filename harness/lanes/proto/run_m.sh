@@ -145,6 +145,8 @@ if [ "$NEXT" = wj ]; then   # M6: no PSR
   UPIDS=$PP; sensor_start /lanes/trace-$MODE.out /lanes/trace-$MODE.err $(cat /lanes/$P/ns)
   touch /lanes/$P/go
   while [ ! -e /lanes/$P/at-pre ] && [ ! -e /lanes/$P/main-exit ]; do sleep 0.1; done
+  # A1a: an early WJ has no assignment, so no keys.json: the keys come from the WJ lane's own serial order, as assign_m.py
+  [ -e /lanes/keys.json ] || python3 -c "import json,sys; o=open(sys.argv[1]).read().split('\n')[:-1]; json.dump({f: 'F%d' % i for i, f in enumerate(o)}, open('/lanes/keys.json', 'w'))" /lanes/$P/order
   cp /lanes/keys.json /lanes/$P/keys.json; : > /lanes/$P/assign   # WJ: no lane file, every file runs
   wait $PP
   sensor_stop
