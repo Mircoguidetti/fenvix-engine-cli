@@ -1,0 +1,17 @@
+detjs: parallel refused, running in band: Jest 30 loads its native module resolver in each worker outside any test, which makes every test NOT PROVEN; one lane keeps the proof (--det-workers=N to take the lanes instead)
+detjs 0.1.0: Level 0 active; runner=jest 30.5.2; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+detjs: serial execution (runInBand; Jest alone would use 3 workers: --det-workers=N or -w N for parallel lanes); network=open; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        0.384 s
+Ran all test suites.
+detjs cache: reused with proof 0 tests in 0 files (0 s recorded); ran 1 files; recorded 0 tests; check 0 s, identity 0.083 s, record 0 s
+detjs cache: not cached: network connection 2
+detjs cache: receipts .detjs/receipts.jsonl
+detjs: status: failed=0 not_proven=1 passed=0 skipped=0
+detjs: trace .detjs/trace.jsonl: 1 tests, order digest 8766737a2543f10e73ea460e4c9dbc00
+detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): t/idle.test.js: stream unix:<abs>/.s.PGSQL.5432. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest with `--detectOpenHandles` to troubleshoot this issue.

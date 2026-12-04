@@ -1,0 +1,10 @@
+detjs: parallel refused, running in band: Jest 30 loads its native module resolver in each worker outside any test, which makes every test NOT PROVEN; one lane keeps the proof (--det-workers=N to take the lanes instead)
+detjs 0.1.0: Level 0 active; runner=jest 30.5.2; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+detjs: serial execution (runInBand; Jest alone would use 3 workers: --det-workers=N or -w N for parallel lanes); network=replay; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        0.356 s
+Ran all test suites.
+detjs: status: failed=0 not_proven=0 passed=2 skipped=0
+detjs: trace .detjs/trace.jsonl: 2 tests, order digest e2237677c6941e58215413b0d6f5e032

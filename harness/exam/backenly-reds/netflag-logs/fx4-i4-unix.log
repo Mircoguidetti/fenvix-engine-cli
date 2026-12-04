@@ -1,0 +1,11 @@
+detjs: parallel refused, running in band: Jest 30 loads its native module resolver in each worker outside any test, which makes every test NOT PROVEN; one lane keeps the proof (--det-workers=N to take the lanes instead)
+detjs 0.1.0: Level 0 active; runner=jest 30.5.2; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+detjs: serial execution (runInBand; Jest alone would use 3 workers: --det-workers=N or -w N for parallel lanes); network=open; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        0.402 s
+Ran all test suites.
+detjs: status: failed=0 not_proven=1 passed=0 skipped=0
+detjs: trace .detjs/trace.jsonl: 1 tests, order digest 91e06ce5fef9bcb00826eaea22d76f19
+detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): t/psql.test.js: descendant 17634 (psql) unix socket 2665132. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.

@@ -58,7 +58,7 @@ def clock_rule():
               "longer matched the virtual day's. The decision keys both controls as the virtual day's, and the Vitest configuration digest "
               "leaves out the engine's deadline preload (present only with timers on). Effect: existing Vitest caches miss once (new digest).",
               "",
-              "### Net-flag trips (the 13 tests left; MEASURED on 096af588)\n",
+              "### Net-flag trips (run 2: the 13 tests left; MEASURED on 096af588; resolved by the amendment below)\n",
               "The question (whether `--det-record` and `--det-allow-host` count as a declared service) is at `/plan-eng-review` (plan input: "
               "new-brain `plan-guard-net-flags-20261204.md`). The tests are unchanged. Each was run alone, per runner, with "
               "`node --test --test-name-pattern=<id> test/<file>`, without and with `FENVIX_JOB_SERVICES=1` in the environment (the test helper "
@@ -163,8 +163,8 @@ L.append("Work order `20261204-backenly-reds` (new-brain 4152c6d), step 1. Exam:
          "unless labelled otherwise.\n")
 L.append("## Result\n")
 L.append("- **Clock rule (Amendment 1): backenly's 3-run engine exam with `FENVIX_JOB_SERVICES` gives 0 engine-only reds of 4214 tests** (was 108). "
-         "Gate items 1-7 met; item 8 (engine suite against release-1) **not met**: 13 tests fail on the branch only, all net-flag trips "
-         "(`--det-record`, `--det-allow-host`, a cassette replay trips as well), the question is at `/plan-eng-review`. Details in the last sections.")
+         "Gate items 1-8 met: item 8 (the engine suite against release-1) on its third run, bca30e78, after the replay fix and the "
+         "net-flag test changes of the guard-net-flags review. Details in the last sections.")
 L.append("- **108 of 108 reds turn green with the `time` control off**: in the one-file probe with only `time` off (step 1.3) and in the probe with every "
          "green-making switch off together. Verdict for all 108: **ours**. No test is `theirs (101%)`.")
 L.append("- **No \"order\" group.** Step 1.4 (`--det-order`) is only for groups the switches leave red; there are none. The step 1.6 101% check "

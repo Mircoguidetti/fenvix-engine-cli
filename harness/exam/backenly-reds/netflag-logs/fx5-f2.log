@@ -1,0 +1,31 @@
+detjs: parallel refused, running in band: Jest 30 loads its native module resolver in each worker outside any test, which makes every test NOT PROVEN; one lane keeps the proof (--det-workers=N to take the lanes instead)
+detjs 0.1.0: Level 0 active; runner=jest 30.5.2; controls=fs,isolation,net,order,seeds; order fixed (sorted files, declaration order)
+detjs: serial execution (runInBand; Jest alone would use 3 workers: --det-workers=N or -w N for parallel lanes); network=open; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+FAIL t/expiry-env.test.js
+  ● false-green case: a session is still accepted by the service after 2 s
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      23 |   const s = issueSession();
+      24 |   await sleep(2000);
+    > 25 |   expect(await validInDb(s.exp)).toBe(true);
+         |                                  ^
+      26 | });
+      27 |
+
+      at Object.toBe (t/expiry-env.test.js:25:34)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 skipped, 2 total
+Snapshots:   0 total
+Time:        2.418 s
+Ran all test suites matching t/expiry-env with tests matching "false-green".
+detjs: status: failed=1 not_proven=0 passed=0 skipped=1
+detjs: trace .detjs/trace.jsonl: 2 tests, order digest 155b345afc0c1cc0fcb83c422024c91f
+1 test(s) failed under --det (seed 0, fixed order). Turn each into a reproducible defect (cause, seed, order, replay command):
+    fenvix repro 't/expiry-env.test.js::false-green case: a session is still accepted by the service after 2 s' --runner=jest
+  rerun the failing file with the same seeds and order: detjs jest --det t/expiry-env.test.js
+  the same run again: detjs jest --det (with the same arguments)

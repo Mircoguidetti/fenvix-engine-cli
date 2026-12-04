@@ -1,0 +1,17 @@
+detjs: parallel refused, running serially: --det-record (one cassette per process)
+detjs 0.1.0: Level 0 active; runner=vitest 5.1.0; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+detjs: serial execution (one worker, files in sequence; parallel refused: --det-record (one cassette per process)); network=record; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+
+ RUN  v5.1.0 /home/user/fenvix-engine-cli/node/test/.tmp/p041-vitest/keepalive
+
+(node:17396) [DEP0129] DeprecationWarning: _channel is deprecated. Use ChildProcess.channel instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  20:57:06
+   Duration  174ms (worker 61%, tests 30%, import 5%, transform 4%)
+
+detjs: status: failed=0 not_proven=2 passed=0 skipped=0
+detjs: trace .detjs/trace.jsonl: 2 tests, order digest ae4bc78b20d95e3584aa08e20b393dc1
+detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): t/a.test.mjs: stream counter.detjs.test:39929. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.
