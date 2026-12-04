@@ -51,7 +51,22 @@ FIX['fx9'] = 'fx9'
 FIX['fx10'] = [["select 1"], ["select 1"]]
 # fx11 (E3): a test file that names pg_hba in its source; the job WJ.
 FIX['fx11'] = [["select 1"], ["select count(*) from pg_hba_file_rules"]]
+# fx12 (Amendment 4, check i): calibration under the real sensor: f0 opens an ASCII path of L + 100 = 300 bytes, f1 a
+# path of 300 bytes of 2-byte UTF-8 characters; both must end UNPROVEN on a truncated path.
+FIX['fx12'] = 'fx12'
 for fx, files in FIX.items():
+    if files == 'fx12':
+        os.makedirs(D + '/fx12', exist_ok=True)
+        for i, path in enumerate(('/tmp/' + 'a' * 295, '/tmp/x' + '\u00e9' * 147)):
+            assert len(path.encode('utf-8')) == 300
+            open(D + '/fx12/f%d.test.mjs' % i, 'w', encoding='utf-8').write('''import { it } from 'vitest';
+import fs from 'node:fs';
+it('f%d opens a 300-byte path', async () => {
+    try { fs.closeSync(fs.openSync(%s, 'r')); } catch {}
+    await globalThis.db.query('select 1');
+});
+''' % (i, json.dumps(path)))
+        continue
     if files == 'fx9':
         os.makedirs(D + '/fx9', exist_ok=True)
         open(D + '/fx9/f0.test.mjs', 'w').write('''import { it, expect } from 'vitest';
