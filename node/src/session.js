@@ -592,7 +592,7 @@ function finish(run, opts, files, meta) {
   const lines = [`detjs: trace ${path.relative(process.cwd(), run.tracePath) || run.tracePath}: ${res.nTests} tests, order digest ${res.orderDigest}`];
   if (full.undeclared_service.length) {
     const u = full.undeclared_service;
-    lines.push(`detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): ${u.slice(0, 3).map((l) => l.replace('\t', ': ')).join('; ')}${u.length > 3 ? `; ... (${u.length})` : ''}. Every test that did not fail is NOT PROVEN; the verdict comes from the serial run.`);
+    lines.push(`detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): ${u.slice(0, 3).map((l) => l.replace('\t', ': ')).join('; ')}${u.length > 3 ? `; ... (${u.length})` : ''}. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.`);
   }
   if (res.skipped.length) lines.push(`detjs: unreadable trace parts: ${res.skipped.join('; ')}`);
   let ent = [];
@@ -647,8 +647,10 @@ function stampStatus(tracePath, { undeclared = false } = {}) {
     // and the caller records the run's status as unknown (exit 2)
     return null;
   }
-  // an undeclared service (src/svcguard.js): no test is proven by this run; a failed one stays failed
-  const status = exitStatus.countStatus(recs, undeclared ? recs.filter((r) => ['passed', 'skipped', 'todo'].includes(r.outcome)).map((r) => r.nodeid) : []);
+  // an undeclared service (src/svcguard.js): the whole run is not proven, every test, failed or not (review C1: a
+  // failure on the virtual clock beside a real service is not the job's verdict; the serial run is, and a failure
+  // there is red). The failing tests' names and messages stay in the trace and the runner's report.
+  const status = exitStatus.countStatus(recs, undeclared ? recs.map((r) => r.nodeid) : []);
   if (undeclared) status.undeclared_service = true;
   if (head === null) head = '';
   const at = head.indexOf('"meta":{');

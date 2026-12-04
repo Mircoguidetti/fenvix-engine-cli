@@ -174,11 +174,10 @@ test('a service job runs on the real clock: serial outcomes; undeclared: not pro
     assert.deepEqual(status(r1), { failed: 3, not_proven: 0, passed: 4, skipped: 0 }, show(r1));
     assert.match(r1.stdout + r1.stderr, /controls=fs,isolation,net,order,seeds;/, 'time and timers off, and the header says so');
 
-    // the same job without the declaration: not proven (no test reported passed), the red ones stay failed
+    // the same job without the declaration: the whole run is not proven, failed tests too (review C1)
     const r2 = crun('jest', dir, [...JSON_ARGS, ...svc], { env });
-    // (on the virtual clock the tests comparing it with the database fail too: they stay failed, never rerun to green)
-    const st2 = status(r2);
-    assert.ok(st2 && st2.passed === 0 && st2.failed >= 3 && st2.failed + st2.not_proven === 7, show(r2));
+    assert.deepEqual(status(r2), { failed: 0, not_proven: 7, passed: 0, skipped: 0 }, show(r2));
+    assert.equal(r2.status, 1, `the not-proven exit\n${show(r2)}`);
     assert.match(r2.stdout + r2.stderr, /not proven: undeclared service/, show(r2));
 
     // a file with no service, in a job without the declaration: the virtual day, reused with proof on the next run

@@ -6,8 +6,9 @@
 // by the runner (or the exam harness from the app's services.sh). Such a run is `--det-disable=time` (src/session.js):
 // the real clock and real timers, and no cache for the whole job. A run WITHOUT the declaration that still talks to an
 // outside service would compare a virtual clock with a service's real one: this guard watches for it and, if it
-// trips, the whole run ends "not proven: undeclared service" with the not-proven exit code (src/session.js finish).
-// The run goes on; its verdict comes from the serial path. A red is never turned green.
+// trips, the whole run ends "not proven: undeclared service" with the not-proven exit code (src/session.js finish):
+// every test is not proven, failed ones too. The run goes on; its verdict comes from the serial path, where a failure
+// is red. A red is never turned green.
 //
 // It trips on any of:
 //   * a stream the net control tracks (src/network.js track: TCP or `unix:`) whose peer is not a server of this
