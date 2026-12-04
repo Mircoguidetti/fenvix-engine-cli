@@ -5,14 +5,29 @@
 # runs). The SSLRequest/GSSENCRequest answer (one byte) is hashed as it is.
 # Control (a unix socket, one line per request): "mark" closes the current interval and answers it as JSON
 # [[conn_no, sha256_hex, bytes, diag_sha256_hex], ...] for every connection that sent bytes in it, in accept order;
-# "ping" answers ok. sha256_hex is the method's hash (minus BackendKeyData only). diag_sha256_hex also leaves out the
+# "ping" answers ok. sha256_hex is the method's hash (minus BackendKeyData; the SCRAM/md5 random fields canonicalised,
+# canon() below, hook interface amendment section 7). diag_sha256_hex also leaves out the
 # SCRAM exchange ('R' messages of type 10, 11, 12: the server nonce and signature are random per connection): a
 # DIAGNOSTIC for the Step 1 report, not the method (removing them would be an exemption nobody has decided).
-import asyncio, hashlib, json, os, struct, sys
+import asyncio, hashlib, json, os, re, struct, sys
 
 LP, UP, CTL = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
 conns = []          # [no, hasher, nbytes] of the current interval, per connection
 seq = 0
+
+def canon(msg):
+    """Hook interface amendment section 7: in the authentication exchange only, the values the protocol makes random on
+    every connection are replaced by a fixed placeholder of the same length: AuthenticationSASLContinue (R 11) the nonce
+    and the salt (r=, s=; the iteration count i= stays), AuthenticationSASLFinal (R 12) the server signature (v=),
+    AuthenticationMD5Password (R 5) the 4-byte salt. The message types, the mechanism list (R 10), AuthenticationOk, any
+    ErrorResponse and every byte after authentication stay as sent."""
+    if msg[:1] != b'R' or len(msg) < 9: return msg
+    k = struct.unpack('!I', msg[5:9])[0]
+    if k == 5 and len(msg) == 13: return msg[:9] + b'\0\0\0\0'
+    if k in (11, 12):
+        body = re.sub(rb'(^|,)(r|s|v)=([^,]*)', lambda m: m.group(1) + m.group(2) + b'=' + b'x' * len(m.group(3)), msg[9:])
+        return msg[:9] + body
+    return msg
 
 class Server2Client:
     """Parses the server's stream into messages, drops 'K', feeds the rest to the connection's current hasher."""
@@ -29,7 +44,7 @@ class Server2Client:
             if len(self.buf) < 1 + n: return
             msg, self.buf = self.buf[:1 + n], self.buf[1 + n:]
             if t != b'K':
-                self.hash(msg)
+                self.hash(canon(msg))
                 if not (t == b'R' and len(msg) >= 9 and struct.unpack('!I', msg[5:9])[0] in (10, 11, 12)): self.rec[3].update(msg)
     def hash(self, b, diag=True):
         self.rec[1].update(b); self.rec[2] += len(b)

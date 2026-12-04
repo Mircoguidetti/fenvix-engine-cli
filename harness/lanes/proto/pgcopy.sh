@@ -20,6 +20,9 @@ if [ ! -f $O/img/.done ] || [ "$(cat $O/img/.done)" != "$IMG" ]; then
   echo "$IMG" > $O/img/.done; echo "pgcopy img $(ms $t)"
 fi
 echo "$PUID:$PGID" > $O/owner
+# the service's own pg_hba.conf and the job's address as the service sees it (its network's gateway): lane_hba.py
+cp $O/base/pg_hba.conf $O/pg_hba.orig
+docker inspect $C --format '{{range .NetworkSettings.Networks}}{{.Gateway}} {{end}}' | awk '{print $1}' > $O/gateway
 # the image's own PGDATA, major version and privilege-dropping tool (alpine: su-exec; debian: gosu), for the lane server
 docker image inspect $IMG --format '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^PGDATA=//p' > $O/pgdata
 docker image inspect $IMG --format '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^PG_MAJOR=//p' > $O/major
