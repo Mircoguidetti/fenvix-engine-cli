@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "feature/*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mash-up-kr/Promise.9-Server/09e4d4e89ffe27268020f9570e573598ce670e01/.github/workflows/ci.yml#L15 services.postgres.image pgvector/pgvector:0.8.6-pg18-bookworm",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mash-up-kr/Promise.9-Server/09e4d4e89ffe27268020f9570e573598ce670e01/.github/workflows/ci.yml#L44 step: bun run test -- --runInBand",
+     "https://raw.githubusercontent.com/mash-up-kr/Promise.9-Server/09e4d4e89ffe27268020f9570e573598ce670e01/package.json#L46 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test -- --runInBand",
+   "library": null,
+   "app_test": "test target: `bun run test -- --runInBand` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:integration@localhost:5432/promise9_test"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/mash-up-kr/Promise.9-Server/09e4d4e89ffe27268020f9570e573598ce670e01/package.json#L46",
+  "",
+  ""
+ ]
+}

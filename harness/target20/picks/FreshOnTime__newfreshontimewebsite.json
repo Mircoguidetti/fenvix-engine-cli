@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "feat/discovery-hub-foundation"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/FreshOnTime/newfreshontimewebsite/4dce01e315afcff48d071b06b69e04ff1580d0f9/.github/workflows/ci-cd.yml#L15 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FreshOnTime/newfreshontimewebsite/4dce01e315afcff48d071b06b69e04ff1580d0f9/.github/workflows/ci-cd.yml#L50 step: npm run test:release",
+     "https://raw.githubusercontent.com/FreshOnTime/newfreshontimewebsite/4dce01e315afcff48d071b06b69e04ff1580d0f9/package.json#L31 test:release: node --test scripts/check-discovery-http.test.cjs scripts/check-app-route-conflicts.test.cjs scripts/check-seo-indexing.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/FreshOnTime/newfreshontimewebsite/4dce01e315afcff48d071b06b69e04ff1580d0f9/.github/workflows/ci-cd.yml#L124 step `Verify HTTP endpoints against the built app`: npm start > /tmp/freshpick-server.log 2>&1 &",
+   "cmd": "npm run test:release",
+   "library": null,
+   "app_test": "test target: `npm run test:release` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/freshpick_test?schema=checkout_test_ci",
+    "JWT_SECRET": "test_jwt_secret_that_is_long_enough_for_tests",
+    "NODE_ENV": "production",
+    "DELIVERY_FEE_LKR": "5",
+    "DELIVERY_FREE_ABOVE_LKR": "50",
+    "FIREBASE_PROJECT_ID": "${{ secrets.FIREBASE_PROJECT_ID }}",
+    "FIREBASE_CLIENT_EMAIL": "${{ secrets.FIREBASE_CLIENT_EMAIL }}",
+    "FIREBASE_PRIVATE_KEY": "${{ secrets.FIREBASE_PRIVATE_KEY }}",
+    "CHECKOUT_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/freshpick_test?schema=checkout_test_ci",
+    "BASE_URL": "http://localhost:3000",
+    "MCP_ALLOWED_ORIGINS": "http://localhost:3000"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/FreshOnTime/newfreshontimewebsite/4dce01e315afcff48d071b06b69e04ff1580d0f9/package.json#L31",
+  "",
+  ""
+ ]
+}

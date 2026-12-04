@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "staging",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/BrosInCode/letagents/7399fd5ae9e289f71a6101da2f44c8e44b063257/.github/workflows/ci.yml#L203 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BrosInCode/letagents/7399fd5ae9e289f71a6101da2f44c8e44b063257/.github/workflows/ci.yml#L247 step: node --import tsx --test src/api/__tests__/private-conversations-db.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --import tsx --test src/api/__tests__/private-conversations-db.test.ts",
+   "library": null,
+   "app_test": "test target: `node --import tsx --test src/api/__tests__/private-conversations-db.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DB_URL": "postgres://test:test@localhost:5432/letagents_test",
+    "GITHUB_WEBHOOK_SECRET": "test-webhook-secret"
+   },
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/BrosInCode/letagents/7399fd5ae9e289f71a6101da2f44c8e44b063257/.github/workflows/ci.yml#L247",
+  "",
+  ""
+ ]
+}

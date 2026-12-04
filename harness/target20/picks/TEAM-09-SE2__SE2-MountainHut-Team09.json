@@ -1,0 +1,66 @@
+{
+ "workflow_file": "sonarcloud.yml",
+ "workflow_path": ".github/workflows/sonarcloud.yml",
+ "test_workflow_file": ".github/workflows/sonarcloud.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests\\-and\\-sonarcloud"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests-and-sonarcloud",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TEAM-09-SE2/SE2-MountainHut-Team09/033bdb80eca563a4b3f756207b429a18a6a37eb8/.github/workflows/sonarcloud.yml#L24 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TEAM-09-SE2/SE2-MountainHut-Team09/033bdb80eca563a4b3f756207b429a18a6a37eb8/.github/workflows/sonarcloud.yml#L101 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/TEAM-09-SE2/SE2-MountainHut-Team09/033bdb80eca563a4b3f756207b429a18a6a37eb8/App/frontend/package.json#L13 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage` in App/frontend",
+   "step_env": {},
+   "env": {
+    "DB_USER": "postgres",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "mountainhut",
+    "JWT_SECRET": "ci-only-test-secret",
+    "EVENT": "${{ github.event_name }}",
+    "BASE": "${{ github.base_ref }}",
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}"
+   },
+   "regex": "tests\\-and\\-sonarcloud",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/TEAM-09-SE2/SE2-MountainHut-Team09/033bdb80eca563a4b3f756207b429a18a6a37eb8/App/frontend/package.json#L13",
+  "https://raw.githubusercontent.com/TEAM-09-SE2/SE2-MountainHut-Team09/033bdb80eca563a4b3f756207b429a18a6a37eb8/App/frontend/vite.config.ts",
+  "config without a serial key"
+ ]
+}

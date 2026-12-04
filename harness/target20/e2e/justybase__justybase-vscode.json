@@ -1,0 +1,18 @@
+{
+ "repo": "justybase/justybase-vscode",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "webview",
+   "name": "Bundled webview protocol fixture",
+   "file": ".github/workflows/result-panel-regression.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/justybase/justybase-vscode/3015e60d310b9a21d15de7cf6dd2c2b982b44687/.github/workflows/result-panel-regression.yml",
+   "regex": "Bundled\\ webview\\ protocol\\ fixture( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

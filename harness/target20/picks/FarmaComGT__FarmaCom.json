@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\-\\ integraci\u00f3n\\ y\\ regresi\u00f3n\\ con\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-integration",
+   "name": "Backend - integraci\u00f3n y regresi\u00f3n con PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/FarmaComGT/FarmaCom/c32ba7ea052663270f8d7d382f8a57c8ec797a1a/.github/workflows/ci.yml#L127 step: systemctl start postgresql",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FarmaComGT/FarmaCom/c32ba7ea052663270f8d7d382f8a57c8ec797a1a/.github/workflows/ci.yml#L138 step: npm run test:integration -- --json --outputFile=reports/integration.json",
+     "https://raw.githubusercontent.com/FarmaComGT/FarmaCom/c32ba7ea052663270f8d7d382f8a57c8ec797a1a/backend/package.json#L13 test:integration: jest --config jest.integration.config.js --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration -- --json --outputFile=reports/integration.json",
+   "library": null,
+   "app_test": "test target: `npm run test:integration -- --json --outputFile=reports/integration.json` in backend",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "POSTGRES_DB": "farmacom_integration",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "contrasena-ficticia-integracion",
+    "JWT_SECRET": "secreto-ficticio-exclusivo-para-integracion",
+    "JWT_EXPIRES_IN": "1h"
+   },
+   "regex": "Backend\\ \\-\\ integraci\u00f3n\\ y\\ regresi\u00f3n\\ con\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/FarmaComGT/FarmaCom/c32ba7ea052663270f8d7d382f8a57c8ec797a1a/backend/package.json#L13",
+  "",
+  ""
+ ]
+}

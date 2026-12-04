@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Prospero-Inc/prospero-backend/0298b0c5396a262bedbd9dee9cc4145bb36d9bd4/.github/workflows/ci.yml#L21 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Prospero-Inc/prospero-backend/0298b0c5396a262bedbd9dee9cc4145bb36d9bd4/.github/workflows/ci.yml#L59 step: npm run test",
+     "https://raw.githubusercontent.com/Prospero-Inc/prospero-backend/0298b0c5396a262bedbd9dee9cc4145bb36d9bd4/package.json#L18 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/prospero_e2e",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/prospero_e2e",
+    "SECRET": "ci-only-jwt-secret"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Prospero-Inc/prospero-backend/0298b0c5396a262bedbd9dee9cc4145bb36d9bd4/package.json#L18",
+  "https://raw.githubusercontent.com/Prospero-Inc/prospero-backend/0298b0c5396a262bedbd9dee9cc4145bb36d9bd4/package.json",
+  "config without a serial key"
+ ]
+}

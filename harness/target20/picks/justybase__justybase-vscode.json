@@ -1,0 +1,68 @@
+{
+ "workflow_file": "postgres-integration.yml",
+ "workflow_path": ".github/workflows/postgres-integration.yml",
+ "test_workflow_file": ".github/workflows/postgres-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ 16\\ \\(Linux\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": "PostgreSQL ${{ matrix.postgres }} (Linux)",
+   "postgres": "https://raw.githubusercontent.com/justybase/justybase-vscode/3015e60d310b9a21d15de7cf6dd2c2b982b44687/.github/workflows/postgres-integration.yml#L30 services.postgres.image postgres:${{ matrix.postgres }}-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/justybase/justybase-vscode/3015e60d310b9a21d15de7cf6dd2c2b982b44687/.github/workflows/postgres-integration.yml#L72 step: npm run test:postgres:integration",
+     "https://raw.githubusercontent.com/justybase/justybase-vscode/3015e60d310b9a21d15de7cf6dd2c2b982b44687/package.json#L5147 test:postgres:integration: cross-env NODE_ENV=test NODE_OPTIONS=--max-old-space-size=4096 jest --config jest.live.config.js --runInBand src/__tests__/integration/postgres.integration.test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:postgres:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:postgres:integration` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_LIVE_TEST_HOST": "127.0.0.1",
+    "POSTGRES_LIVE_TEST_PORT": "5432",
+    "POSTGRES_LIVE_TEST_DATABASE": "justybase",
+    "POSTGRES_LIVE_TEST_USER": "justybase",
+    "POSTGRES_LIVE_TEST_PASSWORD": "justybase"
+   },
+   "regex": "PostgreSQL\\ 16\\ \\(Linux\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres": "16"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/justybase/justybase-vscode/3015e60d310b9a21d15de7cf6dd2c2b982b44687/package.json#L5147",
+  "",
+  ""
+ ]
+}
