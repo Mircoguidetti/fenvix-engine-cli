@@ -15,10 +15,10 @@ docker image inspect $IMG >/dev/null 2>&1 || docker pull -q $IMG >/dev/null 2>&1
 NODE=$(bash $H/node.sh $NODEV) || { echo "node $NODEV not installed"; exit 3; }
 [ -n "${NODE_EXTRA_CA_CERTS:-}" ] && install -m 644 "$NODE_EXTRA_CA_CERTS" /usr/local/share/proxy-ca.crt
 [ -d $M ] || git clone -q --mirror https://github.com/getyak/capir $M || { echo "mirror not made"; exit 3; }
-git -C $M cat-file -e $C^{commit} 2>/dev/null || git -C $M fetch -q origin '+refs/*:refs/*' || { echo "mirror fetch failed"; exit 3; }
+git -c safe.directory=$M -C $M cat-file -e $C^{commit} 2>/dev/null || git -c safe.directory=$M -C $M fetch -q origin '+refs/*:refs/*' || { echo "mirror fetch failed"; exit 3; }
 chown -R runner:runner $M
 rm -rf $B /home/runner/.cp /home/runner/.npm /home/runner/.cache /home/runner/.local/share/pnpm /home/runner/.gitconfig
-FULL=$(git -C $M rev-parse $C^{commit})
+FULL=$(git -c safe.directory=$M -C $M rev-parse $C^{commit})
 NETENV=$(env | grep -iE '^(https?|no)_proxy=' | tr '\n' ' ')
 RUN(){ runuser -u runner -- env -i HOME=/home/runner PATH=$NODE:/home/runner/.cp/bin:/usr/local/bin:/usr/bin:/bin \
   CI=true GITHUB_ACTIONS=true GITHUB_WORKSPACE=$B NPM_CONFIG_PREFIX=/home/runner/.cp NODE_EXTRA_CA_CERTS=/usr/local/share/proxy-ca.crt \

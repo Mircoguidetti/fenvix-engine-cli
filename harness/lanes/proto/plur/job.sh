@@ -16,7 +16,7 @@ docker image inspect $IMG >/dev/null 2>&1 || docker pull -q $IMG >/dev/null 2>&1
 NODE=$(bash $H/node.sh $NODEV) || { echo "node $NODEV not installed"; exit 3; }
 [ -n "${NODE_EXTRA_CA_CERTS:-}" ] && install -m 644 "$NODE_EXTRA_CA_CERTS" /usr/local/share/proxy-ca.crt
 [ -d $M ] || git clone -q --mirror https://github.com/plur-ai/plur $M || { echo "mirror not made"; exit 3; }
-git -C $M cat-file -e $C^{commit} 2>/dev/null || git -C $M fetch -q --tags origin '+refs/*:refs/*' || { echo "mirror fetch failed"; exit 3; }
+git -c safe.directory=$M -C $M cat-file -e $C^{commit} 2>/dev/null || git -c safe.directory=$M -C $M fetch -q --tags origin '+refs/*:refs/*' || { echo "mirror fetch failed"; exit 3; }
 chown -R runner:runner $M
 rm -rf $B /home/runner/.pl /home/runner/.npm /home/runner/.cache /home/runner/.local/share/pnpm /home/runner/.gitconfig /home/runner/.jobvenv
 runuser -u runner -- python3 -m venv /home/runner/.jobvenv || { echo "venv not made"; exit 3; }
