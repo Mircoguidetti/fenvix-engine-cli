@@ -283,8 +283,7 @@ The coordinator ordered this check on the trace of the probe above. The tools ar
    - A backend whose pid number is a reused job number keeps the cwd of the number's earlier job process, `/home/runner/yourtal/apps/api`. That is how `base/21637/...`, `global/...` and `pg_wal/...` became `/home/runner/yourtal/apps/api/{base,global,pg_wal}/...`.
    - `/dev/shm/PostgreSQL.*` is absolute. Inside the chroot it is `/lanes/1/pg/img/dev/shm`, but the record shows the path as the process saw it.
 3. **Who writes the `/lanes/1/*-F<n>` hold files:** short-lived children of 21073, the lane's `run_lane_m.sh` bash, outside the job. Each is forked at the hold, between files, then:
-   - exec's `/usr/bin/python3` for the snap, bytes and stats files;
-   - or runs a shell redirect for ps and ss (`ps`, `ss`).
+   - exec's python3. pgwhy shows `/usr/local/bin/python3` for the writers of stats-F128 (23431), ps-F127 (23392) and bytes-F66 (1010).
 
    writers.txt's first ones are 32237 (ps-F0), 32238 (snap-F0), 32239 (ss-F0), 32240 (bytes-F0) and 32241 (stats-F0), all forked by 21073. They are charged only when their number is a reused job number (finding 1).
 4. **The lane-2 lookup that analyze_m.py:575 matched.** Example: F134's reason "F128 wrote /lanes/1/stats-F128.json (looked up as any)".
