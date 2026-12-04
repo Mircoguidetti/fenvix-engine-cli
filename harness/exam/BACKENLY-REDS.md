@@ -351,3 +351,35 @@ Was 108 engine-only reds in 30 files (`/root/exam/q2/backenly-engine`, every con
 - Declared services, so run with the variable (real clock, cache off): **rekey** (Postgres + Valkey, Prisma), **capir**, **plur**.
 - No service declared, so the guard decides: codex-multi-auth, drydock, ironcurtain, lerna-lite. A trip there shows as `not proven: undeclared service`, never as a red or a green.
 
+## Step 2 groups: status after the clock rule (MEASURED)
+
+Each of the 108 tests, in the 3 engine runs of the clock-rule exam (`/root/exam/q3/backenly-clock`, engine e84c4d5c, `FENVIX_JOB_SERVICES=2`), by its step 1 group (first failure line). Ids are matched with Jest's ` > ` as `::`. Table data: `harness/exam/backenly-reds/step2-groups.json`.
+
+| Group | Tests | Cause (step 1.3) | Fix | engine-1/2/3 |
+|---|---|---|---|---|
+| G1 | 50 | `time` (30); `time (unstable all on)` (6); `time or timers` (4); `seeds or time or timers or fs or net` (4); `seeds or time or timers` (3); `seeds or time or fs or net` (1); `time or fs` (1); `seeds or time` (1) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 50 |
+| G2 | 13 | `time` (10); `time or timers` (1); `seeds or time or timers or fs or net` (1); `time (unstable all on)` (1) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 13 |
+| G3 | 9 | `time` (6); `time (unstable all on)` (2); `time or timers` (1) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 9 |
+| G4 | 7 | `time` (7) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 7 |
+| G5 | 4 | `time or timers` (4) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 4 |
+| G6 | 4 | `time or timers` (4) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 4 |
+| G7 | 4 | `time` (3); `time or timers` (1) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 4 |
+| G8 | 3 | `time` (1); `seeds or time or timers or fs` (1); `time (unstable all on)` (1) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 3 |
+| G9 | 3 | `seeds or time or timers or fs or net` (2); `time (unstable all on)` (1) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 3 |
+| G10 | 2 | `time` (2) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 2 |
+| G11 | 2 | `time` (2) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 2 |
+| G12 | 1 | `time` (1) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 1 |
+| G13 | 1 | `time` (1) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 1 |
+| G14 | 1 | `time or net` (1) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 1 |
+| G15 | 1 | `time or fs` (1) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 1 |
+| G16 | 1 | `time (unstable all on)` (1) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 1 |
+| G17 | 1 | `time` (1) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 1 |
+| G18 | 1 | `time or timers` (1) | clock rule (Amendment 1): time off in a service job | passed / passed / passed: 1 |
+
+- **time / timers (H1, H3):** every group above. Closed by the clock rule: all 108 passed in each of the 3 runs (0 engine-only reds of 4214, gate in the clock-rule section). Other suites to check at their next run: in that section.
+- **seeds (H6): no group.** The order: "the fix rule comes from step 1.5's result, through the coordinator. Do not invent it." Step 1.5 (the race test `ai-credit-holds.spec.ts:100` alone): seeds off **failed**, timers off **failed**, time off **passed**. Every one of the 108 is green with `time` off alone (step 1.3), and none needs `seeds` off. No H6 rule exists to apply; none invented.
+- **child pacing (H5): no group.** No row of the 108 involves a child process: 0 rows name Redis, Valkey or `docker` (file, test or first failure line), and no group stays red with `time` off. The H5 rule (pacing does not apply to a child the test waits on through its exit) has no backenly red to be red before a fix, so no fixture of backenly's can be written for it. Needed to start: a measured engine-only red caused by child pacing (a suite at its next exam run; the 2 Redis suites named by the review are not among backenly's reds).
+- **other / unknown: no group.** Every group's cause is `time` (step 1.3).
+
+Step 2 is done for backenly: every engine-only red is gone (0 of 4214), none is theirs. The exam queue resumes (order: "Pause the queue after backenly's self-test. Resume it when step 2 is reported").
+

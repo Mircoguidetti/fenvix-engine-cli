@@ -269,5 +269,32 @@ L.append("- JWT class (left for the review): the same Postgres suites, where a t
 L.append("- Not concerned (no service declared): codex-multi-auth, drydock, ironcurtain, lerna-lite.\n")
 L.append("- Scripts: `batch3.sh` (candidate), `batch4.sh` (order), `analyze3.py` → `step2.json`.\n")
 L.extend(clock_rule())
+
+# ---- step 2 groups (after the clock rule; MEASURED from the q3 exam's outcomes, step2-groups.json)
+SG = json.load(open(os.path.join(HERE, "step2-groups.json")))
+L.append("## Step 2 groups: status after the clock rule (MEASURED)\n")
+L.append("Each of the 108 tests, in the 3 engine runs of the clock-rule exam (`/root/exam/q3/backenly-clock`, engine e84c4d5c, "
+         "`FENVIX_JOB_SERVICES=2`), by its step 1 group (first failure line). Ids are matched with Jest's ` > ` as `::`. "
+         "Table data: `harness/exam/backenly-reds/step2-groups.json`.\n")
+L.append("| Group | Tests | Cause (step 1.3) | Fix | engine-1/2/3 |\n|---|---|---|---|---|")
+for g, k in groups.items():
+    c = collections.Counter(cause(r) for r in rows if r["first_line"] == g)
+    res = SG["by_first_line"][g]
+    L.append(f"| {k} | {sum(c.values())} | " + "; ".join(f"`{a}` ({b})" for a, b in c.most_common())
+             + " | clock rule (Amendment 1): time off in a service job | " + "; ".join(f"{t.replace('/', ' / ')}: {n}" for t, n in res.items()) + " |")
+L.append("")
+L.append("- **time / timers (H1, H3):** every group above. Closed by the clock rule: all 108 passed in each of the 3 runs (0 engine-only reds "
+         "of 4214, gate in the clock-rule section). Other suites to check at their next run: in that section.")
+L.append("- **seeds (H6): no group.** The order: \"the fix rule comes from step 1.5's result, through the coordinator. Do not invent it.\" "
+         "Step 1.5 (the race test `ai-credit-holds.spec.ts:100` alone): seeds off **failed**, timers off **failed**, time off **passed**. "
+         "Every one of the 108 is green with `time` off alone (step 1.3), and none needs `seeds` off. No H6 rule exists to apply; none invented.")
+L.append("- **child pacing (H5): no group.** No row of the 108 involves a child process: 0 rows name Redis, Valkey or `docker` (file, test "
+         "or first failure line), and no group stays red with `time` off. The H5 rule (pacing does not apply to a child the test waits on "
+         "through its exit) has no backenly red to be red before a fix, so no fixture of backenly's can be written for it. Needed to start: "
+         "a measured engine-only red caused by child pacing (a suite at its next exam run; the 2 Redis suites named by the review are not "
+         "among backenly's reds).")
+L.append("- **other / unknown: no group.** Every group's cause is `time` (step 1.3).\n")
+L.append("Step 2 is done for backenly: every engine-only red is gone (0 of 4214), none is theirs. The exam queue resumes (order: \"Pause "
+         "the queue after backenly's self-test. Resume it when step 2 is reported\").\n")
 open(os.path.join(HERE, "..", "BACKENLY-REDS.md"), "w").write("\n".join(L) + "\n")
 print(dict(cc))
