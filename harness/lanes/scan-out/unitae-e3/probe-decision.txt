@@ -1,0 +1,16 @@
+analyze7: 273 files, PROVEN 0, UNPROVEN 273; analyze7 JOB triggers kept: 2
+  analyze7 trigger: the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)
+  analyze7 trigger: prelude fail-closed: statx truncated path
+FP-1: processes of the job tree born in a file window (per-file): 3003; lane-persistent forks: 74
+FP-1: lookups by lane-persistent processes after their pre hold: 32494 distinct; network calls: 0
+table writers: 0 files; files with a door: 35
+files red in their lane: 1
+overlap runs: OF135=UNPROVEN
+boundary 2: FAILED: service fingerprint (canon) differs
+unproven files: 273 of 273; with a network or AF_UNIX door (B4): 35
+  reason x273: fail-closed: openat truncated path
+  reason x273: fail-closed: readlink truncated path
+  reason x273: fail-closed: statx truncated path
+  reason x35: door: connect job-start port 6379
+JOB -> WJ: the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2) | prelude fail-closed: statx truncated path | boundary of slice 2 failed: service fingerprint (canon) differs | M6: 273 files unproven (F0: fail-closed: openat truncated path | fail-closed: readlink truncated path | fail-closed: statx truncated path)
+trigger counts: {"overlap_unproven": 1, "boundaries_failed": 1, "analyze_m": 2, "prelude_teardown_red": 1, "FP-1a": 0, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}
