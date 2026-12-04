@@ -186,7 +186,9 @@ test('H1/H3: the rules of the order, and the candidate rule only on request', { 
     assert.deepEqual(outcomes(dir), Object.fromEntries(Object.entries(want).filter(([n]) => !n.startsWith('no service'))), show(r2));
 
     // the CANDIDATE rule, on request: the serial outcomes, red tests still red
-    const r3 = crun('jest', dir, JSON_ARGS, { env, det: ['--det', '--det-service-clock=open'], cache: false });
+    // (a fresh cache: the clock restarts at the virtual day, as fenvix-run runs it, and nothing is reused)
+    fs.rmSync(path.join(dir, '.cache'), { recursive: true, force: true });
+    const r3 = crun('jest', dir, JSON_ARGS, { env, det: ['--det', '--det-service-clock=open'] });
     assert.deepEqual(outcomes(dir), so, show(r3));
   } finally {
     pg.stop();
