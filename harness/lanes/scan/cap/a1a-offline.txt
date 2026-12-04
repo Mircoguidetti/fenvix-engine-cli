@@ -1,0 +1,9 @@
+# prelude_wj.py on kept prelude traces ("Z end" appended: they predate E2). pinplur: plur check j at b513001 (pieces.txt 1: the pin had no pieces), its lanes gave "prelude fail-closed: statx truncated path"
+$ python3 harness/lanes/proto/prelude_wj.py <pinplur>
+A1a, at the prelude: prelude fail-closed: statx truncated path (pid 32273) (x241)
+A1a, at the prelude: prelude fail-closed: openat truncated path (pid 32273) (x24)
+exit 1
+$ python3 harness/lanes/proto/prelude_wj.py <e1plur>
+exit 0
+$ python3 harness/lanes/proto/prelude_wj.py <e1capir>
+exit 0

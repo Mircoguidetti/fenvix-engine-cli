@@ -1,0 +1,40 @@
+$ SERIAL2=1 python3 assign_m.py <lanes: 1/order = 2/order = a b c> /nonexistent 2
+orders equal across lanes: True (3 files)
+lane 1: the full serial order, F0..F2 (3 files) (SERIAL2=1)
+lane 2: the full serial order, F0..F2 (3 files) (SERIAL2=1)
+$ cat <lanes>/1/assign
+/w/a.test.ts
+/w/b.test.ts
+/w/c.test.ts
+$ cat <lanes>/2/assign
+/w/a.test.ts
+/w/b.test.ts
+/w/c.test.ts
+$ cat <lanes>/plan.json
+{"order": "F0 F1 F2", "lanes": {"1": "F0 F1 F2", "2": "F0 F1 F2"}, "serial": null, "serial2": true, "db_ports": [5432], "config": {"custom_reporter": false, "teardown": true}}
+$ cat <lanes>/slices.json
+[
+ {
+  "slice": 1,
+  "keys": [
+   "F0",
+   "F1",
+   "F2"
+  ],
+  "first": "F0",
+  "first_path": "/w/a.test.ts",
+  "overlap": null,
+  "prev_last": null
+ }
+]
+$ (SERIAL2 unset) python3 assign_m.py <same> /nonexistent 2
+orders equal across lanes: True (3 files)
+assignment: contiguous slices, linear partition on equal weights (no results cache at job start)
+lane 1: slice 1, files F0..F0 (1 files, 1.0 s by the cache)
+lane 2: slice 2, files F1..F2 (2 files, 2.0 s by the cache), overlap OF0 first
+$ cat <lanes>/1/assign
+/w/a.test.ts
+$ cat <lanes>/2/assign
+/w/a.test.ts
+/w/b.test.ts
+/w/c.test.ts

@@ -8,6 +8,7 @@
 # overlap file, then the slice, in serial order), LANES_DIR/plan.json (the analysis input: overlap keys sit in serial
 # order just before the slice they open) and LANES_DIR/slices.json (per slice: keys, first file, overlap key).
 # OVERLAP=0 (P5's "without the overlap" arm) gives no overlap runs.
+# SERIAL2=1 (the determinism probe, cap probe harness): every lane gets the full serial order (see below).
 import json, os, sys
 D, api, L = sys.argv[1], sys.argv[2], int(sys.argv[3])
 OVERLAP = os.environ.get('OVERLAP', '1') != '0'
@@ -21,6 +22,18 @@ if not ok:
     open(D + '/orders-differ', 'w').write('1'); sys.exit(1)
 keys = {f: 'F%d' % i for i, f in enumerate(order)}
 json.dump(keys, open(D + '/keys.json', 'w'))
+if os.environ.get('SERIAL2') == '1':   # the determinism probe (cap probe harness, patch P1): every lane runs the full serial
+    # order from the same C1 copy, under the job's keys, with no overlap; one slice, so no verification lane
+    for n_ in orders:
+        json.dump(keys, open('%s/%d/keys.json' % (D, n_), 'w'))
+        open('%s/%d/assign' % (D, n_), 'w').write(''.join(f + '\n' for f in order))
+        print('lane %d: the full serial order, %s..%s (%d files) (SERIAL2=1)' % (n_, keys[order[0]], keys[order[-1]], len(order)))
+    allk = ' '.join(keys[f] for f in order)
+    json.dump({'order': allk, 'lanes': {str(n_): allk for n_ in orders}, 'serial': None, 'serial2': True,
+               'db_ports': [int(os.environ.get('JOBPGPORT', '5432'))], 'config': {'custom_reporter': False, 'teardown': True}}, open(D + '/plan.json', 'w'))
+    json.dump([{'slice': 1, 'keys': allk.split(), 'first': keys[order[0]], 'first_path': order[0], 'overlap': None, 'prev_last': None}],
+              open(D + '/slices.json', 'w'), indent=1)
+    sys.exit(0)
 dur = {}
 try:
     for k, v in json.load(open(api + '/node_modules/.vite/vitest/results.json'))['results']:

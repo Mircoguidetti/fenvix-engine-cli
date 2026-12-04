@@ -51,6 +51,15 @@ copyfp(){ # KEY : the lane's fingerprint at a reset hold, from a copy of its dat
   chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/lib/postgresql/$(cat $PG/major 2>/dev/null)/bin $SUEX postgres postgres -D $c -c listen_addresses=127.0.0.1 -p 15433 -c unix_socket_directories=/tmp >> $S/rsnap-$1.log 2>&1 & local cp=$!
   for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15433 && break; sleep 0.05; done
   FP_ITEMS=$S/rfp-$1.items python3 $H/svcfp.py 15433 $S/jobstart-fn.txt > $S/rfp-$1.txt 2>&1
+  # CAPDUMP (cap probe harness, patch P3): "KEY[:rel,rel...] ..." names holds; at a named hold the copy's relations
+  # (the listed ones, else every user relation of the job's databases) are dumped, one sorted text row per line, to
+  # rdump-KEY/<db>.<relation>.txt, before the copy goes. Unset: nothing is dumped.
+  local spec; for spec in ${CAPDUMP:-}; do [ "${spec%%:*}" = "$1" ] || continue
+    local want="" rels db r; [ "$spec" != "${spec#*:}" ] && want=$(echo "${spec#*:}" | tr ',' ' '); mkdir -p $S/rdump-$1
+    for db in $(echo $DBNAME | tr ',' ' '); do
+      rels=$want; [ -n "$rels" ] || rels=$(PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15433 -U $DBUSER -d $db -qAtX -c "select c.oid::regclass::text from pg_class c join pg_namespace n on n.oid=c.relnamespace where c.relkind in ('r','m','p') and n.nspname not in ('pg_catalog','information_schema','pg_toast') order by 1")
+      for r in $rels; do PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15433 -U $DBUSER -d $db -qAtX -c "select t::text from $r t order by 1" > $S/rdump-$1/$db.$r.txt 2>&1; done
+    done; done
   kill -INT $cp; wait $cp 2>/dev/null; rm -rf $D/img$c
   echo "reset fingerprint from a copy: $(( ($(date +%s%N)-t)/1000000 )) ms" >> $S/rsnap-$1.log; }
 mark(){ { [ "$MODE" = wj ] || [ -n "${NODB:-}" ]; } && return 0; python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX);s.connect(sys.argv[1]);s.sendall(b'mark\n');print(s.recv(1<<20).decode().strip())" $S/proxy.sock > $1 2>&1; }
@@ -80,7 +89,11 @@ if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project w
   for i in $(seq 1 1200); do [ -S $S/proxy.sock ] && break; sleep 0.05; done
   echo "$PGPID $PXPID" > $S/hookpids
   # relfilenodes at job start: from this lane's own copy of the job-start data; a verification lane uses lane 1's
-  if [ "$MODE" = verify ] || [ "$MODE" = fresh ]; then cp /lanes/1/jobstart-fn.txt $S/jobstart-fn.txt; else python3 $H/svcfp.py 15432 $S/jobstart-fn.txt --jobstart; fi
+  # SERIAL2=1 (the determinism probe): lane 2 takes lane 1's file, so both lanes judge with the same jobstart-fn.txt
+  if [ "$MODE" = verify ] || [ "$MODE" = fresh ]; then cp /lanes/1/jobstart-fn.txt $S/jobstart-fn.txt
+  elif [ "$MODE" = lane ] && [ "${SERIAL2:-}" = 1 ] && [ "$n" != 1 ]; then
+    for i in $(seq 1 6000); do [ -e /lanes/1/jobstart-fn.done ] && break; sleep 0.05; done; cp /lanes/1/jobstart-fn.txt $S/jobstart-fn.txt
+  else python3 $H/svcfp.py 15432 $S/jobstart-fn.txt --jobstart; [ "${SERIAL2:-}" = 1 ] && touch $S/jobstart-fn.done; fi
 fi
 ( chroot $R setpriv --reuid=1001 --regid=1001 --init-groups env -i $TESTENV sh -c "cd $APIDIR && exec $(testcmd /run/fenvix/out/results.json)" > $S/console.txt 2>&1
   echo $? > $S/main-exit; echo __exit > $C/hold ) &

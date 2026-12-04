@@ -36,6 +36,7 @@ SENSOR_RB=4096   # the sensor's perf buffer, pages per CPU: the largest of 4096,
 echo $SENSOR_RB > /lanes/rbpages.txt
 SENSOR_BUF=${SENSOR_BUF:-line}   # engine findings E2: bpftrace -B line|full|none (the probe picks the one with the fewest Lost lines)
 echo $SENSOR_BUF > /lanes/buffer.txt
+[ -n "${SERIAL2:-}" ] && echo $SERIAL2 > /lanes/serial2.txt   # (only when set) cap probe harness: SERIAL2=1, every lane the full serial order (assign_m.py, run_lane_m.sh)
 SENSOR_PIECES=6   # engine findings E1: a string field in up to 6 pieces of 199 bytes; whole up to 1193 bytes (the order says 5; 5 x 199 = 995 leaves a 995- or 1000-byte path cut, against its fixtures). The sensor is built with it (gen_sensor2.py 6)
 echo $SENSOR_PIECES > /lanes/pieces.txt
 ulimit -l unlimited 2>/dev/null || true; ulimit -l > /lanes/ulimit-l.txt   # the locked-memory limit the sensor runs with
@@ -73,7 +74,11 @@ if [ -n "${C1:-}" ]; then
   export LFROM=/lanes/p/pg/iu/var/lib/postgresql/snap
   [ -s $LFROM/PG_VERSION ] || { echo "C1: the prelude's database copy is missing" > $O/c1.txt; }
   phase prelude
+  # A1a (cap work list, Amendment A1): a job-level WJ cause known at the prelude sends the job to WJ before the lanes
+  # start (prelude_wj.py); the scan (SCAN) has no WJ and goes on
+  if [ -z "${SCAN:-}" ] && ! python3 $H/prelude_wj.py /lanes > $O/early-wj.txt 2>&1; then EARLYWJ=1; fi
 fi
+if [ -z "${EARLYWJ:-}" ]; then   # A1a: the lanes, the verification and the analysis only when no early WJ
 # --- lanes
 LANESET=$(seq 1 $L | tr '\n' ' ')
 declare -A LP; for n in $LANESET; do unshare -m -p -f -n --propagation private bash $H/run_lane_m.sh $n lane > /lanes/l$n.log 2>&1 & LP[$n]=$!; done
@@ -114,12 +119,19 @@ if [ -n "${SCAN:-}" ]; then
   phase fresh
 fi
 # --- analysis and decision
-mkdir -p $O/rec; cp -a /lanes/buffer.txt /lanes/sensor-stop.txt /lanes/strlen.txt /lanes/pieces.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/plan.json /lanes/slices.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
+mkdir -p $O/rec; cp -a /lanes/serial2.txt /lanes/buffer.txt /lanes/sensor-stop.txt /lanes/strlen.txt /lanes/pieces.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/plan.json /lanes/slices.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
 for n in $LANESET $(cd /lanes && ls -d v[0-9]* p f[0-9]* 2>/dev/null); do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/; done
 python3 $H/analyze_m.py /lanes > $O/analyze_m.txt 2>&1
 rm -f $O/next.txt $O/decision.json   # no stale decision from an earlier run in this OUT (triangle review, Amendment 3)
 python3 $H/decide_m.py /lanes $O > $O/decision.txt 2>&1
 phase analysis
+else   # A1a: the decision is WJ, from the prelude; no lanes, verify or analysis phase
+  mkdir -p $O/rec; cp -a /lanes/serial2.txt /lanes/buffer.txt /lanes/sensor-stop.txt /lanes/strlen.txt /lanes/pieces.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/jobstart-ports.txt /lanes/trace-p.err $O/rec/ 2>/dev/null
+  mkdir -p $O/rec/p; (cd /lanes/p && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/p/)
+  rm -f $O/next.txt $O/decision.json
+  { echo "JOB -> WJ (A1a, decided at the prelude): $(head -1 $O/early-wj.txt)"; cat $O/early-wj.txt; } > $O/decision.txt
+  echo wj > $O/next.txt
+fi
 NEXT=$(head -1 $O/next.txt 2>/dev/null || echo wj)
 [ -n "${SCAN:-}" ] && NEXT=scan
 [ -n "${NOWJ:-}" ] && NEXT=nowj   # a probe run whose services are not the host's (the toy suite): no WJ lane   # the scan has no WJ: the configured serial is timed apart (serial.sh)

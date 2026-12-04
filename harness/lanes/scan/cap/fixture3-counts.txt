@@ -1,0 +1,24 @@
+$ (fixture 3) a fresh postgres:16-alpine on 127.0.0.1:27432: create table t3 (3 rows); create sequence s2; nextval x2
+$ FP_ITEMS=<items> python3 svcfp.py 27432 <jobstart-fn>   (the fingerprint, with the items file)
+plain postgres e66eab7ee7b6
+canon postgres 1669b64f1fec
+plain template1 94ee712307f9
+canon template1 140b075262b3
+$ grep -E "^item postgres (t3|s2|t3_id_seq) " <items>
+item postgres s2 2true lv=2
+item postgres t3 3c5cf9e045dfc578652b0c7c6e34689f n=3
+item postgres t3_id_seq 3true lv=3
+$ grep -E "^item postgres pg_(class|attribute) " <items>   (catalog items carry count too)
+item postgres pg_attribute aab0a7e132e84bb1a95a38e69005dc2c n=3146
+item postgres pg_class 3249977536e3e434b390962d8f8369ac n=419
+$ python3 svcfp.py 27432 <jobstart-fn>   (no items file: FP_COUNTS unset)
+plain postgres e66eab7ee7b6
+canon postgres 1669b64f1fec
+plain template1 94ee712307f9
+canon template1 140b075262b3
+$ cmp <fingerprint with items file> <fingerprint without>
+identical: the hashes do not take the count fields
+$ fp2.sh (FP_DETAIL=1, FP_COUNTS unset) against the pin fp2.sh, seqio access counters left out (each read moves them)
+cmp-identical to b5130012f's fp2.sh
+$ fp2.sh with FP_COUNTS=1: the lines other than item and seqio against the pin
+per-database and server hash lines identical with FP_COUNTS=1

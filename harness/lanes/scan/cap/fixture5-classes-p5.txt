@@ -1,0 +1,21 @@
+$ python3 -I harness/lanes/proto/classes.py runs <new-brain>/fixtures/cap-work-list-probe/p5
+rekey pg_database noise SS LS:-
+rekey_test _prisma_migrations needs-count SS LS:r1,r2,r3,r-noov
+rekey_test pg_attrdef noise SS LS:-
+rekey_test pg_attribute needs-count SS LS:r1,r2,r3,r-noov
+rekey_test pg_class needs-count SS LS:r1,r2,r3,r-noov
+rekey_test pg_constraint noise SS LS:-
+rekey_test pg_depend noise SS LS:-
+rekey_test pg_enum noise SS LS:-
+rekey_test pg_index noise SS LS:-
+rekey_test pg_proc noise SS LS:-
+rekey_test pg_sequence noise SS LS:-
+rekey_test pg_trigger noise SS LS:-
+rekey_test pg_type noise SS LS:-
+rekey_test security_events mixed SS LS:r1,r2,r3,r-noov
+rekey_test signing_keys mixed SS LS:r1,r2,r3,r-noov
+rekey_test tenant_mcp_refresh_tokens mixed SS LS:r1,r2,r3,r-noov
+rekey_test tenant_oauth_auth_codes mixed SS LS:r1,r2,r3,r-noov
+rekey_test tenant_oauth_clients mixed SS LS:r1,r2,r3,r-noov
+$ diff <new-brain>/fixtures/cap-work-list-probe/classify3.out (output above)
+byte-identical to classify3.out

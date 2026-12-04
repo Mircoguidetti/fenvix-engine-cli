@@ -7,7 +7,7 @@
 # FP_HOST, FP_USER, FP_PASSWORD, FP_DB (defaults: rekey's lane server) name the server for other jobs and the tests.
 # --jobstart writes JOBSTART_FILE (oid relfilenode per database) instead: taken once per lane before the runner starts.
 # The engine's own connection goes to the server's port directly, never through the proxy, so it adds no hashed bytes.
-import hashlib, os, subprocess, sys
+import hashlib, os, re, subprocess, sys
 PORT, JS = sys.argv[1], sys.argv[2]
 H = os.path.dirname(os.path.abspath(__file__))
 USER = os.environ.get('FP_USER', 'rekey'); HOST = os.environ.get('FP_HOST', '127.0.0.1')
@@ -29,10 +29,13 @@ if '--jobstart' in sys.argv:
 js = {}
 for line in open(JS):
     db, o, fn = line.split(); js[(db, o)] = fn
-fp2 = subprocess.run(['sh', os.path.join(H, 'fp2.sh'), HOST, PORT, USER, USER0], capture_output=True, text=True,
-                     env=dict(ENV, FP_DETAIL='1'), check=True).stdout.splitlines()
 DETAIL = os.environ.get('FP_ITEMS')   # a file: every hashed item, to name what differs (diagnostic)
+# cap probe harness (patch P2): with an items file, fp2.sh also writes " n=<count(*)>" / " lv=<last_value>" on the item
+# lines (FP_COUNTS); the items file keeps them, the hashes below are taken without them (the same as at the pin)
+fp2 = subprocess.run(['sh', os.path.join(H, 'fp2.sh'), HOST, PORT, USER, USER0], capture_output=True, text=True,
+                     env=dict(ENV, FP_DETAIL='1', **({'FP_COUNTS': '1'} if DETAIL else {})), check=True).stdout.splitlines()
 if DETAIL: open(DETAIL, 'w').write('\n'.join(fp2) + '\n')
+fp2 = [re.sub(r' (n|lv)=\S*$', '', x) if x.startswith('item ') else x for x in fp2]
 for db in dbs:
     items = sorted(x for x in fp2 if x.startswith('item %s ' % db))
     md5 = lambda ls: hashlib.md5(('\n'.join(ls) + '\n').encode()).hexdigest()[:12]
