@@ -161,14 +161,18 @@ function virtualNowNs(op, monotonic = false) {
   return monotonic ? BigInt(Math.round(MONO_BASE_NS + e)) : BigInt(CLOCK.epochMs) * 1000000n + BigInt(Math.round(e - CLOCK.testStart));
 }
 
-// H1 (work order 20261204-backenly-reds): while the test talks to a real service (src/sched.js serviceOpen: an open
-// TCP connection to a peer outside this process, or an open native client such as Prisma's engine), the wall clock is
-// the real one. The service stamps and checks times with its own real clock (Postgres now(), a JWT's exp, a TTL);
-// the virtual day the clock restarts at would disagree with it by hours. The read is recorded as an input of the test
-// and the test's result is not reusable (it depends on when the run happens). Monotonic clocks and timers stay virtual.
+// H1 (work order 20261204-backenly-reds, as the order writes it): while an exchange is pending on a connection that
+// existed when the test file started (src/sched.js exchangePending: bytes written and no answer yet, or a request in
+// flight on a native service client open at the file start), the wall clock is the real one: the service stamps and
+// checks times with its own real clock. The read is recorded as an input of the test and the test's result is not
+// reusable (it depends on when the run happens). Monotonic clocks and timers stay virtual.
+// --det-service-clock=open (DETJS_SERVICE_CLOCK=open) turns on a broader CANDIDATE rule instead, for the clock
+// /plan-eng-review only: real time whenever a service connection is open (src/sched.js serviceOpen).
 const SERVICE_WHY = 'the test read the wall clock while it talked to a real service (real time)';
+let SERVICE_CLOCK = null;
 function realWallMs(op) {
-  if (!sched.serviceOpen()) return null;
+  if (SERVICE_CLOCK === null) SERVICE_CLOCK = process.env.DETJS_SERVICE_CLOCK === 'open' ? 'open' : 'pending';
+  if (!(SERVICE_CLOCK === 'open' ? sched.serviceOpen() : sched.exchangePending())) return null;
   const ms = REAL.dateNow();
   STATE.record('time', op, `real:${ms}`);
   if (STATE.onRealClock && REAL_WHY_TEST !== STATE.testId) { REAL_WHY_TEST = STATE.testId; STATE.onRealClock(SERVICE_WHY); }

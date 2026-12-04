@@ -104,6 +104,8 @@ function recreateFakeTimers(env, config, c) {
   if (c.controls.has('timers')) require('../realmx').virtualLegacyTimers(env.fakeTimers, g);
 }
 
+const MARK_SETUP = Symbol('detjs.envOuter');
+
 function wrapClass(Env) {
   if (!looksLikeEnv(Env) || Env.__detjsEnv) return Env;
   if (WRAPPED.has(Env)) return WRAPPED.get(Env);
@@ -119,6 +121,21 @@ function wrapClass(Env) {
         depth--;
       }
       if (outer) after(this, config, f);
+      if (outer) Object.defineProperty(this, MARK_SETUP, { value: true, configurable: true });
+    }
+
+    // The environment's own connections (opened in its setup, before any code of the test file runs) are not the
+    // file's: they join what existed when the file started (src/sched.js, H1/H3 of work order 20261204-backenly-reds).
+    // Jest asks for the context once the environment is set up, before the file's first module runs (a subclass of
+    // this one, as a docblock environment extending jest-environment-node, sets up its connections inside setup).
+    getVmContext(...a) {
+      const r = super.getVmContext(...a);
+      if (this[MARK_SETUP] === true) {
+        Object.defineProperty(this, MARK_SETUP, { value: false, configurable: true });
+        const c = require('../controls').cfg();
+        if (c.active && c.controls.has('time')) require('../sched').addToBaseline();
+      }
+      return r;
     }
   };
   Object.defineProperty(Wrapped, '__detjsEnv', { value: true });

@@ -42,6 +42,9 @@ const HELP = `detjs options (all others are passed to the test runner):
   --det-timers=real        timers wait for real (default: virtual, fast while no I/O is pending)
   --det-timer-budget=N     fast timer firings per test before falling back to real waits (default 100000)
   --det-disable=LIST       controls to turn off: ${config.CONTROLS.join(',')}
+  --det-service-clock=pending|open  wall clock while a test talks to a service: real only while an exchange is pending on a
+                           connection open when the test file started (pending, default); open = real whenever a
+                           service connection is open (a CANDIDATE rule for review, not the default)
   --det-urandom[=on|off]   on (default): crypto.randomBytes/randomFillSync/randomInt return a per-test deterministic
                            stream, recorded as entropy events; NOT for tests of cryptography: an IV, a key or a token
                            the test draws this way is the same in every run. off: real OS entropy, observed only,
@@ -87,7 +90,7 @@ function parseArgs(argv, env = process.env) {
   if (env.DETJS_SEED !== undefined && env.DETJS_SEED !== '') opts.seed = config.int(env.DETJS_SEED, 0);
   const rest = [];
   const takes = new Set(['--det-cassette-max-age', '--det-cache-max-age', '--det-tz', '--det-locale', '--det-seed', '--det-order-seed', '--det-trace', '--det-compare', '--det-cassette', '--det-allow-host', '--det-epoch', '--det-net',
-    '--det-tick', '--det-tick-adapt', '--det-timers', '--det-timer-budget', '--det-disable', '--det-max-events', '--det-sites',
+    '--det-tick', '--det-tick-adapt', '--det-timers', '--det-timer-budget', '--det-disable', '--det-service-clock', '--det-max-events', '--det-sites',
     '--det-cache', '--det-cache-receipts', '--det-cache-summary', '--det-workers', '--det-plan', '--det-order', '--det-outcomes']);
   for (let i = 0; i < argv.length; i++) {
     let a = argv[i];
@@ -114,6 +117,10 @@ function parseArgs(argv, env = process.env) {
       case '--det-timers': opts.timers = value === 'real' ? 'real' : 'virtual'; break;
       case '--det-timer-budget': opts.timerBudget = config.int(value, 100000); break;
       case '--det-disable': config.controls(value); opts.disable = value; break;
+      case '--det-service-clock':
+        if (value !== 'pending' && value !== 'open') throw new Error(`detjs: --det-service-clock: pending or open, got ${value}`);
+        opts.serviceClock = value;
+        break;
       case '--det-urandom':
         if (value === undefined || ['on', '1', 'true', 'yes'].includes(value)) opts.urandom = true;
         else if (['off', '0', 'false', 'no'].includes(value)) opts.urandom = false;
@@ -232,6 +239,7 @@ function prepare(opts, root, runner) {
     DETJS_TIMERS: opts.timers,
     DETJS_TIMER_BUDGET: String(opts.timerBudget),
     DETJS_DISABLE: opts.disable,
+    DETJS_SERVICE_CLOCK: opts.serviceClock || 'pending',
     DETJS_NET_MODE: netMode,
     DETJS_CASSETTE: cassette,
     DETJS_ALLOW_HOSTS: opts.allowHosts.join(','),
