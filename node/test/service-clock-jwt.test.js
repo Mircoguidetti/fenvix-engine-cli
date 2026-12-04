@@ -1,12 +1,9 @@
 'use strict';
-// Work order 20261204-backenly-reds, step 2: a cause neither the order's H1 nor the candidate rule covers, kept as a
-// fixture for the clock /plan-eng-review (no fix is invented). Found on backenly's pgrst-host.spec.ts (6 tests, 401):
-// the test signs a JWT with `exp` from the wall clock while no connection to a service is open, then a real PostgREST
-// checks `exp` against its own real clock. Under the engine the wall clock is the virtual day (UTC midnight), so the
-// token has expired hours before it is sent.
-//
-// This test pins today's behaviour: green serially, red under the engine with either rule. When the review decides a
-// rule that covers it, the engine expectation changes here.
+// Work order 20261204-backenly-reds, Amendment 1: found on backenly's pgrst-host.spec.ts (6 tests, 401). The test signs
+// a JWT with `exp` from the wall clock while no connection to a service is open, and a real PostgREST checks `exp`
+// against its own real clock. A job that declares its services (FENVIX_JOB_SERVICES=1) runs on the real clock: the
+// token is accepted, as serially. Without the declaration the run is "not proven: undeclared service" (the fetch to
+// PostgREST is a stream to a peer that is not a server of this process): never a pass on the virtual clock.
 //
 // Needs Docker (postgres:16-alpine and the postgrest image); skipped otherwise.
 // Run: cd node && node --test test/service-clock-jwt.test.js
@@ -81,7 +78,12 @@ function outcomes(dir) {
 const JSON_ARGS = ['--json', '--outputFile=report.json'];
 const NAME = 'a token signed now, valid for a minute, is accepted by PostgREST';
 
-test('left for the clock review: a JWT signed on the virtual clock, checked by a real PostgREST', { timeout: 900000 }, (t) => {
+function status(r) {
+  const m = /detjs: status: failed=(\d+) not_proven=(\d+) passed=(\d+) skipped=(\d+)/.exec(`${r.stdout}\n${r.stderr}`);
+  return m ? { failed: +m[1], not_proven: +m[2], passed: +m[3], skipped: +m[4] } : null;
+}
+
+test('a JWT signed on the job clock, checked by a real PostgREST: accepted in a service job; undeclared: not proven', { timeout: 900000 }, (t) => {
   const svc = startPostgrest();
   if (!svc) { t.skip('no Docker or no postgrest image'); return; }
   try {
@@ -89,10 +91,12 @@ test('left for the clock review: a JWT signed on the virtual clock, checked by a
     const env = { PGRST_URL: svc.url, JWT_SECRET: SECRET };
     spawnSync(path.join(BIN_DIR, 'jest'), JSON_ARGS, { cwd: dir, encoding: 'utf8', env: { ...process.env, ...env, CI: 'true' } });
     assert.deepEqual(outcomes(dir), { [NAME]: 'passed' }, 'serially the token is accepted');
-    const r1 = crun('jest', dir, JSON_ARGS, { env });
-    assert.deepEqual(outcomes(dir), { [NAME]: 'failed' }, `under the engine (order's rule) the token has expired\n${show(r1)}`);
-    const r2 = crun('jest', dir, JSON_ARGS, { env, det: ['--det', '--det-service-clock=open'] });
-    assert.deepEqual(outcomes(dir), { [NAME]: 'failed' }, `under the engine (candidate rule) the token has expired\n${show(r2)}`);
+    const r1 = crun('jest', dir, JSON_ARGS, { env: { ...env, FENVIX_JOB_SERVICES: '1' } });
+    assert.deepEqual(outcomes(dir), { [NAME]: 'passed' }, `a service job: the token is accepted\n${show(r1)}`);
+    assert.deepEqual(status(r1), { failed: 0, not_proven: 0, passed: 1, skipped: 0 }, show(r1));
+    const r2 = crun('jest', dir, JSON_ARGS, { env });
+    assert.equal(status(r2) && status(r2).passed, 0, `undeclared: never passed\n${show(r2)}`);
+    assert.match(r2.stdout + r2.stderr, /not proven: undeclared service/, show(r2));
   } finally {
     svc.stop();
   }

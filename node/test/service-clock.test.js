@@ -1,17 +1,12 @@
 'use strict';
-// Work order 20261204-backenly-reds, step 2 (H1 clock, H3 timers): a Jest project against a real Postgres, through
-// `pg` and Prisma's library engine (a connection native code keeps: no socket of it is an active handle, and the engine
-// is loaded with the Jest realm's own process.dlopen).
+// Work order 20261204-backenly-reds, Amendment 1 (the clock rule for jobs with outside services): a Jest project
+// against a real Postgres, through `pg` (a connection the file opens, one a Jest environment opens before the file)
+// and Prisma's library engine.
 //
-//   H1 (the order's rule, the default)  a test that reads the wall clock while an exchange is pending on a connection
-//       that existed when its file started (here: opened by the test environment, before the file) reads the real
-//       one; the read is recorded and the test is not reusable. A file with no service keeps the virtual day and is
-//       reused with proof.
-//   H3  a Prisma query in flight counts as pending I/O: a longer virtual timer does not fire before it.
-//   left red by the order's H1 (input of the clock /plan-eng-review): a Date read before or after the query, on a
-//       connection the file opened. The CANDIDATE rule (--det-service-clock=open: real time whenever a service
-//       connection is open) turns them green; it is not the default.
-//   A test that is red serially stays red under the engine, with either rule.
+//   A job that declares its services (FENVIX_JOB_SERVICES=1) runs on the real clock and real timers, with no cache:
+//   every test has its serial outcome, the tests red serially stay red.
+//   Without the declaration the run is "not proven: undeclared service" (src/svcguard.js): no test is reported
+//   passed, the red ones stay failed. (test/service-guard.test.js covers the guard's other triggers.)
 //
 // Needs Docker (a postgres:16-alpine container) or DETJS_TEST_PG=<postgres url>; skipped otherwise.
 // Run: cd node && node --test test/service-clock.test.js
@@ -97,7 +92,7 @@ test('pg stays red (pending): the test clock is an hour ahead of the database', 
 const pool = new Pool({ connectionString: process.env.H1_PG });
 beforeAll(() => pool.query('select 1'));
 afterAll(() => pool.end());
-test('candidate pg: a row stamped by the database is recent by the test clock read after the query', async () => {
+test('pg: a row stamped by the database is recent by the test clock read after the query', async () => {
   const { rows } = await pool.query('select now() as t');
   expect(Math.abs(rows[0].t.getTime() - Date.now())).toBeLessThan(5000);
 });
@@ -111,7 +106,7 @@ test('pg stays red: the test clock is an hour ahead of the database', async () =
 const prisma = new PrismaClient();
 beforeAll(() => prisma.$connect());
 afterAll(() => prisma.$disconnect());
-test('candidate prisma: a row stamped by the database is recent by the test clock', async () => {
+test('prisma: a row stamped by the database is recent by the test clock', async () => {
   const before = Date.now();
   const [{ t }] = await prisma.$queryRaw\`select now() as t\`;
   const after = Date.now();
@@ -140,7 +135,12 @@ test('no service: the clock stays virtual', () => {
 };
 
 const RED = ['pg stays red', 'prisma stays red'];
-const CANDIDATE = 'candidate ';
+
+/** The engine's status line: {failed, not_proven, passed, skipped}. */
+function status(r) {
+  const m = /detjs: status: failed=(\d+) not_proven=(\d+) passed=(\d+) skipped=(\d+)/.exec(`${r.stdout}\n${r.stderr}`);
+  return m ? { failed: +m[1], not_proven: +m[2], passed: +m[3], skipped: +m[4] } : null;
+}
 
 /** name -> passed | failed, from the Jest JSON report of the run (report.json in the project). */
 function outcomes(dir) {
@@ -151,7 +151,7 @@ function outcomes(dir) {
 }
 const JSON_ARGS = ['--json', '--outputFile=report.json'];
 
-test('H1/H3: the rules of the order, and the candidate rule only on request', { timeout: 900000 }, (t) => {
+test('a service job runs on the real clock: serial outcomes; undeclared: not proven', { timeout: 900000 }, (t) => {
   const pg = startPostgres();
   if (!pg) { t.skip('no Docker and no DETJS_TEST_PG'); return; }
   try {
@@ -160,36 +160,36 @@ test('H1/H3: the rules of the order, and the candidate rule only on request', { 
     const gen = spawnSync(path.join(BIN_DIR, 'prisma'), ['generate', '--schema', 'prisma/schema.prisma'], { cwd: dir, encoding: 'utf8', env: { ...process.env, ...env } });
     assert.equal(gen.status, 0, gen.stderr);
     const jest = path.join(BIN_DIR, 'jest');
+    const svc = ['t/early.test.js', 't/pg.test.js', 't/prisma.test.js'];
 
     // serially: everything passes but the tests that are red by construction
-    spawnSync(jest, JSON_ARGS, { cwd: dir, encoding: 'utf8', env: { ...process.env, ...env, CI: 'true' } });
+    spawnSync(jest, [...JSON_ARGS, ...svc], { cwd: dir, encoding: 'utf8', env: { ...process.env, ...env, CI: 'true' } });
     const so = outcomes(dir);
-    assert.equal(Object.keys(so).length, 8, 'serial: 8 tests');
+    assert.equal(Object.keys(so).length, 7, 'serial: 7 tests');
     for (const [n, o] of Object.entries(so)) assert.equal(o, RED.some((x) => n.startsWith(x)) ? 'failed' : 'passed', `serial: ${n}`);
 
-    // under the engine, the order's rules (the default; with the cache: the clock restarts at the virtual day): the
-    // serial outcomes, but the two cases left to the clock review
-    const r1 = crun('jest', dir, JSON_ARGS, { env });
-    const want = Object.fromEntries(Object.entries(so).map(([n, o]) => [n, n.startsWith(CANDIDATE) ? 'failed' : o]));
-    assert.deepEqual(outcomes(dir), want, show(r1));
-    // the file with no service read the virtual day (UTC midnight)
+    // the job declares its services: the serial outcomes (real clock, real timers), nothing cached
+    const r1 = crun('jest', dir, [...JSON_ARGS, ...svc], { env: { ...env, FENVIX_JOB_SERVICES: '1' } });
+    assert.deepEqual(outcomes(dir), so, show(r1));
+    assert.deepEqual(status(r1), { failed: 3, not_proven: 0, passed: 4, skipped: 0 }, show(r1));
+    assert.match(r1.stdout + r1.stderr, /controls=fs,isolation,net,order,seeds;/, 'time and timers off, and the header says so');
+
+    // the same job without the declaration: not proven (no test reported passed), the red ones stay failed
+    const r2 = crun('jest', dir, [...JSON_ARGS, ...svc], { env });
+    // (on the virtual clock the tests comparing it with the database fail too: they stay failed, never rerun to green)
+    const st2 = status(r2);
+    assert.ok(st2 && st2.passed === 0 && st2.failed >= 3 && st2.failed + st2.not_proven === 7, show(r2));
+    assert.match(r2.stdout + r2.stderr, /not proven: undeclared service/, show(r2));
+
+    // a file with no service, in a job without the declaration: the virtual day, reused with proof on the next run
+    fs.rmSync(path.join(dir, '.cache'), { recursive: true, force: true });
+    const a1 = crun('jest', dir, [...JSON_ARGS, 't/alone.test.js'], { env });
+    assert.deepEqual(status(a1), { failed: 0, not_proven: 0, passed: 1, skipped: 0 }, show(a1));
     const alone = Number(fs.readFileSync(path.join(dir, 'alone-now.txt'), 'utf8'));
     assert.equal(alone % 86400000, 0, `the test with no service read ${new Date(alone).toISOString()}, not the virtual day`);
-    // the pending read is recorded: the test is not reusable for the real clock
-    const nc = (r1.summary && r1.summary.not_cached_detail) || {};
-    assert.match(String(nc['t/early.test.js::pg H1: a clock read while the query is pending agrees with the database']), /talked to a real service|network connection/, JSON.stringify(nc));
-
-    // a second run reuses the file with no service, and only it (a reused file does not run: not in Jest's report)
-    const r2 = crun('jest', dir, JSON_ARGS, { env });
-    const reused = ((r2.summary && r2.summary.reused_files_list) || []).map((f) => f.split('@@')[0]);
-    assert.deepEqual(reused, ['t/alone.test.js'], show(r2));
-    assert.deepEqual(outcomes(dir), Object.fromEntries(Object.entries(want).filter(([n]) => !n.startsWith('no service'))), show(r2));
-
-    // the CANDIDATE rule, on request: the serial outcomes, red tests still red
-    // (a fresh cache: the clock restarts at the virtual day, as fenvix-run runs it, and nothing is reused)
-    fs.rmSync(path.join(dir, '.cache'), { recursive: true, force: true });
-    const r3 = crun('jest', dir, JSON_ARGS, { env, det: ['--det', '--det-service-clock=open'] });
-    assert.deepEqual(outcomes(dir), so, show(r3));
+    const a2 = crun('jest', dir, [...JSON_ARGS, 't/alone.test.js'], { env });
+    const reused = ((a2.summary && a2.summary.reused_files_list) || []).map((f) => f.split('@@')[0]);
+    assert.deepEqual(reused, ['t/alone.test.js'], show(a2));
   } finally {
     pg.stop();
   }

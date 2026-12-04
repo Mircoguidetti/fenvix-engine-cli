@@ -1,4 +1,5 @@
 'use strict';
+const guard = require('./svcguard');
 // Worker threads, child processes and vm contexts started by the code under test (audit G-0124, G-0125, G-0134,
 // G-0152; row JS-09).
 //
@@ -109,7 +110,17 @@ function installChildren(patcher) {
       const at = STATE.testId !== null ? site() : null;
       noteChildStart();
       // a virtual pid in the command, its arguments or environment is the real one for the child (P1 C)
-      const child = real.apply(this, toRealPidArgs(a));
+      // a child test code starts: the undeclared-service guard samples its connections while it lives (src/svcguard.js)
+      if (at !== null) guard.childStarted();
+      let child;
+      try {
+        child = real.apply(this, toRealPidArgs(a));
+      } catch (e) {
+        if (at !== null) guard.childEnded();
+        throw e;
+      }
+      if (at !== null && child && typeof child.once === 'function') child.once('exit', () => guard.childEnded());
+      else if (at !== null) guard.childEnded();
       if (at !== null) {
         mark('child', `${n} ${argvOf(a[0], a[1])}`, at);
         const test = STATE.testId;
@@ -132,11 +143,14 @@ function installChildren(patcher) {
       if (at === null) return real.apply(this, a);
       mark('child', `${n} ${argvOf(a[0], Array.isArray(a[1]) ? a[1] : [])}`, at);
       let r;
+      guard.childStarted();
       try {
         r = real.apply(this, a);
       } catch (e) {
         STATE.recordAt('other', 'child.result', at, `${e && e.status}|${digestOf(e && e.stdout)}|${digestOf(e && e.stderr)}`);
         throw e;
+      } finally {
+        guard.childEnded();
       }
       const obj = r && typeof r === 'object' && !Buffer.isBuffer(r) && 'status' in r;
       STATE.recordAt('other', 'child.result', at, obj ? `${r.status}|${digestOf(r.stdout)}|${digestOf(r.stderr)}` : `0|${digestOf(r)}|-`);

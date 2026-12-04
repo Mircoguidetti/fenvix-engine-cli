@@ -15,6 +15,7 @@ const clock = require('./clock');
 const seeds = require('./seeds');
 const fsorder = require('./fsorder');
 const network = require('./network');
+const svcguard = require('./svcguard'); // before src/children.js wraps worker_threads.Worker
 const { ENV_LOADED } = require('./outside');
 
 const PATCHER = new Patcher();
@@ -39,7 +40,11 @@ function installProcess() {
   require('./provable').markRan(c.dir);
   if (c.controls.has('seeds')) seeds.installProcess(PATCHER, c);
   if (c.controls.has('time')) clock.installProcess(PATCHER, c);
-  if (c.controls.has('net')) STATE.netMode = network.installProcess(PATCHER, c);  // design A (2026-11-20): CI-volatile variables pinned, and the host name (each runner has its own)
+  if (c.controls.has('net')) STATE.netMode = network.installProcess(PATCHER, c);
+  // a run that did not declare its services (FENVIX_JOB_SERVICES) and talks to one anyway: not proven (src/svcguard.js)
+  svcguard.install(c);
+  // with time off, what the clock module also kept virtual is real: marked in every test, never silently
+  if (!c.controls.has('time')) timeOffMarks();  // design A (2026-11-20): CI-volatile variables pinned, and the host name (each runner has its own)
   volatile.pinEnv();
   PATCHER.set(require('node:os'), 'hostname', () => volatile.PINNED_HOSTNAME);
   volatile.pinCpus(PATCHER); // and the CPU count (each runner has its own)
@@ -308,6 +313,20 @@ function level0Gap(what, vm) {
       if (STATE.onLevel0Gap) for (const w of GAPS) STATE.onLevel0Gap(w);
     });
   }
+}
+
+const TIME_OFF = [
+  'time off: the wall clock and the timers are real',
+  'time off: SQLite and WASI randomness is real (not seeded)',
+  'time off: inode and device numbers are real',
+  'time off: file times (mtime, atime, ctime, birthtime) are real',
+  'time off: performance.timeOrigin is real',
+];
+function timeOffMarks() {
+  if (STATE.__timeOffMarks) return;
+  STATE.__timeOffMarks = true;
+  for (const w of TIME_OFF) STATE.notes.push(w);
+  STATE.onTestStart.push(() => { for (const w of TIME_OFF) STATE.recordAt('other', 'uncontrolled.level0', '<detjs>', w); });
 }
 
 function stableName(s) {

@@ -225,6 +225,13 @@ function releaseOnError(patcher, b, c) {
 // settles; the client counts as an open service from a successful `open` call until its `close` call.
 const NATIVE_SERVICE = [
   {
+    name: 'pg-native (libpq)',
+    match: (b) => typeof b.PQ === 'function' && !!b.PQ.prototype && typeof b.PQ.prototype.$connectSync === 'function',
+    cls: 'PQ',
+    open: '$connect',
+    close: '$finish',
+  },
+  {
     name: 'prisma library engine',
     match: (b) => typeof b.QueryEngine === 'function' && !!b.QueryEngine.prototype
       && typeof b.QueryEngine.prototype.query === 'function' && typeof b.QueryEngine.prototype.connect === 'function',
@@ -234,8 +241,6 @@ const NATIVE_SERVICE = [
   },
 ];
 const SERVICES = new Set(); // WeakRefs of the native service clients open now
-const INFLIGHT = new WeakMap(); // native service client -> its requests in flight
-let BASE_SERVICES = new WeakSet(); // the native service clients open when the test file started
 
 function trackService(patcher, P, n) {
   for (const k of Reflect.ownKeys(P)) {
@@ -245,20 +250,13 @@ function trackService(patcher, P, n) {
     const real = d.value;
     const w = function (...a) {
       const self = this;
+      require('./svcguard').noteNative(n.name);
       if (k === n.close) for (const r of [...SERVICES]) { const o = r.deref(); if (o === undefined || o === self) SERVICES.delete(r); }
       const p = real.apply(this, a);
       if (!p || typeof p.then !== 'function') return p;
       let done = false;
-      const own = self && typeof self === 'object';
-      const release = () => {
-        if (done) return;
-        done = true;
-        work -= 1;
-        IN_FLIGHT.delete(release);
-        if (own) INFLIGHT.set(self, (INFLIGHT.get(self) || 1) - 1);
-      };
+      const release = () => { if (!done) { done = true; work -= 1; IN_FLIGHT.delete(release); } };
       work += 1;
-      if (own) INFLIGHT.set(self, (INFLIGHT.get(self) || 0) + 1);
       IN_FLIGHT.add(release);
       p.then((v) => {
         release();
@@ -282,51 +280,6 @@ function nativeWork(patcher, b) {
   for (const n of NATIVE_SERVICE) if (n.match(b)) trackService(patcher, b[n.cls].prototype, n);
 }
 
-// A connection that existed when the test file started (in the baseline) and the exchange on it: bytes written since
-// the peer last sent any, or still queued. Snapshot per socket: bytes read, and bytes written when it last read.
-const EXCHANGE = new WeakMap();
-function exchangeState(h) {
-  let st = EXCHANGE.get(h);
-  if (!st) { st = { r: h.bytesRead || 0, w: h.bytesWritten || 0 }; EXCHANGE.set(h, st); }
-  const r = h.bytesRead || 0;
-  if (r !== st.r) { st.r = r; st.w = h.bytesWritten || 0; }
-  return st;
-}
-function exchangePendingOn(h) {
-  const st = exchangeState(h);
-  return (h.writableLength || 0) > 0 || (h.bytesWritten || 0) > st.w;
-}
-
-/** The TCP client connections that existed when the test file started, not to a server of this process. */
-function baselineServiceSockets() {
-  if (!HAS_HANDLES) return [];
-  mods();
-  const hs = process._getActiveHandles();
-  const out = [];
-  let own = null;
-  for (const h of hs) {
-    if (!baseline.has(h) || !isServiceSocket(h)) continue;
-    if (own === null) own = ownPorts(hs);
-    if (own.has(h.remotePort) && LOOPBACK.test(String(h.remoteAddress))) continue;
-    out.push(h);
-  }
-  return out;
-}
-
-/**
- * H1 as work order 20261204-backenly-reds writes it: an exchange is pending now on a connection that existed when the
- * test file started (bytes written and no answer yet), or a request is in flight on a native service client that was
- * open when the file started.
- */
-function exchangePending() {
-  for (const r of SERVICES) {
-    const o = r.deref();
-    if (o !== undefined && BASE_SERVICES.has(o) && (INFLIGHT.get(o) || 0) > 0) return true;
-  }
-  for (const h of baselineServiceSockets()) if (exchangePendingOn(h)) return true;
-  return false;
-}
-
 /** Loopback addresses: a connection to a server of this same process is not a service. */
 const LOOPBACK = /^(?:127\.|::1$|::ffff:127\.|localhost$)/;
 
@@ -343,26 +296,6 @@ function ownPorts(hs) {
     try { const a = x.address(); if (a && typeof a === 'object') own.add(a.port); } catch { /* ignore */ }
   }
   return own;
-}
-
-/**
- * CANDIDATE rule, off by default (--det-service-clock=open, for the clock /plan-eng-review; not the order's H1):
- * a service is open now, with nothing pending required: a native service client is open, or a TCP connection that has
- * received bytes is open to a peer other than a listening server of this process.
- */
-function serviceOpen() {
-  for (const r of SERVICES) { if (r.deref() !== undefined) return true; SERVICES.delete(r); }
-  if (!HAS_HANDLES) return false;
-  mods();
-  const hs = process._getActiveHandles();
-  let own = null;
-  for (const h of hs) {
-    if (!isServiceSocket(h) || !(h.bytesRead > 0)) continue;
-    if (own === null) own = ownPorts(hs);
-    if (own.has(h.remotePort) && LOOPBACK.test(String(h.remoteAddress))) continue;
-    return true;
-  }
-  return false;
 }
 
 /** Track the addons loaded through `proc.dlopen` (the process, or a test realm's copy of it: Jest's). */
@@ -441,12 +374,7 @@ function pending() {
     out.push(r && r.constructor ? r.constructor.name : 'request');
   }
   for (const h of process._getActiveHandles()) {
-    if (baseline.has(h)) {
-      // H3 (work order 20261204-backenly-reds): a connection that existed when the file started counts while a
-      // request on it waits for its answer
-      if (net !== null && isServiceSocket(h) && exchangePendingOn(h)) out.push('exchange');
-      continue;
-    }
+    if (baseline.has(h)) continue;
     const k = kindOf(h);
     if (k !== null) out.push(k);
   }
@@ -510,14 +438,9 @@ function trackWork(patcher, m, names) {
  * its first test waits on (releaseFileWork runs only when a file opens, src/controls.js openFile).
  */
 function takeBaseline() {
-  BASE_SERVICES = new WeakSet();
-  for (const r of SERVICES) { const o = r.deref(); if (o !== undefined) BASE_SERVICES.add(o); }
   if (HAS_HANDLES) {
     baseline = new WeakSet();
-    for (const h of process._getActiveHandles()) {
-      if (h && typeof h === 'object') baseline.add(h);
-      if (net !== null && isServiceSocket(h)) exchangeState(h);
-    }
+    for (const h of process._getActiveHandles()) if (h && typeof h === 'object') baseline.add(h);
     for (const r of process._getActiveRequests()) if (r && typeof r === 'object') baseline.add(r);
   }
   baselineNames = new Map();
@@ -525,17 +448,6 @@ function takeBaseline() {
     if (IGNORED_NAMES.has(r)) continue;
     baselineNames.set(r, (baselineNames.get(r) || 0) + 1);
   }
-}
-
-/** Add the handles and native service clients open now to the baseline (a Jest environment's, after its setup). */
-function addToBaseline() {
-  for (const r of SERVICES) { const o = r.deref(); if (o !== undefined) BASE_SERVICES.add(o); }
-  if (!HAS_HANDLES) return;
-  for (const h of process._getActiveHandles()) {
-    if (h && typeof h === 'object') baseline.add(h);
-    if (net !== null && isServiceSocket(h)) exchangeState(h);
-  }
-  for (const r of process._getActiveRequests()) if (r && typeof r === 'object') baseline.add(r);
 }
 
 function graceFor(delayMs) {
@@ -575,5 +487,5 @@ function ioChosen(site, kind, n) {
 
 module.exports = {
   installProcess, takeBaseline, pending, isPending, graceFor, timerChosen, ioChosen, startTest, setHeld,
-  kindOf, HAS_HANDLES, nativeWork, releaseFileWork, serviceOpen, exchangePending, hookDlopen, addToBaseline,
+  kindOf, HAS_HANDLES, nativeWork, releaseFileWork, hookDlopen,
 };

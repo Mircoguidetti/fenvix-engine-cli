@@ -517,6 +517,7 @@ function track(sock, label, site, normPort = null) {
   if (!sock || sock[TRACKED]) return null;
   const st = new Stream(label, site === null || site === undefined ? '' : site, normPort);
   Object.defineProperty(sock, TRACKED, { value: st });
+  require('./svcguard').noteStream(sock, label);
   const h = hooks(sock);
   const main = MAIN;
   h.send.push((b) => { st.add('send', b); if (main) publishStartup(); });

@@ -42,9 +42,6 @@ const HELP = `detjs options (all others are passed to the test runner):
   --det-timers=real        timers wait for real (default: virtual, fast while no I/O is pending)
   --det-timer-budget=N     fast timer firings per test before falling back to real waits (default 100000)
   --det-disable=LIST       controls to turn off: ${config.CONTROLS.join(',')}
-  --det-service-clock=pending|open  wall clock while a test talks to a service: real only while an exchange is pending on a
-                           connection open when the test file started (pending, default); open = real whenever a
-                           service connection is open (a CANDIDATE rule for review, not the default)
   --det-urandom[=on|off]   on (default): crypto.randomBytes/randomFillSync/randomInt return a per-test deterministic
                            stream, recorded as entropy events; NOT for tests of cryptography: an IV, a key or a token
                            the test draws this way is the same in every run. off: real OS entropy, observed only,
@@ -90,7 +87,7 @@ function parseArgs(argv, env = process.env) {
   if (env.DETJS_SEED !== undefined && env.DETJS_SEED !== '') opts.seed = config.int(env.DETJS_SEED, 0);
   const rest = [];
   const takes = new Set(['--det-cassette-max-age', '--det-cache-max-age', '--det-tz', '--det-locale', '--det-seed', '--det-order-seed', '--det-trace', '--det-compare', '--det-cassette', '--det-allow-host', '--det-epoch', '--det-net',
-    '--det-tick', '--det-tick-adapt', '--det-timers', '--det-timer-budget', '--det-disable', '--det-service-clock', '--det-max-events', '--det-sites',
+    '--det-tick', '--det-tick-adapt', '--det-timers', '--det-timer-budget', '--det-disable', '--det-max-events', '--det-sites',
     '--det-cache', '--det-cache-receipts', '--det-cache-summary', '--det-workers', '--det-plan', '--det-order', '--det-outcomes']);
   for (let i = 0; i < argv.length; i++) {
     let a = argv[i];
@@ -117,10 +114,6 @@ function parseArgs(argv, env = process.env) {
       case '--det-timers': opts.timers = value === 'real' ? 'real' : 'virtual'; break;
       case '--det-timer-budget': opts.timerBudget = config.int(value, 100000); break;
       case '--det-disable': config.controls(value); opts.disable = value; break;
-      case '--det-service-clock':
-        if (value !== 'pending' && value !== 'open') throw new Error(`detjs: --det-service-clock: pending or open, got ${value}`);
-        opts.serviceClock = value;
-        break;
       case '--det-urandom':
         if (value === undefined || ['on', '1', 'true', 'yes'].includes(value)) opts.urandom = true;
         else if (['off', '0', 'false', 'no'].includes(value)) opts.urandom = false;
@@ -150,6 +143,17 @@ function parseArgs(argv, env = process.env) {
     }
   }
   resolveEpoch(opts, env);
+  // A job that declared its outside services (FENVIX_JOB_SERVICES=<n>, n >= 1: the runner, or the exam harness from
+  // the app's services.sh) runs on the real clock and real timers: the services keep their own real clocks, and a
+  // virtual clock beside them gives both engine reds and false greens (work order 20261204-backenly-reds, Amendment 1).
+  // With time off the cache neither reuses nor records for the whole job (src/cache/proof.js).
+  const jobServices = Number(env.FENVIX_JOB_SERVICES);
+  if (Number.isFinite(jobServices) && jobServices >= 1) {
+    const off = new Set(String(opts.disable || '').split(',').filter(Boolean));
+    off.add('time');
+    opts.disable = [...off].join(',');
+    opts.serviceJob = jobServices;
+  }
   if (opts.cacheRealClock) {
     if (!opts.cache) throw new Error('detjs: --det-cache-real-clock needs --det-cache=DIR|URL');
     // run on the real clock; the reuse decision is still the one of the virtual day (src/cache/proof.js)
@@ -239,7 +243,6 @@ function prepare(opts, root, runner) {
     DETJS_TIMERS: opts.timers,
     DETJS_TIMER_BUDGET: String(opts.timerBudget),
     DETJS_DISABLE: opts.disable,
-    DETJS_SERVICE_CLOCK: opts.serviceClock || 'pending',
     DETJS_NET_MODE: netMode,
     DETJS_CASSETTE: cassette,
     DETJS_ALLOW_HOSTS: opts.allowHosts.join(','),
@@ -540,6 +543,9 @@ function finish(run, opts, files, meta) {
     // carried from one file to the next): an entry carrying `file` is then compared for that file's tests only
     files_outside_scope: meta && meta.files_outside_scope === 'file' ? 'file' : 'run',
     not_proven_outside_tests: [...runLines(run.dir, 'npout')].sort(),
+    // src/svcguard.js: what showed that a run without FENVIX_JOB_SERVICES talked to an outside service
+    undeclared_service: [...runLines(run.dir, 'undeclared')].sort(),
+    service_job: Number(process.env.FENVIX_JOB_SERVICES) >= 1 ? Number(process.env.FENVIX_JOB_SERVICES) : 0,
     // The general rule (crates/detpy-core/src/provable.rs): what this run watched. The verifier reports a test
     // IDENTICAL only when the run declared a sensor it knows, so leaving this out is not a cosmetic omission --
     // it is the run saying "I cannot show anything identical", which is what a run without a sensor must say.
@@ -570,7 +576,7 @@ function finish(run, opts, files, meta) {
   // GB trace with failed tests ended 0)
   let status = null;
   try {
-    status = phases.span('trace_write', () => stampStatus(run.tracePath), { part: 'stamp' });
+    status = phases.span('trace_write', () => stampStatus(run.tracePath, { undeclared: full.undeclared_service.length > 0 }), { part: 'stamp' });
     if (!status) exitStatus.recordUnknown(`the trace ${run.tracePath} could not be read back`);
   } catch (e) {
     exitStatus.recordUnknown(`the trace ${run.tracePath} could not be read back or stamped: ${e && e.message}`);
@@ -584,6 +590,10 @@ function finish(run, opts, files, meta) {
   try { reproLines = require('./repro').afterMerge(run, opts, files, meta.runner); } catch (e) { reproLines = [`detjs: --det-outcomes not written: ${e && e.message}`]; }
   fs.rmSync(run.dir, { recursive: true, force: true });
   const lines = [`detjs: trace ${path.relative(process.cwd(), run.tracePath) || run.tracePath}: ${res.nTests} tests, order digest ${res.orderDigest}`];
+  if (full.undeclared_service.length) {
+    const u = full.undeclared_service;
+    lines.push(`detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): ${u.slice(0, 3).map((l) => l.replace('\t', ': ')).join('; ')}${u.length > 3 ? `; ... (${u.length})` : ''}. Every test that did not fail is NOT PROVEN; the verdict comes from the serial run.`);
+  }
   if (res.skipped.length) lines.push(`detjs: unreadable trace parts: ${res.skipped.join('; ')}`);
   let ent = [];
   try { ent = realEntropyTests(run.tracePath, run.cfg.urandom); } catch (e) { lines.push(`detjs: the entropy check could not read the trace: ${e && e.message}`); }
@@ -621,7 +631,7 @@ function finish(run, opts, files, meta) {
  * and the body after the header line is copied byte for byte. A trace that cannot be read gives null; a stamp that
  * cannot be written or renamed THROWS. Either way the caller records the run's status as unknown (exit 2).
  */
-function stampStatus(tracePath) {
+function stampStatus(tracePath, { undeclared = false } = {}) {
   const { forEachLine, copyRange } = require('./trace-lines');
   const recs = [];
   let head = null;
@@ -637,7 +647,9 @@ function stampStatus(tracePath) {
     // and the caller records the run's status as unknown (exit 2)
     return null;
   }
-  const status = exitStatus.countStatus(recs);
+  // an undeclared service (src/svcguard.js): no test is proven by this run; a failed one stays failed
+  const status = exitStatus.countStatus(recs, undeclared ? recs.filter((r) => ['passed', 'skipped', 'todo'].includes(r.outcome)).map((r) => r.nodeid) : []);
+  if (undeclared) status.undeclared_service = true;
   if (head === null) head = '';
   const at = head.indexOf('"meta":{');
   if (head.startsWith('{"type":"header"') && at >= 0) {

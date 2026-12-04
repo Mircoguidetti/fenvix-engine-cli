@@ -286,3 +286,13 @@ def test_runs_on_different_machines_are_flagged():
     old = {"serial": [{}] * 3, "engine": [{"machine": m1}] * 3}
     ok, text = exam.same_machine(old)
     assert ok is None and "not recorded: serial-1, serial-2, serial-3" in text
+
+
+def test_a_suite_with_services_declares_them_to_the_engine(tmp_path, monkeypatch):
+    import job
+    monkeypatch.setattr(job, "WORK", str(tmp_path))
+    spec = {"sha": "x", "repo": "o/r", "services": [{"name": "postgres"}, {"name": "redis"}]}
+    env = job.job_env(spec, str(tmp_path / "run"), str(tmp_path / "src"))
+    assert env["FENVIX_JOB_SERVICES"] == "2"
+    env = job.job_env({"sha": "x", "repo": "o/r"}, str(tmp_path / "run2"), str(tmp_path / "src"))
+    assert "FENVIX_JOB_SERVICES" not in env or env["FENVIX_JOB_SERVICES"] == os.environ.get("FENVIX_JOB_SERVICES")

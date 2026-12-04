@@ -198,6 +198,11 @@ def job_env(spec: dict, run_dir: str, checkout: str) -> dict:
         # origin is the local mirror, owned by root; a test step run as test_user reads it (git refuses a repository
         # owned by another user unless it is named here; on GitHub origin is https and the question does not arise)
         g.write(f"[safe]\n\tdirectory = {os.path.join(WORK, 'mirrors', spec['repo'].replace('/', '__') + '.git')}\n")
+    # the job's declared services (work order 20261204-backenly-reds, Amendment 1): the engine runs such a job on the
+    # real clock and real timers, with no cache (node/src/session.js); without it, its guard makes a run that talks to
+    # a service "not proven: undeclared service". The suite spec's `services:` is the exam's services.sh.
+    if spec.get("services"):
+        env["FENVIX_JOB_SERVICES"] = str(len(spec["services"]))
     env["GITHUB_ENV"] = os.path.join(tmp, "github_env")  # written by steps, not read back (as light_measure)
     env["GITHUB_PATH"] = os.path.join(tmp, "github_path")
     # a spec value may name the run's temp directory as $RUNNER_TEMP

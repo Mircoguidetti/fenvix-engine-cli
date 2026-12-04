@@ -25,6 +25,9 @@ function controls(disable) {
   const off = new Set(String(disable || '').split(',').map((s) => s.trim()).filter(Boolean));
   const unknown = [...off].filter((c) => !CONTROLS.includes(c));
   if (unknown.length) throw new Error(`detjs: --det-disable: unknown control(s) ${unknown.join(',')}; known: ${CONTROLS.join(',')}`);
+  // the clock module owns the timers (src/controls.js installs both under `time`): with time off the timers are real
+  // too, and no header lists `timers` (work order 20261204-backenly-reds, Amendment 1: honest header)
+  if (off.has('time')) off.add('timers');
   return CONTROLS.filter((c) => !off.has(c));
 }
 
