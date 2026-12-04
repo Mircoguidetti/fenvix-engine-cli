@@ -19,7 +19,10 @@ open(D + '/db.mjs', 'w').write('''import pg from 'pg';
 export const client = () => { const c = new pg.Client({ connectionString: %s }); return c; };
 ''' % URL)
 open(D + '/global-setup.mjs', 'w').write('''import { client } from './db.mjs';
+import fs from 'node:fs';
 export default async function () {
+  // fx14 (cap probe harness, A1a): the prelude opens a 1300-byte path, longer than the sensor reads whole (1193)
+  if (process.env.TOYFIX === 'fx14') { try { fs.closeSync(fs.openSync('/tmp/' + 'p'.repeat(1295), 'r')); } catch {} }
   const c = client(); await c.connect();
   await c.query(`create table if not exists t(id serial primary key, v text); create table if not exists x(id int primary key, v text);
     create table if not exists u(id int primary key); create table if not exists w(id serial primary key, v text)`);
@@ -56,6 +59,10 @@ FIX['fx11'] = [["select 1"], ["select count(*) from pg_hba_file_rules"]]
 # With the sensor's pieces (SENSOR_PIECES=6, whole up to 1193 bytes) f0-f3 are read whole and PROVEN; f4 fails closed
 # (UNPROVEN, "truncated path").
 FIX['fx12'] = 'fx12'
+# fx14, fx15 (cap probe harness, A1a): two plain files; fx14's prelude (globalSetup) opens a 1300-byte path, so the job
+# goes WJ at the prelude, with no lanes phase; fx15's prelude is clean and the lanes start.
+FIX['fx14'] = [["select 1"], ["select 1"]]
+FIX['fx15'] = [["select 1"], ["select 1"]]
 # fx13 (engine findings E1): a 2-byte character cut at byte 199. f0 writes '/tmp/sx/' + 100 x 'é' + '/f' + 50 x 'é'
 # (310 bytes) through the relative path from /tmp (cut at 199 on a character boundary); f1 reads it through its absolute
 # path (byte 199 falls inside an 'é'). f1 must be UNPROVEN: it reads what f0 wrote.
