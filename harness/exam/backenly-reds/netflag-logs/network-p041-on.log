@@ -1,0 +1,319 @@
+TAP version 13
+# Subtest: vitest: network fingerprint
+    # Subtest: G-1415 G-1417: loopback bytes are in the fingerprint; the HTTP Date header is virtual; a different answer diverges [net]
+    not ok 1 - G-1415 G-1417: loopback bytes are in the fingerprint; the HTTP Date header is virtual; a different answer diverges [net]
+      ---
+      duration_ms: 484.708246
+      type: 'test'
+      location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:124:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        the local HTTP server dates its answer on the virtual clock
+        + actual - expected
+        
+        + 'Fri, 04 Dec 2026 20:50:42 GMT'
+        - 'Wed, 01 Jan 2025 00:00:00 GMT'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Wed, 01 Jan 2025 00:00:00 GMT'
+      actual: 'Fri, 04 Dec 2026 20:50:42 GMT'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:128:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: G-1416: a connection to a host given with --det-allow-host is an event with its bytes; a different answer diverges
+    ok 2 - G-1416: a connection to a host given with --det-allow-host is an event with its bytes; a different answer diverges
+      ---
+      duration_ms: 1137.549855
+      type: 'test'
+      ...
+    # Subtest: G-1417 G-1419: recorded and replayed bytes are in the fingerprint; connections outside test bodies are recorded and replayed
+    not ok 3 - G-1417 G-1419: recorded and replayed bytes are in the fingerprint; connections outside test bodies are recorded and replayed
+      ---
+      duration_ms: 2269.24618
+      type: 'test'
+      location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:171:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        two replays identical
+        
+        
+        0 !== 2
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 2
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        /home/user/fenvix-engine-cli/node/test/network-p041.test.js:210:16
+        withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:173:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - vitest: network fingerprint
+  ---
+  duration_ms: 3892.440281
+  type: 'suite'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:123:3'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: jest: network fingerprint
+    # Subtest: G-1415 G-1417: loopback bytes are in the fingerprint; the HTTP Date header is virtual; a different answer diverges [net]
+    not ok 1 - G-1415 G-1417: loopback bytes are in the fingerprint; the HTTP Date header is virtual; a different answer diverges [net]
+      ---
+      duration_ms: 853.067568
+      type: 'test'
+      location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:124:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        the local HTTP server dates its answer on the virtual clock
+        + actual - expected
+        
+        + 'Fri, 04 Dec 2026 20:50:46 GMT'
+        - 'Wed, 01 Jan 2025 00:00:00 GMT'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Wed, 01 Jan 2025 00:00:00 GMT'
+      actual: 'Fri, 04 Dec 2026 20:50:46 GMT'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:128:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: G-1416: a connection to a host given with --det-allow-host is an event with its bytes; a different answer diverges
+    ok 2 - G-1416: a connection to a host given with --det-allow-host is an event with its bytes; a different answer diverges
+      ---
+      duration_ms: 1701.727586
+      type: 'test'
+      ...
+    # Subtest: G-1417 G-1419: recorded and replayed bytes are in the fingerprint; connections outside test bodies are recorded and replayed
+    not ok 3 - G-1417 G-1419: recorded and replayed bytes are in the fingerprint; connections outside test bodies are recorded and replayed
+      ---
+      duration_ms: 3379.70479
+      type: 'test'
+      location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:171:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        two replays identical
+        
+        
+        0 !== 2
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 2
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        /home/user/fenvix-engine-cli/node/test/network-p041.test.js:210:16
+        withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:173:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 2 - jest: network fingerprint
+  ---
+  duration_ms: 5935.329446
+  type: 'suite'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:123:3'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: vitest: G-1418 cassette recordings carry their age: old ones are reported, --det-cassette-max-age refuses them, the cache keys it
+not ok 3 - vitest: G-1418 cassette recordings carry their age: old ones are reported, --det-cassette-max-age refuses them, the cache keys it
+  ---
+  duration_ms: 2733.807599
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:227:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    status=0
+    summary={"reused":[],"misses":{},"nc":{}}
+    stdout=detjs 0.1.0: Level 0 active; runner=vitest 5.1.0; controls=fs,isolation,net,order,seeds; order fixed (sorted files, declaration order)
+    detjs: parallel execution in 4 lanes with a fixed plan (default (this machine's CPUs)) (one file at a time per lane, each in a fresh worker); network=replay; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+    
+     RUN  v5.1.0 /home/user/fenvix-engine-cli/node/test/.tmp/netp041-vitest/stale
+    
+    
+     Test Files  1 passed (1)
+          Tests  1 passed (1)
+       Start at  20:50:54
+       Duration  246ms (worker 65%, tests 23%, import 6%, transform 5%)
+    
+    detjs cache: off for this session (Level 0 control(s) off: time (--det-disable); results would depend on unrecorded sources)
+    detjs: trace .detjs/trace.jsonl: 1 tests, order digest dc9b8c937659980cdc6351d2cd48202a
+    
+    stderr=detjs: WARNING: cassette .detjs/cassette.json: recordings up to 400 days old (t/a.test.mjs::old api); replayed responses may be stale: re-record with --det-record, or refuse old ones with --det-cassette-max-age=D
+    (node:13870) [DEP0129] DeprecationWarning: _channel is deprecated. Use ChildProcess.channel instead.
+    (Use `node --trace-deprecation ...` to show where the warning was created)
+    detjs: parallel: 4 lanes, plan ef8d741f593a8f0da8147aaa096cf092 (sticky); 1 files; 0 placement deviations; 0 cross-worker hazards; 0 files with carried state
+    detjs: parallel: 0.04 s of test-file time ran in 0.04 s across 4 lanes (MEASURED, first file start to last file end, worker start-up included)
+    detjs: status: failed=0 not_proven=0 passed=1 skipped=0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    /home/user/fenvix-engine-cli/node/test/network-p041.test.js:245:14
+    withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:229:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: jest: G-1418 cassette recordings carry their age: old ones are reported, --det-cassette-max-age refuses them, the cache keys it
+not ok 4 - jest: G-1418 cassette recordings carry their age: old ones are reported, --det-cassette-max-age refuses them, the cache keys it
+  ---
+  duration_ms: 4292.032566
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:227:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    status=0
+    summary={"reused":[],"misses":{},"nc":{}}
+    stdout=detjs 0.1.0: Level 0 active; runner=jest 30.5.2; controls=fs,isolation,net,order,seeds; order fixed (sorted files, declaration order)
+    detjs: serial execution (runInBand; Jest alone would use 3 workers: --det-workers=N or -w N for parallel lanes); network=replay; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+    detjs cache: off for this session (Level 0 control(s) off: time (--det-disable); results would depend on unrecorded sources)
+    detjs: trace .detjs/trace.jsonl: 1 tests, order digest 1b6ec08811c1a630064b9978aad902c6
+    
+    stderr=detjs: WARNING: cassette .detjs/cassette.json: recordings up to 400 days old (t/a.test.js::old api); replayed responses may be stale: re-record with --det-record, or refuse old ones with --det-cassette-max-age=D
+    detjs: parallel refused, running in band: Jest 30 loads its native module resolver in each worker outside any test, which makes every test NOT PROVEN; one lane keeps the proof (--det-workers=N to take the lanes instead)
+    Test Suites: 1 passed, 1 total
+    Tests:       1 passed, 1 total
+    Snapshots:   0 total
+    Time:        0.362 s
+    Ran all test suites.
+    detjs: status: failed=0 not_proven=0 passed=1 skipped=0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    /home/user/fenvix-engine-cli/node/test/network-p041.test.js:245:14
+    withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:229:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: vitest: G-1420 G-2165 HTTP/2 over TLS replays with the recorded ALPN; the replay certificate is per process; verification stays on outside replay
+ok 5 - vitest: G-1420 G-2165 HTTP/2 over TLS replays with the recorded ALPN; the replay certificate is per process; verification stays on outside replay
+  ---
+  duration_ms: 1604.177131
+  type: 'test'
+  ...
+# Subtest: jest: G-1420 G-2165 HTTP/2 over TLS replays with the recorded ALPN; the replay certificate is per process; verification stays on outside replay
+ok 6 - jest: G-1420 G-2165 HTTP/2 over TLS replays with the recorded ALPN; the replay certificate is per process; verification stays on outside replay
+  ---
+  duration_ms: 2682.146502
+  type: 'test'
+  ...
+# Subtest: vitest: G-1421 WebSocket handshake keys and frame masks are deterministic (global WebSocket, ws)
+not ok 7 - vitest: G-1421 WebSocket handshake keys and frame masks are deterministic (global WebSocket, ws)
+  ---
+  duration_ms: 1133.601702
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:400:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:416:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    node:internal/test_runner/test:981:31
+    node:internal/process/task_queues:149:7
+    AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    AsyncResource.runMicrotask (node:internal/process/task_queues:146:8)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+  ...
+# Subtest: vitest: G-1421 a recorded WebSocket conversation (ws) replays alone and shuffled
+ok 8 - vitest: G-1421 a recorded WebSocket conversation (ws) replays alone and shuffled
+  ---
+  duration_ms: 1721.921457
+  type: 'test'
+  ...
+# Subtest: jest: G-1421 WebSocket handshake keys and frame masks are deterministic (global WebSocket, ws)
+not ok 9 - jest: G-1421 WebSocket handshake keys and frame masks are deterministic (global WebSocket, ws)
+  ---
+  duration_ms: 2733.582351
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:400:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:416:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: jest: G-1421 a recorded WebSocket conversation (ws) replays alone and shuffled
+ok 10 - jest: G-1421 a recorded WebSocket conversation (ws) replays alone and shuffled
+  ---
+  duration_ms: 2530.142362
+  type: 'test'
+  ...
+1..10
+# tests 14
+# suites 2
+# pass 6
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29305.794418

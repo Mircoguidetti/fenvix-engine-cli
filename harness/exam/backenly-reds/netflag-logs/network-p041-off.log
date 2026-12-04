@@ -1,0 +1,443 @@
+TAP version 13
+# Subtest: vitest: network fingerprint
+    # Subtest: G-1415 G-1417: loopback bytes are in the fingerprint; the HTTP Date header is virtual; a different answer diverges [net]
+    ok 1 - G-1415 G-1417: loopback bytes are in the fingerprint; the HTTP Date header is virtual; a different answer diverges [net]
+      ---
+      duration_ms: 1443.546817
+      type: 'test'
+      ...
+    # Subtest: G-1416: a connection to a host given with --det-allow-host is an event with its bytes; a different answer diverges
+    not ok 2 - G-1416: a connection to a host given with --det-allow-host is an event with its bytes; a different answer diverges
+      ---
+      duration_ms: 521.976709
+      type: 'test'
+      location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:152:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        status=1
+        summary=null
+        stdout=detjs 0.1.0: Level 0 active; runner=vitest 5.1.0; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+        detjs: parallel execution in 4 lanes with a fixed plan (default (this machine's CPUs)) (one file at a time per lane, each in a fresh worker); network=block; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+        
+         RUN  v5.1.0 /home/user/fenvix-engine-cli/node/test/.tmp/netp041-vitest/allowhost
+        
+        
+         Test Files  1 passed (1)
+              Tests  1 passed (1)
+           Start at  20:50:29
+           Duration  168ms (worker 62%, tests 19%, transform 14%, import 5%)
+        
+        detjs: trace .detjs/trace.jsonl: 1 tests, order digest f91ac4db31c1ac25caf99fd7b047809f
+        detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): t/a.test.mjs: stream allowed.detjs.test:41205. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.
+        
+        stderr=(node:12440) [DEP0129] DeprecationWarning: _channel is deprecated. Use ChildProcess.channel instead.
+        (Use `node --trace-deprecation ...` to show where the warning was created)
+        detjs: parallel: 4 lanes, plan ef8d741f593a8f0da8147aaa096cf092; 1 files; 0 placement deviations; 0 cross-worker hazards; 0 files with carried state
+        detjs: parallel: 0.039 s of test-file time ran in 0.039 s across 4 lanes (MEASURED, first file start to last file end, worker start-up included)
+        detjs: status: failed=0 not_proven=1 passed=0 skipped=0
+        
+        
+        1 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 1
+      operator: 'strictEqual'
+      stack: |-
+        /home/user/fenvix-engine-cli/node/test/network-p041.test.js:158:16
+        withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:154:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: G-1417 G-1419: recorded and replayed bytes are in the fingerprint; connections outside test bodies are recorded and replayed
+    not ok 3 - G-1417 G-1419: recorded and replayed bytes are in the fingerprint; connections outside test bodies are recorded and replayed
+      ---
+      duration_ms: 550.208221
+      type: 'test'
+      location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:171:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        status=1
+        summary=null
+        stdout=detjs 0.1.0: Level 0 active; runner=vitest 5.1.0; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+        detjs: serial execution (one worker, files in sequence; parallel refused: --det-record (one cassette per process)); network=record; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+        
+         RUN  v5.1.0 /home/user/fenvix-engine-cli/node/test/.tmp/netp041-vitest/setup
+        
+        
+         Test Files  1 passed (1)
+              Tests  2 passed (2)
+           Start at  20:50:29
+           Duration  187ms (worker 59%, tests 20%, import 13%, transform 8%)
+        
+        detjs: trace .detjs/trace.jsonl: 2 tests, order digest c8defa174e589da2dabce9b2af42693c
+        detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): t/a.test.mjs: stream svc.detjs.test:35465. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.
+        
+        stderr=detjs: parallel refused, running serially: --det-record (one cassette per process)
+        (node:12486) [DEP0129] DeprecationWarning: _channel is deprecated. Use ChildProcess.channel instead.
+        (Use `node --trace-deprecation ...` to show where the warning was created)
+        detjs: status: failed=0 not_proven=2 passed=0 skipped=0
+        
+        
+        1 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 1
+      operator: 'strictEqual'
+      stack: |-
+        /home/user/fenvix-engine-cli/node/test/network-p041.test.js:176:16
+        withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:173:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - vitest: network fingerprint
+  ---
+  duration_ms: 2516.732237
+  type: 'suite'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:123:3'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: jest: network fingerprint
+    # Subtest: G-1415 G-1417: loopback bytes are in the fingerprint; the HTTP Date header is virtual; a different answer diverges [net]
+    ok 1 - G-1415 G-1417: loopback bytes are in the fingerprint; the HTTP Date header is virtual; a different answer diverges [net]
+      ---
+      duration_ms: 2459.771974
+      type: 'test'
+      ...
+    # Subtest: G-1416: a connection to a host given with --det-allow-host is an event with its bytes; a different answer diverges
+    not ok 2 - G-1416: a connection to a host given with --det-allow-host is an event with its bytes; a different answer diverges
+      ---
+      duration_ms: 846.97614
+      type: 'test'
+      location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:152:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        status=1
+        summary=null
+        stdout=detjs 0.1.0: Level 0 active; runner=jest 30.5.2; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+        detjs: serial execution (runInBand; Jest alone would use 3 workers: --det-workers=N or -w N for parallel lanes); network=block; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+        detjs: trace .detjs/trace.jsonl: 1 tests, order digest 5d428e3724638e973fd97acabe5f2147
+        detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): t/a.test.js: stream allowed.detjs.test:41165. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.
+        
+        stderr=detjs: parallel refused, running in band: Jest 30 loads its native module resolver in each worker outside any test, which makes every test NOT PROVEN; one lane keeps the proof (--det-workers=N to take the lanes instead)
+        Test Suites: 1 passed, 1 total
+        Tests:       1 passed, 1 total
+        Snapshots:   0 total
+        Time:        0.314 s
+        Ran all test suites.
+        detjs: status: failed=0 not_proven=1 passed=0 skipped=0
+        
+        
+        1 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 1
+      operator: 'strictEqual'
+      stack: |-
+        /home/user/fenvix-engine-cli/node/test/network-p041.test.js:158:16
+        withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:154:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: G-1417 G-1419: recorded and replayed bytes are in the fingerprint; connections outside test bodies are recorded and replayed
+    not ok 3 - G-1417 G-1419: recorded and replayed bytes are in the fingerprint; connections outside test bodies are recorded and replayed
+      ---
+      duration_ms: 912.636149
+      type: 'test'
+      location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:171:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        status=1
+        summary=null
+        stdout=detjs 0.1.0: Level 0 active; runner=jest 30.5.2; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+        detjs: serial execution (runInBand; Jest alone would use 3 workers: --det-workers=N or -w N for parallel lanes); network=record; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+        detjs: trace .detjs/trace.jsonl: 2 tests, order digest 12ab050b1383b7cc2711dba80e454f6b
+        detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): t/a.test.js: stream svc.detjs.test:46121. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.
+        
+        stderr=detjs: parallel refused, running in band: --det-record (one cassette per process); Jest 30 loads its native module resolver in each worker outside any test, which makes every test NOT PROVEN; one lane keeps the proof (--det-workers=N to take the lanes instead)
+        Test Suites: 1 passed, 1 total
+        Tests:       2 passed, 2 total
+        Snapshots:   0 total
+        Time:        0.257 s
+        Ran all test suites.
+        detjs: status: failed=0 not_proven=2 passed=0 skipped=0
+        
+        
+        1 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 1
+      operator: 'strictEqual'
+      stack: |-
+        /home/user/fenvix-engine-cli/node/test/network-p041.test.js:176:16
+        withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:173:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 2 - jest: network fingerprint
+  ---
+  duration_ms: 4220.011067
+  type: 'suite'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:123:3'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: vitest: G-1418 cassette recordings carry their age: old ones are reported, --det-cassette-max-age refuses them, the cache keys it
+not ok 3 - vitest: G-1418 cassette recordings carry their age: old ones are reported, --det-cassette-max-age refuses them, the cache keys it
+  ---
+  duration_ms: 564.776986
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:227:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    /home/user/fenvix-engine-cli/node/test/network-p041.test.js:231:14
+    withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:229:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: jest: G-1418 cassette recordings carry their age: old ones are reported, --det-cassette-max-age refuses them, the cache keys it
+not ok 4 - jest: G-1418 cassette recordings carry their age: old ones are reported, --det-cassette-max-age refuses them, the cache keys it
+  ---
+  duration_ms: 849.839658
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:227:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    /home/user/fenvix-engine-cli/node/test/network-p041.test.js:231:14
+    withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:229:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: vitest: G-1420 G-2165 HTTP/2 over TLS replays with the recorded ALPN; the replay certificate is per process; verification stays on outside replay
+not ok 5 - vitest: G-1420 G-2165 HTTP/2 over TLS replays with the recorded ALPN; the replay certificate is per process; verification stays on outside replay
+  ---
+  duration_ms: 534.213728
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:286:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    status=1
+    summary=null
+    stdout=detjs 0.1.0: Level 0 active; runner=vitest 5.1.0; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+    detjs: serial execution (one worker, files in sequence; parallel refused: --det-record (one cassette per process)); network=record; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+    
+     RUN  v5.1.0 /home/user/fenvix-engine-cli/node/test/.tmp/netp041-vitest/h2
+    
+    
+     Test Files  1 passed (1)
+          Tests  2 passed (2)
+       Start at  20:50:36
+       Duration  185ms (worker 48%, tests 36%, transform 12%, import 4%)
+    
+    detjs: trace .detjs/trace.jsonl: 2 tests, order digest 69523a6d1d20546a75e04180e2e2f2f6
+    detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): t/a.test.mjs: stream 127.0.0.1:<port>; t/a.test.mjs: stream h1.detjs.test:34593; t/a.test.mjs: stream h2.detjs.test:34291. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.
+    
+    stderr=detjs: parallel refused, running serially: --det-record (one cassette per process)
+    (node:12828) [DEP0129] DeprecationWarning: _channel is deprecated. Use ChildProcess.channel instead.
+    (Use `node --trace-deprecation ...` to show where the warning was created)
+    detjs: status: failed=0 not_proven=2 passed=0 skipped=0
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    /home/user/fenvix-engine-cli/node/test/network-p041.test.js:293:14
+    withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:289:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: jest: G-1420 G-2165 HTTP/2 over TLS replays with the recorded ALPN; the replay certificate is per process; verification stays on outside replay
+not ok 6 - jest: G-1420 G-2165 HTTP/2 over TLS replays with the recorded ALPN; the replay certificate is per process; verification stays on outside replay
+  ---
+  duration_ms: 854.048722
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:286:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    status=1
+    summary=null
+    stdout=detjs 0.1.0: Level 0 active; runner=jest 30.5.2; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+    detjs: serial execution (runInBand; Jest alone would use 3 workers: --det-workers=N or -w N for parallel lanes); network=record; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+    detjs: trace .detjs/trace.jsonl: 2 tests, order digest e2237677c6941e58215413b0d6f5e032
+    detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): t/a.test.js: stream 127.0.0.1:<port>; t/a.test.js: stream h1.detjs.test:42489; t/a.test.js: stream h2.detjs.test:37581. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.
+    
+    stderr=detjs: parallel refused, running in band: --det-record (one cassette per process); Jest 30 loads its native module resolver in each worker outside any test, which makes every test NOT PROVEN; one lane keeps the proof (--det-workers=N to take the lanes instead)
+    Test Suites: 1 passed, 1 total
+    Tests:       2 passed, 2 total
+    Snapshots:   0 total
+    Time:        0.355 s
+    Ran all test suites.
+    detjs: status: failed=0 not_proven=2 passed=0 skipped=0
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    /home/user/fenvix-engine-cli/node/test/network-p041.test.js:293:14
+    withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:289:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: vitest: G-1421 WebSocket handshake keys and frame masks are deterministic (global WebSocket, ws)
+ok 7 - vitest: G-1421 WebSocket handshake keys and frame masks are deterministic (global WebSocket, ws)
+  ---
+  duration_ms: 1011.117611
+  type: 'test'
+  ...
+# Subtest: vitest: G-1421 a recorded WebSocket conversation (ws) replays alone and shuffled
+not ok 8 - vitest: G-1421 a recorded WebSocket conversation (ws) replays alone and shuffled
+  ---
+  duration_ms: 545.272267
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:421:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    status=1
+    summary=null
+    stdout=detjs 0.1.0: Level 0 active; runner=vitest 5.1.0; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+    detjs: serial execution (one worker, files in sequence; parallel refused: --det-record (one cassette per process)); network=record; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+    
+     RUN  v5.1.0 /home/user/fenvix-engine-cli/node/test/.tmp/netp041-vitest/ws-replay
+    
+    
+     Test Files  1 passed (1)
+          Tests  2 passed (2)
+       Start at  20:50:38
+       Duration  173ms (worker 56%, tests 36%, import 5%, transform 3%)
+    
+    detjs: trace .detjs/trace.jsonl: 2 tests, order digest edbdfc7467271c9f0c0502c3ba0e31dc
+    detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): t/a.test.mjs: stream ws.detjs.test:40449. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.
+    
+    stderr=detjs: parallel refused, running serially: --det-record (one cassette per process)
+    (node:12994) [DEP0129] DeprecationWarning: _channel is deprecated. Use ChildProcess.channel instead.
+    (Use `node --trace-deprecation ...` to show where the warning was created)
+    detjs: status: failed=0 not_proven=2 passed=0 skipped=0
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    /home/user/fenvix-engine-cli/node/test/network-p041.test.js:428:14
+    withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:425:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: jest: G-1421 WebSocket handshake keys and frame masks are deterministic (global WebSocket, ws)
+ok 9 - jest: G-1421 WebSocket handshake keys and frame masks are deterministic (global WebSocket, ws)
+  ---
+  duration_ms: 2536.139437
+  type: 'test'
+  ...
+# Subtest: jest: G-1421 a recorded WebSocket conversation (ws) replays alone and shuffled
+not ok 10 - jest: G-1421 a recorded WebSocket conversation (ws) replays alone and shuffled
+  ---
+  duration_ms: 916.669976
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/network-p041.test.js:421:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    status=1
+    summary=null
+    stdout=detjs 0.1.0: Level 0 active; runner=jest 30.5.2; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+    detjs: serial execution (runInBand; Jest alone would use 3 workers: --det-workers=N or -w N for parallel lanes); network=record; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+    detjs: trace .detjs/trace.jsonl: 2 tests, order digest 8267294562ebe8e1dbae634b79e756e1
+    detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): t/a.test.js: stream ws.detjs.test:46379. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.
+    
+    stderr=detjs: parallel refused, running in band: --det-record (one cassette per process); Jest 30 loads its native module resolver in each worker outside any test, which makes every test NOT PROVEN; one lane keeps the proof (--det-workers=N to take the lanes instead)
+    Test Suites: 1 passed, 1 total
+    Tests:       2 passed, 2 total
+    Snapshots:   0 total
+    Time:        0.376 s
+    Ran all test suites.
+    detjs: status: failed=0 not_proven=2 passed=0 skipped=0
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    /home/user/fenvix-engine-cli/node/test/network-p041.test.js:428:14
+    withCounter (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:55:22)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/network-p041.test.js:425:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..10
+# tests 14
+# suites 2
+# pass 4
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14593.299288

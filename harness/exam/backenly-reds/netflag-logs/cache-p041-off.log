@@ -1,0 +1,122 @@
+TAP version 13
+# Subtest: vitest: refusals kept, each proven never to give a wrong result
+    # Subtest: G-2222 net-record: a --det-record session records nothing in the cache; its results are never reused
+    not ok 1 - G-2222 net-record: a --det-record session records nothing in the cache; its results are never reused
+      ---
+      duration_ms: 636.451075
+      type: 'test'
+      location: '/home/user/fenvix-engine-cli/node/test/cache-p041.test.js:304:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        status=1
+        summary={"reused":[],"misses":{"t/a.test.mjs":"new: no recorded result"},"nc":{"t/a.test.mjs::first answer":"network recording (--det-record): counter.detjs.test:35675 record#0","t/a.test.mjs":"network recording (--det-record): counter.detjs.test:35675 record#0"}}
+        stdout=detjs 0.1.0: Level 0 active; runner=vitest 5.1.0; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+        detjs: serial execution (one worker, files in sequence; parallel refused: --det-record (one cassette per process)); network=record; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+        
+         RUN  v5.1.0 /home/user/fenvix-engine-cli/node/test/.tmp/cache-p041-vitest/net-record
+        
+        
+         Test Files  1 passed (1)
+              Tests  1 passed (1)
+           Start at  20:50:24
+           Duration  233ms (worker 59%, tests 21%, transform 16%, import 4%)
+        
+        detjs cache: reused with proof 0 tests in 0 files (0 s recorded); ran 1 files; recorded 0 tests; check 0 s, identity 0.051 s, record 0.001 s
+        detjs cache: not cached: network recording (--det-record) 2
+        detjs cache: receipts .detjs/receipts.jsonl
+        detjs: trace .detjs/trace.jsonl: 1 tests, order digest c2e9dfcddf83bb96bb9a95aaf7f52acf
+        detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): t/a.test.mjs: stream counter.detjs.test:35675. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.
+        
+        stderr=detjs: parallel refused, running serially: --det-record (one cassette per process)
+        (node:12067) [DEP0129] DeprecationWarning: _channel is deprecated. Use ChildProcess.channel instead.
+        (Use `node --trace-deprecation ...` to show where the warning was created)
+        detjs: status: failed=0 not_proven=1 passed=0 skipped=0
+        
+        
+        1 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 1
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/cache-p041.test.js:320:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 6)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - vitest: refusals kept, each proven never to give a wrong result
+  ---
+  duration_ms: 637.51164
+  type: 'suite'
+  location: '/home/user/fenvix-engine-cli/node/test/cache-p041.test.js:250:3'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: jest: refusals kept, each proven never to give a wrong result
+    # Subtest: G-2222 net-record: a --det-record session records nothing in the cache; its results are never reused
+    not ok 1 - G-2222 net-record: a --det-record session records nothing in the cache; its results are never reused
+      ---
+      duration_ms: 1028.611595
+      type: 'test'
+      location: '/home/user/fenvix-engine-cli/node/test/cache-p041.test.js:304:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        status=1
+        summary={"reused":[],"misses":{"t/a.test.js":"new: no recorded result"},"nc":{"t/a.test.js::first answer":"network recording (--det-record): counter.detjs.test:36875 record#0","t/a.test.js":"network recording (--det-record): counter.detjs.test:36875 record#0"}}
+        stdout=detjs 0.1.0: Level 0 active; runner=jest 30.5.2; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+        detjs: serial execution (runInBand; Jest alone would use 3 workers: --det-workers=N or -w N for parallel lanes); network=record; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+        detjs cache: reused with proof 0 tests in 0 files (0 s recorded); ran 1 files; recorded 0 tests; check 0 s, identity 0.059 s, record 0 s
+        detjs cache: not cached: network recording (--det-record) 2
+        detjs cache: receipts .detjs/receipts.jsonl
+        detjs: trace .detjs/trace.jsonl: 1 tests, order digest fe16503d6cb4db6b1d17593c257aee43
+        detjs: not proven: undeclared service: the run talked to an outside service it did not declare (FENVIX_JOB_SERVICES): t/a.test.js: stream counter.detjs.test:36875. Every test is NOT PROVEN (failed ones too: their names and messages are information); the verdict comes from the serial run.
+        
+        stderr=detjs: parallel refused, running in band: --det-record (one cassette per process); Jest 30 loads its native module resolver in each worker outside any test, which makes every test NOT PROVEN; one lane keeps the proof (--det-workers=N to take the lanes instead)
+        Test Suites: 1 passed, 1 total
+        Tests:       1 passed, 1 total
+        Snapshots:   0 total
+        Time:        0.395 s
+        Ran all test suites.
+        detjs: status: failed=0 not_proven=1 passed=0 skipped=0
+        
+        
+        1 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 1
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/cache-p041.test.js:320:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 6)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 2 - jest: refusals kept, each proven never to give a wrong result
+  ---
+  duration_ms: 1029.275462
+  type: 'suite'
+  location: '/home/user/fenvix-engine-cli/node/test/cache-p041.test.js:250:3'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 2
+# suites 2
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1718.366654

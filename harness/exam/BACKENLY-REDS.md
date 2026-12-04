@@ -4,7 +4,7 @@ Work order `20261204-backenly-reds` (new-brain 4152c6d), step 1. Exam: `/root/ex
 
 ## Result
 
-- **Clock rule (Amendment 1): backenly's 3-run engine exam with `FENVIX_JOB_SERVICES` gives 0 engine-only reds of 4214 tests** (was 108). Gate and details in the last section.
+- **Clock rule (Amendment 1): backenly's 3-run engine exam with `FENVIX_JOB_SERVICES` gives 0 engine-only reds of 4214 tests** (was 108). Gate items 1-7 met; item 8 (engine suite against release-1) **not met**: 13 tests fail on the branch only, all net-flag trips (`--det-record`, `--det-allow-host`, a cassette replay trips as well), the question is at `/plan-eng-review`. Details in the last sections.
 - **108 of 108 reds turn green with the `time` control off**: in the one-file probe with only `time` off (step 1.3) and in the probe with every green-making switch off together. Verdict for all 108: **ours**. No test is `theirs (101%)`.
 - **No "order" group.** Step 1.4 (`--det-order`) is only for groups the switches leave red; there are none. The step 1.6 101% check is only for "order" groups, so it was not run.
 - Cause per test (switches that each alone turned it green, step 1.3):
@@ -263,7 +263,40 @@ What is left, per test (the last columns), by class:
 | 5 | `service-clock.test.js`, `service-clock-jwt.test.js` with the variable | green: serial outcomes (`failed 3 / passed 4`; the PostgREST token accepted); without it: not proven, exit 1 |
 | 6 | the file with no service | reads the virtual day and is reused with proof |
 | 7 | F4, `time` off | no `timers` in the header; 5 `uncontrolled.level0` marks per test |
-| 8 | engine suite against release-1 | not run yet |
+| 8 | engine suite (`cd node && npm test`) against release-1 | **not met: 13 top-level tests fail on the branch only, all of them net-flag trips (below)**. Branch 096af588 (`cd node && npm test`, /root/exam/mine-suite-2.log): 1274 tests, 1249 pass, 21 fail, 3 cancelled, 3046 s. release-1 (/root/exam/rel1-suite.log): 1270 tests, 1262 pass, 4 fail, 3 cancelled, 3213 s. Failing on both (5 top-level): a flaky test becomes a defect (no `detpy` module in this container), jest: parallel lanes (+3 cancelled), repro options (vitest), bun: Level 0 controls, node-test: adversarial. MEASURED |
+
+### Gate item 8: the engine suite
+
+The first run, on e84c4d5c (/root/exam/mine-suite.log), had 37 failing tests; 096af588 fixed the engine causes of 19 of them (section Gate item 8 fixes).
+
+Fixes in 096af588 (engine causes, each found by the suite):
+- **False trips on plain children** (G-0144 `sleep`, P1 C `sh`/`sleep`, `child_process`, `test.concurrent`): a child started from a Vitest/Jest worker inherits the worker's IPC socket (fd 3, MEASURED in /proc: the same inode as the test process's own); the guard took it for an outbound Unix connection. A socket this process holds or held is now skipped (`svcguard.js`).
+- **Every file not cacheable** (r021b G4, "not cached: worker thread" and the runner's pool id read): the sampler thread was created with a copy of `process.env` (read through the recording environment) and through the cache capture's `Worker` wrapper. It now gets a fixed environment and is created unseen.
+- **`--det-isolate` failed closed on every run** (isolate-signals, provable-threads): no merge rule for `undeclared_service` (now a union: a trip in any session makes every test of the run not proven, `isolate.js`) and `service_job` (must be equal). Unit test in `isolate-meta.test.js`.
+- **`--det-cache-real-clock`** (G-0121): with time off the timers are off too (D1), so the real-clock check's configuration no longer matched the virtual day's. The decision keys both controls as the virtual day's, and the Vitest configuration digest leaves out the engine's deadline preload (present only with timers on). Effect: existing Vitest caches miss once (new digest).
+
+### Net-flag trips (the 13 tests left; MEASURED on 096af588)
+
+The question (whether `--det-record` and `--det-allow-host` count as a declared service) is at `/plan-eng-review` (plan input: new-brain `plan-guard-net-flags-20261204.md`). The tests are unchanged. Each was run alone, per runner, with `node --test --test-name-pattern=<id> test/<file>`, without and with `FENVIX_JOB_SERVICES=1` in the environment (the test helper passes it to every engine run of the test); logs in `harness/exam/backenly-reds/netflag-logs/` (`<file>-off.log`, `<file>-on.log`, `replay-*.log`).
+
+| Test (file:line, both runners unless named) | Flag | Fails without the variable at | Guard line | With `FENVIX_JOB_SERVICES=1` |
+|---|---|---|---|---|
+| `cache-p041.test.js:304` G-2222 net-record: a --det-record session records nothing in the cache (in "refusals kept") | record | :320 `assert.equal(r1.status, 0)`: 1 (the record run is not proven) | `t/a.test.mjs: stream counter.detjs.test:<port>` (jest `t/a.test.js`) | fails at :321: `summary.not_cached_detail` is `{}`, not "network recording (--det-record)" (the service job's cache is off, so nothing is recorded or refused) |
+| `network-p041.test.js:152` G-1416 a connection to a host given with --det-allow-host is an event with its bytes | allow-host | :158 `r1.status`: 1 | `t/a.test.mjs: stream allowed.detjs.test:<port>` | passes |
+| `network-p041.test.js:171` G-1417 G-1419 recorded and replayed bytes are in the fingerprint (globalSetup) | record | :176 `rec.status`: 1 | `t/a.test.mjs: stream svc.detjs.test:<port>` | fails at :210 "two replays identical": 0 of 2 stable (the replays run on the real clock) |
+| `network-p041.test.js:227` G-1418 cassette recordings carry their age | record | :231 status of the record run: 1 | `t/a.test.mjs: stream svc.detjs.test:<port>` (reproduced by hand: the assertion prints no output) | fails at :245: the run with `--det-cassette-max-age=1000` reuses nothing (cache off) |
+| `network-p041.test.js:286` G-1420 G-2165 HTTP/2 over TLS replays with the recorded ALPN | record | :293 `rec.status`: 1 | `t/a.test.mjs: stream 127.0.0.1:<port>; stream h1.detjs.test:<port>; stream h2.detjs.test:<port>` | passes |
+| `network-p041.test.js:421` G-1421 a recorded WebSocket conversation replays alone and shuffled | record | :428 `rec.status`: 1 | `t/a.test.mjs: stream ws.detjs.test:<port>` | passes |
+| `node-p041.test.js:337` G-0129 G-0131 keep-alive connections do not cross tests | record | :342 `rec.status`: 1 | `t/a.test.mjs: stream counter.detjs.test:<port>` | passes |
+| `node-p041.test.js:356` G-0130 a request that differs from the recording is not answered | record | :360 status of the record run: 1 | `t/a.test.mjs: stream counter.detjs.test:<port>` (reproduced by hand) | passes |
+| `parallel-proof-gaps.test.js:885` (a-neg) two lanes connect to two different local ports (vitest only) | neither (a live connection to servers the test's parent process runs) | :99 `r.status`: 1 | `tests/x.test.mjs: stream 127.0.0.1:<port>; tests/y.test.mjs: stream 127.0.0.1:<port>` | passes |
+
+In every row the trip is in the first engine run of the test (the record, allow-host or live run): no test reaches its replay step.
+
+**Replay check.** The cassettes of G-1421 (vitest, jest) and G-0129 (vitest) replayed alone, without the variable, with nothing listening on the cassette's port (`ss -ltn`): `detjs <runner> --det --det-epoch=fixed --det-net=closed` in the fixture, `network=replay`. All three runs **trip the guard**: `not proven: undeclared service: t/a.test.mjs: stream ws.detjs.test:<port>` (and `counter.detjs.test` for G-0129), exit 1, while every test in their traces passed. So the replay path opens a stream the guard sees: `network.js` `track()` calls `svcguard.noteStream` for a replayed socket as for a live one, and the peer of a replayed socket is never a server of this process. No engine code changed for this item (coordinator).
+
+**Side effect of declaring.** With the variable, two tests that pass without it fail (same runs): G-1415 G-1417 (`network-p041.test.js:128`, the local server's `Date` header is the real date, not the virtual 2025-01-01) and G-1421 handshake keys and frame masks (`:416`, 0 of 2 stable): both assume the virtual clock. Declaring a service per test file is therefore not a drop-in fix for these suites either.
+
 
 ### Code review
 
