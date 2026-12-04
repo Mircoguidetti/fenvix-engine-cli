@@ -593,3 +593,6 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 1
   capir (prepare: git 2.43 lacks --no-lazy-fetch), itambox (serial run exceeds 3 x G). No gate verdict here (L4 is
   the coordinator's). Images left: postgres:16 (held by the exited `lmtest` container, see above) and
   testcontainers/ryuk:0.8.1.
+- Final message not delivered: send_message "Report ready: harness/light_measure/REPORT.md at ffd7219e" to
+  session_01YAF6DgzD5Ki3Ueb6Tc64iP was refused (2026-12-04): "Nothing was sent or changed for that session. The server
+  cannot tell which conversation this session belongs to ... Do not retry." Tried once, not retried.
