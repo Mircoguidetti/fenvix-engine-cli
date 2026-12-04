@@ -1,0 +1,1631 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+Applying migration `0_init`
+Applying migration `20260505165052_refresh_tokens_and_billing`
+Applying migration `20260505172103_coupons`
+Applying migration `20260505175417_password_reset_tokens`
+Applying migration `20260505194145_tenant_users_workspaces`
+Applying migration `20260505203049_byo_creds_oauth_mfa_licenses_usage`
+Applying migration `20260505223710_multi_billing_provider`
+Applying migration `20260506181132_billing_credentials_mode`
+Applying migration `20260506234528_end_user_role`
+Applying migration `20260507080817_end_user_roles_catalog`
+Applying migration `20260507104655_plan_kind`
+Applying migration `20260518222302_email_templates_and_verification`
+Applying migration `20260518225401_sessions_ua_ip`
+Applying migration `20260518230329_outbound_webhooks`
+Applying migration `20260518233012_coupon_redemption_idempotency`
+Applying migration `20260518234500_magic_link_tokens`
+Applying migration `20260518234900_account_lockout`
+Applying migration `20260519010000_webauthn_credentials`
+Applying migration `20260519020000_impersonation_audit`
+Applying migration `20260519030000_end_user_organizations`
+Applying migration `20260519140000_tenant_webauthn_credentials`
+Applying migration `20260523101314_credits_and_credit_plans`
+Applying migration `20260527120000_webauthn_challenge_store`
+Applying migration `20260527130000_app_token_generation`
+Applying migration `20260527140000_security_events`
+Applying migration `20260527150000_operator_lockout`
+Applying migration `20260527160000_mfa_throttle`
+Applying migration `20260527170000_app_ip_allowlist_cors`
+Applying migration `20260527180000_mcp_oauth`
+Applying migration `20260527190000_refresh_token_kind`
+Applying migration `20260527200000_billing_enabled_grandfather`
+Applying migration `20260527210000_email_log`
+Applying migration `20260529000000_plan_entitlements`
+Applying migration `20260529010000_org_billing`
+Applying migration `20260529020000_usage_org`
+Applying migration `20260529030000_license_org`
+Applying migration `20260529040000_active_org`
+Applying migration `20260529050000_tenant_magic_link`
+Applying migration `20260531000000_operator_pat`
+Applying migration `20260531040000_api_request_log`
+Applying migration `20260531180000_retention_indexes`
+Applying migration `20260531230000_operator_mcp_oauth`
+Applying migration `20260611004353_jwks_signing_keys`
+Applying migration `20260611013305_idempotency_keys`
+Applying migration `20260611020002_dunning_cases`
+Applying migration `20260611024259_test_live_data_mode`
+Applying migration `20260611062931_application_grants`
+Applying migration `20260611105835_end_user_erasure`
+Applying migration `20260611120000_usage_record_idempotency`
+Applying migration `20260629120000_publishable_key_rotation`
+Applying migration `20260629130000_hosted_portal`
+Applying migration `20260630120000_operator_invites`
+Applying migration `20260630173500_operator_mcp_refresh_scope`
+Applying migration `20260729155909_tenant_limits`
+Applying migration `20260729184644_app_environments_drop_data_mode`
+Applying migration `20260729215440_drop_end_user_lockout_columns`
+Applying migration `20260801120000_oidc_provider`
+Applying migration `20260801160000_coupon_redemption_per_checkout_session`
+Applying migration `20260801170000_scope_billing_provider_keys_by_application`
+Applying migration `20260801170100_app_scoped_list_indexes`
+Applying migration `20260802120000_coupon_redemption_reservations`
+Applying migration `20260802140000_oauth_identity_per_application`
+Applying migration `20260802160000_oauth_identity_index_name`
+Applying migration `20260802170000_grant_scoped_member_default`
+Applying migration `20260802180000_plan_registration_status`
+Applying migration `20260805224307_usage_credit_pricing`
+Applying migration `20260805225843_usage_entitlement_pricing`
+Applying migration `20260805231500_usage_subject_scoped_idempotency`
+Applying migration `20260808090000_trials`
+Applying migration `20260809060000_grant_term_backfill`
+Applying migration `20260809124511_perf_audit_indexes`
+Applying migration `20260818020000_unapplied_payments`
+Applying migration `20260820113000_organization_role_catalog`
+Applying migration `20260820190000_organization_role_disabled`
+Applying migration `20260820200000_application_promote_and_disable`
+Applying migration `20260822233150_trial_redemptions`
+Applying migration `20260823130043_license_entitlement_key`
+Applying migration `20260823140000_credit_idempotency_per_subject`
+Applying migration `20260902120000_devices`
+Applying migration `20260903120000_license_activation_application_fk`
+Applying migration `20260905120000_email_control`
+Applying migration `20260905130000_subscription_import`
+Applying migration `20260906100000_operator_scopes`
+Applying migration `20260906110000_request_log_admitted_scope`
+Applying migration `20260906110500_clear_promoted_scopes`
+Applying migration `20260906120000_workspace_operator_mcp_switch`
+Applying migration `20260907100000_sessions_invalid_before`
+Applying migration `20260912100000_security_event_subject`
+Applying migration `20260914100000_log_retention_indexes`
+Applying migration `20260915100000_refresh_token_session_id`
+Applying migration `20260915120000_refresh_token_session_head_index`
+Applying migration `20260915130000_import_run_heartbeat`
+Applying migration `20260915140000_free_tier_claims`
+Applying migration `20260915160000_email_logs_to_address_index`
+Applying migration `20260919143000_dashboard_hot_path_indexes`
+Applying migration `20260922120000_mcp_grant_organization`
+Applying migration `20260923120000_operator_refresh_active_tenant`
+Applying migration `20260926120000_custom_email_templates`
+Applying migration `20260926180000_email_unsubscribe_category`
+Applying migration `20260927000510_hosted_checkout_sessions`
+Applying migration `20260927013324_webhook_event_mode`
+Applying migration `20260927135137_end_user_welcome_email_pending`
+Applying migration `20260927141304_lifecycle_first_sign_in_and_trial_will_end`
+Applying migration `20260928095906_operator_invite_workspace_binding`
+Applying migration `20260928100124_mfa_used_backup_code_hashes`
+Applying migration `20260928102404_org_free_tier_claims`
+Applying migration `20260928102922_billing_credentials_secrets_updated_at`
+Applying migration `20260928114500_org_free_tier_claim_survives_plan_delete`
+Applying migration `20260929022614_end_user_sign_in_counters`
+Applying migration `20260929022615_end_user_last_sign_in_desc_index`
+Applying migration `20260929022650_end_user_ban`
+Applying migration `20260929024139_end_user_daily_activity`
+Applying migration `20260929025448_session_client_platform`
+Applying migration `20260929030658_end_user_profile_fields`
+Applying migration `20260929030659_profile_schema_version`
+Applying migration `20260929041500_contact_lists`
+Applying migration `20260929050545_contact_erasure_tombstones`
+Applying migration `20260929211359_onboarding_skipped_at`
+Applying migration `20260929222101_end_user_created_via`
+Applying migration `20260929223019_application_reporting_timezone`
+Applying migration `20260929230642_analytics_rollups`
+Applying migration `20260929230643_refresh_tokens_app_live_head_idx`
+Applying migration `20260929234841_refresh_tokens_app_created_at_idx`
+Applying migration `20260930043535_api_key_reveals_end_user_ips`
+Applying migration `20261002182512_dunning_one_open_case`
+Applying migration `20261009103820_checkout_session_buyer_country`
+Applying migration `20261010174118_subscription_price_snapshot`
+Applying migration `20261010174119_subscription_price_backfill`
+Applying migration `20261010183635_billing_credentials_currencies`
+Applying migration `20261010185015_plan_prices`
+Applying migration `20261011023423_coupon_redemption_currency`
+Applying migration `20261011023425_coupon_redemption_currency_backfill`
+Applying migration `20261011024313_support_cases`
+Applying migration `20261011041338_support_case_notes`
+Applying migration `20261011100001_money_v2_01_plan_default_price`
+Applying migration `20261011100002_money_v2_02_money_columns`
+Applying migration `20261011100003_money_v2_03_billing_events`
+Applying migration `20261011100004_money_v2_04_backfill_default_prices`
+Applying migration `20261011100005_money_v2_05_backfill_plan_is_free`
+Applying migration `20261011100006_money_v2_06_backfill_subscription_prices`
+Applying migration `20261011100008_money_v2_08_backfill_payment_prices`
+Applying migration `20261011100009_money_v2_09_backfill_checkout_amounts`
+Applying migration `20261011100010_money_v2_10_backfill_coupon_amounts`
+Applying migration `20261011100011_money_v2_11_backfill_provider_currencies`
+Applying migration `20261011100012_money_v2_12_backfill_refunds`
+Applying migration `20261011100013_money_v2_13_backfill_credit_payments`
+Applying migration `20261011100020_money_v2_20_billing_outbox_retry`
+Applying migration `20261011100030_money_v2_30_payment_currency_no_default`
+Applying migration `20261011100040_money_v2_40_coupon_basis_points`
+Applying migration `20261011100041_money_v2_41_backfill_coupon_basis_points`
+Applying migration `20261011100050_money_v2_50_billing_log_read_indexes`
+Applying migration `20261011100051_money_v2_51_reporting_currency`
+Applying migration `20261013100010_operator_email_confirmation`
+Applying migration `20261014100001_price_and_coupon_column_drop_checks`
+Applying migration `20261014100002_subscription_price_snapshot_constraints`
+Applying migration `20261014100003_currency_lists_not_null`
+Applying migration `20261014100004_remove_billing_config_currency_key`
+Applying migration `20261014100005_plan_prices_live_on_price_rows`
+Applying migration `20261014100006_coupon_terms_live_on_rate_and_amount_rows`
+Applying migration `20261014100007_drop_unused_lockout_columns`
+Applying migration `20261023202912_email_topic_opt_outs`
+Applying migration `20261023220638_subscription_cancel_reason`
+Applying migration `20261024043609_scheduled_email_sends`
+Applying migration `20261024094131_invitation_app_grants`
+Applying migration `20261110132835_portal_domain_verification`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 0_init/
+    └─ migration.sql
+  └─ 20260505165052_refresh_tokens_and_billing/
+    └─ migration.sql
+  └─ 20260505172103_coupons/
+    └─ migration.sql
+  └─ 20260505175417_password_reset_tokens/
+    └─ migration.sql
+  └─ 20260505194145_tenant_users_workspaces/
+    └─ migration.sql
+  └─ 20260505203049_byo_creds_oauth_mfa_licenses_usage/
+    └─ migration.sql
+  └─ 20260505223710_multi_billing_provider/
+    └─ migration.sql
+  └─ 20260506181132_billing_credentials_mode/
+    └─ migration.sql
+  └─ 20260506234528_end_user_role/
+    └─ migration.sql
+  └─ 20260507080817_end_user_roles_catalog/
+    └─ migration.sql
+  └─ 20260507104655_plan_kind/
+    └─ migration.sql
+  └─ 20260518222302_email_templates_and_verification/
+    └─ migration.sql
+  └─ 20260518225401_sessions_ua_ip/
+    └─ migration.sql
+  └─ 20260518230329_outbound_webhooks/
+    └─ migration.sql
+  └─ 20260518233012_coupon_redemption_idempotency/
+    └─ migration.sql
+  └─ 20260518234500_magic_link_tokens/
+    └─ migration.sql
+  └─ 20260518234900_account_lockout/
+    └─ migration.sql
+  └─ 20260519010000_webauthn_credentials/
+    └─ migration.sql
+  └─ 20260519020000_impersonation_audit/
+    └─ migration.sql
+  └─ 20260519030000_end_user_organizations/
+    └─ migration.sql
+  └─ 20260519140000_tenant_webauthn_credentials/
+    └─ migration.sql
+  └─ 20260523101314_credits_and_credit_plans/
+    └─ migration.sql
+  └─ 20260527120000_webauthn_challenge_store/
+    └─ migration.sql
+  └─ 20260527130000_app_token_generation/
+    └─ migration.sql
+  └─ 20260527140000_security_events/
+    └─ migration.sql
+  └─ 20260527150000_operator_lockout/
+    └─ migration.sql
+  └─ 20260527160000_mfa_throttle/
+    └─ migration.sql
+  └─ 20260527170000_app_ip_allowlist_cors/
+    └─ migration.sql
+  └─ 20260527180000_mcp_oauth/
+    └─ migration.sql
+  └─ 20260527190000_refresh_token_kind/
+    └─ migration.sql
+  └─ 20260527200000_billing_enabled_grandfather/
+    └─ migration.sql
+  └─ 20260527210000_email_log/
+    └─ migration.sql
+  └─ 20260529000000_plan_entitlements/
+    └─ migration.sql
+  └─ 20260529010000_org_billing/
+    └─ migration.sql
+  └─ 20260529020000_usage_org/
+    └─ migration.sql
+  └─ 20260529030000_license_org/
+    └─ migration.sql
+  └─ 20260529040000_active_org/
+    └─ migration.sql
+  └─ 20260529050000_tenant_magic_link/
+    └─ migration.sql
+  └─ 20260531000000_operator_pat/
+    └─ migration.sql
+  └─ 20260531040000_api_request_log/
+    └─ migration.sql
+  └─ 20260531180000_retention_indexes/
+    └─ migration.sql
+  └─ 20260531230000_operator_mcp_oauth/
+    └─ migration.sql
+  └─ 20260611004353_jwks_signing_keys/
+    └─ migration.sql
+  └─ 20260611013305_idempotency_keys/
+    └─ migration.sql
+  └─ 20260611020002_dunning_cases/
+    └─ migration.sql
+  └─ 20260611024259_test_live_data_mode/
+    └─ migration.sql
+  └─ 20260611062931_application_grants/
+    └─ migration.sql
+  └─ 20260611105835_end_user_erasure/
+    └─ migration.sql
+  └─ 20260611120000_usage_record_idempotency/
+    └─ migration.sql
+  └─ 20260629120000_publishable_key_rotation/
+    └─ migration.sql
+  └─ 20260629130000_hosted_portal/
+    └─ migration.sql
+  └─ 20260630120000_operator_invites/
+    └─ migration.sql
+  └─ 20260630173500_operator_mcp_refresh_scope/
+    └─ migration.sql
+  └─ 20260729155909_tenant_limits/
+    └─ migration.sql
+  └─ 20260729184644_app_environments_drop_data_mode/
+    └─ migration.sql
+  └─ 20260729215440_drop_end_user_lockout_columns/
+    └─ migration.sql
+  └─ 20260801120000_oidc_provider/
+    └─ migration.sql
+  └─ 20260801160000_coupon_redemption_per_checkout_session/
+    └─ migration.sql
+  └─ 20260801170000_scope_billing_provider_keys_by_application/
+    └─ migration.sql
+  └─ 20260801170100_app_scoped_list_indexes/
+    └─ migration.sql
+  └─ 20260802120000_coupon_redemption_reservations/
+    └─ migration.sql
+  └─ 20260802140000_oauth_identity_per_application/
+    └─ migration.sql
+  └─ 20260802160000_oauth_identity_index_name/
+    └─ migration.sql
+  └─ 20260802170000_grant_scoped_member_default/
+    └─ migration.sql
+  └─ 20260802180000_plan_registration_status/
+    └─ migration.sql
+  └─ 20260805224307_usage_credit_pricing/
+    └─ migration.sql
+  └─ 20260805225843_usage_entitlement_pricing/
+    └─ migration.sql
+  └─ 20260805231500_usage_subject_scoped_idempotency/
+    └─ migration.sql
+  └─ 20260808090000_trials/
+    └─ migration.sql
+  └─ 20260809060000_grant_term_backfill/
+    └─ migration.sql
+  └─ 20260809124511_perf_audit_indexes/
+    └─ migration.sql
+  └─ 20260818020000_unapplied_payments/
+    └─ migration.sql
+  └─ 20260820113000_organization_role_catalog/
+    └─ migration.sql
+  └─ 20260820190000_organization_role_disabled/
+    └─ migration.sql
+  └─ 20260820200000_application_promote_and_disable/
+    └─ migration.sql
+  └─ 20260822233150_trial_redemptions/
+    └─ migration.sql
+  └─ 20260823130043_license_entitlement_key/
+    └─ migration.sql
+  └─ 20260823140000_credit_idempotency_per_subject/
+    └─ migration.sql
+  └─ 20260902120000_devices/
+    └─ migration.sql
+  └─ 20260903120000_license_activation_application_fk/
+    └─ migration.sql
+  └─ 20260905120000_email_control/
+    └─ migration.sql
+  └─ 20260905130000_subscription_import/
+    └─ migration.sql
+  └─ 20260906100000_operator_scopes/
+    └─ migration.sql
+  └─ 20260906110000_request_log_admitted_scope/
+    └─ migration.sql
+  └─ 20260906110500_clear_promoted_scopes/
+    └─ migration.sql
+  └─ 20260906120000_workspace_operator_mcp_switch/
+    └─ migration.sql
+  └─ 20260907100000_sessions_invalid_before/
+    └─ migration.sql
+  └─ 20260912100000_security_event_subject/
+    └─ migration.sql
+  └─ 20260914100000_log_retention_indexes/
+    └─ migration.sql
+  └─ 20260915100000_refresh_token_session_id/
+    └─ migration.sql
+  └─ 20260915120000_refresh_token_session_head_index/
+    └─ migration.sql
+  └─ 20260915130000_import_run_heartbeat/
+    └─ migration.sql
+  └─ 20260915140000_free_tier_claims/
+    └─ migration.sql
+  └─ 20260915160000_email_logs_to_address_index/
+    └─ migration.sql
+  └─ 20260919143000_dashboard_hot_path_indexes/
+    └─ migration.sql
+  └─ 20260922120000_mcp_grant_organization/
+    └─ migration.sql
+  └─ 20260923120000_operator_refresh_active_tenant/
+    └─ migration.sql
+  └─ 20260926120000_custom_email_templates/
+    └─ migration.sql
+  └─ 20260926180000_email_unsubscribe_category/
+    └─ migration.sql
+  └─ 20260927000510_hosted_checkout_sessions/
+    └─ migration.sql
+  └─ 20260927013324_webhook_event_mode/
+    └─ migration.sql
+  └─ 20260927135137_end_user_welcome_email_pending/
+    └─ migration.sql
+  └─ 20260927141304_lifecycle_first_sign_in_and_trial_will_end/
+    └─ migration.sql
+  └─ 20260928095906_operator_invite_workspace_binding/
+    └─ migration.sql
+  └─ 20260928100124_mfa_used_backup_code_hashes/
+    └─ migration.sql
+  └─ 20260928102404_org_free_tier_claims/
+    └─ migration.sql
+  └─ 20260928102922_billing_credentials_secrets_updated_at/
+    └─ migration.sql
+  └─ 20260928114500_org_free_tier_claim_survives_plan_delete/
+    └─ migration.sql
+  └─ 20260929022614_end_user_sign_in_counters/
+    └─ migration.sql
+  └─ 20260929022615_end_user_last_sign_in_desc_index/
+    └─ migration.sql
+  └─ 20260929022650_end_user_ban/
+    └─ migration.sql
+  └─ 20260929024139_end_user_daily_activity/
+    └─ migration.sql
+  └─ 20260929025448_session_client_platform/
+    └─ migration.sql
+  └─ 20260929030658_end_user_profile_fields/
+    └─ migration.sql
+  └─ 20260929030659_profile_schema_version/
+    └─ migration.sql
+  └─ 20260929041500_contact_lists/
+    └─ migration.sql
+  └─ 20260929050545_contact_erasure_tombstones/
+    └─ migration.sql
+  └─ 20260929211359_onboarding_skipped_at/
+    └─ migration.sql
+  └─ 20260929222101_end_user_created_via/
+    └─ migration.sql
+  └─ 20260929223019_application_reporting_timezone/
+    └─ migration.sql
+  └─ 20260929230642_analytics_rollups/
+    └─ migration.sql
+  └─ 20260929230643_refresh_tokens_app_live_head_idx/
+    └─ migration.sql
+  └─ 20260929234841_refresh_tokens_app_created_at_idx/
+    └─ migration.sql
+  └─ 20260930043535_api_key_reveals_end_user_ips/
+    └─ migration.sql
+  └─ 20261002182512_dunning_one_open_case/
+    └─ migration.sql
+  └─ 20261009103820_checkout_session_buyer_country/
+    └─ migration.sql
+  └─ 20261010174118_subscription_price_snapshot/
+    └─ migration.sql
+  └─ 20261010174119_subscription_price_backfill/
+    └─ migration.sql
+  └─ 20261010183635_billing_credentials_currencies/
+    └─ migration.sql
+  └─ 20261010185015_plan_prices/
+    └─ migration.sql
+  └─ 20261011023423_coupon_redemption_currency/
+    └─ migration.sql
+  └─ 20261011023425_coupon_redemption_currency_backfill/
+    └─ migration.sql
+  └─ 20261011024313_support_cases/
+    └─ migration.sql
+  └─ 20261011041338_support_case_notes/
+    └─ migration.sql
+  └─ 20261011100001_money_v2_01_plan_default_price/
+    └─ migration.sql
+  └─ 20261011100002_money_v2_02_money_columns/
+    └─ migration.sql
+  └─ 20261011100003_money_v2_03_billing_events/
+    └─ migration.sql
+  └─ 20261011100004_money_v2_04_backfill_default_prices/
+    └─ migration.sql
+  └─ 20261011100005_money_v2_05_backfill_plan_is_free/
+    └─ migration.sql
+  └─ 20261011100006_money_v2_06_backfill_subscription_prices/
+    └─ migration.sql
+  └─ 20261011100008_money_v2_08_backfill_payment_prices/
+    └─ migration.sql
+  └─ 20261011100009_money_v2_09_backfill_checkout_amounts/
+    └─ migration.sql
+  └─ 20261011100010_money_v2_10_backfill_coupon_amounts/
+    └─ migration.sql
+  └─ 20261011100011_money_v2_11_backfill_provider_currencies/
+    └─ migration.sql
+  └─ 20261011100012_money_v2_12_backfill_refunds/
+    └─ migration.sql
+  └─ 20261011100013_money_v2_13_backfill_credit_payments/
+    └─ migration.sql
+  └─ 20261011100020_money_v2_20_billing_outbox_retry/
+    └─ migration.sql
+  └─ 20261011100030_money_v2_30_payment_currency_no_default/
+    └─ migration.sql
+  └─ 20261011100040_money_v2_40_coupon_basis_points/
+    └─ migration.sql
+  └─ 20261011100041_money_v2_41_backfill_coupon_basis_points/
+    └─ migration.sql
+  └─ 20261011100050_money_v2_50_billing_log_read_indexes/
+    └─ migration.sql
+  └─ 20261011100051_money_v2_51_reporting_currency/
+    └─ migration.sql
+  └─ 20261013100010_operator_email_confirmation/
+    └─ migration.sql
+  └─ 20261014100001_price_and_coupon_column_drop_checks/
+    └─ migration.sql
+  └─ 20261014100002_subscription_price_snapshot_constraints/
+    └─ migration.sql
+  └─ 20261014100003_currency_lists_not_null/
+    └─ migration.sql
+  └─ 20261014100004_remove_billing_config_currency_key/
+    └─ migration.sql
+  └─ 20261014100005_plan_prices_live_on_price_rows/
+    └─ migration.sql
+  └─ 20261014100006_coupon_terms_live_on_rate_and_amount_rows/
+    └─ migration.sql
+  └─ 20261014100007_drop_unused_lockout_columns/
+    └─ migration.sql
+  └─ 20261023202912_email_topic_opt_outs/
+    └─ migration.sql
+  └─ 20261023220638_subscription_cancel_reason/
+    └─ migration.sql
+  └─ 20261024043609_scheduled_email_sends/
+    └─ migration.sql
+  └─ 20261024094131_invitation_app_grants/
+    └─ migration.sql
+  └─ 20261110132835_portal_domain_verification/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+[90mstderr[2m | test/auth.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/auth.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2211[2mms[22m[39m
+[90mstderr[2m | test/license-org-key.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/license-org-key.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/license-org-key.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/license-org-key.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1667[2mms[22m[39m
+   [33m[2m✓[22m[39m License — org-pooled key delivery (#27)[2m > [22moperator obtains a usable key for a provisioned org license; verify then succeeds [33m558[2mms[22m[39m
+[90mstderr[2m | test/trial-eligibility.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/trial-eligibility.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/trial-eligibility.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/trial-eligibility.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2407[2mms[22m[39m
+   [33m[2m✓[22m[39m trial eligibility[2m > [22monce_per_application: a trial on ANY plan spends the one slot [33m513[2mms[22m[39m
+[90mstderr[2m | test/users-me-update.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/users-me-update.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/users-me-update.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1919[2mms[22m[39m
+   [33m[2m✓[22m[39m PATCH /api/v1/users/me — self-service metadata[2m > [22mwrites metadata for the calling user and returns the updated record [33m378[2mms[22m[39m
+[90mstderr[2m | test/checkout-geo-routing.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-geo-routing.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-geo-routing.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/checkout-geo-routing.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1122[2mms[22m[39m
+   [33m[2m✓[22m[39m checkout routing by buyer country[2m > [22mmulti-provider: configure stripe+paypal+razorpay; geo router picks razorpay for IN, stripe globally [33m532[2mms[22m[39m
+ [32m✓[39m test/organization-role-cache-pubsub.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 650[2mms[22m[39m
+   [33m[2m✓[22m[39m organization-role cache: cross-replica invalidation[2m > [22mserves nothing from cache until the subscription is confirmed [33m402[2mms[22m[39m
+[90mstderr[2m | test/email-failure-token-withhold.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/email-failure-token-withhold.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/email-failure-token-withhold.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/email-failure-token-withhold.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1329[2mms[22m[39m
+[90mstderr[2m | test/operator-mcp-lists-and-profile.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-lists-and-profile.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-lists-and-profile.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/operator-mcp-lists-and-profile.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1729[2mms[22m[39m
+   [33m[2m✓[22m[39m operator MCP profile and list tools[2m > [22mgoverns each tool by the scope its REST route declares [33m303[2mms[22m[39m
+   [33m[2m✓[22m[39m operator MCP profile and list tools[2m > [22mcreates, changes, archives and restores a list, and takes a member off it [33m334[2mms[22m[39m
+[90mstderr[2m | test/contact-lists-tenant.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/contact-lists-tenant.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/contact-lists-tenant.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1982[2mms[22m[39m
+   [33m[2m✓[22m[39m tenant list management[2m > [22mcreates a list with defaults that keep browsers out [33m334[2mms[22m[39m
+[90mstderr[2m | test/coupon-preview-currency.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/coupon-preview-currency.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/coupon-preview-currency.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 2965[2mms[22m[39m
+   [33m[2m✓[22m[39m coupon preview in the currency checkout selects[2m > [22mquotes a percent coupon against the INR price a buyer in India is charged [33m658[2mms[22m[39m
+   [33m[2m✓[22m[39m coupon preview in the currency checkout selects[2m > [22mtakes `currency` from a secret key and refuses it from a publishable key, as checkout does [33m369[2mms[22m[39m
+   [33m[2m✓[22m[39m coupon preview in the currency checkout selects[2m > [22mdoes not let a country a browser merely states select the local price [33m375[2mms[22m[39m
+   [33m[2m✓[22m[39m coupon preview in the currency checkout selects[2m > [22mkeeps a credit pack on the default price for a country a browser states, even when the Application says any [33m430[2mms[22m[39m
+   [33m[2m✓[22m[39m coupon preview in the currency checkout selects[2m > [22mquotes a subscriber in the currency they already pay in, with no country given [33m504[2mms[22m[39m
+[90mstderr[2m | test/step-up-passkey.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/step-up-passkey.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/step-up-passkey.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1699[2mms[22m[39m
+   [33m[2m✓[22m[39m passkey enrollment step-up[2m > [22ma stolen access token alone cannot start enrollment [33m390[2mms[22m[39m
+[90mstderr[2m | test/oauth-provider-list.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/oauth-provider-list.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/oauth-provider-list.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/oauth-provider-list.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2167[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /api/v1/auth/oauth/providers[2m > [22mlists only providers with both a public config and a client secret [33m499[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /api/v1/auth/oauth/providers[2m > [22mis rate-limited like the other publishable-key reads [33m578[2mms[22m[39m
+[90mstderr[2m | test/cancel-timing-contract.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/cancel-timing-contract.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/cancel-timing-contract.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/cancel-timing-contract.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1452[2mms[22m[39m
+   [33m[2m✓[22m[39m cancellation timing: the predicate and the server agree[2m > [22mprovider-backed, ACTIVE, with a period end → scheduled, and the copy says so [33m424[2mms[22m[39m
+[90mstderr[2m | test/analytics-cache.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/analytics-cache.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/analytics-cache.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2m20 concurrent cold requests compute each section once
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2m20 concurrent cold requests compute each section once
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2m20 concurrent cold requests compute each section once
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2m20 concurrent cold requests compute each section once
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2mthe cached value is shared across callers and never holds who asked
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2mthe cached value is shared across callers and never holds who asked
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2mturning billing on or off never serves the other state from cache
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2mturning billing on or off never serves the other state from cache
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2ma named section the caller may not see is refused before any section is computed
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2ma named section the caller may not see is refused before any section is computed
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2mcounts computations, not requests: cache hits never use up the allowance
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2mcounts computations, not requests: cache hits never use up the allowance
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2mMCP calls draw on the same per-operator allowance as the REST route
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+[90mstderr[2m | test/analytics-cache.test.ts[2m > [22m[2musers analytics cache[2m > [22m[2mMCP calls draw on the same per-operator allowance as the REST route
+[22m[39m[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:6379
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+
+ [31m❯[39m test/analytics-cache.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m6 failed[39m[2m)[22m[33m 6445[2mms[22m[39m
+[31m   [31m×[31m users analytics cache[2m > [22m20 concurrent cold requests compute each section once[33m 607[2mms[22m[31m[39m
+[31m     → Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.[39m
+[31m   [31m×[31m users analytics cache[2m > [22mthe cached value is shared across callers and never holds who asked[33m 650[2mms[22m[31m[39m
+[31m     → Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.[39m
+[31m   [31m×[31m users analytics cache[2m > [22mturning billing on or off never serves the other state from cache[33m 853[2mms[22m[31m[39m
+[31m     → Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.[39m
+[31m   [31m×[31m users analytics cache[2m > [22ma named section the caller may not see is refused before any section is computed[33m 1054[2mms[22m[31m[39m
+[31m     → Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.[39m
+[31m   [31m×[31m users analytics cache[2m > [22mcounts computations, not requests: cache hits never use up the allowance[33m 1255[2mms[22m[31m[39m
+[31m     → Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.[39m
+[31m   [31m×[31m users analytics cache[2m > [22mMCP calls draw on the same per-operator allowance as the REST route[33m 1454[2mms[22m[31m[39m
+[31m     → Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.[39m
+[90mstderr[2m | test/billing-subject-exclusivity.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-subject-exclusivity.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-subject-exclusivity.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/billing-subject-exclusivity.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1631[2mms[22m[39m
+   [33m[2m✓[22m[39m billing subject is exclusive per Application (#431)[2m > [22mrefuses an organization on a user-subject Application [33m361[2mms[22m[39m
+   [33m[2m✓[22m[39m billing subject is exclusive per Application (#431)[2m > [22mrefuses to change the subject once subscriptions exist under it [33m333[2mms[22m[39m
+ [31m❯[39m test/ssrf-guard.test.ts [2m([22m[2m24 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 1187[2mms[22m[39m
+   [33m[2m✓[22m[39m isPrivateIp[2m > [22mflags private / loopback / link-local / metadata ranges [33m468[2mms[22m[39m
+[31m   [31m×[31m assertSafeUrlResolved returns the addresses it approved[2m > [22mreturns at least one address for a public host[90m 30[2mms[22m[31m[39m
+[31m     → Refusing to fetch this URL: DNS resolution failed for "example.com".[39m
+[90mstderr[2m | test/license-org.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/license-org.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/license-org.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/license-org.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1393[2mms[22m[39m
+[90mstderr[2m | test/signup-mode.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/signup-mode.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/signup-mode.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/signup-mode.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1512[2mms[22m[39m
+   [33m[2m✓[22m[39m Sign-up mode (public / secret_only / invite_only)[2m > [22mpublic (default)[2m > [22m201: publishable key may create a user [33m368[2mms[22m[39m
+[90mstderr[2m | test/checkout-return-url.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-return-url.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/checkout-return-url.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 2882[2mms[22m[39m
+   [33m[2m✓[22m[39m checkout return URLs[2m > [22mwarns, and still returns a checkout, for an unregistered origin [33m566[2mms[22m[39m
+   [33m[2m✓[22m[39m checkout return URLs[2m > [22mdoes not warn for a registered origin, by appUrl or by redirect URL [33m772[2mms[22m[39m
+[90mstderr[2m | test/operator-mcp-members.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-members.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/operator-mcp-members.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1212[2mms[22m[39m
+   [33m[2m✓[22m[39m Operator MCP member tools[2m > [22minvite → list → revoke [33m328[2mms[22m[39m
+[90mstderr[2m | test/admin-tenant-members.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/admin-tenant-members.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/admin-tenant-members.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/admin-tenant-members.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1993[2mms[22m[39m
+   [33m[2m✓[22m[39m admin: add an operator to a workspace[2m > [22mthe operator can actually open the workspace afterwards [33m407[2mms[22m[39m
+   [33m[2m✓[22m[39m admin: add an operator to a workspace[2m > [22mrecords a security event when a membership is actually created [33m820[2mms[22m[39m
+[90mstderr[2m | test/provider-currency-validation.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/provider-currency-validation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+{"level":30,"time":1796412138275,"pid":367,"hostname":"vm","reqId":"beaa0a3b-21fe-475c-bd36-34244db5dbb9","req":{"method":"POST","url":"/api/v1/tenant/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138308,"pid":367,"hostname":"vm","reqId":"beaa0a3b-21fe-475c-bd36-34244db5dbb9","res":{"statusCode":201},"responseTime":32.49098200000299,"msg":"request completed"}
+{"level":30,"time":1796412138309,"pid":367,"hostname":"vm","reqId":"8424a26b-cf59-41fb-ae67-eba37f9d0133","req":{"method":"POST","url":"/api/v1/tenant/applications/","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138346,"pid":367,"hostname":"vm","reqId":"8424a26b-cf59-41fb-ae67-eba37f9d0133","res":{"statusCode":201},"responseTime":37.05219300001045,"msg":"request completed"}
+{"level":30,"time":1796412138346,"pid":367,"hostname":"vm","reqId":"8095819e-b45c-46ec-be01-88e8c21e36e0","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9del3v02vu7da7pngyktwu/api-keys","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138358,"pid":367,"hostname":"vm","reqId":"8095819e-b45c-46ec-be01-88e8c21e36e0","res":{"statusCode":201},"responseTime":11.673368999996455,"msg":"request completed"}
+{"level":30,"time":1796412138379,"pid":367,"hostname":"vm","reqId":"e43175b2-f8ed-425d-b712-a7f96d682262","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9del3v02vu7da7pngyktwu/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138426,"pid":367,"hostname":"vm","reqId":"e43175b2-f8ed-425d-b712-a7f96d682262","res":{"statusCode":201},"responseTime":47.18823299999349,"msg":"request completed"}
+{"level":30,"time":1796412138427,"pid":367,"hostname":"vm","reqId":"fc807d1d-0aba-48d4-8d56-f82986068820","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9del3v02vu7da7pngyktwu/plans/pro/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138446,"pid":367,"hostname":"vm","reqId":"fc807d1d-0aba-48d4-8d56-f82986068820","res":{"statusCode":200},"responseTime":19.391118000014103,"msg":"request completed"}
+{"level":30,"time":1796412138449,"pid":367,"hostname":"vm","reqId":"ff531bca-d32a-4798-b58d-ab7eaa3080b1","req":{"method":"POST","url":"/api/v1/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138490,"pid":367,"hostname":"vm","reqId":"ff531bca-d32a-4798-b58d-ab7eaa3080b1","res":{"statusCode":201},"responseTime":40.928604999993695,"msg":"request completed"}
+{"level":30,"time":1796412138501,"pid":367,"hostname":"vm","reqId":"bb3f5416-68ac-4aec-ae3d-180be42c9ce9","req":{"method":"PATCH","url":"/api/v1/tenant/applications/cmx9del3v02vu7da7pngyktwu/billing-credentials/paypal","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138507,"pid":367,"hostname":"vm","reqId":"bb3f5416-68ac-4aec-ae3d-180be42c9ce9","res":{"statusCode":400},"responseTime":5.5772390000056475,"msg":"request completed"}
+{"level":30,"time":1796412138590,"pid":367,"hostname":"vm","reqId":"0e2aa939-dc18-4e14-8587-a6130cec252a","req":{"method":"POST","url":"/api/v1/tenant/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138620,"pid":367,"hostname":"vm","reqId":"0e2aa939-dc18-4e14-8587-a6130cec252a","res":{"statusCode":201},"responseTime":29.46254900000349,"msg":"request completed"}
+{"level":30,"time":1796412138621,"pid":367,"hostname":"vm","reqId":"914540c9-4817-4609-bc77-947e9f7f33b9","req":{"method":"POST","url":"/api/v1/tenant/applications/","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138639,"pid":367,"hostname":"vm","reqId":"914540c9-4817-4609-bc77-947e9f7f33b9","res":{"statusCode":201},"responseTime":18.631102999992436,"msg":"request completed"}
+{"level":30,"time":1796412138640,"pid":367,"hostname":"vm","reqId":"34cbf3df-8203-4dd7-9ba8-fde60a96a05c","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9delc402xa7da7gq036iwx/api-keys","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138650,"pid":367,"hostname":"vm","reqId":"34cbf3df-8203-4dd7-9ba8-fde60a96a05c","res":{"statusCode":201},"responseTime":9.628964999996242,"msg":"request completed"}
+{"level":30,"time":1796412138671,"pid":367,"hostname":"vm","reqId":"1c3bcb9b-5f4a-486c-98b7-725f8b8e7c2e","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9delc402xa7da7gq036iwx/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138706,"pid":367,"hostname":"vm","reqId":"1c3bcb9b-5f4a-486c-98b7-725f8b8e7c2e","res":{"statusCode":201},"responseTime":34.654248999999254,"msg":"request completed"}
+{"level":30,"time":1796412138707,"pid":367,"hostname":"vm","reqId":"89adec14-8310-48d4-a3ea-c502f83bf850","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9delc402xa7da7gq036iwx/plans/pro/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138733,"pid":367,"hostname":"vm","reqId":"89adec14-8310-48d4-a3ea-c502f83bf850","res":{"statusCode":200},"responseTime":25.57584200000565,"msg":"request completed"}
+{"level":30,"time":1796412138735,"pid":367,"hostname":"vm","reqId":"655a7256-9529-4825-ba68-adac66d876d6","req":{"method":"POST","url":"/api/v1/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138772,"pid":367,"hostname":"vm","reqId":"655a7256-9529-4825-ba68-adac66d876d6","res":{"statusCode":201},"responseTime":36.643960999994306,"msg":"request completed"}
+{"level":30,"time":1796412138775,"pid":367,"hostname":"vm","reqId":"ba482b31-da7f-43f1-83f9-c8d29f78e7dc","req":{"method":"PATCH","url":"/api/v1/tenant/applications/cmx9delc402xa7da7gq036iwx/billing-credentials/razorpay","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138781,"pid":367,"hostname":"vm","reqId":"ba482b31-da7f-43f1-83f9-c8d29f78e7dc","res":{"statusCode":400},"responseTime":5.936180999997305,"msg":"request completed"}
+{"level":30,"time":1796412138828,"pid":367,"hostname":"vm","reqId":"819de536-71ce-4483-bb0d-f38a102133e7","req":{"method":"POST","url":"/api/v1/tenant/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138861,"pid":367,"hostname":"vm","reqId":"819de536-71ce-4483-bb0d-f38a102133e7","res":{"statusCode":201},"responseTime":32.34694299999683,"msg":"request completed"}
+{"level":30,"time":1796412138861,"pid":367,"hostname":"vm","reqId":"fd667b2e-c495-4aed-8ffc-2c7aee3caff2","req":{"method":"POST","url":"/api/v1/tenant/applications/","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138880,"pid":367,"hostname":"vm","reqId":"fd667b2e-c495-4aed-8ffc-2c7aee3caff2","res":{"statusCode":201},"responseTime":19.041209999995772,"msg":"request completed"}
+{"level":30,"time":1796412138881,"pid":367,"hostname":"vm","reqId":"9d411923-3627-425d-9afb-27798d350639","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9delit02yn7da7d2dvrh5v/api-keys","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138891,"pid":367,"hostname":"vm","reqId":"9d411923-3627-425d-9afb-27798d350639","res":{"statusCode":201},"responseTime":9.795026000007056,"msg":"request completed"}
+{"level":30,"time":1796412138910,"pid":367,"hostname":"vm","reqId":"1cf43717-b3f5-4424-b7c7-a23a30e18dac","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9delit02yn7da7d2dvrh5v/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138940,"pid":367,"hostname":"vm","reqId":"1cf43717-b3f5-4424-b7c7-a23a30e18dac","res":{"statusCode":201},"responseTime":29.085199000008288,"msg":"request completed"}
+{"level":30,"time":1796412138940,"pid":367,"hostname":"vm","reqId":"d1cd6551-5024-471d-ab2f-45c51b0351f8","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9delit02yn7da7d2dvrh5v/plans/pro/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138954,"pid":367,"hostname":"vm","reqId":"d1cd6551-5024-471d-ab2f-45c51b0351f8","res":{"statusCode":200},"responseTime":13.64387899999565,"msg":"request completed"}
+{"level":30,"time":1796412138957,"pid":367,"hostname":"vm","reqId":"411dbc37-d313-489a-8e96-aff48ee64d39","req":{"method":"POST","url":"/api/v1/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412138997,"pid":367,"hostname":"vm","reqId":"411dbc37-d313-489a-8e96-aff48ee64d39","res":{"statusCode":201},"responseTime":40.66310600000725,"msg":"request completed"}
+{"level":30,"time":1796412138999,"pid":367,"hostname":"vm","reqId":"37f32ad2-f065-43b8-9916-fd622b9d12cc","req":{"method":"PATCH","url":"/api/v1/tenant/applications/cmx9delit02yn7da7d2dvrh5v/billing-credentials/stripe","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139004,"pid":367,"hostname":"vm","reqId":"37f32ad2-f065-43b8-9916-fd622b9d12cc","res":{"statusCode":400},"responseTime":4.3607800000027055,"msg":"request completed"}
+{"level":30,"time":1796412139094,"pid":367,"hostname":"vm","reqId":"731f2777-db2c-4db6-be1e-52b33a2f8ed5","req":{"method":"POST","url":"/api/v1/tenant/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139132,"pid":367,"hostname":"vm","reqId":"731f2777-db2c-4db6-be1e-52b33a2f8ed5","res":{"statusCode":201},"responseTime":38.424975999994786,"msg":"request completed"}
+{"level":30,"time":1796412139133,"pid":367,"hostname":"vm","reqId":"b00d83b0-da21-454f-a4d0-0a6aaf92a893","req":{"method":"POST","url":"/api/v1/tenant/applications/","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139160,"pid":367,"hostname":"vm","reqId":"b00d83b0-da21-454f-a4d0-0a6aaf92a893","res":{"statusCode":201},"responseTime":26.88814199999615,"msg":"request completed"}
+{"level":30,"time":1796412139161,"pid":367,"hostname":"vm","reqId":"5a7acf8d-837b-4086-8add-0b797db55303","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9delqf03007da7dixc6esz/api-keys","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139172,"pid":367,"hostname":"vm","reqId":"5a7acf8d-837b-4086-8add-0b797db55303","res":{"statusCode":201},"responseTime":11.859452999997302,"msg":"request completed"}
+{"level":30,"time":1796412139193,"pid":367,"hostname":"vm","reqId":"226e1f5e-5651-47e4-a763-52ae550d81ee","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9delqf03007da7dixc6esz/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139221,"pid":367,"hostname":"vm","reqId":"226e1f5e-5651-47e4-a763-52ae550d81ee","res":{"statusCode":201},"responseTime":27.77025300000969,"msg":"request completed"}
+{"level":30,"time":1796412139221,"pid":367,"hostname":"vm","reqId":"f5c1f691-a030-4b95-8ccb-9652fe83caf2","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9delqf03007da7dixc6esz/plans/pro/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139236,"pid":367,"hostname":"vm","reqId":"f5c1f691-a030-4b95-8ccb-9652fe83caf2","res":{"statusCode":200},"responseTime":14.969937000001664,"msg":"request completed"}
+{"level":30,"time":1796412139239,"pid":367,"hostname":"vm","reqId":"3d206ada-03f8-4691-b224-6298b010c87a","req":{"method":"POST","url":"/api/v1/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139270,"pid":367,"hostname":"vm","reqId":"3d206ada-03f8-4691-b224-6298b010c87a","res":{"statusCode":201},"responseTime":31.182211000006646,"msg":"request completed"}
+{"level":30,"time":1796412139274,"pid":367,"hostname":"vm","reqId":"77a8d8f0-5808-4ccf-8c7e-ce1bfbb28624","req":{"method":"PATCH","url":"/api/v1/tenant/applications/cmx9delqf03007da7dixc6esz/billing-credentials/stripe","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139279,"pid":367,"hostname":"vm","reqId":"77a8d8f0-5808-4ccf-8c7e-ce1bfbb28624","res":{"statusCode":400},"responseTime":5.72087800000736,"msg":"request completed"}
+{"level":30,"time":1796412139347,"pid":367,"hostname":"vm","reqId":"309730fe-1d6c-443d-8df0-590ccbe89633","req":{"method":"POST","url":"/api/v1/tenant/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139374,"pid":367,"hostname":"vm","reqId":"309730fe-1d6c-443d-8df0-590ccbe89633","res":{"statusCode":201},"responseTime":25.971776000005775,"msg":"request completed"}
+{"level":30,"time":1796412139374,"pid":367,"hostname":"vm","reqId":"3f2aab44-84c7-42e7-87ce-37873e03f123","req":{"method":"POST","url":"/api/v1/tenant/applications/","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139390,"pid":367,"hostname":"vm","reqId":"3f2aab44-84c7-42e7-87ce-37873e03f123","res":{"statusCode":201},"responseTime":16.404727000001003,"msg":"request completed"}
+{"level":30,"time":1796412139391,"pid":367,"hostname":"vm","reqId":"7aacd97a-7e52-48e8-9474-003b283dfc49","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9delx1031d7da7qstdzjse/api-keys","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139400,"pid":367,"hostname":"vm","reqId":"7aacd97a-7e52-48e8-9474-003b283dfc49","res":{"statusCode":201},"responseTime":8.838466000001063,"msg":"request completed"}
+{"level":30,"time":1796412139416,"pid":367,"hostname":"vm","reqId":"b76abef0-df42-4bdc-b720-4131e7dae145","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9delx1031d7da7qstdzjse/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139445,"pid":367,"hostname":"vm","reqId":"b76abef0-df42-4bdc-b720-4131e7dae145","res":{"statusCode":201},"responseTime":28.202640000003157,"msg":"request completed"}
+{"level":30,"time":1796412139445,"pid":367,"hostname":"vm","reqId":"2371e19a-a696-4b61-9d2e-28c9483ea318","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9delx1031d7da7qstdzjse/plans/pro/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139458,"pid":367,"hostname":"vm","reqId":"2371e19a-a696-4b61-9d2e-28c9483ea318","res":{"statusCode":200},"responseTime":12.51106799999252,"msg":"request completed"}
+{"level":30,"time":1796412139460,"pid":367,"hostname":"vm","reqId":"e9d1edb8-e96a-4299-8dea-a61856d7a4b3","req":{"method":"POST","url":"/api/v1/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139489,"pid":367,"hostname":"vm","reqId":"e9d1edb8-e96a-4299-8dea-a61856d7a4b3","res":{"statusCode":201},"responseTime":28.523461000004318,"msg":"request completed"}
+{"level":30,"time":1796412139489,"pid":367,"hostname":"vm","reqId":"1803ab8c-6a4f-4ebf-a97e-07b456ba33af","req":{"method":"GET","url":"/api/v1/tenant/applications/cmx9delx1031d7da7qstdzjse/billing/providers","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139493,"pid":367,"hostname":"vm","reqId":"1803ab8c-6a4f-4ebf-a97e-07b456ba33af","res":{"statusCode":200},"responseTime":3.1652590000012424,"msg":"request completed"}
+{"level":30,"time":1796412139493,"pid":367,"hostname":"vm","reqId":"2175a842-5291-4d17-ab9f-059a08ca5964","req":{"method":"PATCH","url":"/api/v1/tenant/applications/cmx9delx1031d7da7qstdzjse/billing-credentials/stripe","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139503,"pid":367,"hostname":"vm","reqId":"2175a842-5291-4d17-ab9f-059a08ca5964","res":{"statusCode":200},"responseTime":9.518668999997317,"msg":"request completed"}
+{"level":30,"time":1796412139505,"pid":367,"hostname":"vm","reqId":"09f04cba-4bab-4aad-bd5f-e6ef72fd0372","req":{"method":"PATCH","url":"/api/v1/tenant/applications/cmx9delx1031d7da7qstdzjse/billing-credentials/razorpay","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139514,"pid":367,"hostname":"vm","reqId":"09f04cba-4bab-4aad-bd5f-e6ef72fd0372","res":{"statusCode":200},"responseTime":8.429527999993297,"msg":"request completed"}
+{"level":30,"time":1796412139550,"pid":367,"hostname":"vm","reqId":"307ba14d-f1b8-4835-87aa-043ee908061f","req":{"method":"POST","url":"/api/v1/tenant/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139575,"pid":367,"hostname":"vm","reqId":"307ba14d-f1b8-4835-87aa-043ee908061f","res":{"statusCode":201},"responseTime":24.55230599999777,"msg":"request completed"}
+{"level":30,"time":1796412139575,"pid":367,"hostname":"vm","reqId":"bb909538-016c-4ee4-8df4-cf56bed0232c","req":{"method":"POST","url":"/api/v1/tenant/applications/","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139598,"pid":367,"hostname":"vm","reqId":"bb909538-016c-4ee4-8df4-cf56bed0232c","res":{"statusCode":201},"responseTime":22.250409000000218,"msg":"request completed"}
+{"level":30,"time":1796412139598,"pid":367,"hostname":"vm","reqId":"c5e314ce-4ef6-41a2-b3ec-c9936ed10396","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dem2n032u7da70ff50rlm/api-keys","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139609,"pid":367,"hostname":"vm","reqId":"c5e314ce-4ef6-41a2-b3ec-c9936ed10396","res":{"statusCode":201},"responseTime":10.775418999997783,"msg":"request completed"}
+{"level":30,"time":1796412139627,"pid":367,"hostname":"vm","reqId":"eb5d5953-f063-4be2-8f35-26b3d0999acd","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dem2n032u7da70ff50rlm/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139659,"pid":367,"hostname":"vm","reqId":"eb5d5953-f063-4be2-8f35-26b3d0999acd","res":{"statusCode":201},"responseTime":32.09735399999772,"msg":"request completed"}
+{"level":30,"time":1796412139660,"pid":367,"hostname":"vm","reqId":"c5dfec86-f351-4714-98a9-f96dacb9950c","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9dem2n032u7da70ff50rlm/plans/pro/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139674,"pid":367,"hostname":"vm","reqId":"c5dfec86-f351-4714-98a9-f96dacb9950c","res":{"statusCode":200},"responseTime":14.274128000004566,"msg":"request completed"}
+{"level":30,"time":1796412139676,"pid":367,"hostname":"vm","reqId":"a373f266-a7ae-4a41-a5d5-5eb744f474c0","req":{"method":"POST","url":"/api/v1/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139705,"pid":367,"hostname":"vm","reqId":"a373f266-a7ae-4a41-a5d5-5eb744f474c0","res":{"statusCode":201},"responseTime":29.138509000011254,"msg":"request completed"}
+{"level":30,"time":1796412139722,"pid":367,"hostname":"vm","reqId":"98535ff0-5d76-4584-acd3-ce487b0812a8","req":{"method":"GET","url":"/api/v1/tenant/applications/cmx9dem2n032u7da70ff50rlm/billing/providers","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139725,"pid":367,"hostname":"vm","reqId":"98535ff0-5d76-4584-acd3-ce487b0812a8","res":{"statusCode":200},"responseTime":2.7147969999932684,"msg":"request completed"}
+{"level":30,"time":1796412139726,"pid":367,"hostname":"vm","reqId":"068984c8-c75d-4516-91b7-dc299c3bc994","req":{"method":"GET","url":"/api/v1/tenant/applications/cmx9dem2n032u7da70ff50rlm/billing-credentials","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139728,"pid":367,"hostname":"vm","reqId":"068984c8-c75d-4516-91b7-dc299c3bc994","res":{"statusCode":200},"responseTime":2.265679000003729,"msg":"request completed"}
+{"level":30,"time":1796412139767,"pid":367,"hostname":"vm","reqId":"b775fc1a-abeb-411b-a9f2-c2c9fb28b15f","req":{"method":"POST","url":"/api/v1/tenant/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139790,"pid":367,"hostname":"vm","reqId":"b775fc1a-abeb-411b-a9f2-c2c9fb28b15f","res":{"statusCode":201},"responseTime":23.514070999997784,"msg":"request completed"}
+{"level":30,"time":1796412139790,"pid":367,"hostname":"vm","reqId":"51f0d93f-c936-4cde-aafd-d97fbdfb7692","req":{"method":"POST","url":"/api/v1/tenant/applications/","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139809,"pid":367,"hostname":"vm","reqId":"51f0d93f-c936-4cde-aafd-d97fbdfb7692","res":{"statusCode":201},"responseTime":17.99769400000514,"msg":"request completed"}
+{"level":30,"time":1796412139809,"pid":367,"hostname":"vm","reqId":"ef7bb0fa-a062-45e2-85b2-95811e01cc0e","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dem8k034d7da729600g0f/api-keys","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139816,"pid":367,"hostname":"vm","reqId":"ef7bb0fa-a062-45e2-85b2-95811e01cc0e","res":{"statusCode":201},"responseTime":7.121538999999757,"msg":"request completed"}
+{"level":30,"time":1796412139835,"pid":367,"hostname":"vm","reqId":"fc0798a7-a1b8-489e-a98e-e7058ddb5c37","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dem8k034d7da729600g0f/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139863,"pid":367,"hostname":"vm","reqId":"fc0798a7-a1b8-489e-a98e-e7058ddb5c37","res":{"statusCode":201},"responseTime":27.971710000012536,"msg":"request completed"}
+{"level":30,"time":1796412139863,"pid":367,"hostname":"vm","reqId":"e070fcf7-8119-4cda-a0e3-255b71442a24","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9dem8k034d7da729600g0f/plans/pro/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139875,"pid":367,"hostname":"vm","reqId":"e070fcf7-8119-4cda-a0e3-255b71442a24","res":{"statusCode":200},"responseTime":12.163477000009152,"msg":"request completed"}
+{"level":30,"time":1796412139877,"pid":367,"hostname":"vm","reqId":"4a745a0b-e992-48f6-81ae-7793b246cce8","req":{"method":"POST","url":"/api/v1/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412139902,"pid":367,"hostname":"vm","reqId":"4a745a0b-e992-48f6-81ae-7793b246cce8","res":{"statusCode":201},"responseTime":25.147580999997444,"msg":"request completed"}
+{"level":30,"time":1796412139919,"pid":367,"hostname":"vm","reqId":"a252352b-b367-4587-92df-4739a9ad121a","req":{"method":"POST","url":"/api/v1/billing/checkout","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":40,"time":1796412139968,"pid":367,"hostname":"vm","reqId":"a252352b-b367-4587-92df-4739a9ad121a","applicationId":"cmx9dem8k034d7da729600g0f","origins":["https://app.example"],"fields":["successUrl","cancelUrl"],"code":"CHECKOUT_RETURN_URL_UNREGISTERED","msg":"checkout return URL on an unregistered origin (allowed for now, refused from the next minor)"}
+{"level":30,"time":1796412139971,"pid":367,"hostname":"vm","reqId":"a252352b-b367-4587-92df-4739a9ad121a","res":{"statusCode":200},"responseTime":51.540634999997565,"msg":"request completed"}
+{"level":30,"time":1796412140002,"pid":367,"hostname":"vm","reqId":"a56943a2-173e-47f0-a112-887953d184fa","req":{"method":"POST","url":"/api/v1/tenant/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412140025,"pid":367,"hostname":"vm","reqId":"a56943a2-173e-47f0-a112-887953d184fa","res":{"statusCode":201},"responseTime":23.155734999993,"msg":"request completed"}
+{"level":30,"time":1796412140026,"pid":367,"hostname":"vm","reqId":"825a55f6-54d1-4f06-8df8-726ced8c89c2","req":{"method":"POST","url":"/api/v1/tenant/applications/","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412140045,"pid":367,"hostname":"vm","reqId":"825a55f6-54d1-4f06-8df8-726ced8c89c2","res":{"statusCode":201},"responseTime":19.18306800001301,"msg":"request completed"}
+{"level":30,"time":1796412140045,"pid":367,"hostname":"vm","reqId":"25d35879-c067-497c-838d-1a5b1cf90dff","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9demf503657da7tnqbh1z9/api-keys","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412140056,"pid":367,"hostname":"vm","reqId":"25d35879-c067-497c-838d-1a5b1cf90dff","res":{"statusCode":201},"responseTime":10.146269000004395,"msg":"request completed"}
+{"level":30,"time":1796412140073,"pid":367,"hostname":"vm","reqId":"181618cc-8300-483a-a5a6-01a189629861","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9demf503657da7tnqbh1z9/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412140103,"pid":367,"hostname":"vm","reqId":"181618cc-8300-483a-a5a6-01a189629861","res":{"statusCode":201},"responseTime":30.359751000010874,"msg":"request completed"}
+{"level":30,"time":1796412140104,"pid":367,"hostname":"vm","reqId":"154079e8-c58d-4fd7-900f-ae1d724c0ab3","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9demf503657da7tnqbh1z9/plans/pro/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412140116,"pid":367,"hostname":"vm","reqId":"154079e8-c58d-4fd7-900f-ae1d724c0ab3","res":{"statusCode":200},"responseTime":12.369004000007408,"msg":"request completed"}
+{"level":30,"time":1796412140118,"pid":367,"hostname":"vm","reqId":"2f130da2-0e59-4a73-b535-62cb27686163","req":{"method":"POST","url":"/api/v1/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412140143,"pid":367,"hostname":"vm","reqId":"2f130da2-0e59-4a73-b535-62cb27686163","res":{"statusCode":201},"responseTime":25.164686000003712,"msg":"request completed"}
+{"level":30,"time":1796412140159,"pid":367,"hostname":"vm","reqId":"7f548b3b-9af9-43b3-a012-f3404e5f639c","req":{"method":"POST","url":"/api/v1/billing/checkout","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412140175,"pid":367,"hostname":"vm","reqId":"7f548b3b-9af9-43b3-a012-f3404e5f639c","res":{"statusCode":400},"responseTime":15.867963000011514,"msg":"request completed"}
+{"level":30,"time":1796412140175,"pid":367,"hostname":"vm","reqId":"964c87d4-1d06-4f3c-8d9b-8519d48d87ae","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9demf503657da7tnqbh1z9/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412140202,"pid":367,"hostname":"vm","reqId":"964c87d4-1d06-4f3c-8d9b-8519d48d87ae","res":{"statusCode":201},"responseTime":26.716273000012734,"msg":"request completed"}
+{"level":30,"time":1796412140203,"pid":367,"hostname":"vm","reqId":"f4f89aca-2548-4673-8729-d8755f906da6","req":{"method":"POST","url":"/api/v1/billing/checkout","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412140220,"pid":367,"hostname":"vm","reqId":"f4f89aca-2548-4673-8729-d8755f906da6","res":{"statusCode":400},"responseTime":17.62025900000299,"msg":"request completed"}
+{"level":30,"time":1796412140221,"pid":367,"hostname":"vm","reqId":"849def56-3942-42e6-8c17-161712ee1c6d","req":{"method":"POST","url":"/api/v1/billing/checkout","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412140238,"pid":367,"hostname":"vm","reqId":"849def56-3942-42e6-8c17-161712ee1c6d","res":{"statusCode":400},"responseTime":16.605191999988165,"msg":"request completed"}
+ [32m✓[39m test/provider-currency-validation.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 2851[2mms[22m[39m
+   [33m[2m✓[22m[39m provider currency validation[2m > [22ma provider's currencies[2m > [22mrefuses to save paypal with INR, which it cannot charge, naming both [33m551[2mms[22m[39m
+[90mstderr[2m | test/redis-stalled.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/redis-stalled.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [31m❯[39m test/redis-stalled.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m5 skipped[39m[2m)[22m[33m 30003[2mms[22m[39m
+[90mstderr[2m | test/end-user-list-filters.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/end-user-list-filters.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/end-user-list-filters.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 3559[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user list filters[2m > [22mreturns lastActiveOn and lastCountry, and sorts by lastActiveOn with never-active users last [33m583[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user list filters[2m > [22mactivity window and inactivity (the at-risk table) [33m309[2mms[22m[39m
+[90mstderr[2m | test/contact-lists-members.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/contact-lists-members.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/contact-lists-members.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/contact-lists-members.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1803[2mms[22m[39m
+   [33m[2m✓[22m[39m list members API[2m > [22mis elevated: a * key is refused, a contacts:read key reads [33m395[2mms[22m[39m
+[90mstderr[2m | test/provider-currencies-none.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/provider-currencies-none.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/provider-currencies-none.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/provider-currencies-none.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2283[2mms[22m[39m
+   [33m[2m✓[22m[39m an empty provider currency list means none[2m > [22mcanCharge[2m > [22mcharges nothing with an empty list, and only what is listed otherwise [33m528[2mms[22m[39m
+[90mstderr[2m | test/cancellation-reason.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/cancellation-reason.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/cancellation-reason.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/cancellation-reason.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1451[2mms[22m[39m
+   [33m[2m✓[22m[39m cancellation reason[2m > [22mkeeps the reason and feedback and carries them on subscription.canceled [33m421[2mms[22m[39m
+[90mstderr[2m | test/authorize-screen-branding.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/authorize-screen-branding.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/authorize-screen-branding.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/authorize-screen-branding.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1215[2mms[22m[39m
+   [33m[2m✓[22m[39m authorize screen branding[2m > [22mshows the Application display name and logo [33m390[2mms[22m[39m
+ [32m✓[39m test/razorpay-embedded-wire.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 504[2mms[22m[39m
+   [33m[2m✓[22m[39m RealRazorpayProvider on the checkout page[2m > [22mcreates an Order for a one-time purchase: amount after the coupon, marked embedded [33m368[2mms[22m[39m
+[90mstderr[2m | test/openapi-money-descriptions.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/openapi-money-descriptions.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/openapi-money-descriptions.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/openapi-money-descriptions.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 916[2mms[22m[39m
+[90mstderr[2m | test/operator-account-enumeration.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-account-enumeration.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-account-enumeration.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/operator-account-enumeration.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1120[2mms[22m[39m
+[90mstderr[2m | test/end-user-mfa-enrolment.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/end-user-mfa-enrolment.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/end-user-mfa-enrolment.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 902[2mms[22m[39m
+[90mstderr[2m | test/passkey-start-rate-limit.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/passkey-start-rate-limit.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/passkey-start-rate-limit.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/passkey-start-rate-limit.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2465[2mms[22m[39m
+   [33m[2m✓[22m[39m passkey authenticate/start rate limit[2m > [22mend-user start: the request after the cap gets 429 RATE_LIMITED [33m847[2mms[22m[39m
+   [33m[2m✓[22m[39m passkey authenticate/start rate limit[2m > [22mend-user start: a new email on every request does not buy a new bucket [33m569[2mms[22m[39m
+   [33m[2m✓[22m[39m passkey authenticate/start rate limit[2m > [22moperator start: the request after the cap gets 429 RATE_LIMITED [33m541[2mms[22m[39m
+[90mstderr[2m | test/operator-sign-in-failure-events.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-sign-in-failure-events.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-sign-in-failure-events.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/operator-sign-in-failure-events.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 872[2mms[22m[39m
+   [33m[2m✓[22m[39m operator sign-in failures in the security log[2m > [22mfailed operator sign-ins and lockouts are recorded[2m > [22mwrites operator.sign_in_failed per attempt and operator.locked_out once, in the operator's workspace [33m396[2mms[22m[39m
+[90mstderr[2m | test/analytics-backfill.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/analytics-backfill.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/analytics-backfill.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/analytics-backfill.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 2538[2mms[22m[39m
+   [33m[2m✓[22m[39m analytics rollup backfill[2m > [22mfills 365 UTC days, exact inside the bits window and null outside [33m771[2mms[22m[39m
+   [33m[2m✓[22m[39m analytics rollup backfill[2m > [22mmatches the live path for the days they share [33m379[2mms[22m[39m
+   [33m[2m✓[22m[39m analytics rollup backfill[2m > [22mleaves days the job wrote alone, and a second run writes nothing [33m389[2mms[22m[39m
+   [33m[2m✓[22m[39m analytics rollup backfill[2m > [22mruns each Application under a statement budget and keeps going when one fails [33m481[2mms[22m[39m
+[90mstderr[2m | test/checkout-status-panel.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-status-panel.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-status-panel.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/checkout-status-panel.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1087[2mms[22m[39m
+   [33m[2m✓[22m[39m checkout status panel[2m > [22mreports settings, last webhook, fallbacks and completions [33m359[2mms[22m[39m
+[90mstderr[2m | test/access-control.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/access-control.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/access-control.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1166[2mms[22m[39m
+   [33m[2m✓[22m[39m per-app access controls (IP allowlist + CORS)[2m > [22mno allowlist → secret key works from any IP [33m337[2mms[22m[39m
+[90mstderr[2m | test/plan-catalogue-for-bound-buyers.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/plan-catalogue-for-bound-buyers.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+{"level":30,"time":1796412204545,"pid":367,"hostname":"vm","reqId":"91fda785-f763-4c28-a722-5a6544ed04ee","req":{"method":"POST","url":"/api/v1/tenant/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204576,"pid":367,"hostname":"vm","reqId":"91fda785-f763-4c28-a722-5a6544ed04ee","res":{"statusCode":201},"responseTime":30.946097000007285,"msg":"request completed"}
+{"level":30,"time":1796412204577,"pid":367,"hostname":"vm","reqId":"0ecebdfc-df25-4bcb-8845-22f2cf0fdee0","req":{"method":"POST","url":"/api/v1/tenant/applications/","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204606,"pid":367,"hostname":"vm","reqId":"0ecebdfc-df25-4bcb-8845-22f2cf0fdee0","res":{"statusCode":201},"responseTime":28.820463999989443,"msg":"request completed"}
+{"level":30,"time":1796412204606,"pid":367,"hostname":"vm","reqId":"8c38b09e-1439-41ca-8ed7-c52746252a23","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg08f04xr7da7hq14oljf/api-keys","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204618,"pid":367,"hostname":"vm","reqId":"8c38b09e-1439-41ca-8ed7-c52746252a23","res":{"statusCode":201},"responseTime":11.360935000004247,"msg":"request completed"}
+{"level":30,"time":1796412204636,"pid":367,"hostname":"vm","reqId":"3af8ee3c-612f-4e49-b646-b070d6c22018","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg08f04xr7da7hq14oljf/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204673,"pid":367,"hostname":"vm","reqId":"3af8ee3c-612f-4e49-b646-b070d6c22018","res":{"statusCode":201},"responseTime":37.28049099998316,"msg":"request completed"}
+{"level":30,"time":1796412204673,"pid":367,"hostname":"vm","reqId":"d14562f0-cdce-4fb7-9035-feef29ee7b03","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9dg08f04xr7da7hq14oljf/plans/pro/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204691,"pid":367,"hostname":"vm","reqId":"d14562f0-cdce-4fb7-9035-feef29ee7b03","res":{"statusCode":200},"responseTime":17.32378500001505,"msg":"request completed"}
+{"level":30,"time":1796412204692,"pid":367,"hostname":"vm","reqId":"da86b240-938a-44a3-8406-b46473038db6","req":{"method":"POST","url":"/api/v1/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204719,"pid":367,"hostname":"vm","reqId":"da86b240-938a-44a3-8406-b46473038db6","res":{"statusCode":201},"responseTime":26.26731599998311,"msg":"request completed"}
+{"level":30,"time":1796412204719,"pid":367,"hostname":"vm","reqId":"dbc548b1-4a85-4cb3-a42e-3582296ed54f","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg08f04xr7da7hq14oljf/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204746,"pid":367,"hostname":"vm","reqId":"dbc548b1-4a85-4cb3-a42e-3582296ed54f","res":{"statusCode":201},"responseTime":26.501082000002498,"msg":"request completed"}
+{"level":30,"time":1796412204746,"pid":367,"hostname":"vm","reqId":"0d634e7c-3d0d-437a-9111-a6e0edfb04ca","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9dg08f04xr7da7hq14oljf/plans/team/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204760,"pid":367,"hostname":"vm","reqId":"0d634e7c-3d0d-437a-9111-a6e0edfb04ca","res":{"statusCode":200},"responseTime":14.15936900000088,"msg":"request completed"}
+{"level":30,"time":1796412204773,"pid":367,"hostname":"vm","reqId":"7675d86c-d5ca-4233-9bb3-9c07edd074be","req":{"method":"GET","url":"/api/v1/billing/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204790,"pid":367,"hostname":"vm","reqId":"7675d86c-d5ca-4233-9bb3-9c07edd074be","res":{"statusCode":200},"responseTime":16.745076999999583,"msg":"request completed"}
+{"level":30,"time":1796412204790,"pid":367,"hostname":"vm","reqId":"e5b30949-9e5a-4dc1-a66f-38923522855d","req":{"method":"GET","url":"/api/v1/billing/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204805,"pid":367,"hostname":"vm","reqId":"e5b30949-9e5a-4dc1-a66f-38923522855d","res":{"statusCode":200},"responseTime":14.563510000007227,"msg":"request completed"}
+{"level":30,"time":1796412204869,"pid":367,"hostname":"vm","reqId":"5d3bbfa9-255b-4a49-9a26-88a02f7d2aee","req":{"method":"POST","url":"/api/v1/tenant/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204891,"pid":367,"hostname":"vm","reqId":"5d3bbfa9-255b-4a49-9a26-88a02f7d2aee","res":{"statusCode":201},"responseTime":21.57633199999691,"msg":"request completed"}
+{"level":30,"time":1796412204891,"pid":367,"hostname":"vm","reqId":"f7f2d003-3d44-4497-8a1f-13691b9a487b","req":{"method":"POST","url":"/api/v1/tenant/applications/","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204906,"pid":367,"hostname":"vm","reqId":"f7f2d003-3d44-4497-8a1f-13691b9a487b","res":{"statusCode":201},"responseTime":15.155585000000428,"msg":"request completed"}
+{"level":30,"time":1796412204907,"pid":367,"hostname":"vm","reqId":"ee802356-d5bf-410a-8a42-441354a12329","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg0gw04zh7da7hpoexb3f/api-keys","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204915,"pid":367,"hostname":"vm","reqId":"ee802356-d5bf-410a-8a42-441354a12329","res":{"statusCode":201},"responseTime":7.994151000020793,"msg":"request completed"}
+{"level":30,"time":1796412204928,"pid":367,"hostname":"vm","reqId":"1e0e6351-1c44-473a-a943-954b5511fd3a","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg0gw04zh7da7hpoexb3f/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204953,"pid":367,"hostname":"vm","reqId":"1e0e6351-1c44-473a-a943-954b5511fd3a","res":{"statusCode":201},"responseTime":25.26155400002608,"msg":"request completed"}
+{"level":30,"time":1796412204954,"pid":367,"hostname":"vm","reqId":"2c8ae951-5f34-4cb7-9668-9fd3950c824d","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9dg0gw04zh7da7hpoexb3f/plans/pro/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204964,"pid":367,"hostname":"vm","reqId":"2c8ae951-5f34-4cb7-9668-9fd3950c824d","res":{"statusCode":200},"responseTime":10.656611000013072,"msg":"request completed"}
+{"level":30,"time":1796412204966,"pid":367,"hostname":"vm","reqId":"d0739044-8d90-4a3c-b416-0135d3dcecb6","req":{"method":"POST","url":"/api/v1/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412204991,"pid":367,"hostname":"vm","reqId":"d0739044-8d90-4a3c-b416-0135d3dcecb6","res":{"statusCode":201},"responseTime":24.58568099999684,"msg":"request completed"}
+{"level":30,"time":1796412204992,"pid":367,"hostname":"vm","reqId":"bcd8d047-cf77-4eaf-b188-885da8d9e9bf","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg0gw04zh7da7hpoexb3f/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205015,"pid":367,"hostname":"vm","reqId":"bcd8d047-cf77-4eaf-b188-885da8d9e9bf","res":{"statusCode":201},"responseTime":23.653097000002163,"msg":"request completed"}
+{"level":30,"time":1796412205016,"pid":367,"hostname":"vm","reqId":"fa16a75d-e302-4d76-a742-2d3c35c7c892","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9dg0gw04zh7da7hpoexb3f/plans/team/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205027,"pid":367,"hostname":"vm","reqId":"fa16a75d-e302-4d76-a742-2d3c35c7c892","res":{"statusCode":200},"responseTime":10.814866999979131,"msg":"request completed"}
+{"level":30,"time":1796412205037,"pid":367,"hostname":"vm","reqId":"0006ba0d-434d-477e-8ef1-0d1ccf8c60b3","req":{"method":"POST","url":"/api/v1/billing/checkout","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205050,"pid":367,"hostname":"vm","reqId":"0006ba0d-434d-477e-8ef1-0d1ccf8c60b3","res":{"statusCode":409},"responseTime":13.315459000004921,"msg":"request completed"}
+{"level":30,"time":1796412205113,"pid":367,"hostname":"vm","reqId":"a5357393-ba6d-496c-a6e3-ec337c24c701","req":{"method":"POST","url":"/api/v1/tenant/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205138,"pid":367,"hostname":"vm","reqId":"a5357393-ba6d-496c-a6e3-ec337c24c701","res":{"statusCode":201},"responseTime":24.639348000026075,"msg":"request completed"}
+{"level":30,"time":1796412205138,"pid":367,"hostname":"vm","reqId":"358a35ce-8a82-4031-8847-116bcf578d42","req":{"method":"POST","url":"/api/v1/tenant/applications/","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205154,"pid":367,"hostname":"vm","reqId":"358a35ce-8a82-4031-8847-116bcf578d42","res":{"statusCode":201},"responseTime":15.949492000014288,"msg":"request completed"}
+{"level":30,"time":1796412205155,"pid":367,"hostname":"vm","reqId":"5bca8ccb-abea-4e31-b519-d76528904a1e","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/api-keys","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205162,"pid":367,"hostname":"vm","reqId":"5bca8ccb-abea-4e31-b519-d76528904a1e","res":{"statusCode":201},"responseTime":7.562567999993917,"msg":"request completed"}
+{"level":30,"time":1796412205179,"pid":367,"hostname":"vm","reqId":"2f8e964b-91bf-45ff-aabf-50a68c629214","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205206,"pid":367,"hostname":"vm","reqId":"2f8e964b-91bf-45ff-aabf-50a68c629214","res":{"statusCode":201},"responseTime":27.46166300002369,"msg":"request completed"}
+{"level":30,"time":1796412205207,"pid":367,"hostname":"vm","reqId":"2d9a16a3-abb1-4c1a-840e-4c60d6097b54","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans/pro/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205220,"pid":367,"hostname":"vm","reqId":"2d9a16a3-abb1-4c1a-840e-4c60d6097b54","res":{"statusCode":200},"responseTime":12.553060999984154,"msg":"request completed"}
+{"level":30,"time":1796412205221,"pid":367,"hostname":"vm","reqId":"b5bbb113-8202-4815-af13-2559ccbaa6f5","req":{"method":"POST","url":"/api/v1/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205247,"pid":367,"hostname":"vm","reqId":"b5bbb113-8202-4815-af13-2559ccbaa6f5","res":{"statusCode":201},"responseTime":25.425577000016347,"msg":"request completed"}
+{"level":30,"time":1796412205251,"pid":367,"hostname":"vm","reqId":"e621db54-0196-497d-a644-686b94efe541","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205286,"pid":367,"hostname":"vm","reqId":"e621db54-0196-497d-a644-686b94efe541","res":{"statusCode":201},"responseTime":35.303131000022404,"msg":"request completed"}
+{"level":30,"time":1796412205287,"pid":367,"hostname":"vm","reqId":"5f705466-8c87-4094-a110-2ae20dacc19e","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans/p0/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205299,"pid":367,"hostname":"vm","reqId":"5f705466-8c87-4094-a110-2ae20dacc19e","res":{"statusCode":200},"responseTime":11.66178399999626,"msg":"request completed"}
+{"level":30,"time":1796412205299,"pid":367,"hostname":"vm","reqId":"ce237296-8a47-49ee-b1d9-1485623f8966","req":{"method":"GET","url":"/api/v1/billing/plans?limit=50","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205315,"pid":367,"hostname":"vm","reqId":"ce237296-8a47-49ee-b1d9-1485623f8966","res":{"statusCode":200},"responseTime":15.920828000002075,"msg":"request completed"}
+{"level":30,"time":1796412205467,"pid":367,"hostname":"vm","reqId":"8c269b53-5d57-485d-bfd2-b282aac6c4e3","req":{"method":"GET","url":"/api/v1/billing/plans?limit=50","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205480,"pid":367,"hostname":"vm","reqId":"8c269b53-5d57-485d-bfd2-b282aac6c4e3","res":{"statusCode":200},"responseTime":12.487179999996442,"msg":"request completed"}
+{"level":30,"time":1796412205631,"pid":367,"hostname":"vm","reqId":"b7baee5d-b313-4967-b415-7fd467091b9c","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205656,"pid":367,"hostname":"vm","reqId":"b7baee5d-b313-4967-b415-7fd467091b9c","res":{"statusCode":201},"responseTime":24.980163999978686,"msg":"request completed"}
+{"level":30,"time":1796412205657,"pid":367,"hostname":"vm","reqId":"c1153203-7371-4bc4-a15f-8f9e81453443","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans/p1/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205667,"pid":367,"hostname":"vm","reqId":"c1153203-7371-4bc4-a15f-8f9e81453443","res":{"statusCode":200},"responseTime":10.443547000002582,"msg":"request completed"}
+{"level":30,"time":1796412205668,"pid":367,"hostname":"vm","reqId":"7bdd4e23-9e2d-4706-895c-30340422d3bc","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205690,"pid":367,"hostname":"vm","reqId":"7bdd4e23-9e2d-4706-895c-30340422d3bc","res":{"statusCode":201},"responseTime":22.7790040000109,"msg":"request completed"}
+{"level":30,"time":1796412205691,"pid":367,"hostname":"vm","reqId":"a0761a0e-0ed0-4167-95e0-f4ae1925ff90","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans/p2/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205701,"pid":367,"hostname":"vm","reqId":"a0761a0e-0ed0-4167-95e0-f4ae1925ff90","res":{"statusCode":200},"responseTime":10.5359790000075,"msg":"request completed"}
+{"level":30,"time":1796412205702,"pid":367,"hostname":"vm","reqId":"decd1385-5703-4bb3-9f8a-3fb58afdc99c","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205723,"pid":367,"hostname":"vm","reqId":"decd1385-5703-4bb3-9f8a-3fb58afdc99c","res":{"statusCode":201},"responseTime":20.963988000003155,"msg":"request completed"}
+{"level":30,"time":1796412205723,"pid":367,"hostname":"vm","reqId":"06c7af19-8003-4e55-9d15-dad212da6faa","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans/p3/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205732,"pid":367,"hostname":"vm","reqId":"06c7af19-8003-4e55-9d15-dad212da6faa","res":{"statusCode":200},"responseTime":9.10723599998164,"msg":"request completed"}
+{"level":30,"time":1796412205732,"pid":367,"hostname":"vm","reqId":"b1d6b4ba-0675-4c8a-9d57-64ed0496c2a1","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205752,"pid":367,"hostname":"vm","reqId":"b1d6b4ba-0675-4c8a-9d57-64ed0496c2a1","res":{"statusCode":201},"responseTime":19.06711100001121,"msg":"request completed"}
+{"level":30,"time":1796412205752,"pid":367,"hostname":"vm","reqId":"4409807d-3ec1-48c8-8a5d-a6d1f0edface","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans/p4/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205761,"pid":367,"hostname":"vm","reqId":"4409807d-3ec1-48c8-8a5d-a6d1f0edface","res":{"statusCode":200},"responseTime":9.275645999994595,"msg":"request completed"}
+{"level":30,"time":1796412205761,"pid":367,"hostname":"vm","reqId":"6ed8f1e6-7cf4-4305-b4e9-ab1e68aae749","req":{"method":"POST","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205781,"pid":367,"hostname":"vm","reqId":"6ed8f1e6-7cf4-4305-b4e9-ab1e68aae749","res":{"statusCode":201},"responseTime":19.903599999990547,"msg":"request completed"}
+{"level":30,"time":1796412205782,"pid":367,"hostname":"vm","reqId":"84a8cb1c-86dd-4540-966a-b4a265f757b4","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmx9dg0ns05187da7byeuocjc/plans/p5/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205791,"pid":367,"hostname":"vm","reqId":"84a8cb1c-86dd-4540-966a-b4a265f757b4","res":{"statusCode":200},"responseTime":9.256047000002582,"msg":"request completed"}
+{"level":30,"time":1796412205791,"pid":367,"hostname":"vm","reqId":"285026f6-458d-494c-849b-590724f5569d","req":{"method":"GET","url":"/api/v1/billing/plans?limit=50","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205806,"pid":367,"hostname":"vm","reqId":"285026f6-458d-494c-849b-590724f5569d","res":{"statusCode":200},"responseTime":14.134079000010388,"msg":"request completed"}
+{"level":30,"time":1796412205956,"pid":367,"hostname":"vm","reqId":"cd939753-e3f2-4ad3-9454-b10f819ef042","req":{"method":"GET","url":"/api/v1/billing/plans?limit=50","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796412205978,"pid":367,"hostname":"vm","reqId":"cd939753-e3f2-4ad3-9454-b10f819ef042","res":{"statusCode":200},"responseTime":21.398738000018056,"msg":"request completed"}
+ [32m✓[39m test/plan-catalogue-for-bound-buyers.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2361[2mms[22m[39m
+   [33m[2m✓[22m[39m the plan catalogue for a signed-in buyer[2m > [22mGET /billing/plans for a buyer whose provider can no longer charge their currency[2m > [22manswers with the price they are bound to and says they cannot check out [33m564[2mms[22m[39m
+   [33m[2m✓[22m[39m the plan catalogue for a signed-in buyer[2m > [22mGET /billing/plans for a signed-in buyer[2m > [22mcosts the same number of queries for seven recurring plans as for two [33m1077[2mms[22m[39m
+[90mstderr[2m | test/end-user-metadata-ceiling.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/end-user-metadata-ceiling.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/end-user-metadata-ceiling.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/end-user-metadata-ceiling.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1297[2mms[22m[39m
+   [33m[2m✓[22m[39m the metadata ceiling applies to every writer[2m > [22msign-up refuses an oversized blob instead of storing it forever [33m368[2mms[22m[39m
+[90mstderr[2m | test/application-me-shape.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/application-me-shape.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/application-me-shape.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 874[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /me response shape[2m > [22mGET /me matches ApplicationDto[2m > [22msends `environment` and schema-parsed config objects [33m359[2mms[22m[39m
+[90mstderr[2m | test/plans-without-stripe.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/plans-without-stripe.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/plans-without-stripe.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/plans-without-stripe.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1227[2mms[22m[39m
+   [33m[2m✓[22m[39m plan creation without Stripe credentials[2m > [22man application with no billing credentials can still create plans [33m377[2mms[22m[39m
+[90mstderr[2m | test/admin-plan-entitlements-read.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/admin-plan-entitlements-read.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/admin-plan-entitlements-read.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/admin-plan-entitlements-read.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1132[2mms[22m[39m
+[90mstderr[2m | test/operator-mcp-analytics.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-analytics.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/operator-mcp-analytics.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1337[2mms[22m[39m
+   [33m[2m✓[22m[39m operator MCP get_user_analytics[2m > [22mreturns what the REST route returns, with the same filters [33m535[2mms[22m[39m
+[90mstderr[2m | test/contact-lists-mcp.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/contact-lists-mcp.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/contact-lists-mcp.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/contact-lists-mcp.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1130[2mms[22m[39m
+   [33m[2m✓[22m[39m operator MCP list tools[2m > [22mlists lists and one list’s numbers, never an address [33m450[2mms[22m[39m
+ [32m✓[39m test/smtp-delivery.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 221[2mms[22m[39m
+[90mstderr[2m | test/license-verify-and-revoke.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/license-verify-and-revoke.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/license-verify-and-revoke.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/license-verify-and-revoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 617[2mms[22m[39m
+[90mstderr[2m | test/oauth-unverified-signup.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/oauth-unverified-signup.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/oauth-unverified-signup.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 819[2mms[22m[39m
+[90mstderr[2m | test/webhook-scheduler-teardown.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/webhook-scheduler-teardown.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/webhook-scheduler-teardown.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/webhook-scheduler-teardown.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1289[2mms[22m[39m
+   [33m[2m✓[22m[39m webhook delivery scheduler teardown[2m > [22mapp close cancels a retry the test scheduler still holds [33m1282[2mms[22m[39m
+[90mstderr[2m | test/billing-log-diagnostic-coverage.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-log-diagnostic-coverage.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/billing-log-diagnostic-coverage.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1141[2mms[22m[39m
+[90mstderr[2m | test/sign-up-verify-url.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/sign-up-verify-url.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/sign-up-verify-url.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1113[2mms[22m[39m
+   [33m[2m✓[22m[39m sign-up verifyUrl[2m > [22mmails the given portal URL with the token substituted [33m406[2mms[22m[39m
+[90mstderr[2m | test/credential-ciphertext-withheld.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/credential-ciphertext-withheld.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/credential-ciphertext-withheld.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/credential-ciphertext-withheld.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 925[2mms[22m[39m
+   [33m[2m✓[22m[39m encrypted credentials in Application responses[2m > [22mencrypted credential blobs never leave the API[2m > [22mare absent from the Application list response [33m329[2mms[22m[39m
+[90mstderr[2m | test/billing-config-concurrent-writers.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-config-concurrent-writers.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-config-concurrent-writers.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/billing-config-concurrent-writers.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1355[2mms[22m[39m
+   [33m[2m✓[22m[39m concurrent writers of the billing config[2m > [22meight racers, four setting the reporting currency and four patching another key: both changes survive [33m661[2mms[22m[39m
+ [32m✓[39m test/operator-oauth-rekey-provider.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 368[2mms[22m[39m
+   [33m[2m✓[22m[39m the `rekey` operator OAuth provider[2m > [22mis not offered unless client id, secret AND issuer are all set [33m308[2mms[22m[39m
+ [32m✓[39m test/argon2-gate.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 246[2mms[22m[39m
+ [32m✓[39m test/docker-image-node-env.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 270[2mms[22m[39m
+ [32m✓[39m test/encryption-key-format.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 247[2mms[22m[39m
+[90mstderr[2m | test/billing-org-required.test.ts[2m > [22m[2mcheckout enforces org billing subject[2m > [22m[2mrejects checkout with no organization when billingSubject=org
+[22m[39mbilling log: diagnostic event not recorded {
+  err: PrismaClientKnownRequestError: 
+  Invalid `tx.billingEvent.createMany()` invocation in
+  /home/runner/rekey/apps/api/src/modules/billing-log/writer.ts:75:43
+  
+    72 if (!(await admitDiagnosticEvent(row))) return { recorded: false };
+    73 // ON CONFLICT DO NOTHING. A plain insert that hit the unique index would
+    74 // abort the transaction the caller's own change is in.
+  → 75 const { count } = await tx.billingEvent.createMany(
+  Foreign key constraint violated on the constraint: `billing_events_application_id_fkey`
+      at Zn.handleRequestError (/home/runner/rekey/node_modules/[4m.pnpm[24m/@prisma+client@6.10.1_prisma@6.10.1_typescript@5.9.3__typescript@5.9.3/node_modules/[4m@prisma/client[24m/runtime/library.js:121:7459)
+      at Zn.handleAndLogRequestError (/home/runner/rekey/node_modules/[4m.pnpm[24m/@prisma+client@6.10.1_prisma@6.10.1_typescript@5.9.3__typescript@5.9.3/node_modules/[4m@prisma/client[24m/runtime/library.js:121:6784)
+      at Zn.request (/home/runner/rekey/node_modules/[4m.pnpm[24m/@prisma+client@6.10.1_prisma@6.10.1_typescript@5.9.3__typescript@5.9.3/node_modules/[4m@prisma/client[24m/runtime/library.js:121:6491)
+      at l (/home/runner/rekey/node_modules/[4m.pnpm[24m/@prisma+client@6.10.1_prisma@6.10.1_typescript@5.9.3__typescript@5.9.3/node_modules/[4m@prisma/client[24m/runtime/library.js:130:9778)
+      at recordBillingEvent [90m(/home/runner/rekey/apps/api/[39msrc/modules/billing-log/writer.ts:75:21[90m)[39m
+      at Module.recordDiagnosticBillingEvent [90m(/home/runner/rekey/apps/api/[39msrc/modules/billing-log/writer.ts:165:5[90m)[39m
+      at logRefused [90m(/home/runner/rekey/apps/api/[39msrc/modules/billing/checkout/open.ts:75:3[90m)[39m
+      at Object.openCheckout [as createCheckoutSession] [90m(/home/runner/rekey/apps/api/[39msrc/modules/billing/checkout/open.ts:99:36[90m)[39m
+      at [90m/home/runner/rekey/apps/api/[39mtest/billing-org-required.test.ts:29:5
+      at file:///home/runner/rekey/node_modules/[4m.pnpm[24m/@vitest+runner@2.1.9/node_modules/[4m@vitest/runner[24m/dist/index.js:533:5 {
+    code: [32m'P2003'[39m,
+    meta: {
+      modelName: [32m'BillingEvent'[39m,
+      constraint: [32m'billing_events_application_id_fkey'[39m
+    },
+    clientVersion: [32m'6.10.1'[39m
+  },
+  type: [32m'checkout.refused'[39m,
+  applicationId: [32m'app_org'[39m
+}
+
+ [32m✓[39m test/billing-org-required.test.ts [2m([22m[2m1 test[22m[2m)[22m[90m 177[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Suites 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m test/redis-stalled.test.ts[2m > [22ma stalled Redis
+[31m[1mError[22m: Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m test/redis-stalled.test.ts[2m > [22ma stalled Redis
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'close')[39m
+[36m [2m❯[22m test/redis-stalled.test.ts:[2m115:15[22m[39m
+    [90m113| [39m
+    [90m114| [39m  [34mafterAll[39m([35masync[39m () [33m=>[39m {
+    [90m115| [39m    [35mawait[39m app[33m.[39m[34mclose[39m()[33m;[39m
+    [90m   | [39m              [31m^[39m
+    [90m116| [39m    [35mawait[39m relay[33m.[39m[34mclose[39m()[33m;[39m
+    [90m117| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 7 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m test/analytics-cache.test.ts[2m > [22musers analytics cache[2m > [22m20 concurrent cold requests compute each section once
+[31m[1m[7m FAIL [27m[22m[39m test/analytics-cache.test.ts[2m > [22musers analytics cache[2m > [22mthe cached value is shared across callers and never holds who asked
+[31m[1m[7m FAIL [27m[22m[39m test/analytics-cache.test.ts[2m > [22musers analytics cache[2m > [22mturning billing on or off never serves the other state from cache
+[31m[1m[7m FAIL [27m[22m[39m test/analytics-cache.test.ts[2m > [22musers analytics cache[2m > [22ma named section the caller may not see is refused before any section is computed
+[31m[1m[7m FAIL [27m[22m[39m test/analytics-cache.test.ts[2m > [22musers analytics cache[2m > [22mcounts computations, not requests: cache hits never use up the allowance
+[31m[1m[7m FAIL [27m[22m[39m test/analytics-cache.test.ts[2m > [22musers analytics cache[2m > [22mMCP calls draw on the same per-operator allowance as the REST route
+[31m[1mMaxRetriesPerRequestError[22m: Reached the max retries per request limit (which is 1). Refer to "maxRetriesPerRequest" option for details.[39m
+[90m [2m❯[22m Socket.<anonymous> ../../node_modules/.pnpm/ioredis@5.11.0/node_modules/ioredis/built/redis/event_handler.js:[2m207:37[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m test/ssrf-guard.test.ts[2m > [22massertSafeUrlResolved returns the addresses it approved[2m > [22mreturns at least one address for a public host
+[31m[1mRekeyError[22m: Refusing to fetch this URL: DNS resolution failed for "example.com".[39m
+[36m [2m❯[22m blocked src/lib/ssrf-guard.ts:[2m196:10[22m[39m
+    [90m194| [39m
+    [90m195| [39m[35mfunction[39m [34mblocked[39m(reason[33m:[39m string)[33m:[39m [33mRekeyError[39m {
+    [90m196| [39m  [35mreturn[39m [35mnew[39m [33mRekeyError[39m({
+    [90m   | [39m         [31m^[39m
+    [90m197| [39m    statusCode[33m:[39m [34m400[39m[33m,[39m
+    [90m198| [39m    code[33m:[39m [32m'SSRF_BLOCKED'[39m[33m,[39m
+[90m [2m❯[22m Module.assertSafeUrlResolved src/lib/ssrf-guard.ts:[2m288:11[22m[39m
+[90m [2m❯[22m test/ssrf-guard.test.ts:[2m134:23[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m54 passed[39m[22m[90m (57)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m253 passed[39m[22m[2m | [22m[33m5 skipped[39m[90m (265)[39m
+[2m   Start at [22m 19:21:09
+[2m   Duration [22m 166.95s[2m (transform 3.74s, setup 3.14s, collect 24.19s, tests 114.43s, environment 2ms, prepare 81ms)[22m
+
+JSON report written to /run/fenvix/out/results.json
