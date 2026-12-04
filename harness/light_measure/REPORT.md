@@ -390,6 +390,10 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 0, failed 1
   (a scratch file: passed/skipped/nested failed recorded) and on fixture F1 (Vitest 3.2.7: the old path, unchanged).
   The same start also failed once on the harness's own Vite lookup (Vite 5's CJS entry has no `loadConfigFromFile`;
   `resolveVite` now returns the ESM entry).
+- OneUptime install paths: the workflow installs each package through .github/actions/npm-install, which runs
+  "${GITHUB_WORKSPACE}/Scripts/GHA/npm_install.sh" from the package directory. The harness sets no GITHUB_WORKSPACE, so
+  the job calls it relative to each step's directory (../../ in packages/Common and packages/App, ../ in ee). The first
+  draft used a root-relative path and failed install twice ("No such file or directory"); STATUS cleared and re-run.
 
 ## 5. What could not be checked
 
