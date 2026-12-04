@@ -8,9 +8,11 @@ H=$(cd "$(dirname "$0")" && pwd)
 OUT=${1:?usage: run_queue.sh OUTROOT}; mkdir -p "$OUT"
 ENGINE='fenvix-run node --project {workdir} --runner {runner} --out {out} -- {serial_args}'
 SUITES=${EXAM_SUITES:-"rekey capir plur backenly"}
+# EXAM_TAKE: how many suites this invocation may examine (a resumed queue takes only the slots left of the 3)
+TAKE=${EXAM_TAKE:-3}
 taken=0
 for s in $SUITES; do
-  [ $taken -ge 3 ] && break
+  [ $taken -ge "$TAKE" ] && break
   [ -f "$H/suites/$s.json" ] || { echo "$s: no suite spec in harness/exam/suites (not written yet)" | tee -a "$OUT/QUEUE.txt"; continue; }
   # pipefail: the exit code of qualify, not of tee, decides (without it a failing suite was taken)
   if ! python3 "$H/exam.py" qualify --suite "$s" --out "$OUT/$s-engine" | tee -a "$OUT/QUEUE.txt"; then continue; fi
