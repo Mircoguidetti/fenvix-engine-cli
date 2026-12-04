@@ -33,7 +33,15 @@ readlink /proc/self/ns/mnt | tr -dc 0-9 > $S/ns; while [ ! -e $S/go ]; do sleep 
 python3 $H/snap.py $S > $S/snap-0.json
 cat /proc/sys/net/ipv4/ip_local_port_range > $S/portrange.txt
 : > $S/hookpids
-stats(){ [ "$MODE" = lane ] && [ -z "${NODB:-}" ] && PGPASSWORD=rekey python3 $H/readset.py ${2:-stats} 127.0.0.1 15432 rekey rekey_test > $1 2>&1; return 0; }
+stats(){ [ "$MODE" = lane ] && [ -z "${NODB:-}" ] || return 0
+  if [ -n "${SCAN:-}" ] && [ -n "${3:-}" ]; then   # the scan: sample only when no client backend is left (30 s at most), else mark the hold unflushed
+    local i k; for i in $(seq 1 300); do
+      k=$(PGPASSWORD=rekey psql -h 127.0.0.1 -p 15432 -U rekey -d rekey -qAtX -c "select count(*) from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid()" 2>/dev/null)
+      [ "$k" = 0 ] && break; sleep 0.1; done
+    [ "$k" = 0 ] || echo "$3" >> $S/unflushed
+    echo "$3 $i" >> $S/flushwait; fi
+  PGPASSWORD=rekey python3 $H/readset.py ${2:-stats} 127.0.0.1 15432 rekey rekey_test > $1 2>&1; return 0; }
+ht(){ echo "$1 $2 $(date +%s%N)" >> $S/holdtimes; }
 copyfp(){ # KEY : the lane's fingerprint at a reset hold, from a copy of its database (no read in the lane's server)
   local c=/var/lib/postgresql/rsnap-$1; local t=$(date +%s%N)
   chroot $D/img su-exec postgres pg_basebackup -h /var/run/postgresql -p 15432 -U rekey -D $c -X stream -c fast > $S/rsnap-$1.log 2>&1
@@ -46,7 +54,7 @@ copyfp(){ # KEY : the lane's fingerprint at a reset hold, from a copy of its dat
 mark(){ { [ "$MODE" = wj ] || [ -n "${NODB:-}" ]; } && return 0; python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX);s.connect(sys.argv[1]);s.sendall(b'mark\n');print(s.recv(1<<20).decode().strip())" $S/proxy.sock > $1 2>&1; }
 D=$S/pg
 if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project with no service
-  LOWER=${LFROM:-$PG/base}; [ "$MODE" = verify ] && LOWER=$VFROM; [ "$MODE" = prelude ] && LOWER=$PG/base
+  LOWER=${LFROM:-$PG/base}; { [ "$MODE" = verify ] || [ "$MODE" = fresh ]; } && LOWER=$VFROM; [ "$MODE" = prelude ] && LOWER=$PG/base
   mkdir -p $D/iu $D/iw $D/du $D/dw $D/img
   chown $(cat $PG/owner) $D/du; chmod 700 $D/du
   mount -t overlay pgroot$n -o lowerdir=$PG/img,upperdir=$D/iu,workdir=$D/iw $D/img
@@ -55,7 +63,7 @@ if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project w
   for d in null zero random urandom; do touch $D/img/dev/$d; mount --bind /dev/$d $D/img/dev/$d; done
   mkdir -p $D/img/dev/shm; mount -t tmpfs -o mode=1777 pgshm$n $D/img/dev/shm
   rm -f $D/img/var/lib/postgresql/data/postmaster.pid
-  PGLOG=""; [ "$MODE" = lane ] && [ -n "${C1:-}" ] && PGLOG="-c log_statement=all -c log_line_prefix=%m_[%p]_"   # Probe Q: the query that read a differing relation
+  PGLOG=""; [ "$MODE" = lane ] && [ -n "${C1:-}" ] && [ -z "${SCAN:-}" ] && PGLOG="-c log_statement=all -c log_line_prefix=%m_[%p]_"   # Probe Q: the query that read a differing relation
   chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin PGDATA=/var/lib/postgresql/data \
     su-exec postgres postgres -D /var/lib/postgresql/data -c listen_addresses=127.0.0.1 -p 15432 $PGLOG > $S/pg.log 2>&1 &
   PGPID=$!
@@ -66,7 +74,7 @@ if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project w
   for i in $(seq 1 1200); do [ -S $S/proxy.sock ] && break; sleep 0.05; done
   echo "$PGPID $PXPID" > $S/hookpids
   # relfilenodes at job start: from this lane's own copy of the job-start data; a verification lane uses lane 1's
-  if [ "$MODE" = verify ]; then cp /lanes/1/jobstart-fn.txt $S/jobstart-fn.txt; else python3 $H/svcfp.py 15432 $S/jobstart-fn.txt --jobstart; fi
+  if [ "$MODE" = verify ] || [ "$MODE" = fresh ]; then cp /lanes/1/jobstart-fn.txt $S/jobstart-fn.txt; else python3 $H/svcfp.py 15432 $S/jobstart-fn.txt --jobstart; fi
 fi
 ( chroot $R setpriv --reuid=1001 --regid=1001 --init-groups env -i $TESTENV sh -c "cd $APIDIR && exec $(testcmd /run/fenvix/out/results.json)" > $S/console.txt 2>&1
   echo $? > $S/main-exit; echo __exit > $C/hold ) &
@@ -75,15 +83,18 @@ while :; do
   read id rest < $C/hold
   [ "$id" = __exit ] && break
   if [ "$id" = R ]; then   # a reset hold, key in $rest
+    ht rarr $rest
     case " $FIRSTS " in *" $rest "*)
-      if [ -z "${NODB:-}" ] && [ "$MODE" = lane ]; then copyfp $rest
+      if [ -z "${NODB:-}" ] && { [ "$MODE" = lane ] || [ "$MODE" = fresh ]; }; then copyfp $rest
       elif [ -z "${NODB:-}" ]; then FP_ITEMS=$S/rfp-$rest.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/rfp-$rest.txt 2>&1; fi
       mark $S/rbytes-$rest.json
       python3 $H/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-R$rest.txt;;
     esac
     if [ "$MODE" = verify ]; then echo killed > $S/main-exit; kill -9 -1 2>/dev/null; break; fi
-    echo ok > $C/rack; continue
+    if [ "$MODE" = fresh ]; then case " $FIRSTS " in *" $rest "*) echo killed > $S/main-exit; kill -9 -1 2>/dev/null; break;; esac; fi
+    ht rack $rest; echo ok > $C/rack; continue
   fi
+  ht arr $id
   python3 $H/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-$id.txt
   python3 $H/snap.py $S > $S/snap-$id.json
   ss -tuanpH > $S/ss-$id.txt
@@ -96,13 +107,15 @@ while :; do
     echo killed > $S/main-exit; kill -9 -1 2>/dev/null; break
   fi
   if [ "$id" = pre ] && [ "$MODE" = lane ] && [ -z "${NODB:-}" ]; then FP_ITEMS=$S/prefp.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/prefp.txt 2>&1; fi
-  stats $S/stats-$id.json
+  stats $S/stats-$id.json stats $id
   if [ "$id" = pre ]; then
     cp $C/out/order $S/order; touch $S/at-pre
     while [ ! -e $S/assign ]; do sleep 0.1; done
     if [ -e $S/keys.json ]; then cp $S/keys.json $C/keys; else cp /lanes/keys.json $C/keys; fi
     [ "$MODE" != wj ] && cp $S/assign $C/lane
     FIRSTS=$(python3 -c "import json; print(' '.join(s['first'] for s in json.load(open('/lanes/slices.json'))))" 2>/dev/null)
+    [ -n "${SCAN:-}" ] && FIRSTS=$(python3 -c "import json; print(' '.join(json.load(open('/lanes/keys.json')).values()))")   # the scan: every reset hold
+    [ "$MODE" = fresh ] && FIRSTS=$(cat $S/firsts)
     LAST=$(python3 -c "import json,sys; k=json.load(open(sys.argv[1])); a=open(sys.argv[2]).read().split(); print(k[a[-1]] if a else '')" $C/keys $S/assign 2>/dev/null)
   fi
   if [ "$MODE" = lane ] && [ -z "${NODB:-}" ] && [ -n "$LAST" ] && [ "$id" = "$LAST" ]; then
@@ -110,7 +123,7 @@ while :; do
     chroot $D/img su-exec postgres pg_basebackup -h /var/run/postgresql -p 15432 -U rekey -D /var/lib/postgresql/snap -X stream -c fast > $S/snap-db.log 2>&1
     echo "db copy at the last hold: exit $? $(( ($(date +%s%N)-t)/1000000 )) ms" >> $S/snap-db.log
   fi
-  echo ok > $C/ack
+  ht ack $id; echo ok > $C/ack
 done
 while [ ! -e $S/main-exit ]; do sleep 0.1; done
 if [ "$MODE" = lane ] && [ -z "${NODB:-}" ]; then   # the end of the slice: wait for the job's backends to exit (their counters flush), then read
@@ -120,5 +133,5 @@ if [ "$MODE" = lane ] && [ -z "${NODB:-}" ]; then   # the end of the slice: wait
   echo "client backends left at the end: ${n:-?}" > $S/stats-end.log
   stats $S/stats-end.json; stats $S/catalog.json catalog
 fi
-[ "$MODE" != verify ] && [ "$MODE" != prelude ] && kill -INT $(cat $S/hookpids) 2>/dev/null; sleep 1
+[ "$MODE" != verify ] && [ "$MODE" != prelude ] && [ "$MODE" != fresh ] && kill -INT $(cat $S/hookpids) 2>/dev/null; sleep 1
 cp $C/out/* $S/ 2>/dev/null; cp $C/workers $C/main $S/ 2>/dev/null; echo "lane $n done"

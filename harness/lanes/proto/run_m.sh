@@ -87,13 +87,29 @@ for i in $(python3 -c "import json; print(' '.join(str(s['slice']) for s in json
 done
 READSET=${C1:+1} python3 $H/boundary.py /lanes $O > $O/boundary.txt 2>&1
 phase verify
+# --- the provability scan (SCAN=1, one lane): fresh-at-k for every k >= 1, three at a time: from the prelude copy,
+# file k-1 in full, then file k to its reset hold (fingerprint from a copy, bytes since k-1's hold), then the lane ends
+if [ -n "${SCAN:-}" ]; then
+  fresh(){ local k=$1 F=/lanes/f$1; mkdir -p $F
+    python3 -c "import json,sys; k=json.load(open('/lanes/keys.json')); inv={v:p for p,v in k.items()}; i=int(sys.argv[1]); open(sys.argv[2]+'/assign','w').write(inv['F%d'%(i-1)]+'\n'+inv['F%d'%i]+'\n')" $k $F
+    echo F$k > $F/firsts
+    VFROM=$LFROM unshare -m -p -f -n --propagation private bash $H/run_lane_m.sh f$k fresh > /lanes/lf$k.log 2>&1 &
+    local pp=$!; while [ ! -s $F/ns ] && kill -0 $pp 2>/dev/null; do sleep 0.1; done; touch $F/go; wait $pp
+    for d in $F/root $F/pg/img; do umount -R $d 2>/dev/null; done; rm -rf $F/u $F/w $F/pg $F/root; }
+  NF=$(python3 -c "import json; print(len(json.load(open('/lanes/keys.json'))))")
+  for k in $(seq 1 $((NF-1))); do
+    fresh $k & while [ $(jobs -rp | wc -l) -ge ${SCANPAR:-3} ]; do sleep 0.5; done
+  done; wait
+  phase fresh
+fi
 # --- analysis and decision
 mkdir -p $O/rec; cp -a /lanes/plan.json /lanes/slices.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
-for n in $LANESET $(cd /lanes && ls -d v[0-9]* p 2>/dev/null); do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/; done
+for n in $LANESET $(cd /lanes && ls -d v[0-9]* p f[0-9]* 2>/dev/null); do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/; done
 python3 $H/analyze_m.py /lanes > $O/analyze_m.txt 2>&1
 python3 $H/decide_m.py /lanes $O > $O/decision.txt 2>&1
 phase analysis
 NEXT=$(head -1 $O/next.txt 2>/dev/null || echo wj)
+[ -n "${SCAN:-}" ] && NEXT=scan   # the scan has no WJ: the configured serial is timed apart (serial.sh)
 if [ "$NEXT" = wj ]; then   # M6: no PSR
   P=9; LANESET=$P; MODE=$NEXT
   # PSR and WJ start from the job-start state of the services they use (WJ: the job's real services, untouched by
