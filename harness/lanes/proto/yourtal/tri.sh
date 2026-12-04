@@ -11,7 +11,11 @@ set -u
 H=$(cd $(dirname $0)/.. && pwd); EXAM=${EXAM:-/srv/exam-wt}; LANES=${LANES:-1}   # the scan's S = 1 (scan-c REPORT-SCAN-yourtal.md, e7db760d), capped at 3
 fresh(){ [ ! -e "$1" ] || { echo "tri.sh: $1 exists: refused (a new, empty OUT for every run)" >&2; exit 3; }; mkdir -p "$1"; chmod 777 "$1"; }
 machine(){ python3 -c 'import sys,json;sys.path.insert(0,sys.argv[2]+"/harness/exam");import job;json.dump(job.machine(),open(sys.argv[1],"w"))' "$1/machine.json" $EXAM; }
-services(){ c=$(docker ps -aq); [ -n "$c" ] && docker rm -f $c >/dev/null; bash $H/yourtal/services.sh; }
+# Cerbos mounts the checkout's policies and config (services.sh): with no checkout yet (a fresh container), one is made
+# first, untimed; job.sh then makes its own fresh one and app_prep restarts every service on it
+firstco(){ B=/home/runner/yourtal; [ -f $B/infra/cerbos/config.yaml ] && return 0; CA=/usr/local/share/proxy-ca.crt; rm -rf $B; mkdir -p $B; chown runner:runner $B
+  runuser -u runner -- env GIT_SSL_CAINFO=$CA SSL_CERT_FILE=$CA $(env | grep -iE '^(https?|no)_proxy=' | tr '\n' ' ') sh -c "cd $B && git init -q && git remote add origin https://github.com/gaiadabali/yourtal && git fetch -q --depth=1 origin 667432ceedea11e2495819f00423c9cbed4cf0dc && git checkout -q FETCH_HEAD"; }
+services(){ firstco || return 3; c=$(docker ps -aq); [ -n "$c" ] && docker rm -f $c >/dev/null; bash $H/yourtal/services.sh; }
 storemax(){ local f=$1 mx=0 k; while [ ! -e $f.stop ]; do for s in /srv/lanes-img/store-yourtal-*.ext4; do [ -e $s ] && { k=$(du -k $s | cut -f1); [ $k -gt $mx ] && mx=$k && echo $mx > $f; }; done; sleep 15; done; }
 case $1 in
 probe)

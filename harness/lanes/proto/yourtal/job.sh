@@ -22,7 +22,7 @@ step(){ local n=$1; shift; local t=$(date +%s%N); echo "== $n" >> $O/job.log; "$
 fail(){ echo "job.sh: step failed: $1 (see $O/job.log)" >&2; exit 1; }
 # --- untimed: cold caches (a fresh runner has none of these; ubuntu-24.04 has no ffmpeg, the job installs it)
 rm -rf $B /home/runner/.yt /home/runner/.npm /home/runner/.cache /home/runner/.local/share/pnpm
-DEBIAN_FRONTEND=noninteractive apt-get purge -y -q ffmpeg >> $O/job.log 2>&1; DEBIAN_FRONTEND=noninteractive apt-get autoremove -y -q >> $O/job.log 2>&1
+DEBIAN_FRONTEND=noninteractive apt-get purge -y -q ffmpeg >> $O/job.log 2>&1; DEBIAN_FRONTEND=noninteractive apt-get autoremove -y -q >> $O/job.log 2>&1; apt-get clean   # no .deb left in apt's cache: the install downloads, as on a fresh runner
 id -nG runner | grep -qw docker || usermod -aG docker runner   # the runner user runs docker (atlas.mjs), as on GitHub
 # --- the job's steps (:120-297)
 checkout(){ mkdir -p $B && chown runner:runner $B && cd $B && RUN git init -q && RUN git remote add origin https://github.com/gaiadabali/yourtal && \
