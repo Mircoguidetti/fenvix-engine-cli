@@ -170,7 +170,9 @@ groups = {}
 for line in open(D + '/hl.txt', errors='replace'):
     dev, ino, name = line.rstrip('\n').split(' ', 2); groups.setdefault((dev, ino), set()).add(name)
 for g in groups.values():
+    g = tuple(g)   # engine findings E3: a job-start group is never changed in place (56 bytes for two names, not 216)
     for n in g: alias[n] = g
+del groups   # engine findings E3: the (device, inode) keys are not needed past here
 # P2: job-start symlinks (path -> target), from the same walk as the hard-link index
 SL = {}; SLMISSING = not os.path.exists(D + '/sl.txt')
 if os.path.exists(D + '/sl.txt'):
@@ -217,7 +219,7 @@ lost = []
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tracefile   # lanes-auth spec Amendment 4: one reader
 _recs, _bad, CUT = tracefile.read(D + '/trace.out', set(NS))   # CUT: (t, tid, field) not whole (engine findings E1)
 lost += _bad + tracefile.killed(D)   # 'Lost', a line of no record, a record of no known namespace, a killed sensor: WJ
-ev = [(t, h, p) for t, h, p, _ in _recs]
+ev = _recs; del _recs   # engine findings E3: (t, head, parts), no second list
 ev.sort(key=lambda e: e[0])
 second = {}
 for t, h, p in ev:
@@ -392,7 +394,7 @@ for t, h, p in ev:
         served |= {x[1] for x in resolve(path, pid, dfd) if x[0] == 'p' and not kernel_object(x[1])}
     if sc in ('link', 'linkat') and ret == 0 and path2:   # a hard link made during the job joins the old name's group
         o, n = [next(iter(resolve(q, pid, dfd)))[1] for q in (path, path2)]
-        g = alias.get(o, {o}) | {n}
+        g = set(alias.get(o, (o,))) | {n}
         for x in g: alias[x] = g
     writes = sc in MUT or (sc in OPENS and flags & WRFL)
     owner = f if f in ORDER else (last[lane] if f == 'gap' else None)   # who a write belongs to

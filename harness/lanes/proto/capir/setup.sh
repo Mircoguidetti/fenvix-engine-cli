@@ -10,4 +10,7 @@ RUN(){ runuser -u runner -- env -i HOME=/home/runner PATH=$NODE:/home/runner/.cp
   NODE_EXTRA_CA_CERTS=/usr/local/share/proxy-ca.crt $NETENV bash -c "cd $B && $1"; }
 RUN "npm install -g --prefix /home/runner/.cp pnpm@11.18.0 >/dev/null && pnpm --version"
 RUN "pnpm install --frozen-lockfile"
+# ci.yml:42 (pnpm backend:ci, apps/backend/scripts/ci.sh) emits the workspace packages the backend imports before the
+# database steps: contracts, agent (tsconfig.build.json), evaluation (tsconfig.build.json). The seed needs them.
+RUN "packages/contracts/node_modules/.bin/tsc6 -p packages/contracts/tsconfig.json && apps/agent/node_modules/.bin/tsc6 -p apps/agent/tsconfig.build.json && packages/evaluation/node_modules/.bin/tsc6 -p packages/evaluation/tsconfig.build.json"
 echo setup done

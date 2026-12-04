@@ -1,0 +1,162 @@
+2026-12-04 17:49:48.190 UTC [185] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-04 17:49:48.190 UTC [185] LOG:  listening on IPv4 address "127.0.0.1", port 15432
+2026-12-04 17:49:48.192 UTC [185] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.15432"
+2026-12-04 17:49:48.196 UTC [198] FATAL:  the database system is starting up
+2026-12-04 17:49:48.197 UTC [197] LOG:  database system was interrupted; last known up at 2026-12-04 17:49:05 UTC
+2026-12-04 17:49:48.274 UTC [201] FATAL:  the database system is starting up
+2026-12-04 17:49:48.350 UTC [204] FATAL:  the database system is starting up
+2026-12-04 17:49:48.426 UTC [207] FATAL:  the database system is starting up
+2026-12-04 17:49:48.502 UTC [210] FATAL:  the database system is starting up
+2026-12-04 17:49:48.577 UTC [213] FATAL:  the database system is starting up
+2026-12-04 17:49:48.665 UTC [216] FATAL:  the database system is starting up
+2026-12-04 17:49:48.741 UTC [219] FATAL:  the database system is starting up
+2026-12-04 17:49:48.828 UTC [222] FATAL:  the database system is starting up
+2026-12-04 17:49:48.913 UTC [225] FATAL:  the database system is starting up
+2026-12-04 17:49:48.989 UTC [228] FATAL:  the database system is starting up
+2026-12-04 17:49:49.065 UTC [231] FATAL:  the database system is starting up
+2026-12-04 17:49:49.141 UTC [234] FATAL:  the database system is starting up
+2026-12-04 17:49:49.216 UTC [237] FATAL:  the database system is starting up
+2026-12-04 17:49:49.293 UTC [240] FATAL:  the database system is starting up
+2026-12-04 17:49:49.369 UTC [243] FATAL:  the database system is starting up
+2026-12-04 17:49:49.448 UTC [246] FATAL:  the database system is starting up
+2026-12-04 17:49:49.525 UTC [249] FATAL:  the database system is starting up
+2026-12-04 17:49:49.602 UTC [252] FATAL:  the database system is starting up
+2026-12-04 17:49:49.678 UTC [255] FATAL:  the database system is starting up
+2026-12-04 17:49:49.754 UTC [258] FATAL:  the database system is starting up
+2026-12-04 17:49:49.830 UTC [261] FATAL:  the database system is starting up
+2026-12-04 17:49:49.906 UTC [264] FATAL:  the database system is starting up
+2026-12-04 17:49:49.983 UTC [267] FATAL:  the database system is starting up
+2026-12-04 17:49:50.061 UTC [270] FATAL:  the database system is starting up
+2026-12-04 17:49:50.139 UTC [273] FATAL:  the database system is starting up
+2026-12-04 17:49:50.215 UTC [276] FATAL:  the database system is starting up
+2026-12-04 17:49:50.296 UTC [279] FATAL:  the database system is starting up
+2026-12-04 17:49:50.373 UTC [282] FATAL:  the database system is starting up
+2026-12-04 17:49:50.449 UTC [285] FATAL:  the database system is starting up
+2026-12-04 17:49:50.525 UTC [288] FATAL:  the database system is starting up
+2026-12-04 17:49:50.602 UTC [291] FATAL:  the database system is starting up
+2026-12-04 17:49:50.629 UTC [197] LOG:  starting backup recovery with redo LSN 0/8000028, checkpoint LSN 0/8000060, on timeline ID 1
+2026-12-04 17:49:50.635 UTC [197] LOG:  redo starts at 0/8000028
+2026-12-04 17:49:50.636 UTC [197] LOG:  completed backup recovery with redo LSN 0/8000028 and end LSN 0/8000100
+2026-12-04 17:49:50.636 UTC [197] LOG:  consistent recovery state reached at 0/8000100
+2026-12-04 17:49:50.636 UTC [197] LOG:  redo done at 0/8000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-04 17:49:50.669 UTC [195] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-04 17:49:50.677 UTC [195] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.001 s, total=0.009 s; sync files=3, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/9000028, redo lsn=0/9000028
+2026-12-04 17:49:50.679 UTC [294] FATAL:  the database system is not yet accepting connections
+2026-12-04 17:49:50.679 UTC [294] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-04 17:49:50.680 UTC [185] LOG:  database system is ready to accept connections
+2026-12-04 17:49:54.446 UTC [195] LOG:  checkpoint starting: immediate force wait
+2026-12-04 17:49:54.508 UTC [195] LOG:  checkpoint complete: wrote 231 buffers (1.4%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.005 s, sync=0.051 s, total=0.063 s; sync files=109, longest=0.003 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/A000060, redo lsn=0/A000028
+2026-12-04 17:49:57.094 UTC [475] ERROR:  insert or update on table "engram_embeddings" violates foreign key constraint "engram_embeddings_engram_id_fkey"
+2026-12-04 17:49:57.094 UTC [475] DETAIL:  Key (engram_id)=(ENG-2026-0726-999) is not present in table "engrams".
+2026-12-04 17:49:57.094 UTC [475] STATEMENT:  INSERT INTO "plur_test_463_29zsrv".engram_embeddings (engram_id, embedding, content_hash)
+	       VALUES ($1, $2::vector, $3)
+	       ON CONFLICT (engram_id) DO UPDATE
+	         SET embedding = EXCLUDED.embedding, content_hash = EXCLUDED.content_hash
+2026-12-04 17:50:01.805 UTC [195] LOG:  checkpoint starting: immediate force wait
+2026-12-04 17:50:01.870 UTC [195] LOG:  checkpoint complete: wrote 92 buffers (0.6%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.003 s, sync=0.032 s, total=0.066 s; sync files=121, longest=0.003 s, average=0.001 s; distance=32768 kB, estimate=32768 kB; lsn=0/C000060, redo lsn=0/C000028
+2026-12-04 17:50:04.680 UTC [766] ERROR:  relation "plur_parity_8k4iqz3e.engrams" does not exist at character 20
+2026-12-04 17:50:04.680 UTC [766] STATEMENT:  SELECT e.data FROM "plur_parity_8k4iqz3e".engrams e
+	       LEFT JOIN "plur_parity_8k4iqz3e".engram_embeddings em ON em.engram_id = e.id
+	       WHERE e.status = 'active'
+	         AND (em.engram_id IS NULL OR e.content_hash IS NULL
+	         OR em.content_hash IS DISTINCT FROM e.content_hash)
+	       ORDER BY e.id
+	       LIMIT $1
+2026-12-04 17:50:04.834 UTC [769] ERROR:  relation "plur_parity_ifil6sbz.engrams" does not exist at character 20
+2026-12-04 17:50:04.834 UTC [769] STATEMENT:  SELECT e.data FROM "plur_parity_ifil6sbz".engrams e
+	       LEFT JOIN "plur_parity_ifil6sbz".engram_embeddings em ON em.engram_id = e.id
+	       WHERE e.status = 'active'
+	         AND (em.engram_id IS NULL OR e.content_hash IS NULL
+	         OR em.content_hash IS DISTINCT FROM e.content_hash)
+	       ORDER BY e.id
+	       LIMIT $1
+2026-12-04 17:50:04.932 UTC [774] ERROR:  relation "plur_parity_riu441f6.engrams" does not exist at character 20
+2026-12-04 17:50:04.932 UTC [774] STATEMENT:  SELECT e.data FROM "plur_parity_riu441f6".engrams e
+	       LEFT JOIN "plur_parity_riu441f6".engram_embeddings em ON em.engram_id = e.id
+	       WHERE e.status = 'active'
+	         AND (em.engram_id IS NULL OR e.content_hash IS NULL
+	         OR em.content_hash IS DISTINCT FROM e.content_hash)
+	       ORDER BY e.id
+	       LIMIT $1
+2026-12-04 17:50:05.251 UTC [780] ERROR:  relation "plur_parity_muo60j0p.engrams" does not exist at character 20
+2026-12-04 17:50:05.251 UTC [780] STATEMENT:  SELECT e.data FROM "plur_parity_muo60j0p".engrams e
+	       LEFT JOIN "plur_parity_muo60j0p".engram_embeddings em ON em.engram_id = e.id
+	       WHERE e.status = 'active'
+	         AND (em.engram_id IS NULL OR e.content_hash IS NULL
+	         OR em.content_hash IS DISTINCT FROM e.content_hash)
+	       ORDER BY e.id
+	       LIMIT $1
+2026-12-04 17:50:05.556 UTC [789] ERROR:  relation "plur_parity_q03aiio9.engrams" does not exist at character 20
+2026-12-04 17:50:05.556 UTC [789] STATEMENT:  SELECT e.data FROM "plur_parity_q03aiio9".engrams e
+	       LEFT JOIN "plur_parity_q03aiio9".engram_embeddings em ON em.engram_id = e.id
+	       WHERE e.status = 'active'
+	         AND (em.engram_id IS NULL OR e.content_hash IS NULL
+	         OR em.content_hash IS DISTINCT FROM e.content_hash)
+	       ORDER BY e.id
+	       LIMIT $1
+2026-12-04 17:50:06.415 UTC [195] LOG:  checkpoint starting: immediate force wait
+2026-12-04 17:50:06.472 UTC [195] LOG:  checkpoint complete: wrote 85 buffers (0.5%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.004 s, sync=0.043 s, total=0.057 s; sync files=187, longest=0.002 s, average=0.001 s; distance=32768 kB, estimate=32768 kB; lsn=0/E000060, redo lsn=0/E000028
+2026-12-04 17:50:09.079 UTC [818] ERROR:  relation "plur_multi_writer.engrams" does not exist at character 20
+2026-12-04 17:50:09.079 UTC [818] STATEMENT:  SELECT e.data FROM "plur_multi_writer".engrams e
+	       LEFT JOIN "plur_multi_writer".engram_embeddings em ON em.engram_id = e.id
+	       WHERE e.status = 'active'
+	         AND (em.engram_id IS NULL OR e.content_hash IS NULL
+	         OR em.content_hash IS DISTINCT FROM e.content_hash)
+	       ORDER BY e.id
+	       LIMIT $1
+2026-12-04 17:50:09.279 UTC [948] ERROR:  relation "plur_multi_writer.engrams" does not exist at character 20
+2026-12-04 17:50:09.279 UTC [948] STATEMENT:  SELECT e.data FROM "plur_multi_writer".engrams e
+	       LEFT JOIN "plur_multi_writer".engram_embeddings em ON em.engram_id = e.id
+	       WHERE e.status = 'active'
+	         AND (em.engram_id IS NULL OR e.content_hash IS NULL
+	         OR em.content_hash IS DISTINCT FROM e.content_hash)
+	       ORDER BY e.id
+	       LIMIT $1
+2026-12-04 17:50:09.937 UTC [956] ERROR:  relation "plur_multi_writer.engrams" does not exist at character 20
+2026-12-04 17:50:09.937 UTC [956] STATEMENT:  SELECT e.data FROM "plur_multi_writer".engrams e
+	       LEFT JOIN "plur_multi_writer".engram_embeddings em ON em.engram_id = e.id
+	       WHERE e.status = 'active'
+	         AND (em.engram_id IS NULL OR e.content_hash IS NULL
+	         OR em.content_hash IS DISTINCT FROM e.content_hash)
+	       ORDER BY e.id
+	       LIMIT $1
+2026-12-04 17:50:10.031 UTC [970] ERROR:  relation "plur_multi_writer.engrams" does not exist at character 20
+2026-12-04 17:50:10.031 UTC [970] STATEMENT:  SELECT e.data FROM "plur_multi_writer".engrams e
+	       LEFT JOIN "plur_multi_writer".engram_embeddings em ON em.engram_id = e.id
+	       WHERE e.status = 'active'
+	         AND (em.engram_id IS NULL OR e.content_hash IS NULL
+	         OR em.content_hash IS DISTINCT FROM e.content_hash)
+	       ORDER BY e.id
+	       LIMIT $1
+2026-12-04 17:50:10.667 UTC [195] LOG:  checkpoint starting: immediate force wait
+2026-12-04 17:50:10.705 UTC [195] LOG:  checkpoint complete: wrote 68 buffers (0.4%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.003 s, sync=0.027 s, total=0.039 s; sync files=138, longest=0.002 s, average=0.001 s; distance=32768 kB, estimate=32768 kB; lsn=0/10000060, redo lsn=0/10000028
+2026-12-04 17:50:14.521 UTC [195] LOG:  checkpoint starting: immediate force wait
+2026-12-04 17:50:14.551 UTC [195] LOG:  checkpoint complete: wrote 68 buffers (0.4%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.002 s, sync=0.022 s, total=0.031 s; sync files=115, longest=0.001 s, average=0.001 s; distance=32768 kB, estimate=32768 kB; lsn=0/12000060, redo lsn=0/12000028
+2026-12-04 17:50:18.011 UTC [195] LOG:  checkpoint starting: immediate force wait
+2026-12-04 17:50:18.059 UTC [195] LOG:  checkpoint complete: wrote 183 buffers (1.1%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.002 s, sync=0.039 s, total=0.048 s; sync files=148, longest=0.002 s, average=0.001 s; distance=32768 kB, estimate=32768 kB; lsn=0/14000060, redo lsn=0/14000028
+2026-12-04 17:50:21.265 UTC [195] LOG:  checkpoint starting: immediate force wait
+2026-12-04 17:50:21.295 UTC [195] LOG:  checkpoint complete: wrote 73 buffers (0.4%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.002 s, sync=0.022 s, total=0.030 s; sync files=107, longest=0.001 s, average=0.001 s; distance=32768 kB, estimate=32768 kB; lsn=0/16000060, redo lsn=0/16000028
+2026-12-04 17:50:24.842 UTC [195] LOG:  checkpoint starting: immediate force wait
+2026-12-04 17:50:24.880 UTC [195] LOG:  checkpoint complete: wrote 91 buffers (0.6%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.003 s, sync=0.030 s, total=0.038 s; sync files=100, longest=0.002 s, average=0.001 s; distance=32768 kB, estimate=32768 kB; lsn=0/18000060, redo lsn=0/18000028
+2026-12-04 17:50:28.463 UTC [195] LOG:  checkpoint starting: immediate force wait
+2026-12-04 17:50:28.489 UTC [195] LOG:  checkpoint complete: wrote 58 buffers (0.4%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.003 s, sync=0.017 s, total=0.026 s; sync files=69, longest=0.002 s, average=0.001 s; distance=32768 kB, estimate=32768 kB; lsn=0/1A000060, redo lsn=0/1A000028
+2026-12-04 17:50:30.882 UTC [1999] ERROR:  relation "plur_auto_embed_762_teardown.engram_embeddings" does not exist at character 13
+2026-12-04 17:50:30.882 UTC [1999] STATEMENT:  INSERT INTO "plur_auto_embed_762_teardown".engram_embeddings (engram_id, embedding, content_hash)
+	       VALUES ($1, $2::vector, $3)
+	       ON CONFLICT (engram_id) DO UPDATE
+	         SET embedding = EXCLUDED.embedding, content_hash = EXCLUDED.content_hash
+2026-12-04 17:50:31.816 UTC [195] LOG:  checkpoint starting: immediate force wait
+2026-12-04 17:50:31.847 UTC [195] LOG:  checkpoint complete: wrote 63 buffers (0.4%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.002 s, sync=0.023 s, total=0.031 s; sync files=108, longest=0.002 s, average=0.001 s; distance=32768 kB, estimate=32768 kB; lsn=0/1C000060, redo lsn=0/1C000028
+2026-12-04 17:50:34.279 UTC [2163] FATAL:  password authentication failed for user "plur_test"
+2026-12-04 17:50:34.279 UTC [2163] DETAIL:  Connection matched file "/var/lib/postgresql/data/pg_hba.conf" line 4: "host all all 127.0.0.1/32 scram-sha-256"
+2026-12-04 17:50:35.327 UTC [195] LOG:  checkpoint starting: immediate force wait
+2026-12-04 17:50:35.358 UTC [195] LOG:  checkpoint complete: wrote 68 buffers (0.4%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.002 s, sync=0.023 s, total=0.031 s; sync files=58, longest=0.001 s, average=0.001 s; distance=32768 kB, estimate=32768 kB; lsn=0/1E000060, redo lsn=0/1E000028
+2026-12-04 17:50:38.023 UTC [195] LOG:  checkpoint starting: immediate force wait
+2026-12-04 17:50:38.035 UTC [195] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.002 s, sync=0.005 s, total=0.012 s; sync files=15, longest=0.001 s, average=0.001 s; distance=32768 kB, estimate=32768 kB; lsn=0/20000060, redo lsn=0/20000028
+2026-12-04 17:50:39.220 UTC [185] LOG:  received fast shutdown request
+2026-12-04 17:50:39.221 UTC [185] LOG:  aborting any active transactions
+2026-12-04 17:50:39.223 UTC [185] LOG:  background worker "logical replication launcher" (PID 297) exited with exit code 1
+2026-12-04 17:50:39.224 UTC [195] LOG:  shutting down
+2026-12-04 17:50:39.225 UTC [195] LOG:  checkpoint starting: shutdown immediate
+2026-12-04 17:50:39.231 UTC [195] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.002 s, total=0.007 s; sync files=7, longest=0.001 s, average=0.001 s; distance=16392 kB, estimate=31130 kB; lsn=0/21002160, redo lsn=0/21002160
+2026-12-04 17:50:39.234 UTC [185] LOG:  database system is shut down

@@ -1,0 +1,23 @@
+2026-12-04 17:50:03.137 UTC [650] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-04 17:50:03.137 UTC [650] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-04 17:50:03.139 UTC [650] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-04 17:50:03.142 UTC [662] LOG:  database system was interrupted; last known up at 2026-12-04 17:50:01 UTC
+2026-12-04 17:50:03.142 UTC [663] FATAL:  the database system is starting up
+2026-12-04 17:50:03.223 UTC [666] FATAL:  the database system is starting up
+2026-12-04 17:50:03.299 UTC [669] FATAL:  the database system is starting up
+2026-12-04 17:50:03.307 UTC [662] LOG:  starting backup recovery with redo LSN 0/C000028, checkpoint LSN 0/C000060, on timeline ID 1
+2026-12-04 17:50:03.310 UTC [662] LOG:  redo starts at 0/C000028
+2026-12-04 17:50:03.311 UTC [662] LOG:  completed backup recovery with redo LSN 0/C000028 and end LSN 0/C000100
+2026-12-04 17:50:03.311 UTC [662] LOG:  consistent recovery state reached at 0/C000100
+2026-12-04 17:50:03.311 UTC [662] LOG:  redo done at 0/C000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-04 17:50:03.336 UTC [660] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-04 17:50:03.344 UTC [660] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.001 s, total=0.010 s; sync files=3, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/D000028, redo lsn=0/D000028
+2026-12-04 17:50:03.347 UTC [650] LOG:  database system is ready to accept connections
+2026-12-04 17:50:04.191 UTC [650] LOG:  received fast shutdown request
+2026-12-04 17:50:04.193 UTC [650] LOG:  aborting any active transactions
+2026-12-04 17:50:04.194 UTC [650] LOG:  background worker "logical replication launcher" (PID 673) exited with exit code 1
+2026-12-04 17:50:04.196 UTC [660] LOG:  shutting down
+2026-12-04 17:50:04.197 UTC [660] LOG:  checkpoint starting: shutdown immediate
+2026-12-04 17:50:04.213 UTC [660] LOG:  checkpoint complete: wrote 75 buffers (0.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.010 s, total=0.018 s; sync files=16, longest=0.002 s, average=0.001 s; distance=80 kB, estimate=14753 kB; lsn=0/D014258, redo lsn=0/D014258
+2026-12-04 17:50:04.217 UTC [650] LOG:  database system is shut down
+reset fingerprint from a copy: 2504 ms

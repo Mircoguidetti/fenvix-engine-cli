@@ -1,0 +1,39 @@
+
+[1m[46m RUN [49m[22m [36mv4.1.1 [39m[90m/home/runner/plur[39m
+
+ [32m✓[39m [30m[42m core-pglite [49m[39m test/postgres-adapter.test.ts [2m([22m[2m40 tests[22m[2m)[22m[33m 5894[2mms[22m[39m
+       [33m[2m✓[22m[39m declares the primary role, and the role helpers agree [33m 2623[2mms[22m[39m
+ [32m✓[39m [30m[42m core-pglite [49m[39m test/postgres-recall-parity.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 3902[2mms[22m[39m
+     [33m[2m✓[22m[39m does not return an engram whose validity has expired [33m 2875[2mms[22m[39m
+ [32m✓[39m [30m[42m core-pglite [49m[39m test/postgres-multi-writer.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 3874[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps both engrams when two instances learn concurrently [33m 2817[2mms[22m[39m
+     [33m[2m✓[22m[39m survives an interleaved fan-out across both instances [33m 449[2mms[22m[39m
+ [32m✓[39m [30m[42m core-pglite [49m[39m test/postgres-cold-start.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 3145[2mms[22m[39m
+     [33m[2m✓[22m[39m 8 workers all initialise the schema without a catalog collision [33m 2500[2mms[22m[39m
+ [32m✓[39m [30m[42m core-pglite [49m[39m test/postgres-recall-quality.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 2892[2mms[22m[39m
+     [33m[2m✓[22m[39m a secondary-store engram can outrank primary hits [33m 2432[2mms[22m[39m
+[90mstderr[2m | test/postgres-bm25-pushdown.test.ts[2m > [22m[2mCJK pushdown parity and tokenizer staleness (#834)[2m > [22m[2mcorpusStats returns undefined — not a throw — when stored tokens are from another version
+[22m[39m[plur:warning] [postgres] some active engrams were tokenized by an older tokenizer than the current one (v4002); their stored tokens no longer match how query terms are tokenized. BM25 is falling back to loading candidates and scoring in core — correct, but slower. Re-deriving them in the background; `plur reindex-tokens` forces it synchronously.
+
+[90mstderr[2m | test/postgres-bm25-pushdown.test.ts[2m > [22m[2mCJK pushdown parity and tokenizer staleness (#834)[2m > [22m[2mbackfill stops instead of looping when a row cannot be updated (#840)
+[22m[39m[plur:warning] [postgres] token backfill stalled: 1 row(s) reported stale but none could be updated, which means their id column disagrees with data->>'id'. Skipping the backfill; the local-scoring fallback keeps results correct.
+
+ [32m✓[39m [30m[42m core-pglite [49m[39m test/postgres-bm25-pushdown.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 2779[2mms[22m[39m
+     [33m[2m✓[22m[39m reports the same corpus size the local path would [33m 2242[2mms[22m[39m
+ [32m✓[39m [30m[42m core-pglite [49m[39m test/postgres-close.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 2533[2mms[22m[39m
+     [33m[2m✓[22m[39m tears down a pool whose construction was still in flight [33m 2161[2mms[22m[39m
+ [32m✓[39m [30m[42m core-pglite [49m[39m test/postgres-recall-pushdown.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 3177[2mms[22m[39m
+     [33m[2m✓[22m[39m actually routes through the adapter, not the in-memory path [33m 2179[2mms[22m[39m
+ [32m✓[39m [30m[42m core-pglite [49m[39m test/postgres-auto-embed.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2647[2mms[22m[39m
+     [33m[2m✓[22m[39m learn() populates engram_embeddings — the audit-measured gap (#752 item 4) [33m 2280[2mms[22m[39m
+ [32m✓[39m [30m[42m core-pglite [49m[39m test/postgres-primary-store.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 2600[2mms[22m[39m
+     [33m[2m✓[22m[39m reports Postgres as its primary store, not a fallback tier [33m 2193[2mms[22m[39m
+ [32m✓[39m [30m[42m core-pglite [49m[39m test/postgres-inject-store-candidates-1913.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 2639[2mms[22m[39m
+     [33m[2m✓[22m[39m loadPinned returns only pinned rows, under the same scope filters as loadFiltered [33m 2416[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m      Tests [22m [1m[32m122 passed[39m[22m[90m (122)[39m
+[2m   Start at [22m 17:49:51
+[2m   Duration [22m 47.25s[2m (transform 1.72s, setup 1.02s, import 3.53s, tests 36.08s, environment 1ms)[22m
+
+JSON report written to /run/fenvix/out/results.json
