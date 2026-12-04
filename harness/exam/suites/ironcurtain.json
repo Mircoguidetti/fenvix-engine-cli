@@ -1,0 +1,40 @@
+{
+ "name": "ironcurtain",
+ "repo": "provos/ironcurtain",
+ "sha": "abf2b44c2e1b6138ede2d0b46337c684258088d0",
+ "workflow": ".github/workflows/ci.yml",
+ "job": "ci (matrix ubuntu-latest/macos-latest x node 24/26; the ubuntu-latest, 24 entry)",
+ "github": {
+  "name_regex": "ci \\(ubuntu-latest, 24\\)",
+  "combine": "max",
+  "event": "push"
+ },
+ "source": "harness/parallel_measure/specs.json (M0 set) and ci.yml at the pinned commit",
+ "postgres_http_api": "no Postgres",
+ "runner": "vitest",
+ "report_format": "junit",
+ "toolchain": {
+  "node": "24"
+ },
+ "services": [],
+ "env": {},
+ "install": [
+  "npm ci --foreground-scripts"
+ ],
+ "prepare": [
+  "npm run build --workspace=packages/memory-mcp-server",
+  "npm run format:check",
+  "npm run lint",
+  "npm run check:cycles",
+  "npm run build"
+ ],
+ "workdir": "",
+ "serial": {
+  "bin": "node_modules/.bin/vitest",
+  "args": "run --no-file-parallelism --reporter=default --reporter=junit --outputFile.junit={report}",
+  "one_file": "{serial} {file}",
+  "why": "npm test = scripts/test.sh: the root vitest run (made serial with --no-file-parallelism; its retry on a teardown flake is not reproduced), then the web-ui workspace suite, which is not reproduced (parallel_measure measured the root run only)"
+ },
+ "test_user": "runner",
+ "test_user_why": "GitHub runs the job as user runner, not root (backenly: initdb refuses root)"
+}

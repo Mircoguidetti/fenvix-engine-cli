@@ -1,0 +1,18 @@
+submount /opt/claude-code host=2 lane=2
+submount /mnt/skills/public host=16 lane=16
+submount /run/sandbox-telemetry host=1 lane=1
+rename job-start dir: ok
+hardlink other name reads: new
+shm write: ok
+root-owned write as runner: EACCES (as serial)
+1001
+upper listing:
+/dev/shm/r2-flag
+/home
+/home/runner
+/home/runner/r2fx
+/home/runner/r2fx/dist
+/home/runner/r2fx/dist-old
+/home/runner/r2fx/h1
+dist-old xattrs: [('trusted.overlay.origin', b'\x99\xc5\x0f\x00\x1d+/\xc5'), ('trusted.overlay.redirect', b'dist')]
+host untouched: yes (dist present, no dist-old, no shm flag, no conf, h1=h)

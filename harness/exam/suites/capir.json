@@ -1,0 +1,60 @@
+{
+ "name": "capir",
+ "repo": "getyak/capir",
+ "sha": "204497596661b3caaf92a731b10339f229535b40",
+ "workflow": ".github/workflows/ci.yml",
+ "job": "web (Web quality, ci.yml:226-358)",
+ "github": {
+  "name_regex": "Web quality",
+  "combine": "max",
+  "event": "push"
+ },
+ "source": "harness/light_measure/apps/getyak__capir/job.json on claude/light-measure b85fee7",
+ "postgres_http_api": "no: Postgres serves only the password-protocol prepare step (backend build, migrate, Next + Chrome); no apps/web test reads it",
+ "runner": "vitest",
+ "report_format": "junit",
+ "toolchain": {
+  "node": "22"
+ },
+ "services": [
+  {
+   "name": "get350-postgres",
+   "kind": "postgres",
+   "image": "postgres:18-alpine",
+   "env": {
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "lab-ci-only",
+    "POSTGRES_DB": "get350_next_protocol_ci"
+   },
+   "ports": [
+    "5432:5432"
+   ]
+  }
+ ],
+ "env": {
+  "CI": "true",
+  "NEXT_TELEMETRY_DISABLED": "1"
+ },
+ "install": [
+  "npm install -g pnpm@11.18.0",
+  "pnpm install --frozen-lockfile"
+ ],
+ "prepare": [
+  "pnpm lint",
+  "pnpm typecheck",
+  {
+   "run": "export DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/get350_next_protocol_ci GET350_NEXT_PROTOCOL=1 GET350_NEXT_PROTOCOL_ARTIFACT_DIR=\"$RUNNER_TEMP/get350-next-protocol-evidence\"\nif command -v google-chrome >/dev/null 2>&1; then GET350_CHROME_PATH=\"$(command -v google-chrome)\"; elif command -v google-chrome-stable >/dev/null 2>&1; then GET350_CHROME_PATH=\"$(command -v google-chrome-stable)\"; else echo 'A Chrome binary is required for the password protocol gate' >&2; exit 1; fi\nexport GET350_CHROME_PATH\ntest -x \"$GET350_CHROME_PATH\"\npnpm --filter @talent-signal/backend build\npnpm --filter @talent-signal/backend migrate\npnpm --filter @talent-signal/backend exec tsx src/evaluation/get350NextProtocol.ts",
+   "db": true,
+   "name": "Verify staged password recovery in real Next and Chromium (ci.yml:272-293)"
+  }
+ ],
+ "workdir": "apps/web",
+ "serial": {
+  "bin": "node_modules/.bin/vitest",
+  "args": "run --no-file-parallelism --reporter=default --reporter=junit --outputFile.junit={report}",
+  "one_file": "{serial} {file}",
+  "why": "the Test step (ci.yml:303-304: pnpm test = vitest run in apps/web, Vitest defaults: forks, isolate, files in parallel) made serial with --no-file-parallelism (the exam's serial reference); the second vitest call (ci.yml:306-310, 1 file in apps/agent) is not reproduced"
+ },
+ "test_user": "runner",
+ "test_user_why": "GitHub runs the job as user runner, not root (backenly: initdb refuses root)"
+}

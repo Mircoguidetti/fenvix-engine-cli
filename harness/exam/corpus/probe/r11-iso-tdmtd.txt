@@ -1,0 +1,24 @@
+job-start index: 17565 hard-link names, 12382 symlinks, 527 ms
+merge: merged results 2 reported LEFT 1 exit 0
+lane 1: GJ ok ; teardown na ; 
+main exit 0
+lane 2: MJ ok LEFT ; teardown na ; 
+main exit 0
+lane 3: MJ ok LEFT ; GJ ok ; teardown na ; 
+main exit 0
+[analyze8: analyze7 (R9-1, R9-2, R10-1..R10-5) + R11-1 (a lane-persistent process counts for every later file) + R11-2 (the run-level phase runs once over every file) + R11-3 (the handed payload is the pre hold one)]
+hard-link names indexed 17565; job-start symlinks 12382; symlinks made in the job 0; runner main served 20 paths
+lane 1 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner/r2e2e/locks, /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+lane 2 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner/r2e2e/locks, /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+JOB -> WJ: one lane (R11-2): a custom run-level reporter and a globalSetup teardown share the runner main
+MJ lane 2 lookups 24 writes 0 leftover 0 -> PROVEN
+GJ lane 1 lookups 24 writes 0 leftover 0 -> PROVEN
+--- every file: lane result vs serial (lane 3, the WJ shape) ---
+MJ  PROVEN   lane "MJ ok LEFT" | serial "MJ ok LEFT" | same
+GJ  PROVEN   lane "GJ ok" | serial "GJ ok" | same
+PROVEN files whose lane result differs from serial: none
+--- analyze7.py (revision 10 rules) on the same records ---
+JOB -> lanes (no WJ trigger)
+verdicts: MJ=PROVEN GJ=PROVEN
+verdicts changed by R11-1/R11-2: none
+umount: /lanes: target is busy.

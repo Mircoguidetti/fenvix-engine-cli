@@ -1,0 +1,41 @@
+{
+ "name": "rekey",
+ "repo": "rekey-dev/rekey",
+ "sha": "7e6f856148c568a9de8cbf56adc3532c179f7afc",
+ "workflow": ".github/workflows/ci.yml",
+ "job": "api-test (4 matrix shards; run here as one unsharded run of the same suite)",
+ "github": {"name_regex": "api-test.*", "combine": "sum", "event": "push",
+            "why": "the 4 shards are each serial (singleFork); their union is the whole suite, so GitHub's work is the 4 jobs summed"},
+ "source": "harness/light_measure/apps/rekey-dev__rekey/job.json on claude/light-measure b85fee7 (ci.yml#L385-L482)",
+ "postgres_http_api": "apps/api: Postgres service, Prisma migrate in vitest globalSetup, tests call the HTTP API",
+ "runner": "vitest",
+ "report_format": "junit",
+ "toolchain": {"node": "24"},
+ "services": [
+  {"name": "postgres", "kind": "postgres", "image": "postgres:16-alpine",
+   "env": {"POSTGRES_USER": "rekey", "POSTGRES_PASSWORD": "rekey", "POSTGRES_DB": "rekey"}, "ports": ["5432:5432"]},
+  {"name": "redis", "kind": "redis", "image": "valkey/valkey:8.1-alpine", "ports": ["6379:6379"], "wait_s": 2}
+ ],
+ "env": {
+  "TEST_DATABASE_URL": "postgresql://rekey:rekey@localhost:5432/rekey_test?schema=public",
+  "REDIS_URL": "redis://localhost:6379",
+  "SUPER_ADMIN_KEY": "test-admin-key-test-admin-key-test-admin-key",
+  "JWT_SECRET": "test-jwt-secret-test-jwt-secret-test-jwt-secret",
+  "NODE_OPTIONS": "--max-old-space-size=6144"
+ },
+ "install": ["npm install -g pnpm@9.12.0", "pnpm install --frozen-lockfile"],
+ "prepare": [
+  "pnpm exec prisma generate --schema prisma/schema.prisma",
+  "pnpm exec turbo run build --filter=\"./packages/*\"",
+  {"run": "PGPASSWORD=rekey psql -h localhost -U rekey -d rekey -c \"CREATE DATABASE rekey_test;\"", "db": true},
+  {"run": "PGPASSWORD=rekey psql -h localhost -U rekey -d rekey -c \"ALTER SYSTEM SET fsync = off\" -c \"ALTER SYSTEM SET synchronous_commit = off\" -c \"ALTER SYSTEM SET full_page_writes = off\" -c \"SELECT pg_reload_conf()\"", "db": true},
+  {"run": "pnpm run test:prepare", "cwd": "apps/api"}
+ ],
+ "workdir": "apps/api",
+ "serial": {
+  "bin": "node_modules/.bin/vitest",
+  "args": "run --coverage --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0 --reporter=default --reporter=junit --outputFile.junit={report}",
+  "one_file": "{serial} {file}",
+  "why": "the workflow's vitest call per shard (ci.yml#L460-L482, push: COVERAGE_ARGS) with --shard dropped and --reporter=blob replaced by the junit reporter; apps/api/vitest.config.ts runs pool forks singleFork, so the run is serial"
+ }
+}

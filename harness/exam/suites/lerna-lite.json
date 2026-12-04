@@ -1,0 +1,43 @@
+{
+ "name": "lerna-lite",
+ "repo": "lerna-lite/lerna-lite",
+ "sha": "fec3cb9660bac71efe5d5e5749f615a3802c1cc1",
+ "workflow": ".github/workflows/main.yml",
+ "job": "e2e (E2E Tests on Ubuntu / Node24; matrix 22/24/26, the 24 entry)",
+ "github": {
+  "name_regex": "E2E Tests on Ubuntu / Node24",
+  "combine": "max",
+  "event": "push"
+ },
+ "source": "harness/parallel_measure/specs.json (M0 set) and main.yml (job e2e) at the pinned commit",
+ "postgres_http_api": "no Postgres",
+ "runner": "vitest",
+ "report_format": "junit",
+ "toolchain": {
+  "node": "24"
+ },
+ "services": [],
+ "env": {
+  "NO_COLOR": "true"
+ },
+ "install": [
+  "npm install -g pnpm@11.28.5",
+  "pnpm install"
+ ],
+ "prepare": [
+  "pnpm build:full",
+  {
+   "run": "pnpm build",
+   "name": "pnpm build (scripts/run-e2e-with-verdaccio.mjs builds before vitest)"
+  }
+ ],
+ "workdir": "",
+ "serial": {
+  "bin": "node_modules/.bin/vitest",
+  "args": "run --config ./e2e/vitest.config.ts --reporter=default --reporter=junit --outputFile.junit={report}",
+  "one_file": "{serial} {file}",
+  "why": "'Run E2E tests' = pnpm test:e2e = scripts/run-e2e-with-verdaccio.mjs: start Verdaccio, pnpm build, vitest run --config ./e2e/vitest.config.ts (pool forks, singleFork: serial as written). Verdaccio is not started, as the M0 spec (package.json test:e2e:no-verdaccio; all 107 e2e tests pass without it)."
+ },
+ "test_user": "runner",
+ "test_user_why": "GitHub runs the job as user runner, not root (backenly: initdb refuses root)"
+}
