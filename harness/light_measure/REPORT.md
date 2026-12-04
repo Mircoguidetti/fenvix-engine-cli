@@ -1,4 +1,4 @@
-DONE: 8 measured, 5 failed of 17 apps
+DONE: 9 measured, 5 failed of 18 apps
 
 # light-measure report
 
@@ -203,6 +203,23 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 52.317 ESTIMATED [4 x (I + P + Rep)]
 - **flags:** helm is missing here (preinstalled on ubuntu-latest): tests/test_helm_chart.py#L68,L75 and tests/test_v160_ops.py#L75 skip, and tests/test_infra_bounty.py#L87 takes its no-helm branch. tests/test_tls.py#L89 skips because the harness runs as root (GitHub's runner user is not root). With CI=true, tests/ci_skip_guard.py turns any non-allow-listed skip into exit status 1 (TESTS_FAILED) even when every test passes; per-test outcomes are unaffected.; --cov-fail-under=90 (pyproject addopts) can also set a non-zero exit if skipped tests lower coverage.; missing in table: runner vCPU, S_E, per-step times
 
+### pucardotorg__dristi-be
+
+- **app:** `pucardotorg/dristi-be@48bbcab9ceb7`
+- **runner and version:** pytest 9.2.0
+- **files and tests (serial median run):** files -; tests 5338: passed 5333 / failed 3 / skipped 2 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit d917460cfbf0, engine not used)
+- **GitHub duration:** 646.20 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46833145726/jobs https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46823245829/jobs https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46817935120/jobs https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46758787775/jobs https://api.github.com/repos/pucardotorg/dristi-be/actions/runs/46583809940/jobs); runner ubuntu-latest (UNKNOWN vCPU)
+- **G used:** 646.20 s (not_sharded); cold install I added on our side
+- **phases (median of 3, s, cold install):** 1 install 25.85 | 2 prepare 9.34 | 3 runner start-up 89.91 | 4 per-file setup 192.08 | 5 test bodies 561.17 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit d917460cfbf0, engine not used)
+- **phase 3 sub-columns (s):** start-up 16.37 | in-runner DB setup 55.33 | session fixtures 0.32 | rest 17.87
+- **isolation (phase 4 minus first file's, information):** -
+- **prepare per step (s, median):** `ruff check .` 0.10; `ruff format --check .` 0.10; `DJANGO_SETTINGS_MODULE=config.settings.test SCRUTINY_ESTABLISHMENT_ID=00000000-0` ... 5.62; `set -a / source ../.env.ci / set +a / export CDAC_ESIGN_KEYSTORE_PATH="$RUNNER_TEMP/ci` ... 3.61
+- **s3 (Python):** 0.019 ESTIMATED [3.938 / 211.629]; T_last 12.61 s, T_single 8.68 s (serial launch-to-collection 16.37 s), removable_wall 3.938 MEASURED [12.614 - 8.676], W 211.629 ESTIMATED [serial(3+4+5) 846.515 / 4]; par rule: par fails more than 10% of the reference set
+- **core-seconds (Python, ESTIMATED):** 26.028 ESTIMATED [(4 - 1) x 8.676]
+- **R0 / R3 (ESTIMATED, the gate values):** R0 2.618 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 2.656 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 58.780 ESTIMATED [4 x (I + P + Rep)]
+- **flags:** Coverage gate: pyproject [tool.coverage.report] fail_under = 85 (pyproject.toml:44) is read through --cov-config, so pytest exits non-zero if total coverage is below 85% even when every test passes; the per-test outcomes are unaffected.; missing in table: runner vCPU, S_E, per-step times
+
 ### fibtecltd__pyvar
 
 - **app:** `fibtecltd/pyvar@f6d2258e7451`
@@ -252,9 +269,10 @@ counts: MEASURED 1, ESTIMATED 0, UNKNOWN 0, failed 0
 | OpenSpeleo__SpeleoDB | UNKNOWN (app failed: install fails twice) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | Viindoo__odoo-semantic-server | 0.003 MEASURED [2.210 / 763.454] | 1.981 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 1.986 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 | openwhistle__OpenWhistle | 0.008 ESTIMATED [1.466 / 192.736] | 3.826 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 3.850 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
+| pucardotorg__dristi-be | 0.019 ESTIMATED [3.938 / 211.629] | 2.618 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 2.656 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 | fibtecltd__pyvar | 0.008 MEASURED [1.773 / 214.119] | 3.320 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 3.339 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 
-counts: MEASURED 4, ESTIMATED 1, UNKNOWN 0, failed 2
+counts: MEASURED 4, ESTIMATED 2, UNKNOWN 0, failed 2
 
 **jest**
 
@@ -433,3 +451,13 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 0, failed 1
   and was killed at 1542 s (2x serial); par-2 and par-3 finished in 205 s and 203 s MEASURED with 37 and 27 failures
   plus 3 errors (workers share one Postgres database and Redis DB 1; e.g. "could not reduce to a single privileged
   admin"). The par rule marks par as hung; s3 does not use par. G 790.2 s scope (Tests job or workflow wall) unconfirmed.
+- fibtecltd/pyvar (batch 2, new row in candidates.csv 50ffd65c): measured cleanly; serial 3/3 and par 3/3 had 4244 passed,
+  0 failed; par rule ok, s3 0.008 MEASURED. Python 3.11 entry of the 3.11/3.12 matrix. G 913.2 s scope (one matrix entry,
+  the slower one, or workflow wall with lint/security/cdk-synth/docker in parallel) unconfirmed.
+- pucardotorg/dristi-be (batch 2): measured; serial 3/3 had 5333 passed, 3 failed, 2 skipped (same 3 every run, all in
+  src/apps/organizations/tests/integration/test_organization_admin_flow.py, "assert 200 == 302": the admin form answers
+  200 instead of a redirect; not network-related, not investigated further). Par (-n 4, harness-installed xdist; CI
+  is serial) fails at collection in all 3 runs (~16 s, 3 errors): "Different tests were collected between gw0 and gw1";
+  src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400 is parametrized with a uuid generated
+  at import, so each xdist worker sees a different test id. The par rule marks par failed; s3 0.019 ESTIMATED from the
+  serial wall / 4.

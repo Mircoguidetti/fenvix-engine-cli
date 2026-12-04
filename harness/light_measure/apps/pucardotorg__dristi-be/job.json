@@ -19,24 +19,49 @@
     "POSTGRES_PASSWORD": "postgres",
     "POSTGRES_DB": "dristi_test"
    },
-   "ports": ["5432:5432"]
+   "ports": [
+    "5432:5432"
+   ]
   }
  ],
  "postgres_mode": "docker",
  "pg_version": "postgres:16-alpine (service image, ci.yml#L22)",
- "env_names": ["DJANGO_SETTINGS_MODULE", "DATABASE_URL", "SCRUTINY_ESTABLISHMENT_ID (system-check step only)", "CDAC_ESIGN_KEYSTORE_PATH and .env.ci values (deploy-check step only)"],
+ "env_names": [
+  "DJANGO_SETTINGS_MODULE",
+  "DATABASE_URL",
+  "SCRUTINY_ESTABLISHMENT_ID (system-check step only)",
+  "CDAC_ESIGN_KEYSTORE_PATH and .env.ci values (deploy-check step only)"
+ ],
  "secrets_emptied": [
   "CODECOV_TOKEN: used only by the Codecov upload step after the test command (ci.yml#L91-L99), which is not run; nothing set"
  ],
  "install": [
-  {"run": "python -m pip install --upgrade pip", "cwd": "src"},
-  {"run": "pip install -r requirements/local.txt", "cwd": "src"}
+  {
+   "run": "python -m pip install --upgrade pip",
+   "cwd": "src"
+  },
+  {
+   "run": "pip install -r requirements/local.txt",
+   "cwd": "src"
+  }
  ],
  "prepare": [
-  {"run": "ruff check .", "cwd": "src"},
-  {"run": "ruff format --check .", "cwd": "src"},
-  {"run": "DJANGO_SETTINGS_MODULE=config.settings.test SCRUTINY_ESTABLISHMENT_ID=00000000-0000-0000-0000-000000000001 python manage.py check --fail-level WARNING", "cwd": "src"},
-  {"run": "set -a\nsource ../.env.ci\nset +a\nexport CDAC_ESIGN_KEYSTORE_PATH=\"$RUNNER_TEMP/ci-asp-keystore.p12\"\nopenssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj \"/CN=dristi-ci-dummy-asp\" \\\n  -keyout \"$RUNNER_TEMP/ci-asp.key\" -out \"$RUNNER_TEMP/ci-asp.crt\"\nopenssl pkcs12 -export -inkey \"$RUNNER_TEMP/ci-asp.key\" -in \"$RUNNER_TEMP/ci-asp.crt\" \\\n  -out \"$CDAC_ESIGN_KEYSTORE_PATH\" -passout env:CDAC_ESIGN_KEYSTORE_PASSWORD\npython manage.py check --deploy", "cwd": "src"}
+  {
+   "run": "ruff check .",
+   "cwd": "src"
+  },
+  {
+   "run": "ruff format --check .",
+   "cwd": "src"
+  },
+  {
+   "run": "DJANGO_SETTINGS_MODULE=config.settings.test SCRUTINY_ESTABLISHMENT_ID=00000000-0000-0000-0000-000000000001 python manage.py check --fail-level WARNING",
+   "cwd": "src"
+  },
+  {
+   "run": "set -a\nsource ../.env.ci\nset +a\nexport CDAC_ESIGN_KEYSTORE_PATH=\"$RUNNER_TEMP/ci-asp-keystore.p12\"\nopenssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj \"/CN=dristi-ci-dummy-asp\" \\\n  -keyout \"$RUNNER_TEMP/ci-asp.key\" -out \"$RUNNER_TEMP/ci-asp.crt\"\nopenssl pkcs12 -export -inkey \"$RUNNER_TEMP/ci-asp.key\" -in \"$RUNNER_TEMP/ci-asp.crt\" \\\n  -out \"$CDAC_ESIGN_KEYSTORE_PATH\" -passout env:CDAC_ESIGN_KEYSTORE_PASSWORD\npython manage.py check --deploy",
+   "cwd": "src"
+  }
  ],
  "dropped_prepare": [],
  "workflow_test_cmd": "cd src && pytest --cov=. --cov-config=../pyproject.toml --cov-report=xml (ci.yml#L86-L89; pyproject [tool.pytest.ini_options] addopts -v --tb=short, DJANGO_SETTINGS_MODULE config.settings.test)",
@@ -49,7 +74,11 @@
  "python_bin": "/usr/bin/python3.11",
  "xdist_installed": false,
  "needs_docker": true,
- "test_args": ["--cov=.", "--cov-config=../pyproject.toml", "--cov-report=xml"],
+ "test_args": [
+  "--cov=.",
+  "--cov-config=../pyproject.toml",
+  "--cov-report=xml"
+ ],
  "env": {
   "DJANGO_SETTINGS_MODULE": "config.settings.test",
   "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/dristi_test",
@@ -59,5 +88,6 @@
  "flags": [
   "Coverage gate: pyproject [tool.coverage.report] fail_under = 85 (pyproject.toml:44) is read through --cov-config, so pytest exits non-zero if total coverage is below 85% even when every test passes; the per-test outcomes are unaffected."
  ],
- "notes": "G = the single job lint-and-test: ci.yml has one job, no matrix, one Postgres service (docker-publish.yml runs no tests), so G (DECLARED 10.77 min, n=5, push runs) covers that whole job: checkout, setup-python 3.11 with pip cache, pip install of requirements/local.txt, ruff check, ruff format --check, two Django system checks, pytest with coverage, Codecov upload. The CI test run is serial today: plain pytest, no -n in ci.yml#L89 or in pyproject addopts (-v --tb=short), pytest-xdist is not in src/requirements, and no conftest adds it. Steps before pytest (both ruff steps, manage.py check with test settings and the dummy SCRUTINY_ESTABLISHMENT_ID, the deploy check with production settings from ../.env.ci and a throwaway openssl keystore in RUNNER_TEMP) are prepare steps, each recorded; none touches the database (manage.py check without --database), so none is a service step. The job default working-directory ./src applies to every run step, so install, prepare and the test run from src (pytest finds the repo-root pyproject.toml as its config file; pytest-django finds manage.py in src). The Codecov upload after the test command is ignored. Tests need no Redis, S3 or outside API: test settings use locmem caches, the Dramatiq StubBroker, an in-process notification bus, mock eSign/payment providers and the dummy SMS backend (src/config/settings/test.py). One test is skipped unless the database is PostgreSQL (src/apps/cases/tests/test_services.py:79), so the Postgres service matters. Three tests start a subprocess (egras_payment_gateway/tests/test_settings.py:37, offline_payment/tests/test_coexistence.py:259, core/tests/test_rules_engines.py:507). Suite size at this sha: about 4390 `def test` in 284 test-module files. pip and setup-python caching are not reproduced (cold install, harness rule). The installed versions are whatever pip resolves from the unpinned >= ranges on the day of the run (no lockfile)."
+ "notes": "G = the single job lint-and-test: ci.yml has one job, no matrix, one Postgres service (docker-publish.yml runs no tests), so G (DECLARED 10.77 min, n=5, push runs) covers that whole job: checkout, setup-python 3.11 with pip cache, pip install of requirements/local.txt, ruff check, ruff format --check, two Django system checks, pytest with coverage, Codecov upload. The CI test run is serial today: plain pytest, no -n in ci.yml#L89 or in pyproject addopts (-v --tb=short), pytest-xdist is not in src/requirements, and no conftest adds it. Steps before pytest (both ruff steps, manage.py check with test settings and the dummy SCRUTINY_ESTABLISHMENT_ID, the deploy check with production settings from ../.env.ci and a throwaway openssl keystore in RUNNER_TEMP) are prepare steps, each recorded; none touches the database (manage.py check without --database), so none is a service step. The job default working-directory ./src applies to every run step, so install, prepare and the test run from src (pytest finds the repo-root pyproject.toml as its config file; pytest-django finds manage.py in src). The Codecov upload after the test command is ignored. Tests need no Redis, S3 or outside API: test settings use locmem caches, the Dramatiq StubBroker, an in-process notification bus, mock eSign/payment providers and the dummy SMS backend (src/config/settings/test.py). One test is skipped unless the database is PostgreSQL (src/apps/cases/tests/test_services.py:79), so the Postgres service matters. Three tests start a subprocess (egras_payment_gateway/tests/test_settings.py:37, offline_payment/tests/test_coexistence.py:259, core/tests/test_rules_engines.py:507). Suite size at this sha: about 4390 `def test` in 284 test-module files. pip and setup-python caching are not reproduced (cold install, harness rule). The installed versions are whatever pip resolves from the unpinned >= ranges on the day of the run (no lockfile). pytest-xdist 3.8.0 installed by the harness for par/trunc.",
+ "xdist_version": "3.8.0"
 }

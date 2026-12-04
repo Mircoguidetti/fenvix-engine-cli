@@ -1,0 +1,81 @@
+{
+ "app": "pucardotorg__dristi-be",
+ "cache": "warm (reuses serial-3 environment)",
+ "cmd": "/root/lm/pucardotorg__dristi-be/venv/bin/python -m pytest --cov=. --cov-config=../pyproject.toml --cov-report=xml -n 4 -p light_measure_plugin --durations=0",
+ "collected": null,
+ "commit": "85f5a6eeebad2fc2b8fde05ce760ccc51f70bff3",
+ "engine": "not used",
+ "exit": 1,
+ "files": [],
+ "k": 3,
+ "kind": "par",
+ "log_tail": "\n$ bash -eo pipefail -c ruff check .\nAll checks passed!\n\n$ bash -eo pipefail -c ruff format --check .\n733 files already formatted\n\n$ bash -eo pipefail -c DJANGO_SETTINGS_MODULE=config.settings.test SCRUTINY_ESTABLISHMENT_ID=00000000-0000-0000-0000-000000000001 python manage.py check --fail-level WARNING\n/root/lm/pucardotorg__dristi-be/venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.\n  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPrivateKey\nSystem check identified no issues (0 silenced).\n\n$ bash -eo pipefail -c set -a\nsource ../.env.ci\nset +a\nexport CDAC_ESIGN_KEYSTORE_PATH=\"$RUNNER_TEMP/ci-asp-keystore.p12\"\nopenssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj \"/CN=dristi-ci-dummy-asp\" \\\n  -keyout \"$RUNNER_TEMP/ci-asp.key\" -out \"$RUNNER_TEMP/ci-asp.crt\"\nopenssl pkcs12 -export -inkey \"$RUNNER_TEMP/ci-asp.key\" -in \"$RUNNER_TEMP/ci-asp.crt\" \\\n  -out \"$CDAC_ESIGN_KEYSTORE_PATH\" -passout env:CDAC_ESIGN_KEYSTORE_PASSWORD\npython manage.py check --deploy\n.+..+....+.........+...+..+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..........+..................+....+......+.........+.....+.+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+.....+.+...+...........+.........+..........+..+.+..+...+.........+....+.................+....+........+.+.....+.........+.+......+......+.........+......+..+.+..+....+.....+...+...+...+.+.....+....+..+..........+...+..+.......+......+......+...+...+...+..+.........+..................+...+..................+.+...+...............+..+.+.....+............+.....................+......+.+.........+.....+.+..+.+.....+.........+.......+...+..+....+...............+......+.........+.........................................+.........+....+.....+.......+...+...........+....+...+..............+...+.+..+.......+...+..+.......+.........+.....+.+......+..+.......+...+..+.........+.+...+......+..............+...+...............+...+....+........+...+....+..+...+.+......+.....+......+...+....+...............+...+...+.....+......+..........+..........................+....+...+..+...+.............+........+.+........................+.....+....+..+...+...+.........+....+......+...+...+..+.....................+.........+.+......+......+.....+....+......+............+.....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n..+....+...+..+..........+......+..+......+.+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*...+......+.......+..+......+....+...+.....+.+..+....+......+...............+...+..+....+......+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*....+.....+....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n-----\n/root/lm/pucardotorg__dristi-be/venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.\n  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPrivateKey\nSystem check identified some issues:\n\nWARNINGS:\n?: (security.W008) Your SECURE_SSL_REDIRECT setting is not set to True. Unless your site should be available over both SSL and non-SSL connections, you may want to either set this setting True or configure a load balancer or reverse-proxy server to redirect all connections to HTTPS.\n\nSystem check identified 1 issue (0 silenced).\n\n$ /root/lm/pucardotorg__dristi-be/venv/bin/python -m pytest --cov=. --cov-config=../pyproject.toml --cov-report=xml -n 4 -p light_measure_plugin --durations=0\n============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /root/lm/pucardotorg__dristi-be/venv/bin/python\ncachedir: .pytest_cache\ndjango: version: 5.2.20, settings: config.settings.test (from env)\nrootdir: /root/lm/pucardotorg__dristi-be/src\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.9, xdist-3.8.0, Faker-40.69.0, cov-7.1.0, django-4.14.0\ncreated: 4/4 workers\n4 workers [5338 items]\n\nscheduling tests via LoadScheduling\n\nERROR: Coverage failure: total of 43 is less than fail-under=85\n\n==================================== ERRORS ====================================\n_____________________________ ERROR collecting gw2 _____________________________\nDifferent tests were collected between gw0 and gw2. The difference is:\n--- gw0\n\n+++ gw2\n\n@@ -267,7 +267,7 @@\n\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_case_type_is_400\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_court_given_on_the_draft_is_set_on_the_case\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_court_is_optional\n-src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[c4b27b3c-ff7e-4572-848b-566c45331809-E00011]\n+src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[4b323133-6c4e-4527-80cb-2dc46a2748f6-E00011]\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[not-a-uuid-E00001]\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_list_shows_only_the_callers_cases\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_list_filters_by_status\nTo see why this happens see 'Known limitations' in documentation for pytest-xdist\n_____________________________ ERROR collecting gw3 _____________________________\nDifferent tests were collected between gw0 and gw3. The difference is:\n--- gw0\n\n+++ gw3\n\n@@ -267,7 +267,7 @@\n\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_case_type_is_400\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_court_given_on_the_draft_is_set_on_the_case\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_court_is_optional\n-src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[c4b27b3c-ff7e-4572-848b-566c45331809-E00011]\n+src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[8a221a18-c42e-4ba4-84f3-5e3c747296f6-E00011]\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[not-a-uuid-E00001]\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_list_shows_only_the_callers_cases\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_list_filters_by_status\nTo see why this happens see 'Known limitations' in documentation for pytest-xdist\n_____________________________ ERROR collecting gw1 _____________________________\nDifferent tests were collected between gw0 and gw1. The difference is:\n--- gw0\n\n+++ gw1\n\n@@ -267,7 +267,7 @@\n\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_case_type_is_400\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_court_given_on_the_draft_is_set_on_the_case\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_court_is_optional\n-src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[c4b27b3c-ff7e-4572-848b-566c45331809-E00011]\n+src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[4d2e9fae-5334-402a-beef-89fc2c162e37-E00011]\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[not-a-uuid-E00001]\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_list_shows_only_the_callers_cases\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_list_filters_by_status\nTo see why this happens see 'Known limitations' in documentation for pytest-xdist\n=============================== warnings summary ===============================\n../../venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20\n../../venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20\n../../venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20\n../../venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20\n  /root/lm/pucardotorg__dristi-be/venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.\n    from cryptography.hazmat.primitives.asymmetric.dsa import DSAPrivateKey\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.11.18-final-0 _______________\n\nCoverage XML written to file coverage.xml\nFAIL Required test coverage of 85.0% not reached. Total coverage: 43.15%\n=========================== short test summary info ============================\nERROR ../gw2 - Different tests were collected between gw0 and gw2. The difference is:\n--- gw0\n\n+++ gw2\n\n@@ -267,7 +267,7 @@\n\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_case_type_is_400\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_court_given_on_the_draft_is_set_on_the_case\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_court_is_optional\n-src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[c4b27b3c-ff7e-4572-848b-566c45331809-E00011]\n+src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[4b323133-6c4e-4527-80cb-2dc46a2748f6-E00011]\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[not-a-uuid-E00001]\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_list_shows_only_the_callers_cases\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_list_filters_by_status\nTo see why this happens see 'Known limitations' in documentation for pytest-xdist\nERROR ../gw3 - Different tests were collected between gw0 and gw3. The difference is:\n--- gw0\n\n+++ gw3\n\n@@ -267,7 +267,7 @@\n\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_case_type_is_400\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_court_given_on_the_draft_is_set_on_the_case\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_court_is_optional\n-src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[c4b27b3c-ff7e-4572-848b-566c45331809-E00011]\n+src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[8a221a18-c42e-4ba4-84f3-5e3c747296f6-E00011]\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[not-a-uuid-E00001]\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_list_shows_only_the_callers_cases\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_list_filters_by_status\nTo see why this happens see 'Known limitations' in documentation for pytest-xdist\nERROR ../gw1 - Different tests were collected between gw0 and gw1. The difference is:\n--- gw0\n\n+++ gw1\n\n@@ -267,7 +267,7 @@\n\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_case_type_is_400\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_court_given_on_the_draft_is_set_on_the_case\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_court_is_optional\n-src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[c4b27b3c-ff7e-4572-848b-566c45331809-E00011]\n+src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[4d2e9fae-5334-402a-beef-89fc2c162e37-E00011]\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_unknown_court_is_400[not-a-uuid-E00001]\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_list_shows_only_the_callers_cases\n src/apps/cases/tests/test_api.py::TestDraftsAndListing::test_list_filters_by_status\nTo see why this happens see 'Known limitations' in documentation for pytest-xdist\n======================== 4 warnings, 3 errors in 14.81s ========================\n",
+ "machine": {
+  "boot_id": "7b29fc4f-8883-4c5a-b0f8-6264a0b52072",
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "host": "vm",
+  "mem_total_kb": 16473296,
+  "nproc": 4
+ },
+ "phases": {
+  "isolation": null,
+  "p3": {
+   "in_runner_db_setup": 0,
+   "launch_to_collection_finished": null,
+   "rest": null,
+   "session_fixtures": 0,
+   "startup_to_first_file": null,
+   "total": 18.668392245002906
+  },
+  "p4": 0,
+  "p5": 0
+ },
+ "postgres": {
+  "mode": "docker",
+  "services": [
+   {
+    "image": "postgres:16-alpine",
+    "mode": "docker",
+    "name": "lm-par-3-postgres",
+    "service": "postgres",
+    "startup_s": 2.236861280995072
+   }
+  ],
+  "version": "postgres:16-alpine (service image, ci.yml#L22)"
+ },
+ "pytest_version": "9.2.0",
+ "runner_version": "9.2.0",
+ "started_at": "2026-12-04T00:09:43Z",
+ "test_wall_s": 18.668392245002906,
+ "tests": {},
+ "timed_out": false,
+ "toolchain": {
+  "pip": "the venv's pip, upgraded by the workflow's own `python -m pip install --upgrade pip` (install step)",
+  "python": "declared 3.11 (actions/setup-python, ci.yml#L50; requires-python >=3.11), used Python 3.11.18 (/usr/bin/python3.11, same minor)",
+  "system_packages": "the workflow installs none; openssl (deploy-check step) is /usr/bin/openssl here; every Python dependency (psycopg[binary], lxml, uharfbuzz, cryptography, pillow, reportlab, zen-engine) is expected to come as a cp311 manylinux wheel (not checked: no install was run)"
+ },
+ "wall_s": 18.668392245002906,
+ "xdist_last_collected_s": 11.885030781,
+ "xdist_nodes": [
+  {
+   "n": 5338,
+   "node": "gw0",
+   "s": 10.907003957
+  },
+  {
+   "n": 5338,
+   "node": "gw2",
+   "s": 11.747623694
+  },
+  {
+   "n": 5338,
+   "node": "gw3",
+   "s": 11.834317715
+  },
+  {
+   "n": 5338,
+   "node": "gw1",
+   "s": 11.885030781
+  }
+ ]
+}

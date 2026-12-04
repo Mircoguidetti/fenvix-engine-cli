@@ -1,0 +1,81 @@
+{
+ "app": "pucardotorg__dristi-be",
+ "cache": "warm (reuses serial-3 environment)",
+ "cmd": "/root/lm/pucardotorg__dristi-be/venv/bin/python -m pytest --cov=. --cov-config=../pyproject.toml --cov-report=xml -n 4 -p light_measure_plugin --durations=0 -k light_measure_no_such_test",
+ "collected": null,
+ "commit": "85f5a6eeebad2fc2b8fde05ce760ccc51f70bff3",
+ "engine": "not used",
+ "exit": 1,
+ "files": [],
+ "k": 1,
+ "kind": "trunc",
+ "log_tail": "\n$ bash -eo pipefail -c ruff check .\nAll checks passed!\n\n$ bash -eo pipefail -c ruff format --check .\n733 files already formatted\n\n$ bash -eo pipefail -c DJANGO_SETTINGS_MODULE=config.settings.test SCRUTINY_ESTABLISHMENT_ID=00000000-0000-0000-0000-000000000001 python manage.py check --fail-level WARNING\n/root/lm/pucardotorg__dristi-be/venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.\n  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPrivateKey\nSystem check identified no issues (0 silenced).\n\n$ bash -eo pipefail -c set -a\nsource ../.env.ci\nset +a\nexport CDAC_ESIGN_KEYSTORE_PATH=\"$RUNNER_TEMP/ci-asp-keystore.p12\"\nopenssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj \"/CN=dristi-ci-dummy-asp\" \\\n  -keyout \"$RUNNER_TEMP/ci-asp.key\" -out \"$RUNNER_TEMP/ci-asp.crt\"\nopenssl pkcs12 -export -inkey \"$RUNNER_TEMP/ci-asp.key\" -in \"$RUNNER_TEMP/ci-asp.crt\" \\\n  -out \"$CDAC_ESIGN_KEYSTORE_PATH\" -passout env:CDAC_ESIGN_KEYSTORE_PASSWORD\npython manage.py check --deploy\n.......+..+..................+.+.....+.......+...+......+.....+.+.....+............+......+.+.....+.+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+.......+..+...+.+......+...+.....................+..+...+.+........+.+...............+..+...+.+.....+.+........+...............+....+...+..+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+....+...+...+..+...+..........+......+.....+.+............+..+......+...+......+.+.....+.......+...............+...............+...+..+.......+.....+.+...+..............+......................+...+..+......+............+.......+...+.....+.+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n..+....+...+...+........+..........+...........+...+.............+..+.+.....+......+...+.+.....+.+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+.+..+...+.......+..+.+.........+.................+....+..+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+..+....+.........+..+.+..............+.........+....+.....+.+..+...+......+.........+.......+............+..+...+...+..........+....................+.........+...+.+......+........+......+.+...+.....+.+.....+.......+........+....+..+...+...+...+....+...+........+.........+..................+...+....+...........................+.....+.+.................+.......+.....+.+........+.........+.+.........+..+.........+....+.....+..........+...+...+.....+.+.....+...+.+..+...............+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n-----\n/root/lm/pucardotorg__dristi-be/venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.\n  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPrivateKey\nSystem check identified some issues:\n\nWARNINGS:\n?: (security.W008) Your SECURE_SSL_REDIRECT setting is not set to True. Unless your site should be available over both SSL and non-SSL connections, you may want to either set this setting True or configure a load balancer or reverse-proxy server to redirect all connections to HTTPS.\n\nSystem check identified 1 issue (0 silenced).\n\n$ /root/lm/pucardotorg__dristi-be/venv/bin/python -m pytest --cov=. --cov-config=../pyproject.toml --cov-report=xml -n 4 -p light_measure_plugin --durations=0 -k light_measure_no_such_test\n============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /root/lm/pucardotorg__dristi-be/venv/bin/python\ncachedir: .pytest_cache\ndjango: version: 5.2.20, settings: config.settings.test (from env)\nrootdir: /root/lm/pucardotorg__dristi-be/src\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.9, xdist-3.8.0, Faker-40.69.0, cov-7.1.0, django-4.14.0\ncreated: 4/4 workers\n4 workers [0 items]\n\nscheduling tests via LoadScheduling\n\nERROR: Coverage failure: total of 43 is less than fail-under=85\n\n=============================== warnings summary ===============================\n../../venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20\n../../venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20\n../../venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20\n../../venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20\n  /root/lm/pucardotorg__dristi-be/venv/lib/python3.11/site-packages/pyhanko/sign/signers/pdf_cms.py:20: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.\n    from cryptography.hazmat.primitives.asymmetric.dsa import DSAPrivateKey\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.11.18-final-0 _______________\n\nCoverage XML written to file coverage.xml\nFAIL Required test coverage of 85.0% not reached. Total coverage: 43.15%\n============================= 4 warnings in 15.58s =============================\n",
+ "machine": {
+  "boot_id": "7b29fc4f-8883-4c5a-b0f8-6264a0b52072",
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "host": "vm",
+  "mem_total_kb": 16473296,
+  "nproc": 4
+ },
+ "phases": {
+  "isolation": null,
+  "p3": {
+   "in_runner_db_setup": 0,
+   "launch_to_collection_finished": null,
+   "rest": null,
+   "session_fixtures": 0,
+   "startup_to_first_file": null,
+   "total": 19.87174876499921
+  },
+  "p4": 0,
+  "p5": 0
+ },
+ "postgres": {
+  "mode": "docker",
+  "services": [
+   {
+    "image": "postgres:16-alpine",
+    "mode": "docker",
+    "name": "lm-trunc-1-postgres",
+    "service": "postgres",
+    "startup_s": 1.905055239003559
+   }
+  ],
+  "version": "postgres:16-alpine (service image, ci.yml#L22)"
+ },
+ "pytest_version": "9.2.0",
+ "runner_version": "9.2.0",
+ "started_at": "2026-12-04T00:10:11Z",
+ "test_wall_s": 19.87174876499921,
+ "tests": {},
+ "timed_out": false,
+ "toolchain": {
+  "pip": "the venv's pip, upgraded by the workflow's own `python -m pip install --upgrade pip` (install step)",
+  "python": "declared 3.11 (actions/setup-python, ci.yml#L50; requires-python >=3.11), used Python 3.11.18 (/usr/bin/python3.11, same minor)",
+  "system_packages": "the workflow installs none; openssl (deploy-check step) is /usr/bin/openssl here; every Python dependency (psycopg[binary], lxml, uharfbuzz, cryptography, pillow, reportlab, zen-engine) is expected to come as a cp311 manylinux wheel (not checked: no install was run)"
+ },
+ "wall_s": 19.87174876499921,
+ "xdist_last_collected_s": 12.861021198,
+ "xdist_nodes": [
+  {
+   "n": 0,
+   "node": "gw0",
+   "s": 12.532602139
+  },
+  {
+   "n": 0,
+   "node": "gw1",
+   "s": 12.594050132
+  },
+  {
+   "n": 0,
+   "node": "gw2",
+   "s": 12.648909246
+  },
+  {
+   "n": 0,
+   "node": "gw3",
+   "s": 12.861021198
+  }
+ ]
+}
