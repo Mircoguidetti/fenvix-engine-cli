@@ -26,8 +26,14 @@ def by(p, i):
     try: return [(c[i], c[2]) for c in json.load(open(p))]
     except (OSError, ValueError): return None
 def doors(v):
-    ns = rd('%s/%s/ns' % (D, v)); tr = rd('%s/trace-%s.out' % (D, v))
+    ns = rd('%s/%s/ns' % (D, v))
+    try: tr = open('%s/trace-%s.out' % (D, v), encoding='utf-8', errors='replace').read()
+    except OSError: tr = None
     if ns is None or tr is None: return ['no record of the verification lane']
+    # Amendment 4: a 'Lost N events' line, or a line that parses as no record, means the verification's record is not
+    # whole: the boundary is not held (a blank line carries no event)
+    bad = [l for l in tr.splitlines() if l.strip() and not ((lambda h: h[0] in ('P', 'D', 'N', 'F', 'E', 'C', 'Q', 'R', 'S') and len(h) > 2 and h[1].isdigit())(l.split('\x1f')[0].split(' ')))]
+    if bad: return ['boundary not held: sensor lost events: %s' % bad[0][:120]]
     ns = ns.strip(); out = []; job = set(); after = set(); conn = {}
     lines = [l.split('\x1f')[0].split(' ') for l in tr.splitlines()]
     nlp = {}

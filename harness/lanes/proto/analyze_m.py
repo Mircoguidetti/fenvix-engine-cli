@@ -209,10 +209,16 @@ def suffix_crosses(s):
         for p in SLBASE.get(comps[i - 1], []) + [x for x in JOBSL if pp.basename(x) == comps[i - 1]]:
             if p.endswith('/' + sub): return p
     return None
-ev = []
-for line in open(D + '/trace.out', errors='replace'):
+
+# Triangle review, Amendment 4: the sensor's string limit L is the one the run passed to BPFTRACE_MAX_STRLEN (strlen.txt,
+# written by run_m.sh / run.sh); a string of L - 1 bytes or more may be cut. Missing: 199 (L = 200).
+try: MAXLEN = int(open(D + '/strlen.txt').read().split()[0]) - 1
+except (OSError, ValueError, IndexError): MAXLEN = 199
+ev = []; lost = []
+for line in open(D + '/trace.out', encoding='utf-8', errors='replace'):
     parts = line.rstrip('\n').split('\x1f'); head = parts[0].split(' ')
-    if head[0] in 'PDNFECQRS' and len(head) > 2: ev.append((int(head[1]), head, parts[1:]))   # S: netlink socket (M3b)
+    if head[0] in ('P', 'D', 'N', 'F', 'E', 'C', 'Q', 'R', 'S') and len(head) > 2 and head[1].isdigit(): ev.append((int(head[1]), head, parts[1:]))   # S: netlink socket (M3b)
+    elif line.strip(): lost.append(line.strip()[:120])   # Amendment 4: 'Lost N events' or a line that parses as no record: the record is not whole (a blank line carries no event)
 ev.sort(key=lambda e: e[0])
 second = {}
 for t, h, p in ev:
@@ -315,6 +321,7 @@ for t, h, p in ev:
     if kind == 'E':
         name = ' '.join(h[4:])
         if PROCMAGIC.match(pp.normpath(name)): fail[f].append('exec under /proc/<pid> magic link: ' + name)
+        if len(name.encode('utf-8')) >= MAXLEN: fail[f].append('exec truncated name')   # Amendment 4
         look[f] |= resolve(name, pid, -100)
         if nextfile(lane, f): look[nextfile(lane, f)] |= resolve(name, pid, -100)   # R10-1
         if f == 'post': tdlook[lane] |= resolve(name, pid, -100)   # R10-2
@@ -328,6 +335,8 @@ for t, h, p in ev:
         if fam.startswith('fam'):   # sendmsg prints the family number; a unix sendmsg's path is not in the record
             fam = {'fam2': 'inet', 'fam1': 'unix', 'fam10': 'inet6'}.get(fam, fam)
             if fam == 'unix': addr = ''
+        if fam == 'unix' and sc in ('connect', 'bind') and len(' '.join(h[6:-1]).encode('utf-8')) >= 108:   # Amendment 4: sun_path holds 108 bytes; in the window it was made in (prelude, gap, teardown: job WJ)
+            fail[f].append('unix path not terminated')
         nx = nextfile(lane, f)
         if f == 'post' and fam in ('inet', 'inet6') and sc != 'bind':   # R10-2: the teardown's network calls
             tdnet[lane].append((sc, fam, addr, port))
@@ -386,7 +395,7 @@ for t, h, p in ev:
     for q in [path] + ([path2] if path2 is not None else []):
         if sc in ('symlink', 'symlinkat') and q == path: continue   # the target text is not a path the call looks up
         if q == '' and not (sc in EMPTY_OK and flags & 0x1000): fail[f].append('%s empty path' % sc)
-        if len(q) >= MAXLEN: fail[f].append('%s truncated path' % sc)
+        if len(q.encode('utf-8')) >= MAXLEN: fail[f].append('%s truncated path' % sc)
         full = resolve(q, pid, dfd); ra = rawabs(q, pid, dfd)
         real, crossed = walk(ra) if ra is not None else (None, [])
         for k, v in full:   # P3: /proc/<pid>/{cwd,root,fd,map_files}, before the /proc exclusion
@@ -467,6 +476,7 @@ def conflict(w, k):
     return hits
 # job-level: WJ triggers that do not depend on PSR
 wj = []
+if lost: wj.append('sensor lost events: %s' % lost[0] + (' (and %d more lines)' % (len(lost) - 1) if len(lost) > 1 else ''))   # Amendment 4
 mod = sorted({P for f in ORDER for k, P in wr[f] if k == 'p' for S in served if S == P or S.startswith(P + '/')})
 if mod: wj.append('module write: ' + ', '.join(mod[:3]))
 for w, name in (('pre', 'prelude'), ('gap', 'between files'), ('post', 'teardown')):
