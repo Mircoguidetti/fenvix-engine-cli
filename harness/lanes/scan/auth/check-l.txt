@@ -1,0 +1,67 @@
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/cr
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/d/f (looked up as /w/d)
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/crlftr
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> UNPROVEN: fail-closed: chdir path holds a newline or unit separator
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat path holds a newline or unit separator | fail-closed: openat truncated path
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/eus
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> UNPROVEN: fail-closed: exec name holds a newline or unit separator
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/f (looked up as /w/f)
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/exus
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat path holds a newline or unit separator
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/ab (looked up as /w/ab) | fail-closed: exec name holds a newline or unit separator
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/forge
+JOB -> WJ: a record of no known namespace: E 1 2 (and 1 more)
+a lane 1 lookups 2 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/d/f (looked up as /w/d)
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/forge2
+JOB -> WJ: a record of no known namespace: E 1 2/f (and 1 more)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/d (looked up as /w/d)
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/forge3
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/d (looked up as /w/d)
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/lost
+JOB -> WJ: sensor lost events: Lost 3 events
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/mapdump
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: no complete window in the record
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/nl
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat path holds a newline or unit separator
+b lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/nlend
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> UNPROVEN: fail-closed: openat path holds a newline or unit separator
+b lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: a wrote /w/d
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/nnl
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> UNPROVEN: fail-closed: connect unix path holds a newline or unit separator
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/f (looked up as /w/f)
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/nus
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> UNPROVEN: fail-closed: connect unix path holds a newline or unit separator
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/f (looked up as /w/f)
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/plain
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/f (looked up as /w/f)
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/pth
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
+b lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+$ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/us
+JOB -> lanes (no WJ trigger)
+a lane 1 lookups 2 writes 1 leftover 0 -> UNPROVEN: fail-closed: chdir path holds a newline or unit separator
+b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: a wrote /w/dx/f (looked up as /w/dx/f) | fail-closed: openat path holds a newline or unit separator
+$ (check l, boundary) fx/pth as trace-v2.out: D = a copy of fx/pth with trace.out renamed trace-v2.out and v2/ns = 2/ns; boundary.doors("v2")
+doors(v2): []
+OK: no "boundary not held"

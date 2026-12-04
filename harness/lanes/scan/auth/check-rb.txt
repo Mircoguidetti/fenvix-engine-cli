@@ -1,0 +1,11 @@
+$ ulimit -l (before): 8192
+$ ulimit -l unlimited 2>/dev/null || true; ulimit -l: 8192
+$ BPFTRACE_MAX_STRLEN=200 BPFTRACE_PERF_RB_PAGES=4096 timeout 90 bpftrace -q sensor2.bt 0 0 0 -c /bin/true
+exit=0
+ERROR: Unknown error -1: couldn't set RLIMIT_MEMLOCK for bpftrace. If your program is not loading, you can try "ulimit -l 8192" to fix the problem
+$ BPFTRACE_MAX_STRLEN=200 BPFTRACE_PERF_RB_PAGES=2048 timeout 90 bpftrace -q sensor2.bt 0 0 0 -c /bin/true
+exit=0
+ERROR: Unknown error -1: couldn't set RLIMIT_MEMLOCK for bpftrace. If your program is not loading, you can try "ulimit -l 8192" to fix the problem
+$ BPFTRACE_MAX_STRLEN=200 BPFTRACE_PERF_RB_PAGES=1024 timeout 90 bpftrace -q sensor2.bt 0 0 0 -c /bin/true
+exit=0
+ERROR: Unknown error -1: couldn't set RLIMIT_MEMLOCK for bpftrace. If your program is not loading, you can try "ulimit -l 8192" to fix the problem

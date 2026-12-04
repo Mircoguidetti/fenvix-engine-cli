@@ -1,0 +1,10 @@
+$ (check j) APP=plur bash harness/lanes/proto/scan_app.sh 1/1 <OUT>   (head b513001)
+scan_app 1/1 done
+truncated-path lines in analyze_m.txt: 12  (12 before)
+JOB -> WJ: prelude fail-closed: statx truncated path | FP-1 a: F0 (lane 1) wrote /tmp/plur-parity-5yfDoL; a lane-persistent process looked it up as any | M6: 11 files unproven (F0: fail-closed: openat truncated path | fail-closed: statx truncated path)
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 0, "analyze_m": 1, "prelude_teardown_red": 0, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}
+per-file cost 1.2169565604371344 (1.218 before)
+result {'S': 4, 'cuts': [2, 4, 8], 'longest': 8.254372035, 'total': 22.048818962000002, 'status': 'fits pending doors', 'counted': False, 'door_kinds': ['other'], 'ceiling': 2.1949580080927378}
+configured serial: 122 passed, 0 failed, 0 skipped
+^Lost in trace-p.out: 0
+^Lost in trace.out: 0

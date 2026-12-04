@@ -1,0 +1,104 @@
+$ git grep -n 5432 -- harness/lanes/proto ':!harness/lanes/proto/*/'   (as the order writes it; at b513001)
+harness/lanes/proto/assign.py:50:        'serial': None, 'db_ports': [5432], 'config': {'custom_reporter': False, 'teardown': True}}
+harness/lanes/proto/assign_m.py:69:        'db_ports': [int(os.environ.get('JOBPGPORT', '5432'))], 'config': {'custom_reporter': False, 'teardown': True}}
+harness/lanes/proto/boundary.py:8:#     than to 127.0.0.1:5432, an AF_UNIX connect that returned -ENOENT, or a bind; any D line) and F reached the hold.
+harness/lanes/proto/boundary.py:63:            if fam == 'inet' and addr == '127.0.0.1' and port == os.environ.get('JOBPGPORT', '5432'): continue
+harness/lanes/proto/capir/app.sh:16:    $R "cd $B && DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/$d pnpm --filter @talent-signal/backend migrate" >&2 || return 3; done; }
+harness/lanes/proto/capir/services.sh:4:for c in $(docker ps --format '{{.Names}}'); do case $c in cp-*) ;; *) docker port $c 2>/dev/null | grep -qE ':5432$' && { echo "port held by $c: refused"; exit 3; };; esac; done
+harness/lanes/proto/capir/services.sh:5:docker inspect cp-pg >/dev/null 2>&1 || docker run -d --name cp-pg -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=lab-ci-only -e POSTGRES_DB=lab_regression_ci -p 127.0.0.1:5432:5432 postgres:18-alpine >/dev/null
+harness/lanes/proto/capir/testenv.sh:8:DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci CONTACT_AGENT_TEST_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci AGENT_SESSION_TEST_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci \
+harness/lanes/proto/capir/testenv.sh:9:MEETING_DRAFT_TEST_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci TIME_WORKSPACE_TEST_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci CHAT_MEDIA_TEST_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci \
+harness/lanes/proto/capir/testenv.sh:10:GET_457_STAGE_HTTP_ACK_TEST_REQUIRED=1 ACCOUNT_EVALUATION_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/account_proof ACCOUNT_SETTINGS_TEST_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/account_proof \
+harness/lanes/proto/capir/testenv.sh:11:ACCOUNT_IDENTITY_TEST_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/account_proof PERSISTENT_SESSION_TEST_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/capri_persistent_test_ci \
+harness/lanes/proto/capir/testenv.sh:12:DESKTOP_PERSISTENT_SESSION_TEST_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/capri_persistent_test_ci PERSISTENT_SESSION_TEST_ARTIFACT_DIR=/tmp/persistent-session-proof \
+harness/lanes/proto/capir/testenv.sh:13:CAPIR_TEST_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/capir_test_ci CAPIR_AUTH_TEST_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/capir_test_ci CAPIR_TEST_MEDIA_DIRECTORY=/home/runner/capir/build/capir-test-media \
+harness/lanes/proto/capir/testenv.sh:14:GET_298_TEST_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/talent_signal_get298_ci GET_451_MEMORY_LITERAL_TEST_DATABASE_URL=postgresql://postgres:lab-ci-only@127.0.0.1:5432/talent_signal_get451_literal_ci GET_451_MEMORY_LITERAL_SQL_REQUIRED=1"
+harness/lanes/proto/formbricks/app.sh:13:  PGPASSWORD=postgres psql "postgresql://postgres:postgres@localhost:5432/formbricks_ba_test" -v ON_ERROR_STOP=1 -qf $B/apps/web/integration/ba-test-schema-shape.sql >&2 || return 3; }
+harness/lanes/proto/formbricks/services.sh:3:# the CI ports (5432, 6379). Apps run one at a time on this machine: if another app's containers hold those ports, the
+harness/lanes/proto/formbricks/services.sh:7:for c in $(docker ps --format '{{.Names}}'); do case $c in fb-*|formbricks-authzed-ci) ;; *) docker port $c 2>/dev/null | grep -qE ':(5432|6379)$' && { echo "port held by $c: refused"; exit 3; };; esac; done
+harness/lanes/proto/formbricks/services.sh:8:docker inspect fb-pg >/dev/null 2>&1 || docker run -d --name fb-pg -e POSTGRES_DB=postgres -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -p 127.0.0.1:5432:5432 $PG >/dev/null
+harness/lanes/proto/formbricks/services.sh:11:for i in $(seq 1 300); do PGPASSWORD=postgres psql -h localhost -p 5432 -U postgres -d postgres -qAtc 'select 1' >/dev/null 2>&1 && { echo "formbricks services up"; exit 0; }; sleep 0.2; done
+harness/lanes/proto/formbricks/setup.sh:18:  sed -i 's|DATABASE_URL=.*|DATABASE_URL=postgresql://postgres:postgres@localhost:5432/formbricks_ba_test?schema=public|' .env && \
+harness/lanes/proto/pgcopy.sh:29:SEEN=$(PGPASSWORD=$DBPASS psql -h localhost -p ${HOSTPGPORT:-5432} -U $DBUSER -d $DBMAINT -qAtX -c "select host(inet_client_addr())" 2>&1)
+harness/lanes/proto/plur/services.sh:4:# the copy through the proxy on 5432 whatever the host port is).
+harness/lanes/proto/plur/services.sh:5:PLPORT=${PLPORT:-5432}
+harness/lanes/proto/plur/services.sh:7:docker inspect pl-pg >/dev/null 2>&1 || docker run -d --name pl-pg -e POSTGRES_USER=plur_test -e POSTGRES_PASSWORD=plur_test_only -e POSTGRES_DB=plur_test -p 127.0.0.1:$PLPORT:5432 pgvector/pgvector:pg16 >/dev/null
+harness/lanes/proto/plur/testenv.sh:7:PLUR_TEST_POSTGRES_URL=postgresql://plur_test:plur_test_only@localhost:5432/plur_test \
+harness/lanes/proto/rekey/setup.sh:3:# run on this machine as the job user (runner, uid 1001). Services as GitHub starts them: postgres:16-alpine on 5432,
+harness/lanes/proto/rekey/setup.sh:19:  docker run -d --name rk-pg -e POSTGRES_USER=rekey -e POSTGRES_PASSWORD=rekey -e POSTGRES_DB=rekey -p 5432:5432 postgres:16-alpine >/dev/null
+harness/lanes/proto/rekey/testenv.sh:8:TEST_DATABASE_URL=postgresql://rekey:rekey@localhost:5432/rekey_test?schema=public REDIS_URL=redis://localhost:6379 \
+harness/lanes/proto/run_lane.sh:25:fp(){ [ "$MODE" = wj ] && return 0; PGPASSWORD=rekey psql -h 127.0.0.1 -p 5432 -U rekey -d rekey_test -qAtX -c "select pg_current_wal_lsn()" > $S/fp-$1.txt 2>&1; }
+harness/lanes/proto/run_lane.sh:28:  # the image's postgres as the image's postgres user, on 127.0.0.1:5432 in the lane's network namespace only
+harness/lanes/proto/run_lane.sh:37:    su-exec postgres postgres -D /var/lib/postgresql/data -c listen_addresses=127.0.0.1 -p 5432 > $S/pg.log 2>&1 &
+harness/lanes/proto/run_lane.sh:39:  until pg_isready -q -h 127.0.0.1 -p 5432; do sleep 0.05; done
+harness/lanes/proto/run_lane_m.sh:3:# MODE lane:   as run_lane.sh's lane, with M2's services: the lane's Postgres listens on 127.0.0.1:15432 and the engine
+harness/lanes/proto/run_lane_m.sh:4:#              proxy (proxy.py, byte hashes per connection and hold interval) serves the job's port 5432; both are
+harness/lanes/proto/run_lane_m.sh:41:      k=$(PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15432 -U $DBUSER -d $DBMAINT -qAtX -c "select count(*) from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid()" 2>/dev/null)
+harness/lanes/proto/run_lane_m.sh:45:  PGPASSWORD=$DBPASS python3 $H/readset.py ${2:-stats} 127.0.0.1 15432 $DBUSER $DBNAME > $1 2>&1; return 0; }
+harness/lanes/proto/run_lane_m.sh:49:  chroot $D/img $SUEX postgres pg_basebackup -h /var/run/postgresql -p 15432 -U $DBUSER -D $c -X stream -c fast > $S/rsnap-$1.log 2>&1
+harness/lanes/proto/run_lane_m.sh:74:    $SUEX postgres postgres -D $PGD -c listen_addresses=127.0.0.1 -p 15432 $PGLOG > $S/pg.log 2>&1 &
+harness/lanes/proto/run_lane_m.sh:76:  for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15432 && break; sleep 0.05; done
+harness/lanes/proto/run_lane_m.sh:77:  if ! pg_isready -q -h 127.0.0.1 -p 15432; then   # no database within 60 s: the lane ends, its boundary or file fails
+harness/lanes/proto/run_lane_m.sh:79:  python3 $H/proxy.py ${JOBPGPORT:-5432} 15432 $S/proxy.sock > $S/proxy.log 2>&1 & PXPID=$!
+harness/lanes/proto/run_lane_m.sh:83:  if [ "$MODE" = verify ] || [ "$MODE" = fresh ]; then cp /lanes/1/jobstart-fn.txt $S/jobstart-fn.txt; else python3 $H/svcfp.py 15432 $S/jobstart-fn.txt --jobstart; fi
+harness/lanes/proto/run_lane_m.sh:95:      elif [ -z "${NODB:-}" ]; then FP_ITEMS=$S/rfp-$rest.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/rfp-$rest.txt 2>&1; fi
+harness/lanes/proto/run_lane_m.sh:109:    FP_ITEMS=$S/prefp.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/prefp.txt 2>&1
+harness/lanes/proto/run_lane_m.sh:110:    t=$(date +%s%N); chroot $D/img $SUEX postgres pg_basebackup -h /var/run/postgresql -p 15432 -U $DBUSER -D /var/lib/postgresql/snap -X stream -c fast > $S/snap-db.log 2>&1
+harness/lanes/proto/run_lane_m.sh:115:  if [ "$id" = pre ] && [ "$MODE" = lane ] && [ -z "${NODB:-}" ]; then FP_ITEMS=$S/prefp.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/prefp.txt 2>&1; fi
+harness/lanes/proto/run_lane_m.sh:129:    chroot $D/img $SUEX postgres pg_basebackup -h /var/run/postgresql -p 15432 -U $DBUSER -D /var/lib/postgresql/snap -X stream -c fast > $S/snap-db.log 2>&1
+harness/lanes/proto/run_lane_m.sh:137:    n=$(PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15432 -U $DBUSER -d $DBMAINT -qAtX -c "select count(*) from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid()" 2>/dev/null)
+harness/lanes/proto/run_m.sh:26:DBUSER=$DBUSER DBPASS=$DBPASS DBMAINT=$DBMAINT HOSTPGPORT=${HOSTPGPORT:-${JOBPGPORT:-5432}} bash $H/pgcopy.sh $PGC $PGIMG $PGSRC > $O/pgcopy.txt 2>&1; phase pgcopy
+harness/lanes/proto/toy/mk.py:3:# rekey_test, the job's port 5432), one fixture per directory, picked by TOYFIX. globalSetup creates the tables (idempotent,
+harness/lanes/proto/toy/run_all.sh:6:  APP=toy TOYV=$V TOYFIX=fx9 TOYAUTH=trust TOYPORT=$((${TOYPORT:-25432}+1)) bash $H/scan_app.sh 1/1 $O/v$V-fx9 > $O/v$V-fx9.out 2>&1
+harness/lanes/proto/toy/serial.sh:7:setpriv --reuid=1001 --regid=1001 --init-groups env -i ${TESTENV/localhost:${JOBPGPORT:-5432}/localhost:$TOYPORT} sh -c "cd $APIDIR && $(testcmd $O/results.json)" > $O/console.txt 2>&1
+harness/lanes/proto/toy/services.sh:7:if [ "${TOYNET:-}" = host ]; then N=(--network host -e PGPORT=$TOYPORT); C=(); else N=(-p 127.0.0.1:$TOYPORT:5432); C=(); fi
+harness/lanes/proto/toy/services.sh:11:if [ "${TOYNET:-}" != host ] && [ "$(docker port $TOYPG 5432/tcp 2>/dev/null | head -1)" != "127.0.0.1:$TOYPORT" ]; then echo "$TOYPG does not publish 127.0.0.1:$TOYPORT"; exit 1; fi
+harness/lanes/proto/toy/testenv.sh:2:# per-file arm (forks, isolate, no file parallelism); the lanes reach the database on the job's port 5432 (the proxy),
+harness/lanes/proto/toy/testenv.sh:4:TOYV=${TOYV:-4.1.12}; TOYFIX=${TOYFIX:-fx1}; TOYPORT=${TOYPORT:-25432}; SHARD=${SHARD:-1/1}
+harness/lanes/proto/toy/testenv.sh:6:TEST_DATABASE_URL=postgresql://toy:toy@localhost:${JOBPGPORT:-5432}/toy_test"
+harness/lanes/proto/unitae/app.sh:11:  psql "postgresql://unitae:unitae@localhost:5432/unitae_test" -qc "CREATE ROLE unitae_app LOGIN PASSWORD 'unitae_app' NOSUPERUSER;" -c "GRANT unitae_app TO unitae;" >&2 || return 3
+harness/lanes/proto/unitae/services.sh:4:for c in $(docker ps --format '{{.Names}}'); do case $c in un-*) ;; *) docker port $c 2>/dev/null | grep -qE ':(5432|6379)$' && { echo "port held by $c: refused"; exit 3; };; esac; done
+harness/lanes/proto/unitae/services.sh:5:docker inspect un-pg >/dev/null 2>&1 || docker run -d --name un-pg -e POSTGRES_USER=unitae -e POSTGRES_PASSWORD=unitae -e POSTGRES_DB=unitae_test -p 127.0.0.1:5432:5432 postgres:17-alpine >/dev/null
+harness/lanes/proto/unitae/testenv.sh:8:DB_URL=postgresql://unitae:unitae@localhost:5432/unitae_test DB_RUNTIME_URL=postgresql://unitae_app:unitae_app@localhost:5432/unitae_test \
+
+$ the same, the app and toy folders excluded (:(exclude,glob)harness/lanes/proto/*/**)
+harness/lanes/proto/assign.py:50:        'serial': None, 'db_ports': [5432], 'config': {'custom_reporter': False, 'teardown': True}}
+harness/lanes/proto/assign_m.py:69:        'db_ports': [int(os.environ.get('JOBPGPORT', '5432'))], 'config': {'custom_reporter': False, 'teardown': True}}
+harness/lanes/proto/boundary.py:8:#     than to 127.0.0.1:5432, an AF_UNIX connect that returned -ENOENT, or a bind; any D line) and F reached the hold.
+harness/lanes/proto/boundary.py:63:            if fam == 'inet' and addr == '127.0.0.1' and port == os.environ.get('JOBPGPORT', '5432'): continue
+harness/lanes/proto/pgcopy.sh:29:SEEN=$(PGPASSWORD=$DBPASS psql -h localhost -p ${HOSTPGPORT:-5432} -U $DBUSER -d $DBMAINT -qAtX -c "select host(inet_client_addr())" 2>&1)
+harness/lanes/proto/run_lane.sh:25:fp(){ [ "$MODE" = wj ] && return 0; PGPASSWORD=rekey psql -h 127.0.0.1 -p 5432 -U rekey -d rekey_test -qAtX -c "select pg_current_wal_lsn()" > $S/fp-$1.txt 2>&1; }
+harness/lanes/proto/run_lane.sh:28:  # the image's postgres as the image's postgres user, on 127.0.0.1:5432 in the lane's network namespace only
+harness/lanes/proto/run_lane.sh:37:    su-exec postgres postgres -D /var/lib/postgresql/data -c listen_addresses=127.0.0.1 -p 5432 > $S/pg.log 2>&1 &
+harness/lanes/proto/run_lane.sh:39:  until pg_isready -q -h 127.0.0.1 -p 5432; do sleep 0.05; done
+harness/lanes/proto/run_lane_m.sh:3:# MODE lane:   as run_lane.sh's lane, with M2's services: the lane's Postgres listens on 127.0.0.1:15432 and the engine
+harness/lanes/proto/run_lane_m.sh:4:#              proxy (proxy.py, byte hashes per connection and hold interval) serves the job's port 5432; both are
+harness/lanes/proto/run_lane_m.sh:41:      k=$(PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15432 -U $DBUSER -d $DBMAINT -qAtX -c "select count(*) from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid()" 2>/dev/null)
+harness/lanes/proto/run_lane_m.sh:45:  PGPASSWORD=$DBPASS python3 $H/readset.py ${2:-stats} 127.0.0.1 15432 $DBUSER $DBNAME > $1 2>&1; return 0; }
+harness/lanes/proto/run_lane_m.sh:49:  chroot $D/img $SUEX postgres pg_basebackup -h /var/run/postgresql -p 15432 -U $DBUSER -D $c -X stream -c fast > $S/rsnap-$1.log 2>&1
+harness/lanes/proto/run_lane_m.sh:74:    $SUEX postgres postgres -D $PGD -c listen_addresses=127.0.0.1 -p 15432 $PGLOG > $S/pg.log 2>&1 &
+harness/lanes/proto/run_lane_m.sh:76:  for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15432 && break; sleep 0.05; done
+harness/lanes/proto/run_lane_m.sh:77:  if ! pg_isready -q -h 127.0.0.1 -p 15432; then   # no database within 60 s: the lane ends, its boundary or file fails
+harness/lanes/proto/run_lane_m.sh:79:  python3 $H/proxy.py ${JOBPGPORT:-5432} 15432 $S/proxy.sock > $S/proxy.log 2>&1 & PXPID=$!
+harness/lanes/proto/run_lane_m.sh:83:  if [ "$MODE" = verify ] || [ "$MODE" = fresh ]; then cp /lanes/1/jobstart-fn.txt $S/jobstart-fn.txt; else python3 $H/svcfp.py 15432 $S/jobstart-fn.txt --jobstart; fi
+harness/lanes/proto/run_lane_m.sh:95:      elif [ -z "${NODB:-}" ]; then FP_ITEMS=$S/rfp-$rest.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/rfp-$rest.txt 2>&1; fi
+harness/lanes/proto/run_lane_m.sh:109:    FP_ITEMS=$S/prefp.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/prefp.txt 2>&1
+harness/lanes/proto/run_lane_m.sh:110:    t=$(date +%s%N); chroot $D/img $SUEX postgres pg_basebackup -h /var/run/postgresql -p 15432 -U $DBUSER -D /var/lib/postgresql/snap -X stream -c fast > $S/snap-db.log 2>&1
+harness/lanes/proto/run_lane_m.sh:115:  if [ "$id" = pre ] && [ "$MODE" = lane ] && [ -z "${NODB:-}" ]; then FP_ITEMS=$S/prefp.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/prefp.txt 2>&1; fi
+harness/lanes/proto/run_lane_m.sh:129:    chroot $D/img $SUEX postgres pg_basebackup -h /var/run/postgresql -p 15432 -U $DBUSER -D /var/lib/postgresql/snap -X stream -c fast > $S/snap-db.log 2>&1
+harness/lanes/proto/run_lane_m.sh:137:    n=$(PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15432 -U $DBUSER -d $DBMAINT -qAtX -c "select count(*) from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid()" 2>/dev/null)
+harness/lanes/proto/run_m.sh:26:DBUSER=$DBUSER DBPASS=$DBPASS DBMAINT=$DBMAINT HOSTPGPORT=${HOSTPGPORT:-${JOBPGPORT:-5432}} bash $H/pgcopy.sh $PGC $PGIMG $PGSRC > $O/pgcopy.txt 2>&1; phase pgcopy
+
+$ the same with -w (whole word: 15432, the lane server's own port, left out)
+harness/lanes/proto/assign.py:50:        'serial': None, 'db_ports': [5432], 'config': {'custom_reporter': False, 'teardown': True}}
+harness/lanes/proto/assign_m.py:69:        'db_ports': [int(os.environ.get('JOBPGPORT', '5432'))], 'config': {'custom_reporter': False, 'teardown': True}}
+harness/lanes/proto/boundary.py:8:#     than to 127.0.0.1:5432, an AF_UNIX connect that returned -ENOENT, or a bind; any D line) and F reached the hold.
+harness/lanes/proto/boundary.py:63:            if fam == 'inet' and addr == '127.0.0.1' and port == os.environ.get('JOBPGPORT', '5432'): continue
+harness/lanes/proto/pgcopy.sh:29:SEEN=$(PGPASSWORD=$DBPASS psql -h localhost -p ${HOSTPGPORT:-5432} -U $DBUSER -d $DBMAINT -qAtX -c "select host(inet_client_addr())" 2>&1)
+harness/lanes/proto/run_lane.sh:25:fp(){ [ "$MODE" = wj ] && return 0; PGPASSWORD=rekey psql -h 127.0.0.1 -p 5432 -U rekey -d rekey_test -qAtX -c "select pg_current_wal_lsn()" > $S/fp-$1.txt 2>&1; }
+harness/lanes/proto/run_lane.sh:28:  # the image's postgres as the image's postgres user, on 127.0.0.1:5432 in the lane's network namespace only
+harness/lanes/proto/run_lane.sh:37:    su-exec postgres postgres -D /var/lib/postgresql/data -c listen_addresses=127.0.0.1 -p 5432 > $S/pg.log 2>&1 &
+harness/lanes/proto/run_lane.sh:39:  until pg_isready -q -h 127.0.0.1 -p 5432; do sleep 0.05; done
+harness/lanes/proto/run_lane_m.sh:4:#              proxy (proxy.py, byte hashes per connection and hold interval) serves the job's port 5432; both are
+harness/lanes/proto/run_lane_m.sh:79:  python3 $H/proxy.py ${JOBPGPORT:-5432} 15432 $S/proxy.sock > $S/proxy.log 2>&1 & PXPID=$!
+harness/lanes/proto/run_m.sh:26:DBUSER=$DBUSER DBPASS=$DBPASS DBMAINT=$DBMAINT HOSTPGPORT=${HOSTPGPORT:-${JOBPGPORT:-5432}} bash $H/pgcopy.sh $PGC $PGIMG $PGSRC > $O/pgcopy.txt 2>&1; phase pgcopy

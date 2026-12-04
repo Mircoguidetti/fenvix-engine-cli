@@ -1,0 +1,15 @@
+$ (check k) APP=toy TOYV=4.1.12 TOYFIX=fx12 NOWJ=1 C1=1 ARM=perfile bash harness/lanes/proto/proto_m.sh <OUT> 2  (head b513001)
+JOB -> lanes (no WJ trigger)
+F0 lane 1 lookups 433 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+F1 lane 2 lookups 401 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat truncated path
+sensor lost events lines in analyze_m.txt/decision.txt: /srv/fin/k-cal/analyze_m.txt:0 /srv/fin/k-cal/decision.txt:0 
+^Lost in trace-p.out: 0
+^Lost in trace-v2.out: 0
+^Lost in trace.out: 0
+rec/rbpages.txt: 4096; rec/ulimit-l.txt: 8192; rec/sensor-killed: absent
+$ tail -c 64 trace.out | od -c
+0000000   2   3   4   9       2   7   1   3   0       2   7   1   3   0
+0000020       n   e   w   f   s   t   a   t   a   t       3       2   5
+0000040   6       0       5   5   b   c   7   2   4   5   e   c   c   9
+0000060 037   m   a   i   n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n
+0000100

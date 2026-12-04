@@ -1,0 +1,20 @@
+$ (check m) bash harness/lanes/proto/proto_m.sh <OUT> 2   (rekey, SHARD 1/4, as configured; head b513001)
+^Lost in trace-v2.out: 0
+^Lost in trace-wj.out: 0
+^Lost in trace.out: 0
+$ grep ^JOB decision.txt
+JOB -> WJ: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53 | teardown door: connect job-start port 6379 | teardown of lane 1 (R10-2): connect inet 127.0.0.1:6379 | teardown of lane 2 (R10-2): connect inet 127.0.0.1:41433 | boundary of slice 2 failed: lane 2 did not reach the reset hold of F55 | FP-1 b: a lane-persistent network call after the pre hold (connect inet 127.0.0.1:5432 (pid 11336, F0 window, lane 1); 1467 in all) | M6: 72 files unproven (F3: door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53)
+$ cat boundary.txt
+{"slice": 2, "first": "F55", "verification": "v2", "held": false, "why": "lane 2 did not reach the reset hold of F55"}
+$ cat rec/rbpages.txt: 4096
+rec/ulimit-l.txt: 8192; rec/sensor-killed: absent
+'sensor lost events' in decision.txt: 0; 'boundary not held' in boundary.txt: 0
+prep 11108
+pgcopy 2485
+store 32
+index 4227
+lanes 384789
+verify 36928
+analysis 70702
+wj 427003
+total 943420
