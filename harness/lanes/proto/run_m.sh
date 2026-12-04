@@ -23,13 +23,14 @@ phase(){ local t=$(now); echo "$1 $(( (t-PT)/1000000 ))" >> $O/phases.txt; PT=$t
 if [ -z "${NODB:-}" ]; then
 app_prep || { echo "services down or prep failed: run refused" >&2; exit 3; }
 phase prep
-bash $H/pgcopy.sh $PGC $PGIMG $PGSRC > $O/pgcopy.txt 2>&1; phase pgcopy
+DBUSER=$DBUSER DBPASS=$DBPASS DBMAINT=$DBMAINT HOSTPGPORT=${HOSTPGPORT:-${JOBPGPORT:-5432}} bash $H/pgcopy.sh $PGC $PGIMG $PGSRC > $O/pgcopy.txt 2>&1; phase pgcopy
 fi
 # --- store
 STORE=/srv/lanes-img/store-$APP-$$.ext4   # one store file per run: two runs (two apps) can overlap in time
 mkdir -p /lanes /srv/lanes-img; rm -f $STORE
 truncate -s 40G $STORE && mkfs.ext4 -q -F $STORE && mount -o loop $STORE /lanes
 phase store
+[ -z "${NODB:-}" ] && [ ! -s $PGSRC/gateway ] && cp $PGSRC/gateway.check /lanes/no-lane-db   # E3: no lane database can start: WJ (decide_m)
 # --- index and listeners (job start)
 i=0; mkdir -p /lanes/idx
 for M in $(findmnt -rn -o TARGET,FSTYPE | awk '$2 ~ /^(ext[234]|xfs|btrfs|tmpfs|squashfs|vfat|overlay)$/ {print $1}') /dev/shm; do

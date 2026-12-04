@@ -12,14 +12,18 @@ def tests(path):
         if r.get('status') == 'failed' and not any(v == 'failed' for v in t.values()): t['(file)'] = 'failed'
         out[f] = t
     return out
-nxt = open(O + '/next.txt').read().split()
-dec = json.load(open(O + '/decision.json')) if nxt[0] != 'wj' or True else {}
-keys = json.load(open(O + '/rec/keys.json')); inv = {v: k.split('/apps/api/', 1)[-1] for k, v in keys.items()}
-plan = json.load(open(O + '/rec/plan.json'))
+# Triangle review round 2, patch 2: a missing next.txt (decide_m crashed) means wj; on wj only rec/wj/results.json is
+# read (the orders-differ and dead-lane paths write no decision.json, plan.json or keys.json); those load in the lane
+# branch only.
+try: nxt = open(O + '/next.txt').read().split() or ['wj']
+except OSError: nxt = ['wj']
 merged, src = {}, {}
 if nxt[0] == 'wj':
     merged = tests(O + '/rec/wj/results.json') or {}; src = {f: 'wj' for f in merged}
 else:
+    dec = json.load(open(O + '/decision.json'))
+    keys = json.load(open(O + '/rec/keys.json')); inv = {v: k.split('/apps/api/', 1)[-1] for k, v in keys.items()}
+    plan = json.load(open(O + '/rec/plan.json'))
     unp = set(nxt[1:]) if nxt[0] == 'psr' else set()
     psr = tests(O + '/rec/psr/results.json') or {} if unp else {}
     for l, ks in plan['lanes'].items():

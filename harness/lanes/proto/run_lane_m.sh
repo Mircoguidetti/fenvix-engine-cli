@@ -66,6 +66,9 @@ if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project w
   for d in null zero random urandom; do touch $D/img/dev/$d; mount --bind /dev/$d $D/img/dev/$d; done
   mkdir -p $D/img/dev/shm; mount -t tmpfs -o mode=1777 pgshm$n $D/img/dev/shm
   rm -f $D/img$PGD/postmaster.pid
+  # the lane database authenticates the job's client as the service does (lane_hba.py); undecidable: no database (fail-closed)
+  python3 $H/lane_hba.py $PG/pg_hba.orig "$(cat $PG/gateway)" > $S/pg_hba.lane 2> $S/pg_hba.err && cat $S/pg_hba.lane > $D/img$PGD/pg_hba.conf || \
+    { echo "lane pg_hba not decided: $(cat $S/pg_hba.err)" > $S/error; echo nodb > $S/main-exit; exit 1; }
   PGLOG=""; [ "$MODE" = lane ] && [ -n "${C1:-}" ] && [ -z "${SCAN:-}" ] && PGLOG="-c log_statement=all -c log_line_prefix=%m_[%p]_"   # Probe Q: the query that read a differing relation
   chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/lib/postgresql/$(cat $PG/major 2>/dev/null)/bin PGDATA=$PGD \
     $SUEX postgres postgres -D $PGD -c listen_addresses=127.0.0.1 -p 15432 $PGLOG > $S/pg.log 2>&1 &
@@ -73,7 +76,7 @@ if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project w
   for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15432 && break; sleep 0.05; done
   if ! pg_isready -q -h 127.0.0.1 -p 15432; then   # no database within 60 s: the lane ends, its boundary or file fails
     echo "lane database did not start" > $S/error; echo nodb > $S/main-exit; kill -9 $PGPID 2>/dev/null; exit 1; fi
-  python3 $H/proxy.py 5432 15432 $S/proxy.sock > $S/proxy.log 2>&1 & PXPID=$!
+  python3 $H/proxy.py ${JOBPGPORT:-5432} 15432 $S/proxy.sock > $S/proxy.log 2>&1 & PXPID=$!
   for i in $(seq 1 1200); do [ -S $S/proxy.sock ] && break; sleep 0.05; done
   echo "$PGPID $PXPID" > $S/hookpids
   # relfilenodes at job start: from this lane's own copy of the job-start data; a verification lane uses lane 1's
