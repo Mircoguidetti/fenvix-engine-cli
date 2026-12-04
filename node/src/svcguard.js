@@ -227,6 +227,10 @@ function descendantConnections(pid = process.pid) {
         continue;
       }
       if (fd <= 2 || fd === ipc) continue;
+      // a descriptor the child inherited from this process (a runner worker's IPC channel to its main process, which
+      // Node leaves open across exec): this process's own socket, not a connection the child opened. A connection
+      // this process opened itself is a stream of its own (noteStream)
+      if (own.has(ino) || tree.get(ino) === 'own') continue;
       if (unix === null) unix = unixTable();
       const u = unix.get(ino);
       if (!u || u.st !== '03' || u.path) continue; // connected, unnamed (the client end)
@@ -315,7 +319,11 @@ function install(c) {
     try {
       SHARED = new SharedArrayBuffer(16 + 64 * 1024);
       ALIVE = new Int32Array(SHARED);
-      SAMPLER = new RealWorker(SAMPLER_SRC, { eval: true, execArgv: [], workerData: { self: __filename, shared: SHARED, pid: process.pid }, env: { ...process.env, DETJS: '0' } });
+      // inside unseen(): where the cache capture loaded first, RealWorker is its wrapper, which would flag the
+      // file as starting a worker thread (not cacheable)
+      SAMPLER = unseen(() => new RealWorker(SAMPLER_SRC, { eval: true, execArgv: [], workerData: { self: __filename, shared: SHARED, pid: process.pid }, env: { DETJS: '0' } }));
+      // its environment is a fixed one: copying process.env would read every variable through the recording
+      // environment (the runner's pool id included) and make every file not cacheable
       SAMPLER.unref();
     } catch { SAMPLER = null; ALIVE = null; }
   }

@@ -231,7 +231,14 @@ async function main(runner, argv) {
   // B7 (spec "Engine P0: no false green"): this process writes the final trace, so it carries the counts and prints
   // the one status line (the per-test sessions do not: src/session.js printsStatus); bin/detjs.js decides on them
   const exitStatus = require('./exit-status');
-  const status = exitStatus.countStatus(records);
+  // an undeclared service in any session (src/svcguard.js, merged as a union): the whole run is not proven, every
+  // test, as src/session.js stampStatus does for one session
+  const undeclared = Array.isArray(meta.undeclared_service) && meta.undeclared_service.length > 0;
+  const status = exitStatus.countStatus(records, undeclared ? records.map((x) => x.nodeid) : []);
+  if (undeclared) {
+    status.undeclared_service = true;
+    process.stderr.write(`detjs: not proven: undeclared service: ${meta.undeclared_service.join('; ')}\n`);
+  }
   meta.status = status;
   exitStatus.record(status);
   fs.mkdirSync(path.dirname(tracePath), { recursive: true });

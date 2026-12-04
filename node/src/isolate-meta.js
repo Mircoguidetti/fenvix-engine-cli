@@ -12,11 +12,11 @@
 const EQUAL = new Set([
   'cassette_max_age_days', 'controls', 'detjs', 'entropy', 'env_reads_recorded', 'epoch', 'epoch_ns',
   'files_outside_scope', 'inputs', 'isolate', 'locale', 'network', 'node', 'order_seed', 'pinned', 'platform',
-  'pool', 'projects', 'runner', 'runner_version', 'runtime', 'runtime_version', 'seed', 'shuffle',
+  'pool', 'projects', 'runner', 'runner_version', 'runtime', 'runtime_version', 'seed', 'service_job', 'shuffle',
   'tick_adapt', 'tick_ns', 'timers', 'tz', 'urandom_controlled',
 ]);
 /** Run-wide signals: lists, the union over the sessions (deduplicated, in order of first appearance). */
-const UNION = new Set(['not_proven_outside_tests', 'env_read_outside_tests', 'files_read_outside_tests', 'notes']);
+const UNION = new Set(['not_proven_outside_tests', 'env_read_outside_tests', 'files_read_outside_tests', 'notes', 'undeclared_service']);
 /** Written by src/isolate.js itself for the whole run (or per session and meaningless for the run): not merged. */
 const OWN = new Set(['files', 'isolation', 'isolate_tests', 'reused_tests', 'status', 'cli_args']);
 /** Signals of the sensor: their own rule (provable below). */

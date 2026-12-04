@@ -465,6 +465,31 @@ function customEnvPragma(file) {
   return Boolean(m && !BUILTIN_ENVS.has(m[1]));
 }
 
+/**
+ * A digestable configuration (the output of stable()) without the engine's deadline preload in any `execArgv` (the
+ * project's own and its copies under resolvedProjects): it is added when the timers control is on (G-0144), and the
+ * controls are keyed on their own, so a --det-cache-real-clock run (time and timers off, clock rule D1) has the same
+ * configuration digest as the virtual day it checks.
+ */
+function withoutDeadline(v, key = '') {
+  if (Array.isArray(v)) {
+    if (key !== 'execArgv') return v.map((x) => withoutDeadline(x));
+    const out = [];
+    for (let i = 0; i < v.length; i++) {
+      if (v[i] === '--require' && v[i + 1] === DEADLINE_PRELOAD) { i++; continue; }
+      if (v[i] === `--require=${DEADLINE_PRELOAD}`) continue;
+      out.push(v[i]);
+    }
+    return out;
+  }
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const [k, x] of Object.entries(v)) o[k] = withoutDeadline(x, k);
+    return o;
+  }
+  return v;
+}
+
 /** Put the early capture first among a project's worker preloads (Vitest >= 4: `execArgv`; older: `poolOptions`). */
 function addEarlyCapture(c, file = EARLY) {
   if (!c) return;
@@ -531,7 +556,7 @@ function configParts(projects, ctx, args, pc, ownRunners = new Map()) {
     }
     const own = ownRunners.get(c);
     const runnerPart = own ? [path.relative(pc.root, own), nativeMod.fileDigest(own)] : null;
-    projectPart(out, name, { test: stable({ ...c, sequence: seq }, VOLATILE_CONFIG), coverage: cov, vite: stable(viteParts), ...(own ? { runner: runnerPart } : {}) });
+    projectPart(out, name, { test: withoutDeadline(stable({ ...c, sequence: seq }, VOLATILE_CONFIG)), coverage: cov, vite: stable(viteParts), ...(own ? { runner: runnerPart } : {}) });
     let reason = null;
     if (c.browser && c.browser.enabled) reason = 'browser mode (tests run outside the captured process)';
     else if (c.pool === 'vmThreads' || c.pool === 'vmForks') reason = `pool ${c.pool} (tests run in another realm)`;

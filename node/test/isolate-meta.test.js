@@ -126,3 +126,14 @@ test('protects=a session whose meta.parallel lists (hazards, carried, placement.
   }
   assert.deepEqual(mergeSessionMeta([base(), base()], ['a', 'b']).failClosed, [], 'control: empty lists pass');
 });
+
+test('protects=the clock rule keys (Amendment 1): undeclared_service is the union over the sessions, service_job must be equal; fails_when=the merge fails closed on them or keeps only the first session\'s; no_claim=that isolate.js makes every test not proven (src/isolate.js status, the session-level rule is service-guard.test.js)', () => {
+  const a = { undeclared_service: [], service_job: 0 };
+  const b = { undeclared_service: ['t/b.test.js\tstream db.example:5432'], service_job: 0 };
+  const m = mergeSessionMeta([a, b], ['a', 'b'], [], () => []);
+  assert.deepEqual(m.meta.undeclared_service, ['t/b.test.js\tstream db.example:5432']);
+  assert.equal(m.meta.service_job, 0);
+  assert.ok(!m.failClosed.some((w) => /undeclared_service|service_job/.test(w)), m.failClosed.join('\n'));
+  const odd = mergeSessionMeta([a, { ...b, service_job: 2 }], ['a', 'b'], [], () => []);
+  assert.ok(odd.failClosed.some((w) => /differ in service_job/.test(w)), odd.failClosed.join('\n'));
+});

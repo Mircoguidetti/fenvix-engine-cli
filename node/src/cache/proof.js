@@ -328,7 +328,9 @@ class ProofSession {
     this.quiet(() => {
       const c = this.run.cfg;
       const ctl = new Set(c.controls);
-      if (this.realClock) ctl.add('time');
+      // --det-cache-real-clock turns time off, and timers with it (no real clock with virtual timers, clock rule D1):
+      // the decision is the virtual day's, whose controls hold both
+      if (this.realClock) { ctl.add('time'); ctl.add('timers'); }
       const level0 = {
         seed: String(c.seed), orderSeed: String(c.orderSeed), shuffle: c.shuffle, controls: [...ctl].sort(), tick: c.tickNs, tickAdapt: c.tickAdapt,
         timerBudget: c.timerBudget, timers: c.timers, net: this.run.netMode, allow: c.allowHosts, urandom: c.urandom, sites: c.sites,
