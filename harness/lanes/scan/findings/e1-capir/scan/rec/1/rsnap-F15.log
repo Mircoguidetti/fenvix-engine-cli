@@ -1,0 +1,37 @@
+2026-12-04 18:38:49.227 UTC [6155] LOG:  starting PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-04 18:38:49.227 UTC [6155] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-04 18:38:49.229 UTC [6155] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-04 18:38:49.233 UTC [6171] LOG:  database system was interrupted; last known up at 2026-12-04 18:38:44 UTC
+2026-12-04 18:38:49.233 UTC [6172] FATAL:  the database system is starting up
+2026-12-04 18:38:49.312 UTC [6175] FATAL:  the database system is starting up
+2026-12-04 18:38:49.388 UTC [6178] FATAL:  the database system is starting up
+2026-12-04 18:38:49.463 UTC [6181] FATAL:  the database system is starting up
+2026-12-04 18:38:49.539 UTC [6184] FATAL:  the database system is starting up
+2026-12-04 18:38:49.616 UTC [6187] FATAL:  the database system is starting up
+2026-12-04 18:38:49.693 UTC [6190] FATAL:  the database system is starting up
+2026-12-04 18:38:49.767 UTC [6193] FATAL:  the database system is starting up
+2026-12-04 18:38:49.844 UTC [6196] FATAL:  the database system is starting up
+2026-12-04 18:38:49.930 UTC [6199] FATAL:  the database system is starting up
+2026-12-04 18:38:50.014 UTC [6202] FATAL:  the database system is starting up
+2026-12-04 18:38:50.095 UTC [6205] FATAL:  the database system is starting up
+2026-12-04 18:38:50.172 UTC [6208] FATAL:  the database system is starting up
+2026-12-04 18:38:50.260 UTC [6211] FATAL:  the database system is starting up
+2026-12-04 18:38:50.303 UTC [6171] LOG:  starting backup recovery with redo LSN 0/3B000028, checkpoint LSN 0/3B000080, on timeline ID 1
+2026-12-04 18:38:50.306 UTC [6171] LOG:  redo starts at 0/3B000028
+2026-12-04 18:38:50.307 UTC [6171] LOG:  completed backup recovery with redo LSN 0/3B000028 and end LSN 0/3B000120
+2026-12-04 18:38:50.307 UTC [6171] LOG:  consistent recovery state reached at 0/3B000120
+2026-12-04 18:38:50.307 UTC [6171] LOG:  redo done at 0/3B000120 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-04 18:38:50.334 UTC [6169] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-04 18:38:50.338 UTC [6214] FATAL:  the database system is not yet accepting connections
+2026-12-04 18:38:50.338 UTC [6214] DETAIL:  Recovery snapshot is not yet ready for hot standby.
+2026-12-04 18:38:50.338 UTC [6214] HINT:  To enable hot standby, close write transactions with more than 64 subtransactions on the primary server.
+2026-12-04 18:38:50.340 UTC [6169] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.002 s, total=0.008 s; sync files=3, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/3C000028, redo lsn=0/3C000028
+2026-12-04 18:38:50.342 UTC [6155] LOG:  database system is ready to accept connections
+2026-12-04 18:38:53.461 UTC [6155] LOG:  received fast shutdown request
+2026-12-04 18:38:53.468 UTC [6155] LOG:  aborting any active transactions
+2026-12-04 18:38:53.471 UTC [6155] LOG:  background worker "logical replication launcher" (PID 6218) exited with exit code 1
+2026-12-04 18:38:53.471 UTC [6169] LOG:  shutting down
+2026-12-04 18:38:53.472 UTC [6169] LOG:  checkpoint starting: shutdown immediate
+2026-12-04 18:38:53.506 UTC [6169] LOG:  checkpoint complete: wrote 139 buffers (0.8%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.028 s, total=0.036 s; sync files=61, longest=0.002 s, average=0.001 s; distance=855 kB, estimate=14831 kB; lsn=0/3C0D5E20, redo lsn=0/3C0D5E20
+2026-12-04 18:38:53.526 UTC [6155] LOG:  database system is shut down
+reset fingerprint from a copy: 9540 ms

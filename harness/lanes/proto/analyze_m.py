@@ -217,31 +217,31 @@ def suffix_crosses(s):
 # engine findings E1: no global MAXLEN; a field is cut when tracefile.read says so (its pieces, or 199 bytes without)
 lost = []
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tracefile   # lanes-auth spec Amendment 4: one reader
-_recs, _bad, CUT = tracefile.read(D + '/trace.out', set(NS))   # CUT: (t, tid, field) not whole (engine findings E1)
+_recs, _bad, CUT = tracefile.read(D + '/trace.out', set(NS), compact=True)   # CUT: (t, tid, field) not whole (engine findings E1)
 lost += _bad + tracefile.killed(D)   # 'Lost', a line of no record, a record of no known namespace, a killed sensor: WJ
 ev = _recs; del _recs   # engine findings E3: (t, head, parts), no second list
 _badhold = lambda x: x[1][0] == 'P' and x[2] and x[2][0].startswith(ENGINE + '/m/') and ('\n' in x[2][0] or '\x1f' in x[2][0])
 # a hold path that holds a newline (a line joined to it, e.g. a map dump or "Z end") is not a hold the engine wrote: the
 # record is dropped, so its file has no complete window and fails closed (as at b5130012f), instead of a crash
-ev = [x for x in ev if not _badhold(x)]
-ev.sort(key=lambda e: e[0])
+ev = ev.select(lambda t, h, p: not _badhold((t, h, p)))
+ev.sort_t()   # the stable sort by time, as list.sort(key=t) (engine findings E3: tracefile.Records)
 second = {}
 for t, h, p in ev:
     if h[0] == 'Q': second[(int(h[1]), h[2])] = p[0] if p else ''
 # The record is the job's process tree, from the exec of the runner command after the credential switch (the pid that
 # exec'd setpriv, at its next exec) and every process forked from it. The engine's own tools in the lane (credential
 # switch, snapshot, process listing) are not the job.
-job = set(); after_setpriv = set(); jev = []
+job = set(); after_setpriv = set(); jev = bytearray()   # jev: positions in ev's order (engine findings E3)
 for t, h, p in ev:
-    if h[0] == 'Q': jev.append((t, h, p)); continue
-    if len(h) < 4 or h[2] not in NS: continue
+    if h[0] == 'Q': jev.append(1); continue
+    if len(h) < 4 or h[2] not in NS: jev.append(0); continue
     pid = int(h[3])
     if h[0] == 'E':
         if pid in after_setpriv: job.add(pid); after_setpriv.discard(pid)
         elif ' '.join(h[4:]).endswith('/setpriv'): after_setpriv.add(pid)
     if h[0] == 'F' and pid in job: job.add(int(h[4]))
-    if pid in job: jev.append((t, h, p))
-ev = jev
+    jev.append(pid in job)   # as the record list kept it: Q always, else a record of the job's tree
+ev = tracefile.Records(ev.buf, ev.off, ev.t, ev.idx[__import__('numpy').frombuffer(bytes(jev), dtype=bool)]); del jev
 JOBPIDS = set(job)
 bindret = {(t, int(h[3])): int(h[5]) for t, h, p in ev if h[0] == 'R' and h[4] == 'bind'}   # R7-1: bind return values
 connret = {(t, int(h[3])): int(h[5]) for t, h, p in ev if h[0] == 'R' and h[4] == 'connect'}   # M3a: connect return values

@@ -1,0 +1,28 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/capir/apps/backend[39m
+
+ [32m✓[39m src/modules/agentSessions.integration.test.ts [2m([22m[2m55 tests[22m[2m)[22m[33m 27278[2mms[22m[39m
+   [32m✓[39m Agent Session PostgreSQL authority [2m(55)[22m
+     [33m[2m✓[22m[39m keeps corrected or revoked tasks redacted after source restoration, but retains stale intact history[33m 365[2mms[22m[39m
+     [33m[2m✓[22m[39m names only the first scoped reply and preserves per-reply block titles[33m 331[2mms[22m[39m
+     [33m[2m✓[22m[39m bounds composer clocks at admission and prevents unchanged offline content extending or restoring retention[33m 318[2mms[22m[39m
+     [33m[2m✓[22m[39m canonicalizes declared UUID identifiers while preserving opaque task references[33m 459[2mms[22m[39m
+     [33m[2m✓[22m[39m admits bounded local forks without granting unknown lineage scope or restoring deleted origins[33m 546[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects PostgreSQL jsonb expansion with a controlled 400 and no stored content or receipt[33m 449[2mms[22m[39m
+     [33m[2m✓[22m[39m fences real concurrent source revocation through both first insert and later Session update[33m 467[2mms[22m[39m
+     [33m[2m✓[22m[39m preserves pre-task screenshot admission identity and original capture time without storing image bytes[33m 417[2mms[22m[39m
+     [33m[2m✓[22m[39m retires a screenshot admitted before an unknown receipt and rejects admissions after Session deletion[33m 851[2mms[22m[39m
+     [33m[2m✓[22m[39m supplies screenshot prior context to an already bound relationship even when its published snapshot predates that result[33m 374[2mms[22m[39m
+     [33m[2m✓[22m[39m answers the first bound screenshot follow-up without promoting proposed OCR into manifest citations[33m 441[2mms[22m[39m
+     [33m[2m✓[22m[39m propagates exact screenshot dependencies through read-only forks and physically retracts derived replies and replay bodies[33m 596[2mms[22m[39m
+     [33m[2m✓[22m[39m excludes expired, revoked, mismatched-scope and other-user screenshot context[33m 581[2mms[22m[39m
+     [33m[2m✓[22m[39m retains a legitimate fork reference without extending the original reply or follow-up retention clock[33m 767[2mms[22m[39m
+     [33m[2m✓[22m[39m cleans a scoped Session reply after deletion and rejects its original replay and readback[33m 472[2mms[22m[39m
+     [33m[2m✓[22m[39m validates screenshot task ownership and erases screenshot derivatives on canonical deletion[33m 348[2mms[22m[39m
+     [33m[2m✓[22m[39m retains inherited screenshot references as immutable read-only lineage[33m 603[2mms[22m[39m
+     [33m[2m✓[22m[39m paginates without truncating the canonical set or omitting tombstones[33m 1796[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the snapshot order when the cursor and an unseen Session mutate between pages[33m 2082[2mms[22m[39m
+     [33m[2m✓[22m[39m bounds concurrent owner snapshots while retaining a four-tab window[33m 808[2mms[22m[39m
+     [33m[2m✓[22m[39m serves no-store HTTP readback and rejects authority-bearing client blocks at the route[33m 1800[2mms[22m[39m
+     [33m[2m✓[22m[39m rate limits repeated first-page snapshot materialization by authenticated owner[33m 3301[2mms[22m[39m
+     [33m[2m✓[22m[39m does not charge cursor continuations against the first-page materialization limit[33m 4140[2mms[22m[39m

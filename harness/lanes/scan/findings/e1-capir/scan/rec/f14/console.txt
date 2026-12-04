@@ -1,0 +1,26 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/capir/apps/backend[39m
+
+ [32m✓[39m src/modules/conversationQueue.integration.test.ts [2m([22m[2m103 tests[22m[2m)[22m[33m 19438[2mms[22m[39m
+   [32m✓[39m durable conversation queue [2m(42)[22m
+     [33m[2m✓[22m[39m keeps a chosen title through first reply readback[33m 424[2mms[22m[39m
+     [33m[2m✓[22m[39m admits before provider work, streams a genuine preview, and preserves strict FIFO[33m 642[2mms[22m[39m
+     [33m[2m✓[22m[39m stops the active run, pauses the queue, stores only an owned partial, then resumes on continue[33m 328[2mms[22m[39m
+     [33m[2m✓[22m[39m pauses after a failure, retries only on request, and preserves a result when persistence fails[33m 304[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts every mutation kind through the real Fastify route contract[33m 444[2mms[22m[39m
+   [32m✓[39m queue contact review projection [2m(2)[22m
+     [33m[2m✓[22m[39m persists an openable text-originated review with current image=true without canonical writes[33m 326[2mms[22m[39m
+   [32m✓[39m conversation message images [2m(8)[22m
+     [33m[2m✓[22m[39m keeps supplementary image inspection unavailable without source-bound consent through the real queue[33m 420[2mms[22m[39m
+   [32m✓[39m durable conversation queue steering [2m(7)[22m
+     [33m[2m✓[22m[39m folds messages accepted while a task runs into that task's one combined final answer, preserving every original identity[33m 1024[2mms[22m[39m
+     [33m[2m✓[22m[39m preserves a staged but unacknowledged fragment as queued work after Stop[33m 924[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps a message accepted after the run's final intake closure as the next task with its own turn[33m 308[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps delivered steering messages and the truthful stopped marker when the task is stopped[33m 939[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the steering group together on failure and re-delivers it on one explicit retry[33m 1028[2mms[22m[39m
+     [33m[2m✓[22m[39m never rewrites or deletes a steering message that already steered the run[33m 962[2mms[22m[39m
+   [32m✓[39m provider-selection steering boundary [2m(2)[22m
+     [33m[2m✓[22m[39m preserves input admitted during selection (capable=true)[33m 947[2mms[22m[39m
+   [32m✓[39m withdrawal receipt [2m(19)[22m
+     [33m[2m✓[22m[39m withdrawal receipt preserves legal failed leader policy at full active capacity with delivered members[33m 471[2mms[22m[39m
+     [33m[2m✓[22m[39m withdrawal receipt preserves legal interrupted leader policy at full active capacity with delivered members[33m 437[2mms[22m[39m

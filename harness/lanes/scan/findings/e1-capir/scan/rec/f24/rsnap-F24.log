@@ -1,0 +1,42 @@
+2026-12-04 18:55:09.476 UTC [997] LOG:  starting PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-04 18:55:09.477 UTC [997] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-04 18:55:09.480 UTC [997] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-04 18:55:09.486 UTC [1014] FATAL:  the database system is starting up
+2026-12-04 18:55:09.486 UTC [1013] LOG:  database system was interrupted; last known up at 2026-12-04 18:55:00 UTC
+2026-12-04 18:55:09.557 UTC [1017] FATAL:  the database system is starting up
+2026-12-04 18:55:09.638 UTC [1020] FATAL:  the database system is starting up
+2026-12-04 18:55:09.710 UTC [1023] FATAL:  the database system is starting up
+2026-12-04 18:55:09.780 UTC [1026] FATAL:  the database system is starting up
+2026-12-04 18:55:09.850 UTC [1029] FATAL:  the database system is starting up
+2026-12-04 18:55:09.935 UTC [1032] FATAL:  the database system is starting up
+2026-12-04 18:55:10.007 UTC [1035] FATAL:  the database system is starting up
+2026-12-04 18:55:10.081 UTC [1038] FATAL:  the database system is starting up
+2026-12-04 18:55:10.166 UTC [1041] FATAL:  the database system is starting up
+2026-12-04 18:55:10.254 UTC [1044] FATAL:  the database system is starting up
+2026-12-04 18:55:10.327 UTC [1047] FATAL:  the database system is starting up
+2026-12-04 18:55:10.406 UTC [1050] FATAL:  the database system is starting up
+2026-12-04 18:55:10.481 UTC [1053] FATAL:  the database system is starting up
+2026-12-04 18:55:10.558 UTC [1056] FATAL:  the database system is starting up
+2026-12-04 18:55:10.633 UTC [1059] FATAL:  the database system is starting up
+2026-12-04 18:55:10.704 UTC [1062] FATAL:  the database system is starting up
+2026-12-04 18:55:10.862 UTC [1065] FATAL:  the database system is starting up
+2026-12-04 18:55:10.937 UTC [1068] FATAL:  the database system is starting up
+2026-12-04 18:55:10.973 UTC [1013] LOG:  starting backup recovery with redo LSN 0/1D000028, checkpoint LSN 0/1D000080, on timeline ID 1
+2026-12-04 18:55:10.976 UTC [1013] LOG:  redo starts at 0/1D000028
+2026-12-04 18:55:10.977 UTC [1013] LOG:  completed backup recovery with redo LSN 0/1D000028 and end LSN 0/1D000120
+2026-12-04 18:55:10.977 UTC [1013] LOG:  consistent recovery state reached at 0/1D000120
+2026-12-04 18:55:10.977 UTC [1013] LOG:  redo done at 0/1D000120 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-04 18:55:11.023 UTC [1071] FATAL:  the database system is not yet accepting connections
+2026-12-04 18:55:11.023 UTC [1071] DETAIL:  Recovery snapshot is not yet ready for hot standby.
+2026-12-04 18:55:11.023 UTC [1071] HINT:  To enable hot standby, close write transactions with more than 64 subtransactions on the primary server.
+2026-12-04 18:55:11.039 UTC [1011] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-04 18:55:11.050 UTC [1011] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.007 s, sync=0.001 s, total=0.012 s; sync files=3, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/1E000028, redo lsn=0/1E000028
+2026-12-04 18:55:11.056 UTC [997] LOG:  database system is ready to accept connections
+2026-12-04 18:55:14.369 UTC [997] LOG:  received fast shutdown request
+2026-12-04 18:55:14.376 UTC [997] LOG:  aborting any active transactions
+2026-12-04 18:55:14.378 UTC [997] LOG:  background worker "logical replication launcher" (PID 1075) exited with exit code 1
+2026-12-04 18:55:14.379 UTC [1011] LOG:  shutting down
+2026-12-04 18:55:14.380 UTC [1011] LOG:  checkpoint starting: shutdown immediate
+2026-12-04 18:55:14.384 UTC [1011] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.002 s, total=0.005 s; sync files=3, longest=0.001 s, average=0.001 s; distance=2 kB, estimate=14745 kB; lsn=0/1E000B40, redo lsn=0/1E000B40
+2026-12-04 18:55:14.402 UTC [997] LOG:  database system is shut down
+reset fingerprint from a copy: 14379 ms

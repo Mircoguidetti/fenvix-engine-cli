@@ -1,0 +1,13 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/capir/apps/backend[39m
+
+ [32m✓[39m src/modules/memoryFinalClock.integration.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 9061[2mms[22m[39m
+   [32m✓[39m additive fixed-clock Memory SQL over real disposable PostgreSQL [2m(8)[22m
+     [33m[2m✓[22m[39m uses the current tick after a real TTL crosses transaction-start now (media=false)[33m 1113[2mms[22m[39m
+     [33m[2m✓[22m[39m uses the current tick after a real TTL crosses transaction-start now (media=true)[33m 1037[2mms[22m[39m
+     [33m[2m✓[22m[39m shares a real materialized Lab tick across its human_workspace TTL, then denies a fresh expired tick[33m 1151[2mms[22m[39m
+     [33m[2m✓[22m[39m shares a real materialized Lab tick across its human_entry TTL, then denies a fresh expired tick[33m 1140[2mms[22m[39m
+     [33m[2m✓[22m[39m shares a real materialized Lab tick across its parent TTL, then denies a fresh expired tick[33m 1150[2mms[22m[39m
+     [33m[2m✓[22m[39m shares a real materialized Lab tick across its grant TTL, then denies a fresh expired tick[33m 1156[2mms[22m[39m
+     [33m[2m✓[22m[39m shares a real materialized Lab tick across its operator_workspace TTL, then denies a fresh expired tick[33m 1151[2mms[22m[39m
+     [33m[2m✓[22m[39m shares a real materialized Lab tick across its operator_entry TTL, then denies a fresh expired tick[33m 1159[2mms[22m[39m

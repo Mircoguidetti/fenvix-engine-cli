@@ -1,0 +1,23 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/capir/apps/backend[39m
+
+{"level":30,"time":1796410540681,"pid":990,"hostname":"vm","reqId":"155e19b6-5a13-40d9-bbbc-a97d2fbf12ca","req":{"id":"155e19b6-5a13-40d9-bbbc-a97d2fbf12ca","method":"POST","url":"/v1/auth/password/login","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796410540765,"pid":990,"hostname":"vm","reqId":"155e19b6-5a13-40d9-bbbc-a97d2fbf12ca","res":{"statusCode":200},"responseTime":82.88938300000018,"msg":"request completed"}
+{"level":30,"time":1796410540766,"pid":990,"hostname":"vm","reqId":"c8e78491-b467-4b72-b1eb-606b727cf9cc","req":{"id":"c8e78491-b467-4b72-b1eb-606b727cf9cc","method":"POST","url":"/v1/chat/unscoped-tasks","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796410541047,"pid":990,"hostname":"vm","reqId":"c8e78491-b467-4b72-b1eb-606b727cf9cc","unscoped_chat_task_id":"5ef31a6c-5039-431d-8d19-2f8d438d9a13","chat_disposition":"answer","context_scope":"agent_bounded_contact_lookup","external_effect_count":0,"msg":"unscoped chat task completed"}
+{"level":30,"time":1796410541133,"pid":990,"hostname":"vm","reqId":"c8e78491-b467-4b72-b1eb-606b727cf9cc","res":{"statusCode":201},"responseTime":365.9603790000001,"msg":"request completed"}
+{"level":30,"time":1796410541133,"pid":990,"hostname":"vm","reqId":"a2753d77-d2a5-4670-aa2d-bae986ed2bce","req":{"id":"a2753d77-d2a5-4670-aa2d-bae986ed2bce","method":"POST","url":"/v1/chat/unscoped-tasks","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796410541364,"pid":990,"hostname":"vm","reqId":"a2753d77-d2a5-4670-aa2d-bae986ed2bce","unscoped_chat_task_id":"18212de3-8523-4c87-bd5a-24f818c2254d","chat_disposition":"answer","context_scope":"agent_bounded_contact_lookup","external_effect_count":0,"msg":"unscoped chat task completed"}
+{"level":30,"time":1796410541383,"pid":990,"hostname":"vm","reqId":"a2753d77-d2a5-4670-aa2d-bae986ed2bce","res":{"statusCode":201},"responseTime":249.80976699999974,"msg":"request completed"}
+{"level":30,"time":1796410542915,"pid":990,"hostname":"vm","reqId":"7558a2ef-0b4c-4157-aa15-308fe7b95dbb","req":{"id":"7558a2ef-0b4c-4157-aa15-308fe7b95dbb","method":"POST","url":"/v1/auth/password/login","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796410542976,"pid":990,"hostname":"vm","reqId":"7558a2ef-0b4c-4157-aa15-308fe7b95dbb","res":{"statusCode":200},"responseTime":60.265323999999964,"msg":"request completed"}
+{"level":30,"time":1796410542977,"pid":990,"hostname":"vm","reqId":"2cef8b9d-817a-41eb-84f5-39f487f4b10e","req":{"id":"2cef8b9d-817a-41eb-84f5-39f487f4b10e","method":"POST","url":"/v1/chat/unscoped-tasks","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796410543208,"pid":990,"hostname":"vm","reqId":"2cef8b9d-817a-41eb-84f5-39f487f4b10e","unscoped_chat_task_id":"8071e5ee-e449-43f1-a97c-ec8c247f3b6f","chat_disposition":"answer","context_scope":"agent_bounded_contact_lookup","external_effect_count":0,"msg":"unscoped chat task completed"}
+{"level":30,"time":1796410543267,"pid":990,"hostname":"vm","reqId":"2cef8b9d-817a-41eb-84f5-39f487f4b10e","res":{"statusCode":201},"responseTime":290.1387599999998,"msg":"request completed"}
+{"level":30,"time":1796410543268,"pid":990,"hostname":"vm","reqId":"19cb3a71-193b-4c18-948c-43f231808d9d","req":{"id":"19cb3a71-193b-4c18-948c-43f231808d9d","method":"POST","url":"/v1/chat/unscoped-tasks","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796410543492,"pid":990,"hostname":"vm","reqId":"19cb3a71-193b-4c18-948c-43f231808d9d","unscoped_chat_task_id":"b7e611e9-7370-491b-a675-0162febb44da","chat_disposition":"answer","context_scope":"agent_bounded_contact_lookup","external_effect_count":0,"msg":"unscoped chat task completed"}
+{"level":30,"time":1796410543513,"pid":990,"hostname":"vm","reqId":"19cb3a71-193b-4c18-948c-43f231808d9d","res":{"statusCode":201},"responseTime":245.13947000000007,"msg":"request completed"}
+ [32m✓[39m src/modules/legacyChatLifecycle.integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 4606[2mms[22m[39m
+   [32m✓[39m legacy answer-only lifecycle over real HTTP handlers and PostgreSQL [2m(2)[22m
+     [33m[2m✓[22m[39m releases its only product connection while the actual answer-only provider awaits (internalLab=false)[33m 2481[2mms[22m[39m
+     [33m[2m✓[22m[39m releases its only product connection while the actual answer-only provider awaits (internalLab=true)[33m 2123[2mms[22m[39m

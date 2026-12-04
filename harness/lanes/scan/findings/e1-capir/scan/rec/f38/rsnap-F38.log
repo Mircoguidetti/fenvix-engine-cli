@@ -1,0 +1,41 @@
+2026-12-04 18:58:34.630 UTC [1014] LOG:  starting PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-04 18:58:34.630 UTC [1014] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-04 18:58:34.635 UTC [1014] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-04 18:58:34.643 UTC [1028] LOG:  database system was interrupted; last known up at 2026-12-04 18:58:26 UTC
+2026-12-04 18:58:34.646 UTC [1029] FATAL:  the database system is starting up
+2026-12-04 18:58:34.725 UTC [1032] FATAL:  the database system is starting up
+2026-12-04 18:58:34.797 UTC [1035] FATAL:  the database system is starting up
+2026-12-04 18:58:34.875 UTC [1038] FATAL:  the database system is starting up
+2026-12-04 18:58:34.946 UTC [1041] FATAL:  the database system is starting up
+2026-12-04 18:58:35.017 UTC [1044] FATAL:  the database system is starting up
+2026-12-04 18:58:35.088 UTC [1047] FATAL:  the database system is starting up
+2026-12-04 18:58:35.162 UTC [1050] FATAL:  the database system is starting up
+2026-12-04 18:58:35.232 UTC [1053] FATAL:  the database system is starting up
+2026-12-04 18:58:35.305 UTC [1056] FATAL:  the database system is starting up
+2026-12-04 18:58:35.376 UTC [1059] FATAL:  the database system is starting up
+2026-12-04 18:58:35.450 UTC [1062] FATAL:  the database system is starting up
+2026-12-04 18:58:35.522 UTC [1065] FATAL:  the database system is starting up
+2026-12-04 18:58:35.599 UTC [1068] FATAL:  the database system is starting up
+2026-12-04 18:58:35.669 UTC [1071] FATAL:  the database system is starting up
+2026-12-04 18:58:35.749 UTC [1074] FATAL:  the database system is starting up
+2026-12-04 18:58:35.819 UTC [1077] FATAL:  the database system is starting up
+2026-12-04 18:58:35.889 UTC [1080] FATAL:  the database system is starting up
+2026-12-04 18:58:35.905 UTC [1028] LOG:  starting backup recovery with redo LSN 0/1D000028, checkpoint LSN 0/1D000080, on timeline ID 1
+2026-12-04 18:58:35.909 UTC [1028] LOG:  redo starts at 0/1D000028
+2026-12-04 18:58:35.912 UTC [1028] LOG:  completed backup recovery with redo LSN 0/1D000028 and end LSN 0/1D000120
+2026-12-04 18:58:35.912 UTC [1028] LOG:  consistent recovery state reached at 0/1D000120
+2026-12-04 18:58:35.912 UTC [1028] LOG:  redo done at 0/1D000120 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-04 18:58:35.959 UTC [1083] FATAL:  the database system is not yet accepting connections
+2026-12-04 18:58:35.959 UTC [1083] DETAIL:  Recovery snapshot is not yet ready for hot standby.
+2026-12-04 18:58:35.959 UTC [1083] HINT:  To enable hot standby, close write transactions with more than 64 subtransactions on the primary server.
+2026-12-04 18:58:35.962 UTC [1026] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-04 18:58:35.974 UTC [1026] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.004 s, sync=0.002 s, total=0.012 s; sync files=3, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/1E000028, redo lsn=0/1E000028
+2026-12-04 18:58:35.976 UTC [1014] LOG:  database system is ready to accept connections
+2026-12-04 18:58:39.468 UTC [1014] LOG:  received fast shutdown request
+2026-12-04 18:58:39.485 UTC [1014] LOG:  aborting any active transactions
+2026-12-04 18:58:39.508 UTC [1014] LOG:  background worker "logical replication launcher" (PID 1087) exited with exit code 1
+2026-12-04 18:58:39.508 UTC [1026] LOG:  shutting down
+2026-12-04 18:58:39.511 UTC [1026] LOG:  checkpoint starting: shutdown immediate
+2026-12-04 18:58:39.528 UTC [1026] LOG:  checkpoint complete: wrote 4 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.004 s, total=0.020 s; sync files=4, longest=0.002 s, average=0.001 s; distance=1 kB, estimate=14745 kB; lsn=0/1E0005F0, redo lsn=0/1E0005F0
+2026-12-04 18:58:39.549 UTC [1014] LOG:  database system is shut down
+reset fingerprint from a copy: 13526 ms

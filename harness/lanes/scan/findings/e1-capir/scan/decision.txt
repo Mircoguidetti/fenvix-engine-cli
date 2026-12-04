@@ -1,0 +1,22 @@
+analyze7: 41 files, PROVEN 30, UNPROVEN 11; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 728; lane-persistent forks: 39
+FP-1: lookups by lane-persistent processes after their pre hold: 1350 distinct; network calls: 0
+table writers: 0 files; files with a door: 11
+  FP-1 a: F0 (lane 1) wrote /tmp/capir-memory-content-lab-87sCY0; a lane-persistent process looked it up as any
+files red in their lane: 0
+overlap runs: none
+unproven files: 11 of 41; with a network or AF_UNIX door (B4): 11
+  reason x1: door: connect loopback 127.0.0.1:36423
+  reason x1: door: connect loopback 127.0.0.1:42743
+  reason x1: door: connect loopback 127.0.0.1:45681
+  reason x1: door: connect loopback 127.0.0.1:45865
+  reason x1: door: connect loopback 127.0.0.1:32849
+  reason x1: door: connect loopback 127.0.0.1:33791
+  reason x1: door: connect loopback 127.0.0.1:34529
+  reason x1: door: connect loopback 127.0.0.1:34615
+  reason x1: door: connect loopback 127.0.0.1:35463
+  reason x1: door: connect loopback 127.0.0.1:36187
+  reason x1: door: connect loopback 127.0.0.1:38301
+  reason x1: door: connect loopback 127.0.0.1:39181
+JOB -> WJ: FP-1 a: F0 (lane 1) wrote /tmp/capir-memory-content-lab-87sCY0; a lane-persistent process looked it up as any | M6: 11 files unproven (F1: door: connect loopback 127.0.0.1:36423 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:42743 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:45681 (R9-1: no o)
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 0, "analyze_m": 0, "prelude_teardown_red": 0, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}

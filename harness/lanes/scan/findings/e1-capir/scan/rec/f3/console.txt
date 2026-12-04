@@ -1,0 +1,13 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/capir/apps/backend[39m
+
+ [32m✓[39m src/modules/legacyChatProcess.integration.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 72700[2mms[22m[39m
+   [32m✓[39m durable legacy recovery after real Node process death [2m(8)[22m
+     [33m[2m✓[22m[39m retires admission_committed after actual owner death without another attempt or RPC[33m 6225[2mms[22m[39m
+     [33m[2m✓[22m[39m retires dispatch_committed after actual owner death without another attempt or RPC[33m 5904[2mms[22m[39m
+     [33m[2m✓[22m[39m retires rpc_entered after actual owner death without another attempt or RPC[33m 6103[2mms[22m[39m
+     [33m[2m✓[22m[39m resolves the same ready attempt after a real unmodified30s database lease expires[33m 33225[2mms[22m[39m
+     [33m[2m✓[22m[39m replays an actually committed final answer after its owner dies before receiving COMMIT ACK[33m 5095[2mms[22m[39m
+     [33m[2m✓[22m[39m does not revive a ready result with a fresh login after generation[33m 5179[2mms[22m[39m
+     [33m[2m✓[22m[39m does not revive a ready result with a fresh login after expired_original[33m 5312[2mms[22m[39m
+     [33m[2m✓[22m[39m does not revive a ready result with a fresh login after revoked_original[33m 5655[2mms[22m[39m

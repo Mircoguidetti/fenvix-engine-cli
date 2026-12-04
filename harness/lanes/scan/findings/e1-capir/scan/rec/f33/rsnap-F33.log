@@ -1,0 +1,42 @@
+2026-12-04 18:57:19.160 UTC [1017] LOG:  starting PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-04 18:57:19.160 UTC [1017] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-04 18:57:19.162 UTC [1017] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-04 18:57:19.167 UTC [1034] LOG:  database system was interrupted; last known up at 2026-12-04 18:57:10 UTC
+2026-12-04 18:57:19.232 UTC [1036] FATAL:  the database system is starting up
+2026-12-04 18:57:19.305 UTC [1039] FATAL:  the database system is starting up
+2026-12-04 18:57:19.379 UTC [1042] FATAL:  the database system is starting up
+2026-12-04 18:57:19.450 UTC [1045] FATAL:  the database system is starting up
+2026-12-04 18:57:19.525 UTC [1048] FATAL:  the database system is starting up
+2026-12-04 18:57:19.598 UTC [1051] FATAL:  the database system is starting up
+2026-12-04 18:57:19.674 UTC [1054] FATAL:  the database system is starting up
+2026-12-04 18:57:19.757 UTC [1057] FATAL:  the database system is starting up
+2026-12-04 18:57:19.838 UTC [1060] FATAL:  the database system is starting up
+2026-12-04 18:57:19.914 UTC [1063] FATAL:  the database system is starting up
+2026-12-04 18:57:20.000 UTC [1066] FATAL:  the database system is starting up
+2026-12-04 18:57:20.073 UTC [1069] FATAL:  the database system is starting up
+2026-12-04 18:57:20.150 UTC [1072] FATAL:  the database system is starting up
+2026-12-04 18:57:20.221 UTC [1075] FATAL:  the database system is starting up
+2026-12-04 18:57:20.294 UTC [1078] FATAL:  the database system is starting up
+2026-12-04 18:57:20.367 UTC [1081] FATAL:  the database system is starting up
+2026-12-04 18:57:20.440 UTC [1084] FATAL:  the database system is starting up
+2026-12-04 18:57:20.519 UTC [1087] FATAL:  the database system is starting up
+2026-12-04 18:57:20.600 UTC [1090] FATAL:  the database system is starting up
+2026-12-04 18:57:20.638 UTC [1034] LOG:  starting backup recovery with redo LSN 0/1D000028, checkpoint LSN 0/1D000080, on timeline ID 1
+2026-12-04 18:57:20.642 UTC [1034] LOG:  redo starts at 0/1D000028
+2026-12-04 18:57:20.642 UTC [1034] LOG:  completed backup recovery with redo LSN 0/1D000028 and end LSN 0/1D000120
+2026-12-04 18:57:20.642 UTC [1034] LOG:  consistent recovery state reached at 0/1D000120
+2026-12-04 18:57:20.642 UTC [1034] LOG:  redo done at 0/1D000120 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-04 18:57:20.675 UTC [1093] FATAL:  the database system is not yet accepting connections
+2026-12-04 18:57:20.675 UTC [1093] DETAIL:  Recovery snapshot is not yet ready for hot standby.
+2026-12-04 18:57:20.675 UTC [1093] HINT:  To enable hot standby, close write transactions with more than 64 subtransactions on the primary server.
+2026-12-04 18:57:20.685 UTC [1032] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-04 18:57:20.692 UTC [1032] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.001 s, total=0.007 s; sync files=3, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/1E000028, redo lsn=0/1E000028
+2026-12-04 18:57:20.693 UTC [1017] LOG:  database system is ready to accept connections
+2026-12-04 18:57:24.266 UTC [1017] LOG:  received fast shutdown request
+2026-12-04 18:57:24.274 UTC [1017] LOG:  aborting any active transactions
+2026-12-04 18:57:24.276 UTC [1017] LOG:  background worker "logical replication launcher" (PID 1097) exited with exit code 1
+2026-12-04 18:57:24.277 UTC [1032] LOG:  shutting down
+2026-12-04 18:57:24.278 UTC [1032] LOG:  checkpoint starting: shutdown immediate
+2026-12-04 18:57:24.287 UTC [1032] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.002 s, total=0.011 s; sync files=1, longest=0.002 s, average=0.002 s; distance=2 kB, estimate=14745 kB; lsn=0/1E000880, redo lsn=0/1E000880
+2026-12-04 18:57:24.310 UTC [1017] LOG:  database system is shut down
+reset fingerprint from a copy: 14387 ms

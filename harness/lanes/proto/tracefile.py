@@ -125,7 +125,38 @@ def _records(lines, nss, bad, z=None):
     if z is not None: z['end'] = held
 
 
-def read(path, namespaces, raw=False):
+class Records:
+    """Engine findings E3 (formbricks): the records of read(..., compact=True), held as one byte buffer and numpy arrays
+    (time, offset, order), not as Python objects. Iterating decodes each record, in the current order, as (t, head,
+    parts), exactly as read() builds them; nothing is kept between passes. sort_t() is the stable sort by time
+    (list.sort(key=t) on the file order); select(pred) keeps the records pred(t, head, parts) is true for."""
+
+    def __init__(self, buf, off, t, idx=None):
+        import numpy as np
+        self.buf, self.off, self.t = buf, off, t
+        self.idx = np.arange(len(t), dtype=np.int64) if idx is None else idx
+
+    def __len__(self): return len(self.idx)
+
+    def __iter__(self):
+        mv, off, t = memoryview(self.buf), self.off, self.t
+        for i in self.idx:
+            r = bytes(mv[off[i]:off[i + 1]]).decode('utf-8', 'replace')
+            parts = r.split('\x1f', 1); head = parts[0].split(' ')
+            yield int(t[i]), head, parts[1:]
+
+    def sort_t(self):
+        import numpy as np
+        self.idx = self.idx[np.argsort(self.t[self.idx], kind='stable')]
+        return self
+
+    def select(self, pred):
+        import numpy as np
+        keep = np.fromiter((bool(pred(t, h, p)) for t, h, p in self), dtype=bool, count=len(self.idx))
+        return Records(self.buf, self.off, self.t, self.idx[keep])
+
+
+def read(path, namespaces, raw=False, compact=False):
     """(records, bad, cut). Engine findings E3: the file is streamed twice (pass 1: the pieces; pass 2: the records), the
     head fields but the time are interned, and a record is (t, head, parts) unless raw=True: (t, head, parts, line)."""
     global PIECES   # the run's SENSOR_PIECES, from pieces.txt beside the trace (run_m.sh); else the environment or 6
@@ -148,6 +179,9 @@ def read(path, namespaces, raw=False):
         pieces[key][i] = piece
     # pass 2: the records
     out, cut, used, rbad, intern = [], set(), set(), [], sys.intern
+    if compact:
+        import array
+        buf, off, ts = bytearray(), array.array('q', [0]), array.array('q')
     for s in _records(_lines(path), nss, [], {}):   # the same END rule as pass 1
         if s is None or s[:1] == b'K': continue
         fd = _field(s) if pieces or s[:1] in (b'P', b'Q', b'E') else None
@@ -167,6 +201,8 @@ def read(path, namespaces, raw=False):
                 s = rebuild(joined)
             elif _full(base):
                 cut.add(key)
+        if compact:   # the record's bytes as read() would decode them; the time as read() parses it
+            ts.append(int(s.split(b' ', 2)[1])); buf += s; off.append(len(buf)); continue
         r = s.decode('utf-8', 'replace')
         parts = r.split('\x1f', 1); head = parts[0].split(' ')
         t = int(head[1])
@@ -174,6 +210,9 @@ def read(path, namespaces, raw=False):
         out.append((t, head, parts[1:], r) if raw else (t, head, parts[1:]))
     for key in set(pieces) - used: rbad.append('pieces of %s without their record' % (key,))
     if not z.get('end'): rbad.append('the trace does not end with "Z end": the sensor did not stop cleanly (engine findings E2)')
+    if compact:
+        import numpy as np
+        out = Records(buf, np.frombuffer(off, dtype=np.int64), np.frombuffer(ts, dtype=np.int64))
     return out, bad + kbad + rbad, cut
 
 

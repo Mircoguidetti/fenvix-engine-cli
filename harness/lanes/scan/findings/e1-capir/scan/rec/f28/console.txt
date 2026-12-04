@@ -1,0 +1,23 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/capir/apps/backend[39m
+
+{"level":30,"time":1796410585136,"pid":932,"hostname":"vm","reqId":"dee79ecc-635c-4799-b7ef-c1e68094096f","req":{"id":"dee79ecc-635c-4799-b7ef-c1e68094096f","method":"POST","url":"/v1/auth/simulated-login","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796410585157,"pid":932,"hostname":"vm","reqId":"dee79ecc-635c-4799-b7ef-c1e68094096f","res":{"statusCode":200},"responseTime":20.08484300000009,"msg":"request completed"}
+{"level":30,"time":1796410585157,"pid":932,"hostname":"vm","reqId":"19db057b-1f8e-4bd6-9681-5461f2dca5e9","req":{"id":"19db057b-1f8e-4bd6-9681-5461f2dca5e9","method":"POST","url":"/v1/chat/media","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796410585175,"pid":932,"hostname":"vm","reqId":"19db057b-1f8e-4bd6-9681-5461f2dca5e9","res":{"statusCode":201},"responseTime":17.740192999999636,"msg":"request completed"}
+{"level":30,"time":1796410585176,"pid":932,"hostname":"vm","reqId":"4ba854a2-dd71-4cf2-b356-563f387d2413","req":{"id":"4ba854a2-dd71-4cf2-b356-563f387d2413","method":"DELETE","url":"/v1/chat/media/5124f15c-b2a1-47f9-9c92-18b64c187d12","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796410585176,"pid":932,"hostname":"vm","reqId":"4ba854a2-dd71-4cf2-b356-563f387d2413","res":{"statusCode":401},"responseTime":0.6360559999998259,"msg":"request completed"}
+{"level":30,"time":1796410585177,"pid":932,"hostname":"vm","reqId":"2673b676-5d9b-44d0-a91e-7d0ce8fb10d0","req":{"id":"2673b676-5d9b-44d0-a91e-7d0ce8fb10d0","method":"PUT","url":"/v1/chat/media/5124f15c-b2a1-47f9-9c92-18b64c187d12/content","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796410585183,"pid":932,"hostname":"vm","reqId":"a9b15433-b361-4f22-bdb5-bdbf488c5ec8","req":{"id":"a9b15433-b361-4f22-bdb5-bdbf488c5ec8","method":"DELETE","url":"/v1/chat/media/5124f15c-b2a1-47f9-9c92-18b64c187d12","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796410585188,"pid":932,"hostname":"vm","reqId":"a9b15433-b361-4f22-bdb5-bdbf488c5ec8","res":{"statusCode":503},"responseTime":4.372486000000208,"msg":"request completed"}
+{"level":30,"time":1796410585196,"pid":932,"hostname":"vm","reqId":"2673b676-5d9b-44d0-a91e-7d0ce8fb10d0","res":{"statusCode":200},"responseTime":19.70913100000007,"msg":"request completed"}
+{"level":30,"time":1796410585197,"pid":932,"hostname":"vm","reqId":"1ab93c0e-f53b-42cc-9f0f-149bfb7fdc43","req":{"id":"1ab93c0e-f53b-42cc-9f0f-149bfb7fdc43","method":"DELETE","url":"/v1/chat/media/5124f15c-b2a1-47f9-9c92-18b64c187d12","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796410585206,"pid":932,"hostname":"vm","reqId":"1ab93c0e-f53b-42cc-9f0f-149bfb7fdc43","res":{"statusCode":200},"responseTime":8.915215999999873,"msg":"request completed"}
+{"level":30,"time":1796410585207,"pid":932,"hostname":"vm","reqId":"3ce0af72-97e0-4741-9805-197debe95aa3","req":{"id":"3ce0af72-97e0-4741-9805-197debe95aa3","method":"GET","url":"/v1/chat/media/5124f15c-b2a1-47f9-9c92-18b64c187d12/content","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796410585211,"pid":932,"hostname":"vm","reqId":"3ce0af72-97e0-4741-9805-197debe95aa3","res":{"statusCode":404},"responseTime":3.887518,"msg":"request completed"}
+ [32m✓[39m src/modules/chatMediaLifecycle.integration.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 4573[2mms[22m[39m
+   [32m✓[39m Chat media upload/delete lifecycle [2m(18)[22m
+     [33m[2m✓[22m[39m preserves an unfinished attempt after its writer process is killed and reconciles from a new pool[33m 584[2mms[22m[39m
+     [33m[2m✓[22m[39m enforces the fence through authenticated HTTP upload/delete routes[33m 2282[2mms[22m[39m
+     [33m[2m✓[22m[39m recovers local after_put interruption from a killed writer without an elapsed-time lease[33m 598[2mms[22m[39m
+     [33m[2m✓[22m[39m recovers local before_put interruption from a killed writer without an elapsed-time lease[33m 499[2mms[22m[39m

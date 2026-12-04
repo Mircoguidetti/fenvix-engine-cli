@@ -1,0 +1,8 @@
+# head: tracefile.Records (compact). Old traces + 'Z end' (zend.py); pin = b5130012f on the original traces
+toy pin analyze: 521428 KB 4.1 s exit 0 | pin decide: 521496 KB 4.2 s exit 0 | new analyze: 356460 KB 2.6 s exit 0 | new decide: 341628 KB 2.6 s exit 0
+toy: analyze_m.txt and decision.txt cmp-identical to the pin
+plurj pin analyze: 817648 KB 46.3 s exit 0 | pin decide: 817952 KB 45.1 s exit 0 | new analyze: 408772 KB 45.4 s exit 0 | new decide: 408532 KB 32.4 s exit 0
+plurj: analyze_m.txt and decision.txt cmp-identical to the pin
+rekey1 pin analyze: 2585092 KB 27.9 s exit 0 | pin decide: 2585728 KB 28.8 s exit 0 | new analyze: 688292 KB 20.1 s exit 0 | new decide: 671744 KB 21.8 s exit 0
+rekey1: analyze_m.txt and decision.txt cmp-identical to the pin
+synthetic (mksyn.py rekey1 x8 P/Q, trace.out 1789574326 B): analyze 2689284 KB 149.8 s exit 0 | decide 2693656 KB 157.0 s exit 0

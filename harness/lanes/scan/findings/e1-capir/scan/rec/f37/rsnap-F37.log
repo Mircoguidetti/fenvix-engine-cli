@@ -1,0 +1,41 @@
+2026-12-04 18:58:34.633 UTC [1022] LOG:  starting PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-04 18:58:34.633 UTC [1022] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-04 18:58:34.634 UTC [1022] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-04 18:58:34.638 UTC [1038] LOG:  database system was interrupted; last known up at 2026-12-04 18:58:26 UTC
+2026-12-04 18:58:34.684 UTC [1040] FATAL:  the database system is starting up
+2026-12-04 18:58:34.755 UTC [1043] FATAL:  the database system is starting up
+2026-12-04 18:58:34.825 UTC [1046] FATAL:  the database system is starting up
+2026-12-04 18:58:34.907 UTC [1049] FATAL:  the database system is starting up
+2026-12-04 18:58:34.977 UTC [1052] FATAL:  the database system is starting up
+2026-12-04 18:58:35.051 UTC [1055] FATAL:  the database system is starting up
+2026-12-04 18:58:35.134 UTC [1058] FATAL:  the database system is starting up
+2026-12-04 18:58:35.206 UTC [1061] FATAL:  the database system is starting up
+2026-12-04 18:58:35.276 UTC [1064] FATAL:  the database system is starting up
+2026-12-04 18:58:35.348 UTC [1067] FATAL:  the database system is starting up
+2026-12-04 18:58:35.418 UTC [1070] FATAL:  the database system is starting up
+2026-12-04 18:58:35.495 UTC [1073] FATAL:  the database system is starting up
+2026-12-04 18:58:35.566 UTC [1076] FATAL:  the database system is starting up
+2026-12-04 18:58:35.636 UTC [1079] FATAL:  the database system is starting up
+2026-12-04 18:58:35.707 UTC [1082] FATAL:  the database system is starting up
+2026-12-04 18:58:35.777 UTC [1085] FATAL:  the database system is starting up
+2026-12-04 18:58:35.848 UTC [1088] FATAL:  the database system is starting up
+2026-12-04 18:58:35.918 UTC [1091] FATAL:  the database system is starting up
+2026-12-04 18:58:35.975 UTC [1038] LOG:  starting backup recovery with redo LSN 0/1D000028, checkpoint LSN 0/1D000080, on timeline ID 1
+2026-12-04 18:58:35.979 UTC [1038] LOG:  redo starts at 0/1D000028
+2026-12-04 18:58:35.980 UTC [1038] LOG:  completed backup recovery with redo LSN 0/1D000028 and end LSN 0/1D000120
+2026-12-04 18:58:35.980 UTC [1038] LOG:  consistent recovery state reached at 0/1D000120
+2026-12-04 18:58:35.980 UTC [1038] LOG:  redo done at 0/1D000120 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-04 18:58:35.989 UTC [1094] FATAL:  the database system is not yet accepting connections
+2026-12-04 18:58:35.989 UTC [1094] DETAIL:  Recovery snapshot is not yet ready for hot standby.
+2026-12-04 18:58:35.989 UTC [1094] HINT:  To enable hot standby, close write transactions with more than 64 subtransactions on the primary server.
+2026-12-04 18:58:36.021 UTC [1036] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-04 18:58:36.027 UTC [1036] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.001 s, total=0.007 s; sync files=3, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/1E000028, redo lsn=0/1E000028
+2026-12-04 18:58:36.029 UTC [1022] LOG:  database system is ready to accept connections
+2026-12-04 18:58:39.509 UTC [1022] LOG:  received fast shutdown request
+2026-12-04 18:58:39.513 UTC [1022] LOG:  aborting any active transactions
+2026-12-04 18:58:39.516 UTC [1022] LOG:  background worker "logical replication launcher" (PID 1098) exited with exit code 1
+2026-12-04 18:58:39.517 UTC [1036] LOG:  shutting down
+2026-12-04 18:58:39.517 UTC [1036] LOG:  checkpoint starting: shutdown immediate
+2026-12-04 18:58:39.536 UTC [1036] LOG:  checkpoint complete: wrote 13 buffers (0.1%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.010 s, total=0.020 s; sync files=10, longest=0.003 s, average=0.001 s; distance=40 kB, estimate=14749 kB; lsn=0/1E00A0B8, redo lsn=0/1E00A0B8
+2026-12-04 18:58:39.554 UTC [1022] LOG:  database system is shut down
+reset fingerprint from a copy: 13497 ms

@@ -1,0 +1,20 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/capir/apps/backend[39m
+
+ [32m✓[39m src/modules/screenshotContactTasks.integration.test.ts [2m([22m[2m70 tests[22m[2m)[22m[33m 15416[2mms[22m[39m
+   [32m✓[39m GET-9 SDK screenshot authority [2m(15)[22m
+     [33m[2m✓[22m[39m files exact reviewed profile text through the SDK without inventing image or confirmed-profile authority[33m 324[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects selecting a different person after read_contact is checkpointed[33m 428[2mms[22m[39m
+     [33m[2m✓[22m[39m requires human selection before filing text against a single substring namesake[33m 310[2mms[22m[39m
+     [33m[2m✓[22m[39m stages an editable profile without writing a person, then reuses its confirmed account after review[33m 342[2mms[22m[39m
+     [33m[2m✓[22m[39m files from the main Agent image understanding and reuses one existing contact[33m 321[2mms[22m[39m
+   [32m✓[39m screenshot contact database authority [2m(14)[22m
+     [33m[2m✓[22m[39m creates one contact and exact unreviewed IM, reuses it on a second import, and does not replay writes[33m 386[2mms[22m[39m
+   [32m✓[39m durable multi-image contact sources [2m(28)[22m
+     [33m[2m✓[22m[39m links only the matching iOS source, preserves that link across retry, and purges it with the capture[33m 390[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects ordinary chat completion when an image naturally expires after the provider returns[33m 2457[2mms[22m[39m
+   [32m✓[39m GET-37 source-safe screenshot usage diagnostics [2m(13)[22m
+     [33m[2m✓[22m[39m keeps exact raw Ark usage diagnostics readable after ordinary checkpoints on one canonical run[33m 370[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps usage diagnostics readable after unrelated task drift, cleanup and a later rebind without any replay[33m 357[2mms[22m[39m
+     [33m[2m✓[22m[39m never starts unbound background work through failed POST, GET recovery or resume[33m 911[2mms[22m[39m
+     [33m[2m✓[22m[39m never starts background work on premature close or stream rejection of the real reply[33m 690[2mms[22m[39m

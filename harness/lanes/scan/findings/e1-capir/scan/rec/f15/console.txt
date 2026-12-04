@@ -1,0 +1,17 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/capir/apps/backend[39m
+
+ [32m✓[39m src/modules/personSourceSync.integration.test.ts [2m([22m[2m38 tests[22m[2m)[22m[33m 17279[2mms[22m[39m
+   [32m✓[39m person source sync durable cycles (isolated PostgreSQL) [2m(38)[22m
+     [33m[2m✓[22m[39m treats an unchanged later cycle as success with zero observations and no duplicate calendar card[33m 340[2mms[22m[39m
+     [33m[2m✓[22m[39m pauses at dispatch, resumes only explicitly, and never revives an expired grant[33m 2283[2mms[22m[39m
+     [33m[2m✓[22m[39m B1 last write rolls back a capture when deadline expires inside capture creation[33m 974[2mms[22m[39m
+     [33m[2m✓[22m[39m B1 last write rolls back a capture when lease expires inside capture creation[33m 965[2mms[22m[39m
+     [33m[2m✓[22m[39m B1 last write rolls back a capture when grant expires inside capture creation[33m 967[2mms[22m[39m
+     [33m[2m✓[22m[39m B1 last write rolls back a capture when source expires inside capture creation[33m 966[2mms[22m[39m
+     [33m[2m✓[22m[39m B2 rolls back late admission after actual awaited AS grant_status[33m 958[2mms[22m[39m
+     [33m[2m✓[22m[39m B2 rolls back late admission after actual awaited INSERT INTO idempotency_records[33m 958[2mms[22m[39m
+     [33m[2m✓[22m[39m B1: a transaction begun before the deadline cannot commit a capture after it (two-client barrier)[33m 1237[2mms[22m[39m
+     [33m[2m✓[22m[39m B1: an execution lease expiring during the lock wait refuses the capture write[33m 1440[2mms[22m[39m
+     [33m[2m✓[22m[39m B3: deadline crossing at completion agrees across run, task, idempotency body and API result[33m 1297[2mms[22m[39m
+     [33m[2m✓[22m[39m replays committed create and pause after expiry without admitting a new expired intent[33m 1583[2mms[22m[39m
