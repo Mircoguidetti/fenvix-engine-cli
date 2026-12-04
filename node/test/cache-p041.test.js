@@ -316,11 +316,12 @@ test('first answer', async () => {
         });
         const env = { COUNTER_PORT: String(ports.http) };
         const det = ['--det', '--det-record'];
-        const r1 = run(runner, dir, [], { det, env });
+        const r1 = run(runner, dir, [], { det, env: { ...env, ...SERVICE_JOB } });
         assert.equal(r1.status, 0, show(r1));
-        assert.match(JSON.stringify(r1.summary.not_cached_detail), /network recording \(--det-record\)/, show(r1));
+        // the service job's cache is off for the whole job (clock rule D1, proof.js `disabled`): nothing is recorded
+        assert.match(String(r1.summary.disabled), /^Level 0 control\(s\) off: time \(--det-disable\); results would depend on unrecorded sources$/, show(r1));
         // the live server has moved on: a fresh recording fails, and the cached recording run must fail too
-        const r2 = run(runner, dir, [], { det, env });
+        const r2 = run(runner, dir, [], { det, env: { ...env, ...SERVICE_JOB } });
         assert.ok(!reused(r2).includes(fileOf(runner, 'a')), `WRONG REUSE of a recorded result\n${show(r2)}`);
         assert.notEqual(r2.status, 0, show(r2));
       } finally { srv.kill(); }
@@ -328,6 +329,10 @@ test('first answer', async () => {
   });
 }
 
+// A run against a live service (a --det-record, --det-allow-host or live step) is a job with a service: it declares it
+// with FENVIX_JOB_SERVICES on that engine run only (clock rule D1; guard-net-flags review, finding 3, decision A:
+// the net flags are not a declaration). Replay and reuse steps run without it.
+const SERVICE_JOB = { FENVIX_JOB_SERVICES: '1' };
 describe('tap: env-unobserved refusal (G-2221)', () => {
   test('G-2221: a test whose own code reads a variable tap sets per process is never reused; a change is never missed', T, () => {
     const B = require('./runner-b-cases');

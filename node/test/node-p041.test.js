@@ -326,6 +326,10 @@ test('one', async () => { expect(await get('/one' + (process.env.SUFFIX || '')))
 test('two', async () => { expect(await get('/two')).toMatch(/^response #/); });
 `;
 
+// A run against a live service (a --det-record, --det-allow-host or live step) is a job with a service: it declares it
+// with FENVIX_JOB_SERVICES on that engine run only (clock rule D1; guard-net-flags review, finding 3, decision A:
+// the net flags are not a declaration). Replay and reuse steps run without it.
+const SERVICE_JOB = { FENVIX_JOB_SERVICES: '1' };
 async function withCounter(fn) {
   const srv = spawn(process.execPath, [path.join(__dirname, 'counter-server.js')], { stdio: ['ignore', 'pipe', 'inherit'] });
   const ports = await new Promise((resolve) => srv.stdout.once('data', (d) => resolve(JSON.parse(String(d)))));
@@ -338,7 +342,7 @@ for (const runner of RUNNERS) {
       await withCounter(async (ports, stop) => {
         const dir = proj(runner, 'keepalive', { a: `${NETH[runner]}\n${NETBODY}` });
         const env = { COUNTER_PORT: String(ports.http) };
-        const rec = run(runner, dir, [], { cache: false, det: ['--det', '--det-record'], env });
+        const rec = run(runner, dir, [], { cache: false, det: ['--det', '--det-record'], env: { ...env, ...SERVICE_JOB } });
         assert.equal(rec.status, 0, show(rec));
         const cas = fs.readFileSync(path.join(dir, '.detjs', 'cassette.json'), 'utf8');
         assert.ok(!cas.includes('SUPERSECRETTOKEN') && !cas.includes(Buffer.from('SUPERSECRETTOKEN').toString('base64').slice(0, 16)), 'no credential in the cassette');
@@ -357,7 +361,7 @@ for (const runner of RUNNERS) {
       await withCounter(async (ports, stop) => {
         const dir = proj(runner, 'mismatch', { a: `${NETH[runner]}\n${NETBODY}` });
         const env = { COUNTER_PORT: String(ports.http) };
-        assert.equal(run(runner, dir, [], { cache: false, det: ['--det', '--det-record'], env }).status, 0);
+        assert.equal(run(runner, dir, [], { cache: false, det: ['--det', '--det-record'], env: { ...env, ...SERVICE_JOB } }).status, 0);
         stop();
         const same = run(runner, dir, [], { cache: false, env });
         assert.equal(same.status, 0, show(same));

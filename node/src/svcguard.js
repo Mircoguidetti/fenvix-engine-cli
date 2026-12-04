@@ -74,12 +74,23 @@ function ownServers() {
   return { ports, paths };
 }
 
-/** A stream the net control tracks: trips unless its peer is a server of this process. */
-function noteStream(sock, label) {
+/**
+ * A stream the net control tracks: trips unless its peer is a server of this process. `endpoint`: the Unix path the
+ * socket really connected to, when the label names something else (a replayed socket, labelled with the recorded
+ * host, reaches the replay pipe of this process: src/network.js startReplayServer, net and TLS): the endpoint is
+ * judged (main-eng-review-guard-net-flags-20261204, fix 1).
+ */
+function noteStream(sock, label, endpoint = null) {
   if (DIR === null || !sock) return;
   const check = () => {
     const own = ownServers();
     const l = String(label);
+    if (endpoint !== null && endpoint !== undefined) {
+      // the replay server is unref'd, so process._getActiveHandles() does not list it: network.js names its pipes
+      if (require('./network').isReplayPipe(endpoint) || own.paths.has(String(endpoint))) return;
+      trip(`stream ${l}`);
+      return;
+    }
     if (l.startsWith('unix:')) {
       const p = l.slice('unix:'.length);
       if (own.paths.has(p)) return;
@@ -90,7 +101,7 @@ function noteStream(sock, label) {
     if (own.ports.has(port) && LOOPBACK.test(String(sock.remoteAddress))) return;
     trip(`stream ${l}`);
   };
-  if (sock.connecting || (sock.remotePort === undefined && !String(label).startsWith('unix:'))) sock.once('connect', check);
+  if (sock.connecting || (sock.remotePort === undefined && !String(label).startsWith('unix:') && endpoint == null)) sock.once('connect', check);
   else check();
 }
 

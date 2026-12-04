@@ -91,6 +91,10 @@ function assertHazard(runner, r, kind, what) {
   assert.equal(hr.complete, true, show(r));
 }
 
+// A run against a live service (a --det-record, --det-allow-host or live step) is a job with a service: it declares it
+// with FENVIX_JOB_SERVICES on that engine run only (clock rule D1; guard-net-flags review, finding 3, decision A:
+// the net flags are not a declaration). Replay and reuse steps run without it.
+const SERVICE_JOB = { FENVIX_JOB_SERVICES: '1' };
 function assertNoHazard(r) {
   assert.ok(r.trace, `no trace: ${show(r)}`);
   assert.equal(par(r).workers, 2, `the run must be in two lanes: ${show(r)}`);
@@ -886,7 +890,7 @@ for (const runner of RUNNERS) {
         // protects=no false hazard between unrelated services; fails_when=any two connects conflict; no_claim=none beyond protects
         const p1 = await serve(null); const p2 = await serve(null);
         const dir = project(runner, 'aneg', client(`{ host: '127.0.0.1', port: ${p1} }`), client(`{ host: '127.0.0.1', port: ${p2} }`));
-        assertNoHazard(det(runner, dir));
+        assertNoHazard(det(runner, dir, { env: SERVICE_JOB })); // a live run against servers outside this process
       });
     }
   });

@@ -49,6 +49,10 @@ const verify = (dir, a, b) => JSON.parse(native.verify([path.join(dir, a), path.
 const events = (dir, filter = () => true) => Object.values(trace(dir).tests).flatMap((t) => t.events || []).filter(filter);
 const divergences = (rep) => rep.tests.filter((t) => t.status === 'diverged').map((t) => `${t.nodeid} [${t.divergence && t.divergence.reason}] ${t.divergence && t.divergence.description}`);
 
+// A run against a live service (a --det-record, --det-allow-host or live step) is a job with a service: it declares it
+// with FENVIX_JOB_SERVICES on that engine run only (clock rule D1; guard-net-flags review, finding 3, decision A:
+// the net flags are not a declaration). Replay and reuse steps run without it.
+const SERVICE_JOB = { FENVIX_JOB_SERVICES: '1' };
 async function withCounter(fn) {
   const srv = spawn(process.execPath, [path.join(__dirname, 'counter-server.js')], { stdio: ['ignore', 'pipe', 'inherit'] });
   const ports = await new Promise((resolve) => srv.stdout.once('data', (d) => resolve(JSON.parse(String(d)))));
@@ -154,13 +158,13 @@ for (const runner of RUNNERS) {
       await withCounter(async (ports) => {
         const det = ['--det', '--det-allow-host=allowed.detjs.test'];
         const env = { COUNTER_PORT: String(ports.http) };
-        const r1 = run(runner, dir, [], { det, env });
+        const r1 = run(runner, dir, [], { det, env: { ...env, ...SERVICE_JOB } });
         assert.equal(r1.status, 0, show(r1));
         const ev = events(dir, (e) => e.s === 'net');
         assert.ok(ev.some((e) => e.o === 'net.connect' && e.v === `allowed.detjs.test:${ports.http} allowed`), JSON.stringify(ev));
         assert.ok(ev.some((e) => e.o === 'net.stream' && e.v.startsWith(`allowed.detjs.test:${ports.http} send=`)), JSON.stringify(ev));
         save(dir, 'run1.jsonl');
-        assert.equal(run(runner, dir, [], { det, env }).status, 0); // the counter answers "response #2"
+        assert.equal(run(runner, dir, [], { det, env: { ...env, ...SERVICE_JOB } }).status, 0); // the counter answers "response #2"
         save(dir, 'run2.jsonl');
         const rep = verify(dir, 'run1.jsonl', 'run2.jsonl');
         assert.equal(rep.summary.diverged, 1, JSON.stringify(rep.summary));
@@ -172,7 +176,7 @@ for (const runner of RUNNERS) {
       const dir = proj(runner, 'setup', { a: SETUP }, GLOBAL_SETUP, { vitest: { globalSetup: ['./gs.cjs'] }, jest: { globalSetup: './gs.cjs' } });
       await withCounter(async (ports, stop) => {
         const env = { COUNTER_PORT: String(ports.http) };
-        const rec = run(runner, dir, [], { det: ['--det', '--det-record'], env });
+        const rec = run(runner, dir, [], { det: ['--det', '--det-record'], env: { ...env, ...SERVICE_JOB } });
         assert.equal(rec.status, 0, show(rec));
         save(dir, 'rec1.jsonl');
         const recorded = { global: got(dir, 'global'), module: got(dir, 'module'), fixture: got(dir, 'fixture'), intest: got(dir, 'intest') };
@@ -187,7 +191,7 @@ for (const runner of RUNNERS) {
         assert.ok(ev.some((e) => e.o === 'net.stream' && /^svc\.detjs\.test:\d+ send=\d+:\w+ recv=\d+:\w+$/.test(e.v)), JSON.stringify(ev));
         assert.ok(ev.some((e) => e.o === 'net.setup' && /file=2:\w+ startup=1:\w+/.test(e.v)), `set-up traffic summarised in the tests: ${JSON.stringify(ev)}`);
         // a second recording gets other answers (the counter moved on): not identical
-        assert.equal(run(runner, dir, [], { det: ['--det', '--det-record'], env }).status, 0);
+        assert.equal(run(runner, dir, [], { det: ['--det', '--det-record'], env: { ...env, ...SERVICE_JOB } }).status, 0);
         save(dir, 'rec2.jsonl');
         const two = verify(dir, 'rec1.jsonl', 'rec2.jsonl');
         assert.equal(two.summary.diverged, two.summary.tests, `different answers while recording: ${JSON.stringify(two.summary)}`);
@@ -228,7 +232,7 @@ for (const runner of RUNNERS) {
     const dir = proj(runner, 'stale', { a: STALE });
     await withCounter(async (ports, stop) => {
       const env = { COUNTER_PORT: String(ports.http) };
-      assert.equal(run(runner, dir, [], { det: ['--det', '--det-record'], env }).status, 0);
+      assert.equal(run(runner, dir, [], { det: ['--det', '--det-record'], env: { ...env, ...SERVICE_JOB } }).status, 0);
       stop();
       const fresh = run(runner, dir, [], { env, det: ['--det', '--det-cassette-max-age=7'] });
       assert.equal(fresh.status, 0, show(fresh));
@@ -289,7 +293,7 @@ for (const runner of RUNNERS) {
     await withCounter(async (ports, stop) => {
       const env = { H2_PORT: String(ports.h2), HTTPS_PORT: String(ports.https) };
       recordedEnv = env;
-      const rec = run(runner, dir, [], { det: ['--det', '--det-record'], env });
+      const rec = run(runner, dir, [], { det: ['--det', '--det-record'], env: { ...env, ...SERVICE_JOB } });
       assert.equal(rec.status, 0, show(rec));
       const recorded = { h2: got(dir, 'h2'), https: got(dir, 'https') };
       assert.match(recorded.h2, /^h2 response #/);
@@ -306,7 +310,8 @@ for (const runner of RUNNERS) {
     // in the same test, the replayed HTTPS connection (verification bypassed for it) answers, and a strict connection
     // to a live untrusted local TLS server fails verification under --det
     await withCounter(async (ports) => {
-      const rep = run(runner, dir, ['-t', 'strict'], { env: { ...recordedEnv, STRICT_PORT: String(ports.https) } });
+      // a live run (the strict connection reaches the counter's TLS server, another process): a job with a service
+      const rep = run(runner, dir, ['-t', 'strict'], { env: { ...recordedEnv, STRICT_PORT: String(ports.https), ...SERVICE_JOB } });
       assert.equal(rep.status, 0, show(rep));
       assert.match(got(dir, 'https'), /^response #/);
       assert.equal(got(dir, 'strict'), 'DEPTH_ZERO_SELF_SIGNED_CERT');
@@ -424,7 +429,7 @@ for (const runner of RUNNERS) {
     linkPkgs(dir);
     await withCounter(async (ports, stop) => {
       const env = { COUNTER_PORT: String(ports.http) };
-      const rec = run(runner, dir, [], { det: ['--det', '--det-record'], env });
+      const rec = run(runner, dir, [], { det: ['--det', '--det-record'], env: { ...env, ...SERVICE_JOB } });
       assert.equal(rec.status, 0, show(rec));
       const recorded = { one: got(dir, 'one'), two: got(dir, 'two') };
       assert.match(recorded.two, /^echo #\d+ second b$/);

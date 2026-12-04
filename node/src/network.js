@@ -512,12 +512,16 @@ function siteHere() {
   return STATE.quiet(() => sites.resolve());
 }
 
-/** Track the bytes of `sock` under `label` (site: where it was opened). */
-function track(sock, label, site, normPort = null) {
+/**
+ * Track the bytes of `sock` under `label` (site: where it was opened). `endpoint`: the Unix path the socket really
+ * connected to when that is not what the label names (a replayed socket reaches this process's replay pipe): the
+ * undeclared-service guard judges the endpoint, not the recorded label.
+ */
+function track(sock, label, site, normPort = null, endpoint = null) {
   if (!sock || sock[TRACKED]) return null;
   const st = new Stream(label, site === null || site === undefined ? '' : site, normPort);
   Object.defineProperty(sock, TRACKED, { value: st });
-  require('./svcguard').noteStream(sock, label);
+  require('./svcguard').noteStream(sock, label, endpoint);
   const h = hooks(sock);
   const main = MAIN;
   h.send.push((b) => { st.add('send', b); if (main) publishStartup(); });
@@ -601,8 +605,14 @@ function replayAlpn(meta, segments) {
   return first && first.data.subarray(0, H2_PREFACE.length).equals(H2_PREFACE) ? 'h2' : null;
 }
 
+/** Every pipe a replay server of this process listened on (unique per process: pid, counter, time). */
+const OWN_REPLAY_PIPES = new Set();
+/** Whether `p` is the pipe of a replay server of this process (src/svcguard.js: a replayed socket's real endpoint). */
+function isReplayPipe(p) { return OWN_REPLAY_PIPES.has(String(p)); }
+
 function startReplayServer(segments, isTls, label, alpn) {
   const p = pipePath();
+  OWN_REPLAY_PIPES.add(p);
   const handler = (conn) => {
     let i = 0;
     let pending = Buffer.alloc(0);
@@ -705,7 +715,7 @@ function connect(...args) {
   if (options.path) {
     const r = real.connect.apply(this, args);
     const rp = REPLAY_PIPES.get(String(options.path));
-    if (rp) track(this, rp.label, rp.site);
+    if (rp) track(this, rp.label, rp.site, null, String(options.path)); // a TLS replay: its pipe (startReplayServer)
     else if (!MAIN) localConnect(this, `unix:${sites.normPath(String(options.path))}`, null);
     return r;
   }
@@ -757,7 +767,7 @@ function connect(...args) {
       const { host: _h, port: _p, lookup: _l, family: _f, hints: _hi, localAddress: _la, localPort: _lp, autoSelectFamily: _a, ...rest } = options;
       if (currentKey() === STATE.testId) POLICY.addTestSocket(STATE.testId, this);
       const r = real.connect.call(this, { ...rest, path: p }, cb);
-      track(this, `${host}:${port}`, site);
+      track(this, `${host}:${port}`, site, null, p); // connected to the replay pipe of this process
       return r;
     }
   }
@@ -1228,6 +1238,7 @@ function installHttpDate(patcher) {
 }
 
 module.exports = {
+  isReplayPipe,
   openNetwork, installStartup, startFile, cassetteAges, readCassetteJson,
   installProcess, saveRecordings, NetworkBlockedError, isLocalName,
   get mode() { return POLICY ? POLICY.mode : null; },
