@@ -31,7 +31,7 @@ JOB -> WJ: sensor lost events: Lost 3 events
 a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
 b lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
 $ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/mapdump
-JOB -> WJ: a hold path holds a newline or unit separator: '/run/fenvix/m/end-b\n'
+JOB -> lanes (no WJ trigger)
 a lane 1 lookups 1 writes 1 leftover 0 -> PROVEN
 b lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: no complete window in the record
 $ LANG=C.UTF-8 python3 -I harness/lanes/proto/analyze_m.py <fixtures>/triangle-a5/fx/nl

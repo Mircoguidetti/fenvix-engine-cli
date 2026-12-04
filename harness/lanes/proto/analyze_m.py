@@ -221,9 +221,9 @@ _recs, _bad, CUT = tracefile.read(D + '/trace.out', set(NS))   # CUT: (t, tid, f
 lost += _bad + tracefile.killed(D)   # 'Lost', a line of no record, a record of no known namespace, a killed sensor: WJ
 ev = _recs; del _recs   # engine findings E3: (t, head, parts), no second list
 _badhold = lambda x: x[1][0] == 'P' and x[2] and x[2][0].startswith(ENGINE + '/m/') and ('\n' in x[2][0] or '\x1f' in x[2][0])
-if any(_badhold(x) for x in ev):   # a hold path that holds a newline (e.g. "Z end" joined to it): not a hold the engine wrote; WJ, not a crash
-    lost.append('a hold path holds a newline or unit separator: %r' % next(x for x in ev if _badhold(x))[2][0][:100])
-    ev = [x for x in ev if not _badhold(x)]
+# a hold path that holds a newline (a line joined to it, e.g. a map dump or "Z end") is not a hold the engine wrote: the
+# record is dropped, so its file has no complete window and fails closed (as at b5130012f), instead of a crash
+ev = [x for x in ev if not _badhold(x)]
 ev.sort(key=lambda e: e[0])
 second = {}
 for t, h, p in ev:
