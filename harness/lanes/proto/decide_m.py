@@ -92,9 +92,14 @@ def window(l):
     if last[l] is None: return 'pre'
     return 'post' if last[l] == LANES[l][-1] else 'gap'
 def res_path(path, pid, dfd):
-    if path.startswith('/'): return ('p', pp.normpath(path))
+    # Triangle review, Amendment 3: a raw path (absolute, or cwd-joined before normpath) that holds '/../' once '/' is
+    # appended may name any file (a symlink before '..' resolves elsewhere): ('any','').
+    if path.startswith('/'):
+        return ('any', '') if '/../' in path + '/' else ('p', pp.normpath(path))
     c = cwd.get(pid)
-    if dfd == -100 and c: return ('p', pp.normpath(pp.join(c, path)))
+    if dfd == -100 and c:
+        raw = pp.join(c, path)
+        return ('any', '') if '/../' in raw + '/' else ('p', pp.normpath(raw))
     s = path
     while s.startswith('../') or s.startswith('./'): s = s.split('/', 1)[1]
     return ('any', '') if s in ('', '.', '..') else ('s', s)
