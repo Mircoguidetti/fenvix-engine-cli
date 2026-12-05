@@ -425,3 +425,18 @@ as run: provable cuts 3, S 3, longest 8.0 s; fingerprint-only cuts 3, with servi
 ```
 
 **Every counterfactual leaves plur at S 3,** the run's own S. Removing leftover and mixed, or everything, adds one provable cut (4 against 3), but S does not move.
+
+## Noise sources
+
+The coordinator's read (02:54) asks which code names plur's schemas and with what value. It was read from plur 8a64cfd in the bare mirror /srv/mirrors/plur.git, because the checkout was being rebuilt by the serial arm's job.sh.
+
+| schema | code | value | dropped? |
+|---|---|---|---|
+| `plur_close_<pid>_<n>` | packages/core/test/postgres-close.test.ts:31 `const freshSchema = () => \`plur_close_${process.pid}_${counter++}\`` | **process.pid** of the Vitest worker, then a counter: serial A 1978, B 1963, fresh-at-9 308 | no. The file's afterEach (:42-45) only `close()`s the adapters. The schemas stay: leftover in the next files, noise between runs |
+| `plur_parity_<8 chars>` | packages/core/test/postgres-recall-parity.test.ts:44 `schema = 'plur_parity_' + Math.random().toString(36).slice(2, 10)` | **Math.random()**: A ypakjkey, B hl2c7ii8, fresh c3hitvkg | best effort only, in afterAll (:53 `adapter?.dropSchema().catch(() => {})`). The schema is still in the database at the next hold |
+| `plur_inject_store_1913`, `plur_recall_pushdown`, `plur_recall_grants_775` | postgres-inject-store-candidates-1913.test.ts:16; postgres-recall-pushdown.test.ts:31 and :137 | fixed names | dropSchema in afterAll (best effort) |
+
+- **Sources:** plur's noise is app-side: a process id and Math.random(), both in the test files' schema names. CAPDUMP found no row-value noise: plur_phase4_pushdown's 64 rows are identical in A, B and fresh.
+- **What a freeze would need:**
+  - a seeded `Math.random()`, which Node can freeze;
+  - a fixed `process.pid` per worker. That is not a clock or random value, so the existing detjs freeze does not cover it.

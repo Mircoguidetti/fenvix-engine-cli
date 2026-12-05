@@ -984,3 +984,35 @@ as run: provable cuts 0, S 1, longest 789.1 s; fingerprint-only cuts 35, with se
 - A freeze alone (3) also changes nothing.
 - So the S 2 that the earlier outcome credited to "leftover or mixed" needs a' **and** a noise freeze on the mixed items.
 - Even with everything removed, S stays at 2. The other 32 fingerprint-only cuts still name an item that is in none of the four removed sets, and 5 cuts also fail on the service bytes.
+
+## Noise sources
+
+The coordinator's read (02:54) asks where the noise in the mixed items comes from. It uses saved data only, under `nice -n 19`.
+- **Rows:** the CAPDUMP rows of /srv/det/capir-1 at F1, F2, F4 and F6, serial A (rec/1) against serial B (rec/2).
+- **Column names and defaults:** from the job-start catalog, read on a throwaway server started from a copy of the engine's own pgcopy (/srv/cp/pg; catpg.sh, verbatim in REPORT-SCAN-unitae.md "Noise sources"). That server was stopped afterwards. The engine's copy was not touched.
+- **Which column differs:** a column counts as differing when the multiset of its values differs A against B, so row order does not matter.
+- **Parser check:** every parsed row had the table's column count (6850 rows checked, 0 mismatches).
+
+**Result, MEASURED: 32 mixed relations, 288 differing columns.**
+
+| source | columns | how told | 3 examples (A / B) |
+|---|---|---|---|
+| **app**, a random id or a value derived from one | 163 | no default or trigger; the value is UUID-shaped. 62 of the test files call `randomUUID()` | lab_regression_ci.accounts.id (0259a3a7-… / 070acf0b-…); account_email_reservations.user_id; account_email_reservations.normalized_email (`memory-content-<uuid>@example.invalid`) |
+| **app**, other values from random input (hashes, names, tokens) | 33 | no default or trigger | agent_session_operations.request_hash; capir_auth_codes.code_hash; capir_auth_codes.state_hash |
+| **app**, a JS Date (millisecond precision) | 11 | no default; values in ms | agent_sessions.created_at (…00:30:33.418+00); agent_sessions.expires_at; capir_auth_codes.expires_at |
+| **db**, a Postgres clock in the app's own SQL (microsecond precision, no default) | 29 | INFERRED from the µs precision: a JS Date has ms. The query's `now()` itself was not checked | capir_auth_codes.consumed_at (…00:31:04.384888+00); capir_auth_grants.last_verified_at; capir_auth_grants.absolute_expires_at |
+| **db**, column default `now()` | 40 | pg_attrdef | account_email_reservations.created_at; accounts.created_at; agent_sessions.updated_at |
+| **db**, column default `clock_timestamp()` | 8 | pg_attrdef | (8 columns) |
+| **db**, default `now() + '7 days'` | 1 | pg_attrdef | (1 column) |
+| **db**, a trigger on the table assigns it | 3 | `NEW.<col>` in the trigger's function | agent_sessions.payload, .input, .output. Whether that trigger uses a clock or a random value was not checked |
+| unknown | 0 | | |
+
+**Count per source (capir):**
+- app: 207 columns, 163 of them random ids;
+- db: 81 columns, 29 of them inferred.
+
+Every mixed relation's noise comes from both sides at once: app-made random ids and JS times, and Postgres clocks (defaults, and `now()` in queries). No noise-class relation differed in the dumped holds.
+
+**So for capir, a noise freeze would need both:**
+- Node: seeded random and the virtual clock, for `randomUUID()` and `new Date()`;
+- Postgres: `now()`, `clock_timestamp()` and the app's own SQL clocks.

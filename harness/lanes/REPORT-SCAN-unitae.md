@@ -344,3 +344,121 @@ for label, removed in (('1 leftover removed only (a\' alone)', {'leftover'}), ('
     r = scan.largest(d['times_s'], prov, {}, [])
     print('%-52s provable cuts %d, S %d, longest %.1f s' % (label, sum(p['provable'] for p in prov.values()), r['S'], r['longest']))
 ```
+
+## Noise sources
+
+The coordinator's read (02:54) asks where the noise in the mixed items comes from. It uses saved data only, under `nice -n 19`.
+- **Rows:** the CAPDUMP rows of /srv/det/unitae-1 at F2, F3, F4 and F6, serial A against serial B.
+- **Column names, defaults and triggers:** read on a throwaway server started from a copy of the engine's own pgcopy (/srv/un/pg; catpg.sh below), stopped afterwards.
+- **Prisma annotations:** from app/database/schema.prisma.
+- **Trigger check:** includes trigger functions on other tables that set a column to a Postgres clock.
+
+**Result, MEASURED.** Serial A and B differ only at F6. At F2, F3 and F4 every dumped row is identical, as "Determinism probe" found. At F6:
+
+| source | columns | how told | the columns (A / B) |
+|---|---|---|---|
+| **db**, Postgres clock, column default `CURRENT_TIMESTAMP` | 3 | pg_attrdef | ScheduleRoom.createdAt (2026-12-05 01:32:54.875 / …54.839); ItemRoom.createdAt; ScheduleTemplateRoom.createdAt |
+| **db**, Postgres clock, set by a trigger on another table | 4 | trigger functions with `"<col>" = CURRENT_TIMESTAMP`. The migrations 20261217090000_untouched_events and 20261218090000_event_audiences set Event."contentChangedAt" from six tables' triggers | Event.contentChangedAt; ScheduleRoom.updatedAt; ItemRoom.updatedAt |
+| **app**, `randomUUID().slice(0, 8)` | 2 | board-programme.reference.integration.test.ts:27 `buildReferenceCongregation(\`board-${randomUUID().slice(0, 8)}\`)`, used by app/tests/fixtures/events-reference.ts:116 and :134 | Congregation.slug (`events-reference-board-873c8833` / `…-e830bd75`); UserAccount.email (`admin-board-873c8833@reference.test` / …) |
+| unknown: the rows pair differently, while every column has the same values | 1 relation | AuditLog: 29 rows, each column equal as a multiset. Ids 122 and 123 go to members 398 and 397 in one order in A and the other in B. My reading: two inserts in a different order | AuditLog |
+
+- **Mixed relations:** 4 columns (db 3, app 1).
+- **Noise-class relations, dumped at F6:** 5 columns (db 4, app 1).
+- **Totals:** db 7, app 2, unknown 1 relation.
+
+The tests already freeze the **JS** clock: `vi.useFakeTimers({ toFake: ['Date'], now: REFERENCE_NOW })`, with REFERENCE_NOW 2027-03-03T09:00:00Z (app/tests/fixtures/events-reference.ts:37). Every value Prisma or the app computes in JS reads 2027-03-03 09:00:00 on both sides.
+
+**So unitae's time noise is all Postgres's own clock, and a Node freeze would not reach it.** The one random value is the test's own `randomUUID()`.
+
+catpg.sh and noise.py (outside the repository, verbatim):
+
+```bash
+#!/bin/bash
+# catpg.sh SRC DEST PORT : a throwaway Postgres from the engine's job-start copy SRC (/srv/cp/pg or /srv/un/pg), copied to DEST
+# (image root + data), started in a chroot on 127.0.0.1:PORT, read-only use (catalog reads). SRC is not touched.
+set -e
+SRC=$1; D=$2; PORT=$3; [ ! -e $D ] || { echo "$D exists"; exit 2; }
+PGD=$(cat $SRC/pgdata); SU=$(cat $SRC/suexec); OWN=$(cat $SRC/owner)
+mkdir -p $D; cp -a $SRC/img $D/img; mkdir -p $D/img$PGD; cp -a $SRC/base/. $D/img$PGD/; chown -R $OWN $D/img$PGD; chmod 700 $D/img$PGD
+rm -f $D/img$PGD/postmaster.pid
+mkdir -p $D/img/proc $D/img/dev; mount -t proc proc $D/img/proc 2>/dev/null || true
+chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/lib/postgresql/$(cat $SRC/major)/bin $SU postgres postgres -D $PGD -c listen_addresses=127.0.0.1 -p $PORT -c unix_socket_directories=/tmp -c dynamic_shared_memory_type=mmap > $D/pg.log 2>&1 &
+for i in $(seq 1 300); do pg_isready -q -h 127.0.0.1 -p $PORT && break; sleep 0.2; done; pg_isready -h 127.0.0.1 -p $PORT
+```
+
+The server was started with `-c dynamic_shared_memory_type=mmap`, because the chroot has no /dev/shm; that option is in catpg.sh as used.
+
+```python
+# noise.py RUN CLASSES_TXT PORT PASSWORD [SCHEMA_PRISMA] : for each relation that classes.py calls mixed (NCLASS: other classes, comma-separated), at each CAPDUMP
+# hold (rec/1 = serial A, rec/2 = serial B), the columns whose values differ A against B (the multiset of the column's
+# values, so row order does not matter), and each column's source from the job-start catalog (a throwaway server on
+# PORT from the engine's pgcopy): db = a column default evaluated in Postgres (now/clock_timestamp/random uuid/nextval)
+# or a trigger that assigns it (on this table, or any trigger function setting it to a Postgres clock/random value); app = no such default or trigger (the client sends it; with the Prisma schema, its
+# @default(uuid()/cuid()/now()) or @updatedAt names how); unknown otherwise.
+import os, re, sys, json, subprocess, collections
+RUN, CLS, PORT, PW = sys.argv[1:5]; PRISMA = sys.argv[5] if len(sys.argv) > 5 else None
+mixed = set()
+for l in open(CLS):
+    p = l.split()
+    if len(p) > 2 and p[2] in os.environ.get('NCLASS', 'mixed').split(',') and not p[1].startswith('pg_'): mixed.add((p[0], p[1].replace('"', '')))
+def rec(t):
+    t = t[1:-1]; out = []; i = 0; n = len(t)
+    while i <= n:
+        if i < n and t[i] == '"':
+            i += 1; v = []
+            while i < n:
+                if t[i] == '"' and i + 1 < n and t[i+1] == '"': v.append('"'); i += 2
+                elif t[i] == '\\' and i + 1 < n: v.append(t[i+1]); i += 2
+                elif t[i] == '"': i += 1; break
+                else: v.append(t[i]); i += 1
+            out.append(''.join(v))
+            i += 1   # the comma
+        else:
+            j = t.find(',', i); j = n if j < 0 else j
+            out.append(t[i:j] if j > i else None); i = j + 1
+    return out
+def q(db, sql):
+    r = subprocess.run(['psql', '-h', '127.0.0.1', '-p', PORT, '-U', os.environ.get('CATUSER', 'postgres'), '-d', db, '-AtX', '-F', '\t', '-c', sql], capture_output=True, text=True, env={**os.environ, 'PGPASSWORD': PW})
+    return [x.split('\t') for x in r.stdout.splitlines()]
+prisma = {}
+if PRISMA:
+    model = None
+    for l in open(PRISMA):
+        m = re.match(r'\s*model\s+(\w+)', l)
+        if m: model = m.group(1); continue
+        if model and l.strip() == '}': model = None; continue
+        m = re.match(r'\s+(\w+)\s+\S+(.*)', l)
+        if model and m:
+            a = m.group(2); mm = re.search(r'@map\("([^"]+)"\)', a); col = mm.group(1) if mm else m.group(1)
+            d = re.search(r'@default\(([^)]*\)?)\)', a); u = '@updatedAt' in a
+            prisma[(model, col)] = ('@default(%s)' % d.group(1) if d else '') + (' @updatedAt' if u else '')
+res = {}
+for hold in sorted(d for d in os.listdir(RUN + '/rec/1') if d.startswith('rdump-')):
+    for f in sorted(os.listdir(RUN + '/rec/1/' + hold)):
+        db, rel = f[:-4].split('.', 1); relu = rel.replace('"', '')
+        if (db, relu) not in mixed and (db, 'public.' + relu) not in mixed and (db, relu.split('.', 1)[-1]) not in mixed: continue
+        pa, pb = RUN + '/rec/1/' + hold + '/' + f, RUN + '/rec/2/' + hold + '/' + f
+        if not os.path.exists(pb): continue
+        A = [rec(x) for x in open(pa).read().splitlines()]; B = [rec(x) for x in open(pb).read().splitlines()]
+        if A == B: continue
+        cols = q(db, "select a.attname, coalesce(pg_get_expr(d.adbin, d.adrelid),''), a.attidentity, a.attnotnull from pg_attribute a left join pg_attrdef d on d.adrelid=a.attrelid and d.adnum=a.attnum where a.attrelid='%s'::regclass and a.attnum>0 and not a.attisdropped order by a.attnum" % rel.replace("'", "''"))
+        trig = q(db, "select p.prosrc from pg_trigger t join pg_proc p on p.oid=t.tgfoid where t.tgrelid='%s'::regclass and not t.tgisinternal" % rel.replace("'", "''"))
+        w = len(cols)
+        for i, (name, dflt, ident, nn) in enumerate(cols):
+            va = sorted(str(r[i]) if i < len(r) else '<short>' for r in A); vb = sorted(str(r[i]) if i < len(r) else '<short>' for r in B)
+            if va == vb: continue
+            key = (db, relu, name)
+            if key in res: res[key]['holds'].append(hold[6:]); continue
+            src, why = 'unknown', ''
+            if re.search(r'now\(\)|CURRENT_TIMESTAMP|clock_timestamp|statement_timestamp|transaction_timestamp|gen_random_uuid|uuid_generate|random\(|nextval', dflt, re.I) or ident in ('a', 'd'):
+                src, why = 'db', 'default ' + (dflt or 'identity')
+            elif any(re.search(r'NEW\.\"?%s\"?\s*(:=|=)' % re.escape(name), t[0] or '', re.I) for t in trig):
+                src, why = 'db', 'a trigger assigns NEW.%s' % name
+            elif any(re.search(r'\"?%s\"?\s*=\s*(now\(\)|CURRENT_TIMESTAMP|clock_timestamp|gen_random_uuid)' % re.escape(name), t[0] or '', re.I) for t in q(db, "select p.prosrc from pg_proc p where p.prorettype='trigger'::regtype")):
+                src, why = 'db', 'a trigger function (on another table) sets it to a Postgres clock or random value'
+            else:
+                pk = prisma.get((relu.split('.', 1)[-1], name))
+                src = 'app'; why = ('no database default%s; Prisma %s' % (' (default ' + dflt + ')' if dflt else '', pk)) if pk else ('no database default or trigger' + (' (default ' + dflt + ', not volatile)' if dflt else ''))
+            res[key] = {'src': src, 'why': why, 'holds': [hold[6:]], 'width': w, 'ex': (va[:1], vb[:1])}
+print(json.dumps({'%s|%s|%s' % k: v for k, v in res.items()}, default=str))
+```
