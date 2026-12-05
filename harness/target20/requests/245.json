@@ -1,0 +1,1214 @@
+{
+"mode": "B",
+"route": "search",
+"entries": [
+{
+"repo": "gorgojs/medusa-integrations",
+"sha": "ba3c42c38b155d2278f943f40e60c29b79d02496",
+"default_branch": "main",
+"workflow_file": "test.yml",
+"test_workflow_file": ".github/workflows/test.yml",
+"caller_job": null,
+"test_job_names": [
+"Integration\\ tests"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Agorgojs%2Fmedusa-integrations+filename%3Atest.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agorgojs%2Fmedusa-integrations+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agorgojs%2Fmedusa-integrations+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agorgojs%2Fmedusa-integrations+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agorgojs%2Fmedusa-integrations+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agorgojs%2Fmedusa-integrations+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agorgojs%2Fmedusa-integrations+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T12:41:07Z"
+}
+},
+{
+"repo": "Requo-App/requo",
+"sha": "696a67103561ee59dd2c4a4cc5f34a011cb85608",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"integration\\ \\(real\\ Postgres\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [
+"e2e\\ \\(Playwright\\ smoke\\)( \\(.*\\))?"
+],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 21,
+"n_paths": 21,
+"test_paths": [
+"tests/unit/ai-capacity-selector.test.ts",
+"tests/unit/ai-catalog-invariants.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 13,
+"n_paths": 13,
+"test_paths": [
+"tests/unit/ai-router.test.ts",
+"tests/unit/ai-embedding-metering.test.ts",
+"tests/unit/ai-importer-sanitization.test.ts",
+"tests/unit/ai-stream-fallback.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 29,
+"n_paths": 29,
+"test_paths": [
+"tests/support/mock-model.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/unit/ai-capacity-selector.test.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/unit/ai-capacity-selector.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/ai-catalog-invariants.test.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/unit/ai-catalog-invariants.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/ai-router.test.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/unit/ai-router.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/ai-embedding-metering.test.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/unit/ai-embedding-metering.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/ai-importer-sanitization.test.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/unit/ai-importer-sanitization.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/ai-stream-fallback.test.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/unit/ai-stream-fallback.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "tests/support/mock-model.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/support/mock-model.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T12:41:53Z"
+}
+},
+{
+"repo": "christ-in-sports/cis-app",
+"sha": "75f1ece39ec621d00c2b4d04815cddb786c8e3fe",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"Database\\ \\(RLS\\ policy\\ tests\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [
+"End\\-to\\-end\\ \\(Playwright\\)( \\(.*\\))?"
+],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Achrist-in-sports%2Fcis-app+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Achrist-in-sports%2Fcis-app+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Achrist-in-sports%2Fcis-app+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Achrist-in-sports%2Fcis-app+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Achrist-in-sports%2Fcis-app+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Achrist-in-sports%2Fcis-app+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Achrist-in-sports%2Fcis-app+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T12:42:38Z"
+}
+},
+{
+"repo": "openstuff-dev/open-purpose",
+"sha": "7384ea8e5f2de7be03967c73a88e5ff678c71dd7",
+"default_branch": "master",
+"workflow_file": "usecases.yml",
+"test_workflow_file": ".github/workflows/usecases.yml",
+"caller_job": null,
+"test_job_names": [
+"report"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aopenstuff-dev%2Fopen-purpose+filename%3Ausecases.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopenstuff-dev%2Fopen-purpose+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopenstuff-dev%2Fopen-purpose+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopenstuff-dev%2Fopen-purpose+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopenstuff-dev%2Fopen-purpose+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopenstuff-dev%2Fopen-purpose+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopenstuff-dev%2Fopen-purpose+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T12:43:24Z"
+}
+},
+{
+"repo": "Anome-AB/Malarkrets",
+"sha": "3c832376ec2e59e3e860fbe79080857a7a3b807f",
+"default_branch": "master",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"Integration\\ tests\\ \\(Postgres\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AAnome-AB%2FMalarkrets+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAnome-AB%2FMalarkrets+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAnome-AB%2FMalarkrets+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAnome-AB%2FMalarkrets+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAnome-AB%2FMalarkrets+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAnome-AB%2FMalarkrets+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AAnome-AB%2FMalarkrets+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T12:44:09Z"
+}
+},
+{
+"repo": "BasketSaintMacaire/bsm_website",
+"sha": "8e47d3c2eda795f3f866c27d6b94084018205092",
+"default_branch": "main",
+"workflow_file": "cd.yml",
+"test_workflow_file": ".github/workflows/cd.yml",
+"caller_job": null,
+"test_job_names": [
+"test"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ABasketSaintMacaire%2Fbsm_website+filename%3Acd.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABasketSaintMacaire%2Fbsm_website+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABasketSaintMacaire%2Fbsm_website+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABasketSaintMacaire%2Fbsm_website+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABasketSaintMacaire%2Fbsm_website+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABasketSaintMacaire%2Fbsm_website+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ABasketSaintMacaire%2Fbsm_website+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T12:44:55Z"
+}
+},
+{
+"repo": "CPF-CADT/domrov-lms-automation",
+"sha": "cf8b422fa2a12a474bb9f5eb5a8b23d79d441a30",
+"default_branch": "main",
+"workflow_file": "backend-tests.yml",
+"test_workflow_file": ".github/workflows/backend-tests.yml",
+"caller_job": null,
+"test_job_names": [
+"Validate\\ isolated\\ integration\\ environment"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ACPF-CADT%2Fdomrov-lms-automation+filename%3Abackend-tests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 6,
+"n_paths": 6,
+"test_paths": [
+"apps/backend/evaluation/src/user-ai.controller.spec.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACPF-CADT%2Fdomrov-lms-automation+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACPF-CADT%2Fdomrov-lms-automation+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACPF-CADT%2Fdomrov-lms-automation+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACPF-CADT%2Fdomrov-lms-automation+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACPF-CADT%2Fdomrov-lms-automation+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ACPF-CADT%2Fdomrov-lms-automation+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/backend/evaluation/src/user-ai.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/CPF-CADT/domrov-lms-automation/cf8b422fa2a12a474bb9f5eb5a8b23d79d441a30/apps/backend/evaluation/src/user-ai.controller.spec.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T12:45:40Z"
+}
+},
+{
+"repo": "engenhariainversa/platform-monorepo",
+"sha": "1c4e069aba8021b7cabbf0aa3b859eaa4ba3a0ca",
+"default_branch": "main",
+"workflow_file": "deploy.yml",
+"test_workflow_file": ".github/workflows/deploy.yml",
+"caller_job": null,
+"test_job_names": [
+"test"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aengenhariainversa%2Fplatform-monorepo+filename%3Adeploy.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aengenhariainversa%2Fplatform-monorepo+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aengenhariainversa%2Fplatform-monorepo+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aengenhariainversa%2Fplatform-monorepo+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aengenhariainversa%2Fplatform-monorepo+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aengenhariainversa%2Fplatform-monorepo+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aengenhariainversa%2Fplatform-monorepo+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T12:46:26Z"
+}
+},
+{
+"repo": "femCodersClub-vonage-program/customer-support-logistics",
+"sha": "f94078efa03b0bebaf6e41a9d6e3b770b2e5d17d",
+"default_branch": "develop",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"API\\ \\(NestJS\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": false
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AfemCodersClub-vonage-program%2Fcustomer-support-logistics+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AfemCodersClub-vonage-program%2Fcustomer-support-logistics+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AfemCodersClub-vonage-program%2Fcustomer-support-logistics+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AfemCodersClub-vonage-program%2Fcustomer-support-logistics+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AfemCodersClub-vonage-program%2Fcustomer-support-logistics+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AfemCodersClub-vonage-program%2Fcustomer-support-logistics+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AfemCodersClub-vonage-program%2Fcustomer-support-logistics+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T12:47:11Z"
+}
+},
+{
+"repo": "NPATELGROUP-LTD/Enzo-Interiors",
+"sha": "55af97a0947b8a978632a611aab054d9d7ae24e0",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"api\\ \\(database\\ tests\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ANPATELGROUP-LTD%2FEnzo-Interiors+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ANPATELGROUP-LTD%2FEnzo-Interiors+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ANPATELGROUP-LTD%2FEnzo-Interiors+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ANPATELGROUP-LTD%2FEnzo-Interiors+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ANPATELGROUP-LTD%2FEnzo-Interiors+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ANPATELGROUP-LTD%2FEnzo-Interiors+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ANPATELGROUP-LTD%2FEnzo-Interiors+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T12:47:57Z"
+}
+},
+{
+"repo": "SpaceWorks-Labs/SpaceWorks-Organization",
+"sha": "e7cfaaf09e2a86e2f1b2195ad9954ff596a967f2",
+"default_branch": "main",
+"workflow_file": "release.yml",
+"test_workflow_file": ".github/workflows/tests.yml",
+"caller_job": "tests",
+"test_job_names": [
+"tests / Integration\\ and\\ end\\-to\\-end\\ tests\\ \\(PostgreSQL,\\ Redis,\\ browser\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ASpaceWorks-Labs%2FSpaceWorks-Organization+filename%3Atests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASpaceWorks-Labs%2FSpaceWorks-Organization+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 4,
+"n_paths": 4,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASpaceWorks-Labs%2FSpaceWorks-Organization+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASpaceWorks-Labs%2FSpaceWorks-Organization+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASpaceWorks-Labs%2FSpaceWorks-Organization+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASpaceWorks-Labs%2FSpaceWorks-Organization+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASpaceWorks-Labs%2FSpaceWorks-Organization+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T12:48:42Z"
+}
+},
+{
+"repo": "VBTRNK/kut",
+"sha": "5eaff4ea461ad6341deb5f096fb816112df48e65",
+"default_branch": "main",
+"workflow_file": "verify.yml",
+"test_workflow_file": ".github/workflows/verify.yml",
+"caller_job": null,
+"test_job_names": [
+"database"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [
+"e2e( \\(.*\\))?"
+],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AVBTRNK%2Fkut+filename%3Averify.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AVBTRNK%2Fkut+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AVBTRNK%2Fkut+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AVBTRNK%2Fkut+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AVBTRNK%2Fkut+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AVBTRNK%2Fkut+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AVBTRNK%2Fkut+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T12:49:28Z"
+}
+}
+]
+}
