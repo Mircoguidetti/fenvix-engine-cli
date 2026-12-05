@@ -1,0 +1,77 @@
+--- /home/user/fenvix-engine-cli/node/src/vitest/step3.js	2026-12-05 21:56:08.978988224 +0000
++++ /tmp/claude-0/s/399187561256/scratchpad/mut/step3-mutant.js	2026-12-05 22:04:04.044829846 +0000
+@@ -167,6 +167,7 @@
+       else if (r && typeof r.id === 'string') answer = { id: r.id };
+     } catch { answer = null; }
+     this.st.revalidated++;
++    if (answer === null) return; // MUTANT: keep the old answer on a revalidation error
+     const hash = answer === null ? 'tombstone' : crypto.createHash('sha256').update(JSON.stringify(answer)).digest('hex');
+     if (hash === e.hash) return;
+     if (answer === null && e.hash === null) { e.hash = hash; return; } // never held, nothing to tombstone
+TAP version 13
+# Subtest: S3-F16 (tombstone, revalidation throws): the entry is tombstoned, dropped, and the next fetch goes over rpc
+not ok 1 - S3-F16 (tombstone, revalidation throws): the entry is tombstoned, dropped, and the next fetch goes over rpc
+  ---
+  duration_ms: 14.306875
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3-tombstone.test.js:43:3'
+  failureType: 'testCodeFailure'
+  error: 'the tombstone carries a new sequence number (1 -> 1)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3-tombstone.test.js:88:14)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: S3-F16 (tombstone, revalidation rejects): the entry is tombstoned, dropped, and the next fetch goes over rpc
+not ok 2 - S3-F16 (tombstone, revalidation rejects): the entry is tombstoned, dropped, and the next fetch goes over rpc
+  ---
+  duration_ms: 4.558622
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3-tombstone.test.js:43:3'
+  failureType: 'testCodeFailure'
+  error: 'the tombstone carries a new sequence number (1 -> 1)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3-tombstone.test.js:88:14)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S3-F16 (tombstone, revalidation returns {code} without id): the entry is tombstoned, dropped, and the next fetch goes over rpc
+not ok 3 - S3-F16 (tombstone, revalidation returns {code} without id): the entry is tombstoned, dropped, and the next fetch goes over rpc
+  ---
+  duration_ms: 1.967025
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3-tombstone.test.js:43:3'
+  failureType: 'testCodeFailure'
+  error: 'the tombstone carries a new sequence number (1 -> 1)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3-tombstone.test.js:88:14)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 71.954356

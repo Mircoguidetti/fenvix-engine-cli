@@ -1,0 +1,31 @@
+TAP version 13
+# \# OBSERVED S3-F16 [throws] seq 1 -> 2; on={"err":"transform failed: mod.ts"} off={"err":"transform failed: mod.ts"}; record tombstones=1 workers.tombstones=1 local=1 rpc=1
+# Subtest: S3-F16 (tombstone, revalidation throws): the entry is tombstoned, dropped, and the next fetch goes over rpc
+ok 1 - S3-F16 (tombstone, revalidation throws): the entry is tombstoned, dropped, and the next fetch goes over rpc
+  ---
+  duration_ms: 14.448012
+  type: 'test'
+  ...
+# \# OBSERVED S3-F16 [rejects] seq 1 -> 2; on={"err":"load failed: mod.ts"} off={"err":"load failed: mod.ts"}; record tombstones=1 workers.tombstones=1 local=1 rpc=1
+# Subtest: S3-F16 (tombstone, revalidation rejects): the entry is tombstoned, dropped, and the next fetch goes over rpc
+ok 2 - S3-F16 (tombstone, revalidation rejects): the entry is tombstoned, dropped, and the next fetch goes over rpc
+  ---
+  duration_ms: 4.514511
+  type: 'test'
+  ...
+# \# OBSERVED S3-F16 [returns {code} without id] seq 1 -> 2; on={"ok":{"code":"export const VALUE = 1;"}} off={"ok":{"code":"export const VALUE = 1;"}}; record tombstones=1 workers.tombstones=1 local=1 rpc=1
+# Subtest: S3-F16 (tombstone, revalidation returns {code} without id): the entry is tombstoned, dropped, and the next fetch goes over rpc
+ok 3 - S3-F16 (tombstone, revalidation returns {code} without id): the entry is tombstoned, dropped, and the next fetch goes over rpc
+  ---
+  duration_ms: 2.848142
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73.313027

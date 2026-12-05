@@ -1,0 +1,113 @@
+# S3-A3: a real Vitest 2.1.9 trigger for the tombstone path (a revalidation that fails with no invalidation): attempt
+# fixture (vitest 2.1.9, forks, singleFork): a.test.ts imports gone.ts and keep.ts; its afterAll deletes gone.ts and rewrites keep.ts, with no plugin and no invalidateModule; b.test.ts imports both
+## vitest.config.mjs
+import { defineConfig } from 'vitest/config';
+import Seq from './seq.mjs';
+export default defineConfig({ test: { root: import.meta.dirname, include: ['*.test.ts'], sequence: { sequencer: Seq }, pool: 'forks', poolOptions: { forks: { singleFork: true } } } });
+## a.test.ts
+import { test, expect, afterAll } from 'vitest';
+import fs from 'node:fs'; import path from 'node:path';
+import { V } from './gone'; import { W } from './keep';
+test('a', () => { expect(V).toBe('one'); expect(W).toBe('w'); });
+afterAll(() => { fs.unlinkSync(path.join(__dirname, 'gone.ts')); fs.writeFileSync(path.join(__dirname, 'keep.ts'), "export const W: string = 'changed';\n"); });
+## b.test.ts
+import { test, expect } from 'vitest';
+test('b', async () => { const g = await import('./gone').then((m) => m.V, (e) => 'ERR ' + e.message.slice(0, 80)); const k = (await import('./keep')).W; expect([g, k]).toEqual(['x', 'x']); });
+## $ FENVIX_LIGHT=step1 node node/bin/detjs.js vitest run --det
+detjs: parallel refused, running serially: singleThread/singleFork
+detjs 0.1.0: Level 0 active; runner=vitest 2.1.9; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+detjs: serial execution (one worker, files in sequence; parallel refused: singleThread/singleFork); network=open; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+
+ RUN  v2.1.9 /home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-try
+
+(node:757) [DEP0129] DeprecationWarning: _channel is deprecated. Use ChildProcess.channel instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ a.test.ts (1 test) 6ms
+ ❯ b.test.ts (1 test | 1 failed) 8ms
+   × b 8ms
+     → expected [ …(2) ] to deeply equal [ 'x', 'x' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  b.test.ts > b
+AssertionError: expected [ …(2) ] to deeply equal [ 'x', 'x' ]
+
+- Expected
++ Received
+
+  Array [
+-   "x",
+-   "x",
++   "ERR Failed to load url ./gone (resolved id: ./gone) in /home/user/fenvix-engine-cli/",
++   "w",
+  ]
+
+ ❯ b.test.ts:2:169
+      1| import { test, expect } from 'vitest';
+      2| test('b', async () => { const g = await import('./gone').then((m) => m…
+       |                                                                                                                                                                         ^
+      3| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 1 passed (2)
+   Start at  22:04:15
+   Duration  344ms (transform 60ms, setup 0ms, collect 57ms, tests 15ms, environment 0ms, prepare 103ms)
+
+detjs: serial run: 2 files, 0.082 s of test-file time (MEASURED); with --det-workers=4 (this machine's CPUs) about 0.063 s (ESTIMATED: a plan over these durations, worker start-up not counted)
+detjs: status: failed=1 not_proven=0 passed=1 skipped=0
+detjs: trace .detjs/trace.jsonl: 2 tests, order digest 7c82709ec20a03832b0b1a1cc2665878
+1 test(s) failed under --det (seed 0, fixed order). Turn each into a reproducible defect (cause, seed, order, replay command):
+    fenvix repro b.test.ts::b --runner=vitest
+  rerun the failing file with the same seeds and order: detjs vitest run --det b.test.ts
+  the same run again: detjs vitest run --det (with the same arguments)
+## $ FENVIX_LIGHT=step1,step3 node node/bin/detjs.js vitest run --det
+detjs: parallel refused, running serially: singleThread/singleFork
+detjs 0.1.0: Level 0 active; runner=vitest 2.1.9; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+detjs: serial execution (one worker, files in sequence; parallel refused: singleThread/singleFork); network=open; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+
+ RUN  v2.1.9 /home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-try
+
+(node:832) [DEP0129] DeprecationWarning: _channel is deprecated. Use ChildProcess.channel instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ a.test.ts (1 test) 13ms
+ ❯ b.test.ts (1 test | 1 failed) 11ms
+   × b 11ms
+     → expected [ …(2) ] to deeply equal [ 'x', 'x' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  b.test.ts > b
+AssertionError: expected [ …(2) ] to deeply equal [ 'x', 'x' ]
+
+- Expected
++ Received
+
+  Array [
+-   "x",
+-   "x",
++   "ERR Failed to load url ./gone (resolved id: ./gone) in /home/user/fenvix-engine-cli/",
++   "w",
+  ]
+
+ ❯ b.test.ts:2:169
+      1| import { test, expect } from 'vitest';
+      2| test('b', async () => { const g = await import('./gone').then((m) => m…
+       |                                                                                                                                                                         ^
+      3| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 1 passed (2)
+   Start at  22:04:16
+   Duration  332ms (transform 48ms, setup 0ms, collect 60ms, tests 24ms, environment 0ms, prepare 81ms)
+
+detjs: serial run: 2 files, 0.098 s of test-file time (MEASURED); with --det-workers=4 (this machine's CPUs) about 0.072 s (ESTIMATED: a plan over these durations, worker start-up not counted)
+detjs: status: failed=1 not_proven=0 passed=1 skipped=0
+detjs: trace .detjs/trace.jsonl: 2 tests, order digest 7c82709ec20a03832b0b1a1cc2665878
+1 test(s) failed under --det (seed 0, fixed order). Turn each into a reproducible defect (cause, seed, order, replay command):
+    fenvix repro b.test.ts::b --runner=vitest
+  rerun the failing file with the same seeds and order: detjs vitest run --det b.test.ts
+  the same run again: detjs vitest run --det (with the same arguments)
