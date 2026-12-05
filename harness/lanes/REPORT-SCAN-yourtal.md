@@ -425,3 +425,61 @@ hold writer pids 666
   t=42878902065603 pid 23657 openat /lanes/1/bytes-F133.json  forked by [('21073', '42878901928702')]
   t=42878922939578 pid 23658 openat /lanes/1/stats-F133.json  forked by [('21073', '42878922786934')]
 ```
+
+## Cross-lane estimate
+
+The coordinator ordered this as a read-only check. **Every number in this section is ESTIMATED:** it comes from scratch code on a saved trace.
+
+**Variants.** M0's scratch diffs from claude/m0-lanes 5ca565b35 (`harness/lanes/scan/crosslane/`), applied to scratch copies under `/srv/xl`. The branch was not touched.
+- **scratch-a.diff:** job-set membership is set at every fork, so a child takes its parent's membership. This handles pid reuse.
+- **scratch-b.diff:** an fd-relative empty-path lookup is placed on its fd's own open instead of `any`. This is an upper bound.
+- **a+b:** both diffs.
+- **The base:** 5fc18d821's analyze_m.py, the one this run used.
+  - The diffs are against b3439cb's analyze_m.py, which is cmp-identical to 5fc18d821's. Both applied cleanly, b with a 3-line offset after a.
+
+**How it ran.**
+- **Records:** the probe's own, `/srv/tri/yourtal-probe-5fc-3/out/rec`, copied by M0's `e3prep.sh` (5ca565b35) to `/srv/xl/w/lanes`.
+- **Command:** each variant's `analyze_m.py` on those records, as `est.sh` does. est.sh itself has M0's paths hard-coded, so the same steps were run here with `/srv/xl` paths. The counting script is est.sh's, saved as `count.py`.
+- **The boundary is not involved.** analyze_m.py does not read it (its only argument is the lanes directory), so the run's own boundary.json enters only at decide_m.py, which est.sh does not run. The file verdicts below are analyze_m's.
+- **Checks:**
+  - The base output is cmp-identical to the run's own analyze_m.txt.
+  - Each variant used about 595 MB peak RSS and ran in 77-113 s, at `nice -n 19` beside the formbricks re-probe.
+
+**Lane-2 files UNPROVEN** (F134..F268, 135 files; OF133 is the overlap run, shown apart):
+
+| Variant | Lane-2 F files UNPROVEN | OF133 | With a "looked up as any" reason | Lane-1 UNPROVEN |
+|---|---|---|---|---|
+| branch (5fc18d821) | **135** | UNPROVEN | 135 | 85 |
+| a | **135** | UNPROVEN | 135 | 82 |
+| b | **29** | PROVEN | 0 | 85 |
+| a+b | **29** | PROVEN | 0 | 82 |
+
+**Remaining reasons per lane-2 file, by kind** (a file can have several):
+
+| Kind | branch | a | b | a+b |
+|---|---|---|---|---|
+| cross-lane write, lane database files (`/dev/shm/PostgreSQL.*`, `apps/api/{base,global,pg_wal}`) as `any` | 136 | 0 | 0 | 0 |
+| cross-lane write, harness hold files `/lanes/1/*-F<n>` as `any` | 136 | 0 | 0 | 0 |
+| cross-lane write, F0's `/tmp/yt-oidc-meJrYf` as `any` | 136 | 136 | 0 | 0 |
+| door Valkey 26379 | 24 | 24 | 24 | 24 |
+| door Cerbos 26592 | 8 | 8 | 8 | 8 |
+
+(The counts of 136 include OF133.)
+
+**What the variants show.**
+- **a alone removes the lane-database and hold-file writes,** because pid-reused processes are no longer in the job.
+  - It leaves F0's real temp-dir write. That is a genuine job write in lane 1's private /tmp, and every lane-2 `any` lookup still matches it, so no lane-2 file moves.
+  - a also drops 4 job-level triggers, which came from the same reused pids:
+    - the netlink sendmsg, between files and at teardown;
+    - the openat path holding a newline, between files and at teardown.
+- **b alone removes every `any` lookup in lane 2,** so no cross-lane write matches.
+- **Under a+b, 29 lane-2 files stay UNPROVEN, and only on doors:** 21 Valkey only, 5 Cerbos only, 3 both.
+  - The files: F134 F135 F136 F140 F143 F144 F145 F147 F148 F150 F151 F152 F153 F154 F159 F160 F167 F170 F173 F176 F191 F209 F217 F218 F220 F226 F228 F230 F258.
+  - These are the lane's real reachability doors (Valkey and Cerbos on the host's loopback), not cross-lane writes.
+- **JOB line under a+b:**
+
+  > JOB -> WJ: a record of no known namespace: P 37659247915516 4026531832 21723 21723 newfstatat -100 0 0 7f6170ba55b0 | lane 1 runner main exit 1 (prelude or teardown red) | lane 2 runner main exit 1 (prelude or teardown red)
+
+  So the job would still go to WJ.
+
+**Saved:** `harness/lanes/scan-out/yourtal-5fc/crosslane-est/` holds {a,b,ab}-analyze_m.txt.gz and count.py. The base is the run's own analyze_m.txt.gz.
