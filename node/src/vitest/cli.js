@@ -308,7 +308,7 @@ async function main(argv) {
   // worker's preloads, so it keeps the real net and fs functions before anything else wraps them (P-S3-I1). Decided
   // after the lane count is final: a run in more than one lane keeps step 3 off (P-S3-I1 on rekey, REPORT 12.4)
   const s3 = require('./step3');
-  s3decision = s3.decide({ version: pkg.version, projects: projects.map((pr) => ({ pr, c: pr.config || pr.getConfig?.() })), collect: process.env.DETJS_COLLECT === '1', lanes: par.workers });
+  s3decision = s3.decide({ version: pkg.version, projects: projects.map((pr) => ({ pr, c: pr.config || pr.getConfig?.() })), collect: process.env.DETJS_COLLECT === '1', lanes: par.workers, sites: cfg.sites !== false });
   if (s3decision && s3decision.on) {
     s3main = new s3.Main(s3decision.eligible);
     // Vitest 2.1's forks pool takes its execArgv from the root configuration's poolOptions.forks only (resolveConfig

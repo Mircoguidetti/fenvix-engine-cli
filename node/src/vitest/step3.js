@@ -48,9 +48,9 @@ function refuse(c, pr) {
 
 /**
  * The decision for this run (null when step 3 is not asked for). `projects`: [{pr, c}]; `lanes`: the run's final lane
- * count. Returns {on, reason, eligible: [{pr, c, name}], refused: {name: reason}}.
+ * count; `sites`: false under --det-sites=off. Returns {on, reason, eligible: [{pr, c, name}], refused: {name: reason}}.
  */
-function decide({ version, projects, collect, lanes = 1 }) {
+function decide({ version, projects, collect, lanes = 1, sites = true }) {
   if (!wanted()) return null;
   const out = { on: false, reason: null, version, eligible: [], refused: {} };
   if (!VERSIONS.test(String(version))) { out.reason = `vitest ${version} is not in the step-3 list (2.1.x)`; return out; }
@@ -58,6 +58,8 @@ function decide({ version, projects, collect, lanes = 1 }) {
   // P-S3-I1 on rekey apps/api with --det-workers=2: the hazard list and the trace bytes of step 3 on were not those of
   // step 3 off (REPORT-F-BUILD.md 12.4); work order: step 3 is off in that mode, and the record says so (rule 6)
   if (Number(lanes) > 1) { out.reason = `${lanes} parallel lanes (P-S3-I1: the hazard list on was not the list off on rekey apps/api, --det-workers=2)`; return out; }
+  // P-S3-I1 with --det-sites=off: the trace bytes of step 3 on were not those of step 3 off (REPORT-F-BUILD.md 12.4)
+  if (sites === false) { out.reason = '--det-sites=off (P-S3-I1: the trace bytes on were not the bytes off on rekey apps/api, --det-sites=off)'; return out; }
   for (const { pr, c } of projects) {
     const name = pr && typeof pr.getName === 'function' ? pr.getName() : ((c && c.name) || ''); // Vitest's own rule
     const why = refuse(c, pr);

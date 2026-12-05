@@ -346,6 +346,13 @@ test('S3-I1 (lanes): a run in more than one lane: step 3 off with its reason, ou
   refused(fixture('s3-i1-lanes', { ...SIMPLE, 'vitest.config.mjs': cfg("pool: 'forks'") }), /2 parallel lanes/, { args: ['--det-workers=2'] });
 });
 
+test('S3-I1 (sites off): a --det-sites=off run: step 3 off with its reason, output as off', T, () => {
+  // protects= the P-S3-I1 outcome on rekey apps/api (--det-sites=off: the trace bytes on were not the bytes off), so
+  // step 3 is off in that mode; fails_when= step 3 runs under --det-sites=off, or the output differs from off;
+  // no_claim= why the rekey bytes differed (REPORT-F-BUILD.md 12.4)
+  refused(fixture('s3-i1-nosites', { ...SIMPLE, 'vitest.config.mjs': cfg() }), /--det-sites=off/, { args: ['--det-sites=off'] });
+});
+
 test('S3-F15 (r1-threads): the threads pool: step 3 off with its reason', T, () => {
   // protects= forks only (P-S3-B1); fails_when= step 3 runs on threads
   refused(fixture('s3-f15', { ...SIMPLE, 'vitest.config.mjs': cfg("pool: 'threads', poolOptions: { threads: { singleThread: true } }") }), /pool threads/);
