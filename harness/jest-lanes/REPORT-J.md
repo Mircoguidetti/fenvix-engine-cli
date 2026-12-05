@@ -206,3 +206,93 @@ So bcrypt 6.0.0 enters `NODE_AUDITED_NATIVE_VERSIONED` at its exact version (`ca
 `bcrypt_is_audited_only_at_6_0_0`; `node --test test/bcrypt-audit.test.js`: 2/2). Evidence in docs/NATIVE-AUDITS.md.
 A salt drawn before the streams are seeded is a real, observed draw (seeds.js:10-14, DECLARED from the source): its
 digest is in the fingerprint, so it cannot come out identical by itself.
+
+## J-4: the Jest lanes prototype on backenly -- STOPPED at the speed bound (below 1.5x)
+
+### What was built (harness/jest-lanes, Python and Node hooks; a measurement, not the build)
+
+| piece | file | what it does |
+|---|---|---|
+| lane | `lane.sh` | its own network and mount namespaces (loopback only, private `/tmp`); a copy of the job-start cluster on 127.0.0.1:15432 (`ssl=off`); `proxy.py` on the job's 5432; an empty Redis on 6379; the job as user `runner` under `strace -f` (connect and bind) |
+| proxy | `proxy.py` | M0's proxy (per-connection byte hashes per hold interval) plus the SSLRequest answer per connection (Amendment 1, C1) |
+| pre hold | `runner.js` | custom Jest runner: hold `P` before any file, then the lane's file list (handed over at the hold) |
+| per-file holds | `holdenv.js` | wraps the project's test environment: `S` before setup, `R` at the first circus `test_fn_start` of each file (per file, not per process), `E` after teardown |
+| controller | `ctl.py` | at each hold: per-database `pg_stat_user_tables`/`statio` counters, relfilenodes, catalog hash, database and role lists, Redis commands and digest, the proxy interval; waits for the file's backends to exit at `E` |
+| rule | `analyze.py` | the cross-lane rule (below) on the records |
+| serial | `run_serial.sh` | CI's step as written (`--ci --maxWorkers=1 --workerIdleMemoryLimit=1GB --verbose --forceExit --json`), from the job-start cluster |
+
+### The suite and the machine
+
+- backenly `bb01014dc65d394f0e73de285a431893350142f7` (default-branch HEAD, 2026-12-05). It resolves **Jest 29.7.0**
+  (`"jest": "^29.7.0"`), not 30.5.2 as the facts said (MEASURED, `node_modules/jest/package.json`). 445
+  database-backed suites (`.github/database-backed-suites.txt` at that sha), 4597 tests.
+- This container, 4 CPUs, Node 22.23.5 (Node 20 cannot run here, J-2), Postgres 16 + pgvector 0.6.0 (apt), Redis 7,
+  no PostgREST binary (no Docker daemon) -- so `pgrst-host.spec.ts` fails in every arm.
+- The job-start state: `prisma db push` into an empty `backenly_test`, then a copy of the whole cluster; every run
+  starts from that copy. The service answers `N` to SSLRequest (postgres:16's default `ssl=off`; the container's
+  Ubuntu default was `ssl=on`, which is where J-3's TLS came from).
+
+### Numbers
+
+| | value | label |
+|---|---|---|
+| serial reference (CI's command, plain) | 1823.0 s wall; 4597 tests: 4590 passed, 7 failed in 4 files (pgrst-host: no PostgREST; regional-bootstrap; restart-recovery; dependency-failure-redis) | MEASURED, one run, `run_serial.sh`; the wall is inflated by my builds and tests running beside it (contaminated) |
+| exam's serial | 1651.5 s | MEASURED by the exam session (other machine) |
+| GitHub job | 31.38 min | DECLARED (coordinator, n=5) |
+| one lane, every file, with holds | 2387.8 s; 1341 holds, median 283 ms, 413 s in holds | MEASURED, `lane.sh` |
+| one lane vs serial, test by test | 2 differences, both in `tenancy-migration.spec.ts` (grants of role `authenticated` on `notes`), 0 missing | MEASURED, `compare.py`; cause: see below |
+
+### The cross-lane rule on backenly (MEASURED records, rule as M0's, at table granularity)
+
+Per file, from the counters at its `S` and `E` holds: R = relations whose read counters moved (plus, for any
+database it touched, that database's catalog and the cluster's database and role lists), W = relations whose write
+counters or relfilenode moved, catalog, database list, role list, Redis digest; a write is also a read. Lanes are
+contiguous slices of the serial order, each from the job-start state; a file of lane i is PROVEN only if nothing it
+reads was written by an earlier slice (taint propagates through what an UNPROVEN file writes). Upper bound on speed =
+serial / (longest slice + the serial times of the UNPROVEN files).
+
+| lanes | PROVEN | UNPROVEN | speed upper bound |
+|---|---|---|---|
+| 2 | 164 | 287 | 1.04x |
+| 3 | 92 | 359 | 0.97x |
+| 4 | 68 | 383 | **1.06x** |
+
+(451 file records: 445 suites, some started twice by `workerIdleMemoryLimit` restarts. MEASURED records, ESTIMATED
+bound -- the fallback is costed at one serial run of each UNPROVEN file, which is a lower bound on its real cost.)
+
+**What limits it: shared mutable tables, not the machinery.** 392 of 445 files write `public.users` and 394 read
+it; 385 write `public.projects` and 403 read it; 408 read the cluster's role list and 9 files change it. Almost every
+file creates its own user and project and reads those tables, so at table granularity every file reads what every
+earlier file wrote. That is M0's finding on rekey (1 of 110 cuts provable) again.
+
+And independently of the database, **C0 fails for 107 files**: in their own window they connect to something other
+than the proxied database port -- 80 to loopback servers or clusters the test starts itself (many backenly suites
+`initdb` their own Postgres), 13 to DNS (`8.8.8.8:53`/`8.8.4.4:53`, unreachable in the lane, reachable in serial), 14
+to unix sockets under `/tmp`, 8 under `/var` (`/var/run/docker.sock`). Under C0 and M0's door rule those go to the
+serial path whatever the database says.
+
+### Amendment 1's conditions, as far as measured
+
+| | result | label |
+|---|---|---|
+| C0 one destination | fails for 107 of 445 files (above) | MEASURED, strace in the lane |
+| C1 plaintext | holds: 3992 SSLRequests in the one-lane run, every answer `N` | MEASURED, proxy |
+| C2 machine reads | not measured (stopped) | UNKNOWN |
+| C3 / C4 hashes across pids and runs | not measured (stopped; needs 3 serial runs through the proxy) | UNKNOWN |
+| C5 bcrypt | bcrypt 6.0.0 audited (section C5) | MEASURED |
+
+### The two numbers asked for
+
+- **Differences against serial: not measured in lanes** -- the run was stopped before lanes because the bound is
+  1.06x. Under the rule the job would report 68 lane results and run 383 files serially; the one-lane run (the lanes'
+  machinery with one lane) differs from plain serial in 2 tests (classification below).
+- **Job wall vs 31.38 min: not measured** (no lane run). The bound says at most 1.06x of serial on 4 lanes.
+
+### What would lift it (not done: the order says stop)
+
+- A row-level read set instead of a table-level one: backenly's files create rows with fresh ids and read them by
+  key, so they may well not read each other's rows; telling that apart needs statement-level evidence (the server's
+  statement log or the proxy parsing queries), a much larger instrument than counters.
+- Or a per-file database state the suite itself guarantees (a reset), which backenly does not have.
+- C0's doors: the loopback servers and `initdb` clusters a test starts need the M0 bind-in-window rule (R9-1/R9-2), and
+  DNS needs the job's resolver inside the lane.

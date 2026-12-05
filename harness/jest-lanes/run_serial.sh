@@ -8,7 +8,7 @@ OUT=$1; MODE=${2:-plain}; B=/home/runner/backenly; J=/srv/jl
 mkdir -p $OUT && chown runner $OUT
 pg_ctlcluster 16 main stop 2>/dev/null; rm -rf /var/lib/postgresql/16/main && cp -a $J/pg-jobstart /var/lib/postgresql/16/main; pg_ctlcluster 16 main start
 redis-cli -p 6379 FLUSHALL >/dev/null
-SUITES=$(grep -vE '^[[:space:]]*(#|$)' $B/.github/database-backed-suites.txt | tr '\n' ' ')
+SUITES=$(grep -vE '^[[:space:]]*(#|$)' ${SUITES_FILE:-$B/.github/database-backed-suites.txt} | tr '\n' ' ')
 EXTRA=""
 if [ "$MODE" = holds ]; then
   python3 $J/ctl.py $OUT localhost 5432 postgres postgres 6379 > $OUT/ctl.log 2>&1 & CTL=$!
