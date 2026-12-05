@@ -1,0 +1,29 @@
+2026-12-05 00:46:25.621 UTC [427] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-05 00:46:25.621 UTC [427] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-05 00:46:25.622 UTC [427] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-05 00:46:25.625 UTC [439] LOG:  database system was interrupted; last known up at 2026-12-05 00:46:23 UTC
+2026-12-05 00:46:25.627 UTC [440] FATAL:  the database system is starting up
+2026-12-05 00:46:25.698 UTC [443] FATAL:  the database system is starting up
+2026-12-05 00:46:25.770 UTC [446] FATAL:  the database system is starting up
+2026-12-05 00:46:25.841 UTC [449] FATAL:  the database system is starting up
+2026-12-05 00:46:25.897 UTC [439] LOG:  starting backup recovery with redo LSN 0/C3000028, checkpoint LSN 0/C3000060, on timeline ID 1
+2026-12-05 00:46:25.904 UTC [439] LOG:  redo starts at 0/C3000028
+2026-12-05 00:46:25.904 UTC [439] LOG:  completed backup recovery with redo LSN 0/C3000028 and end LSN 0/C3000100
+2026-12-05 00:46:25.904 UTC [439] LOG:  consistent recovery state reached at 0/C3000100
+2026-12-05 00:46:25.904 UTC [439] LOG:  redo done at 0/C3000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-05 00:46:25.915 UTC [452] FATAL:  the database system is not yet accepting connections
+2026-12-05 00:46:25.915 UTC [452] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-05 00:46:25.931 UTC [437] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-05 00:46:25.938 UTC [437] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.001 s, total=0.008 s; sync files=2, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/C4000028, redo lsn=0/C4000028
+2026-12-05 00:46:25.940 UTC [427] LOG:  database system is ready to accept connections
+2026-12-05 00:46:27.161 UTC [427] LOG:  received fast shutdown request
+2026-12-05 00:46:27.163 UTC [427] LOG:  aborting any active transactions
+2026-12-05 00:46:27.164 UTC [427] LOG:  background worker "logical replication launcher" (PID 456) exited with exit code 1
+2026-12-05 00:46:27.166 UTC [437] LOG:  shutting down
+2026-12-05 00:46:27.167 UTC [437] LOG:  checkpoint starting: shutdown immediate
+2026-12-05 00:46:27.181 UTC [437] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.005 s, sync=0.003 s, total=0.016 s; sync files=3, longest=0.002 s, average=0.001 s; distance=0 kB, estimate=14745 kB; lsn=0/C40000A0, redo lsn=0/C40000A0
+2026-12-05 00:46:27.184 UTC [427] LOG:  database system is shut down
+reset fingerprint from a copy: 3836 ms
+PHASES basebackup 2217 server-start 402 svcfp 1165 teardown 51 ms
+cp: failed to clone '/lanes/f3/alt-reflink-F3' from '/lanes/f3/pg/img/var/lib/postgresql/data/PG_VERSION': Invalid cross-device link
+ALT upper-copy 67 ms (71620 kB upper) | checkpoint 51 ms + full-datadir-copy 84 ms (71668 kB) | reflink refused (ext2/ext3)
