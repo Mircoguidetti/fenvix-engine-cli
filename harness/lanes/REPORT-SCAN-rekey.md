@@ -612,3 +612,30 @@ The coordinator's order (05:05): probe RL1 (e1), a prototype, not an exam run. D
   - **The global `signing_keys` read:** `SELECT … FROM "public"."signing_keys"` with no owner condition, in F18 (8 cuts) and F92 (24 cuts). It closes signing_keys at every cut up to 92.
 - Per cut, the residual, its writer files and their summed durations are in `rl3-r211.json` (`reads_B`, `writers_B`, `replay_s_B`).
 - **Step 4 is unchanged:** all 1592 security_events `INSERT … VALUES` after hold 17 stay CLEARED under R2-1.
+
+#### RL3b under the reviewer's round-2 patches (coordinator 08:00)
+
+**Applied to RL1's saved data** (`scan-out/rekey-rl1/rl3_p2.py`, output `rl3-p2.txt/.json`). What RL1 holds, MEASURED:
+- **Dumps (P2-B4):** `security_events` only, at F16, F17, F36, F60, F90 and F110, in serial A, serial B and fresh-at-k (`rec/1`, `rec/2`, `rec/f<k>/rdump-F<k>`). **No other differing relation was dumped at any hold.**
+- **Backends (I3):** the lane log's prefix is `%m_[%p]_`, a timestamp and pid with no `application_name`, and the harness's connections are not recorded by pid. So **no statement can be attributed to the harness by backend.**
+
+**Result under all the patches** (MEASURED):
+- **P2-B4:** of the 58 fingerprint-only cuts, **0 have every differing relation dumped at their hold.** Each holds at least one of signing_keys, tenant_mcp_refresh_tokens, tenant_oauth_clients, tenant_oauth_auth_codes, webauthn_challenges or pg_class, which were never dumped; the one cut naming security_events alone is at a hold without a dump. So **every fingerprint-only cut READS all its differing relations,** and the residual is the full differing set: security_events 58, signing_keys 57, tenant_mcp_refresh_tokens 56, tenant_oauth_clients 56, tenant_oauth_auth_codes 52, webauthn_challenges 16, pg_class 13.
+
+| | Provable cuts | S | Longest slice (s) | Against c66dd1a7d (RL3) |
+|---|---|---|---|---|
+| (i) e1 alone | 1 (cut 106, read-set rule) | 1 | 575.3 | cuts 107-110 closed (5 → 1) |
+| (ii) + b-seq | 1 | 1 | 575.3 | same |
+| (iii) + b-rows | 27 | 3 | 287.3 | 31 → 27 |
+
+- **(iii):** b-rows replays the writer files of every differing relation before k. They are read from the log (writes, plus DDL for pg_class), which under-counts: triggers and cascades are not in it. The 26 cuts it accepts: 2, 3, 4, 8, 9, 10, 14, 15, 18, 20, 21, 24, 25, 26, 29, 33, 34, 36, 37, 43, 44, 46, 48, 49, 50, 51.
+
+**Per patch, cuts newly closed against c66dd1a7d** ((i): cuts 107-110; (iii): 31):
+- **P2-B4 (dumps):** closes all 4 of (i)'s e1 cuts, and (iii) loses 4 cuts (31 → 27): the replay now covers every differing relation's writers, not only the ones read.
+- **I3 (backend attribution):** on its own it would close the same 4. Every statement is unattributed, so each READS.
+- **P2-B2, P2-B3, I2, I5/I6, I7:** **not separable on this data.** B4 and I3 already close every cut e1 cleared, and B2, I2 and I7 need the dumped rows (a scratch copy holding them; the fresh-only rows) that RL1 does not have. 0 further cuts, because none are left to close. I7's "alone decides" count is 0 for the same reason.
+
+**For a run that can measure these patches,** the harness would need:
+- CAPDUMP of every differing relation at every hold, in serial and fresh-at-k (security_events alone at 6 holds cost about 3 s per dump);
+- `%a` (application_name) in the log prefix, with the harness's connections named;
+- a scratch copy of each hold's dumped rows, for B2's rolled-back INSERTs and `count(*)` checks.
