@@ -1,0 +1,79 @@
+{
+ "run": "/home/user/fenvix-engine-cli/harness/lanes/scan/rhold/fix/f10-fx24-scan/scan",
+ "files": 4,
+ "configured_serial_s": 18.322,
+ "perfile_file_time_sum_s": 15.257333204,
+ "per_file_cost": 0.8327329551359022,
+ "times_s": [
+  3.831713295,
+  3.762487408,
+  3.801742194,
+  3.861390307
+ ],
+ "unflushed": [],
+ "cuts": {
+  "1": {
+   "k": 1,
+   "provable": false,
+   "differing": [
+    "churn429_4",
+    "pg_attribute",
+    "pg_class",
+    "pg_depend",
+    "pg_type"
+   ],
+   "first_reader": null,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "2": {
+   "k": 2,
+   "provable": false,
+   "differing": [
+    "churn430_3",
+    "pg_attribute",
+    "pg_class",
+    "pg_depend",
+    "pg_type",
+    "public.w",
+    "public.w_id_seq"
+   ],
+   "first_reader": [
+    "public.w",
+    2
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  },
+  "3": {
+   "k": 3,
+   "provable": false,
+   "differing": [
+    "public.w",
+    "public.w_id_seq"
+   ],
+   "first_reader": [
+    "public.w",
+    3
+   ],
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)"
+  }
+ },
+ "provable_cuts": 0,
+ "file_doors": {},
+ "file_names": {
+  "F0": "f0.test.mjs",
+  "F1": "f1.test.mjs",
+  "F2": "f2.test.mjs",
+  "F3": "f3.test.mjs"
+ },
+ "job_doors": [],
+ "result": {
+  "S": 1,
+  "cuts": [],
+  "longest": 15.257333204,
+  "total": 15.257333204,
+  "status": "does not fit (S < 4)",
+  "counted": false,
+  "door_kinds": [],
+  "ceiling": 1.2008651679178468
+ }
+}
