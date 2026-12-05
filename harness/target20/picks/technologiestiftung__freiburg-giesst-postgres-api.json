@@ -1,0 +1,71 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev",
+    "staging"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/technologiestiftung/freiburg-giesst-postgres-api/054504cd14a00de6c4c3fd8affed707f3e9bf5a3/.github/workflows/tests.yml#L40 step: supabase start",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/technologiestiftung/freiburg-giesst-postgres-api/054504cd14a00de6c4c3fd8affed707f3e9bf5a3/.github/workflows/tests.yml#L44 step: npm test -- --runInBand --forceExit",
+     "https://raw.githubusercontent.com/technologiestiftung/freiburg-giesst-postgres-api/054504cd14a00de6c4c3fd8affed707f3e9bf5a3/package.json#L7 test: jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --runInBand --forceExit",
+   "library": null,
+   "app_test": "test target: `npm test -- --runInBand --forceExit` in .",
+   "step_env": {},
+   "env": {
+    "SUPABASE_INTERNAL_IMAGE_REGISTRY": "docker.io",
+    "SUPABASE_URL": "http://localhost:54321",
+    "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0",
+    "SUPABASE_SERVICE_ROLE_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImV4cCI6MTk4MzgxMjk5Nn0.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU",
+    "SUPABASE_MAX_ROWS": "10000",
+    "ACCESS_CONTROL_ALLOW_ORIGIN": "*"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/technologiestiftung/freiburg-giesst-postgres-api/054504cd14a00de6c4c3fd8affed707f3e9bf5a3/package.json#L7",
+  "",
+  ""
+ ]
+}

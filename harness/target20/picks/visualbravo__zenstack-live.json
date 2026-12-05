@@ -1,0 +1,72 @@
+{
+ "workflow_file": "build-and-test.yaml",
+ "workflow_path": ".github/workflows/build-and-test.yaml",
+ "test_workflow_file": ".github/workflows/build-and-test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/visualbravo/zenstack-live/525282fe69ff5982f329df37ccef4e2c28a62795/.github/workflows/build-and-test.yaml#L14 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/visualbravo/zenstack-live/525282fe69ff5982f329df37ccef4e2c28a62795/.github/workflows/build-and-test.yaml#L134 step: bun run test",
+     "https://raw.githubusercontent.com/visualbravo/zenstack-live/525282fe69ff5982f329df37ccef4e2c28a62795/package.json#L38 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test",
+   "library": null,
+   "app_test": "test target: `bun run test` in .",
+   "step_env": {
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_HOST": "postgres",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_URL": "postgresql://postgres:postgres@postgres:5432/postgres",
+    "MYSQL_URL": "mysql://root:mysql@mysql:3306/zenstack",
+    "REDIS_URL": "redis://redis:6379"
+   },
+   "env": {
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_HOST": "postgres",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_URL": "postgresql://postgres:postgres@postgres:5432/postgres",
+    "MYSQL_URL": "mysql://root:mysql@mysql:3306/zenstack",
+    "REDIS_URL": "redis://redis:6379"
+   },
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/visualbravo/zenstack-live/525282fe69ff5982f329df37ccef4e2c28a62795/vitest.config.ts#L6",
+  "https://raw.githubusercontent.com/visualbravo/zenstack-live/525282fe69ff5982f329df37ccef4e2c28a62795/vitest.config.ts#L6",
+  ""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "FiligranHQ/xtm-browser-extension",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Tests (Playwright + Coverage)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/FiligranHQ/xtm-browser-extension/9e4615b4580124a288f388d70d4e96b19a6fe890/playwright.config.ts",
+   "regex": "E2E\\ Tests\\ \\(Playwright\\ \\+\\ Coverage\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

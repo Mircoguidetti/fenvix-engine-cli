@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "OpenAEV\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-openaev",
+   "name": "OpenAEV Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/FiligranHQ/xtm-browser-extension/9e4615b4580124a288f388d70d4e96b19a6fe890/.github/workflows/ci.yml#L419 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FiligranHQ/xtm-browser-extension/9e4615b4580124a288f388d70d4e96b19a6fe890/.github/workflows/ci.yml#L734 step: npm run test:openaev -- --coverage",
+     "https://raw.githubusercontent.com/FiligranHQ/xtm-browser-extension/9e4615b4580124a288f388d70d4e96b19a6fe890/package.json#L24 test:openaev: vitest run --config vitest.config.openaev.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:openaev -- --coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:openaev -- --coverage` in .",
+   "step_env": {
+    "OPENAEV_URL": "http://localhost:8080",
+    "OPENAEV_TOKEN": "${{ env.TEST_ADMIN_TOKEN }}"
+   },
+   "env": {
+    "OPENAEV_URL": "http://localhost:8080",
+    "OPENAEV_TOKEN": "${{ env.TEST_ADMIN_TOKEN }}"
+   },
+   "regex": "OpenAEV\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/FiligranHQ/xtm-browser-extension/9e4615b4580124a288f388d70d4e96b19a6fe890/vitest.config.openaev.ts#L30",
+  "https://raw.githubusercontent.com/FiligranHQ/xtm-browser-extension/9e4615b4580124a288f388d70d4e96b19a6fe890/vitest.config.openaev.ts#L30",
+  ""
+ ]
+}
