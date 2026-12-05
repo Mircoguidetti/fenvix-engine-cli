@@ -1,0 +1,14 @@
+analyze7: 202 files, PROVEN 82, UNPROVEN 120; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 2608; lane-persistent forks: 74
+FP-1: lookups by lane-persistent processes after their pre hold: 15769 distinct; network calls: 0
+table writers: 0 files; files with a door: 120
+files red in their lane: 97
+overlap runs: OF99=UNPROVEN
+boundary 2: FAILED: service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)
+unproven files: 120 of 202; with a network or AF_UNIX door (B4): 120
+  reason x75: door: connect job-start port 50051
+  reason x54: door: connect job-start port 6379
+  reason x52: door: connect 8.8.4.4:53
+  reason x52: door: connect 8.8.8.8:53
+JOB -> WJ: boundary of slice 2 failed: service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification) | M6: 120 files unproven (F0: door: connect job-start port 6379)
+trigger counts: {"overlap_unproven": 1, "boundaries_failed": 1, "analyze_m": 0, "prelude_teardown_red": 1, "FP-1a": 0, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}

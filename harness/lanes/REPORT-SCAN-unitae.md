@@ -216,3 +216,45 @@ Files read: /srv/tri/unitae-probe{,-5fc,-849}/out/rec/1/rfp-F0.items, .../rec/{2
 So at any saved hold, no boundary or provable cut was held while an unlogged relation existed. No result on these runs changes to "not held" under the fix f96d4c4. The probes saved fingerprints only at F0 and at the lane-2 first file (and v2), not at every reset hold; the boundary at those holds was not held in any run anyway (why: "service fingerprint (canon) differs").
 
 Source read (not a measurement): 5 migrations under app/database/migrations create TEMP tables (_direct_grant_role, _succession, _auto_role, merge_part_pairs, template_copies ON COMMIT DROP). They run in the migrate step of prep, in a session that ends before F0, so they should not exist at a hold. 't' at a hold is not measured (see the limit above).
+
+## Probe on 84942cf (scan-b, 2026-12-05)
+
+Coordinator's order: re-run the probe on pin 84942cf (E1-E3 closed), after yourtal and never at the same time as it, and record only the change against 5fc18d821.
+
+**Run.**
+- **Engine:** `harness/lanes/proto` from 84942cf, by `git archive` into `/srv/p849`, with claude/scan-b's app folders. No engine file was changed.
+- **Same steps as the 5fc18d821 probe:** `docker rm -f`, then `services.sh`, `job.sh` and `APP=unitae proto_m.sh /srv/tri/unitae-probe-849/out 2` (new OUT). It ran after the formbricks probe in `/srv/p849/probe849.sh` (copied to `scan-out/unitae-849/probe.sh`), with nothing else on the machine.
+- **Pins:** 84942cf is an ancestor of 5fc18d821; between them the engine diff is the cap-probe harness only. `analyze_m.py` and `decide_m.py` are byte-identical.
+- **Machine:** this container, 4 CPU, 16087 MiB.
+- **Outputs:** `harness/lanes/scan-out/unitae-849/`.
+
+**Unchanged against 5fc18d821** (MEASURED, both runs):
+- job.sh: 6 steps, all exit 0, files 272 272.
+- Lost lines 0 on trace.out and trace-v2.out; no "Z end" trigger.
+- Truncated paths 0.
+- next.txt `wj`.
+- **Both JOB lines have the same text**, apart from the M6 count.
+- **Trigger counts are identical:** boundaries_failed 1, prelude_teardown_red 1, B4 1, the rest 0.
+- **The boundary result is identical:** slice 2 not held, because the canon fingerprint differs.
+- **The file-to-lane assignment is identical.**
+- **Lane reds are identical:** 1 file, F235 `request-password-reset`, with 2 tests skipped (Redis); WJ passed it.
+- **WJ:** 272 files passed, 1755 tests passed.
+- **The only door kind is Valkey/Redis 6379.**
+
+**Changed** (MEASURED; 5fc18d821 → 84942cf):
+
+| | 5fc18d821 | 84942cf |
+|---|---|---|
+| proto wall (ms) | (phases total 2575449) | 2512066 |
+| lanes / verify / analysis / wj phase (ms) | 807510 / 50046 / 403875 / 1258511 | 791448 / 49831 / 392425 / 1214590 |
+| prep / pgcopy / store / index (ms) | 7628 / 1957 / 28 / 10295 | 7932 / 2048 / 25 / 13320 |
+| peak RSS analyze_m.py / decide_m.py (kB, VmHWM) | 1671444 / 1686852 | 1678772 / 1693548 |
+| trace.out records | 12348690 | 12349954 |
+| PROVEN / UNPROVEN (273 files) | 242 / 31 | 238 / 35 |
+| decision.txt JOB line M6 count | 31 files unproven | 35 files unproven |
+
+**Per-file differences: 6 files, all on the Redis (6379) door** (from `analyze_m.txt`, per-file lines).
+- **5 went PROVEN → UNPROVEN:** F25, F43, F48, F80 and F209.
+- **1 went UNPROVEN → PROVEN:** F239.
+
+The analysis code and the assignment are the same at both pins, so this comes from the two runs' traces: which file's window a Redis connect falls in varies from run to run. The JOB still goes to WJ.

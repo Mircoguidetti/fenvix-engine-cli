@@ -276,3 +276,45 @@ Files read: /srv/tri/formbricks-probe{,-5fc,-849}/out/rec/{2,v2}/rfp-F100.items,
 So at any saved hold, no boundary or provable cut was held while an unlogged relation existed. No result on these runs changes to "not held" under the fix f96d4c4. The probes saved fingerprints only at F0 and at the lane-2 first file (and v2), not at every reset hold; the boundary at those holds was not held in any run anyway (why: "service fingerprint (canon) differs").
 
 Source read (not a measurement): a grep of the checkout /home/runner/formbricks (no node_modules) for CREATE TEMP/TEMPORARY/UNLOGGED TABLE finds none.
+
+## Probe on 84942cf (scan-b, 2026-12-05)
+
+Coordinator's order: re-run the probe on pin 84942cf (E1-E3 closed), after yourtal and never at the same time as it, and record only the change against 5fc18d821.
+
+**Run.**
+- **Engine:** `harness/lanes/proto` from 84942cf, by `git archive` into `/srv/p849`, with claude/scan-b's app folders. No engine file was changed.
+- **Same steps as the 5fc18d821 probe:** `docker rm -f`, then `services.sh`, `job.sh` and `APP=formbricks proto_m.sh /srv/tri/formbricks-probe-849/out 2` (new OUT). `/srv/p849/probe849.sh`, copied to `scan-out/formbricks-849/probe.sh`. Nothing else ran on the machine.
+- **Pins:** 84942cf is an ancestor of 5fc18d821. Between them, the engine diff is the cap-probe harness only: assign_m.py, fp2.sh, run_lane_m.sh, run_m.sh, scan_app.sh and svcfp.py change, and classes.py and prelude_wj.py are added. `analyze_m.py` and `decide_m.py` are byte-identical (`diff -q` of the two extracts).
+- **Machine:** this container, 4 CPU, 16087 MiB.
+- **Outputs:** `harness/lanes/scan-out/formbricks-849/`.
+
+**Unchanged against 5fc18d821** (MEASURED, both runs):
+- job.sh: 12 steps, all exit 0, files 201 201.
+- Lost lines 0 on trace.out and trace-v2.out; no "Z end" trigger.
+- Truncated paths 0.
+- next.txt `wj`.
+- **Both JOB lines have the same text**, apart from the M6 count (below).
+- **Trigger counts are identical:** overlap_unproven 1, boundaries_failed 1, prelude_teardown_red 1, B4 1, the rest 0.
+- **The boundary result is identical:** slice 2 not held, because the canon fingerprint and the service bytes differ.
+- **The file-to-lane assignment is identical** (`assign.txt`, cmp).
+- **Lane reds are identical:** the same 97 red keys in decision.json. In the lanes there were 366 failed and 470 skipped tests. WJ has 200 files passed and 1 failed (`management-api`, 2 tests, red serially too), with 1802 tests passed.
+
+**Changed** (MEASURED; 5fc18d821 → 84942cf):
+
+| | 5fc18d821 | 84942cf |
+|---|---|---|
+| proto wall (ms) | 2624228 | 2562756 |
+| lanes / verify / analysis / wj phase (ms) | 1031054 / 54601 / 319375 / 1172755 | 1024970 / 53042 / 308075 / 1130606 |
+| prep / pgcopy / store / index (ms) | 7005 / 2103 / 29 / 7244 | 7206 / 1964 / 28 / 7538 |
+| peak RSS analyze_m.py / decide_m.py (kB, VmHWM) | 546908 / 558032 | 595252 / 566164 |
+| trace.out records | 14489416 | 14493598 |
+| PROVEN / UNPROVEN (analyze7, 202 files with OF99) | 79 / 123 | 82 / 120 |
+| decision.txt JOB line M6 count | 123 files unproven | 120 files unproven |
+| UNPROVEN files by door kind: SpiceDB / Valkey-Redis / DNS | 79 / 54 / 52 | 75 / 54 / 52 |
+
+**Per-file differences: 16 files, all on the SpiceDB (50051) or Redis (6379) door.** From `analyze_m.txt`, per-file lines compared with `scan-out/formbricks-849/cmp.py`.
+- **9 went UNPROVEN → PROVEN:** F96, F110, F117, F124, F136, F183 and F188 lost their only door, SpiceDB, and became PROVEN.
+- **5 went PROVEN → UNPROVEN:** F8, F19, F115 and F174 gained a SpiceDB door.
+- **7 stayed UNPROVEN with a different door set:** F40, F66 and F106 lost SpiceDB, and F51 and F61 gained it.
+
+The analysis code and the assignment are the same at both pins, so these differences come from the two runs' traces, not from the engine diff. Which file's window a SpiceDB or Redis connect falls in varies from run to run. No file changed on DNS. The JOB still goes to WJ.
