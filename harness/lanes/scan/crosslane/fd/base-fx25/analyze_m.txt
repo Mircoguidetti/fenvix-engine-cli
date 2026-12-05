@@ -1,0 +1,11 @@
+[analyze_m: analyze7 + M3a (unix connect ENOENT is a lookup) + M3c (lane-persistent writes are the lane's) + M4 (one classification); per-file processes 66, lane-persistent 78, lane writes 43 paths]
+hard-link names indexed 669480; job-start symlinks 31933; symlinks made in the job 0; runner main served 235 paths
+lane 1 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner, /home/runner/.npm, /home/runner/.npm/_logs, /home/runner/.npm/_logs/2026-12-05T03_46_45_216Z-debug-0.log, /home/runner/.npm/_logs/2026-12-05T04_30_50_349Z-debug-0.log, /home/runner/toy/v4.1.12/node_modules, /home/runner/toy/v4.1.12/node_modules/.vite-temp, /tmp, /tmp/fx25-pid, /tmp/x
+lane 2 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner, /home/runner/.npm, /home/runner/.npm/_logs, /home/runner/.npm/_logs/2026-12-05T03_46_45_216Z-debug-0.log, /home/runner/.npm/_logs/2026-12-05T04_30_50_361Z-debug-0.log, /home/runner/toy/v4.1.12/node_modules, /home/runner/toy/v4.1.12/node_modules/.vite-temp, /tmp, /tmp/fx25-pid, /tmp/x
+JOB -> WJ: prelude fail-closed: openat path holds a newline or unit separator
+F0 lane 1 lookups 432 writes 1 leftover 0 -> PROVEN
+F1 lane 1 lookups 399 writes 0 leftover 0 -> PROVEN
+OF1 lane 2 lookups 431 writes 0 leftover 0 -> PROVEN
+F2 lane 2 lookups 404 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+F3 lane 2 lookups 403 writes 1 leftover 0 -> PROVEN
+F4 lane 2 lookups 403 writes 1 leftover 0 -> PROVEN
