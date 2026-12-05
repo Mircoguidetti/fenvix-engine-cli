@@ -46,7 +46,16 @@ def append(path, lines):
             f.write("".join(json.dumps(x) + "\n" for x in lines))
 
 
-def main():
+Q11_TERMS = ['"node --test"', '"vitest run"', '"test:integration"', '"prisma migrate"', '"npx vitest"', '"test:db"',
+             '"drizzle-kit"', '"npx jest"']  # q10 terms capped at 1,000 (2026-12-05), Node first
+Q11_BASE = "postgres {t} language:YAML path:.github/workflows"
+
+
+def main(qn=8):
+    global TERMS, BASE, HITS, SLICES, COUNTS
+    if qn == 11:  # size-sliced q10 terms (toward 20 Node apps)
+        TERMS, BASE = Q11_TERMS, Q11_BASE
+        HITS, SLICES, COUNTS = (os.path.join(OUT, f) for f in ("q11.jsonl", "slices_q11.jsonl", "counts_q11.jsonl"))
     os.makedirs(OUT, exist_ok=True)
     logp = os.path.join(S.OUT, "log.txt")
     done = set()
@@ -92,7 +101,7 @@ def main():
                     rp = it["repository"]
                     n += 1
                     if rp["owner"]["type"] == "Organization":
-                        out.append({"q": 8, "repo": rp["full_name"], "path": it["path"], "fork": rp.get("fork"),
+                        out.append({"q": qn, "repo": rp["full_name"], "path": it["path"], "fork": rp.get("fork"),
                                     "owner_type": rp["owner"]["type"], "html_url": it["html_url"],
                                     "slice": f"{term} size:{lo}..{hi}"})
                 if len(items) < 100:
@@ -104,4 +113,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 8)
