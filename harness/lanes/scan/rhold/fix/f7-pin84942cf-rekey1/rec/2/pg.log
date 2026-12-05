@@ -1,0 +1,58 @@
+2026-12-05 09:39:01.696 UTC [225] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-05 09:39:01.696 UTC [225] LOG:  listening on IPv4 address "127.0.0.1", port 15432
+2026-12-05 09:39:01.696 UTC [225] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.15432"
+2026-12-05 09:39:01.704 UTC [239] LOG:  database system was interrupted; last known up at 2026-12-05 09:38:46 UTC
+2026-12-05 09:39:01.704 UTC [239] LOG:  starting backup recovery with redo LSN 0/67000028, checkpoint LSN 0/67000060, on timeline ID 1
+2026-12-05 09:39:01.707 UTC [239] LOG:  redo starts at 0/67000028
+2026-12-05 09:39:01.707 UTC [239] LOG:  completed backup recovery with redo LSN 0/67000028 and end LSN 0/67000100
+2026-12-05 09:39:01.707 UTC [239] LOG:  consistent recovery state reached at 0/67000100
+2026-12-05 09:39:01.707 UTC [239] LOG:  redo done at 0/67000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-05 09:39:01.718 UTC [237] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-05 09:39:01.771 UTC [241] FATAL:  the database system is not yet accepting connections
+2026-12-05 09:39:01.771 UTC [241] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-05 09:39:01.778 UTC [237] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.001 s, total=0.060 s; sync files=0, longest=0.000 s, average=0.000 s; distance=16384 kB, estimate=16384 kB; lsn=0/68000028, redo lsn=0/68000028
+2026-12-05 09:39:01.780 UTC [225] LOG:  database system is ready to accept connections
+2026-12-05 09:39:19.381 UTC [539] ERROR:  duplicate key value violates unique constraint "end_users_application_id_email_key"
+2026-12-05 09:39:19.381 UTC [539] DETAIL:  Key (application_id, email)=(cmxa80pr300127dapxiz7diz2, alice@example.com) already exists.
+2026-12-05 09:39:19.381 UTC [539] STATEMENT:  INSERT INTO "public"."end_users" ("id","application_id","email","email_verified","password_hash","role","welcome_email_pending","sign_in_count","platforms_seen","profile","created_via","created_at","updated_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."end_users"."id", "public"."end_users"."application_id", "public"."end_users"."email", "public"."end_users"."email_verified", "public"."end_users"."password_hash", "public"."end_users"."role", "public"."end_users"."metadata", "public"."end_users"."erased_at", "public"."end_users"."erased_by", "public"."end_users"."banned_at", "public"."end_users"."banned_by", "public"."end_users"."ban_reason", "public"."end_users"."sessions_invalid_before", "public"."end_users"."welcome_email_pending", "public"."end_users"."first_signed_in_at", "public"."end_users"."last_signed_in_at", "public"."end_users"."last_sign_in_via", "public"."end_users"."sign_in_count", "public"."end_users"."last_active_on", "public"."end_users"."activity_bits", "public"."end_users"."last_platform", "public"."end_users"."platforms_seen", "public"."end_users"."last_country", "public"."end_users"."profile", "public"."end_users"."onboarding_completed_at", "public"."end_users"."onboarding_skipped_at", "public"."end_users"."created_via", "public"."end_users"."created_at", "public"."end_users"."updated_at"
+2026-12-05 09:39:42.473 UTC [656] ERROR:  duplicate key value violates unique constraint "contact_lists_application_id_key_key"
+2026-12-05 09:39:42.473 UTC [656] DETAIL:  Key (application_id, key)=(cmxa817m801aa7dapln8vdwhn, newsletter) already exists.
+2026-12-05 09:39:42.473 UTC [656] STATEMENT:  INSERT INTO "public"."contact_lists" ("id","application_id","key","name","kind","field_schema","lawful_basis","consent_version","public_capture","block_disposable","created_at","updated_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING "public"."contact_lists"."id", "public"."contact_lists"."application_id", "public"."contact_lists"."key", "public"."contact_lists"."name", "public"."contact_lists"."description", "public"."contact_lists"."kind", "public"."contact_lists"."field_schema", "public"."contact_lists"."lawful_basis", "public"."contact_lists"."consent_text", "public"."contact_lists"."consent_version", "public"."contact_lists"."public_capture", "public"."contact_lists"."block_disposable", "public"."contact_lists"."submission_retention_days", "public"."contact_lists"."archived_at", "public"."contact_lists"."created_at", "public"."contact_lists"."updated_at"
+2026-12-05 09:41:35.993 UTC [1023] ERROR:  canceling statement due to statement timeout
+2026-12-05 09:41:35.993 UTC [1023] STATEMENT:  
+	        SELECT to_char(eu."created_at", 'YYYY-MM-DD') AS day,
+	               GROUPING(eu."last_platform")::int AS gp, GROUPING(eu."last_country")::int AS gc,
+	               GROUPING(eu."created_via")::int AS gcv,
+	               eu."last_platform" AS platform, eu."last_country"::text AS country, eu."created_via" AS cv,
+	               count(*) AS n, count(*) FILTER (WHERE eu."email_verified") AS verified
+	          FROM "end_users" AS eu
+	         WHERE eu."application_id" = $1 AND eu."created_at" >= $2 AND eu."created_at" < $3
+	         GROUP BY GROUPING SETS ((to_char(eu."created_at", 'YYYY-MM-DD')), (to_char(eu."created_at", 'YYYY-MM-DD'), eu."last_platform"), (to_char(eu."created_at", 'YYYY-MM-DD'), eu."last_country"), (to_char(eu."created_at", 'YYYY-MM-DD'), eu."created_via"))
+2026-12-05 09:41:36.009 UTC [1023] ERROR:  canceling statement due to statement timeout
+2026-12-05 09:41:36.009 UTC [1023] STATEMENT:  
+	        SELECT to_char(ur."occurred_at", 'YYYY-MM-DD') AS day, ur."meter_id" AS meter, sum(ur."quantity") AS n
+	          FROM "usage_meters" AS um
+	          JOIN "usage_records" AS ur ON ur."meter_id" = um."id"
+	         WHERE um."application_id" = $1 AND ur."occurred_at" >= $2 AND ur."occurred_at" < $3
+	         GROUP BY 1, 2
+2026-12-05 09:42:02.743 UTC [1173] ERROR:  insert or update on table "email_logs" violates foreign key constraint "email_logs_application_id_fkey"
+2026-12-05 09:42:02.743 UTC [1173] DETAIL:  Key (application_id)=(app-smtp-delivery) is not present in table "applications".
+2026-12-05 09:42:02.743 UTC [1173] STATEMENT:  INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+2026-12-05 09:42:02.795 UTC [1173] ERROR:  insert or update on table "email_logs" violates foreign key constraint "email_logs_application_id_fkey"
+2026-12-05 09:42:02.795 UTC [1173] DETAIL:  Key (application_id)=(app-smtp-delivery) is not present in table "applications".
+2026-12-05 09:42:02.795 UTC [1173] STATEMENT:  INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+2026-12-05 09:42:02.839 UTC [1173] ERROR:  insert or update on table "email_logs" violates foreign key constraint "email_logs_application_id_fkey"
+2026-12-05 09:42:02.839 UTC [1173] DETAIL:  Key (application_id)=(app-smtp-delivery) is not present in table "applications".
+2026-12-05 09:42:02.839 UTC [1173] STATEMENT:  INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+2026-12-05 09:42:22.856 UTC [1336] ERROR:  insert or update on table "billing_events" violates foreign key constraint "billing_events_application_id_fkey"
+2026-12-05 09:42:22.856 UTC [1336] DETAIL:  Key (application_id)=(app_org) is not present in table "applications".
+2026-12-05 09:42:22.856 UTC [1336] STATEMENT:  INSERT INTO "public"."billing_events" ("id","application_id","type","tier","occurred_at","recorded_at","dedupe_key","actor_type","actor_id","end_user_id","subscription_id","checkout_session_id","payment_id","refund_id","plan_id","plan_price_id","coupon_id","provider","provider_event_id","currency","amount","data") VALUES ($1,$2,$3,CAST($4::text AS "public"."BillingEventTier"),$5,$6,$7,CAST($8::text AS "public"."BillingEventActor"),$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22) ON CONFLICT DO NOTHING
+2026-12-05 09:42:23.131 UTC [237] LOG:  checkpoint starting: immediate force wait
+2026-12-05 09:42:23.737 UTC [237] LOG:  checkpoint complete: wrote 771 buffers (4.7%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.009 s, sync=0.003 s, total=0.606 s; sync files=0, longest=0.000 s, average=0.000 s; distance=32768 kB, estimate=32768 kB; lsn=0/6A000060, redo lsn=0/6A000028
+2026-12-05 09:42:27.086 UTC [225] LOG:  received fast shutdown request
+2026-12-05 09:42:27.086 UTC [225] LOG:  aborting any active transactions
+2026-12-05 09:42:27.092 UTC [225] LOG:  background worker "logical replication launcher" (PID 245) exited with exit code 1
+2026-12-05 09:42:27.092 UTC [237] LOG:  shutting down
+2026-12-05 09:42:27.092 UTC [237] LOG:  checkpoint starting: shutdown immediate
+2026-12-05 09:42:27.094 UTC [237] LOG:  checkpoint complete: wrote 1 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=0, longest=0.000 s, average=0.000 s; distance=16384 kB, estimate=31129 kB; lsn=0/6B000068, redo lsn=0/6B000068
+2026-12-05 09:42:27.104 UTC [225] LOG:  database system is shut down
