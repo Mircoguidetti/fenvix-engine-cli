@@ -23,6 +23,8 @@ import fs from 'node:fs';
 export default async function () {
   // fx14 (cap probe harness, A1a): the prelude opens a 1300-byte path, longer than the sensor reads whole (1193)
   if (process.env.TOYFIX === 'fx14') { try { fs.closeSync(fs.openSync('/tmp/' + 'p'.repeat(1295), 'r')); } catch {} }
+  // fx20 (cross-lane fix stage 2): the lane-persistent fd server, started in the prelude (toy/fdtool/fdsrv.py)
+  if (process.env.TOYFIX === 'fx20') { const { spawn } = await import('node:child_process'); spawn('python3', [new URL('./fx20/fdsrv.py', import.meta.url).pathname], { detached: true, stdio: 'ignore' }).unref(); await new Promise(r => setTimeout(r, 500)); }
   const c = client(); await c.connect();
   await c.query(`create table if not exists t(id serial primary key, v text); create table if not exists x(id int primary key, v text);
     create table if not exists u(id int primary key); create table if not exists w(id serial primary key, v text)`);
@@ -79,6 +81,11 @@ FIX['fx18'] = 'fx18'
 # looks up fx19-shared relative to a dirfd of /tmp (must stay UNPROVEN); f3 (lane 2) fstats a dirfd of /usr and looks
 # up "bin" relative to it (no lookup of a lane-1 path, nor of /tmp: PROVEN once fd-relative empty paths are placed).
 FIX['fx19'] = 'fx19'
+# fx20 (cross-lane fix stage 2, F5b-F12; run with CUTS=2): f00 (lane 1) rewrites /tmp/x and /tmp/tool, f01 (lane 1)
+# is plain; f02-f12 (lane 2) each run one case of toy/fdtool/fdtool.c, whose fds for /tmp/x and /tmp/tool come by
+# SCM_RIGHTS from fdsrv.py (a lane-persistent helper started in the prelude), never by a path lookup in the window.
+FIX['fx20'] = 'fx20'
+FX20 = ['F5b', 'F6', 'F7', 'F8', 'F8b', 'F9', 'F9b', 'F9c', 'F9d', 'F10', 'F12']
 # fx13 (engine findings E1): a 2-byte character cut at byte 199. f0 writes '/tmp/sx/' + 100 x 'é' + '/f' + 50 x 'é'
 # (310 bytes) through the relative path from /tmp (cut at 199 on a character boundary); f1 reads it through its absolute
 # path (byte 199 falls inside an 'é'). f1 must be UNPROVEN: it reads what f0 wrote.
@@ -141,6 +148,24 @@ it('f%d', async () => {
     await globalThis.db.query('select 1');
 });
 ''' % (i, body[i]))
+        continue
+    if files == 'fx20':
+        import shutil
+        os.makedirs(D + '/fx20', exist_ok=True)
+        H = os.path.dirname(os.path.abspath(__file__)) + '/fdtool'
+        shutil.copy(H + '/fdsrv.py', D + '/fx20/fdsrv.py'); shutil.copy(H + '/fdtool', D + '/fx20/fdtool'); os.chmod(D + '/fx20/fdtool', 0o755)
+        userns = "for (const a of [['-U', 'true'], ['-Ur', 'true']]) { let r; try { execFileSync('unshare', a, { stdio: 'pipe' }); r = 'yes'; } catch (e) { r = 'no: ' + String(e.stderr || e.message).trim().split('\\\\n')[0]; } console.log('USERNS unshare ' + a.join(' ') + ': ' + r); } console.log('USERNS max_user_namespaces ' + fs.readFileSync('/proc/sys/user/max_user_namespaces', 'utf8').trim());"
+        bodies = ["fs.writeFileSync('/tmp/x', 'from f00'); fs.copyFileSync('/bin/true', '/tmp/tool');", userns] + \
+                 ["execFileSync(new URL('./fdtool', import.meta.url).pathname, ['%s']);" % c for c in FX20]
+        for i, b in enumerate(bodies):
+            open(D + '/fx20/f%02d.test.mjs' % i, 'w').write('''import { it } from 'vitest';
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+it('f%02d %s', async () => {
+    %s
+    await globalThis.db.query('select 1');
+});
+''' % (i, (['writer', 'plain'] + FX20)[i], b))
         continue
     if files == 'fx16':
         os.makedirs(D + '/fx16', exist_ok=True)

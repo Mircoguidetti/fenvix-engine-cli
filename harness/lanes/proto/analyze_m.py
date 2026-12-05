@@ -319,14 +319,83 @@ def rawabs(path, pid, dfd):
     if path.startswith('/'): return path
     c = cwd.get(pid)
     return c + '/' + path if dfd == -100 and c else None
+# Cross-lane fix stage 2 (finding 2; P-B2, P-B3, P-B4, I3, I7): the fd map. Per tgid, fd -> (the open's whole lookup set,
+# close-on-exec: True, False or None = not known). Unknown (unmapped, or a table made unknown) is `any`, always.
+# - an open that returns N sets N (O_CLOEXEC known from the flags; openat2's how->flags);
+# - dup / dup2 / dup3 / fcntl F_DUPFD(_CLOEXEC) copy the source's entry to the target (cloexec as the call sets it);
+#   a dup of an unmapped source erases the target; a failed one changes nothing; close erases N whatever it returns;
+#   close_range erases its range (with CLOSE_RANGE_CLOEXEC it sets the bit instead); F_SETFD and FIOCLEX/FIONCLEX
+#   set the bit;
+# - exec erases every entry whose close-on-exec bit is not known to be clear;
+# - fork copies the parent's map; a clone with CLONE_FILES and without CLONE_THREAD makes both tables unknown, a clone
+#   with CLONE_THREAD and without CLONE_FILES makes the tgid's table unknown, unknown flags count as both (P-B2);
+# - two operations on one number of one table that overlap in time make the number unknown (I3);
+# - a trace of the older sensor (no exit times, no fd operations) has no map: every fd lookup stays `any`.
+FDON = any(h[0] == 'P' and len(h) > 10 for t, h, p in ev)
+FDMAP, FDUNK, FDLAST = {}, set(), {}
+UNK = ('unk',)
+O_CLOEXEC = 0o2000000; CLONE_FILES, CLONE_THREAD = 0x400, 0x10000
+CLONE_NEW = {0x20000: 'NEWNS', 0x2000000: 'NEWCGROUP', 0x4000000: 'NEWUTS', 0x8000000: 'NEWIPC', 0x10000000: 'NEWUSER',
+             0x20000000: 'NEWPID', 0x40000000: 'NEWNET', 0x80: 'NEWTIME'}
+def fd_touch(tg, n, t0, t1):   # I3: an operation on (tg, n) that overlaps an earlier one makes n unknown
+    k = (tg, n)
+    if t1 is None: FDMAP.setdefault(tg, {})[n] = UNK; return
+    if FDLAST.get(k, -1) > t0: FDMAP.setdefault(tg, {})[n] = UNK
+    FDLAST[k] = max(FDLAST.get(k, -1), t1)
+def fd_get(tg, n):
+    if not FDON or tg in FDUNK: return UNK
+    return FDMAP.get(tg, {}).get(n, UNK)
+def fd_set(tg, n, e, t0, t1):
+    FDMAP.setdefault(tg, {})[n] = e; fd_touch(tg, n, t0, t1)
+def fd_lookup(tg, n, t0, t1):
+    fd_touch(tg, n, t0, t1); e = fd_get(tg, n)
+    return {('any', '')} if e is UNK else set(e[0])
+def fd_op(h):
+    tg, op = int(h[3]), h[5]; a0, a1, a2, ret = int(h[6]), int(h[7]), int(h[8]), int(h[9]); t0, t1 = int(h[1]), int(h[10])
+    m = FDMAP.setdefault(tg, {})
+    def copy(src, dst, cx):
+        e = m.get(src, UNK) if tg not in FDUNK else UNK
+        m[dst] = UNK if e is UNK else (e[0], cx); fd_touch(tg, src, t0, t1); fd_touch(tg, dst, t0, t1)
+    if op == 'close': m.pop(a0, None); fd_touch(tg, a0, t0, t1)
+    elif op == 'close_range':
+        for n in [x for x in m if a0 <= x <= a1]:
+            if a2 & 4: m[n] = m[n] if m[n] is UNK else (m[n][0], True)   # CLOSE_RANGE_CLOEXEC
+            else: m.pop(n, None)
+    elif op == 'dup' and ret >= 0: copy(a0, ret, False)
+    elif op == 'dup2' and ret >= 0: copy(a0, a1, False)
+    elif op == 'dup3' and ret >= 0: copy(a0, a1, bool(a2 & O_CLOEXEC))
+    elif op == 'fcntl' and ret >= 0:
+        if a1 in (0, 1030): copy(a0, ret, a1 == 1030)   # F_DUPFD, F_DUPFD_CLOEXEC
+        elif a1 == 2 and m.get(a0, UNK) is not UNK: m[a0] = (m[a0][0], bool(a2 & 1)); fd_touch(tg, a0, t0, t1)   # F_SETFD
+    elif op == 'ioctl' and ret >= 0 and m.get(a0, UNK) is not UNK:
+        m[a0] = (m[a0][0], a1 == 0x5451); fd_touch(tg, a0, t0, t1)   # FIOCLEX / FIONCLEX
+def fd_exec(tg):   # P-B3: an entry survives exec only when its close-on-exec bit is known to be clear
+    m = FDMAP.get(tg, {})
+    for n in [x for x, e in m.items() if e is UNK or e[1] is not False]: del m[n]
+def fd_fork(par, ch, fl):
+    known = bool(fl >> 63 & 1); fl &= ~(1 << 63)
+    if not known: FDUNK.update((par, ch)); return
+    if fl & CLONE_THREAD:
+        if not fl & CLONE_FILES: FDUNK.add(par)
+        return
+    if fl & CLONE_FILES: FDUNK.update((par, ch)); return
+    FDUNK.discard(ch); FDMAP[ch] = dict(FDMAP.get(par, {}))
+    if par in FDUNK: FDUNK.add(ch)
+DEVFD = re.compile(r'^/dev/fd/(\d+)(/.*)?$')
 for t, h, p in ev:
     kind = h[0]
-    if kind in ('Q', 'R', 'O'): continue   # O: fd operations (cross-lane fix stage 2), read by the fd map
+    if kind in ('Q', 'R'): continue
     lane = NS.get(h[2])
     if lane is None: continue
     pid = int(h[3])
     if kind == 'S': nlproto[(pid, h[4])] = int(h[5]); continue   # M3b: a netlink socket's protocol, by fd
-    if kind == 'F': cwd[int(h[4])] = cwd.get(pid); continue
+    if kind == 'O': fd_op(h); continue   # cross-lane fix stage 2: the fd map
+    if kind == 'F':
+        cwd[int(h[4])] = cwd.get(pid); fl = int(h[5], 16) if len(h) > 5 else 0
+        fd_fork(pid, int(h[4]), fl)
+        if fl >> 63 & 1 and any(fl & b for b in CLONE_NEW):   # I1: a clone that makes a new namespace is a door
+            door[window(lane)].append('clone with CLONE_%s' % '|CLONE_'.join(v for b, v in CLONE_NEW.items() if fl & b))
+        continue
     if kind == 'C': cwd[pid] = None; continue
     f = window(lane)
     if kind == 'E':
@@ -334,9 +403,15 @@ for t, h, p in ev:
         if '\n' in name or '\x1f' in name: fail[f].append('exec name holds a newline or unit separator')
         if PROCMAGIC.match(pp.normpath(name)): fail[f].append('exec under /proc/<pid> magic link: ' + name)
         if (t, h[3], 'E') in CUT: fail[f].append('exec truncated name')   # Amendment 4; E1: per field
-        look[f] |= resolve(name, pid, -100)
-        if nextfile(lane, f): look[nextfile(lane, f)] |= resolve(name, pid, -100)   # R10-1
-        if f == 'post': tdlook[lane] |= resolve(name, pid, -100)   # R10-2
+        m_ = DEVFD.match(name)   # P-B4: fexecve's /dev/fd/N is the exec'ing process's fd N, read before the exec erases it
+        if m_:
+            e_ = fd_get(pid, int(m_.group(1))); rest = m_.group(2) or ''
+            er = {('any', '')} if e_ is UNK else {(k_, v_ + rest) for k_, v_ in e_[0]}
+        else: er = resolve(name, pid, -100)
+        look[f] |= er
+        if nextfile(lane, f): look[nextfile(lane, f)] |= er   # R10-1
+        if f == 'post': tdlook[lane] |= er   # R10-2
+        fd_exec(pid)
         continue
     if kind == 'D': door[f].append(h[5]); continue
     if kind == 'N':
@@ -396,7 +471,10 @@ for t, h, p in ev:
     if path == ENGINE + '/ack':
         holdt.setdefault(lane, []).append(t)   # R8-1: a hold (enter time)
         if f == 'pre': prehold[lane] = True    # R10-1: what follows the pre hold is a lookup of the first file
-    if path.startswith(ENGINE): continue
+    te = int(h[10]) if len(h) > 10 else None
+    if path.startswith(ENGINE):
+        if sc in OPENS | {'creat'} and ret >= 0: fd_set(pid, ret, (frozenset(), bool(flags & O_CLOEXEC)), t, te)   # an engine path: no lookup
+        continue
     if sc == 'chdir' and ret == 0:
         r = resolve(path, pid, -100); cwd[pid] = next(iter(r))[1] if len(r) == 1 and next(iter(r))[0] == 'p' else None
     if sc == 'chroot' and ret == 0: cwd[pid] = '/'
@@ -423,6 +501,9 @@ for t, h, p in ev:
             pty.append('%s %s in %s (lane %d)' % (sc, q, f, lane))
         r = {x for x in full if not (x[0] == 'p' and kernel_object(x[1]))}
         if real and real != next((v for k, v in full if k == 'p'), None) and not kernel_object(real): r.add(('p', real))   # L3 realpath
+        if q == '' and qi == 0 and dfd >= 0 and sc in EMPTY_OK and flags & 0x1000 and not writes:   # P-B4: an AT_EMPTY_PATH lookup is a lookup of fd dfd's file
+            r = fd_lookup(pid, dfd, t, te)
+        if qi == 0 and sc in OPENS | {'creat'} and ret >= 0: fd_set(pid, ret, (frozenset(r), bool(flags & O_CLOEXEC) if sc != 'creat' else False), t, te)   # I7
         look[f] |= r
         nx = nextfile(lane, f)
         if nx: look[nx] |= r   # R10-1
