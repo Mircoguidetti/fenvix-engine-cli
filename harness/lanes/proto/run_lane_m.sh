@@ -15,7 +15,10 @@
 # Probe Q's read-set data (lane mode): the server's per-relation counters at every main hold (stats-<id>.json) and at
 # the end, after the job's backends have exited (stats-end.json, catalog.json); at the pre hold the plain fingerprint
 # (prefp, C1's idempotence check against the prelude's). The lane side's reset-hold fingerprint is taken from a copy
-# (pg_basebackup, then a throwaway server on it), so the fingerprint's own reads never move the lane's counters.
+# (a low-level backup copied on the hold, then, after the release, a throwaway server on it recovered to the hold's stop
+# LSN: snapfp_hold, snapfp_after), so the fingerprint's own reads never move the lane's counters. Outputs of the reset-hold
+# fix: rh-<key>.* (the on-hold part), rsnap-<key>.log, overbound ("overbound <key> <ms>": WJ in lane mode, the cut not
+# provable in the scan), nolowlevel ("<key> <error>": WJ).
 # Reset holds ("R <key>" on the hold FIFO, from the worker after the first test's beforeEach hooks; ack on rack): for a
 # slice's first file (LANES/slices.json) the engine takes the service fingerprint (svcfp.py: plain and canon) and closes
 # the proxy interval (rbytes-<key>.json); other reset holds are acked at once.
@@ -43,25 +46,67 @@ stats(){ [ "$MODE" = lane ] && [ -z "${NODB:-}" ] || return 0
     [ "$k" = 0 ] || echo "$3" >> $S/unflushed
     echo "$3 $i" >> $S/flushwait; fi
   PGPASSWORD=$DBPASS python3 $H/readset.py ${2:-stats} 127.0.0.1 15432 $DBUSER $DBNAME > $1 2>&1; return 0; }
-ht(){ echo "$1 $2 $(date +%s%N)" >> $S/holdtimes; }
-copyfp(){ # KEY : the lane's fingerprint at a reset hold, from a copy of its database (no read in the lane's server)
-  local c=/var/lib/postgresql/rsnap-$1; local t=$(date +%s%N)
-  chroot $D/img $SUEX postgres pg_basebackup -h /var/run/postgresql -p 15432 -U $DBUSER -D $c -X stream -c fast > $S/rsnap-$1.log 2>&1
-  rm -f $D/img$c/postmaster.pid
-  chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/lib/postgresql/$(cat $PG/major 2>/dev/null)/bin $SUEX postgres postgres -D $c -c listen_addresses=127.0.0.1 -p 15433 -c unix_socket_directories=/tmp >> $S/rsnap-$1.log 2>&1 & local cp=$!
-  for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15433 && break; sleep 0.05; done
-  FP_ITEMS=$S/rfp-$1.items python3 $H/svcfp.py 15433 $S/jobstart-fn.txt > $S/rfp-$1.txt 2>&1
+ht(){ HT=$(date +%s%N); echo "$1 $2 $HT" >> $S/holdtimes; }
+# The reset-hold fix (new-brain main-eng-review-reset-hold-20261205.md, finding 1 with the round-1 patches): the lane's
+# fingerprint at a reset hold is still taken from a copy of its database (no read in the lane's server: the read-set
+# counters stay still), but only the copy is made on the hold (snapfp_hold); the copy server, svcfp, CAPDUMP and the
+# teardown run after the release (snapfp_after), one at a time per lane.
+RB=${RHOLD_BOUND_MS:-1000}   # the bound on the worker's wait, R to rack: DECLARED (rule 10) from capir's MEASURED sensitivity (fails from 7000 ms, passes at 6000 ms); not a measured safe length
+RQ=""                        # the queued after-parts (pids), waited for at __exit
+snapfp_hold(){ # KEY T0 BOUND_MS (0: no bound) : sets RHS to ok, tablespace, copyfail, nolow or over
+  local k=$1 t0=$2 b=$3 c=/var/lib/postgresql/rsnap-$1 P=$S/rh-$1 L=$S/rsnap-$1.log; local C=$D/img$c dl=$(( $2 + $3*1000000 )) hp m
+  RHS=ok; rm -rf $C $P.psql
+  m=$(cat $PG/major 2>/dev/null)
+  if ! [ "${m:-0}" -ge 15 ] 2>/dev/null; then   # P-I4: no pg_backup_start below 15: WJ at once, no slow fallback
+    RHS=nolow; echo "$k Postgres major ${m:-unknown} is below 15" >> $S/nolowlevel
+    echo "reset hold: no low-level backup (Postgres major ${m:-unknown} is below 15)" | tee -a $L > $S/rfp-$k.txt; return; fi
+  # P-B3, the disk gate: the store's free space must be at least twice the lane's data directory; else wait (in the bound)
+  local need=$(( 2 * $(du -sk $D/img$PGD 2>/dev/null | cut -f1) ))
+  while [ "$(df -k --output=avail $D/iu | tail -1)" -lt $need ]; do
+    if [ $b -gt 0 ] && [ $(date +%s%N) -ge $dl ]; then RHS=over; break; fi; sleep 0.05; done
+  if [ $RHS = ok ]; then   # P-I2: the on-hold part runs under a timeout equal to the bound, as its own process group
+    rm -f $P.pg; setsid -w bash $H/rhold_hold.sh $P $D/img$PGD $C fenvix_r_$n & hp=$!
+    while [ ! -e $P.psql ] && kill -0 $hp 2>/dev/null; do
+      if [ $b -gt 0 ] && [ $(date +%s%N) -ge $dl ]; then
+        [ -s $P.pg ] && kill -KILL -- -$(cat $P.pg) 2>/dev/null; kill -KILL $hp 2>/dev/null; RHS=over; break; fi; sleep 0.01; done
+    wait $hp 2>/dev/null
+  fi
+  if [ $RHS = over ]; then   # the session ends with psql: the backup is aborted, the slot dropped; the copy is deleted
+    echo "reset hold over bound: on-hold part stopped at $(( ($(date +%s%N)-t0)/1000000 )) ms (bound $b ms)" | tee -a $L > $S/rfp-$k.txt
+    rm -rf $C & return; fi
+  if [ ! -e $P.copy ]; then   # P-I4: the slot or pg_backup_start refused (psql ended before the copy)
+    RHS=nolow; m=$(grep -m1 . $P.err 2>/dev/null); echo "$k ${m:-psql exit $(cat $P.psql 2>/dev/null)}" >> $S/nolowlevel
+    echo "reset hold: no low-level backup (${m:-psql exit $(cat $P.psql 2>/dev/null)})" | tee -a $L > $S/rfp-$k.txt; rm -rf $C & return; fi
+  m=$(cat $P.copy)
+  if [ "$m" = tablespace ]; then RHS=tablespace; m="reset hold: tablespace, no split copy"   # P-B1
+  elif [ "$m" != ok ]; then RHS=copyfail; m="reset hold: $m"                                # P-B2
+  elif [ "$(cat $P.psql)" != 0 ]; then RHS=copyfail; m="reset hold: copy failed: pg_backup_stop: $(grep -m1 . $P.err)"
+  elif [ "$(cut -d' ' -f1 $P.wal 2>/dev/null)" != ok ]; then RHS=copyfail; m="reset hold: copy failed: $(cat $P.wal 2>/dev/null)"
+  else echo "on-hold part: $(( ($(date +%s%N)-t0)/1000000 )) ms from R; copy: $(cat $P.copy); wal: $(cat $P.wal)" >> $L; return; fi
+  echo "$m" | tee -a $L > $S/rfp-$k.txt; rm -rf $C & }   # no canon line: the boundary is not held (boundary.py judge, R5)
+snapfp_after(){ # KEY : after the release: the copy recovers to the stop LSN, then svcfp, CAPDUMP and the teardown
+  local k=$1 c=/var/lib/postgresql/rsnap-$1 t=$(date +%s%N) cp i; local C=$D/img$c
+  touch $C/recovery.signal; chown --reference=$C/PG_VERSION $C/recovery.signal
+  # finding 2: the recovery target is mandatory (the copy's WAL runs past the hold). M3: these settings change the
+  # copy's "item server" hash; the judge never reads the server item (svcfp leaves it out of plain and canon,
+  # readset.differing drops it), and it must never be added to the judge for copies.
+  printf "recovery_target_lsn = '%s'\nrecovery_target_action = promote\nrestore_command = '/bin/false'\n" "$(cat $S/rh-$k.stoplsn)" >> $C/postgresql.auto.conf
+  chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/lib/postgresql/$(cat $PG/major 2>/dev/null)/bin $SUEX postgres postgres -D $c -c listen_addresses=127.0.0.1 -p 15433 -c unix_socket_directories=/tmp -c hot_standby=off >> $S/rsnap-$k.log 2>&1 & cp=$!
+  for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15433 && break; kill -0 $cp 2>/dev/null || break; sleep 0.05; done
+  FP_ITEMS=$S/.rfp-$k.items python3 $H/svcfp.py 15433 $S/jobstart-fn.txt > $S/.rfp-$k.txt 2>&1
   # CAPDUMP (cap probe harness, patch P3): "KEY[:rel,rel...] ..." names holds; at a named hold the copy's relations
   # (the listed ones, else every user relation of the job's databases) are dumped, one sorted text row per line, to
   # rdump-KEY/<db>.<relation>.txt, before the copy goes. Unset: nothing is dumped.
-  local spec; for spec in ${CAPDUMP:-}; do [ "${spec%%:*}" = "$1" ] || continue
-    local want="" rels db r; [ "$spec" != "${spec#*:}" ] && want=$(echo "${spec#*:}" | tr ',' ' '); mkdir -p $S/rdump-$1
+  local spec; for spec in ${CAPDUMP:-}; do [ "${spec%%:*}" = "$k" ] || continue
+    local want="" rels db r; [ "$spec" != "${spec#*:}" ] && want=$(echo "${spec#*:}" | tr ',' ' '); mkdir -p $S/.rdump-$k
     for db in $(echo $DBNAME | tr ',' ' '); do
       rels=$want; [ -n "$rels" ] || rels=$(PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15433 -U $DBUSER -d $db -qAtX -c "select c.oid::regclass::text from pg_class c join pg_namespace n on n.oid=c.relnamespace where c.relkind in ('r','m','p') and n.nspname not in ('pg_catalog','information_schema','pg_toast') order by 1")
-      for r in $rels; do PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15433 -U $DBUSER -d $db -qAtX -c "select t::text from $r t order by 1" > $S/rdump-$1/$db.$r.txt 2>&1; done
+      for r in $rels; do PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15433 -U $DBUSER -d $db -qAtX -c "select t::text from $r t order by 1" > $S/.rdump-$k/$db.$r.txt 2>&1; done
     done; done
-  kill -INT $cp; wait $cp 2>/dev/null; rm -rf $D/img$c
-  echo "reset fingerprint from a copy: $(( ($(date +%s%N)-t)/1000000 )) ms" >> $S/rsnap-$1.log; }
+  kill -INT $cp 2>/dev/null; wait $cp 2>/dev/null; rm -rf $C
+  [ -e $S/.rfp-$k.items ] && mv $S/.rfp-$k.items $S/rfp-$k.items; [ -d $S/.rdump-$k ] && mv $S/.rdump-$k $S/rdump-$k
+  mv $S/.rfp-$k.txt $S/rfp-$k.txt   # finding 4: written under temporary names, then renamed
+  echo "after-part (copy server, svcfp, CAPDUMP, teardown): $(( ($(date +%s%N)-t)/1000000 )) ms" >> $S/rsnap-$k.log; }
 mark(){ { [ "$MODE" = wj ] || [ -n "${NODB:-}" ]; } && return 0; python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX);s.connect(sys.argv[1]);s.sendall(b'mark\n');print(s.recv(1<<20).decode().strip())" $S/proxy.sock > $1 2>&1; }
 D=$S/pg
 if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project with no service
@@ -100,18 +145,26 @@ fi
 FIRSTS=""; LAST=""
 while :; do
   read id rest < $C/hold
-  [ "$id" = __exit ] && break
+  [ "$id" = __exit ] && { [ -n "$RQ" ] && wait $RQ; break; }   # finding 4: the queue ends before the lane does
   if [ "$id" = R ]; then   # a reset hold, key in $rest
-    ht rarr $rest
+    ht rarr $rest; T0=$HT; RHS=""
     case " $FIRSTS " in *" $rest "*)
-      if [ -z "${NODB:-}" ] && { [ "$MODE" = lane ] || [ "$MODE" = fresh ]; }; then copyfp $rest
+      if [ -z "${NODB:-}" ] && [ "$MODE" = lane ]; then snapfp_hold $rest $T0 $RB
+      elif [ -z "${NODB:-}" ] && [ "$MODE" = fresh ]; then   # P-B3: the lane ends at this hold: both parts, in order, no bound
+        snapfp_hold $rest $T0 0; [ "$RHS" = ok ] && snapfp_after $rest
       elif [ -z "${NODB:-}" ]; then FP_ITEMS=$S/rfp-$rest.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/rfp-$rest.txt 2>&1; fi
       mark $S/rbytes-$rest.json
       python3 $H/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-R$rest.txt;;
     esac
     if [ "$MODE" = verify ]; then echo killed > $S/main-exit; kill -9 -1 2>/dev/null; break; fi
     if [ "$MODE" = fresh ]; then case " $FIRSTS " in *" $rest "*) echo killed > $S/main-exit; kill -9 -1 2>/dev/null; break;; esac; fi
-    ht rack $rest; echo ok > $C/rack; continue
+    ht rack $rest; echo ok > $C/rack
+    if [ -n "$RHS" ] && [ "$MODE" = lane ]; then
+      m=$(( (HT-T0)/1000000 ))   # finding 3: the worker's wait, R to rack, over the bound: WJ in lane mode, overbound in the scan
+      [ "$RHS" = over ] || [ $m -gt $RB ] && echo "overbound $rest $m" >> $S/overbound
+      [ "$RHS" = ok ] && { ( exec 9> $S/rq.lock; flock 9; snapfp_after $rest ) & RQ="$RQ $!"; }   # finding 4: one per lane at a time
+    fi
+    continue
   fi
   ht arr $id
   python3 $H/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-$id.txt

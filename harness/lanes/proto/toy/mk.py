@@ -89,6 +89,19 @@ FIX['fx20'] = 'fx20'
 # table; f1 (the first file of slice 2) reads it. The boundary of slice 2 must not be held (fp2.sh hashes only permanent
 # relations, so an unlogged table's content is invisible to the fingerprint).
 FIX['fx21'] = 'fx21'
+# The reset-hold fix (main-eng-review-reset-hold-20261205.md and its round-1 patches):
+# fx22 (F3; 2 lanes, CUTS=1): f0's first beforeEach writes a row into the permanent table x; f1 reads x. Slice 2's
+# boundary must not be held (the reset fingerprint differs, f1 reads x).
+FIX['fx22'] = 'fx22'
+# fx23 (F9, the reviewer's fixture T; 2 lanes, CUTS=1): each file's first beforeEach makes the tablespace fx23ts (a
+# directory in the lane server's root, made by the server through COPY TO PROGRAM) and an unlogged table tu in it with
+# 600 rows, if missing; the body waits 3 s (an after-part would have run by then) and logs tu's row count, which must
+# stay 600. Each reset hold that pays must log "reset hold: tablespace, no split copy"; slice 2's boundary is not held.
+FIX['fx23'] = 'fx23'
+# fx24 (F10, the reviewer's fixtures C and W; run as a scan): each file's first beforeEach spawns fx24/churn.mjs, a
+# separate job process that for 4 s creates and drops tables, spills a sort to disk and runs CHECKPOINT, so files vanish
+# under the reset hold's copy; the body waits for it. Every reset hold must give a canon line.
+FIX['fx24'] = 'fx24'
 FX20 = ['F5b', 'F6', 'F7', 'F8', 'F8b', 'F9', 'F9b', 'F9c', 'F9d', 'F10', 'F12']
 # fx13 (engine findings E1): a 2-byte character cut at byte 199. f0 writes '/tmp/sx/' + 100 x 'é' + '/f' + 50 x 'é'
 # (310 bytes) through the relative path from /tmp (cut at 199 on a character boundary); f1 reads it through its absolute
@@ -171,6 +184,60 @@ it('f%02d %s', async () => {
     await globalThis.db.query('select 1');
 });
 ''' % (i, (['writer', 'plain'] + FX20)[i], b))
+        continue
+    if files == 'fx22':
+        os.makedirs(D + '/fx22', exist_ok=True)
+        open(D + '/fx22/f0.test.mjs', 'w').write('''import { it, beforeEach } from 'vitest';
+beforeEach(async () => { await globalThis.db.query("insert into x values (22, 'f0 beforeEach') on conflict do nothing"); });
+it('f0 writes x in its first beforeEach', async () => { await globalThis.db.query('select 1'); });
+''')
+        open(D + '/fx22/f1.test.mjs', 'w').write('''import { it } from 'vitest';
+it('f1 reads x', async () => { console.log('FX22 x rows: ' + (await globalThis.db.query('select count(*)::int as n from x')).rows[0].n); });
+''')
+        continue
+    if files == 'fx23':
+        os.makedirs(D + '/fx23', exist_ok=True)
+        for i in range(2):
+            open('%s/fx23/f%d.test.mjs' % (D, i), 'w').write('''import { it, beforeEach } from 'vitest';
+let first = true;
+beforeEach(async () => {
+    if (!first) return; first = false; const q = (s) => globalThis.db.query(s);
+    if ((await q("select count(*)::int as n from pg_tablespace where spcname = 'fx23ts'")).rows[0].n === 0) {
+        await q("copy (select 1) to program 'mkdir -p /var/lib/postgresql/fx23ts'");
+        await q("create tablespace fx23ts location '/var/lib/postgresql/fx23ts'");
+    }
+    await q('create unlogged table if not exists tu(v int) tablespace fx23ts');
+    if ((await q('select count(*)::int as n from tu')).rows[0].n === 0) await q('insert into tu select generate_series(1, 600)');
+});
+it('f%d: the lane keeps its unlogged rows', async () => {
+    await new Promise(r => setTimeout(r, 3000));
+    console.log('FX23 f%d tu rows after the reset hold: ' + (await globalThis.db.query('select count(*)::int as n from tu')).rows[0].n);
+});
+''' % (i, i))
+        continue
+    if files == 'fx24':
+        os.makedirs(D + '/fx24', exist_ok=True)
+        open(D + '/fx24/churn.mjs', 'w').write('''import pg from 'pg';
+const c = new pg.Client({ connectionString: process.env.TEST_DATABASE_URL }); await c.connect();
+const end = Date.now() + 4000; let n = 0;
+while (Date.now() < end) {
+    const t = 'churn' + process.pid + '_' + (n++);
+    await c.query(`create table ${t} as select g from generate_series(1, 2000) g`); await c.query(`drop table ${t}`);
+    await c.query("set work_mem = '64kB'"); await c.query('select count(*) from (select g from generate_series(1, 50000) g order by g desc) s');
+    await c.query('checkpoint');
+}
+await c.end();
+''')
+        for i in range(4):
+            open('%s/fx24/f%d.test.mjs' % (D, i), 'w').write('''import { it, beforeEach } from 'vitest';
+import { spawn } from 'node:child_process';
+let child = null;
+beforeEach(() => { if (!child) child = spawn('node', [new URL('./churn.mjs', import.meta.url).pathname], { stdio: 'inherit' }); });
+it('f%d waits for the churn', async () => {
+    if (child.exitCode === null) await new Promise(r => child.on('exit', r));
+    await globalThis.db.query("insert into w(v) values ('f%d')");
+});
+''' % (i, i))
         continue
     if files == 'fx21':
         os.makedirs(D + '/fx21', exist_ok=True)

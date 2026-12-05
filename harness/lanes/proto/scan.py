@@ -10,11 +10,12 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import boundary, readset  # noqa: E402
 
 
-def cut(k, n, serial, fresh, stats, cat, db, unflushed=frozenset()):
+def cut(k, n, serial, fresh, stats, cat, db, unflushed=frozenset(), over=None):
     """serial[k], fresh[k]: {'fp': svcfp text, 'bytes': proxy mark list, 'items': fingerprint item lines};
     stats: {'pre': counters, 0..n-1: counters at the hold after file k}; unflushed: hold ids whose sample was taken
     with client backends left. Returns {provable, why, differing, first_reader}."""
     out = {'k': k, 'provable': False, 'differing': [], 'first_reader': None}
+    if over and k in over: out['why'] = over[k]; return out   # the reset-hold fix, P-B3: either side's hold for k listed
     if k not in fresh or fresh[k] is None: out['why'] = 'fresh-at-%d did not reach the reset hold' % k; return out
     if k not in serial or serial[k] is None: out['why'] = 'the serial scan did not reach the reset hold of file %d' % k; return out
     held, why = boundary.judge(fresh[k]['fp'], serial[k]['fp'], fresh[k]['bytes'], serial[k]['bytes'], [])
@@ -95,7 +96,19 @@ if __name__ == '__main__':
     stats = {'pre': ld(A + '/stats-pre.json')}; stats.update({i: ld('%s/stats-%s.json' % (A, order[i])) for i in range(n)})
     unfl = {('pre' if h == 'pre' else order.index(h)) for h in (rd(A + '/unflushed') or '').split() if h == 'pre' or h in order}
     cat = ld(A + '/catalog.json') or {}
-    cuts = {k: cut(k, n, serial, fresh, stats, cat, os.environ.get('READSET_DB', 'rekey_test'), unfl) for k in range(1, n)}
+    over = {}   # the reset-hold fix (P-B3, P-I2, P-I4): k's hold over the bound or with no low-level backup, on either side
+    for i, d in [(i, A) for i in range(n)] + [(i, '%s/rec/f%d' % (R, i)) for i in range(1, n)]:
+        for x in (rd(d + '/overbound') or '').splitlines():
+            if x.split()[1:2] == [order[i]]: over.setdefault(i, 'reset hold over bound (%s ms)' % x.split()[2])
+        for x in (rd(d + '/nolowlevel') or '').splitlines():
+            if x.split()[:1] == [order[i]]: over.setdefault(i, 'reset hold: no low-level backup (%s)' % x.split(' ', 1)[1])
+    rr = {}
+    for x in (rd(A + '/holdtimes') or '').splitlines():
+        p = x.split()
+        if p[0] in ('rarr', 'rack'): rr.setdefault(p[1], set()).add(p[0])
+    for i in range(n):
+        if 'rarr' in rr.get(order[i], ()) and 'rack' not in rr[order[i]]: over.setdefault(i, 'reset hold over bound (no release)')
+    cuts = {k: cut(k, n, serial, fresh, stats, cat, os.environ.get('READSET_DB', 'rekey_test'), unfl, over) for k in range(1, n)}
     # file times (per-file arm, holds excluded): from hold arrival/ack times
     ht = {}
     for l in (rd(A + '/holdtimes') or '').splitlines():

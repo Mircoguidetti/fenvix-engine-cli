@@ -194,6 +194,24 @@ if len(LANES) > 1:
         for b in bnd:
             emit('boundary %s: %s' % (b.get('slice'), 'HELD' if b.get('held') else 'FAILED: ' + b.get('why', '?')))
             if not b.get('held'): red.append('boundary of slice %s failed: %s' % (b.get('slice'), b.get('why', '?')))
+# --- the reset-hold fix (finding 3, P-I2, P-I4): a lane's reset hold over the bound, a reset hold with an arrival and no
+# release at the lane's end, or no low-level backup: WJ
+for l in LANES:
+    def _rd(x):
+        try: return open('%s/%d/%s' % (D, l, x)).read().splitlines()
+        except OSError: return []
+    for x in _rd('overbound'):
+        p = x.split()
+        red.append('reset hold over bound: lane %d %s %s ms' % (l, p[1], p[2]))
+    for x in _rd('nolowlevel'):
+        red.append('reset hold: no low-level backup (%s) (lane %d %s)' % (x.split(' ', 1)[1], l, x.split(' ', 1)[0]))
+    ra, rk = [], set()
+    for x in _rd('holdtimes'):
+        p = x.split()
+        if p[0] == 'rarr': ra.append(p[1])
+        elif p[0] == 'rack': rk.add(p[1])
+    for k in ra:
+        if k not in rk: red.append('reset hold over bound: lane %d %s (no release at the lane\'s end)' % (l, k))
 # --- B4 and the decision (M6: anything unproven goes to WJ; overlap runs count through their own verdict)
 unp = [f for f in ORDER if verdict.get(f, ('UNPROVEN',))[0] != 'PROVEN']
 netdoor = [f for f in unp if re.search(r'door: (connect|sendto|sendmsg|bind)|job-start port|LIVE lookup', verdict.get(f, ('', ''))[1])]
