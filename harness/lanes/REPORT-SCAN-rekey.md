@@ -1,0 +1,199 @@
+# Provability scan: rekey (scan-b)
+
+## Determinism probe
+
+The coordinator ordered this on 2026-12-04: finding 8 of `main-eng-review-cap-work-list-20261204.md`, as replaced by Patch P.
+- **App:** rekey 1/4, rekey at 7e6f856.
+- **Proto:** claude/m0-lanes b3439cb (the "Cap probe harness" head), one run.
+- **Measurement:** every number is MEASURED on this container (4 CPU, 16087 MiB) unless marked otherwise.
+
+### Setup
+
+- **Engine:** `harness/lanes/proto` at b3439cb1b, extracted with `git archive` into the scratch directory `/srv/pb34`. No file was changed.
+  - Its `rekey/` folder is cmp-identical to claude/scan-b's (`diff -r`: no difference).
+- **Run:** `/srv/pb34/rk-det.sh`, copied into `harness/lanes/scan-out/rekey-det/rk-det.sh`. Steps:
+  1. `docker rm -f` of every container.
+  2. `rekey/setup.sh 7e6f856148c568a9de8cbf56adc3532c179f7afc`. This container had no rekey checkout and no rekey services, so they were made fresh. All 9 steps passed (`setup-steps.txt`).
+  3. `APP=rekey SERIAL2=1 CAPDUMP="F36 F2 F3 F4 F8" scan_app.sh 1/4 /srv/tri/rekey-det-1/run`.
+  4. `classes.py probe /srv/tri/rekey-det-1/run/scan /srv/tri/rekey-det-1/run/scan.json`.
+- **Settings, as ordered:**
+  - **`SERIAL2=1`:** `plan.json` has `"serial2": true`, `serial2.txt` = 1, and lanes 1 and 2 each ran the full serial order, F0..F110 (111 files).
+  - **The fresh side** is scan_app.sh's fresh-at-k phase: rec/f1..f110.
+  - **FP_ITEMS at every reset hold:** run_lane_m.sh always writes `rfp-<key>.items` at the reset hold, with `n=`/`lv=` (FP_COUNTS) since b3439cb. 108 of the 110 cuts have all three item files: rec/1, rec/2 and rec/f<k>.
+  - **`CAPDUMP` holds:** F36, plus the first 4 fingerprint-only cuts of shard 1's scan.json (`harness/lanes/scan/rekey/scan-1.json`): 2, 3, 4 and 8.
+    - "Fingerprint-only" uses classes.py's own `fp_only` rule: not provable, the why starts with "service fingerprint", and it has no "did not reach", "unflushed" or "bytes since".
+    - Every one of the 5 holds has 89 relation dumps in rec/1, rec/2 and rec/f<k>.
+- **Baseline:** the p5 data in new-brain `fixtures/cap-work-list-probe/p5`, with `classify3.out` and M0's fixture 5.
+- **Comparison side:** this run's serial at k, rec/1 (serial A), as classes.py does. Serial B is rec/2.
+- **Machine:** the run had the machine alone, except for M0's read-only pgattr.py and pgwhy.py at `nice -n 19` for about 1 minute during its lanes phase (the yourtal cross-lane check). The classes do not depend on time. The per-file times, and so `longest`, are ESTIMATED upper bounds, as in REPORT-SCAN.md.
+
+### The run
+
+**Phases** (ms, `phases.txt`; serial wall 258577 ms):
+
+| prep | pgcopy | store | index | prelude | lanes | verify | fresh | analysis | total |
+|---|---|---|---|---|---|---|---|---|---|
+| 6194 | 3936 | 28 | 6639 | 51438 | 1049701 | 47 | 713464 | 642129 | 2493037 |
+
+**Sensor** (`sensor-stop.txt`): trace.out has 15330028 records, **lost-lines 0**, wait-status 0; trace-p.out has lost-lines 0.
+
+**Lanes A and B against the configured serial** (results.json):
+
+| Run | Tests | Passed | Failed | Skipped |
+|---|---|---|---|---|
+| serial A (rec/1) | 1036 | 1017 | 14 | 5 |
+| serial B (rec/2) | 1036 | 1017 | 14 | 5 |
+| the configured serial | 1036 | 1035 | 1 | 0 |
+
+- Lanes A and B fail the same 14 tests.
+- 13 of the 14 pass in the configured serial. They are in `test/analytics-cache.test.ts`, `test/ssrf-guard.test.ts` and `test/webhook-endpoint-isolation.test.ts`: lane reds of ours. The 14th is red in serial too.
+- These reds do not enter the classes, which compare database items only.
+
+**scan.json** (this run, rec/1 as the lane):
+- S 1, 0 provable cuts, longest 598.7 s;
+- "does not fit (S < 4); doors also present";
+- door kinds: DNS (with the prelude door 8.8.4.4:53 and 8.8.8.8:53), Redis, loopback, unix socket, other.
+
+### `classes.py probe`, in full
+
+```
+$ python3 harness/lanes/proto/classes.py probe /srv/tri/rekey-det-1/run/scan /srv/tri/rekey-det-1/run/scan.json
+rekey_test api_keys noise cuts: F1:noise F5:noise F6:noise F11:noise F12:noise F13:noise F16:noise F19:noise F22:noise F23:noise F38:noise F39:noise F41:noise F45:noise F47:noise F53:noise F54:noise F55:noise F57:noise F60:noise F63:noise F64:noise F65:noise F68:noise F70:noise F71:noise F72:noise F75:noise F77:noise F79:noise F88:noise F91:noise
+rekey_test application_grants noise cuts: F77:noise F88:noise
+rekey_test application_roles noise cuts: F1:noise F5:noise F6:noise F11:noise F12:noise F13:noise F16:noise F17:noise F19:noise F22:noise F23:noise F27:noise F28:noise F30:noise F31:noise F35:noise F38:noise F39:noise F40:noise F41:noise F42:noise F45:noise F47:noise F53:noise F54:noise F55:noise F56:noise F57:noise F60:noise F63:noise F64:noise F65:noise F68:noise F70:noise F71:noise F72:noise F75:noise F77:noise F79:noise F88:noise F89:noise F91:noise F95:noise F103:noise
+rekey_test applications noise cuts: F1:noise F5:noise F6:noise F11:noise F12:noise F13:noise F16:noise F17:noise F19:noise F22:noise F23:noise F27:noise F28:noise F30:noise F31:noise F35:noise F38:noise F39:noise F40:noise F41:noise F42:noise F45:noise F47:noise F53:noise F54:noise F55:noise F56:noise F57:noise F60:noise F63:noise F64:noise F65:noise F68:noise F70:noise F71:noise F72:noise F75:noise F77:noise F79:noise F88:noise F89:noise F91:noise F95:noise F103:noise
+rekey_test billing_credentials noise cuts: F6:noise F11:noise F22:noise F27:noise F38:noise F41:noise F53:noise F63:noise F68:noise F72:noise F75:noise F79:noise F89:noise F91:noise
+rekey_test billing_events noise cuts: F6:noise F11:noise F22:noise F27:noise F28:noise F38:noise F41:noise F53:noise F56:noise F63:noise F68:noise F72:noise F75:noise F79:noise F89:noise F91:noise
+rekey_test coupon_amounts noise cuts: F63:noise
+rekey_test coupons noise cuts: F63:noise
+rekey_test email_logs noise cuts: F1:noise F5:noise F6:noise F7:noise F11:noise F12:noise F13:noise F16:noise F17:noise F19:noise F22:noise F27:noise F28:noise F30:noise F35:noise F38:noise F39:noise F40:noise F41:noise F45:noise F47:noise F53:noise F55:noise F56:noise F60:noise F63:noise F64:noise F68:noise F70:noise F72:noise F75:noise F77:noise F79:noise F88:noise F89:noise F91:noise F94:noise
+rekey_test end_users noise cuts: F11:noise F19:noise F28:noise F38:noise F41:noise F53:noise F56:noise F60:noise F63:noise F64:noise F72:noise F75:noise F77:noise F79:noise F88:noise F91:noise
+rekey_test organization_roles noise cuts: F1:noise F5:noise F6:noise F11:noise F12:noise F13:noise F16:noise F17:noise F19:noise F22:noise F23:noise F27:noise F28:noise F30:noise F31:noise F35:noise F38:noise F39:noise F40:noise F41:noise F42:noise F45:noise F47:noise F53:noise F54:noise F55:noise F56:noise F57:noise F60:noise F63:noise F64:noise F65:noise F68:noise F70:noise F71:noise F72:noise F75:noise F77:noise F79:noise F88:noise F89:noise F91:noise F95:noise F103:noise
+rekey_test pg_class leftover cuts: F9:leftover F25:leftover F43:leftover F44:leftover F47:leftover F60:leftover F68:leftover F70:leftover F77:leftover F83:leftover F84:leftover F85:leftover F98:leftover F99:leftover F107:leftover F108:leftover F109:leftover F110:leftover
+rekey_test plan_entitlements noise cuts: F95:noise
+rekey_test plan_prices noise cuts: F6:noise F11:noise F27:noise F28:noise F38:noise F41:noise F53:noise F56:noise F63:noise F68:noise F72:noise F75:noise F79:noise F91:noise
+rekey_test plans noise cuts: F6:noise F11:noise F27:noise F28:noise F38:noise F41:noise F53:noise F56:noise F63:noise F68:noise F72:noise F75:noise F79:noise F91:noise F95:noise
+rekey_test refresh_tokens noise cuts: F11:noise F19:noise F28:noise F38:noise F41:noise F53:noise F60:noise F63:noise F64:noise F72:noise F75:noise F79:noise F91:noise
+rekey_test security_events mixed cuts: F1:noise F2:mixed F3:mixed F4:mixed F5:mixed F6:mixed F7:mixed F8:mixed F9:mixed F10:mixed F11:mixed F12:mixed F13:mixed F14:mixed F15:mixed F16:mixed F17:mixed F18:mixed F19:mixed F20:mixed F21:mixed F22:mixed F23:mixed F24:mixed F25:mixed F26:mixed F27:mixed F28:mixed F29:mixed F30:mixed F31:mixed F32:mixed F33:mixed F34:mixed F35:mixed F36:mixed F37:mixed F38:mixed F39:mixed F40:mixed F41:mixed F42:mixed F43:mixed F44:mixed F45:mixed F46:mixed F47:mixed F48:mixed F49:mixed F50:mixed F51:mixed F52:mixed F53:mixed F54:mixed F55:mixed F56:mixed F57:mixed F58:mixed F59:mixed F60:mixed F61:mixed F62:mixed F63:mixed F64:mixed F65:mixed F66:mixed F68:mixed F69:mixed F70:mixed F71:mixed F72:mixed F73:mixed F74:mixed F75:mixed F77:mixed F78:mixed F79:mixed F80:mixed F81:mixed F82:mixed F83:mixed F84:mixed F85:mixed F86:mixed F87:mixed F88:mixed F89:mixed F90:mixed F91:mixed F92:mixed F93:mixed F94:mixed F95:mixed F96:mixed F97:mixed F98:mixed F99:mixed F100:mixed F101:mixed F102:mixed F103:mixed F104:mixed F105:mixed F106:mixed F107:mixed F108:mixed F109:mixed F110:mixed
+rekey_test signing_keys mixed cuts: F3:noise F4:mixed F5:mixed F6:mixed F7:mixed F8:mixed F9:mixed F10:mixed F11:mixed F12:mixed F13:mixed F14:mixed F15:mixed F16:mixed F17:mixed F18:mixed F19:noise F20:mixed F21:mixed F22:mixed F23:mixed F24:mixed F25:mixed F26:mixed F27:mixed F28:mixed F29:mixed F30:mixed F31:mixed F32:mixed F33:mixed F34:mixed F35:mixed F36:mixed F37:mixed F38:mixed F39:mixed F40:mixed F41:mixed F42:mixed F43:mixed F44:mixed F45:mixed F46:mixed F47:mixed F48:mixed F49:mixed F50:mixed F51:mixed F52:mixed F53:mixed F54:mixed F55:mixed F56:mixed F57:mixed F58:mixed F59:mixed F60:mixed F61:mixed F62:mixed F63:mixed F64:mixed F65:mixed F66:mixed F68:mixed F69:mixed F70:mixed F71:mixed F72:mixed F73:mixed F74:mixed F75:mixed F77:mixed F78:mixed F79:mixed F80:mixed F81:mixed F82:mixed F83:mixed F84:mixed F85:mixed F86:mixed F87:mixed F88:mixed F89:mixed F90:mixed F91:mixed F92:mixed F93:noise F94:mixed F95:mixed F96:mixed F97:mixed F98:mixed F99:mixed F100:mixed F101:mixed F102:mixed F103:mixed F104:mixed F105:mixed F106:mixed F107:mixed F108:mixed F109:mixed F110:mixed
+rekey_test subscriptions noise cuts: F91:noise
+rekey_test support_capabilities noise cuts: F13:noise F16:noise
+rekey_test tenant_email_verification_tokens noise cuts: F1:noise F5:noise F6:noise F7:noise F12:noise F13:noise F16:noise F17:noise F19:noise F22:noise F27:noise F28:noise F30:noise F35:noise F39:noise F40:noise F41:noise F45:noise F47:noise F53:noise F55:noise F56:noise F63:noise F68:noise F70:noise F72:noise F75:noise F77:noise F79:noise F88:noise F89:noise F91:noise F94:noise
+rekey_test tenant_invitations noise cuts: F77:noise F88:noise
+rekey_test tenant_mcp_refresh_tokens mixed cuts: F4:noise F5:mixed F6:mixed F7:mixed F8:mixed F9:mixed F10:mixed F11:mixed F12:mixed F13:mixed F14:mixed F15:mixed F16:mixed F17:mixed F18:mixed F19:mixed F20:mixed F21:mixed F22:mixed F23:mixed F24:mixed F25:mixed F26:mixed F27:mixed F28:mixed F29:mixed F30:mixed F31:mixed F32:mixed F33:mixed F34:mixed F35:mixed F36:mixed F37:mixed F38:mixed F39:mixed F40:mixed F41:mixed F42:mixed F43:mixed F44:mixed F45:mixed F46:mixed F47:mixed F48:mixed F49:mixed F50:mixed F51:mixed F52:mixed F53:mixed F54:mixed F55:mixed F56:mixed F57:mixed F58:mixed F59:mixed F60:mixed F61:mixed F62:mixed F63:mixed F64:mixed F65:mixed F66:mixed F68:mixed F69:mixed F70:mixed F71:mixed F72:mixed F73:mixed F74:mixed F75:mixed F77:mixed F78:mixed F79:mixed F80:mixed F81:mixed F82:mixed F83:mixed F84:mixed F85:mixed F86:mixed F87:mixed F88:mixed F89:mixed F90:mixed F91:mixed F92:mixed F93:mixed F94:mixed F95:mixed F96:mixed F97:mixed F98:mixed F99:mixed F100:mixed F101:mixed F102:mixed F103:mixed F104:mixed F105:mixed F106:mixed F107:mixed F108:mixed F109:mixed F110:mixed
+rekey_test tenant_memberships noise cuts: F1:noise F5:noise F6:noise F7:noise F12:noise F13:noise F16:noise F17:noise F19:noise F22:noise F27:noise F28:noise F30:noise F35:noise F39:noise F40:noise F41:noise F45:noise F47:noise F53:noise F55:noise F56:noise F63:noise F68:noise F70:noise F72:noise F75:noise F77:noise F79:noise F88:noise F89:noise F91:noise F94:noise
+rekey_test tenant_oauth_auth_codes mixed cuts: F11:noise F12:mixed F13:mixed F14:mixed F15:mixed F16:mixed F17:mixed F18:mixed F19:mixed F20:mixed F21:mixed F22:mixed F23:mixed F24:mixed F25:mixed F26:mixed F27:mixed F28:mixed F29:mixed F30:mixed F31:mixed F32:mixed F33:mixed F34:mixed F35:mixed F36:mixed F37:mixed F38:mixed F39:mixed F40:mixed F41:mixed F42:mixed F43:mixed F44:mixed F45:mixed F46:mixed F47:mixed F48:mixed F49:mixed F50:mixed F51:mixed F52:mixed F53:mixed F54:mixed F55:mixed F56:mixed F57:mixed F58:mixed F59:mixed F60:mixed F61:mixed F62:mixed F63:mixed F64:mixed F65:mixed F66:mixed F68:mixed F69:mixed F70:mixed F71:mixed F72:mixed F73:mixed F74:mixed F75:mixed F77:mixed F78:mixed F79:mixed F80:mixed F81:mixed F82:mixed F83:mixed F84:mixed F85:mixed F86:mixed F87:mixed F88:mixed F89:mixed F90:mixed F91:mixed F92:mixed F93:mixed F94:mixed F95:mixed F96:mixed F97:mixed F98:mixed F99:mixed F100:mixed F101:mixed F102:mixed F103:mixed F104:mixed F105:mixed F106:mixed F107:mixed F108:mixed F109:mixed F110:mixed
+rekey_test tenant_oauth_clients mixed cuts: F4:noise F5:mixed F6:mixed F7:mixed F8:mixed F9:mixed F10:mixed F11:mixed F12:mixed F13:mixed F14:mixed F15:mixed F16:mixed F17:mixed F18:mixed F19:mixed F20:mixed F21:mixed F22:mixed F23:mixed F24:mixed F25:mixed F26:mixed F27:mixed F28:mixed F29:mixed F30:mixed F31:mixed F32:mixed F33:mixed F34:mixed F35:mixed F36:mixed F37:mixed F38:mixed F39:mixed F40:mixed F41:mixed F42:mixed F43:mixed F44:mixed F45:mixed F46:mixed F47:mixed F48:mixed F49:mixed F50:mixed F51:mixed F52:mixed F53:mixed F54:mixed F55:mixed F56:mixed F57:mixed F58:mixed F59:mixed F60:mixed F61:mixed F62:mixed F63:mixed F64:mixed F65:mixed F66:mixed F68:mixed F69:mixed F70:mixed F71:mixed F72:mixed F73:mixed F74:mixed F75:mixed F77:mixed F78:mixed F79:mixed F80:mixed F81:mixed F82:mixed F83:mixed F84:mixed F85:mixed F86:mixed F87:mixed F88:mixed F89:mixed F90:mixed F91:mixed F92:mixed F93:mixed F94:mixed F95:mixed F96:mixed F97:mixed F98:mixed F99:mixed F100:mixed F101:mixed F102:mixed F103:mixed F104:mixed F105:mixed F106:mixed F107:mixed F108:mixed F109:mixed F110:mixed
+rekey_test tenant_refresh_tokens noise cuts: F1:noise F5:noise F6:noise F7:noise F12:noise F13:noise F16:noise F17:noise F19:noise F22:noise F27:noise F28:noise F30:noise F35:noise F39:noise F40:noise F41:noise F45:noise F47:noise F53:noise F55:noise F56:noise F63:noise F68:noise F70:noise F72:noise F75:noise F77:noise F79:noise F88:noise F89:noise F91:noise F94:noise
+rekey_test tenant_users noise cuts: F1:noise F5:noise F6:noise F7:noise F12:noise F13:noise F16:noise F17:noise F19:noise F22:noise F27:noise F28:noise F30:noise F35:noise F39:noise F40:noise F41:noise F45:noise F47:noise F53:noise F55:noise F56:noise F63:noise F68:noise F70:noise F72:noise F75:noise F77:noise F79:noise F88:noise F89:noise F91:noise F94:noise
+rekey_test tenants noise cuts: F1:noise F5:noise F6:noise F7:noise F11:noise F12:noise F13:noise F16:noise F17:noise F19:noise F22:noise F23:noise F27:noise F28:noise F30:noise F31:noise F35:noise F38:noise F39:noise F40:noise F41:noise F42:noise F45:noise F47:noise F53:noise F54:noise F55:noise F56:noise F57:noise F60:noise F63:noise F64:noise F65:noise F68:noise F70:noise F71:noise F72:noise F75:noise F77:noise F79:noise F88:noise F89:noise F91:noise F94:noise F95:noise F103:noise
+rekey_test usage_meters noise cuts: F47:noise
+rekey_test webauthn_challenges mixed cuts: F87:noise F88:mixed F89:mixed F90:mixed F91:mixed F92:mixed F93:mixed F94:mixed F95:mixed F96:mixed F97:mixed F98:mixed F99:mixed F100:mixed F101:mixed F102:mixed F103:mixed F104:mixed F105:mixed F106:mixed F107:mixed F108:mixed F109:mixed F110:mixed
+rekey_test webhook_endpoints noise cuts: F13:noise F16:noise F27:noise F39:noise F45:noise
+ub_fp_only with noise removed: provable cuts 0, S 1, longest 598.7 s
+ub_fp_only with leftover or mixed removed: provable cuts 57, S 10, longest 89.5 s
+```
+
+(classes.err is empty.)
+
+### Class per item per cut
+
+The full per-cut classes are the `cuts:` lists above. Per item, counted over the 108 cuts:
+
+| Item (rekey_test) | Class | Cuts where it differs | noise | leftover | mixed |
+|---|---|---|---|---|---|
+| api_keys | noise | 32 | 32 | 0 | 0 |
+| application_grants | noise | 2 | 2 | 0 | 0 |
+| application_roles | noise | 44 | 44 | 0 | 0 |
+| applications | noise | 44 | 44 | 0 | 0 |
+| billing_credentials | noise | 14 | 14 | 0 | 0 |
+| billing_events | noise | 16 | 16 | 0 | 0 |
+| coupon_amounts | noise | 1 | 1 | 0 | 0 |
+| coupons | noise | 1 | 1 | 0 | 0 |
+| email_logs | noise | 37 | 37 | 0 | 0 |
+| end_users | noise | 16 | 16 | 0 | 0 |
+| organization_roles | noise | 44 | 44 | 0 | 0 |
+| pg_class | leftover | 18 | 0 | 18 | 0 |
+| plan_entitlements | noise | 1 | 1 | 0 | 0 |
+| plan_prices | noise | 14 | 14 | 0 | 0 |
+| plans | noise | 15 | 15 | 0 | 0 |
+| refresh_tokens | noise | 13 | 13 | 0 | 0 |
+| security_events | mixed | 108 | 1 | 0 | 107 |
+| signing_keys | mixed | 106 | 3 | 0 | 103 |
+| subscriptions | noise | 1 | 1 | 0 | 0 |
+| support_capabilities | noise | 2 | 2 | 0 | 0 |
+| tenant_email_verification_tokens | noise | 33 | 33 | 0 | 0 |
+| tenant_invitations | noise | 2 | 2 | 0 | 0 |
+| tenant_mcp_refresh_tokens | mixed | 105 | 1 | 0 | 104 |
+| tenant_memberships | noise | 33 | 33 | 0 | 0 |
+| tenant_oauth_auth_codes | mixed | 98 | 1 | 0 | 97 |
+| tenant_oauth_clients | mixed | 105 | 1 | 0 | 104 |
+| tenant_refresh_tokens | noise | 33 | 33 | 0 | 0 |
+| tenant_users | noise | 33 | 33 | 0 | 0 |
+| tenants | noise | 46 | 46 | 0 | 0 |
+| usage_meters | noise | 1 | 1 | 0 | 0 |
+| webauthn_challenges | mixed | 24 | 1 | 0 | 23 |
+| webhook_endpoints | noise | 5 | 5 | 0 | 0 |
+
+- **Leftover or mixed (8 items):** security_events, signing_keys, tenant_mcp_refresh_tokens, tenant_oauth_auth_codes, tenant_oauth_clients, webauthn_challenges (all mixed); pg_class (leftover).
+  - The 5 the p5 baseline named mixed are mixed here too, at 97 to 107 cuts each.
+  - Each also has 1 to 3 noise-only cuts.
+- **Noise (25 items):** the rest. They differ serial A against serial B, and their count and sequence measures are equal fresh against serial wherever they differ.
+
+**Row dumps at F36 (CAPDUMP),** rows per relation:
+
+| Relation | serial A | serial B | fresh | A = B (cmp) |
+|---|---|---|---|---|
+| signing_keys | 10 | 10 | 0 | no |
+| security_events | 1749 | 1748 | 1 | no |
+| tenant_oauth_clients | 25 | 25 | 0 | no |
+| tenant_oauth_auth_codes | 23 | 23 | 0 | no |
+| tenant_mcp_refresh_tokens | 27 | 27 | 0 | no |
+| tenants | 0 | 0 | 0 | yes |
+
+This is Probe Q's picture (P3): the tables hold rows in serial and are empty fresh.
+- That is leftover state: the earlier files' rows are still there at the cut.
+- The rows also differ between A and B, with the same counts. That part is noise: generated keys and timestamps.
+
+### The 3 needs-count items, settled
+
+On p5 these were needs-count: the hashes differ and there was no count to split them. This run's `n=` measures settle them. Values at three cuts, from rfp-F<k>.items (pg_class by its canonical `citem`, as classes.py and readset.differing use it):
+
+| Item | Cut | serial A | serial B | fresh |
+|---|---|---|---|---|
+| _prisma_migrations | F9, F36, F50 | 4733ba7c… n=165 | the same | the same |
+| pg_attribute | F9, F36, F50 | ea2fc093… n=6181 | the same | the same |
+| pg_class (citem) | F9 | 277dc79e… | 277dc79e… | f6d39692… |
+| pg_class (citem) | F36, F50 | 277dc79e… | 277dc79e… | 277dc79e… |
+
+- **_prisma_migrations: no class.** It never differs at any of the 108 cuts, serial against serial or fresh against serial (n=165 everywhere).
+- **pg_attribute: no class.** Same: it never differs (n=6181).
+- **pg_class: leftover,** at 18 cuts: F9, F25, F43, F44, F47, F60, F68, F70, F77, F83, F84, F85, F98, F99, F107, F108, F109, F110.
+  - Its canonical item is equal serial A against serial B at every cut, and differs fresh against serial at those 18.
+  - Its raw `item` hash does differ A against B (for example F50), but classes.py and the boundary judge the canonical one.
+
+### S under ub_fp_only with each class removed
+
+classes.py's own `outcome`, through `scan.largest`, on this run's scan.json:
+
+| Removed | Provable cuts | S | Longest |
+|---|---|---|---|
+| noise | 0 | **1** | 598.7 s |
+| leftover or mixed | 57 | **10** | 89.5 s |
+
+The longest times are ESTIMATED (see Machine).
+
+### Outcome (fixed in advance; reported, not acted on)
+
+**Leftover or mixed.** Removing them unlocks S 10. Removing noise unlocks nothing: every fingerprint-only cut names at least one mixed item, security_events or signing_keys.
+
+By the rule fixed in Patch P step 5, **rekey 1/4's method is a' plus e1, with the cache-order question to `/plan-ceo-review` first.** Freezing at the source is not chosen for rekey. Nothing was acted on: no proof code was changed, and no item was masked.
+
+### Saved outputs
+
+`harness/lanes/scan-out/rekey-det/`:
+- the result: classes.txt, scan.json, phases.txt;
+- the run's records: scan_app.txt, setup-steps.txt, sensor-stop.txt, serial2.txt, plan.json;
+- the script: rk-det.sh.
+
+The run is at `/srv/tri/rekey-det-1`, local to this container: records, item files, row dumps and traces.
