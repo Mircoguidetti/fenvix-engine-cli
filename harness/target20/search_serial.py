@@ -21,6 +21,13 @@ Q10_TERMS = ['"node --test"', '"--test-concurrency=1"', '"npx jest"', '"npx vite
              '"turbo test"', '"nx affected"', '"nx run-many"', '"vitest run"', '"jest --ci"', '"test:integration"',
              '"test:e2e:api"', '"test:db"', '"prisma migrate"', '"drizzle-kit"']
 Q10_BASE = "postgres {t} language:YAML path:.github/workflows"
+# q12 (2026-12-05): repos whose own test config or scripts opt into serial runs (the filter most Node rows fail)
+Q12_TERMS = ['"fileParallelism: false" filename:vitest.config', '"singleFork: true" filename:vitest.config',
+             '"maxWorkers: 1" filename:vitest.config', '"maxWorkers: 1" filename:jest.config',
+             '"--runInBand" "pg" filename:package.json', '"--no-file-parallelism" filename:package.json',
+             '"--test-concurrency=1" filename:package.json', '"fileParallelism: false" filename:vitest.workspace',
+             '"maxWorkers: 1" filename:vitest.workspace', '"--runInBand" "postgres" filename:package.json']
+Q12_BASE = "{t}"
 
 
 def append(path, lines):
@@ -35,6 +42,9 @@ def main(qn=9):
     if qn == 10:
         HITS, DONE = os.path.join(OUT, "q10.jsonl"), os.path.join(OUT, "slices_q10.jsonl")
         terms, base = Q10_TERMS, Q10_BASE
+    if qn == 12:
+        HITS, DONE = os.path.join(OUT, "q12.jsonl"), os.path.join(OUT, "slices_q12.jsonl")
+        terms, base = Q12_TERMS, Q12_BASE
     done = {json.loads(l)["term"] for l in open(DONE)} if os.path.exists(DONE) else set()
     logp = os.path.join(OUT, "log.txt")
     for term in terms:
