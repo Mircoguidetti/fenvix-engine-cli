@@ -381,3 +381,101 @@ beforeAll(() => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1
 ```
 
 The runs and their logs are in /srv/tri/e5/ (local to this container). The run commands: `bash e5.sh capir src/modules/capirTestClient.test.ts KIND /srv/tri/e5/cc-KIND-i` and `bash e5.sh capir src/modules/legacyChatRecovery.integration.test.ts KIND /srv/tri/e5/lcr-KIND-i`. Runs 1 were by hand, and the rest came from e5all.sh, which loops over the same calls. The results were read with e5res.py (each results.json: test counts, the file's endTime - startTime, and the 401 test or the slowest test).
+
+## Postgres attribution (pgattr/pgwhy)
+
+The coordinator's item (23:43) runs M0's read-only tools from claude/m0-lanes **35244787e** on this report's 84942cf probe record, /srv/tri/capir-p84/rec. The tools were taken with `git archive 35244787e harness/lanes/proto` into /tmp/claude-0/s/554967275221/scratchpad/eng-35244787 and were not changed. They ran with `TRACE_SPILL=/srv/tri/spill`, the directory where they decompress the trace.
+
+```
+$ python3 harness/lanes/proto/pgattr.py /srv/tri/capir-p84/rec
+pid_max 32768; job-set pids 889; trace not whole: []
+pid number wraps per lane (a fork child number far below the one before): {2: 3, 1: 3}
+forks by a process outside the job set whose child number was already in the job set (pid reuse): 37
+  lane 2: parent exec /usr/local/bin/postgres -> child exec None: 13
+  lane 1: parent exec /usr/local/bin/postgres -> child exec None: 9
+  lane 2: parent exec ? -> child exec /usr/bin/date: 4
+  lane 2: parent exec /usr/local/bin/python3 -> child exec /usr/bin/psql: 4
+  lane 2: parent exec ? -> child exec /usr/local/bin/python3: 2
+  lane 1: parent exec /usr/local/bin/python3 -> child exec /usr/bin/psql: 1
+  lane 2: parent exec ? -> child exec /usr/bin/ss: 1
+  lane 2: parent exec ? -> child exec None: 1
+  lane 1: parent exec ? -> child exec /usr/bin/date: 1
+  lane 1: parent exec ? -> child exec /usr/bin/seq: 1
+  e.g. t=24592512772912 lane 1 parent 15131 (/usr/local/bin/postgres, bound [0, 15432]) forked 19411 (already in the job set), which exec'd None
+  e.g. t=24626200398980 lane 1 parent 15131 (/usr/local/bin/postgres, bound [0, 15432]) forked 25000 (already in the job set), which exec'd None
+  e.g. t=24722477135887 lane 2 parent 13773 (?, bound -) forked 8418 (already in the job set), which exec'd /usr/bin/date
+  e.g. t=24722483031200 lane 2 parent 15125 (/usr/local/bin/postgres, bound [0, 15432]) forked 8419 (already in the job set), which exec'd None
+  e.g. t=24732304523515 lane 2 parent 15125 (/usr/local/bin/postgres, bound [0, 15432]) forked 10153 (already in the job set), which exec'd None
+  e.g. t=24737985503411 lane 1 parent 15131 (/usr/local/bin/postgres, bound [0, 15432]) forked 11324 (already in the job set), which exec'd None
+  e.g. t=24738006493714 lane 1 parent 11260 (/usr/local/bin/python3, bound -) forked 11325 (already in the job set), which exec'd /usr/bin/psql
+  e.g. t=24779654435555 lane 1 parent 15131 (/usr/local/bin/postgres, bound [0, 15432]) forked 18058 (already in the job set), which exec'd None
+job-set pids that exec postgres: {}
+$ python3 harness/lanes/proto/pgwhy.py /srv/tri/capir-p84/rec 15152 15125 13773
+== pid 15152: in the job set: False
+   t=24382758479403 lane 2 window between files: forked by 15125 (not job)
+== pid 15125: in the job set: False
+   t=24382724292988 lane 2 window between files: forked by 13773 (not job)
+   t=24382726162486 lane 2 window between files: exec /usr/sbin/chroot
+   t=24382726870812 lane 2 window between files: chroot /lanes/2/pg/img ret 0
+   t=24382726876262 lane 2 window between files: chdir / ret 0
+   t=24382727029215 lane 2 window between files: exec /usr/bin/env
+   t=24382727234091 lane 2 window between files: exec /usr/local/bin/gosu
+   t=24382732385076 lane 2 window between files: exec /usr/local/bin/postgres
+   t=24382741069279 lane 2 window between files: chdir /var/lib/postgresql/18/docker ret 0
+== pid 13773: in the job set: False
+```
+
+**Which record put pid 15152 in the job set: none.** pgwhy says 15152 is not in the job set.
+- **Fork:** 15125 forked it in lane 2, between files.
+- **Exec, chroot and chdir:** 15125 is lane 2's Postgres server, which ran `chroot /lanes/2/pg/img` and `chdir /` and later `chdir /var/lib/postgresql/18/docker`. Those records belong to 15125. 15152 has no chroot or chdir record of its own.
+- **Why I named 15152:** it was the first opener of `./base/24280/2601` in the trace. That pick was wrong: those opens are lane 2's server starting up, not the writes analyze_m attributed to F14, F17 and F19.
+
+**What does put Postgres in the job set in this run: pid reuse.** pgattr counts 37 forks by a process outside the job set onto a pid number already in it, with 3 pid_max wraps per lane (pid_max 32768). 22 of the 37 are Postgres servers forking backends: 9 in lane 1 and 13 in lane 2. I ran pgwhy on four of the numbers pgattr names:
+
+```
+$ python3 harness/lanes/proto/pgwhy.py /srv/tri/capir-p84/rec 19411 25000 11324 18058
+== pid 19411: in the job set: True
+   19411: forked by job pid 19410 (t=24401318640237)
+   19410: forked by job pid 19375 (t=24401317002882)
+   19375: the exec after setpriv (t=24400752558188)
+   the number 19411 was forked 2 times: [(24401318640237, 19410), (24592512772912, 15131)]
+   t=24401318640237 lane 2 window between files: forked by 19410 (job)
+   t=24401321204158 lane 2 window between files: exec /usr/bin/dirname [in job set]
+   t=24592512772912 lane 1 window between files: forked by 15131 (not job)
+== pid 25000: in the job set: True
+   25000: forked by job pid 19397 (t=24430639639641)
+   19397: forked by job pid 19365 (t=24401243971820)
+   19365: the exec after setpriv (t=24400709113974)
+   the number 25000 was forked 2 times: [(24430639639641, 19397), (24626200398980, 15131)]
+   t=24430639639641 lane 1 window F4: forked by 19397 (job)
+   t=24430640408987 lane 1 window F4: exec /opt/node22.23.5/bin/node [in job set]
+   t=24626200398980 lane 1 window F14: forked by 15131 (not job)
+== pid 11324: in the job set: True
+   11324: forked by job pid 11314 (t=24542518853444)
+   11314: forked by job pid 19410 (t=24542015690669)
+   19410: forked by job pid 19375 (t=24401317002882)
+   19375: the exec after setpriv (t=24400752558188)
+   the number 11324 was forked 2 times: [(24542518853444, 11314), (24737985503411, 15131)]
+   t=24542518853444 lane 2 window F25: forked by 11314 (job)
+   t=24737985503411 lane 1 window between files: forked by 15131 (not job)
+== pid 18058: in the job set: True
+   18058: forked by job pid 18036 (t=24584717411014)
+   18036: forked by job pid 19397 (t=24584333375989)
+   19397: forked by job pid 19365 (t=24401243971820)
+   19365: the exec after setpriv (t=24400709113974)
+   the number 18058 was forked 3 times: [(24395842223218, 15131), (24584717411014, 18036), (24779654435555, 15131)]
+   t=24395842223218 lane 1 window between files: forked by 15131 (not job)
+   t=24584717411014 lane 1 window F10: forked by 18036 (job)
+   t=24779654435555 lane 1 window F19: forked by 15131 (not job)
+```
+
+In this run, the F14 and F19 attributions come from pid reuse:
+- **F14:** pid number 25000 entered the job set as a `node` process in F4's window. In F14's window, lane 1's Postgres server (15131, bound 15432) forked a backend with the same number.
+- **F19:** pid number 18058 entered the job set in F10's window, and 15131 reused it in F19's window.
+- **How the reuse spreads:** analyze_m.py keys the job set by pid number and the sensor records no exit, so each backend is counted as the job's. Its relative writes (`./base/24280/…`, `pg_wal/…`, `global/pg_internal.init`) are then resolved under the job's directory, `/home/runner/capir/apps/backend/…`.
+- **Not checked:** I did not trace which reused number wrote in F17's window. That would take another pgwhy call.
+
+**Where this run differs from M0's:**
+- **Node:** this run used **22.23.5**. The trace shows exec `/opt/node22.23.5/bin/node`, and scan-c's capir/testenv.sh and setup.sh set 22.23.5. The 84942cf pin's own capir folder has 22.22.0. So the versions are the other way round from the order's note: 22.23.5 here, 22.22.0 in the pin's folder.
+- **job.sh:** scan-c's capir/job.sh runs `pnpm backend:ci` as the job's "Typecheck, test, and build" step: 117874 ms in this run, MEASURED (steps.txt). That step is not in the pin's capir folder.
+- **Pids:** M0's run forked child pids 15169 to 22607 with no wrap and 0 reuse. This run's pid numbers wrapped 3 times per lane: the container's pid counter was already high, and job.sh's steps forked many processes before the lanes started. A wrap is what lets a Postgres backend take a number the job held earlier.
