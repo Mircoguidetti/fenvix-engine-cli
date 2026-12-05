@@ -197,3 +197,64 @@ By the rule fixed in Patch P step 5, **rekey 1/4's method is a' plus e1, with th
 - the script: rk-det.sh.
 
 The run is at `/srv/tri/rekey-det-1`, local to this container: records, item files, row dumps and traces.
+
+## Determinism counterfactuals (scan-b, 2026-12-05)
+
+The coordinator's order (02:52): an offline computation on rekey 1/4's determinism run (section "Determinism probe" above), run between two exam suites (after lerna-lite, before ironcurtain), under `nice -n 19`.
+
+**Method.**
+- **Inputs:** the run `/srv/tri/rekey-det-1/run/scan` and its `scan.json`. The proto is b3439cb, at `/srv/pb34`.
+- **Script:** `scan-out/rekey-det/counterfactuals.py`, output `counterfactuals.txt`.
+- **What it reuses:** classes.py's own `probe_mode` and `combine`, imported unchanged, with `classes.outcome` itself for its two fixed sets.
+- **What it adds:** for the 4 removal sets asked, outcome's loop body with the removed set as a parameter. `fp_only` and the per-cut test are copied verbatim, and `scan.largest` is called as `outcome` calls it.
+- **Quoting:** each set is computed twice, with the item names as classes.py has them and with double quotes removed (scan-c 43ee2181b, outcome_unquoted.py).
+
+**Result, MEASURED** (ub_fp_only upper bound, 110 cuts, 57 of which fail on the fingerprint only):
+
+| Removed | Provable cuts | S | Longest slice (s) |
+|---|---|---|---|
+| nothing (the run) | 0 | 1 | 598.7 |
+| 1. leftover only (a' alone) | 0 | 1 | 598.7 |
+| 2. leftover and mixed | 57 | 10 | 89.5 |
+| 3. noise and mixed | 44 | 9 | 92.6 |
+| 4. everything (noise, leftover, mixed) | 57 | 10 | 89.5 |
+| classes.outcome: noise | 0 | 1 | 598.7 |
+| classes.outcome: leftover or mixed | 57 | 10 | 89.5 |
+
+- **Removing leftover alone unlocks nothing.** The one leftover item is pg_class, and every fingerprint-only cut also names a mixed item: security_events, signing_keys, tenant_mcp_refresh_tokens, tenant_oauth_auth_codes, tenant_oauth_clients or webauthn_challenges. These are classed mixed at nearly every cut from F2 to F110.
+- **Mixed decides.** Every set that removes mixed reaches S 9 or 10. Noise and mixed together give 44 cuts and S 9: the cuts that also name pg_class (leftover) stay unproven.
+- **Quoting does not change rekey's result.** None of the 32 classed items has a double quote in its name; rekey's tables are snake_case. The unquoted runs print the same numbers: S 1 with noise removed, S 10 with leftover or mixed removed, as in "Determinism probe".
+
+## Noise sources (scan-b, 2026-12-05)
+
+The coordinator's read (03:00), run in the same gap under `nice -n 19`, read-only.
+
+**Method.** The saved CAPDUMP rows of rekey 1/4's determinism run, serial A (`rec/1`) against serial B (`rec/2`), at the dumped holds F2, F3, F4, F8 and F36.
+- **Scripts:** scan-c's noise.py and catpg.sh, verbatim from claude/scan-c `harness/lanes/REPORT-SCAN-unitae.md` "Noise sources" (`scan-out/rekey-det/noise.py`, `catpg.sh`). They were run with `NCLASS=mixed,noise CATUSER=rekey` and rekey's `prisma/schema.prisma`; output `noise.json`.
+- **Catalog:** a throwaway server from a copy of the engine's job-start pgcopy `/srv/s0/pg` (Postgres 16; the copy's mtime matches the run's `pgcopy.txt`), on 127.0.0.1:25499, stopped afterwards. The source was not touched.
+- **One difference from scan-c's run:** that copy predates the app's set-up, and its `rekey_test` has no tables. So the app's own migrations were applied to the throwaway `rekey_test` first (`prisma migrate deploy --schema prisma/schema.prisma`, as `apps/api/test/global-setup.ts` does; 89 tables, 2 user triggers).
+- **Prisma annotations:** noise.py looks them up by table name, and rekey's models are mapped (`@@map("security_events")`), so they were read by hand from schema.prisma.
+
+**What the dumps cover.**
+- Only **mixed** relations differ A against B at the dumped holds. The 25 **noise**-class relations (api_keys, tenants, …) are noise at other cuts (F1, F5, F6, …), not at F2, F3, F4, F8 or F36, so their sources are **not measured** here.
+- **Rows** (wc -l, MEASURED): equal A against B at F2, F3 and F4. At F8, security_events 667/667 and signing_keys 10/10 (the other tables' F8 counts were not compared).
+
+**Result, MEASURED: 34 differing columns in 5 mixed relations.**
+
+| Source | Columns | How told | Examples (A / B) |
+|---|---|---|---|
+| **db**: column default `CURRENT_TIMESTAMP` (Prisma `@default(now())`) | **4** | pg_attrdef | security_events.created_at (`2026-12-04 23:55:34.669` / `…34.606`); tenant_mcp_refresh_tokens.created_at (`23:56:12.084` / `23:56:11.95`); tenant_oauth_auth_codes.created_at (`23:58:49.646` / `23:58:48.753`); also tenant_oauth_clients.created_at |
+| **app**: Prisma client-side `@default(cuid())` | **5** | no database default; schema.prisma `@id @default(cuid())` | security_events.id (`cmx9n60lp000r7dcumgz2ka4n` / `cmx9n60jy000r7dclt75gbzo4`); tenant_mcp_refresh_tokens.id; tenant_oauth_auth_codes.id; also tenant_oauth_clients.id, signing_keys.id |
+| **app**: values derived from those cuids (foreign keys, and ids inside JSON) | **12** | no database default; they hold another row's cuid | security_events.tenant_id (`cmx9n5xlv00007dcu4zrnw1tn` / `cmx9n5xgl00007dclv53s1cwu`); security_events.metadata (`{"apiKeyId": "cmx9n66it000o7dib…"}` / `"cmx9n66p8000o7di6…"`); tenant_mcp_refresh_tokens.client_id; also application_id, actor_id and subject_end_user_id (security_events), tenant_user_id, tenant_id and replaced_by_id (tenant_mcp_refresh_tokens), client_id, tenant_user_id and tenant_id (tenant_oauth_auth_codes) |
+| **app**: random input (crypto) | **5** | no database default; hashes of random tokens, a PKCE challenge, a generated key pair | tenant_mcp_refresh_tokens.token_hash (`1fc26370…` / `063b866d…`); tenant_oauth_auth_codes.code_challenge (`FP7ZrL0O…` / `-tzf6odR…`); signing_keys.kid (`X8RhFGeu…` / `8JQ6LRPk…`); also code_hash, private_pem_ciphertext |
+| **app**: JS Date | **4** | no database default; set by the app from `new Date()` arithmetic | tenant_mcp_refresh_tokens.expires_at (`2026-12-05 00:56:12.083` / `00:56:11.949`); tenant_oauth_auth_codes.consumed_at (`23:58:49.653` / `23:58:48.76`); tenant_mcp_refresh_tokens.revoked_at (`23:56:12.102` / `23:56:11.968`); also tenant_oauth_auth_codes.expires_at |
+| **unknown**: a row in A only | **4** (1 row) | security_events at F36: one event in A whose values do not occur in B (type `end_user.support_updated`, actor_type `operator`, ip loopback, user_agent the in-process test client) | columns type, actor_type, ip, user_agent. My reading: an event that one serial run records and the other does not, or records with other values; not resolved further |
+
+- **Totals: db 4, app 26 (cuid 5 + derived 12 + random 5 + JS Date 4), unknown 4.** No differing column is set by a trigger (noise.py's trigger checks found none for these columns).
+- **signing_keys is approximate.** Its public key column holds a multi-line PEM, which the line-based dump splits across lines: 8 of A's 10 lines parse to 1 field. So its columns are read by hand: id (cuid), kid and the private key ciphertext (a generated key pair: random input); created_at is not separable in this dump.
+
+**The JS clock: rekey's tests do not freeze it suite-wide** (read in rekey's `apps/api`).
+- `vitest.config.ts` has `setupFiles: ['./test/setup.ts']` and `globalSetup: ['./test/global-setup.ts']`; neither calls `vi.useFakeTimers` or `setSystemTime`.
+- 8 of the 444 test files call `vi.useFakeTimers`, 6 of them with `toFake: ['Date']` (e.g. `mfa-replay.test.ts:47`, `session-stamp-same-instant.test.ts:44`, `sign-in-lockout.test.ts:253`), each within its own tests.
+- Unitae, by contrast, freezes Date for its fixtures (`vi.useFakeTimers({ toFake: ['Date'], now: REFERENCE_NOW })`).
+- **So rekey's time noise comes from both clocks:** Postgres's `CURRENT_TIMESTAMP` (4 columns) and the live JS clock (4 columns). The larger share is random: Prisma's client-side cuids, the values derived from them, and crypto-random tokens and keys (22 columns).
