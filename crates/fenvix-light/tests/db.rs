@@ -211,41 +211,65 @@ fn p_i1_flipped_db_byte_full_load() {
     assert_eq!(canon_lines(&fp_light), canon_lines(&fp_off), "the job's database equals a no-light run");
 }
 
-/// P-I1 (probe, disk): the data directory's filesystem fills during the restore (a tmpfs at the data directory's
-/// absolute path, sized above a fresh load and below the copy). dbsetup falls back to a full load, and the job's
-/// database equals a no-light run.
+/// P-I1 (probe, disk): the disk fills during the restore. The data directory is a 256 MiB tmpfs at its absolute
+/// path; a helper waits for the restore's first entry, then fills the filesystem (`fallocate`, leaving 32 KiB) with a
+/// file inside the directory being restored. The restore's tar gets ENOSPC; dbsetup stops, deletes the restored
+/// directory (the filler with it), starts a fresh service and runs the setup steps. The job's database equals a
+/// no-light run.
 /// protects: FM9 on the db side (P-I1: never a server on a partial directory).
 /// fails_when: the server starts on a partial restore, or the database differs from a fresh load.
-/// no_claim: if the copy is not larger than a fresh load on this machine, the probe cannot be sized and fails loudly.
+/// no_claim: a static size cannot stand for this: on tmpfs the copy uses 40157184 B and a running fresh load
+/// 40226816 B (MEASURED), so a disk too small for the restore is too small for the fallback too.
 #[test]
 fn p_i1_disk_full_db_full_load() {
     let port = 55508;
     let (t, x) = db_toy("pi1d", port, &[("seed.sql", SEED_SQL)], &["psql -qX -f seed.sql"]);
     db_build(&t, &x, port, &[], "copy");
-    let tar = common_walk(&t.store).into_iter().find(|p| p.to_string_lossy().contains("/db/copies/") && p.extension().map(|e| e == "tar").unwrap_or(false)).expect("db tar");
-    let copy_kb = std::fs::metadata(&tar).unwrap().len() / 1024;
-    // a fresh load's size, measured the same way (a no-light job)
+    let env = t.base_env();
+    let data = t.root.join("pgdata");
+    // the no-light run's fingerprint
     t.fresh();
     let mut jo = t.job_with(&db_env(port).iter().map(|(k, v)| (*k, v.as_str())).collect::<Vec<_>>(), x.clone());
     jo.unset("FENVIX_LIGHT");
     ok(&jo.run("dbsetup", &[]), "dbsetup off");
     let fp_off = String::from_utf8(jo.run("fingerprint", &[]).stdout).unwrap();
     stop(&jo);
-    let env = t.base_env();
-    let fresh_kb: u64 = String::from_utf8(sh(&format!("du -sk {}/pgdata | cut -f1", t.root.display()), &t.root, &env).stdout).unwrap().trim().parse().unwrap();
-    assert!(copy_kb > fresh_kb + 2048, "copy {copy_kb} KiB must exceed a fresh load {fresh_kb} KiB to size the probe");
-    let size = (copy_kb + fresh_kb) / 2 + 1024;
-    let data = t.root.join("pgdata");
     let _ = std::fs::remove_dir_all(&data);
     std::fs::create_dir_all(&data).unwrap();
-    ok(&sh(&format!("mount -t tmpfs -o size={size}k,mode=0700,uid=$(id -u postgres),gid=$(id -g postgres) tmpfs {}", data.display()), &t.root, &env), "tmpfs");
+    ok(&sh(&format!("mount -t tmpfs -o size=256m,mode=0700,uid=$(id -u postgres),gid=$(id -g postgres) tmpfs {}", data.display()), &t.root, &env), "tmpfs");
+    let filled = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let helper = {
+        let data = data.clone();
+        let filled = filled.clone();
+        std::thread::spawn(move || {
+            let t0 = std::time::Instant::now();
+            while t0.elapsed() < std::time::Duration::from_secs(120) {
+                if std::fs::read_dir(&data).map(|mut d| d.next().is_some()).unwrap_or(false) {
+                    let o = std::process::Command::new("bash")
+                        .arg("-c")
+                        .arg(format!("for i in $(seq 1 50); do free=$(df -B1 --output=avail {d} | tail -1); fallocate -l $((free - 32768)) {d}/zz-filler-$i 2>/dev/null && exit 0; done; exit 1", d = data.display()))
+                        .output()
+                        .unwrap();
+                    eprintln!("helper: {:?} {} {}", o.status, String::from_utf8_lossy(&o.stdout), String::from_utf8_lossy(&o.stderr));
+                    filled.store(o.status.success(), std::sync::atomic::Ordering::SeqCst);
+                    return;
+                }
+                std::thread::yield_now();
+            }
+        })
+    };
     let j = db_job(&t, &x, port, &[]);
+    helper.join().unwrap();
     let st = j.status();
     let fp_light = String::from_utf8(j.run("fingerprint", &[]).stdout).unwrap();
+    let filler_left = std::fs::read_dir(&data).map(|d| d.flatten().any(|e| e.file_name().to_string_lossy().starts_with("zz-filler"))).unwrap_or(false);
     stop(&j);
     ok(&sh(&format!("umount {}", data.display()), &t.root, &env), "umount");
+    assert!(filled.load(std::sync::atomic::Ordering::SeqCst), "the helper filled the disk during the restore");
     assert_eq!(s(&st, "/dbsetup/result"), "full_load", "{st:#}");
     assert!(s(&st, "/dbsetup/reason").contains("restore failed"), "{st:#}");
+    assert!(s(&st, "/dbsetup/reason").contains("No space left"), "the restore failed on ENOSPC: {st:#}");
+    assert!(!filler_left, "the restored directory was deleted before the fresh load");
     assert_eq!(canon_lines(&fp_light), canon_lines(&fp_off), "the job's database equals a no-light run");
 }
 

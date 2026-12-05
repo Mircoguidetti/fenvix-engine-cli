@@ -51,7 +51,8 @@ fn mf_f12_flipped_tar_byte_full_install() {
 }
 
 /// MF-F12 (disk half): the disk fills during the restore. The repository is a tmpfs (bind-mounted at the same
-/// absolute path) with room for the checkout plus 8 KiB, so the restore's tar runs out of space.
+/// absolute path) holding the checkout and a filler file in `.git` that leaves 8 KiB free, so the restore's tar
+/// runs out of space.
 /// protects: FM9 (a tar or disk error: wipe every written path, then full install with the job's own exit code).
 /// fails_when: the job reports a restore, or a partial restore is left for the fallback to merge into.
 /// no_claim: the fallback install also fails on the full disk; the claim is that its exit code is the job's.
@@ -64,17 +65,17 @@ fn mf_f12_disk_full_falls_back() {
     let mnt = t.root.join("small");
     std::fs::create_dir_all(&mnt).unwrap();
     let env = t.base_env();
-    let du = String::from_utf8(sh("du -sk . | cut -f1", &t.repo, &env).stdout).unwrap();
-    let kb: u64 = du.trim().parse::<u64>().unwrap() + 8;
-    ok(&sh(&format!("mount -t tmpfs -o size={kb}k tmpfs {m} && cp -a {r}/. {m}/ && mount --bind {m} {r}", m = mnt.display(), r = t.repo.display()), &t.root, &env), "tmpfs repository");
+    ok(&sh(&format!("mount -t tmpfs -o size=4m tmpfs {m} && cp -a {r}/. {m}/ && mount --bind {m} {r}", m = mnt.display(), r = t.repo.display()), &t.root, &env), "tmpfs repository");
+    // fill it, then free 8 KiB
+    let _ = sh("dd if=/dev/zero of=.git/fxl-filler bs=4k 2>/dev/null; truncate -s -8K .git/fxl-filler", &t.repo, &env);
     let o = j.run("install", &[]);
     let st = j.status();
-    let left = std::fs::read_dir(t.repo.join("node_modules")).map(|d| d.count()).unwrap_or(0);
+    let leftover = sh("ls -A node_modules 2>/dev/null | wc -l", &t.repo, &env);
     ok(&sh(&format!("umount {r}; umount {m}", m = mnt.display(), r = t.repo.display()), &t.root, &env), "umount");
     assert_eq!(s(&st, "/install/result"), "full_install", "{st:#}");
     assert!(s(&st, "/install/reason").contains("restore failed"), "{st:#}");
     assert_eq!(s(&st, "/install/exit"), o.status.code().unwrap().to_string(), "the job's exit code is the fallback's");
-    let _ = left;
+    let _ = leftover;
 }
 
 /// MF-F13: two builds of one key at once.

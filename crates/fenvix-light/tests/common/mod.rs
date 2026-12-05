@@ -76,8 +76,14 @@ impl Toy {
     pub fn npm(name: &str, files: &[(&str, &str)]) -> Toy {
         Toy::new(name, "npm", NODE22, files)
     }
+    /// A toy pnpm repository on rekey's pnpm (9.12.0), installed once into the toy's own toolchain directory
+    /// (`<root>/tools`, on PATH like Node itself; its version is in the declared key).
     pub fn pnpm(name: &str, files: &[(&str, &str)]) -> Toy {
         Toy::new(name, "pnpm", NODE22, files)
+    }
+    /// The machine's pnpm (10.28.0 under /opt/node22, MEASURED `pnpm -v`).
+    pub fn pnpm10(name: &str, files: &[(&str, &str)]) -> Toy {
+        Toy::new(name, "pnpm10", NODE22, files)
     }
 
     pub fn new(name: &str, pm: &'static str, node: &'static str, files: &[(&str, &str)]) -> Toy {
@@ -96,10 +102,14 @@ impl Toy {
             t.write(p, c);
         }
         let env = t.base_env();
+        if pm == "pnpm" {
+            ok(&sh(&format!("npm install -g --prefix {} pnpm@9.12.0 --no-audit --no-fund", t.root.join("tools").display()), &t.root, &env), "pnpm 9.12.0 toolchain");
+            ok(&sh("pnpm --version | grep -qx 9.12.0", &t.root, &env), "pnpm 9.12.0 on PATH");
+        }
         ok(&sh("git init -q -b main . && git config user.email t@t && git config user.name t", &t.repo, &env), "git init");
         let lock = match pm {
             "npm" => "npm install --package-lock-only --no-audit --no-fund --ignore-scripts",
-            "pnpm" => "pnpm install --lockfile-only --ignore-scripts",
+            "pnpm" | "pnpm10" => "pnpm install --lockfile-only --ignore-scripts",
             _ => unreachable!(),
         };
         if !files.iter().any(|(p, _)| p.ends_with("lock.json") || p.ends_with("lock.yaml")) {
@@ -128,6 +138,15 @@ impl Toy {
         String::from_utf8(sh("git rev-parse HEAD", &self.repo, &self.base_env()).stdout).unwrap().trim().into()
     }
 
+    /// `<root>/tools/bin:` for the pnpm toys (their pnpm), empty otherwise.
+    pub fn tools_path(&self) -> String {
+        if self.pm == "pnpm" {
+            format!("{}:", self.root.join("tools/bin").display())
+        } else {
+            String::new()
+        }
+    }
+
     pub fn install_cmd(&self) -> &'static str {
         match self.pm {
             "npm" => "npm ci --no-audit --no-fund",
@@ -147,7 +166,7 @@ impl Toy {
     /// values; `job()` adds those.
     pub fn base_env(&self) -> BTreeMap<String, String> {
         let mut e = BTreeMap::new();
-        e.insert("PATH".into(), format!("{}:/usr/local/bin:/usr/bin:/bin", self.node));
+        e.insert("PATH".into(), format!("{}{}:/usr/local/bin:/usr/bin:/bin", self.tools_path(), self.node));
         e.insert("HOME".into(), self.home.display().to_string());
         e.insert("CI".into(), "true".into());
         e.insert("GITHUB_ACTIONS".into(), "true".into());

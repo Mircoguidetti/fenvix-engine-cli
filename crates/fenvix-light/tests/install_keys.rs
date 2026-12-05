@@ -113,8 +113,8 @@ fn mf_f7_node_version_new_key() {
 fn mf_f7b_pnpm_node_version_new_key() {
     let t = Toy::pnpm("mff7b", &[("package.json", &pkg("mff7b", ""))]);
     build_copy(&t, &[]);
-    // pnpm stays the one under Node 22's bin; the node binary found first is Node 24
-    let st = light_job(&t, &[("PATH", &format!("{NODE24}:{NODE22}:/usr/local/bin:/usr/bin:/bin"))]).status();
+    // pnpm stays the toy's 9.12.0; the node binary found first is Node 24
+    let st = light_job(&t, &[("PATH", &format!("{}{NODE24}:{NODE22}:/usr/local/bin:/usr/bin:/bin", t.tools_path()))]).status();
     assert_eq!(s(&st, "/install/result"), "full_install", "{st:#}");
 }
 
@@ -196,4 +196,20 @@ fn p_i2_step_only_env_in_key_and_copy() {
     // a different value is a different key
     let st3 = light_job(&t, &[("STEP_ONLY", "other")]).status();
     assert_eq!(s(&st3, "/install/result"), "full_install", "{st3:#}");
+}
+
+/// pnpm 10 (the machine's 10.28.0, not rekey's 9.12.0) writes `node_modules/.pnpm-workspace-state-v1.json` with a
+/// time in it: two fresh installs differ inside the tree, so the verdict is `full_install` (F-1i, F-1f name only
+/// `.modules.yaml`'s two lines).
+/// protects: FM11 on a real package manager (found while building MF-F4: MEASURED in the first run of the suite).
+/// fails_when: the verdict is `copy`.
+/// no_claim: says nothing about pnpm 9.12.0 (rekey's), which MF-F4 uses and which gives `copy` on the toy.
+#[test]
+fn pnpm10_workspace_state_full_install() {
+    let t = Toy::pnpm10("pnpm10", &[("package.json", &pkg("pnpm10", ""))]);
+    let j = light_job(&t, &[]);
+    j.build();
+    let st = j.status();
+    assert_eq!(s(&st, "/build/install/verdict"), "full_install", "{st:#}");
+    assert!(s(&st, "/build/install/reason").contains(".pnpm-workspace-state"), "{st:#}");
 }

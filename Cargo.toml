@@ -10,3 +10,8 @@ license = "MIT"
 [profile.release]
 lto = "thin"
 codegen-units = 4
+
+# block F build: fenvix-light hashes trees and toolchains with sha2; unoptimized sha2 made a toy key take 6.5 s in
+# the dev profile (MEASURED, mf_f12 record). Release is unchanged.
+[profile.dev.package.sha2]
+opt-level = 3
