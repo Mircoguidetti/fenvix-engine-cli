@@ -64,7 +64,15 @@ pub const SENSOR_CONTRACT: u32 = 1;
 /// A run whose `runtime` input names anything else is NOT PROVEN (point 3 of the module argument). `python3.12` is
 /// the product floor (3.11 is refused by the installer), and `sys.monitoring` — the Python sensor — exists from
 /// 3.12, so there is no supported Python without a sensor.
-pub const AUDITED_RUNTIMES: &[&str] = &["cpython3.12", "cpython3.13", "cpython3.14", "node22", "node24", "node26"];
+///
+/// `node20` (block J, J-2): its builtin surface was MEASURED against node22's on one CI runner
+/// (`.github/workflows/parallel-node.yml` job `surface-diff`, Node 20.20.2 vs 22.23.5, harness/jest-lanes/surfdiff.js).
+/// The 20 names only Node 20 has are plain values (`constants.EXTENSIONLESS_FORMAT_*`), methods of exports this
+/// table answers `Pure` (`crypto.Cipher`/`Decipher` prototypes, `fs.Stats#isFile`, `stream.Readable#asIndexedPairs`),
+/// or `crypto.createCipher`/`createDecipher`, which answer `Unaccounted` (default-deny). The 279 names only Node 22
+/// has are absent in 20 and add no channel. The diff is in harness/jest-lanes/REPORT-J.md.
+pub const AUDITED_RUNTIMES: &[&str] =
+    &["cpython3.12", "cpython3.13", "cpython3.14", "node20", "node22", "node24", "node26"];
 
 /// What the engine can say about one callable.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -1824,6 +1832,15 @@ mod tests {
     fn a_native_extension_is_controlled_only_when_it_was_audited() {
         assert!(CONTROLLED_NATIVE.contains(&"detpy._core"));
         assert!(!CONTROLLED_NATIVE.contains(&"lxml.etree"));
+    }
+
+    #[test]
+    fn node20_is_audited_and_its_only_callables_are_default_denied() {
+        assert!(AUDITED_RUNTIMES.contains(&"node20"));
+        assert!(!AUDITED_RUNTIMES.contains(&"node18"));
+        // the callables only Node 20 has (MEASURED surface diff, J-2)
+        assert_eq!(account_node("crypto", "createCipher"), Accounting::Unaccounted);
+        assert_eq!(account_node("crypto", "createDecipher"), Accounting::Unaccounted);
     }
 
     #[test]

@@ -56,29 +56,57 @@ Regressions, MEASURED (`node --test --test-concurrency=1 test/<file>`, this cont
 The whole `node/test` suite was not run here (UNKNOWN beyond these files); CI runs `parallel-p041` and the J-1 test
 on every Node of the matrix.
 
-## J-2: the Node 20 audit -- BLOCKED here, moved to CI
+## J-2: the Node 20 audit -- the surface MEASURED on CI, `node20` added
 
-**Status: node20 is NOT yet in `AUDITED_RUNTIMES`.** The order is: diff the surface, then add. The diff that counts
-is MEASURED on a running Node 20, and I could not run one in this container:
+Running Node 20 in this container was refused by the session's permission classifier (Node 20.20.2 downloaded,
+sha256 equal to `SHASUMS256.txt`: `df770b2a...007d`, MEASURED; extracting/running it and `nvm install` refused). I did
+not work around it. The coordinator accepted the CI route: `node20` enters `AUDITED_RUNTIMES` only from the CI
+measurement.
 
-- Node 20.20.2 was downloaded from nodejs.org and its sha256 checked against `SHASUMS256.txt` (MEASURED: both
-  `df770b2a6f130ed8627c9782c988fda9669fa23898329a61a871e32f965e007d`). Extracting and running it, and then
-  `nvm install 20.20.2` (`/opt/nvm`, which checks the same sums), were both refused by this session's permission
-  classifier ("Undermining Oversight"). I did not try to get around it. No Node 20 binary exists in the image
-  (`/opt/node22`, `/opt/node24` only).
-- What I did instead:
-  - `harness/jest-lanes/surface.js` dumps a runtime's builtin surface (every public builtin module, its export
-    names and types, the prototype names of function/class exports, `globalThis`, `process`). MEASURED here on
-    Node 22.23.5 and 24.22.3.
-  - `.github/workflows/parallel-node.yml`: matrix `["20", "22", "24", "26"]`, a step that runs `surface.js` and
-    uploads `surface-node<N>.json` with the artifacts, the J-1 test, and `claude/block-j` (with provable.rs,
-    provable.js and the J-1 test) as push triggers. On this push Node 20's tests are expected to FAIL (Node 20 is
-    not audited, every test NOT PROVEN); the surface step runs before them, so the artifact holds the MEASURED
-    Node 20 surface.
-  - A diff of the published API docs (`docs/api/all.json` of v20.20.2 against v22.23.5,
-    `harness/jest-lanes/docdiff.py`, data only) is dominated by documentation restructuring (globals listed
-    differently, 447 vs 245 "only in" names), so it cannot carry the argument. Not used.
-- Next: read the CI artifact, diff Node 20 against Node 22, write the diff here, then add `node20`.
+The measurement (MEASURED, GitHub Actions `ubuntu-latest`, run 47511432320, job "builtin surface node 20 vs 22" of
+`.github/workflows/parallel-node.yml`: `harness/jest-lanes/surface.js` under Node 20.20.2 and then 22.23.5 on the same
+runner, diffed by `harness/jest-lanes/surfdiff.js`, printed into the job log). Names = public builtin modules, their
+own exports with type, the prototype names of function exports, `globalThis`, `process`:
+
+```
+SURFACE DIFF v20.20.2 (3362 names) vs v22.23.5 (3621 names)
+ONLY IN v20.20.2: 20
+  - module:constants.EXTENSIONLESS_FORMAT_JAVASCRIPT (number)
+  - module:constants.EXTENSIONLESS_FORMAT_WASM (number)
+  - module:crypto.Cipher#_flush / #_transform / #final / #getAuthTag / #setAAD / #setAutoPadding / #update (proto)
+  - module:crypto.Decipher#_flush / #_transform / #final / #setAAD / #setAuthTag / #setAutoPadding / #update (proto)
+  - module:crypto.createCipher (function)
+  - module:crypto.createDecipher (function)
+  - module:fs.Stats#isFile (proto)
+  - module:stream.Readable#asIndexedPairs (proto)
+ONLY IN v22.23.5: 279   (absent in Node 20: an absent name adds no channel)
+TYPE DIFFERS: 3
+  ~ module:crypto.Cipher: function vs undefined
+  ~ module:crypto.Decipher: function vs undefined
+  ~ module:sqlite: {"error":"ERR_UNKNOWN_BUILTIN_MODULE"} vs module
+```
+
+The closed-world argument (provable.rs:20-33) applied to the 20 Node-20-only names, with the table's own answers
+(MEASURED, `provableAccount` of the built addon):
+
+| name | table answer | why it is safe |
+|---|---|---|
+| `constants.EXTENSIONLESS_FORMAT_*` | pure module | numbers |
+| `crypto.Cipher`, `crypto.Decipher` and their prototype methods | `pure` | the same cipher objects `createCipheriv` (`pure`) returns |
+| `crypto.createCipher`, `crypto.createDecipher` | **`unaccounted`** | default-deny: the sensor wraps them, a call makes the test NOT PROVEN |
+| `fs.Stats#isFile` | `fs.Stats`: `pure` | a method of a stat result already recorded |
+| `stream.Readable#asIndexedPairs` | pure module | a stream helper over data in the process |
+
+`sqlite` is missing in Node 20 (no module, no channel). So no Node 20 name reaches outside state while the table
+calls it accounted: **`node20` is added to `AUDITED_RUNTIMES`**, with a unit test
+(`node20_is_audited_and_its_only_callables_are_default_denied`). `cargo test -p detpy-core --lib`: 204 passed.
+Node 20 in CI: the matrix leg runs `parallel-p041` and the J-1 test on Node 20 (the first run, before `node20` was
+added, failed there as expected: "the engine's accounting table was not audited against node20"). The whole
+`node/test` suite on Node 20: not run (UNKNOWN).
+
+Also found on the way: `prove.sh` (the matrix's proof steps) compared two runs under the host epoch, so every test
+came out DIVERGENT on the `clock` input (471/471 on ufo, Nodes 22/24/26; not caused by block J). It now pins
+`--det-epoch=fixed`, as the node tests do for run comparisons.
 
 ## J-3: does backenly load `@prisma/client`'s native engine? Yes. Audit: not clearable
 
