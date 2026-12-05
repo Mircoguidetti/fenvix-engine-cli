@@ -462,3 +462,374 @@ for hold in sorted(d for d in os.listdir(RUN + '/rec/1') if d.startswith('rdump-
             res[key] = {'src': src, 'why': why, 'holds': [hold[6:]], 'width': w, 'ex': (va[:1], vb[:1])}
 print(json.dumps({'%s|%s|%s' % k: v for k, v in res.items()}, default=str))
 ```
+
+## CR1 column read-set
+
+The coordinator's CR1 order (04:20 UTC) asks: how many of unitae's 7 DB-clock noise columns (determinism review P2) does a later file in the same run read? A column that no later file reads could be accepted at its cut.
+
+**The run:** /srv/cr1/unitae-1, from 05:38:38Z to 07:27:38Z UTC.
+- Command: `SERIAL2=1 CAPDUMP="F2 F3 F4 F6" APP=unitae bash scan_app.sh 1/1 /srv/cr1/unitae-1`.
+- Engine: a scratch copy of harness b3439cb (`git archive`), with claude/scan-c's app folders.
+- Scan wall: 5541021 ms, measured on this run.
+
+**The one change** is run_lane_m.sh line 81. Every lane-side Postgres now logs every statement with a timestamp and pid:
+
+```
+  PGLOG="-c log_statement=all -c log_line_prefix=%m_[%p]_"   # CR1 change (only one): every lane-side Postgres logs; b3439cb gated this on MODE=lane, C1 set, SCAN unset
+```
+
+In b3439cb the line read `PGLOG=""; [ "$MODE" = lane ] && [ -n "${C1:-}" ] && [ -z "${SCAN:-}" ] && PGLOG="-c log_statement=all -c log_line_prefix=%m_[%p]_"`. Nothing else was changed: no app code, no exam, no engine code in the repository.
+
+**Mapping statements to files**, on serial A (rec/1, pg.log 95186999 bytes):
+- Each `statement:` or `execute <name>:` line, plus its continuation lines, is one statement. Times are in UTC.
+- File k's window runs from the previous hold's `ack` to `arr F<k>` in rec/1/holdtimes (272 files, 1088 hold lines).
+- Statements inside a hold are the engine's and are dropped. A statement within 1 ms of a window edge counts for the file: log times are in ms, and doubt counts as READ.
+- Result: 149242 statements, 146191 mapped to a file, 26 before the first file, 3025 inside holds (engine). None fell inside a reset hold, because the engine's reset fingerprint reads a copy server that does not log.
+- The dumps are taken at file k's reset hold, after its first test's `beforeEach`. The rest of file k runs on the state cut k compares, so file k's statements after its reset hold count as reading at cut k, together with every later file.
+
+**READ test**, as ordered. When in doubt, the result is READ.
+- The statement names the table and the column anywhere except:
+  - an INSERT's column list;
+  - an UPDATE's `SET "col" =` target.
+- `*`, `t.*` or `RETURNING *` on the table counts as READ.
+- A view whose definition names the table counts as READ.
+- A function call counts as READ when the function body names the table and reads the column by the same test, or uses dynamic SQL (`EXECUTE`).
+- An INSERT, UPDATE or DELETE on a table counts as READ when a trigger body on that table reads the column by the same test.
+- Views, function bodies and triggers come from the catalog of a throwaway server started from the engine's job-start copy (/srv/un/pg; catpg.sh in "Noise sources").
+- One false positive was fixed before these results. The Item trigger writes `ItemRoom."updatedAt" = CURRENT_TIMESTAMP` and never reads it, but the word 'INSERT' inside `IF TG_OP = 'INSERT'` had sent it down the INSERT path. The column has direct readers anyway.
+
+**First cut.** The column's values are compared as a multiset between serial A (rec/1) and serial B (rec/2), at the dumped holds F2, F3, F4 and F6.
+- At F2, F3 and F4 all four relations are byte-identical between A and B: Event, ItemRoom and ScheduleRoom have 0 rows, ScheduleTemplateRoom has 3.
+- At F6 they differ, with 17, 136, 16 and 6 rows.
+- F5 was not dumped. The scan itself (fresh against serial, scan.json of this run) first names all four relations at cut 5, so the last column gives the first reader from cut 5 on.
+
+**Result, MEASURED on /srv/cr1/unitae-1: 7 of 7 READ, 0 NEVER READ.**
+
+| app | table.column | first cut A≠B (dumped) | first reading file | the statement, shortened | first cut in the scan | first reader from that cut |
+|---|---|---|---|---|---|---|
+| unitae | Event.contentChangedAt | F6 | F6 (after its reset hold) | names it (or *): `SELECT "public"."Event"."id", "public"."Event"."name", "publ … "Event"."schedulesGivenAt", "public"."Event"."contentChangedAt", "public"."Event"."createdAt", "public"."Eve` | F5 | READ F5 (after its reset hold) |
+| unitae | ItemRoom.createdAt | F6 | F7 | names it (or *): `SELECT "public"."ItemRoom"."id", "public"."ItemRoom"."hasCon … mRoom"."congregationId", "public"."ItemRoom"."createdAt", "public"."ItemRoom"."updatedAt" FROM "publi` | F5 | READ F5 (after its reset hold) |
+| unitae | ItemRoom.updatedAt | F6 | F7 | names it (or *): `SELECT "public"."ItemRoom"."id", "public"."ItemRoom"."hasCon … ."ItemRoom"."createdAt", "public"."ItemRoom"."updatedAt" FROM "public"."ItemRoom" WHERE "public"."Ite` | F5 | READ F5 (after its reset hold) |
+| unitae | ScheduleRoom.createdAt | F6 | F7 | names it (or *): `SELECT "public"."ScheduleRoom"."id", "public"."ScheduleRoom" … m"."congregationId", "public"."ScheduleRoom"."createdAt", "public"."ScheduleRoom"."updatedAt" FROM "p` | F5 | READ F7 |
+| unitae | ScheduleRoom.updatedAt | F6 | F7 | names it (or *): `SELECT "public"."ScheduleRoom"."id", "public"."ScheduleRoom" … leRoom"."createdAt", "public"."ScheduleRoom"."updatedAt" FROM "public"."ScheduleRoom" WHERE "public".` | F5 | READ F7 |
+| unitae | ScheduleTemplateRoom.createdAt | F6 | F7 | names it (or *): `INSERT INTO "public"."ScheduleTemplateRoom" ("name","order", … regationId", "public"."ScheduleTemplateRoom"."createdAt", "public"."ScheduleTemplateRoom"."updatedAt"` | F5 | READ F6 |
+| unitae | ScheduleTemplateRoom.updatedAt | F6 | F7 | names it (or *): `INSERT INTO "public"."ScheduleTemplateRoom" ("name","order", … "createdAt", "public"."ScheduleTemplateRoom"."updatedAt"` | F5 | READ F6 |
+
+How often each column is read, over the whole run (files that read it, and the last one):
+- Event.contentChangedAt: 157 of 272 files, last F258
+- ItemRoom.createdAt: 47 of 272 files, last F179
+- ItemRoom.updatedAt: 47 of 272 files, last F179
+- ScheduleRoom.createdAt: 24 of 272 files, last F89
+- ScheduleRoom.updatedAt: 24 of 272 files, last F89
+- ScheduleTemplateRoom.createdAt: 68 of 272 files, last F203
+- ScheduleTemplateRoom.updatedAt: 68 of 272 files, last F203
+
+**Counterfactual S**, MEASURED on /srv/cr1/unitae-1 (scan.json and classes.probe_mode of this run; S by scan.largest, as counterfactuals.py computes it):
+- A cut that fails on the service fingerprint only (counterfactuals.py's `fp_only`) becomes provable only when every item it names meets both conditions:
+  - it is a relation whose class at that cut is noise;
+  - every one of its CR1 columns is NEVER READ at that cut.
+- Everything else is unchanged.
+- **conservative** also requires the cut to be dumped. **estimated** assumes that an undumped cut's differing columns are the relation's CR1 columns.
+
+```
+as run: provable cuts 0, S 1, longest 1366.1 s; fingerprint-only cuts 158
+conservative  provable cuts 0, S 1, longest 1366.1 s
+estimated     provable cuts 0, S 1, longest 1366.1 s
+  conservative: 158 cuts stay failing on the first item: an item with no CR1 column (sequence or other relation)
+  estimated: 158 cuts stay failing on the first item: an item with no CR1 column (sequence or other relation)
+fingerprint-only cuts: {'cuts with a sequence item': 158, 'cuts with a non-CR1 relation item': 155, 'cuts with a CR1 relation item': 77} | cuts where some CR1 relation is NEVER READ: 77, where every CR1 relation is: 13
+```
+
+- **S stays 1 in both readings.**
+- All 158 fingerprint-only cuts name a sequence (`*_id_seq`, class leftover), and 155 also name a relation that has no CR1 column. So accepting clock columns cannot free a single cut.
+- Even ignoring those items, only 13 of the 77 cuts that name a CR1 relation have every CR1 relation NEVER READ. They are the late cuts, after the last readers: F89 for ScheduleRoom, F179 for ItemRoom, F203 for ScheduleTemplateRoom, F258 for Event.
+
+**ORM default.** unitae reads through Prisma (@prisma/client 7.10.1), and the log shows its default:
+- Every model SELECT lists every scalar column by name, for example `SELECT "public"."ScheduleRoom"."id", … "createdAt", … "updatedAt" FROM …`.
+- Every INSERT and UPDATE ends in a RETURNING list of every column, for example `UPDATE "public"."BuildingSync" SET … RETURNING "public"."BuildingSync"."id", …`.
+- So any file that loads or writes a row through Prisma reads its clock columns. `SELECT *` appears only as the test's `SELECT * FROM "NoSuchTable"`.
+
+Scripts, outside the repository: cr1.py (the read-set), cr1tab.py (this table), cr1cf.py (the counterfactual). They are verbatim below.
+
+<details><summary>cr1.py</summary>
+
+```python
+# cr1.py APP RUN OUTJSON : probe CR1, the column read-set. For the determinism review's P2 noise columns of APP (unitae: the 7
+# DB-clock columns; capir: the 81 DB columns and the 11 JS Date columns; taken from /srv/det/<app>-1.noise*.json as the
+# "Noise sources" sections split them), in RUN (a SERIAL2 scan_app.sh run on eng-cr1: every lane-side Postgres logs every
+# statement, log_line_prefix %m_[%p]_):
+#  - the first dumped cut where the column differs, serial A (rec/1) against serial B (rec/2), as a multiset of its values;
+#  - every statement of serial A's pg.log, mapped to its file through holdtimes: a statement belongs to file k when its log
+#    time is after the ack of the hold before k and before arr k, outside the reset hold (rarr k .. rack k); statements
+#    inside a hold window are the engine's, and are dropped;
+#  - READ by a file if any statement of the file: names the column outside a write target (an INSERT column list, an UPDATE
+#    SET target) while naming its table; or uses * / t.* / RETURNING * while naming its table; or names a view whose
+#    definition names the table; or calls a user function whose body reads it (by the same test) or runs dynamic SQL
+#    (EXECUTE); or writes a table whose trigger function reads it (same test) or runs dynamic SQL. Database names are not in
+#    the log prefix, so a table name counts in every database (doubt: READ).
+# Catalog (views, user functions, triggers, column order) from the throwaway catalog servers (catstart.sh).
+import collections, datetime, glob, json, os, re, subprocess, sys
+APP, RUN, OUT = sys.argv[1:4]
+CFG = {'unitae': dict(port='55431', user='unitae', pw='unitae', dbs=['unitae_test']),
+       'capir': dict(port='55432', user='postgres', pw='lab-ci-only', dbs=['lab_regression_ci', 'capir_test_ci'])}[APP]
+def q(db, sql):
+    r = subprocess.run(['psql', '-h', '127.0.0.1', '-p', CFG['port'], '-U', CFG['user'], '-d', db, '-AtX', '-F', '\t', '-c', sql],
+                       capture_output=True, text=True, env={**os.environ, 'PGPASSWORD': CFG['pw']})
+    if r.returncode: raise SystemExit('catalog: ' + r.stderr)
+    return [x.split('\t') for x in r.stdout.splitlines()]
+# --- the P2 column set
+TSRE = re.compile(r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d(\.(\d+))?([+-]\d\d)?$')
+cols = {}   # (db, table, col) -> kind
+if APP == 'unitae':
+    for f in ('/srv/det/unitae-1.noise-mixed.json', '/srv/det/unitae-1.noise-noiseclass.json'):
+        for k, v in json.load(open(f)).items():
+            db, t, c = k.split('|')
+            ex = [x for e in v['ex'] for x in e if x]
+            # the 7 DB-clock columns of "Noise sources": db-sourced, plus the Prisma @updatedAt columns whose values are
+            # the Postgres clock (the JS clock is faked to 2027-03-03, the values are 2026-12-05: set by the trigger)
+            if v['src'] == 'db' or ('@updatedAt' in v['why'] and ex and all(x.startswith('2026-') for x in ex)):
+                cols[(db, t, c)] = 'db: ' + v['why'][:60] if v['src'] == 'db' else 'db: a trigger on another table (values are the Postgres clock; Prisma @updatedAt)'
+else:
+    for k, v in json.load(open('/srv/det/capir-1.noise.json')).items():
+        db, t, c = k.split('|')
+        if v['src'] == 'db': cols[(db, t, c)] = 'db: ' + v['why'][:60]; continue
+        ex = [x for e in v['ex'] for x in e if x]; m = [TSRE.match(x) for x in ex]
+        if ex and all(m):
+            fr = max(len(x.group(2) or '') for x in m)
+            cols[(db, t, c)] = 'db: a Postgres clock in the app SQL (INFERRED, us precision)' if fr > 3 else 'JS Date (ms precision)'
+print('columns', len(cols), collections.Counter(v.split(':')[0] if not v.startswith('JS') else 'JS' for v in cols.values()), file=sys.stderr)
+# --- catalog
+attord, views, funcs, trigs = {}, [], [], collections.defaultdict(list)
+for db in CFG['dbs']:
+    for t, c, n in q(db, "select c.relname, a.attname, a.attnum from pg_attribute a join pg_class c on c.oid=a.attrelid join pg_namespace s on s.oid=c.relnamespace where a.attnum>0 and not a.attisdropped and s.nspname not in ('pg_catalog','information_schema') and c.relkind in ('r','p') order by c.relname, a.attnum"):
+        attord.setdefault((db, t), []).append(c)
+    views += [(db, n, d) for n, d in q(db, "select viewname, definition from pg_views where schemaname not in ('pg_catalog','information_schema') union all select matviewname, definition from pg_matviews")]
+    funcs += [(db, n, b) for n, b in q(db, "select p.proname, replace(replace(p.prosrc, E'\\n', ' '), E'\\t', ' ') from pg_proc p join pg_namespace s on s.oid=p.pronamespace join pg_language l on l.oid=p.prolang where s.nspname not in ('pg_catalog','information_schema') and l.lanname in ('sql','plpgsql')")]
+    for t, b in q(db, "select c.relname, replace(replace(p.prosrc, E'\\n', ' '), E'\\t', ' ') from pg_trigger g join pg_class c on c.oid=g.tgrelid join pg_proc p on p.oid=g.tgfoid where not g.tgisinternal"):
+        trigs[t].append(b)
+def nre(name):   # a table or column name as SQL can spell it: "Name" quoted, or unquoted (case-insensitive when lower case)
+    e = re.escape(name)
+    return re.compile(r'(?<![\w$"])(?:"%s"%s)(?![\w$"])' % (e, ('|' + e) if name == name.lower() else ''), re.I if name == name.lower() else 0)
+STAR = re.compile(r'(?:\bselect\s+(?:distinct\s+)?\*|,\s*\*|\.\*|\breturning\s+\*)', re.I)
+def readpos(text, tre, cre):
+    if not tre.search(text): return False
+    if STAR.search(text): return True
+    if not cre.search(text): return False
+    s = text.lstrip(' (;').lower()
+    if s.startswith('insert'):
+        m = tre.search(text); rest = text[m.end():]
+        p = re.match(r'\s*(?:as\s+\w+\s*)?\(', rest, re.I)
+        if p:   # drop the column list
+            depth, i = 1, p.end()
+            while i < len(rest) and depth: depth += {'(': 1, ')': -1}.get(rest[i], 0); i += 1
+            rest = rest[i:]
+        return bool(cre.search(rest))
+    if s.startswith('update') or re.match(r'with\b.*\bupdate\b', s):
+        m = re.search(r'\bset\b', text, re.I)
+        if m:
+            tail = text[m.end():]; e = re.search(r'\b(where|returning|from)\b', tail, re.I)
+            setp, rest = (tail[:e.start()], tail[e.start():]) if e else (tail, '')
+            setp = re.sub(cre.pattern + r'\s*=(?!=)', ' ', setp, flags=cre.flags)
+            return bool(cre.search(setp) or cre.search(rest) or cre.search(text[:m.start()].split(None, 1)[-1] if False else ''))
+        return True
+    return True
+def body_reads(body, tre, cre):
+    if re.search(r'\bexecute\b', body, re.I) and not re.search(r'\bexecute\s+procedure\b', body, re.I): return 'dynamic SQL (EXECUTE)'
+    for part in re.split(r';', body):
+        # PL/pgSQL control text (IF ... THEN, ELSE, LOOP) before the statement: judged from the statement's own first
+        # keyword on; a column name in that prefix stays READ
+        m = re.search(r'\b(with|select|insert|update|delete)\b', re.sub(r"'[^']*'", lambda q: ' ' * len(q.group(0)), part), re.I)   # not inside a string literal ('INSERT')
+        if m and cre.search(part[:m.start()]) and tre.search(part): return 'reads it'
+        if readpos(part[m.start():] if m else part, tre, cre): return 'reads it'
+    return None
+# --- serial A's statements, mapped to files
+A = RUN + '/scan/rec/1'
+ho = [(l.split()[0], l.split()[1], int(l.split()[2])) for l in open(A + '/holdtimes')]
+order = [k for t, k, _ in ho if t == 'arr' and k != 'pre']
+win = {}; prev_ack = None; r_ = {}
+for t, k, ns in ho:
+    if t == 'ack': prev_ack = ns
+    elif t == 'rarr': r_[k] = [ns]
+    elif t == 'rack': r_[k].append(ns)
+    elif t == 'arr' and k != 'pre': win[k] = (prev_ack, ns, tuple(r_.get(k, [])))
+LP = re.compile(r'^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}) (\w+)_\[(\d+)\]_(\w+):\s+(.*)$')
+stm = []; cur = None
+def flush():
+    if cur and cur[2] == 'LOG':
+        m = re.match(r'(?:statement|execute [^:]*):\s+(.*)$', cur[3], re.S)
+        if m: stm.append((cur[0], cur[1], m.group(1)))
+for l in open(A + '/pg.log', errors='replace'):
+    m = LP.match(l.rstrip('\n'))
+    if m:
+        flush(); ts, tz, pid, lvl, msg = m.groups()
+        if tz not in ('UTC', 'GMT'): raise SystemExit('log time zone ' + tz)
+        dt = datetime.datetime.strptime(ts, '%Y-%m-%d %H:%M:%S.%f').replace(tzinfo=datetime.timezone.utc)
+        cur = [int(dt.timestamp() * 1000) * 1000000, pid, lvl, msg]
+    elif cur is not None: cur[3] += ' ' + l.strip()
+flush()
+bykey = collections.defaultdict(list); post = collections.defaultdict(list); dropped = collections.Counter()
+keys = sorted(win, key=lambda k: win[k][1]); starts = [(win[k][0] or 0) for k in keys]
+import bisect
+for ns, pid, text in stm:
+    i = bisect.bisect_right(starts, ns) - 1
+    if i < 0: dropped['before the first file'] += 1; continue
+    k = keys[i]; a, b, rr = win[k]
+    # log times have ms precision: a statement within 1 ms of a window edge counts for the file (doubt: READ)
+    if ns > b + 1000000: dropped['in a hold (engine)'] += 1; continue
+    if rr and rr[0] + 1000000 < ns < rr[1] - 1000000: dropped['in a reset hold (engine)'] += 1; continue
+    bykey[k].append(text)
+    if rr and ns >= rr[1] - 1000000: post[k].append(text)   # after k's reset hold: runs on the state cut k compares
+print('statements', len(stm), 'mapped', sum(map(len, bykey.values())), dict(dropped), file=sys.stderr)
+# --- first differing cut, A against B, from the CAPDUMP rows
+def rec(t):
+    t = t[1:-1]; out = []; i = 0; n = len(t)
+    while i <= n:
+        if i < n and t[i] == '"':
+            i += 1; v = []
+            while i < n:
+                if t[i] == '"' and i + 1 < n and t[i+1] == '"': v.append('"'); i += 2
+                elif t[i] == '\\' and i + 1 < n: v.append(t[i+1]); i += 2
+                elif t[i] == '"': i += 1; break
+                else: v.append(t[i]); i += 1
+            out.append(''.join(v)); i += 1
+        else:
+            j = t.find(',', i); j = n if j < 0 else j
+            out.append(t[i:j] if j > i else None); i = j + 1
+    return out
+dumped = sorted((d.split('rdump-')[1] for d in glob.glob(A + '/rdump-*')), key=lambda k: order.index(k))
+def colvals(side, k, db, t, c):
+    fs = [f for f in glob.glob(RUN + '/scan/rec/%s/rdump-%s/%s.*' % (side, k, db)) if f.split('.', 1)[1].rsplit('.', 1)[0].replace('"', '').split('.')[-1] == t]
+    if not fs: return None
+    i = attord[(db, t)].index(c); out = collections.Counter()
+    for l in open(fs[0]):
+        r = rec(l.rstrip('\n'))
+        if len(r) == len(attord[(db, t)]): out[r[i]] += 1
+        else: out[('BADROW',)] += 1
+    return out
+p2 = {}
+for f in ('/srv/det/%s-1.noise.json' % APP, '/srv/det/%s-1.noise-mixed.json' % APP, '/srv/det/%s-1.noise-noiseclass.json' % APP):
+    if os.path.exists(f): p2.update(json.load(open(f)))
+res = {}
+tres = {}
+for (db, t, c), kind in sorted(cols.items()):
+    tre, cre = tres.setdefault(t, nre(t)), nre(c)
+    first = None
+    for k in dumped:
+        a, b = colvals(1, k, db, t, c), colvals(2, k, db, t, c)
+        if a is None or b is None: continue
+        if a != b: first = k; break
+    cut = first or (p2.get('%s|%s|%s' % (db, t, c), {}).get('holds') or [None])[0]
+    via_v = [n for d, n, dfn in views if tre.search(dfn)]
+    via_f = [(n, body_reads(b, tre, cre)) for d, n, b in funcs if tre.search(b) or re.search(r'\bexecute\b', b, re.I)]
+    via_f = [(n, w) for n, w in via_f if w]
+    via_t = {w: why for w, bs in trigs.items() for b in bs for why in [body_reads(b, tre, cre)] if why}
+    def ex(st):   # shortened: the statement's head, then the text around the column's first naming (or the table's)
+        st = re.sub(r'\s+', ' ', st); r0 = re.search(r'\breturning\b', st, re.I) if re.match(r'\s*insert\b', st, re.I) else None
+        m = cre.search(st, r0.start() if r0 else 0) or cre.search(st) or tre.search(st)
+        if not m or m.start() < 70: return st[:150]
+        return st[:60] + ' … ' + st[max(60, m.start() - 45):m.end() + 45]
+    def hitof(sts):
+        for s in sts:
+            if readpos(s, tre, cre): hit = ('names it (or *)', s); return hit
+            v = next((n for n in via_v if nre(n).search(s)), None)
+            if v: hit = ('through view ' + v, s); return hit
+            f = next(((n, w) for n, w in via_f if re.search(r'(?<![\w$])"?%s"?\s*\(' % re.escape(n), s)), None)
+            if f: hit = ('through function %s (%s)' % f, s); return hit
+            w = next((w for w in via_t if re.match(r'\s*(?:with\b.*?\)\s*)?(insert\s+into|update|delete\s+from)\s+(?:"?\w+"?\.)?"?%s"?(?![\w$])' % re.escape(w), s, re.I | re.S)), None)
+            if w: hit = ('through a trigger on %s (%s)' % (w, via_t[w]), s); return hit
+        return None
+    readers = []
+    for k in keys:
+        hit = hitof(bykey[k])
+        if hit: readers.append((k, hit[0], ex(hit[1])))
+    after = order[order.index(cut) + 1:] if cut in order else []
+    hp = hitof(post[cut]) if cut else None
+    fr = (cut + ' (after its reset hold)', hp[0], ex(hp[1])) if hp else next((r for r in readers if r[0] in after), None)
+    res['%s|%s|%s' % (db, t, c)] = dict(kind=kind, cut=cut, cut_from='CR1 dump' if first else 'P2 holds (no CR1 difference at the dumped cuts)',
+                                     read=fr, readers=[r[0] for r in readers], post_readers=[k for k in keys if k in [r[0] for r in readers] and hitof(post[k])], last_reader=readers[-1][0] if readers else None)
+json.dump(dict(app=APP, run=RUN, order=order, dumped=dumped, statements=len(stm), mapped=sum(map(len, bykey.values())), dropped=dropped, cols=res), open(OUT, 'w'), indent=1, default=list)
+for k, v in res.items(): print(k, v['kind'][:20], v['cut'], 'READ ' + v['read'][0] + ' ' + v['read'][1] + ' | ' + v['read'][2][:100] if v['read'] else 'NEVER READ')
+```
+
+</details>
+
+<details><summary>cr1tab.py</summary>
+
+```python
+# cr1tab.py RUN CR1_JSON : the report table. Per column: the first dumped cut where serial A and B differ on it (CR1
+# dumps), the scan's first cut naming its relation (fresh against serial, scan.json), and the first reader from the
+# latter cut on (file k after its reset hold, or a later file).
+import json, sys
+RUN, CJ = sys.argv[1], json.load(open(sys.argv[2])); order = CJ['order']; pos = {k: i for i, k in enumerate(order)}
+c = json.load(open(RUN + '/scan.json'))['cuts']
+first = {}
+for k in sorted(c, key=int):
+    for x in c[k].get('differing') or []: first.setdefault(x.split('.', 1)[-1], int(k))
+for key, v in CJ['cols'].items():
+    db, t, col = key.split('|'); sk = first.get(t); K = 'F%d' % sk if sk is not None else None
+    if K is None: rd = 'relation never differs in the scan'
+    elif K in v['post_readers']: rd = 'READ %s (after its reset hold)' % K
+    else:
+        r = next((r for r in v['readers'] if pos[r] > pos[K]), None); rd = 'READ ' + r if r else 'NEVER READ'
+    print('| %s | %s.%s | %s | %s | %s | %s | %s |' % (CJ['app'], t, col, v['cut'], v['read'][0] if v['read'] else 'NEVER READ', (v['read'][1] + ': `' + v['read'][2].replace('|', '\\|') + '`') if v['read'] else '', K, rd))
+```
+
+</details>
+
+<details><summary>cr1cf.py</summary>
+
+```python
+# cr1cf.py RUN CR1_JSON PROTO : CR1's counterfactual S. Per cut k (failing on the service fingerprint only, by
+# counterfactuals.py's fp_only), every differing item must be a relation whose class at k (classes.probe_mode) is noise
+# and whose CR1 clock columns are all NEVER READ at k (no reader in k after its reset hold, nor in a later file).
+# Conservative: also k was dumped and the relation's differing columns there are all CR1 columns. Estimated: at an
+# undumped cut, the relation's differing columns are assumed to be its CR1 columns. Everything else stays as run.
+import json, sys, collections
+sys.path.insert(0, sys.argv[3]); import classes, scan
+RUN, CJ = sys.argv[1], json.load(open(sys.argv[2]))
+per = classes.probe_mode(RUN + '/scan')
+cls = {name.replace('"', ''): ks for (db, name), ks in per.items()}
+order = CJ['order']; pos = {k: i for i, k in enumerate(order)}
+bytab = collections.defaultdict(list)
+for key, v in CJ['cols'].items():
+    db, t, c = key.split('|'); bytab[t].append(v)
+def unread_at(v, k):   # no reader in file k after its reset hold, nor in a later file
+    K = 'F%d' % k
+    return not any(pos[r] > pos[K] for r in v['readers']) and K not in v['post_readers']
+d = json.load(open(RUN + '/scan.json')); c = d['cuts']
+def fp_only(v):
+    w = v.get('why') or ''
+    return not v.get('provable') and w.startswith('service fingerprint') and 'did not reach' not in w and 'unflushed' not in w and 'bytes since' not in w
+base = scan.largest(d['times_s'], {int(k): {'provable': bool(v.get('provable'))} for k, v in c.items()}, {}, [])
+print('as run: provable cuts %d, S %d, longest %.1f s; fingerprint-only cuts %d' % (sum(bool(v.get('provable')) for v in c.values()), base['S'], base['longest'], sum(fp_only(v) for v in c.values())))
+why = collections.Counter()
+for mode in ('conservative', 'estimated'):
+    prov = {}
+    for k, v in c.items():
+        k = int(k); ok = bool(v.get('provable'))
+        if not ok and fp_only(v):
+            ok = True
+            for x in v.get('differing') or []:
+                n = x.split('.', 1)[-1]
+                if n not in bytab: ok = False; why[(mode, 'an item with no CR1 column (sequence or other relation)')] += 1; break
+                if cls.get(n, {}).get(k) != 'noise': ok = False; why[(mode, 'a CR1 relation not noise at the cut')] += 1; break
+                if not all(unread_at(w, k) for w in bytab[n]): ok = False; why[(mode, 'a CR1 column READ after the cut')] += 1; break
+                if mode == 'conservative' and 'F%d' % k not in CJ['dumped']: ok = False; why[(mode, 'cut not dumped')] += 1; break
+        prov[k] = {'provable': ok}
+    r = scan.largest(d['times_s'], prov, {}, [])
+    print('%-13s provable cuts %d, S %d, longest %.1f s' % (mode, sum(p['provable'] for p in prov.values()), r['S'], r['longest']))
+for (m, w), n in sorted(why.items()): print('  %s: %d cuts stay failing on the first item: %s' % (m, n, w))
+# breakdown over the fingerprint-only cuts: what each differing item is
+bd = collections.Counter(); acc_any = 0; cr1_all_unread = 0
+for k, v in c.items():
+    k = int(k)
+    if v.get('provable') or not fp_only(v): continue
+    ns = [x.split('.', 1)[-1] for x in v.get('differing') or []]
+    seq = [n for n in ns if n.endswith('_seq')]; cr = [n for n in ns if n in bytab]; oth = [n for n in ns if n not in bytab and n not in seq]
+    bd['cuts with a sequence item'] += bool(seq); bd['cuts with a non-CR1 relation item'] += bool(oth); bd['cuts with a CR1 relation item'] += bool(cr)
+    un = [n for n in cr if all(unread_at(w, k) for w in bytab[n])]
+    acc_any += bool(un); cr1_all_unread += bool(cr) and len(un) == len(cr)
+print('fingerprint-only cuts:', dict(bd), '| cuts where some CR1 relation is NEVER READ: %d, where every CR1 relation is: %d' % (acc_any, cr1_all_unread))
+```
+
+</details>
