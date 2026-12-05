@@ -1,0 +1,23 @@
+analyze7: 42 files, PROVEN 31, UNPROVEN 11; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 746; lane-persistent forks: 78
+FP-1: lookups by lane-persistent processes after their pre hold: 1354 distinct; network calls: 0
+table writers: 0 files; files with a door: 11
+  FP-1 a: F0 (lane 1) wrote /tmp/capir-memory-content-lab-1bIx1q; a lane-persistent process looked it up as any
+files red in their lane: 0
+overlap runs: OF19=PROVEN
+boundary 2: FAILED: service fingerprint (canon) differs
+unproven files: 11 of 42; with a network or AF_UNIX door (B4): 11
+  reason x2: door: connect loopback 127.0.0.1:42177
+  reason x2: door: connect loopback 127.0.0.1:39805
+  reason x1: door: connect loopback 127.0.0.1:34707
+  reason x1: door: connect loopback 127.0.0.1:36181
+  reason x1: door: connect loopback 127.0.0.1:40293
+  reason x1: door: connect loopback 127.0.0.1:45175
+  reason x1: door: connect loopback 127.0.0.1:34359
+  reason x1: door: connect loopback 127.0.0.1:34379
+  reason x1: door: connect loopback 127.0.0.1:34819
+  reason x1: door: connect loopback 127.0.0.1:35351
+  reason x1: door: connect loopback 127.0.0.1:37707
+  reason x1: door: connect loopback 127.0.0.1:38611
+JOB -> WJ: boundary of slice 2 failed: service fingerprint (canon) differs | reset hold over bound: lane 1 F0 1065 ms | reset hold over bound: lane 2 F20 1056 ms | FP-1 a: F0 (lane 1) wrote /tmp/capir-memory-content-lab-1bIx1q; a lane-persistent process looked it up as any | M6: 11 files unproven (F1: door: connect loopback 127.0.0.1:34707 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:36181 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:40293 (R9-1: no o)
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 1, "analyze_m": 0, "prelude_teardown_red": 3, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}
