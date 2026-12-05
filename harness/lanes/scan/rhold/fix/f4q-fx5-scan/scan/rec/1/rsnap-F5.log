@@ -1,0 +1,43 @@
+on-hold part: 491 ms from R; copy: ok; wal: ok 1 segments 000000010000000100000031..000000010000000100000031
+2026-12-05 06:25:15.747 UTC [3062] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-05 06:25:15.747 UTC [3062] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-05 06:25:15.750 UTC [3062] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-05 06:25:15.756 UTC [3074] LOG:  database system was interrupted; last known up at 2026-12-05 06:25:06 UTC
+2026-12-05 06:25:15.756 UTC [3074] LOG:  creating missing WAL directory "pg_wal/archive_status"
+2026-12-05 06:25:15.756 UTC [3075] FATAL:  the database system is starting up
+2026-12-05 06:25:15.842 UTC [3078] FATAL:  the database system is starting up
+2026-12-05 06:25:15.937 UTC [3081] FATAL:  the database system is starting up
+2026-12-05 06:25:16.035 UTC [3084] FATAL:  the database system is starting up
+2026-12-05 06:25:16.116 UTC [3087] FATAL:  the database system is starting up
+2026-12-05 06:25:16.209 UTC [3090] FATAL:  the database system is starting up
+2026-12-05 06:25:16.300 UTC [3093] FATAL:  the database system is starting up
+2026-12-05 06:25:16.382 UTC [3096] FATAL:  the database system is starting up
+2026-12-05 06:25:16.465 UTC [3099] FATAL:  the database system is starting up
+2026-12-05 06:25:16.549 UTC [3102] FATAL:  the database system is starting up
+2026-12-05 06:25:16.643 UTC [3105] FATAL:  the database system is starting up
+2026-12-05 06:25:16.731 UTC [3108] FATAL:  the database system is starting up
+2026-12-05 06:25:16.813 UTC [3111] FATAL:  the database system is starting up
+2026-12-05 06:25:16.909 UTC [3114] FATAL:  the database system is starting up
+2026-12-05 06:25:17.003 UTC [3117] FATAL:  the database system is starting up
+2026-12-05 06:25:17.044 UTC [3074] LOG:  starting point-in-time recovery to WAL location (LSN) "1/31000100"
+2026-12-05 06:25:17.045 UTC [3074] LOG:  starting backup recovery with redo LSN 1/31000028, checkpoint LSN 1/31000060, on timeline ID 1
+2026-12-05 06:25:17.049 UTC [3074] LOG:  redo starts at 1/31000028
+2026-12-05 06:25:17.051 UTC [3074] LOG:  completed backup recovery with redo LSN 1/31000028 and end LSN 1/31000100
+2026-12-05 06:25:17.051 UTC [3074] LOG:  consistent recovery state reached at 1/31000100
+2026-12-05 06:25:17.051 UTC [3074] LOG:  recovery stopping after WAL location (LSN) "1/31000100"
+2026-12-05 06:25:17.051 UTC [3074] LOG:  redo done at 1/31000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-05 06:25:17.056 UTC [3074] LOG:  selected new timeline ID: 2
+2026-12-05 06:25:17.087 UTC [3074] LOG:  archive recovery complete
+2026-12-05 06:25:17.088 UTC [3072] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-05 06:25:17.090 UTC [3126] FATAL:  the database system is not accepting connections
+2026-12-05 06:25:17.090 UTC [3126] DETAIL:  Hot standby mode is disabled.
+2026-12-05 06:25:17.095 UTC [3072] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.001 s, total=0.008 s; sync files=2, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=1/32000028, redo lsn=1/32000028
+2026-12-05 06:25:17.098 UTC [3062] LOG:  database system is ready to accept connections
+2026-12-05 06:25:18.906 UTC [3062] LOG:  received fast shutdown request
+2026-12-05 06:25:18.910 UTC [3062] LOG:  aborting any active transactions
+2026-12-05 06:25:18.912 UTC [3062] LOG:  background worker "logical replication launcher" (PID 3130) exited with exit code 1
+2026-12-05 06:25:18.913 UTC [3072] LOG:  shutting down
+2026-12-05 06:25:18.914 UTC [3072] LOG:  checkpoint starting: shutdown immediate
+2026-12-05 06:25:18.920 UTC [3072] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.002 s, total=0.008 s; sync files=3, longest=0.002 s, average=0.001 s; distance=0 kB, estimate=14745 kB; lsn=1/320000A0, redo lsn=1/320000A0
+2026-12-05 06:25:18.928 UTC [3062] LOG:  database system is shut down
+after-part (copy server, svcfp, CAPDUMP, teardown): 3286 ms

@@ -1,0 +1,41 @@
+on-hold part: 500 ms from R; copy: ok; wal: ok 1 segments 00000001000000010000002D..00000001000000010000002D
+2026-12-05 06:25:09.001 UTC [2446] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-05 06:25:09.001 UTC [2446] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-05 06:25:09.003 UTC [2446] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-05 06:25:09.007 UTC [2458] LOG:  database system was interrupted; last known up at 2026-12-05 06:25:03 UTC
+2026-12-05 06:25:09.007 UTC [2458] LOG:  creating missing WAL directory "pg_wal/archive_status"
+2026-12-05 06:25:09.013 UTC [2459] FATAL:  the database system is starting up
+2026-12-05 06:25:09.100 UTC [2462] FATAL:  the database system is starting up
+2026-12-05 06:25:09.192 UTC [2465] FATAL:  the database system is starting up
+2026-12-05 06:25:09.274 UTC [2473] FATAL:  the database system is starting up
+2026-12-05 06:25:09.356 UTC [2479] FATAL:  the database system is starting up
+2026-12-05 06:25:09.443 UTC [2487] FATAL:  the database system is starting up
+2026-12-05 06:25:09.536 UTC [2492] FATAL:  the database system is starting up
+2026-12-05 06:25:09.626 UTC [2503] FATAL:  the database system is starting up
+2026-12-05 06:25:09.712 UTC [2506] FATAL:  the database system is starting up
+2026-12-05 06:25:09.794 UTC [2519] FATAL:  the database system is starting up
+2026-12-05 06:25:09.887 UTC [2549] FATAL:  the database system is starting up
+2026-12-05 06:25:09.971 UTC [2576] FATAL:  the database system is starting up
+2026-12-05 06:25:10.055 UTC [2594] FATAL:  the database system is starting up
+2026-12-05 06:25:10.126 UTC [2458] LOG:  starting point-in-time recovery to WAL location (LSN) "1/2D000100"
+2026-12-05 06:25:10.126 UTC [2458] LOG:  starting backup recovery with redo LSN 1/2D000028, checkpoint LSN 1/2D000060, on timeline ID 1
+2026-12-05 06:25:10.131 UTC [2458] LOG:  redo starts at 1/2D000028
+2026-12-05 06:25:10.134 UTC [2458] LOG:  completed backup recovery with redo LSN 1/2D000028 and end LSN 1/2D000100
+2026-12-05 06:25:10.134 UTC [2458] LOG:  consistent recovery state reached at 1/2D000100
+2026-12-05 06:25:10.134 UTC [2458] LOG:  recovery stopping after WAL location (LSN) "1/2D000100"
+2026-12-05 06:25:10.134 UTC [2458] LOG:  redo done at 1/2D000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-05 06:25:10.139 UTC [2618] FATAL:  the database system is not accepting connections
+2026-12-05 06:25:10.139 UTC [2618] DETAIL:  Hot standby mode is disabled.
+2026-12-05 06:25:10.143 UTC [2458] LOG:  selected new timeline ID: 2
+2026-12-05 06:25:10.172 UTC [2458] LOG:  archive recovery complete
+2026-12-05 06:25:10.173 UTC [2456] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-05 06:25:10.184 UTC [2456] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.005 s, sync=0.001 s, total=0.012 s; sync files=2, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=1/2E000028, redo lsn=1/2E000028
+2026-12-05 06:25:10.187 UTC [2446] LOG:  database system is ready to accept connections
+2026-12-05 06:25:12.010 UTC [2446] LOG:  received fast shutdown request
+2026-12-05 06:25:12.011 UTC [2446] LOG:  aborting any active transactions
+2026-12-05 06:25:12.013 UTC [2446] LOG:  background worker "logical replication launcher" (PID 2654) exited with exit code 1
+2026-12-05 06:25:12.016 UTC [2456] LOG:  shutting down
+2026-12-05 06:25:12.018 UTC [2456] LOG:  checkpoint starting: shutdown immediate
+2026-12-05 06:25:12.027 UTC [2456] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.002 s, total=0.012 s; sync files=3, longest=0.002 s, average=0.001 s; distance=0 kB, estimate=14745 kB; lsn=1/2E0000A0, redo lsn=1/2E0000A0
+2026-12-05 06:25:12.032 UTC [2446] LOG:  database system is shut down
+after-part (copy server, svcfp, CAPDUMP, teardown): 3134 ms
