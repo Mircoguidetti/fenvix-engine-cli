@@ -229,20 +229,23 @@ second = {}
 for t, h, p in ev:
     if h[0] == 'Q': second[(int(h[1]), h[2])] = p[0] if p else ''
 # The record is the job's process tree, from the exec of the runner command after the credential switch (the pid that
-# exec'd setpriv, at its next exec) and every process forked from it. The engine's own tools in the lane (credential
+# exec'd setpriv, at its next exec) and every process forked from it, from its fork on (cross-lane fix, finding 1). The engine's own tools in the lane (credential
 # switch, snapshot, process listing) are not the job.
-job = set(); after_setpriv = set(); jev = bytearray()   # jev: positions in ev's order (engine findings E3)
+job = set(); ever = set(); after_setpriv = set(); jev = bytearray()   # jev: positions in ev's order (engine findings E3)
 for t, h, p in ev:
     if h[0] == 'Q': jev.append(1); continue
     if len(h) < 4 or h[2] not in NS: jev.append(0); continue
     pid = int(h[3])
     if h[0] == 'E':
-        if pid in after_setpriv: job.add(pid); after_setpriv.discard(pid)
+        if pid in after_setpriv: job.add(pid); ever.add(pid); after_setpriv.discard(pid)
         elif ' '.join(h[4:]).endswith('/setpriv'): after_setpriv.add(pid)
-    if h[0] == 'F' and pid in job: job.add(int(h[4]))
+    if h[0] == 'F':   # cross-lane fix, finding 1: at every fork the child takes its parent's membership (the sensor
+        c = int(h[4])   # records no exit, so a number a non-job process reuses is no longer "the job"); records are
+        if pid in job: job.add(c); ever.add(c)   # kept or dropped by the membership their pid has at that time
+        else: job.discard(c); after_setpriv.discard(c)
     jev.append(pid in job)   # as the record list kept it: Q always, else a record of the job's tree
 ev = ev.mask(jev); del jev   # the records the list kept (engine findings E3: a new spill file)
-JOBPIDS = set(job)
+JOBPIDS = set(ever)   # cross-lane fix, P-B1: every number that was ever in the job
 bindret = {(t, int(h[3])): int(h[5]) for t, h, p in ev if h[0] == 'R' and h[4] == 'bind'}   # R7-1: bind return values
 connret = {(t, int(h[3])): int(h[5]) for t, h, p in ev if h[0] == 'R' and h[4] == 'connect'}   # M3a: connect return values
 def sstable(l, hid):   # R8-1: the lane's socket table at a hold: every local port number held by a socket

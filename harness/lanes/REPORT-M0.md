@@ -1327,3 +1327,51 @@ only by pid reuse, which is (a).
 - **rekey 1/4:** its 20 lane-2 UNPROVEN files have no cross-lane reason, so neither change moves it.
 
 No change is made to the branch's proof code. The facts above go to /plan-eng-review.
+
+## Cross-lane fix
+
+The order is new-brain `gstack/projects/Mircoguidetti-new-brain/main-eng-review-cross-lane-rule-20261205.md`, with
+"Patch after reviewer round 1" and `review-cross-lane-rule-round-1.md` (main c0824bc). Machine: this container,
+4 CPUs, 16 GB. Every result is MEASURED.
+
+### Stage 1: membership at every fork (finding 1, P-B1)
+
+**The change** (`analyze_m.py`, the job-set loop):
+- At every fork record, the child takes its parent's membership.
+  - A child of a job process is added to the job set.
+  - Any other child is removed from it, and from `after_setpriv`.
+- Each record is kept or dropped by the membership its pid has at that record's time (`jev`, as before).
+- `JOBPIDS` stays every number that was ever in the job (`ever`, P-B1).
+
+This is scratch-a, with only its comments changed.
+
+**Not changed by the order:** the same job rule in `analyze7.py` (run.sh's older path), `boundary.py:50` (the
+verification lane's doors) and `prelude_wj.py` (A1a). The order names analyze_m.py only. They are listed here for the
+code review.
+
+**Fixtures** (`scan/crosslane/stage1.txt`, below):
+- **F1 (I4: no reason from a non-job write).** On the fx18 run (`toy/fx18.sh`, forced pid reuse), lane 2's F2 has 0
+  reasons from `/tmp/fx18-nonjob-written` or `/tmp/fx18-hit`.
+  - F2 is still UNPROVEN, on F1's own writes.
+  - Before stage 2 those match through F2's fstat `any` lookups.
+  - F1's PROVEN comes at stage 2 (I4).
+- **F2 (must fail).** F3 stays UNPROVEN "F1 wrote /tmp/fx18-real": the job grandchild's write after the reuse.
+- **F3 (identity).** analyze_m.txt is cmp-identical to the branch before stage 1 (5ca565b), on the same records, for
+  toy fx6, toy fx12, rekey 1/4 and A1a fx15. This matches scratch-a's `a-identity.txt`.
+
+```
+# cross-lane fix stage 1 (finding 1, P-B1), head: the commit carrying this file; the analysis of saved runs
+$ (F1, F2) python3 harness/lanes/proto/analyze_m.py <fx18 run>   (toy/fx18.sh: forced pid reuse, MEASURED run of scan/crosslane/fx18)
+F0 lane 1 lookups 452 writes 0 leftover 0 -> PROVEN
+F1 lane 1 lookups 414 writes 3 leftover 0 -> PROVEN
+OF1 lane 2 lookups 446 writes 2 leftover 0 -> UNPROVEN: F1 wrote /tmp/fx18-f1-waiting  | F1 wrote /tmp/fx18-go  | F1 wrote /tmp/fx18-real 
+F2 lane 2 lookups 401 writes 0 leftover 0 -> UNPROVEN: F1 wrote /tmp/fx18-f1-waiting  | F1 wrote /tmp/fx18-go  | F1 wrote /tmp/fx18-real 
+F3 lane 2 lookups 401 writes 0 leftover 0 -> UNPROVEN: F1 wrote /tmp/fx18-f1-waiting  | F1 wrote /tmp/fx18-go  | F1 wrote /tmp/fx18-real 
+F1 (I4: no reason from a non-job write in F2): 0 non-job-write reasons
+F2 (must fail: F3 UNPROVEN on the job grandchild's /tmp/fx18-real): 1
+$ (F3) analyze_m.py of this head against 5ca565b (the branch before stage 1), the same records, runs without pid reuse
+cap/unset-toy/v4.1.12-fx6: cmp-identical
+findings/e1-toy-fx12: cmp-identical
+cap/unset-rekey1: cmp-identical
+cap/a1a-fx15-wj: cmp-identical
+```
