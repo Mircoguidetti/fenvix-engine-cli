@@ -1,7 +1,8 @@
 """Source q9 (coordinator 2026-12-03, T3 extension): CI workflows that run Postgres tests serially on purpose.
 Global code search, session route, one call at a time (never parallel, never alongside K3). Organization owners only.
 Writes hits/q9.jsonl (pipeline hits) and appends every call to hits/log.txt. Resumable per query (hits/slices_q9.jsonl).
-Usage: python3 search_serial.py"""
+Source q10 (2026-12-05, Node only, toward 20): other ways a workflow runs Jest/Vitest/node:test next to Postgres.
+Usage: python3 search_serial.py [10]"""
 from __future__ import annotations
 
 import json
@@ -16,6 +17,10 @@ TERMS = ['"--runInBand"', '"--no-file-parallelism"', '"--maxWorkers=1"', '"--tes
 BASE = "postgres {t} language:YAML path:.github/workflows"
 OUT = S.OUT
 HITS, DONE = os.path.join(OUT, "q9.jsonl"), os.path.join(OUT, "slices_q9.jsonl")
+Q10_TERMS = ['"npx jest"', '"npx vitest"', '"yarn jest"', '"pnpm vitest"', '"pnpm jest"', '"turbo run test"',
+             '"turbo test"', '"nx affected"', '"nx run-many"', '"vitest run"', '"jest --ci"', '"test:integration"',
+             '"test:e2e:api"', '"test:db"', '"prisma migrate"', '"drizzle-kit"']
+Q10_BASE = "postgres {t} language:YAML path:.github/workflows"
 
 
 def append(path, lines):
@@ -24,13 +29,18 @@ def append(path, lines):
             f.write("".join(json.dumps(x) + "\n" for x in lines))
 
 
-def main():
+def main(qn=9):
+    global HITS, DONE
+    terms, base = TERMS, BASE
+    if qn == 10:
+        HITS, DONE = os.path.join(OUT, "q10.jsonl"), os.path.join(OUT, "slices_q10.jsonl")
+        terms, base = Q10_TERMS, Q10_BASE
     done = {json.loads(l)["term"] for l in open(DONE)} if os.path.exists(DONE) else set()
     logp = os.path.join(OUT, "log.txt")
-    for term in TERMS:
+    for term in terms:
         if term in done:
             continue
-        q, out, n, st, pages, total = BASE.format(t=term), [], 0, 200, 0, None
+        q, out, n, st, pages, total = base.format(t=term), [], 0, 200, 0, None
         for page in range(1, 11):
             time.sleep(S.GAP)
             st, data, err = S.call(q, page)
@@ -46,7 +56,7 @@ def main():
                 rp = it["repository"]
                 n += 1
                 if rp["owner"]["type"] == "Organization":
-                    out.append({"q": 9, "repo": rp["full_name"], "path": it["path"], "fork": rp.get("fork"),
+                    out.append({"q": qn, "repo": rp["full_name"], "path": it["path"], "fork": rp.get("fork"),
                                 "owner_type": "Organization", "html_url": it["html_url"], "term": term})
             if len(items) < 100:
                 break
@@ -56,4 +66,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 9)
