@@ -1,0 +1,39 @@
+#!/bin/bash
+# lane.sh OUT [FILELIST] : one lane of the Jest lanes prototype (block J, J-4), run as root. Inside its own network and
+# mount namespaces (unshare -n -m): loopback only, a private /tmp (tmpfs). The lane's services, as the job sees them:
+#   Postgres  a copy of the job-start cluster (/srv/jl/pg-jobstart), on 127.0.0.1:15432, ssl=off (postgres:16's default)
+#   proxy     proxy.py on 127.0.0.1:5432 -> 15432 (the job's port): per-connection byte hashes per hold interval,
+#             and the SSLRequest answer per connection (Amendment 1, C1)
+#   Redis     redis-server on 127.0.0.1:6379, empty, no persistence, DEBUG DIGEST allowed
+# The controller (ctl.py) answers the holds; it reads Postgres on 15432 directly, never through the proxy.
+# The job: the serial command (run_serial.sh's), as user runner, with --runner=runner.js and
+# --testEnvironment=holdenv.js, under strace -f (connect and bind only, seccomp-bpf, timestamps) for C0.
+# FILELIST (one file per line, relative to the repo root) is handed over at the pre hold; without it, every file.
+set -u
+OUT=$1; LIST=${2:-}; B=/home/runner/backenly; J=/srv/jl; BIN=/usr/lib/postgresql/16/bin
+if [ -z "${JL_INSIDE:-}" ]; then
+  rm -rf $OUT; mkdir -p $OUT; chown runner $OUT
+  JL_INSIDE=1 exec unshare -n -m --propagation private bash $0 "$@"
+fi
+ip link set lo up
+mount -t tmpfs -o mode=1777 tmpfs /tmp
+PGD=$OUT/pgdata; cp -a $J/pg-jobstart $PGD; mkdir -p $OUT/sock; chown -R postgres $PGD $OUT/sock; chmod 700 $PGD
+su postgres -s /bin/sh -c "$BIN/postgres -D $PGD -c config_file=/etc/postgresql/16/main/postgresql.conf -c data_directory=$PGD -c port=15432 -c ssl=off -c listen_addresses=127.0.0.1 -c unix_socket_directories=$OUT/sock -c external_pid_file= " > $OUT/pg.log 2>&1 &
+for i in $(seq 1 600); do $BIN/pg_isready -q -h 127.0.0.1 -p 15432 && break; sleep 0.05; done
+python3 $J/proxy.py 5432 15432 $OUT/proxy.sock > $OUT/proxy.log 2>&1 &
+redis-server --port 6379 --bind 127.0.0.1 --save "" --appendonly no --enable-debug-command local --dir $OUT > $OUT/redis.log 2>&1 &
+for i in $(seq 1 100); do [ -S $OUT/proxy.sock ] && redis-cli -p 6379 ping >/dev/null 2>&1 && break; sleep 0.05; done
+[ -n "$LIST" ] && cp $LIST $OUT/lane.next
+CTL_PROXY=$OUT/proxy.sock CTL_R_FULL=0 python3 $J/ctl.py $OUT 127.0.0.1 15432 postgres postgres 6379 > $OUT/ctl.log 2>&1 & CTL=$!
+for i in $(seq 1 100); do [ -p $OUT/hold ] && break; sleep 0.05; done
+SUITES=$(grep -vE '^[[:space:]]*(#|$)' $B/.github/database-backed-suites.txt | tr '\n' ' ')
+t0=$(date +%s.%N)
+strace -f -qq --seccomp-bpf -ttt -e trace=connect,bind -o $OUT/net.trace \
+  su runner -c ". $J/jobenv.sh; cd $B; JLANES_DIR=$OUT JLANES_BASE_ENV=$B/tests/helpers/db-release-environment.js JLANES_ROOT=$B npx jest --runTestsByPath $SUITES --ci --maxWorkers=1 --workerIdleMemoryLimit=1GB --verbose --forceExit --json --outputFile=$OUT/results.json --runner=$J/runner.js --testEnvironment=$J/holdenv.js" > $OUT/console.txt 2>&1
+rc=$?
+t1=$(date +%s.%N)
+echo "QUIT x" > $OUT/hold; wait $CTL
+redis-cli -p 6379 shutdown nosave >/dev/null 2>&1; su postgres -s /bin/sh -c "$BIN/pg_ctl -D $PGD stop -m fast" >/dev/null 2>&1
+pkill -f "proxy.py 5432 15432 $OUT/" 2>/dev/null
+echo "rc=$rc wall_s=$(echo "$t1 - $t0" | bc)" > $OUT/wall.txt
+cat $OUT/wall.txt

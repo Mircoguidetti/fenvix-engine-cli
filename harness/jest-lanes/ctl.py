@@ -14,8 +14,12 @@ the services look like at that moment, then acks:
   * Redis (when REDISPORT is given): INFO commandstats (any command a file sent moves it) and DEBUG DIGEST-VALUE-less
     dataset digest (`DEBUG DIGEST`, when allowed; otherwise the key count, which is weaker and is marked).
 The engine's own reads go through its own connections and touch no user relation.
+With CTL_PROXY (the lane proxy's control socket) every hold also closes the proxy's interval: `proxy` holds
+[[conn, sha256, bytes, diag_sha256, ssl_answers], ...] for the connections that received bytes since the last hold.
+With CTL_R_FULL=0 an R hold records only the proxy interval and the time (the database rule uses S and E).
 """
 import json
+import socket
 import os
 import subprocess
 import sys
@@ -83,10 +87,31 @@ def redis():
     return {'calls': calls, 'digest': dig}
 
 
+def proxy_mark():
+    p = os.environ.get('CTL_PROXY')
+    if not p:
+        return None
+    c = socket.socket(socket.AF_UNIX)
+    c.connect(p)
+    c.sendall(b'mark\n')
+    data = b''
+    while not data.endswith(b'\n'):
+        d = c.recv(65536)
+        if not d:
+            break
+        data += d
+    c.close()
+    return json.loads(data)
+
+
 def snapshot(kind):
     s = {}
+    if kind == 'R' and os.environ.get('CTL_R_FULL') == '0':
+        s['proxy'] = proxy_mark()
+        return s
     if kind == 'E':
         s['settled'] = settle()
+    s['proxy'] = proxy_mark()
     dbs = (q('postgres', 'select datname from pg_database where datallowconn and not datistemplate order by 1') or '').split('\n')
     s['dbs'] = dbs
     s['roles'] = q('postgres', "select md5(string_agg(rolname||':'||rolsuper||':'||rolcanlogin, ',' order by oid)) from pg_roles")
@@ -122,6 +147,9 @@ def main():
             if parts[0] == 'QUIT':
                 return
             kind, key = parts[0], parts[1]
+            if kind == 'P' and os.path.exists(os.path.join(D, 'lane.next')):
+                # the lane's file list reaches the runner only now, after everything before the first file ran
+                os.rename(os.path.join(D, 'lane.next'), os.path.join(D, 'lane'))
             t0 = time.time_ns()
             rec = {'kind': kind, 'key': key, 'pid': parts[2] if len(parts) > 2 else None, 't': t0, **snapshot(kind)}
             rec['cost_ms'] = round((time.time_ns() - t0) / 1e6)
