@@ -1,0 +1,24 @@
+analyze7: 270 files, PROVEN 104, UNPROVEN 166; analyze7 JOB triggers kept: 1
+  analyze7 trigger: a record of no known namespace: P 31148922471068 4026531832 12265 12265 openat -100 0 8 7f85835275b0 33476198603405 0
+FP-1: processes of the job tree born in a file window (per-file): 2639; lane-persistent forks: 75
+FP-1: lookups by lane-persistent processes after their pre hold: 14400 distinct; network calls: 0
+table writers: 0 files; files with a door: 111
+  FP-1 a: F0 (lane 1) wrote /tmp/yt-oidc-Gn9LpG; a lane-persistent process looked it up as any
+files red in their lane: 108
+overlap runs: OF133=PROVEN
+boundary 2: FAILED: service fingerprint (canon) differs
+unproven files: 165 of 270; with a network or AF_UNIX door (B4): 111
+  reason x96: door: connect job-start port 26379
+  reason x80: F* wrote ftr-web.secret
+  reason x80: F* wrote snapapp-staging-server.jwks.json
+  reason x80: F* wrote snapapp-staging-web.jwks.json
+  reason x24: door: connect job-start port 26592
+  reason x3: F* wrote /tmp/yt-oidc-Gn9LpG
+  reason x3: F* wrote /tmp/yt-oidc-Gn9LpG/ftr-web.secret
+  reason x3: F* wrote /tmp/yt-oidc-Gn9LpG/snapapp-staging-server.jwks.json
+  reason x3: F* wrote /tmp/yt-oidc-Gn9LpG/snapapp-staging-web.jwks.json
+  reason x1: door: connect loopback 127.0.0.1:38987
+  reason x1: door: connect loopback 127.0.0.1:36523
+  reason x1: door: connect loopback 127.0.0.1:33045
+JOB -> WJ: a record of no known namespace: P 31148922471068 4026531832 12265 12265 openat -100 0 8 7f85835275b0 33476198603405 0 | boundary of slice 2 failed: service fingerprint (canon) differs | reset hold over bound: lane 1 F0 1082 ms | reset hold over bound: lane 2 F134 1076 ms | FP-1 a: F0 (lane 1) wrote /tmp/yt-oidc-Gn9LpG; a lane-persistent process looked it up as any | M6: 165 files unproven (F0: door: connect job-start port 26379 | door: connect job-start port 26592 | door: connect loopback 127.0.0.1:38987 (R9-1: no own-endpoint exemption))
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 1, "analyze_m": 1, "prelude_teardown_red": 3, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}

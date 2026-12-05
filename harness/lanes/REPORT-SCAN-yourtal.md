@@ -501,3 +501,131 @@ Files read: /srv/tri/yourtal-probe-5fc-3/out/rec/1/rfp-F0.items, .../rec/{2,v2}/
 So at any saved hold, no boundary or provable cut was held while an unlogged relation existed. No result on these runs changes to "not held" under the fix f96d4c4. The probes saved fingerprints only at F0 and at the lane-2 first file (and v2), not at every reset hold; the boundary at those holds was not held in any run anyway (why: "service fingerprint (canon) differs").
 
 Source read (not a measurement): one CREATE UNLOGGED TABLE (watch.<probe>) in packages/db/src/checkpoint-nonce-constraints.test.ts; that is a packages/db test step, not the scanned apps/api step (left_out.txt line 4).
+
+## Re-probe on M0's pin 1e76c8721 (scan-b, 2026-12-05)
+
+The coordinator's order (16:15): re-probe yourtal on M0's current pin, 1e76c87 (claude/m0-lanes). The pin carries 3bf0318's stages, the newline-path fix and NF-1. This is the same probe as the run on 5fc18d821 above. Every number below is MEASURED on this container (4 CPU, 16087 MiB, `machine.json`), unless it says ESTIMATED.
+
+**Engine and app folder.**
+- **Engine:** `harness/lanes/proto` from 1e76c8721, extracted with `git archive` into the scratch directory `/srv/p1e7`. No engine file was changed.
+- **App folder:** claude/scan-b's `yourtal/` (e7b3feb, b8ac014, fa2249a). 1e76c87 carries no app folder.
+  - Against the 5fc run, the one difference is fa2249a, so `files.txt` now counts the two `*.spec.ts` files.
+
+**Run.** `/srv/p1e7/probe.sh` into `/srv/tri/yourtal-probe-1e7-1` (saved as `scan-out/yourtal-1e7/probe.sh`). It is the 5fc script with the engine path and OUT changed. Nothing else ran on the machine. Steps:
+1. `docker rm -f` of every container.
+2. `yourtal/services.sh`: "Found 29 executable policies", services up.
+3. `yourtal/job.sh`: 5 steps, all exit 0.
+4. `APP=yourtal proto_m.sh <new OUT> 2`.
+
+**Job steps** (ms; `steps.txt`). `files.txt` reads `269 269`.
+
+| Checkout | Install ffmpeg (F50/F62) | Set up pnpm | Set up Node.js | Install dependencies |
+|---|---|---|---|---|
+| 3014 | 4354 | 3383 | 27 | 8258 |
+
+**Phases** (ms):
+
+| prep | pgcopy | store | index | lanes | verify | analysis | wj | total |
+|---|---|---|---|---|---|---|---|---|
+| 25524 | 4299 | 269 | 38405 | 5310226 | 56915 | 246300 | 557589 | 6261300 |
+
+Vitest's own durations:
+- lane 1: 134 files, 5240.36 s, 80 files failed;
+- lane 2: 136 files, 736.43 s, 28 files failed;
+- WJ: 269 files, 507.32 s, all 269 passed.
+
+Lane 1 is long for the same reason as at 5fc: Valkey 26379 cannot be reached from the lane.
+
+**Peak RSS** (`VmHWM`, sampled once a second): analyze_m.py 833264 kB, decide_m.py 846852 kB (5fc: 594828 and 594980).
+
+**Sensor:**
+
+| Trace | Records | Lost lines | Ends with "Z end" |
+|---|---|---|---|
+| trace.out (lanes) | 5020536 | 0 | yes |
+| trace-v2.out | 54050 | 0 | yes |
+| trace-wj.out | 4339566 | 0 | yes |
+
+- trace.out and trace-v2.out exited with wait-status 0.
+- Truncated paths: 0.
+
+**next.txt: `wj`.** merged.json comes from WJ: "merged: 269 files, 2528 tests, from {'wj': 269}".
+
+**JOB -> WJ reasons** (decision.txt), against 5fc:
+
+| Reason | 1e76c87 | 5fc18d821 |
+|---|---|---|
+| a record of no known namespace (host ns 4026531832) | yes (`openat`, pid 12265) | yes (`newfstatat`, pid 21723) |
+| netlink sendmsg, between files and at teardown (M3b) | **gone** | yes |
+| openat path holds a newline, between files and at teardown | **gone** (the newline-path fix) | yes |
+| boundary of slice 2 failed: service fingerprint (canon) differs | yes | yes |
+| reset hold over bound: lane 1 F0 1082 ms, lane 2 F134 1076 ms | **new** | no |
+| FP-1 a: F0 (lane 1) wrote `/tmp/yt-oidc-…`; a lane-persistent process looked it up as any | yes | yes |
+| M6: files unproven | 165 | 220 |
+
+- Trigger counts:
+
+  ```
+  {"overlap_unproven": 0, "boundaries_failed": 1, "analyze_m": 1, "prelude_teardown_red": 3, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}
+  ```
+
+- analyze_m's own JOB line also carries "lane 1 runner main exit 1 (prelude or teardown red)" and the same for lane 2. Each lane's vitest exited 1 (`rec/<n>/main-exit`), because each lane has red files.
+
+**Verdict per file** (the full list is in `scan-out/yourtal-1e7/verdicts.txt`, one line per file with lane, verdict and reasons):
+
+| | PROVEN | UNPROVEN | At 5fc18d821 (PROVEN / UNPROVEN) |
+|---|---|---|---|
+| lane 1 (F0..F133) | 52 | 82 | 49 / 85 |
+| lane 2 (F134..F268) | 52 | **83** | 0 / 135 |
+| all 269 | **104** | **165** | 49 / 220 |
+| overlap OF133 | PROVEN | | PROVEN |
+
+**Lane 2 UNPROVEN: 83 MEASURED,** against the branch estimate (ESTIMATED): 135 at 5fc18d821, 29 with both fixes.
+
+- The lane database's and the harness's own paths no longer charge lane 2: no lane-2 file names `/dev/shm/PostgreSQL.*`, `apps/api/{base,global,pg_wal}` or `/lanes/1/*`.
+- **80 lane-2 files still carry a cross-lane write reason**, from one writer, F0 (lane 1):
+  - 77 files: "F0 wrote `ftr-web.secret` / `snapapp-staging-server.jwks.json` / `snapapp-staging-web.jwks.json` (looked up as `node_modules/.pnpm/node_modules`)".
+  - 3 files (F135, F136, F176): the same three names "(looked up as )", plus "F0 wrote `/tmp/yt-oidc-Gn9LpG` and its three files (looked up as any)".
+  - **54 of the 83 have no other reason.** The other 29 have a door. **So without the relative-name rows, lane 2 would hold 29 UNPROVEN, which is the branch estimate.**
+
+**Why the three relative names: an engine finding for M0, not changed here.**
+- F0 creates the files with absolute paths: `openat -100 … /tmp/yt-oidc-Gn9LpG/ftr-web.secret`.
+- It removes them with a directory fd: `unlinkat 19 … ftr-web.secret`, where fd 19 is `/tmp/yt-oidc-Gn9LpG` (trace.out, pid 14240).
+- The write is kept as the bare name `ftr-web.secret`, not resolved against fd 19. A bare name then matches lane 2's relative lookups.
+- The lanes have private mount namespaces, so lane 2 cannot reach F0's `/tmp/yt-oidc-Gn9LpG` either. The "looked up as any" rows are the same FP-1 a pattern as at 5fc.
+
+**Door files by kind** (per-file reasons, without OF133):
+
+| Door | Files (lane 1 / lane 2) | At 5fc |
+|---|---|---|
+| Valkey 26379 | 96 (72 / 24) | 96 |
+| Cerbos 26592 | 24 (16 / 8) | 24 |
+| loopback: the lane's own database 15432 (R9-1) | **0** | 6 |
+| loopback: another in-lane port (R9-1) | 4 (F0, F4, F6, F32) | 4 |
+| the lane's proxy socket (R9-1) | **0** | 2 |
+| RustFS 26900, DNS | 0 | 0 |
+| files with a network or AF_UNIX door (B4) | 111 | 114 |
+
+**Lane reds and their serial check** (`scan-out/yourtal-1e7/lane-reds.txt`, from `lanereds.py`):
+- `lanereds.py` was copied from yourtal-5fc. In 1e76c87, `rec/1/order` is one JSON list, and the copy reads it.
+- **108 files are red in their lane:** 80 in lane 1, 28 in lane 2. In total, 659 tests failed and 60 were skipped, the same as at 5fc and as scan-c's scan lane.
+- **WJ passed all 108**, and 2528 of 2528 tests overall. So all 719 lane-red or lane-skipped tests are false reds of ours in the lane: Valkey 26379 and Cerbos 26592 are on the host's loopback.
+- **No lane-red file is PROVEN.**
+- First failure message per red file:
+
+  | Message | Files |
+  |---|---|
+  | 503 "Rate limiting is unavailable" | 74 |
+  | other 503 | 16 |
+  | Cerbos | 5 |
+  | timeout | 4 |
+  | other | 9 |
+
+**Disk:** 19.4 GB free before the run, 18.9 GB after (`df -k`). Before the run I removed my own `/srv/rl5` scratch harness (RL5 is reported, and its changes are in the repo).
+
+**Saved outputs** (`harness/lanes/scan-out/yourtal-1e7/`):
+- the analysis and decision: analyze_m.txt.gz, decision.txt, decision.json.gz, verdicts.txt, boundary.txt, next.txt;
+- the run's records: phases.txt, assign.txt, merge.txt, proto.txt, steps.txt, files.txt, job-exit.txt, services.txt, machine.json;
+- the measurements and their scripts: rss-peak.txt, sensor-stop.txt, lane-reds.txt, lanereds.py, probe.sh, rsspeak.sh.
+
+The run is at `/srv/tri/yourtal-probe-1e7-1`, and its traces are kept.
