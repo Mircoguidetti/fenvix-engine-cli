@@ -58,9 +58,34 @@ fn clear(svc: &Service) -> Result<(), String> {
     Ok(())
 }
 
+/// initdb as the `postgres` image's entrypoint does it: the superuser `POSTGRES_USER` (the service's user), its
+/// password from `POSTGRES_PASSWORD` set at init (a SCRAM verifier with a fresh salt: F-2b's pg_authid noise).
 pub fn init(svc: &Service) -> Result<(), String> {
     clear(svc)?;
-    run_quiet(as_user(svc, "initdb", &["-D".into(), svc.data.clone(), "-U".into(), svc.user.clone(), "-A".into(), "trust".into()])).map_err(|e| format!("initdb: {e}"))
+    let mut args: Vec<String> = vec!["-D".into(), svc.data.clone(), "-U".into(), svc.user.clone(), "-A".into(), "trust".into()];
+    let pw = svc.env.get("POSTGRES_PASSWORD").cloned();
+    let pwfile = format!("/tmp/fenvix-light-pw-{}-{}", svc.port, std::process::id());
+    if let Some(p) = &pw {
+        crate::util::write_atomic(Path::new(&pwfile), format!("{p}\n").as_bytes(), 0o644).map_err(|e| e.to_string())?;
+        args.push(format!("--pwfile={pwfile}"));
+    }
+    let r = run_quiet(as_user(svc, "initdb", &args)).map_err(|e| format!("initdb: {e}"));
+    let _ = std::fs::remove_file(&pwfile);
+    r
+}
+
+/// After the first start, as the image's entrypoint: `POSTGRES_DB` is created when it is not the user's default.
+fn image_db(svc: &Service) -> Result<(), String> {
+    if let Some(db) = svc.env.get("POSTGRES_DB") {
+        if db != "postgres" {
+            // the image creates it from the `postgres` database, which initdb always makes
+            let exists = psql(svc, "postgres", &format!("select 1 from pg_database where datname = '{}'", db.replace('\'', "''")))?;
+            if exists.trim().is_empty() {
+                psql(svc, "postgres", &format!("CREATE DATABASE \"{}\"", db.replace('"', "\"\""))).map(|_| ())?;
+            }
+        }
+    }
+    Ok(())
 }
 
 pub fn start(svc: &Service) -> Result<(), String> {
@@ -73,7 +98,8 @@ pub fn start(svc: &Service) -> Result<(), String> {
 
 /// A fresh service with the setup steps (today's job, and every full load).
 fn fresh_load(job: &Job, svc: &Service, env: &Env, log: Option<&Path>) -> (i32, String) {
-    if let Err(e) = init(svc).and_then(|_| start(svc)) {
+    if let Err(e) = init(svc).and_then(|_| start(svc)).and_then(|_| image_db(svc)) {
+        stop(svc);
         return (1, e);
     }
     let (rc, _) = crate::util::run_steps(&job.setup_steps(), &job.root(), env, log);
@@ -410,7 +436,7 @@ pub fn build(job: &Job, env: &Env, sha: &str) -> Value {
     let hook = trace::hook_file(&st).unwrap_or_default();
     let tdir = tmp.join("trace");
     let tt = Instant::now();
-    let tr = match init(&svc).and_then(|_| start(&svc)) {
+    let tr = match init(&svc).and_then(|_| start(&svc)).and_then(|_| image_db(&svc)) {
         Ok(()) => Some(trace::run(&job.setup_steps(), &root, env, &tdir, &hook, &logd.join("db-T.log"))),
         Err(e) => {
             reasons.push(format!("#T: {e}"));

@@ -334,3 +334,43 @@ fn common_walk(p: &std::path::Path) -> Vec<std::path::PathBuf> {
     }
     out
 }
+
+/// The service as the `postgres` image starts it (the apps' jobs depend on it): `POSTGRES_PASSWORD` set at init and
+/// `POSTGRES_DB` created. Two fresh loads then differ in exactly `pg_authid` (the salt), so the verdict is `copy`
+/// with that noise, and the next job restores a copy that has the database.
+/// protects: F-2b on the apps' service shape (rekey's MP-F2 case: the noise is pg_authid only).
+/// fails_when: the database is missing, the verdict is `full_load`, or the noise is not exactly pg_authid.
+/// no_claim: the real image (docker) is not run on this machine (no docker daemon: MEASURED `docker ps`).
+#[test]
+fn service_env_like_the_image() {
+    let port = 55510;
+    let t = Toy::npm("svcenv", &[("package.json", &pkg("svcenv", "")), ("seed.sql", SEED_SQL)]);
+    let x = json!({
+        "service": {
+            "kind": "postgres", "bin": PGBIN, "port": port, "data": t.root.join("pgdata").display().to_string(),
+            "os_user": "postgres", "user": "rekey", "maint_db": "rekey", "image": "local-postgresql-16",
+            "env": { "POSTGRES_USER": "rekey", "POSTGRES_PASSWORD": "rekey", "POSTGRES_DB": "rekey" }
+        },
+        "setup": [{ "run": "psql -qX -h 127.0.0.1 -U rekey -d rekey -f seed.sql" }],
+    });
+    let e = [("PGPORT", port.to_string())];
+    let env: Vec<(&str, &str)> = e.iter().map(|(k, v)| (*k, v.as_str())).collect();
+    t.fresh();
+    let j = t.job_with(&env, x.clone());
+    j.dbsetup();
+    j.build();
+    let st = j.status();
+    stop(&j);
+    assert_eq!(s(&st, "/build/db/verdict"), "copy", "{st:#}");
+    assert_eq!(s(&st, "/build/db/noise"), "[\"rekey pg_authid\"]", "{st:#}");
+    t.fresh();
+    let j2 = t.job_with(&env, x);
+    j2.dbsetup();
+    let st2 = j2.status();
+    let mut penv = t.base_env();
+    penv.insert("PATH".into(), format!("{PGBIN}:/usr/bin:/bin"));
+    let v = sh(&format!("psql -qAtX -h 127.0.0.1 -p {port} -U rekey -d rekey -c 'select v from seed'"), &t.repo, &penv);
+    stop(&j2);
+    assert_eq!(s(&st2, "/dbsetup/result"), "restored", "{st2:#}");
+    assert_eq!(String::from_utf8_lossy(&v.stdout).trim(), "one");
+}
