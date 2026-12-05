@@ -2292,3 +2292,19 @@ change is kept.
 here.
 
 ### Toy and port checks on 60a70f4
+
+MEASURED, from /srv/an6, a copy of 60a70f4. The files are `scan/crosslane/cla2/checks/check-*.txt` and `run-*.log`.
+The script is `/srv/cla2.sh`, and the run list is `scan/crosslane/cla2/runs.txt`.
+
+| Vitest | toy fixtures | port fixtures |
+|---|---|---|
+| 4.1.12 | 11/11 PASS | 7/7 PASS |
+| 5.0.5 | 11/11 PASS | 7/7 PASS |
+| 5.1.2 | 11/11 PASS | 7/7 PASS |
+| 4.1.12, guard 26432 | 11/11 PASS | 7/7 PASS |
+
+No check failed and nothing was rerun.
+
+**Pin.** Code review round 1 (CR-M0) found false greens in the range `84942cf..109d28715`, which includes CL-A2. The pin
+moves to the CR-M0 fix commit after round 2 and the regression set (CR-M0-11), not to 109d287 or 60a70f4. The
+CL-A2 fixtures (fx32-fx34) are in the regression set.
