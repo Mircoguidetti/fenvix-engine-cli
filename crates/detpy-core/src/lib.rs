@@ -38,6 +38,8 @@ pub mod reexec;
 pub mod repro;
 pub mod schedule;
 pub mod shared;
+// block F build (B1): the strace dependency parser, shared by fenvix-go and fenvix-light
+pub mod strace;
 pub mod trace;
 pub mod treehash;
 pub mod verify;
