@@ -518,3 +518,53 @@ The coordinator's order (05:05): probe RL1 (e1), a prototype, not an exam run. D
 **Inputs, for when a parser is available:**
 - RL1 (`/srv/tri/rekey-rl1-1`) has full statement logs for every lane-side Postgres: serial A and B (`rec/1/pg.log`, `rec/2/pg.log`, 71.6 MB each) and every fresh-at-k (`rec/f<k>/pg.log`, e.g. f17 1.9 MB). Bind parameters are included.
 - det-1 and det-2 have **no statement logs**: their harness logs statements only in Probe Q's lane mode (C1 without SCAN), and neither run set it. They cannot be used for RL3.
+
+### RL3 with Postgres as the parser (coordinator 07:4x, rule 10)
+
+**Parser.** Postgres itself: `EXPLAIN (GENERIC_PLAN, VERBOSE, FORMAT JSON)` on a scratch server (PostgreSQL 16.16, 127.0.0.1:25500). It was started from a copy of rekey's job-start data (`/srv/s0/pg`), with the app's own migrations applied (`prisma migrate deploy`, 89 tables). Never ANALYZE, never executed; stopped afterwards.
+
+**Script:** `scan-out/rekey-rl1/rl3.py`, run on RL1 (`/srv/tri/rekey-rl1-1`). Outputs: `rl3-reads.txt/.json` (the order's rule) and `rl3-named.txt/.json` (a sensitivity, below). Saved data only.
+
+**What EXPLAIN accepted, MEASURED:**
+- Serial A's log has 95221 statement records. 982 are the harness's own (fingerprints, stats, catalog) and are left out, leaving **93946 statements in 1403 distinct texts**.
+- EXPLAIN **accepted 1381**. **6** are transaction control (BEGIN, COMMIT, …), which touch no relation and are counted apart.
+- EXPLAIN **refused 16 texts**, which READ:
+  - DROP 6, CREATE 9, LOCK 1, all with `syntax error at or near …`. EXPLAIN takes no utility statements.
+  - They are issued by the test files themselves:
+    - **F27 `trial-lifecycle-events.test.ts`** and **F45 `auth-lifecycle-outbox.test.ts`**: they install and drop failure-injection triggers and functions (`CREATE OR REPLACE FUNCTION tl_raise() …`, `CREATE TRIGGER tl_fail_delivery BEFORE INSERT ON webhook_deliveries …`, `DROP TRIGGER IF EXISTS …`; 40 and 27 executions).
+    - **F88 `analytics-backfill.test.ts`**: `LOCK TABLE "usage_records" IN ACCESS EXCLUSIVE MODE` (1).
+- **No sequence is named at any cut of rekey** (MEASURED in step 1), so b-seq does not apply to rekey.
+
+**How each cut was judged** (58 fingerprint-only cuts):
+- **The differing items:** scan.json's `differing` (leftover, mixed and noise alike; nothing stood in).
+- **The differing rows of a relation:** every row written (INSERT, UPDATE) by serial A up to its reset hold k, and by fresh-at-k up to its reset hold k (`rec/f<k>/pg.log`), held as value sets per column.
+  - A column a write leaves out, or a value the tool cannot read from the text and parameters, makes that column unknown, and an unknown column clears nothing.
+  - This is a superset of the rows that differ (rows identical in both versions are included too), which makes CLEARED harder, not easier.
+- **The judged statements:** serial A's statements after its reset hold k.
+- **The rules** were applied as ordered:
+  - scan nodes by their Index Cond, Recheck Cond and Filter conjuncts `col = $n`, `col = ANY ($n)` or `col = const`, against the bound parameters;
+  - ModifyTable by R2-1: unique, primary and exclusion constraints and foreign keys from the catalog, checked against the written values. An UPDATE is checked only on the keys it sets;
+  - user triggers and user functions by the relations their source names (EXECUTE: all);
+  - **variant A** adds readset.py's relation-level foreign-key chain of every modified table; variant B leaves it out. **A and B give identical results throughout.**
+
+**Result, the order's rule (refused READS), MEASURED:**
+
+| | Provable cuts | S | Longest slice (s) |
+|---|---|---|---|
+| (i) e1 alone | 5 (cut 106, held by the read-set already, + **107, 108, 109, 110** cleared by e1) | 1 | 575.3 |
+| (ii) + b-seq | 5 (no sequences-only cut) | 1 | 575.3 |
+| (iii) + b-rows (replay + slice ≤ 2× slice) | 31 | 3 | 287.3 |
+
+- **Residual per cut** (`rl3-reads.json`): the 54 cuts e1 does not clear have **rows only, no sequences**. The relations still read across cuts: security_events (54 cuts), signing_keys (44), tenant_mcp_refresh_tokens (41), tenant_oauth_clients (41), tenant_oauth_auth_codes (37), webauthn_challenges (1).
+- **Each residual cut lists its writer files and their summed durations (the b-rows replay cost).** For example: cut 2, residual security_events, writers 2 files, 27.5 s; cut 33, 5 relations, 30 files, 275.6 s; cut 90, security_events and signing_keys, 76 files, 612.8 s.
+- **What reads first, by cuts:**
+  - **The refused statements:** F88's `LOCK TABLE` closes every cut up to 88 (it READS every differing relation, 22 cuts). F27's and F45's trigger DDL closes the cuts before them.
+  - **signing_keys:** `SELECT … FROM "public"."signing_keys"` without an owner condition (F18, F92: the global key list) reads every signing key.
+- **Step 4:** RL1's 1592 `INSERT … VALUES` into security_events after hold 17, judged by R2-1 (PK `id` a fresh cuid; FKs tenant_id, application_id and the others against the differing parents): **all 1592 stay CLEARED.**
+
+**Sensitivity, not the order's rule** (`RL3_REFUSED=named`): a refused statement reads only the relations its text names (EXECUTE: all; a `CREATE TRIGGER … EXECUTE FUNCTION` therefore still reads all).
+- (i) is unchanged: 5 cuts, S 1, 575.3 s. (ii) is the same.
+- **(iii): 48 cuts, S 10, longest 84.4 s.**
+- So with the trigger DDL and the LOCK judged by what they name, the rows can be replayed within 2× on most cuts. e1 alone does not hold more than the last four cuts, because the global `signing_keys` read (F92) and the trigger DDL (F27, F45) still read.
+
+**The 26 items unresolved in "Bound with scheduling noise"** are judged here like every other item (all items at each cut, nothing removed). In RL1's scan.json, at the fingerprint-only cuts, the differing items are those listed above plus pg_class; the 26 do not appear at those cuts.

@@ -62,7 +62,7 @@ def chain(t):
 # ---------------------------------------------------------------- logs
 LINE = re.compile(r'^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}) UTC_\[(\d+)\]_(\w+):  (.*)$')
 # the harness's own statements at holds (fingerprints fp2/svcfp, the read-set's stats and catalog, the scan's backend count)
-HARN = re.compile(r"string_agg\(t::text|pg_stat_activity|pg_stat_user_tables|pg_statio_|md5\(coalesce\(string_agg|json_build_object\('rels'|relpersistence='u'|from pg_sequences")
+HARN = re.compile(r"string_agg\(t::text|pg_stat_activity|pg_stat_user_tables|pg_statio_|md5\(coalesce\(string_agg|json_build_object\(\s*'rels'|relpersistence='u'|from pg_sequences")
 UTIL = re.compile(r'^\s*(BEGIN|COMMIT|ROLLBACK|SAVEPOINT|RELEASE|SET|SHOW|RESET|DEALLOCATE|DISCARD|START TRANSACTION|END)\b', re.I)
 def records(path):
     cur = None
@@ -242,7 +242,10 @@ def judge(s, diff, V, F, variant):
     """the differing relations statement s READS at a cut (diff: set of relation names)."""
     p = explain(s['sql'])
     if p == 'UTIL': return set()
-    if isinstance(p, tuple): return set(diff)
+    if isinstance(p, tuple):
+        # refused by EXPLAIN: READS every differing relation (the order's rule); sensitivity RL3_REFUSED=named: only the
+        # relations its text names (a CREATE FUNCTION's body included; EXECUTE: all)
+        return named(s['sql'], diff) if os.environ.get('RL3_REFUSED') == 'named' else set(diff)
     if not (reach(s['sql'], p) & diff): return set()
     reads = set(UFUN[s['sql']] & diff)
     w = write_of(s)
@@ -253,7 +256,9 @@ def judge(s, diff, V, F, variant):
             if op in ('Insert', 'Update') and w and w[0] == rel and not w[2]:
                 written = w[1]
                 if rel in diff:
+                    setc = set().union(*[set(r) for r in written]) if written else set()
                     for cols in uniq.get(rel, []) or [['<none>']]:
+                        if op == 'Update' and not (set(cols) & setc): continue   # an UPDATE that sets no column of this key
                         if not any(all(r.get(c, UNK) is not UNK for r in written) and V.disjoint(rel, c, [r[c] for r in written], F) for c in cols): reads.add(rel); break
                 for child, cols, par, pcols in fks:
                     if child != rel or par not in diff: continue
@@ -281,6 +286,7 @@ def main():
     HA = holds(REC + '/1/holdtimes')
     d = json.load(open(RUN + '/scan.json')); cuts = d['cuts']
     keys = json.load(open(REC + '/keys.json')); inv = {v: k.split('/apps/api/')[-1] for k, v in keys.items()}
+    TAG = os.environ.get('RL3_REFUSED', 'reads')
     def fp_only(v):
         w = v.get('why') or ''
         return not v.get('provable') and w.startswith('service fingerprint') and 'did not reach' not in w and 'unflushed' not in w and 'bytes since' not in w
@@ -303,6 +309,8 @@ def main():
     print('statements (serial A, harness statements left out: %d): %d; distinct texts %d: EXPLAIN accepted %d, transaction control %d, refused %d %s' % (
         hA, len(sA), len(plans), acc, util, sum(ref.values()), dict(ref)))
     for k_, e in refex.items(): print('   refused %s: %s' % (k_, e))
+    rf = collections.Counter((s['k'], re.sub(r'\s+', ' ', s['sql'])[:70]) for s in sA if isinstance(plans.get(s['sql']), tuple))
+    for (k_, t_), n in sorted(rf.items(), key=lambda x: (x[0][0] if x[0][0] is not None else -1)): print('   refused in F%s (%s): %dx %s' % (k_, inv.get('F%s' % k_, '?'), n, t_))
     fpk = sorted(int(k) for k, v in cuts.items() if fp_only(v))
     res = {}
     VA = Vals(); order = sorted(range(len(sA)), key=lambda i: sA[i]['ns']); ptr = 0
@@ -338,7 +346,7 @@ def main():
         writers = sorted({sA[i]['k'] for i in range(len(sA)) if sA[i]['ns'] < t and sA[i]['w'] and sA[i]['w'][0] in set(out['B']) and sA[i]['k'] is not None})
         res[k] = {'differing': sorted(diff), 'reads_A': out['A'], 'reads_B': out['B'], 'why_B': out['whyB'], 'writers_B': writers, 'replay_s_B': round(sum(dur.get(x, 0) for x in writers), 1)}
         print('cut %3d %-45s diff %2d | READ A %2d B %2d %s | writers(B) %d files, %.1f s' % (k, inv.get('F%d' % k, '?')[:45], len(diff), len(out['A']), len(out['B']), ','.join(out['B'])[:80], len(writers), res[k]['replay_s_B']))
-    json.dump({'cuts': res, 'dur': dur}, open(OUT + '/rl3.json', 'w'))
+    json.dump({'cuts': res, 'dur': dur}, open(OUT + '/rl3-%s.json' % TAG, 'w'))
     # counterfactual S
     times = d['times_s']
     for variant in ('A', 'B'):
@@ -358,8 +366,8 @@ def main():
             n, s_, lg = S(pr); print('variant %s %s: provable cuts %d, S %d, longest %s s' % (variant, lab, n, s_, lg))
     # step 4: RL1's INSERT ... VALUES on security_events, judged by R2-1 at the cut after F16 (cut 17)
     k = 17
-    if k in res:
-        t = HA.get(('rarr', 'F17')); diff = set(res[k]['differing'])
+    if str(k) in cuts:
+        t = HA.get(('rarr', 'F17')); diff = {x.split('.', 1)[-1].strip('"') for x in cuts[str(k)].get('differing') or []}
         ins = [s for s in sA if s['ns'] >= t and re.match(r'^\s*INSERT\s+INTO\s+"public"\."security_events"', s['sql']) and ' VALUES ' in s['sql']]
         VA2 = Vals()
         for s in sA:

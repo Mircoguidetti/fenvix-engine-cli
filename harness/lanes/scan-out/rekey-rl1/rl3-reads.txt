@@ -1,0 +1,82 @@
+statements (serial A, harness statements left out: 982): 93946; distinct texts 1403: EXPLAIN accepted 1381, transaction control 6, refused 16 {'DROP': 6, 'CREATE': 9, 'LOCK': 1}
+   refused DROP: ERROR:  syntax error at or near "DROP"
+   refused CREATE: ERROR:  syntax error at or near "OR"
+   refused LOCK: ERROR:  syntax error at or near "LOCK"
+   refused in F27 (test/trial-lifecycle-events.test.ts): 12x DROP TRIGGER IF EXISTS tl_fail_delivery ON webhook_deliveries
+   refused in F27 (test/trial-lifecycle-events.test.ts): 11x DROP TRIGGER IF EXISTS tl_fail_commit ON subscriptions
+   refused in F27 (test/trial-lifecycle-events.test.ts): 11x DROP FUNCTION IF EXISTS tl_raise()
+   refused in F27 (test/trial-lifecycle-events.test.ts): 3x  CREATE OR REPLACE FUNCTION tl_raise() RETURNS trigger AS $$ BEGIN RAI
+   refused in F27 (test/trial-lifecycle-events.test.ts): 2x  CREATE TRIGGER tl_fail_delivery BEFORE INSERT ON webhook_deliveries F
+   refused in F27 (test/trial-lifecycle-events.test.ts): 1x  CREATE CONSTRAINT TRIGGER tl_fail_commit AFTER UPDATE ON subscription
+   refused in F45 (test/auth-lifecycle-outbox.test.ts): 7x DROP TRIGGER IF EXISTS lo_fail_delivery ON webhook_deliveries
+   refused in F45 (test/auth-lifecycle-outbox.test.ts): 7x DROP TRIGGER IF EXISTS lo_fail_commit ON end_users
+   refused in F45 (test/auth-lifecycle-outbox.test.ts): 7x DROP FUNCTION IF EXISTS lo_raise()
+   refused in F45 (test/auth-lifecycle-outbox.test.ts): 3x  CREATE OR REPLACE FUNCTION lo_raise() RETURNS trigger AS $$ BEGIN RAI
+   refused in F45 (test/auth-lifecycle-outbox.test.ts): 2x  CREATE TRIGGER lo_fail_delivery BEFORE INSERT ON webhook_deliveries F
+   refused in F45 (test/auth-lifecycle-outbox.test.ts): 1x  CREATE CONSTRAINT TRIGGER lo_fail_commit AFTER INSERT ON end_users DE
+   refused in F88 (test/analytics-backfill.test.ts): 1x LOCK TABLE "usage_records" IN ACCESS EXCLUSIVE MODE
+cut   2 test/mcp-org-binding.test.ts                  diff  1 | READ A  1 B  1 security_events | writers(B) 2 files, 27.5 s
+cut   3 test/unverified-operator-claim.test.ts        diff  2 | READ A  2 B  2 security_events,signing_keys | writers(B) 3 files, 37.4 s
+cut   4 test/operator-email-confirmation.test.ts      diff  4 | READ A  4 B  4 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_clients | writers(B) 4 files, 46.4 s
+cut   8 test/webhook-endpoint-isolation.test.ts       diff  4 | READ A  4 B  4 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_clients | writers(B) 8 files, 87.6 s
+cut   9 test/email-send-control.test.ts               diff  5 | READ A  5 B  5 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_cli | writers(B) 8 files, 87.6 s
+cut  10 test/operator-mcp-write.test.ts               diff  4 | READ A  4 B  4 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_clients | writers(B) 9 files, 95.6 s
+cut  14 test/billing-outbound-events.test.ts          diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 13 files, 129.7 s
+cut  15 test/operator-mcp-write-tier-escalation.test. diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 13 files, 129.7 s
+cut  18 test/oidc-provider.test.ts                    diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 16 files, 156.7 s
+cut  20 test/custom-email-topics-and-recipients.test. diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 18 files, 182.0 s
+cut  21 test/revocation-reaches-derived-tokens.test.t diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 19 files, 191.9 s
+cut  24 test/provider-refunds.test.ts                 diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 22 files, 216.9 s
+cut  25 test/uncovered-error-codes.test.ts            diff  6 | READ A  6 B  6 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_aut | writers(B) 22 files, 216.9 s
+cut  26 test/billing-log-read.test.ts                 diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 23 files, 223.4 s
+cut  29 test/workspace-bound-operator-invite.test.ts  diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 26 files, 248.6 s
+cut  33 test/operator-mcp-org-members.test.ts         diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 30 files, 275.6 s
+cut  34 test/tenant-auth.test.ts                      diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 31 files, 282.6 s
+cut  36 test/operator-scopes-mcp.test.ts              diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 33 files, 298.9 s
+cut  37 test/email-address-change.test.ts             diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 34 files, 306.2 s
+cut  43 test/error-contract.test.ts                   diff  6 | READ A  6 B  6 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_aut | writers(B) 39 files, 346.0 s
+cut  44 test/cancel-at-period-end.test.ts             diff  6 | READ A  6 B  6 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_aut | writers(B) 39 files, 346.0 s
+cut  46 test/auth-config-surface-parity.test.ts       diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 41 files, 361.5 s
+cut  48 test/tenant-payment-read.test.ts              diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 42 files, 369.4 s
+cut  49 test/webhook-price-id.test.ts                 diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 43 files, 378.8 s
+cut  50 test/request-log.test.ts                      diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 44 files, 387.1 s
+cut  51 test/operator-mcp-admin.test.ts               diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 45 files, 394.7 s
+cut  52 test/app-stats.test.ts                        diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 46 files, 402.3 s
+cut  58 test/checkout-geo-routing.test.ts             diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 52 files, 446.7 s
+cut  61 test/operator-mcp-lists-and-profile.test.ts   diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 54 files, 458.7 s
+cut  62 test/contact-lists-tenant.test.ts             diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 55 files, 465.2 s
+cut  66 test/cancel-timing-contract.test.ts           diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 59 files, 492.7 s
+cut  69 test/ssrf-guard.test.ts                       diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 61 files, 505.2 s
+cut  73 test/operator-mcp-members.test.ts             diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 64 files, 525.6 s
+cut  74 test/admin-tenant-members.test.ts             diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 65 files, 532.5 s
+cut  78 test/contact-lists-members.test.ts            diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 68 files, 556.3 s
+cut  80 test/cancellation-reason.test.ts              diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 70 files, 571.0 s
+cut  81 test/authorize-screen-branding.test.ts        diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 71 files, 578.4 s
+cut  82 test/razorpay-embedded-wire.test.ts           diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 72 files, 585.5 s
+cut  83 test/openapi-money-descriptions.test.ts       diff  6 | READ A  6 B  6 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_aut | writers(B) 72 files, 585.5 s
+cut  84 test/operator-account-enumeration.test.ts     diff  6 | READ A  6 B  6 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_aut | writers(B) 72 files, 585.5 s
+cut  85 test/end-user-mfa-enrolment.test.ts           diff  6 | READ A  6 B  6 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_aut | writers(B) 72 files, 585.5 s
+cut  86 test/passkey-start-rate-limit.test.ts         diff  5 | READ A  5 B  5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 73 files, 592.3 s
+cut  87 test/operator-sign-in-failure-events.test.ts  diff  6 | READ A  6 B  6 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_auth_codes,t | writers(B) 74 files, 599.8 s
+cut  90 test/access-control.test.ts                   diff  6 | READ A  2 B  2 security_events,signing_keys | writers(B) 76 files, 612.8 s
+cut  92 test/end-user-metadata-ceiling.test.ts        diff  6 | READ A  2 B  2 security_events,signing_keys | writers(B) 78 files, 628.2 s
+cut  93 test/application-me-shape.test.ts             diff  6 | READ A  1 B  1 security_events | writers(B) 79 files, 635.3 s
+cut  96 test/operator-mcp-analytics.test.ts           diff  6 | READ A  1 B  1 security_events | writers(B) 82 files, 655.6 s
+cut  97 test/contact-lists-mcp.test.ts                diff  6 | READ A  1 B  1 security_events | writers(B) 83 files, 662.9 s
+cut  98 test/smtp-delivery.test.ts                    diff  7 | READ A  1 B  1 security_events | writers(B) 84 files, 669.7 s
+cut  99 test/license-verify-and-revoke.test.ts        diff  7 | READ A  1 B  1 security_events | writers(B) 84 files, 669.7 s
+cut 100 test/oauth-unverified-signup.test.ts          diff  6 | READ A  1 B  1 security_events | writers(B) 85 files, 676.0 s
+cut 101 test/webhook-scheduler-teardown.test.ts       diff  6 | READ A  1 B  1 security_events | writers(B) 85 files, 676.0 s
+cut 102 test/billing-log-diagnostic-coverage.test.ts  diff  6 | READ A  1 B  1 security_events | writers(B) 85 files, 676.0 s
+cut 105 test/billing-config-concurrent-writers.test.t diff  6 | READ A  1 B  1 security_events | writers(B) 87 files, 688.7 s
+cut 107 test/argon2-gate.test.ts                      diff  7 | READ A  0 B  0  | writers(B) 0 files, 0.0 s
+cut 108 test/docker-image-node-env.test.ts            diff  7 | READ A  0 B  0  | writers(B) 0 files, 0.0 s
+cut 109 test/encryption-key-format.test.ts            diff  7 | READ A  0 B  0  | writers(B) 0 files, 0.0 s
+cut 110 test/billing-org-required.test.ts             diff  7 | READ A  0 B  0  | writers(B) 0 files, 0.0 s
+variant A (i) e1 alone: provable cuts 5, S 1, longest 575.3 s
+variant A (ii) + b-seq: provable cuts 5, S 1, longest 575.3 s
+variant A (iii) + b-rows (replay + slice <= 2x slice): provable cuts 31, S 3, longest 287.3 s
+variant B (i) e1 alone: provable cuts 5, S 1, longest 575.3 s
+variant B (ii) + b-seq: provable cuts 5, S 1, longest 575.3 s
+variant B (iii) + b-rows (replay + slice <= 2x slice): provable cuts 31, S 3, longest 287.3 s
+step 4: security_events INSERT ... VALUES after hold 17: 1592; CLEARED by R2-1 (variant B): 1592
