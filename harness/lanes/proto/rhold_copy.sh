@@ -70,7 +70,7 @@ PY
 ) || { echo "wal failed: $out" > $P.wal; exit 0; }
   set -- $out; A=$1; Z=$2
   [ "${A:0:8}" = "${Z:0:8}" ] || { echo "wal failed: the backup crosses a timeline ($A $Z)" > $P.wal; exit 0; }
-  chown --reference=$DST/PG_VERSION $DST/backup_label
+  chown --reference=$SRC/PG_VERSION $DST/backup_label 2>> $P.walerr || { echo "wal failed: backup_label owner: $(tail -1 $P.walerr)" > $P.wal; exit 0; }   # RH-A2: SRC is the merged view here; the copied upper layer may not hold PG_VERSION
   : > $P.walerr; nseg=0
   for f in $SRC/pg_wal/*; do b=${f##*/}
     case "$b" in *.history) cp -a "$f" $DST/pg_wal/ 2>> $P.walerr;; esac
