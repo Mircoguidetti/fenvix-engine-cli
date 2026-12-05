@@ -1,0 +1,30 @@
+analyze7: 18 files, PROVEN 5, UNPROVEN 13; analyze7 JOB triggers kept: 5
+  analyze7 trigger: module write: /tmp, /tmp/fenvix-warm-LTLb3P, /tmp/fenvix-warm-LTLb3P/.fenvix
+  analyze7 trigger: between files fail-closed: openat under /proc/<pid> magic link: /proc/1078/fd
+  analyze7 trigger: teardown of lane 1 (R10-2): OF4 (lane 2) wrote /root/.npm, looked up as /root
+  analyze7 trigger: teardown of lane 2 (R10-2): F0 (lane 1) wrote /root/.npm, looked up as /root
+  analyze7 trigger: teardown of lane 3 (R10-2): F0 (lane 1) wrote /root/.npm, looked up as /root
+FP-1: processes of the job tree born in a file window (per-file): 1751; lane-persistent forks: 888
+FP-1: lookups by lane-persistent processes after their pre hold: 11796 distinct; network calls: 3208
+table writers: 0 files; files with a door: 11
+  FP-1 a: F0 (lane 1) wrote /root/.npm; a lane-persistent process looked it up as any
+  FP-1 b: a lane-persistent network call after the pre hold (sendto fam16 20:769 (pid 12679, OF9 window, lane 3); 3208 in all)
+files red in their lane: 0
+overlap runs: OF4=UNPROVEN, OF9=UNPROVEN
+boundary 2: HELD
+boundary 3: HELD
+unproven files: 13 of 18; with a network or AF_UNIX door (B4): 11
+  reason x22: F* wrote /root/.npm
+  reason x12: F* wrote /root/.npm/_logs
+  reason x12: F* wrote /root/.npm/_logs/2026-12-05T12_31_23_441Z-debug-0.log
+  reason x12: F* wrote /root/.npm/_logs/2026-12-05T12_31_23_540Z-debug-0.log
+  reason x12: F* wrote /root/.npm/_logs/2026-12-05T12_31_23_657Z-debug-0.log
+  reason x12: F* wrote /root/.npm/_logs/2026-12-05T12_31_44_124Z-debug-0.log
+  reason x12: F* wrote /root/.npm/_logs/2026-12-05T12_38_30_588Z-debug-0.log
+  reason x12: F* wrote /tmp/node-compile-cache/v22.23.5-x64-9de703df-0
+  reason x11: door: sendto netlink 20 769
+  reason x8: F* wrote /root/.npm/_logs/2026-12-05T12_39_23_601Z-debug-0.log
+  reason x8: F* wrote /root/.npm/_logs/2026-12-05T12_39_24_752Z-debug-0.log
+  reason x7: F* wrote /tmp/fenvix-cache-hO4ThE
+JOB -> WJ: module write: /tmp, /tmp/fenvix-warm-LTLb3P, /tmp/fenvix-warm-LTLb3P/.fenvix | between files fail-closed: openat under /proc/<pid> magic link: /proc/1078/fd | teardown of lane 1 (R10-2): OF4 (lane 2) wrote /root/.npm, looked up as /root | teardown of lane 2 (R10-2): F0 (lane 1) wrote /root/.npm, looked up as /root | teardown of lane 3 (R10-2): F0 (lane 1) wrote /root/.npm, looked up as /root | FP-1 a: F0 (lane 1) wrote /root/.npm; a lane-persistent process looked it up as any | FP-1 b: a lane-persistent network call after the pre hold (sendto fam16 20:769 (pid 12679, OF9 window, lane 3); 3208 in all) | M6: 13 files unproven (F0: door: sendto netlink 20 769 (M3b: not a GETLINK/GETADDR dump) | fail-closed: openat under /proc/<pid> magic link: /proc/1001/fd | fail-closed: openat under /proc/<pid> magic link: /proc/1002/fd | fail)
+trigger counts: {"overlap_unproven": 2, "boundaries_failed": 0, "analyze_m": 5, "prelude_teardown_red": 0, "FP-1a": 1, "FP-1b": 1, "FP-1c": 0, "FP-2": 0, "B4": 1}

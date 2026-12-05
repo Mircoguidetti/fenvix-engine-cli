@@ -1,0 +1,24 @@
+analyze7: 13 files, PROVEN 5, UNPROVEN 8; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 326; lane-persistent forks: 75
+FP-1: lookups by lane-persistent processes after their pre hold: 6016 distinct; network calls: 0
+table writers: 0 files; files with a door: 7
+  FP-1 a: F0 (lane 1) wrote /root/h/src/deploy/.detjs/run-311/envout; a lane-persistent process looked it up as /root/h/src/deploy/.detjs/run-311/envout/518.txt
+files red in their lane: 5
+overlap runs: OF4=UNPROVEN, OF6=PROVEN
+boundary 2: FAILED: service fingerprint (canon) differs
+boundary 3: FAILED: service fingerprint (canon) differs; verification lane door before the hold: connect inet 127.0.0.1:54322
+unproven files: 11 of 13; with a network or AF_UNIX door (B4): 7
+  reason x5: door: sendto netlink 20 769
+  reason x5: door: connect database port 127.0.0.1:54329, port 54329 is inside the ephemeral range
+  reason x4: overlap OF* wrote /root/h/src/deploy/.detjs/run-306/envout
+  reason x3: door: connect database port 127.0.0.1:54322, port 54322 is inside the ephemeral range
+  reason x2: fail-closed: openat under /proc/<pid> magic link: /proc/553/fd
+  reason x2: fail-closed: readlink under /proc/<pid> magic link: /proc/553/fd/0
+  reason x2: fail-closed: readlink under /proc/<pid> magic link: /proc/553/fd/1
+  reason x2: fail-closed: readlink under /proc/<pid> magic link: /proc/553/fd/10
+  reason x2: fail-closed: readlink under /proc/<pid> magic link: /proc/553/fd/11
+  reason x2: fail-closed: readlink under /proc/<pid> magic link: /proc/553/fd/12
+  reason x2: fail-closed: readlink under /proc/<pid> magic link: /proc/553/fd/13
+  reason x2: fail-closed: readlink under /proc/<pid> magic link: /proc/553/fd/14
+JOB -> WJ: boundary of slice 2 failed: service fingerprint (canon) differs | boundary of slice 3 failed: service fingerprint (canon) differs; verification lane door before the hold: connect inet 127.0.0.1:54322 | FP-1 a: F0 (lane 1) wrote /root/h/src/deploy/.detjs/run-311/envout; a lane-persistent process looked it up as /root/h/src/deploy/.detjs/run-311/envout/518.txt | M6: 11 files unproven (F1: fail-closed: openat under /proc/<pid> magic link: /proc/516/fd | fail-closed: openat under /proc/<pid> magic link: /proc/517/fd | fail-closed: readlink under /proc/<pid> magic link: /proc/516/fd/0 | f)
+trigger counts: {"overlap_unproven": 1, "boundaries_failed": 2, "analyze_m": 0, "prelude_teardown_red": 2, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}

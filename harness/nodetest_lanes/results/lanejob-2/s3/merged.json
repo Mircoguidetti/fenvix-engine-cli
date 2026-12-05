@@ -1,0 +1,178 @@
+{
+"/root/h/src/infra/github-app/test/bootstrap.test.ts": {
+"test/bootstrap.test.ts:16:3:is the one infra/bootstrap/build.mjs makes from the policy files (no drift)#0": "passed",
+"test/bootstrap.test.ts:21:3:embeds the permissions boundary, the four CloudFormation policies and the deployer policy unchanged#0": "passed",
+"test/bootstrap.test.ts:29:3:the deploy role: GitHub OIDC only, audience sts, this repository's main branch only#0": "passed",
+"test/bootstrap.test.ts:59:3:the CDK deploy and publishing roles are assumable by the deploy role only; CloudFormation's role by CloudFormation only#0": "passed",
+"test/bootstrap.test.ts:67:3:names what the synthesized stacks expect (roles, assets bucket, version parameter) and what the workflow assumes#0": "passed"
+},
+"/root/h/src/infra/github-app/test/bundles.test.ts": {
+"test/bundles.test.ts:13:3:six bundles; each loads in Node and exports `handler` (nothing runs at import: config is read on the first call)#0": "passed",
+"test/bundles.test.ts:23:3:no test secret or key in a bundle#0": "passed",
+"test/bundles.test.ts:30:3:a handler with no settings fails cleanly (and would retry on the next call)#0": "passed",
+"test/bundles.test.ts:45:3:the App's HTTP bundle without the GitHub App (GITHUB_APP_ID empty): /healthz ok, webhooks 503 github_not_configured, no SSM read#0": "passed",
+"test/bundles.test.ts:66:3:the dashboard API's bundle: the contract compiled in, the dashboard's own calculations bundled, the same clean failure without settings#0": "passed"
+},
+"/root/h/src/infra/github-app/test/cache.test.ts": {
+"test/cache.test.ts:17:3:is byte for byte the file PROVENANCE.md names#0": "passed",
+"test/cache.test.ts:24:3:serves with per-job signed tokens only: own organization, read-only for pull requests, expiry, signature (R-012 F3)#0": "passed",
+"test/cache.test.ts:77:3:the cache machine's user data: the public key only, both service files, the wrapper as the service#0": "passed"
+},
+"/root/h/src/infra/github-app/test/cfn-permissions.test.ts": {
+"test/cfn-permissions.test.ts:239:3:the stacks synthesize to the resource types this test knows (a new type: add it to scripts/cfn-handler-permissions.py and here)#0": "passed",
+"test/cfn-permissions.test.ts:250:3:the create action of every resource, on its own ARN#0": "passed",
+"test/cfn-permissions.test.ts:259:3:the tag actions of every taggable resource (CDK tags all of them), on its own ARN: the first deploy's failure#0": "passed",
+"test/cfn-permissions.test.ts:275:3:every resource the template tags: its service's tag actions on its own ARN, whatever the schema lists (the second deploy's failure)#0": "passed",
+"test/cfn-permissions.test.ts:289:3:known schema gaps: what the handlers call beyond their schemas, on the resource's own ARN#0": "passed",
+"test/cfn-permissions.test.ts:302:3:every name a schema lists that cfn-lint's IAM list lacks is either granted or mapped to what IAM authorizes it as#0": "passed",
+"test/cfn-permissions.test.ts:309:3:the regression itself: cloudfront:TagResource on the dashboard's CloudFront function#0": "passed",
+"test/cfn-permissions.test.ts:314:3:every other action of the create, update, delete and read handlers is allowed or named in NOT_NEEDED with its reason#0": "passed",
+"test/cfn-permissions.test.ts:331:3:NOT_NEEDED holds nothing the role is in fact allowed on that resource (no stale exemption), and each entry still matches its schema#0": "passed",
+"test/cfn-permissions.test.ts:348:3:the handler permissions file is from cfn-lint's schemas#0": "passed"
+},
+"/root/h/src/infra/github-app/test/dashboard-switch.test.ts": {
+"test/dashboard-switch.test.ts:20:3:is off by default (cdk.json), and only true or false are accepted#0": "passed",
+"test/dashboard-switch.test.ts:30:3:off: `cdk ls` (what the deploy's `cdk deploy --all` deploys) lists the API stack only#0": "passed",
+"test/dashboard-switch.test.ts:39:3:on: the app has the API stack and the dashboard stack (CloudFront), as before#0": "passed",
+"test/dashboard-switch.test.ts:58:3:the job's FENVIX_DASHBOARD_ON_AWS is \"true\" only when the repository variable is exactly true#0": "passed",
+"test/dashboard-switch.test.ts:62:3:the certificate (step 6) and the upload (step 10) run only with the switch on#0": "passed",
+"test/dashboard-switch.test.ts:67:3:every other step that touches the dashboard runs always and is switch-aware (CDK setting, deploy/cli.mjs)#0": "passed"
+},
+"/root/h/src/infra/github-app/test/dashboard.test.ts": {
+"test/dashboard.test.ts:29:3:cdk-nag (AwsSolutions): nothing left unsuppressed#0": "passed",
+"test/dashboard.test.ts:31:3:a private bucket with a fixed name, read only by CloudFront (origin access control); no Lambda, no IAM role#0": "passed",
+"test/dashboard.test.ts:44:3:console.fenvix.dev with the us-east-1 certificate, TLS 1.2+, HTTPS only, security headers, client routes to index.html#0": "passed",
+"test/dashboard.test.ts:54:3:the rewrite: the same rule as vercel.json#0": "passed",
+"test/dashboard.test.ts:64:3:without the certificate (not issued yet) it still synthesizes, on its cloudfront.net name#0": "passed",
+"test/dashboard.test.ts:71:3:deploys through the one-click template's roles (qualifier fenvix), not a laptop bootstrap#0": "passed",
+"test/dashboard.test.ts:78:3:every resource type has an allowed action of its service#0": "passed"
+},
+"/root/h/src/infra/github-app/test/per-job.test.ts": {
+"test/per-job.test.ts:112:3:job machines' role: no permission at all; the worker reads the summary key and the cache signing key (R-012 F2)#0": "passed",
+"test/per-job.test.ts:120:3:the image: Ubuntu 24.04 parent, install.sh in a component under the 16,000-character limit, AMI tagged for the launcher#0": "passed",
+"test/per-job.test.ts:140:3:the cache machine: t4g.nano, fixed private address, no public address, reachable only from runners on 8787#0": "passed",
+"test/per-job.test.ts:24:3:cdk-nag: nothing left unsuppressed; six functions (http, api, worker, sweep, reaper, warmup); no always-on machine#0": "passed",
+"test/per-job.test.ts:31:3:the worker launches: per-job settings, the launch template, the machines' plain settings (no secret)#0": "passed",
+"test/per-job.test.ts:46:3:runner placement by the organization's region: this stack's fleet under its fenvix region (us by default)#0": "passed",
+"test/per-job.test.ts:64:3:the worker may start only tagged job machines, from our launch template and our own images, and pass only their role#0": "passed",
+"test/per-job.test.ts:90:3:the reaper may only terminate job machines; it runs every 10 minutes; the limit is runnerMaxHours#0": "passed",
+"test/per-job.test.ts:99:3:launch template: c6i.large (not burstable), terminate on shutdown, IMDSv2, 30 GB gp3 encrypted, runner security group, public address#0": "passed"
+},
+"/root/h/src/infra/github-app/test/review-r012.test.ts": {
+"test/review-r012.test.ts:111:3:F9 the host never mounts a disk the guest wrote (or only with nosymfollow,nodev,nosuid,noexec)#0": "passed",
+"test/review-r012.test.ts:120:3:F9 the host does not take the repository, run and runner name of a summary from the guest#0": "passed",
+"test/review-r012.test.ts:126:3:F10 the sandboxes' firewall is keyed on the TAP interface, defaults to drop, and covers IPv6#0": "passed",
+"test/review-r012.test.ts:134:3:F11 host setup refuses a parent without the Nitro Sandboxes memory pool (0 slots without it)#0": "passed",
+"test/review-r012.test.ts:26:3:F2 per-job: the role of every job machine (pull requests and forks included) cannot read the shared-cache WRITE token#0": "passed",
+"test/review-r012.test.ts:36:3:F5 the Image Builder build machine cannot read the App's secrets (AmazonSSMManagedInstanceCore grants ssm:GetParameter on *)#0": "passed",
+"test/review-r012.test.ts:49:3:F7 a function that may start machines may start only the launch template's machine (instance type, launch template)#0": "passed",
+"test/review-r012.test.ts:67:3:F4 the execution role cannot write arbitrary IAM policies on the stack's roles (no permissions boundary = deployer is admin)#0": "passed",
+"test/review-r012.test.ts:77:3:F4 the execution role cannot read the App's SecureString parameters (ssm:GetParameter on *)#0": "passed",
+"test/review-r012.test.ts:84:3:F8 a fresh runner machine is not held at its CPU baseline: no T3 'standard' credits (T3 gets no launch credits)#0": "passed",
+"test/review-r012.test.ts:99:3:F14 per-job mode: every cdk-nag rule ran (no CdkNagValidationFailure)#0": "passed"
+},
+"/root/h/src/infra/github-app/test/review-r024.test.ts": {
+"test/review-r024.test.ts:15:3:F1: the deployer can read (decrypt) only the five parameters it names, by any SSM read action#0": "passed",
+"test/review-r024.test.ts:47:3:F2: the deploy role trusts the main branch of deploy.yml only (the one sub the deploy job presents)#0": "passed"
+},
+"/root/h/src/infra/github-app/test/review-r024c.test.ts": {
+"test/review-r024c.test.ts:34:3:K1: the trust's sub is the immutable format this repository's tokens carry#0": "passed",
+"test/review-r024c.test.ts:44:3:K5: the trust pins job_workflow_ref to deploy.yml on main#0": "passed",
+"test/review-r024c.test.ts:72:5:K2a quoted job name in deploy.yml: the tripwire fails#0": "passed",
+"test/review-r024c.test.ts:72:5:K2b quoted \"id-token\" key in test.yml: the tripwire fails#0": "passed",
+"test/review-r024c.test.ts:72:5:K2c quoted \"write-all\" in test.yml: the tripwire fails#0": "passed",
+"test/review-r024c.test.ts:72:5:K3 YAML alias in test.yml: the tripwire fails#0": "passed",
+"test/review-r024c.test.ts:72:5:K4 fake on: inside a quoted name: the tripwire fails#0": "passed"
+},
+"/root/h/src/infra/github-app/test/runner-scripts.test.ts": {
+"test/runner-scripts.test.ts:110:3:scripts are valid bash (shellcheck: optional locally, required in CI); run-job.sh prints a valid sandbox configuration#0": "passed",
+"test/runner-scripts.test.ts:130:3:the result reader: only a well-formed record, size-capped; never the guest's ids or runner name (R-012 F9)#0": "passed",
+"test/runner-scripts.test.ts:144:3:the Docker kernel check: passes a config with the required options, names a missing one#0": "passed",
+"test/runner-scripts.test.ts:171:3:an image without the runner's warm-up executor: the outcome is unsupported (the machine still reports it)#0": "passed",
+"test/runner-scripts.test.ts:179:3:an executor that exits without an outcome: failed, with its exit code#0": "passed",
+"test/runner-scripts.test.ts:187:3:the executor gets the description and the output directory; its outcome is kept#0": "passed",
+"test/runner-scripts.test.ts:195:3:the report: this machine's credential and names, the outcome and the summary; retried on 5xx, given up on 4xx#0": "passed",
+"test/runner-scripts.test.ts:223:3:an outcome the machine does not know is reported as failed#0": "passed",
+"test/runner-scripts.test.ts:45:3:are valid bash (and pass shellcheck when it is installed)#0": "passed",
+"test/runner-scripts.test.ts:54:3:job-completed hook \u2192 spool \u2192 poster: the App gets the job's ids, this machine's runner name, its credential#0": "passed",
+"test/runner-scripts.test.ts:77:3:no summary: the hook says so and never fails the job; missing ids: nothing queued#0": "passed",
+"test/runner-scripts.test.ts:88:3:the App down (5xx): kept for the next pass; refused (4xx): moved to rejected/; stale temp files cleaned#0": "passed"
+},
+"/root/h/src/infra/github-app/test/settings-and-policies.test.ts": {
+"test/settings-and-policies.test.ts:149:3:the permissions boundary: every service the stack's roles use, no IAM change, our parameters only (R-012 F4)#0": "passed",
+"test/settings-and-policies.test.ts:162:3:CloudFormation may create every resource type of both modes (execution policies); inbound only from a security group#0": "passed",
+"test/settings-and-policies.test.ts:16:3:cdk.json leaves the GitHub App and Supabase empty: the pipeline gives Supabase; the App may stay unset#0": "passed",
+"test/settings-and-policies.test.ts:190:3:prints a Postgres SCRAM-SHA-256 verifier, never the password; refuses a non-ASCII password#0": "passed",
+"test/settings-and-policies.test.ts:211:3:the worker gets SIDE_BY_SIDE_* from the stack's settings and WORK_QUEUE_URL; the sweep the queue too#0": "passed",
+"test/settings-and-policies.test.ts:223:3:a bad instance type, price or switch fails#0": "passed",
+"test/settings-and-policies.test.ts:26:3:the GitHub App: all three of id, slug and client id, or none; demo mode needs it#0": "passed",
+"test/settings-and-policies.test.ts:35:3:an environment variable beats cdk.json#0": "passed",
+"test/settings-and-policies.test.ts:40:3:refuses values that would break the deploy or the machine#0": "passed",
+"test/settings-and-policies.test.ts:76:3:each fits in one managed policy (6,144 characters without whitespace) and names this account and region only#0": "passed",
+"test/settings-and-policies.test.ts:97:3:the deployer only assumes the deploy roles of the one-click template and reads or writes our own parameters, stack, logs, dashboard files#0": "passed"
+},
+"/root/h/src/infra/github-app/test/stack.test.ts": {
+"test/stack.test.ts:109:3:logs: every log group kept 14 days#0": "passed",
+"test/stack.test.ts:115:3:demo mode: no machine in the stack (demo-up starts one), the runner image, the launch template, no cache machine#0": "passed",
+"test/stack.test.ts:128:3:the demo function: reads the App key and the summary signing key; starts only runner-demo machines from the template, terminates only those#0": "passed",
+"test/stack.test.ts:145:3:the reaper takes forgotten demo machines down after 12 hours and deregisters their runners; the machines' role may do nothing#0": "passed",
+"test/stack.test.ts:157:3:the dashboard API function: its own settings, its two parameters, may only send to the work queue#0": "passed",
+"test/stack.test.ts:173:3:routes: /v1/* to the dashboard API (CORS answered there), /v1/runner/* and everything else to the App's HTTP function#0": "passed",
+"test/stack.test.ts:185:3:every role carries the permissions boundary the execution policy requires (R-012 F4)#0": "passed",
+"test/stack.test.ts:189:3:the image build machine may read none of our parameters, and runs no file the job user owns as root (R-012 F5)#0": "passed",
+"test/stack.test.ts:26:3:cdk-nag (AwsSolutions): nothing left unsuppressed#0": "passed",
+"test/stack.test.ts:30:3:functions: Node 22, x86_64, the plain settings only (no secret in any environment variable)#0": "passed",
+"test/stack.test.ts:47:3:least privilege: each function reads only its own parameters, by exact name; no managed policy, no '*' action#0": "passed",
+"test/stack.test.ts:69:3:SQS: dead-letter queue after 5 tries, visibility six times the worker timeout, encrypted, TLS only#0": "passed",
+"test/stack.test.ts:79:3:the sweep runs on an EventBridge Scheduler rate, invoking only the sweep function#0": "passed",
+"test/stack.test.ts:85:3:HTTPS only on api.fenvix.dev: ACM certificate validated by DNS, the execute-api URL off, throttled, access logs#0": "passed",
+"test/stack.test.ts:98:3:the deploy pipeline's certificate (apiCertificateArn, P-037): used by ARN, no certificate resource, no DNS wait#0": "passed"
+},
+"/root/h/src/infra/github-app/test/warmup.test.ts": {
+"test/warmup.test.ts:22:3:cdk-nag clean with the warm-up function#0": "passed",
+"test/warmup.test.ts:24:3:runs every minute, invoked by the scheduler role only, without retries#0": "passed",
+"test/warmup.test.ts:31:3:the worker and the scheduler get the WARMUP_* settings from the stack's settings; the node timer is off on AWS#0": "passed",
+"test/warmup.test.ts:42:3:it may start only tagged job machines from our template, and terminate only warm-up machines#0": "passed",
+"test/warmup.test.ts:52:3:it reads exactly the launch secrets (database, App key, summary key, cache signing key), not the HTTP ones#0": "passed",
+"test/warmup.test.ts:57:3:the runner image carries the warm-up machine's units and scripts#0": "passed",
+"test/warmup.test.ts:63:3:demo mode: no warm-up function, warm-ups off#0": "passed",
+"test/warmup.test.ts:71:3:settings: the reserve must stay below the fleet's limit; warmupEnabled is true or false#0": "passed"
+},
+"/root/h/src/infra/github-app/test/workflows-harness.test.ts": {
+"test/workflows-harness.test.ts:48:3:control: the real workflows pass#0": "passed",
+"test/workflows-harness.test.ts:83:62:K2a quoted job name: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:K2b quoted id-token key: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:K2c quoted write-all: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:K3 alias: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:K4 fake on: in a quoted name: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:a GitHub secret read in test.yml: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:a third workflow file: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:an upper-case extension: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:deploy job if removed: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:deploy job if widened: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:deploy job in an environment: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:document end marker, then more: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:duplicate on key: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:explicit tag: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:flow mapping permissions: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:merge key: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:push to every branch: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:quoted on key with workflow_run: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:second YAML document: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:single-quoted id-token key: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:single-quoted on key: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:unquoted id-token in test.yml: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:workflow-level id-token in test.yml via write-all: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:workflow_run added plainly: the tripwire fails on an assertion#0": "passed",
+"test/workflows-harness.test.ts:83:62:write-all in deploy.yml's test job: the tripwire fails on an assertion#0": "passed"
+},
+"/root/h/src/infra/github-app/test/workflows.test.ts": {
+"test/workflows.test.ts:102:3:no workflow other than deploy.yml asks for the OIDC token, at workflow or job level#0": "passed",
+"test/workflows.test.ts:110:3:deploy.yml: triggers are push to main and workflow_dispatch only#0": "passed",
+"test/workflows.test.ts:116:3:deploy.yml: jobs test and deploy only; only deploy has id-token: write; it runs on refs/heads/main only#0": "passed",
+"test/workflows.test.ts:132:3:no workflow reads a GitHub secret or names an environment (the founder's values are in SSM)#0": "passed",
+"test/workflows.test.ts:143:3:test.yml: pull requests and the deploy's call only; read-only token; its jobs call no other workflow#0": "passed",
+"test/workflows.test.ts:94:3:the workflows directory holds deploy.yml and test.yml (a new file must be added to this test on purpose)#0": "passed",
+"test/workflows.test.ts:98:3:every workflow parses as one strict YAML 1.2 document with no alias, anchor, tag, merge key or multi-line quote#0": "passed"
+}
+}
