@@ -1,0 +1,14 @@
+analyze7: 5 files, PROVEN 1, UNPROVEN 4; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 57; lane-persistent forks: 74
+FP-1: lookups by lane-persistent processes after their pre hold: 126 distinct; network calls: 0
+table writers: 0 files; files with a door: 0
+  FP-1 a: F0 (lane 1) wrote /home/runner/.local/share/pnpm/store/v10/files/15/f025a7456bed539658e79f6ae0bad8d44f12611b67fd5d88ecaa5e8b712eb41d486ed0b86d508e872a10e3c892307c1e3f69de76184f72bd50ad289eb95600; a lane-persistent process looked it up as any
+files red in their lane: 0
+overlap runs: OF0=PROVEN
+boundary 2: HELD
+unproven files: 3 of 5; with a network or AF_UNIX door (B4): 0
+  reason x3: F* wrote /tmp/cl2/b.json
+  reason x3: F* wrote /tmp/cl3/c.json
+  reason x3: overlap OF* wrote /tmp/cl2/b.json
+JOB -> WJ: FP-1 a: F0 (lane 1) wrote /home/runner/.local/share/pnpm/store/v10/files/15/f025a7456bed539658e79f6ae0bad8d44f12611b67fd5d88ecaa5e8b712eb41d486ed0b86d508e872a10e3c892307c1e3f69de76184f72bd50ad289eb95600; a lane-persistent process looked it up as any | M6: 3 files unproven (F1: F0 wrote /tmp/cl2/b.json (looked up as /tmp/cl2) | F0 wrote /tmp/cl3/c.json (looked up as /tmp/cl3) | overlap OF0 wrote /tmp/cl2/b.json (looked up as /tmp/cl2))
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 0, "analyze_m": 0, "prelude_teardown_red": 0, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 0}
