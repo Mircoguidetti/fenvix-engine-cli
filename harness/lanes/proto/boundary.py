@@ -42,14 +42,23 @@ def doors(v):
     for h in lines:
         if h[0] == 'R' and len(h) > 5 and h[4] == 'connect': conn[(h[1], h[3])] = int(h[5])
         if h[0] == 'S' and len(h) > 5: nlp[(h[3], h[4])] = int(h[5])
-    for h in lines:
+    # cross-lane fix, finding 1 (coordinator, rule 10): the job set follows every fork, in time order (a child takes
+    # its parent's membership); each record is kept by the membership its pid has at that record's time
+    keep = set()
+    for t, h, p, _ in sorted(recs, key=lambda e: e[0]):
         if len(h) < 4 or h[2] != ns: continue
         pid = int(h[3])
         if h[0] == 'E':
             if pid in after: job.add(pid); after.discard(pid)
             elif ' '.join(h[4:]).endswith('/setpriv'): after.add(pid)
-        if h[0] == 'F' and pid in job: job.add(int(h[4]))
-        if pid not in job: continue
+        if h[0] == 'F':
+            c = int(h[4])
+            if pid in job: job.add(c)
+            else: job.discard(c); after.discard(c)
+        if pid in job: keep.add(id(h))
+    for h in lines:
+        if len(h) < 4 or h[2] != ns: continue
+        if id(h) not in keep: continue
         if h[0] == 'D': out.append('door syscall %s' % h[5])
         if h[0] == 'N':
             sc, fam = h[4], h[5]

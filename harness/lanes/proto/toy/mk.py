@@ -121,8 +121,9 @@ it('f%d prints the lane mount table', async () => {
         continue
     if files == 'fx18':
         os.makedirs(D + '/fx18', exist_ok=True)
+        open(D + '/fx18/connect9.py', 'w').write('import socket\nsocket.socket().connect_ex(("127.0.0.1", 9))\n')   # the grandchild's door (a loopback connect)
         body = {0: "execSync(\"sh -c 'sleep 2; : fx18-job-child'\");",
-                1: "fs.writeFileSync('/tmp/fx18-f1-waiting', '1'); execSync(\"sh -c 'i=0; while [ ! -e /tmp/fx18-go ] && [ $i -lt 3000000 ]; do i=$((i+1)); done; sh -c \\\"echo real > /tmp/fx18-real\\\"; :'\");",
+                1: "fs.writeFileSync('/tmp/fx18-f1-waiting', '1'); execSync(\"sh -c 'i=0; while [ ! -e /tmp/fx18-go ] && [ $i -lt 3000000 ]; do i=$((i+1)); done; sh -c \\\"echo real > /tmp/fx18-real; exec python3 fx18/connect9.py\\\"; :'\");",
                 2: "try { fs.statSync('/tmp/fx18-nonjob-written'); } catch {}",
                 3: "try { fs.statSync('/tmp/fx18-real'); } catch {}"}
         for i in range(4):
