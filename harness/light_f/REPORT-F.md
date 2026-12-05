@@ -1,4 +1,4 @@
-DONE: step 1 prototype (backenly 91.59 s removed, rekey 10.77 s, restores equal); F-9: no prepare step is eligible on either app (every one makes a telemetry network call), 0 s removed; F-10: rekey's imports are ~590 small modules per file, about half evaluation and half rpc transport, no dominant module
+DONE: step 1 prototype (backenly 91.59 s removed, rekey 10.77 s, restores equal); F-9 0 s (telemetry); F-10 imports profiled; F-13 on rekey: (a) one batch per file removes 25.91 s of per-file setup with 0 test differences, (b) a V8 compile cache adds 19.92 s; fixtures pass for both
 
 # Block F, step 1 prototype (card F-1 to F-5, amendments 1-3)
 
@@ -229,6 +229,51 @@ set-up, hook cost); transforms in the setup windows 5.79 s.
 - So per-file setup on rekey is the re-import of the same ~590 modules in every file: about half their evaluation
   and half the worker-to-main round trips (the main process's serving is only ~10 s of 72 s rpc). Transform
   (cached) and Node's externalized dependencies are small.
+
+## 11. F-13 (amendment 5): speed step 3 prototypes on rekey (MEASURED, boot f4e2e597)
+
+Isolation unchanged in both: every file still requests and evaluates its ~590 modules in its own fresh module cache
+(Vitest resets it per file). Both are measurement hooks only: `vitest_config_f13.mjs` (main process) and
+`vn_f13_hook.mjs` (worker, `--import`), harness 7fb741f8 (run a-1 started at d8d6868e, same hook code).
+
+- **(a) fewer round trips.** The main process records every result vite-node's `fetchResult` gives the worker
+  (same id, same transformed code) with its sha256 and a sequence number. At each file's start (Vitest sets
+  `workerState.filepath`) the worker makes one request on a unix socket and receives every entry newer than what it
+  holds; before answering, the main process asks `fetchResult` again for every held entry, so a module Vite
+  invalidated is transformed anew and gets a new hash: the batch is what per-module rpc would answer at that moment.
+  The worker then answers module requests it holds from the batch; anything else goes over the usual rpc.
+- **(b) compile cache.** `runModule` compiles the same wrapper vite-node compiles, with V8 cached data keyed by the
+  sha256 of that source (in memory, per worker process: the run uses one long-lived fork); evaluation runs per file
+  as before.
+
+Baseline = the same harness without the change: the 3 step-1 timed runs (`copy-1..3`, section 2). Import seconds =
+light-measure's phase 4 (environmentLoad + prepareDuration + setupDuration + collectDuration; environment and prepare
+are ~0 here, F-3).
+
+| | run 1 | run 2 | run 3 | median | removed vs baseline | test wall (median) |
+|---|---|---|---|---|---|---|
+| baseline (`copy-1..3`) | 136.48 | 131.39 | 139.33 | 136.48 | | 1411.65 |
+| **(a) one batch per file** | 112.90 | 106.98 | 110.57 | **110.57** | **25.91 s** | 1366.6 |
+| **(b) V8 compile cache** | 156.40 | 151.22 | 157.16 | **156.40** | **-19.92 s (slower)** | 1446.9 |
+
+- **Every test's result vs light-measure's serial (majority of 3): 0 differences in all 6 runs** (4003 passed /
+  2 failed / 3 skipped; the one date-named test id differs only by today's date, same outcome, as in section 2).
+- **(a) counters (each run):** 445 batches; 232,221 module requests answered from the batch, 1,097 over rpc (the
+  modules' first serve); batch payload 34.2 MB in all; the batch's cost is 25.7-26.4 s per run, of which the main
+  process's revalidation of every held entry is 24.7-25.3 s (the price of answering exactly what rpc would).
+- **(b) counters (each run):** 217,264 compilations with V8 cached data accepted, 1,029 compiled without (first
+  sight of a source), 0 rejected; the sha256 of every compiled source costs 12.6-12.8 s per run. Compiling with the
+  cached data did not shorten compilation here: the variant is slower than the baseline by more than the hashing.
+- **Must-fail fixture (both pass; `fix13.py`, `runs/rekey-dev__rekey/f13-fixture.json`).** A two-file project in
+  rekey's `apps/api/.fx13/` (pool forks, singleFork, rekey's vitest 2.1.9): file a imports `mod.ts` (`VALUE 'one'`)
+  and `helper.ts`; its afterAll has the main process rewrite `mod.ts` to `'two'` and invalidate it in Vite's module
+  graph; file b imports both and expects `'two'`. Baseline, (a) and (b): 2/2 pass.
+  - (a): in file b, `/mod.ts` is answered from the batch with its new content (the main process re-recorded it,
+    `changed_keys: ['/mod.ts']`); `/helper.ts` from the batch unchanged.
+  - (b): in file b, `mod.ts` is compiled anew under a new hash (`c9507c21103b` in a, `29e269a1c836` in b);
+    `helper.ts` hits the cache (`71346eb45543` both times).
+- **Result for F-13's rule:** not both under 10 s. (a) removes 25.91 s (median of 3) of rekey's per-file setup with
+  0 differences; (b) removes nothing (it adds 19.92 s). (a) is the one that removes more.
 
 ## 7. Open points for the coordinator
 
