@@ -12,6 +12,7 @@ Usage:
   fcopy.py fixture APP NAME    must-fail fixture: lockfile | migration | nodepatch
   fcopy.py key APP             print the install and db keys of the tree as it is
 """
+import glob
 import hashlib
 import json
 import os
@@ -884,12 +885,12 @@ def cmd_check(app):
         f"{res['key_two_jobs']['equal']} db {res.get('db_verdict')}")
 
 
-def cmd_run(app, k, f3=False, f10=False):
+def cmd_run(app, k, f3=False, f10=False, f13=None):
     """The job with the copies, timed per phase. f3: the F-3 measurement run (rekey), with vite-node's module
     serving timed by vitest_config_f3.mjs (written to the run's .vn.jsonl)."""
     job, P, ctx = ctx_of(app)
     f3 = f3 or f10
-    tag = "f10" if f10 else ("f3" if f3 else "copy")
+    tag = "f10" if f10 else ("f3" if f3 else ("f13" + f13 if f13 else "copy"))
     out = os.path.join(HERE, "runs", app, f"{tag}-{k}.json")
     if f3:
         M.VITEST_CONFIG = os.path.join(HERE, "vitest_config_f3.mjs")
@@ -942,6 +943,17 @@ def cmd_run(app, k, f3=False, f10=False):
         if bad:
             raise RuntimeError("prepare failed: " + bad["cmd"][:200])
         ph["prepare_other_s"], rec["prepare_steps"] = w0, steps
+        if f13:
+            # F-13 (amendment 5): speed step 3 prototypes, measured; (a) one batch per file, (b) a V8 compile cache
+            M.VITEST_CONFIG = os.path.join(HERE, "vitest_config_f13.mjs")
+            wd = os.path.join(LF, "logs", app, f"{tag}-{k}.stats")
+            if os.path.isdir(wd):
+                shutil.rmtree(wd)
+            os.makedirs(wd)
+            vt = os.path.realpath(os.path.join(P["src"], job.get("workdir", ""), "node_modules", "vitest"))
+            ctx["env"].update({"FX_F13": f13, "FX_F13_DIR": wd, "FX_F13_SOCK": f"/tmp/fx13-{os.getpid()}.sock",
+                               "FX_VN_CLIENT": os.path.join(os.path.dirname(vt), "vite-node", "dist", "client.mjs")})
+            ctx["env"]["NODE_OPTIONS"] = (ctx["env"].get("NODE_OPTIONS", "") + " --import " + os.path.join(HERE, "vn_f13_hook.mjs")).strip()
         if f10:
             wd = os.path.join(LF, "logs", app, f"f10-{k}.worker")
             if os.path.isdir(wd):
@@ -966,6 +978,8 @@ def cmd_run(app, k, f3=False, f10=False):
     rec["tests"] = tests
     rec["counts"] = {s: sum(1 for v in tests.values() if v == s) for s in ("passed", "failed", "skipped", "error")}
     rec["files"] = len(t.get("files", []))
+    if f13:
+        rec["f13_stats"] = [jload(p) for p in sorted(glob.glob(os.path.join(LF, "logs", app, f"{tag}-{k}.stats", "*.json")))]
     if f3:
         rec["file_records"] = t.get("files", [])
     rec["finished"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -1119,6 +1133,8 @@ def main():
     {"build": lambda: cmd_build(a[1]), "check": lambda: cmd_check(a[1]), "run": lambda: cmd_run(a[1], int(a[2])),
      "f3": lambda: cmd_run(a[1], int(a[2]), f3=True),
      "f10": lambda: cmd_run(a[1], int(a[2]), f10=True),
+     "f13a": lambda: cmd_run(a[1], int(a[2]), f13="a"),
+     "f13b": lambda: cmd_run(a[1], int(a[2]), f13="b"),
      "fixture": lambda: cmd_fixture(a[1], a[2])}[a[0]]()
 
 

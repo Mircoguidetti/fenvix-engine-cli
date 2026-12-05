@@ -1,6 +1,6 @@
 {
  "app": "rekey-dev__rekey",
- "commit": "eff1c49ee0c13f03378f4ed3d41c640eb77c1b91",
+ "commit": "d8d6868e47fef99c95d30ffc5ce09f5944943821",
  "counts": {
   "error": 0,
   "failed": 0,
@@ -10,33 +10,17 @@
  "db_lookup": {
   "hit": true,
   "key": "063105c3698c6f98e4425a042dce94f033a8f8316cdb1a9282e4a0c5f3135a81",
-  "key_s": 0.0825073150008393,
+  "key_s": 0.08277712299968698,
   "why": ""
  },
- "file_records": [
-  {
-   "collectDuration": 3556.278454,
-   "duration": 1586.4760619999997,
-   "end_ms": 1796481730002.476,
-   "environmentLoad": 0.15622399999998038,
-   "errors": 0,
-   "file": "test/device-erasure.test.ts",
-   "main_start_ms": 1796481728416,
-   "prepareDuration": 60.65407400000001,
-   "queued_ms": null,
-   "setupDuration": 394.416961,
-   "start_ms": 1796481728416,
-   "state": "passed",
-   "vitest2": true
-  }
- ],
+ "f13_stats": [],
  "files": 1,
- "finished": "2026-12-05T14:42:12Z",
+ "finished": "2026-12-05T15:12:50Z",
  "install_lookup": {
   "declared_key": "ff4c35e7ccb02722ec7bbae4b51bf79399acefb03534db107bd1bdc9adae6b82",
   "hit": true,
   "key": "2b30a4ff99cf493678f6e510b100f589dcb3ec22d6dd31e2b9ccfffb37e035c0",
-  "key_s": 0.18984136899962323,
+  "key_s": 0.19234525000138092,
   "why": ""
  },
  "k": 0,
@@ -48,17 +32,17 @@
   "nproc": 4
  },
  "phases": {
-  "database_load": 0.30512774500130035,
-  "db_key_s": 0.0825073150008393,
-  "db_restore_s": 0.22262043000046106,
+  "database_load": 0.31832817499889643,
+  "db_key_s": 0.08277712299968698,
+  "db_restore_s": 0.23555105199920945,
   "db_setup_s": 0.0,
-  "install": 6.68206528599876,
-  "install_key_s": 0.18984136899962323,
-  "install_restore_s": 6.492223916999137,
-  "prepare_other_s": 13.952257061002456,
+  "install": 7.900808029004111,
+  "install_key_s": 0.19234525000138092,
+  "install_restore_s": 7.70846277900273,
+  "prepare_other_s": 14.398658975998842,
   "svc_start_s": {
-   "postgres": 1.7154725750006037,
-   "redis": 2.2148590090000653
+   "postgres": 1.709007572997507,
+   "redis": 2.2147575199996936
   }
  },
  "prepare_steps": [
@@ -66,40 +50,40 @@
    "cmd": "pnpm exec prisma generate --schema prisma/schema.prisma",
    "exit": 0,
    "timed_out": false,
-   "wall_s": 1.8548194190007052
+   "wall_s": 1.9553286820009816
   },
   {
    "cmd": "pnpm exec turbo run build --filter=\"./packages/*\"",
    "exit": 0,
    "timed_out": false,
-   "wall_s": 7.530618033000792
+   "wall_s": 7.883019673998206
   },
   {
    "cmd": "pnpm run test:prepare",
    "exit": 0,
    "timed_out": false,
-   "wall_s": 4.566819609000959
+   "wall_s": 4.560310619999655
   }
  ],
- "started": "2026-12-05T14:41:32Z",
+ "started": "2026-12-05T15:12:08Z",
  "test": {
-  "cmd": "/root/lm/rekey-dev__rekey/src/apps/api/node_modules/.bin/vitest run --no-file-parallelism --isolate --coverage --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0 test/device-erasure --config /home/user/fenvix-engine-cli/harness/light_f/vitest_config_f3.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs",
+  "cmd": "/root/lm/rekey-dev__rekey/src/apps/api/node_modules/.bin/vitest run --no-file-parallelism --isolate --coverage --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0 test/device-erasure --config /home/user/fenvix-engine-cli/harness/light_f/vitest_config_f13.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs",
   "exit": 0,
   "phases": {
    "isolation": 0.0,
    "p3": {
     "globalsetup_teardown": 0.0,
-    "in_runner_db_setup": 1.805,
-    "rest": -1.9160217943913367,
+    "in_runner_db_setup": 1.932,
+    "rest": -2.2068899491557725,
     "session_fixtures": null,
-    "startup_to_first_file": 4.435504150390625,
-    "total": 4.324482355999288
+    "startup_to_first_file": 4.6706391601562505,
+    "total": 4.395749211000478
    },
-   "p4": 4.011505712999999,
-   "p5": 1.5864760619999998
+   "p4": 4.192696842999999,
+   "p5": 1.5320402260000001
   },
   "runner_version": "2.1.9",
-  "test_wall_s": 9.922464130999288,
+  "test_wall_s": 10.120486280000478,
   "timed_out": false
  },
  "tests": {
