@@ -647,3 +647,124 @@ The coordinator's order (05:05): probe RL1 (e1), a prototype, not an exam run. D
   - (iii) S 10 (48 cuts), longest 84.4 s. Both unchanged.
   - The residual shrinks to **signing_keys (44 cuts) and security_events (26 cuts)**. The global `signing_keys` read (F18, F92) and security_events' reads now decide every cut e1 does not clear.
   - Step 4: all 1592 inserts stay CLEARED.
+
+## RL4 the patched rule, measured (scan-b, 2026-12-05)
+
+The coordinator's order (08:02, amended 08:11): a new rekey 1/4 `SERIAL2=1` run on a scratch copy of b3439cb (`/srv/rl4`), then the analysis with every patch measurable. Nothing else ran on the machine during the timed run.
+
+**Run.**
+- `/srv/rl4/rl4.sh` (copied to `scan-out/rekey-rl4/`): `APP=rekey SERIAL2=1 FULLDUMP=1 CAPDUMP=… scan_app.sh 1/4`, into `/srv/tri/rekey-rl4-1`. Boot d3bd5a8f.
+- The first launch failed because dockerd was down after a container restart. I restarted dockerd, and the images were kept. The failed attempt is kept as `/srv/tri/rekey-rl4-1-nodocker`.
+- **Changes, by name** (`scan-out/rekey-rl4/run_lane_m.sh`, `fulldump.sh`):
+  1. **jsonlog** lane logging: `log_statement=all`, `log_parameter_max_length=-1`, `log_destination=jsonlog`, with the collector writing to `log/pg.json`. The file is copied to `rec/<side>/pg.json`.
+  2. `PGAPPNAME=fenvix-harness` on every harness connection.
+  3. **FULLDUMP:** at every hold, in serial A, serial B and fresh-at-k, `fulldump.sh` dumps from the hold's database copy (`copyfp`, port 15433). It writes `\copy` of every user relation (relkind r, m, p) and `last_value, is_called` of every sequence, and records its time in ms. Over 30 s on any hold is a stop.
+  4. CAPDUMP as RL1.
+
+**Run figures** (MEASURED, `/srv/tri/rekey-rl4-1`):
+
+| Phase | ms |
+|---|---|
+| prep | 8761 |
+| pgcopy | 3351 |
+| store | 1113 |
+| index | 27467 |
+| prelude | 52166 |
+| lanes | 1085147 |
+| verify | 51 |
+| fresh | 789718 |
+| analysis | 729068 |
+| total | 2696842 |
+
+- `serial2.txt` 1.
+- Holds: 109 rfp files and 109 full dumps per serial side, and 108 fresh-at-k dumps.
+- `pg.json` is about 105 MB per serial side.
+- Classes: noise removed gives S 1 (597.0 s); leftover or mixed removed gives 51 cuts, S 10 (87.6 s).
+
+**Dump cost per hold** (MEASURED, `fdump-*.ms`):
+
+| Side | Holds | Median ms | Max ms | Total ms |
+|---|---|---|---|---|
+| serial A | 109 | 201 | 274 | 22306 |
+| serial B | 109 | 204 | 318 | 22710 |
+| fresh-at-k | 108 | 189 | 298 | 21103 |
+
+- No hold came near the 30 s stop. The dump logs hold no error, and no log says "No space".
+
+**Method** (`scan-out/rekey-rl1/rl4.py RUN PROTO PORT [OFF]`; it reuses `rl3.py`'s catalog, EXPLAIN parser and utility rule):
+- **Statements:** from serial A's `pg.json` (message, detail parameters, application_name).
+- **I3:** a statement whose application_name is `fenvix-harness` is the harness's (287 of them). Every test statement has an empty application_name. An unnamed statement outside a file window READS: there are 679, all before hold 17.
+- **P2-B4:** rows come from the full dumps. A relation that differs at hold k is compared row by row, serial against fresh-at-k.
+- **P2-B2:** equality is decided in Postgres. The differing rows are copied into scratch schemas `ds` / `df` (`LIKE … INCLUDING DEFAULTS CONSTRAINTS INDEXES`), and each conjunct gets a `count(*)` with a literal IN.
+  - Each INSERT runs, with `ON CONFLICT` removed and parameters substituted, in a rolled-back transaction per schema; 23505 and 23P01 are read with VERBOSITY verbose.
+  - A key-setting UPDATE on a relation with differing rows READS. A key is any column a unique index or exclusion constraint names, in an expression too.
+- **P2-B3:** hidden reads (policies, rules, defaults, CHECKs, domains, trigger bodies), partitions, the parent side of an FK, and the counter backstop.
+- **I2:** generated keys. **I5/I6:** catalog and size reads, COPY FROM, DO and CALL. **I7:** a read of a relation with fresh-only rows and no `ORDER BY` on a unique key.
+- **R2-11:** with constraint triggers tracked. Transaction control, SET, RESET and SHOW read no row.
+- **Writers** for b-rows: each differing row's first appearance in the serial dumps.
+- **Guard:** a text holding several statements is never sent to EXPLAIN (`several()`). It is REFUSED and READS.
+- **Statements** (serial A, harness removed): 95581 statements, 1569 distinct texts.
+  - Transaction control: 16340.
+  - EXPLAIN accepted: 77981.
+  - Utility, other: 1192, of which 921 are `DO $delete$`, 110 `DO $truncate$`, and the rest migration texts.
+  - CREATE/DROP TRIGGER 41, CREATE/DROP FUNCTION 24, CREATE CONSTRAINT TRIGGER 2, LOCK TABLE 1.
+
+**Result with every patch on** (MEASURED, `rl4-all.txt`, `rl4.json`):
+
+| | Provable cuts | S | Longest slice (s) |
+|---|---|---|---|
+| (i) e1 alone | 1 (cut 106, the run's own read-set rule) | 1 | 597.0 |
+| (ii) + b-seq | 1 (0 sequences-only cuts) | 1 | 597.0 |
+| (iii) + b-rows | 25 | 3 | 286.0 |
+
+- **e1-clear cuts: none.** I2 found no generated keys on INSERTs into differing relations. I7 alone decides 0 cuts.
+- **What decides it: rekey's own test cleanup.** `test/domain-tables.ts` `truncateDomainTables` runs a `DO $delete$` block (921 times in serial A). The block computes the reached tables from the catalog and runs `EXECUTE format('DELETE FROM %s', reached)`, then resets sequences.
+  - Postgres cannot plan it (a DO body), and R2-11 has it READ every relation. In 49 of the 50 fingerprint-only cuts, it is why every differing user relation is read (245 relation-reads).
+  - The other reasons: `pg_class`, not a dumped table, 12 cuts; I7 on security_events, 4 cuts.
+
+**Residual relations per cut** (all patches on; the 50 fingerprint-only cuts):
+
+| Cuts | Residual (all read) |
+|---|---|
+| 27 | security_events, signing_keys, tenant_mcp_refresh_tokens, tenant_oauth_auth_codes, tenant_oauth_clients |
+| 7 | the same + webauthn_challenges |
+| 5 | pg_class + the five |
+| 5 | pg_class + the five + webauthn_challenges |
+| 3 | security_events, signing_keys, tenant_mcp_refresh_tokens, tenant_oauth_clients |
+| 1 | pg_class + security_events, signing_keys, tenant_mcp_refresh_tokens, tenant_oauth_clients |
+| 1 (cut 2) | security_events |
+| 1 (cut 110) | pg_class |
+
+By relation: signing_keys 48, tenant_mcp_refresh_tokens 48, tenant_oauth_clients 48, security_events 49, tenant_oauth_auth_codes 44, webauthn_challenges 12, pg_class 12. Per-cut lines are in `rl4-all.txt`.
+
+**Per patch, the cuts it closes** (MEASURED: the analysis rerun with that one patch off, `rl4-off-<X>.txt/.json`. A patch closes a cut when the cut is provable with the patch off but not with it on.)
+
+| Patch off | (i) cuts / S / longest | (iii) cuts / S / longest | e1-clear with it off | Cuts whose read-set changes | Cuts the patch closes |
+|---|---|---|---|---|---|
+| none (all on) | 1 / 1 / 597.0 | 25 / 3 / 286.0 | none | – | – |
+| I3 | 5 / 1 / 597.0 | 30 / 3 / 292.9 | 97, 101, 102, 105 | 31 | (i) 4 (97, 101, 102, 105); (iii) 5 |
+| P2-B4 | 1 / 1 / 597.0 | 25 / 3 / 286.0 | none | 0 | 0 |
+| P2-B2 | 1 / 1 / 597.0 | 25 / 3 / 286.0 | none | 0 | 0 |
+| P2-B3 | 1 / 1 / 597.0 | 25 / 3 / 286.0 | none | 0 | 0 |
+| I2 | 1 / 1 / 597.0 | 25 / 3 / 286.0 | none | 0 | 0 |
+| I5/I6 | 1 / 1 / 597.0 | 25 / 3 / 286.0 | none | 0 | 0 |
+| I7 | 1 / 1 / 597.0 | 25 / 3 / 286.0 | none | 0 | 0 (its 4 security_events reads go to R2-11 instead) |
+
+- **I3 is the only patch that closes cuts on this run.** It does so because it stops the `DO $delete$` blocks from being taken for harness traffic. Those blocks contain `pg_stat_activity`, which RL3's text filter matched. With application_name, they are the app's and they READ.
+- **This corrects RL3:** RL3's text filter dropped rekey's own cleanup, which made it optimistic by 4 cuts in (i) and 5 in (iii) on this run.
+- **The other six patches close 0 cuts here,** because the cleanup blocks already read every differing relation in every cut they reach. They are measurable on this data, and they measure 0 on top of I3.
+- **What the other patches would decide without the cleanup's reads** (the I3-off run, `rl4-off-I3.json`, relation-reads by reason):
+
+  | Reason | Cuts |
+  |---|---|
+  | I7 (no `ORDER BY` on a unique key) | 28 |
+  | signing_keys with no clearing conjunct | 27 |
+  | B2, every candidate conjunct matches a differing row | 12 |
+  | `pg_class` | 12 |
+  | R2-11 CREATE CONSTRAINT TRIGGER | 10 |
+  | B2, FK value among the parent's differing rows | 7 |
+  | I5/I6 | 6 |
+
+  This shows what each would hold on an app whose cleanup is plannable. It is not a measurement of closures on rekey.
+
+**Saved outputs** (`scan-out/rekey-rl1/`): `rl4.py`, `rl4-all.txt`, `rl4.json`, `rl4-off-{I3,I56,B4,B2,B3,I2,I7}.{txt,json,err}` (all `.err` empty). Harness copies are in `scan-out/rekey-rl4/`. The run itself is in `/srv/tri/rekey-rl4-1`.
