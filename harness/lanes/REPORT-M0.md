@@ -2218,3 +2218,24 @@ decide_m.py turns the line into a named WJ reason.
 | MF3 fx31: f0's first beforeEach runs `CREATE TABLE "a<newline>item app public.t 0" (x int)` | WJ | WJ: "lane 1 rfp-F0.txt: svcfp fail-closed: a relation name in toy_test holds a control byte: 'public.a\nitem app public.t 0'". Lane 2's F1 and v2's F1 refuse too; slice 2's boundary fails |
 
 ### Toy and port checks on e261299 (RH-A2, RH-A3, NF-1, NF-2)
+
+MEASURED, from /srv/fin at e261299 (the files are `scan/rhold/a1/checks/check-*.txt` and `run-*.log`):
+
+| Vitest | toy fixtures | port fixtures |
+|---|---|---|
+| 4.1.12 | 11/11 PASS | 7/7 PASS |
+| 5.0.5 | 11/11 PASS | 7/7 PASS |
+| 5.1.2 | 11/11 PASS | 7/7 PASS |
+| 4.1.12, guard 26432 | 11/11 PASS | 7/7 PASS |
+
+No check failed and nothing was rerun.
+
+**The pin candidate is e261299.** It carries:
+- stages 1-2, O1 and the fd carry-over;
+- the reset-hold fix, RH-A2 and RH-A3 (bound 3000 ms);
+- the newline-path fix, NF-1 and NF-2.
+
+It does not carry CL-A2 (109d287, next).
+
+**Incidents during these runs.** Twelve orphaned `run_lane_m.sh p prelude` processes, from chains I had stopped, were
+found alive and killed. They sat in their own pid, mount and net namespaces and touched no run reported here.
