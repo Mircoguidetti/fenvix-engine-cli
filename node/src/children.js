@@ -108,6 +108,8 @@ function installChildren(patcher) {
     if (typeof real !== 'function') continue;
     const w = function (...a) {
       const at = STATE.testId !== null ? site() : null;
+      // DX-2 second line (C): from the first child a test starts, its file runs on the real pid and clock
+      if (at !== null) require('./xproc').childFromTest();
       noteChildStart();
       // a virtual pid in the command, its arguments or environment is the real one for the child (P1 C)
       // a child test code starts: the undeclared-service guard samples its connections while it lives (src/svcguard.js)
@@ -138,6 +140,7 @@ function installChildren(patcher) {
     if (typeof real !== 'function') continue;
     const w = function (...a) {
       const at = STATE.testId !== null ? site() : null;
+      if (at !== null) require('./xproc').childFromTest(); // DX-2 second line (C)
       noteChildStart();
       a = toRealPidArgs(a); // P1 C: as for the asynchronous forms
       if (at === null) return real.apply(this, a);

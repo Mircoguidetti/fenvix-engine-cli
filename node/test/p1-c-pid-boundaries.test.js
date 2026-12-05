@@ -28,11 +28,23 @@ const run = (runner, dir, args = [], opts) =>
 const T = { timeout: 600000 };
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'p1cb-'));
 const VOL = { FENVIX_VOLATILE_ENV: 'P1C_OUT,P1C_RUN' };
+const FSB = {
+  vitest: "import { openSync as nOpen, fstatSync as nFstat, lstatSync as nLstat, statSync as nStat, closeSync as nClose } from 'node:fs';",
+  jest: "const { openSync: nOpen, fstatSync: nFstat, lstatSync: nLstat, statSync: nStat, closeSync: nClose } = require('node:fs');",
+};
 const CP = {
-  vitest: "import cp from 'node:child_process'; import { openSync as nOpen, fstatSync as nFstat, lstatSync as nLstat, statSync as nStat, closeSync as nClose } from 'node:fs';",
-  jest: "const cp = require('node:child_process'); const { openSync: nOpen, fstatSync: nFstat, lstatSync: nLstat, statSync: nStat, closeSync: nClose } = require('node:fs');",
+  vitest: "import cp from 'node:child_process';",
+  jest: "const cp = require('node:child_process');",
 };
 const V = 'expect(process.pid > 4194304).toBe(true);';
+// DX-1 (new-brain main-eng-review-detjs-child-pid-clock-20261205): a test file that starts child processes runs on the
+// real pid (src/xproc.js), so its child_process boundaries carry the real pid; the boundaries of files without children
+// still map the virtual one. The child_process cases below run in such a file.
+const R = 'expect(process.pid < 4194304).toBe(true);';
+// the boundaries that are child_process calls (their file starts children: DX-1)
+const CHILD_CASES = new Set(['ps -o lstart= -p <pid> (ironcurtain docker-resource-lifecycle.ts:76)', 'spawnSync argument list',
+  'spawn argument list', 'execFile argument list', 'exec command string', 'execSync command string', 'child environment',
+  'fork argument list', 'inherited environment (no env option)']);
 
 // boundary -> the body of one test (`pid` is the virtual pid the test sees)
 const CASES = {
@@ -111,17 +123,21 @@ function trace(r, dir, name) {
 
 for (const runner of RUNNERS) {
   const names = Object.keys(CASES);
-  const body = `${CP[runner]}\n` + names.map((n, i) => `test(${JSON.stringify(`b${i} ${n}`)}, async () => {\n    ${CASES[n]}\n});`).join('\n');
+  const caseTest = (n, i) => `test(${JSON.stringify(`b${i} ${n}`)}, async () => {\n    ${CHILD_CASES.has(n) ? CASES[n].replace(V, R) : CASES[n]}\n});`;
+  const withChildren = `${CP[runner]}\n` + names.map((n, i) => (CHILD_CASES.has(n) ? caseTest(n, i) : '')).join('\n');
+  const without = `${FSB[runner]}\n` + names.map((n, i) => (CHILD_CASES.has(n) ? '' : caseTest(n, i))).join('\n');
   let outcomes = null;
   const outcomesOf = () => {
     if (outcomes) return outcomes;
-    const dir = project(runner, 'p1c-bound', { b: body });
+    const dir = project(runner, 'p1c-bound', { b: without, c: withChildren });
     const r = run(runner, dir, ['--det', '--det-workers=1'], { env: { ...VOL, P1C_OUT: OUT, P1C_RUN: `${runner}b` } });
     outcomes = { r, by: Object.fromEntries(Object.entries(r.outcomes).map(([k, s]) => [k.replace(/^.* > /, ''), s])) };
     return outcomes;
   };
   names.forEach((n, i) => {
-    test(`P1 C ${runner}: the virtual pid reaches the real process at the boundary: ${n}`, T, () => {
+    const title = CHILD_CASES.has(n) ? `P1 C ${runner}: a file that starts children runs on the real pid (DX-1), and the boundary works: ${n}`
+      : `P1 C ${runner}: the virtual pid reaches the real process at the boundary: ${n}`;
+    test(title, T, () => {
       const { r, by } = outcomesOf();
       assert.equal(by[`b${i} ${n}`], 'passed', `${JSON.stringify(by)}\n${r.stdout}\n${r.stderr}`);
     });
@@ -129,17 +145,22 @@ for (const runner of RUNNERS) {
 
   // another process of the run: file a (one worker) publishes its virtual pid, file b (another worker) checks it
   test(`P1 C ${runner}: another process of the run reaches a file's virtual pid through the run's table`, T, () => {
-    // The two files talk through files written and read by child processes (`sh`, `cat`): detjs' parallel planner
-    // pins two test files that share a file through the test's own fs calls to one lane (one after the other), and
-    // this case needs them running at the same time. Waits are real time and keep the event loop free (the test
-    // timers are virtual; a blocked worker would hold back its runner's messages): a `sleep` child per step.
-    const io = `${CP[runner]}
-      const put = (f, v) => cp.execFileSync('sh', ['-c', 'printf %s "$2" > "$1"', 'sh', f, v]);
-      const get = (f) => cp.execFileSync('sh', ['-c', 'cat "$1" 2>/dev/null || true', 'sh', f], { encoding: 'utf8' });
-      const until = async (f) => { for (let i = 0; i < 300 && !get(f); i++) await new Promise((r) => cp.execFile('sleep', ['0.1'], r)); return get(f); };
+    // The two files talk through files written and read outside their own fs calls: detjs' parallel planner pins two
+    // test files that share a file through the test's own fs calls to one lane (one after the other), and this case
+    // needs them running at the same time. The reads, writes and waits run in short worker threads (each its own
+    // thread, an eval'd one: no user site), not in child processes: a file that starts children runs on the real pid
+    // (DX-1), and this case is about the virtual one. Waits are real time and keep the event loop free (the test
+    // timers are virtual; a blocked test thread would hold back its runner's messages).
+    const WT = { vitest: "import { Worker } from 'node:worker_threads';", jest: "const { Worker } = require('node:worker_threads');" };
+    const io = `${WT[runner]}
+      const inWorker = (code, data) => new Promise((res, rej) => { const w = new Worker(code, { eval: true, workerData: data }); w.once('message', res); w.once('error', rej); });
+      const put = (f, v) => inWorker("const { workerData: d, parentPort } = require('node:worker_threads'); require('node:fs').writeFileSync(d.f + '.tmp', d.v); require('node:fs').renameSync(d.f + '.tmp', d.f); parentPort.postMessage(1);", { f, v });
+      const get = (f) => inWorker("const { workerData: d, parentPort } = require('node:worker_threads'); let s = ''; try { s = require('node:fs').readFileSync(d.f, 'utf8'); } catch {} parentPort.postMessage(s);", { f });
+      const pause = () => inWorker("Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100); require('node:worker_threads').parentPort.postMessage(1);");
+      const until = async (f) => { let s = ''; for (let i = 0; i < 300 && !(s = await get(f)); i++) await pause(); return s; };
       const X = (n) => path.join(process.env.P1C_OUT, n + '-' + process.env.P1C_RUN);`;
     const a = `${io} test('a', async () => { ${V}
-      put(X('xa'), String(process.pid).split('').join('-')); // spelled out: a decimal pid in a child's argument is mapped
+      await put(X('xa'), String(process.pid).split('').join('-')); // spelled out: as a decimal one would be read back
       expect(await until(X('xb'))).toBe('done');
     }, 60000);`;
     const b = `${io} test('b', async () => {
@@ -148,7 +169,7 @@ for (const runner of RUNNERS) {
         expect(p > 4194304 && p !== process.pid).toBe(true);
         expect(process.kill(p, 0)).toBe(true);
         expect(fs.readFileSync('/proc/' + p + '/stat', 'utf8').length > 0).toBe(true);
-      } finally { put(X('xb'), 'done'); }
+      } finally { await put(X('xb'), 'done'); }
     }, 60000);`;
     const dir = project(runner, 'p1c-table', { a, b });
     const r = run(runner, dir, ['--det', '--det-workers=2'], { env: { ...VOL, P1C_OUT: OUT, P1C_RUN: `${runner}x` } });

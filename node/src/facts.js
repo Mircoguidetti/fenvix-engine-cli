@@ -132,7 +132,7 @@ function installProcessFacts(patcher, proc) {
       Object.defineProperty(proc, n, {
         configurable: true, enumerable: d.enumerable,
         get: function pidGetter() {
-          const v = n !== 'pid' || VPID.current === null || STATE.quietDepth > 0 || !testCaller(pidGetter) ? value : VPID.current;
+          const v = n !== 'pid' || VPID.current === null || STATE.fileReal || STATE.quietDepth > 0 || !testCaller(pidGetter) ? value : VPID.current;
           if (STATE.testId !== null && STATE.quietDepth === 0) recQuietSafe(`process.${n}`, v);
           return v;
         },

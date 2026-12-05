@@ -43,6 +43,8 @@ function installProcess() {
   if (c.controls.has('net')) STATE.netMode = network.installProcess(PATCHER, c);
   // a run that did not declare its services (FENVIX_JOB_SERVICES) and talks to one anyway: not proven (src/svcguard.js)
   svcguard.install(c);
+  // DX-2: the importer edges of Node's loaders, for the file-level switch of a file that starts children (src/xproc.js)
+  require('./xproc').install();
   // with time off, what the clock module also kept virtual is real: marked in every test, never silently
   if (!c.controls.has('time')) timeOffMarks();  // design A (2026-11-20): CI-volatile variables pinned, and the host name (each runner has its own)
   volatile.pinEnv();
@@ -360,6 +362,11 @@ function openFile(fileId, project) {
   STATE.fileScopeLabel = label;
   STATE.testIndex = 0;
   STATE.begun = new Set();
+  // DX-1: not real, not decided yet (src/xproc.js); the absolute file for the shells that decide at the first test
+  {
+    const abs = path.resolve(process.env.DETJS_ROOT || process.cwd(), fileId);
+    require('./xproc').fileOpened(STATE.quiet(() => fs.existsSync(abs)) ? abs : null);
+  }
   phases.fileStart(label);
   if (c.controls.has('seeds')) seeds.seedFile(label);
   // the virtual pid of the file's test code (P1 C, src/facts.js), seeded like the file's generators
@@ -378,6 +385,7 @@ function closeFile() {
   if (STATE.testId !== null) STATE.endTest('interrupted');
   STATE.fileScope = null;
   STATE.fileScopeLabel = null;
+  require('./xproc').fileClosed();
   require('./facts').endFile();
   // (Timers left pending by a test were released to real time when it ended.)
   if (STATE.recorder) {

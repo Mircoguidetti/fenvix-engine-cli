@@ -138,6 +138,9 @@ if (role) {
         const base = `${file}::${names.join('::')}`;
         if (cur && cur.base === base && typeof t.currentRetry === 'function' && t.currentRetry() > 0) { cur.test = t; return; } // a retry
         endCur();
+        // DX-1: the test's own spec file decides the pid, clock and timer controls (src/xproc.js; one process may load
+        // every spec file)
+        if (file && !file.startsWith('<')) require('../xproc').testFile(path.resolve(root, file));
         fp.begin(fp.idFor(names, file));
         cur = { test: t, base };
       });

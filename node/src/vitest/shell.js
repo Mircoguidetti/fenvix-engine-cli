@@ -12,6 +12,7 @@ const { pathToFileURL } = require('node:url');
 const controls = require('../controls');
 const concur = require('../concur');
 const parallel = require('../parallel');
+const xproc = require('../xproc');
 const repro = require('../repro');
 
 const { STATE } = controls;
@@ -113,6 +114,25 @@ function fileIdOf(file, root) {
   return path.relative(root, file.filepath).split(path.sep).join('/');
 }
 
+/**
+ * DX-2: the imports of a module in this worker's Vitest module graph (v1-v3 `moduleCache`, v4+ `evaluatedModules`;
+ * builtins are nodes such as `child_process` / `node:child_process`), as a function of a module id, for src/xproc.js.
+ */
+function vitestImports() {
+  const w = globalThis.__vitest_worker__;
+  const em = w && (w.evaluatedModules || w.moduleCache);
+  const map = em && (em.idToModuleMap || em);
+  if (!map || typeof map.get !== 'function') return null;
+  // ids are absolute paths (with a query at times); index them without it
+  const byPath = new Map();
+  try { for (const k of map.keys()) byPath.set(String(k).split('?')[0], k); } catch { return null; }
+  return (id) => {
+    const k = byPath.get(id) || byPath.get(`node:${id}`);
+    const n = k !== undefined ? map.get(k) : null;
+    return n && n.imports ? [...n.imports] : [];
+  };
+}
+
 /** The test belongs to the suite (a describe block or the file). */
 function inSuite(test, suite) {
   for (let s = test.suite; s; s = s.suite) if (s === suite) return true;
@@ -198,6 +218,14 @@ function makeRunner(Base, realm = globalThis) {
       if (super.onCollected) await super.onCollected(files);
       if (!this.__det.active) return;
       const c = controls.cfg();
+      // DX-2: the open file, once collected and before its beforeAll and first test: does its module graph reach
+      // child_process (src/xproc.js)? Vitest's own graph gives the edges of the modules it ran (test file, sources,
+      // the builtins and externalized packages they import); Node's loaders give those of the externalized packages.
+      for (const file of files) {
+        if (fileIdOf(file, this.__det.root) !== this.__det.opened) continue;
+        const setup = ((this.config && this.config.setupFiles) || []).map((s) => path.resolve(this.config.root || this.__det.root, s));
+        STATE.quiet(() => xproc.decide([file.filepath, ...setup], vitestImports()));
+      }
       for (const file of files) {
         const fileId = fileIdOf(file, this.__det.root);
         const label = this.config.name ? `${this.config.name}|${fileId}` : fileId;

@@ -119,6 +119,8 @@ let CLOCK = null;
 
 /** Site of the caller, or null for runner infrastructure (=> real behaviour). */
 function callerIsInfra() {
+  // DX-1: a test file that starts child processes reads the real clocks (src/xproc.js)
+  if (STATE.fileReal) return true;
   if (!STATE.config || !STATE.config.sites) return false;
   return STATE.quiet(() => sites.resolve()) === null;
 }
@@ -169,7 +171,7 @@ function virtualNowNs(op, monotonic = false) {
 function makeDate(RealDate) {
   function Date(...args) {
     if (callerIsInfra()) {
-      if (fakeClockCaller()) {
+      if (!STATE.fileReal && fakeClockCaller()) {
         if (!new.target) return new RealDate(fakeNow('Date')).toString();
         if (args.length === 0) return Reflect.construct(RealDate, [fakeNow('Date')], new.target);
       }
@@ -182,7 +184,7 @@ function makeDate(RealDate) {
   Date.prototype = RealDate.prototype;
   Object.defineProperty(Date, 'length', { value: 7 });
   Date.now = function now() {
-    if (callerIsInfra()) return fakeClockCaller() ? fakeNow('Date.now') : (RealDate === REAL.Date ? REAL.dateNow() : RealDate.now());
+    if (callerIsInfra()) return !STATE.fileReal && fakeClockCaller() ? fakeNow('Date.now') : (RealDate === REAL.Date ? REAL.dateNow() : RealDate.now());
     return Math.floor(CLOCK.wallMs(readFor('Date.now')));
   };
   Date.parse = RealDate.parse;
@@ -745,7 +747,8 @@ function makeSetTimeout(repeat, R) {
   const real = repeat ? R.setInterval : R.setTimeout;
   return function (fn, ms, ...args) {
     // Outside tests (module level, beforeAll, teardown) timers stay the realm's own.
-    if (typeof fn !== 'function' || STATE.testId === null) return real(fn, ms, ...args);
+    // DX-1: and real timers in a test file that starts child processes (src/xproc.js)
+    if (typeof fn !== 'function' || STATE.testId === null || STATE.fileReal) return real(fn, ms, ...args);
     let site = '';
     if (STATE.config.sites) {
       site = STATE.quiet(() => sites.resolve());

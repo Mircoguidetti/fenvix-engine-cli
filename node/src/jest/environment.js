@@ -46,7 +46,15 @@ function before(f) {
   // mobx: every file's results were refused as a real-clock read)
   if (f) {
     const controls = require('../controls');
-    if (controls.cfg().active) controls.installProcess();
+    if (controls.cfg().active) {
+      controls.installProcess();
+      // DX-2: Jest's own module registry (not Node's loader): the importer edges of the test file's requires
+      // (src/xproc.js); the jest-runtime this worker runs, resolved from the project as jest-runner resolves it
+      try {
+        const rt = require(require.resolve('jest-runtime', { paths: [process.cwd()] }));
+        require('../xproc').hookJestRuntime(rt.default || rt);
+      } catch { /* no jest-runtime reachable: Node's edges and the second line (C) remain */ }
+    }
   }
   if (!opts.cache || !f) return;
   const { CAPTURE } = require('../cache/capture');
