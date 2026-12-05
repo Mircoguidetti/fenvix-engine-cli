@@ -260,7 +260,10 @@ describe('node-test: adversarial (environment, processes, R-009 / R-017)', () =>
       ...tf('a', "test('a', () => { fs.mkdirSync('out', { recursive: true }); fs.writeFileSync('out/shared.txt', 'v'); });"),
       ...tf('b', "test('b', () => { assert.equal(fs.readFileSync('out/shared.txt', 'utf8'), 'v'); });"),
     });
-    notCached(R, dir, F('b'), 'written by tests/a.test.mjs');
+    // a caching case, not a lanes one: one lane, as when it was written (before G-1044 made lanes the default; in
+    // lanes b runs apart from a, fails there, and the first run's exit code stands by rule B1 -- coordinator
+    // 2026-12-05)
+    notCached(R, dir, F('b'), 'written by tests/a.test.mjs', { args: ['--det-workers=1'] });
   });
 
   // claude/node (P-041, Level 0's file times, src/fstime.js G-0143): a file time the test did not set is read on the

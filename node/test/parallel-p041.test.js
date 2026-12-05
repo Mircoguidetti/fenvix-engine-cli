@@ -149,10 +149,17 @@ for (const runner of RUNNERS) {
       assert.equal(serial.status, 0, show(serial));
       assert.equal(plan(serial), undefined, 'one lane runs serially');
       assert.equal(serial.trace.header.meta.serial, true);
-      // the new default: no worker option at all is parallel, on a machine with more than one CPU
+      // the new default: no worker option at all is parallel, on a machine with more than one CPU -- except Jest 30,
+      // which keeps one lane by default (founder, 2026-11-21: its native resolver loads outside any test in a worker
+      // and every test would be NOT PROVEN; src/jest/cli.js). Its lanes are covered below with explicit worker
+      // options (--det-workers=3, -w 3), as for Vitest
       const def = det(runner, dir);
       assert.equal(def.status, 0, show(def));
-      if (os.availableParallelism() > 1) {
+      if (runner === 'jest') {
+        assert.equal(plan(def), undefined, `Jest 30: one lane by default\n${show(def)}`);
+        assert.equal(def.trace.header.meta.serial, true, show(def));
+        assert.match(def.stderr, /detjs: parallel refused, running in band: Jest 30 loads its native module resolver/, show(def));
+      } else if (os.availableParallelism() > 1) {
         assert.ok(plan(def), `parallel by default (G-1044): ${show(def)}`);
         assert.equal(plan(def).workers, os.availableParallelism());
         assert.match(def.stdout, /detjs: parallel execution in \d+ lanes with a fixed plan \(default \(this machine's CPUs\)\)/);
