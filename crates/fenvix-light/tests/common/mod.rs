@@ -302,7 +302,25 @@ impl Job {
     pub fn status(&self) -> Value {
         let o = self.run("status", &[]);
         ok(&o, "fenvix-light status");
-        serde_json::from_slice(&o.stdout).expect("status is JSON")
+        let v: Value = serde_json::from_slice(&o.stdout).expect("status is JSON");
+        // the observed record, one line per status read (shown with --nocapture; REPORT-F-BUILD.md cites it)
+        let th = std::thread::current();
+        let line = |p: &str| s(&v, p);
+        eprintln!(
+            "OBSERVED {} | install={} ({}) | dbsetup={} ({}) | build.install={} ({}) f1h={} | build.db={} ({}) noise={}",
+            th.name().unwrap_or("?"),
+            line("/install/result"),
+            line("/install/reason"),
+            line("/dbsetup/result"),
+            line("/dbsetup/reason"),
+            line("/build/install/verdict"),
+            line("/build/install/reason"),
+            line("/build/install/f1h_proof"),
+            line("/build/db/verdict"),
+            line("/build/db/reason"),
+            line("/build/db/noise"),
+        );
+        v
     }
 }
 

@@ -242,19 +242,30 @@ fn p_i1_disk_full_db_full_load() {
         let data = data.clone();
         let filled = filled.clone();
         std::thread::spawn(move || {
+            // one shot, in-process: at the restore's first entry, take all but a quarter of the copy's size
             let t0 = std::time::Instant::now();
             while t0.elapsed() < std::time::Duration::from_secs(120) {
                 if std::fs::read_dir(&data).map(|mut d| d.next().is_some()).unwrap_or(false) {
-                    let o = std::process::Command::new("bash")
-                        .arg("-c")
-                        .arg(format!("for i in $(seq 1 50); do free=$(df -B1 --output=avail {d} | tail -1); fallocate -l $((free - 32768)) {d}/zz-filler-$i 2>/dev/null && exit 0; done; exit 1", d = data.display()))
-                        .output()
-                        .unwrap();
-                    eprintln!("helper: {:?} {} {}", o.status, String::from_utf8_lossy(&o.stdout), String::from_utf8_lossy(&o.stderr));
-                    filled.store(o.status.success(), std::sync::atomic::Ordering::SeqCst);
+                    // 1 MiB at a time until the first ENOSPC, then close at once (the space stays allocated
+                    // until dbsetup deletes the restored directory, the filler with it)
+                    let f = std::fs::File::create(data.join("zz-filler")).unwrap();
+                    use std::os::unix::io::AsRawFd;
+                    let mut off: i64 = 0;
+                    let mut rc = 0;
+                    while rc == 0 && off < (1i64 << 33) {
+                        rc = unsafe { libc::fallocate(f.as_raw_fd(), 0, off as libc::off_t, 1 << 20) };
+                        if rc == 0 {
+                            off += 1 << 20;
+                        }
+                    }
+                    let err = std::io::Error::last_os_error();
+                    drop(f);
+                    eprintln!("helper: filled {off} B, then {err}");
+                    let rc = if err.raw_os_error() == Some(libc::ENOSPC) && off > 0 { 0 } else { -1 };
+                    filled.store(rc == 0, std::sync::atomic::Ordering::SeqCst);
                     return;
                 }
-                std::thread::yield_now();
+                std::hint::spin_loop();
             }
         })
     };
@@ -268,7 +279,10 @@ fn p_i1_disk_full_db_full_load() {
     assert!(filled.load(std::sync::atomic::Ordering::SeqCst), "the helper filled the disk during the restore");
     assert_eq!(s(&st, "/dbsetup/result"), "full_load", "{st:#}");
     assert!(s(&st, "/dbsetup/reason").contains("restore failed"), "{st:#}");
-    assert!(s(&st, "/dbsetup/reason").contains("No space left"), "the restore failed on ENOSPC: {st:#}");
+    // GNU tar names a full disk either way: "No space left on device", or a short write ("Wrote only 512 of 10240
+    // bytes") when the write is partial (MEASURED in run 5 of the suite)
+    let r = s(&st, "/dbsetup/reason");
+    assert!(r.contains("No space left") || r.contains("Wrote only"), "the restore failed on a full disk: {st:#}");
     assert!(!filler_left, "the restored directory was deleted before the fresh load");
     assert_eq!(canon_lines(&fp_light), canon_lines(&fp_off), "the job's database equals a no-light run");
 }
