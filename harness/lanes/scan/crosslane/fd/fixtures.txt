@@ -1,0 +1,40 @@
+== base-fx25
+F0 lane 1 lookups 432 writes 1 leftover 0 -> PROVEN
+F1 lane 1 lookups 399 writes 0 leftover 0 -> PROVEN
+OF1 lane 2 lookups 431 writes 0 leftover 0 -> PROVEN
+F2 lane 2 lookups 404 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+F3 lane 2 lookups 403 writes 1 leftover 0 -> PROVEN
+F4 lane 2 lookups 403 writes 1 leftover 0 -> PROVEN
+== base-fx25e
+F0 lane 1 lookups 432 writes 1 leftover 0 -> PROVEN
+F1 lane 1 lookups 399 writes 0 leftover 0 -> PROVEN
+OF1 lane 2 lookups 431 writes 0 leftover 0 -> PROVEN
+F2 lane 2 lookups 404 writes 1 leftover 0 -> PROVEN
+F3 lane 2 lookups 403 writes 1 leftover 0 -> PROVEN
+F4 lane 2 lookups 403 writes 1 leftover 0 -> PROVEN
+== fix-fx25
+fd carry-over F0: 2 lookups carried
+fd carry-over F1: 2 lookups carried
+fd carry-over OF1: 2 lookups carried
+fd carry-over F2: 2 lookups carried
+fd carry-over F3: 2 lookups carried
+fd carry-over F4: 2 lookups carried
+F0 lane 1 lookups 433 writes 1 leftover 0 -> PROVEN
+F1 lane 1 lookups 401 writes 0 leftover 0 -> PROVEN
+OF1 lane 2 lookups 433 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+F2 lane 2 lookups 405 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+F3 lane 2 lookups 405 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+F4 lane 2 lookups 405 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+== fix-fx25e
+fd carry-over F0: 2 lookups carried
+fd carry-over F1: 2 lookups carried
+fd carry-over OF1: 2 lookups carried
+fd carry-over F2: 2 lookups carried
+fd carry-over F3: 2 lookups carried
+fd carry-over F4: 2 lookups carried
+F0 lane 1 lookups 434 writes 1 leftover 0 -> PROVEN
+F1 lane 1 lookups 401 writes 0 leftover 0 -> PROVEN
+OF1 lane 2 lookups 433 writes 0 leftover 0 -> PROVEN
+F2 lane 2 lookups 405 writes 1 leftover 0 -> PROVEN
+F3 lane 2 lookups 405 writes 1 leftover 0 -> PROVEN
+F4 lane 2 lookups 405 writes 1 leftover 0 -> PROVEN

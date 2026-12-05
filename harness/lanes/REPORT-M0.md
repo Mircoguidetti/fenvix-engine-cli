@@ -1768,3 +1768,115 @@ F10 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/
 F11 lane 2 lookups 401 writes 1 leftover 0 -> PROVEN
 F12 lane 2 lookups 401 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fds
 ```
+
+### fd carry-over (Cross-lane fix, the addendum after stage 2)
+
+The order is the coordinator's addendum to `main-eng-review-cross-lane-rule-20261205.md` (new-brain e880258, rule 10).
+The fix is in 4a8b6eb, with one follow-up in 3bf0318: a host device that L4 allows is not a lookup. The pin candidate
+is **3bf0318**. Machine: this container, 4 CPUs. Every result is MEASURED.
+
+#### The probe first: fx25 on 802b277
+
+fx25 (`proto/toy/mk.py`) runs with 2 lanes and CUTS=2:
+- The prelude writes `/tmp/x` and starts `fx25/holder.py`. This is a lane-persistent job process. It opens `/tmp/x` at
+  once (fd B) and keeps it.
+- f0 (lane 1) rewrites `/tmp/x`; f1 (lane 1) is plain.
+- f2, lane 2's first file, has the holder open `/tmp/x` again (fd A).
+- f3 has the holder `pread` fd A. This is must-fail 1: the fd was opened in an earlier lane-2 file.
+- f4 has the holder `pread` fd B. This is must-fail 2: the fd was opened in the prelude.
+- The holder takes each command by SIGUSR1 and answers in a file, so the probe needs no socket and opens no door.
+- Each file logs what it read. In lane 2 that is "prelude", while serial would read "from f0".
+
+fx25e is the must-pass: the same shape on `/usr/bin/env`, which nothing writes.
+
+```
+$ APP=toy TOYV=4.1.12 TOYFIX=fx25 NOWJ=1 C1=1 CUTS=2 ARM=perfile bash harness/lanes/proto/proto_m.sh <OUT> 2   (at 802b277)
+F2 lane 2 lookups 404 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+F3 lane 2 lookups 403 writes 1 leftover 0 -> PROVEN
+F4 lane 2 lookups 403 writes 1 leftover 0 -> PROVEN
+FX25 f3 fd A (opened in f2) reads: "prelude"
+FX25 f4 fd B (opened in the prelude) reads: "prelude"
+```
+
+**At 802b277 both must-fails come out PROVEN: the false green is real.** F3 and F4 read lane 2's own `/tmp/x`
+("prelude") where serial reads f0's ("from f0"), and nothing in their windows looks `/tmp/x` up. fx25e is PROVEN on
+F2-F4.
+
+#### The fix: carry-over at each hold
+
+- **The fd list.** At every main hold (pre, and after each file), `fdlist.py` runs first, before the release. It
+  records every open fd of every process in the lane's pid namespace: the host `/proc` entries by host pid, with each
+  readlink target. The output is `fd-<hold>.json`.
+- **The rule in analyze_m.py.** Every file k of a lane gets the following lookups:
+  - The lookup sets of every fd entry that the map knows in the lane's job processes, taken twice: at T0 and at k's
+    start marker. T0 is the end marker of the lane's previous file, or the pre hold for its first file. From T0 on,
+    the gap's work counts as k's (R10-1), so an fd read in the gap is covered.
+  - For each fd the map does not know (missing from the map, or unknown), the target from the list at the hold
+    between T0 and k's start:
+    - a path in the lane's tree is that path's lookup;
+    - a socket, pipe, anon inode or memfd follows today's door rules and adds no lookup;
+    - a file in the lane's engine directory (the runner's console, the logs) or a host device that L4 allows
+      (`/dev/null`) adds no lookup;
+    - anything else is `any`.
+  - `any` in four more cases:
+    - an fd that the map made unknown after the hold began;
+    - a missing or unreadable list;
+    - a job process born after the hold whose inherited fds no listed ancestor shows;
+    - a window with no start marker or no hold.
+- **Not traced:** `read` and `mmap`.
+- **Old runs** have no fd list, so their windows read `any`, which is fail-closed. One example: the stage-2 fx20
+  records under this analysis give F2 `any` too.
+- **A process that died before the hold** keeps its last known entries in the T0 set, because the sensor records no
+  process exit. That over-counts rather than under-counts.
+
+```
+$ (the same commands at 3bf0318)
+fd carry-over F3: 2 lookups carried
+OF1 lane 2 ... -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+F2 lane 2 ... -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+F3 lane 2 lookups 405 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+F4 lane 2 lookups 405 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+fx25e: OF1, F2, F3, F4 -> PROVEN (2 lookups carried each: /usr/bin/env and the holder's own script)
+```
+
+| fx25 case | 802b277 | 3bf0318 |
+|---|---|---|
+| must-fail 1: fd A from lane 2's first file, F3 | **PROVEN (false green)** | UNPROVEN "F0 wrote /tmp/x" |
+| must-fail 2: fd B from the prelude, F4 | **PROVEN (false green)** | UNPROVEN "F0 wrote /tmp/x" |
+| must-pass: the same on `/usr/bin/env` (fx25e F2-F4) | PROVEN | PROVEN |
+
+OF1 is UNPROVEN at 3bf0318 too, because fd B is open in every lane-2 window. That is the rule as decided.
+
+Every fx25 and fx25e run, at both heads, goes WJ at the job level with "prelude fail-closed: openat path holds a
+newline or unit separator". This is not new: the stage-2 fx20 runs, which also start a Python helper in the prelude,
+give the same line. The file verdicts above are analyze_m.py's. Outputs: `scan/crosslane/fd/` (`fixtures.txt`,
+`base-fx25*`, `fix-fx25*`).
+
+#### Cost: lane-2 PROVEN on capir 2 lanes and rekey 1/4
+
+The runs are on 3bf0318, which writes the fd lists. 802b277's analyze_m.py and the fix's analyze_m.py were each run on
+the same records, so the counts differ only by the rule.
+
+| job | lane-2 PROVEN, 802b277's analysis | lane-2 PROVEN, the fix | lookups carried (windows) | `any` from carry-over |
+|---|---|---|---|---|
+| capir, 2 lanes | 18 / 21 | 18 / 21 | 0 (42 windows) | none |
+| rekey 1/4, 2 lanes | 31 / 56 | 31 / 56 | 0 (112 windows) | none |
+
+- **The cost is zero on both jobs.** Each file's verdict line is the same at both heads.
+- **Why no lookups are carried.** At F20's hold on capir, the lane's 17 processes hold 428 fds. 274 are the Postgres
+  server's data files, which are the hook's and not the job's. The job's own fds are pipes, sockets, anon inodes,
+  `/dev/null` and the engine's logs. None of them is a lane-tree path or an unknown target.
+- **capir's 3 lane-2 UNPROVEN files** are the same as in stage 2: F22 and F37 are loopback doors, and F27 is the I3
+  overlap.
+
+Outputs: `scan/crosslane/fd/{capir-2lanes,rekey1}` and `*.analyze-{802b277,fix}.txt`.
+
+Two incidents during the runs, neither of which affects a result above:
+- A container restart stopped fix-fx25e after about 3 min. Its partial output was removed and the run done again.
+- The first capir run hit a full disk (No space left). It was removed and run again, after deleting scratch copies
+  whose results were already on the branch.
+
+#### Pin candidate
+
+3bf0318 carries stages 1-2, O1, this fix and the reset-hold fix. Its toy 11/11 and port 7/7 checks on 4.1.12, 5.0.5,
+5.1.2 and guard 26432 run after the reset-hold fixtures; their results follow.
