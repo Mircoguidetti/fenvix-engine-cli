@@ -1,0 +1,264 @@
+TAP version 13
+# Subtest: S3-F1 (fix13): a module rewritten and invalidated between two files is served anew
+not ok 1 - S3-F1 (fix13): a module rewritten and invalidated between two files is served anew
+  ---
+  duration_ms: 3361.350876
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3.test.js:136:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'on')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:148:27)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: S3-F2 (p2): a mid-file invalidation is never answered from a batch
+not ok 2 - S3-F2 (p2): a mid-file invalidation is never answered from a batch
+  ---
+  duration_ms: 1265.025752
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3.test.js:155:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'flag')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:167:24)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: S3-F3 (p3c): a module that no longer transforms fails exactly as without step 3
+ok 3 - S3-F3 (p3c): a module that no longer transforms fails exactly as without step 3
+  ---
+  duration_ms: 1276.881429
+  type: 'test'
+  ...
+# Subtest: S3-F4 (p3b, p3): a module broken or deleted on disk fails to import as without step 3
+ok 4 - S3-F4 (p3b, p3): a module broken or deleted on disk fails to import as without step 3
+  ---
+  duration_ms: 2603.844358
+  type: 'test'
+  ...
+# Subtest: S3-F5 (p4c, p4, p4b): each project sees its own code
+not ok 5 - S3-F5 (p4c, p4, p4b): each project sees its own code
+  ---
+  duration_ms: 1920.866519
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3.test.js:204:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'projects')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:223:55)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S3-F6: no step-3 code or channel in a test's child processes or environment
+not ok 6 - S3-F6: no step-3 code or channel in a test's child processes or environment
+  ---
+  duration_ms: 1580.394203
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3.test.js:229:1'
+  failureType: 'testCodeFailure'
+  error: 'step 3 ran: undefined'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:240:30)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S3-F7: the batch socket gone after file 1: the worker goes over rpc and the record shows the failure
+not ok 7 - S3-F7: the batch socket gone after file 1: the worker goes over rpc and the record shows the failure
+  ---
+  duration_ms: 1305.252738
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3.test.js:247:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'workers')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:256:25)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S3-F8: a failing assertion inside a module served from the batch reports the same error, frames and code frame
+not ok 8 - S3-F8: a failing assertion inside a module served from the batch reports the same error, frames and code frame
+  ---
+  duration_ms: 1304.224413
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3.test.js:263:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the reference shows the frame in check.ts
+    detjs 0.1.0: Level 0 active; runner=vitest 2.1.9; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+    detjs: serial execution (one worker, files in sequence; parallel refused: singleThread/singleFork); network=open; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+    
+     RUN  v2.1.9 /home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f8
+    
+     ✓ a.test.ts (1 test) 4ms
+     ❯ b.test.ts (1 test | 1 failed) 8ms
+       × b fails inside check 7ms
+         → expected 1 to be 2 // Object.is equality
+    
+     Test Files  1 failed | 1 passed (2)
+          Tests  1 failed | 1 passed (2)
+       Start at  18:12:51
+       Duration  247ms (transform 39ms, setup 0ms, collect 37ms, tests 12ms, environment 0ms, prepare 67ms)
+    
+    JSON report written to /home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f8/out.json
+    detjs: trace .detjs/trace.jsonl: 2 tests, order digest bba6653427a97c66dbf6a1e5121a20d8
+    1 test(s) failed under --det (seed 0, fixed order). Turn each into a reproducible defect (cause, seed, order, replay command):
+        fenvix repro 'b.test.ts::b fails inside check' --runner=vitest
+      rerun the failing file with the same seeds and order: detjs vitest run --det b.test.ts
+      the same run again: detjs vitest run --det (with the same arguments)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:276:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S3-F9: a source file written mid-file with no invalidation, then imported, as without step 3
+ok 9 - S3-F9: a source file written mid-file with no invalidation, then imported, as without step 3
+  ---
+  duration_ms: 1508.770803
+  type: 'test'
+  ...
+# Subtest: S3-F10: an unlisted Vitest version (3.x) and a vm pool: step 3 off with the reason, output as off
+not ok 10 - S3-F10: an unlisted Vitest version (3.x) and a vm pool: step 3 off with the reason, output as off
+  ---
+  duration_ms: 3959.684316
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3.test.js:321:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'on')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    refused (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:316:25)
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:323:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S3-F15 (r1-threads): the threads pool: step 3 off with its reason
+not ok 11 - S3-F15 (r1-threads): the threads pool: step 3 off with its reason
+  ---
+  duration_ms: 1341.759572
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3.test.js:327:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'on')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    refused (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:316:25)
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:329:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S3-F11 (r1-cachefs): forks: local answers greater than 0 and results equal to step 3 off
+not ok 12 - S3-F11 (r1-cachefs): forks: local answers greater than 0 and results equal to step 3 off
+  ---
+  duration_ms: 1248.12312
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3.test.js:334:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'on')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:341:27)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S3-F12 (r3-tmpclean): a temporary file removed during the run gives the same ENOENT as without step 3
+ok 13 - S3-F12 (r3-tmpclean): a temporary file removed during the run gives the same ENOENT as without step 3
+  ---
+  duration_ms: 1399.874588
+  type: 'test'
+  ...
+# Subtest: S3-F13 (r2-pretransform): no revalidation after an invalidation (no early transform)
+not ok 14 - S3-F13 (r2-pretransform): no revalidation after an invalidation (no early transform)
+  ---
+  duration_ms: 1321.457491
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3.test.js:380:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'flag')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:385:34)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S3-F14 (r2b-falsegreen): the same result as without step 3 (a test expecting the stale value fails)
+ok 15 - S3-F14 (r2b-falsegreen): the same result as without step 3 (a test expecting the stale value fails)
+  ---
+  duration_ms: 1324.366191
+  type: 'test'
+  ...
+# Subtest: S3-MP1: FENVIX_LIGHT=step1 (no step3): the shell is today's (no step-3 record, preload or channel)
+ok 16 - S3-MP1: FENVIX_LIGHT=step1 (no step3): the shell is today's (no step-3 record, preload or channel)
+  ---
+  duration_ms: 1167.693469
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 6
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27947.250716
