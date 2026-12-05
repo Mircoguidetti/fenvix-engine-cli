@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/srv/rhs/nowal/svcfp.py", line 19, in <module>
+    dbs = q(USER0, 'select datname from pg_database where datallowconn order by 1').split()
+          ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/rhs/nowal/svcfp.py", line 16, in q
+    return subprocess.run(['psql', '-h', HOST, '-p', PORT, '-U', USER, '-d', db, '-qAtX', '-c', sql],
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          capture_output=True, text=True, env=ENV, check=True).stdout
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['psql', '-h', '127.0.0.1', '-p', '15433', '-U', 'toy', '-d', 'toy', '-qAtX', '-c', 'select datname from pg_database where datallowconn order by 1']' returned non-zero exit status 2.
