@@ -1,0 +1,46 @@
+# svcfp.py PORT JOBSTART_FILE [--jobstart] : one lane's Postgres fingerprint (trip section 5, M2), a prototype stand-in for
+# the database session's piece: rule11-iso-probes/d1docker/fp2.sh (the plan's fingerprint v2) run as it is (FP_DETAIL=1,
+# every hashed item of every connectable database), printed twice:
+#   "plain <db> <hash>"  fp2's items as they are
+#   "canon <db> <hash>"  fp2's items with pg_class's item replaced by the same rows with relfilenode written as
+#                        "jobstart" (equal to the value at job start for that oid) or "new"; every other column kept
+# FP_HOST, FP_USER, FP_PASSWORD, FP_DB (defaults: rekey's lane server) name the server for other jobs and the tests.
+# --jobstart writes JOBSTART_FILE (oid relfilenode per database) instead: taken once per lane before the runner starts.
+# The engine's own connection goes to the server's port directly, never through the proxy, so it adds no hashed bytes.
+import hashlib, os, subprocess, sys
+PORT, JS = sys.argv[1], sys.argv[2]
+H = os.path.dirname(os.path.abspath(__file__))
+USER = os.environ.get('FP_USER', 'rekey'); HOST = os.environ.get('FP_HOST', '127.0.0.1')
+ENV = dict(os.environ, PGPASSWORD=os.environ.get('FP_PASSWORD', 'rekey'))
+def q(db, sql):
+    return subprocess.run(['psql', '-h', HOST, '-p', PORT, '-U', USER, '-d', db, '-qAtX', '-c', sql],
+                          capture_output=True, text=True, env=ENV, check=True).stdout
+USER0 = os.environ.get('FP_DB', 'rekey')
+dbs = q(USER0, 'select datname from pg_database where datallowconn order by 1').split()
+PGC = "select c.oid, c.relfilenode, (%s)::text from pg_class c"
+cols = [x for x in q(USER0, "select attname from pg_attribute where attrelid='pg_class'::regclass and attnum>0 and not attisdropped order by attnum").split()
+        if x not in ('relpages', 'reltuples', 'relallvisible', 'relfrozenxid', 'relminmxid')]
+if '--jobstart' in sys.argv:
+    with open(JS, 'w') as f:
+        for db in dbs:
+            for line in q(db, 'select oid, relfilenode from pg_class order by oid').splitlines():
+                f.write('%s %s\n' % (db, line.replace('|', ' ')))
+    sys.exit(0)
+js = {}
+for line in open(JS):
+    db, o, fn = line.split(); js[(db, o)] = fn
+fp2 = subprocess.run(['sh', os.path.join(H, 'fp2.sh'), HOST, PORT, USER, USER0], capture_output=True, text=True,
+                     env=dict(ENV, FP_DETAIL='1'), check=True).stdout.splitlines()
+DETAIL = os.environ.get('FP_ITEMS')   # a file: every hashed item, to name what differs (diagnostic)
+if DETAIL: open(DETAIL, 'w').write('\n'.join(fp2) + '\n')
+for db in dbs:
+    items = sorted(x for x in fp2 if x.startswith('item %s ' % db))
+    md5 = lambda ls: hashlib.md5(('\n'.join(ls) + '\n').encode()).hexdigest()[:12]
+    print('plain %s %s' % (db, md5(items)))
+    canon_rows = []
+    for line in q(db, PGC % ','.join('c.' + a for a in cols if a != 'relfilenode')).splitlines():
+        o, fn, row = line.split('|', 2)
+        canon_rows.append('%s %s' % (row, 'jobstart' if js.get((db, o)) == fn else 'new'))
+    pgc = 'item %s pg_class %s' % (db, hashlib.md5('|'.join(sorted(canon_rows)).encode()).hexdigest())
+    print('canon %s %s' % (db, md5(sorted([x for x in items if not x.startswith('item %s pg_class ' % db)] + [pgc]))))
+    if DETAIL: open(DETAIL, 'a').write('c' + pgc + '\n')   # "citem <db> pg_class <hash>": the canonical pg_class item (readset.py)

@@ -21,13 +21,15 @@ const PW_WORKER = /[\\/]playwright[\\/]lib[\\/](?:worker[\\/]workerProcessEntry|
 // One placement report per worker process. On Node 20 this module runs twice in a Playwright worker (MEASURED, CI run
 // 47516002867: the same pid reported once with level0 true and again at exit with level0 false): first before the
 // worker set TEST_WORKER_INDEX (which queues the exit-time report), then after it (which installs the controls and
-// reports at once). The first report made is the process's; a later one is skipped.
-const PLACEMENT_DONE = Symbol.for('detjs.playwright.placementReported');
+// reports at once). The first report made is the process's; a later one is skipped. The mark is on the process's
+// environment, not on globalThis: on Node 20 the two loads do not share a global object (MEASURED, CI run
+// 47516886898: a globalThis symbol did not stop the second report). The environment is the process's own.
+const PLACEMENT_DONE = 'DETJS_PLAYWRIGHT_PLACEMENT_REPORTED';
 
 function reportPlacement(controlled) {
   const report = () => {
-    if (globalThis[PLACEMENT_DONE]) return;
-    globalThis[PLACEMENT_DONE] = true;
+    if (process.env[PLACEMENT_DONE] === String(process.pid)) return;
+    process.env[PLACEMENT_DONE] = String(process.pid);
     const parallelIndex = process.env.TEST_PARALLEL_INDEX;
     if (process.env.DETJS_PLAYWRIGHT_QUIET !== '1') {
       process.stderr.write(`detjs: Playwright worker ${process.env.TEST_WORKER_INDEX} (parallel index ${parallelIndex}): `

@@ -16,6 +16,7 @@ the services look like at that moment, then acks:
 The engine's own reads go through its own connections and touch no user relation.
 With CTL_PROXY (the lane proxy's control socket) every hold also closes the proxy's interval: `proxy` holds
 [[conn, sha256, bytes, diag_sha256, ssl_answers], ...] for the connections that received bytes since the last hold.
+With CTL_ONLY_PROXY=1 every hold records only the proxy interval (J-7's serial reference).
 With CTL_R_FULL=0 an R hold records only the proxy interval and the time (the database rule uses S and E).
 """
 import json
@@ -106,6 +107,10 @@ def proxy_mark():
 
 def snapshot(kind):
     s = {}
+    if os.environ.get('CTL_ONLY_PROXY') == '1':
+        # J-7: the serial reference with the proxy's per-connection hashes per file and nothing else (cheap holds)
+        s['proxy'] = proxy_mark()
+        return s
     if kind == 'R' and os.environ.get('CTL_R_FULL') == '0':
         s['proxy'] = proxy_mark()
         return s
