@@ -1,6 +1,6 @@
 NOT DONE
 
-# Target 20 — report (built at bb68562df, branch claude/target-20)
+# Target 20 — report (built at dd9dff1d9, branch claude/target-20)
 
 Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30 min; serial today; Postgres in the test job; Jest, Vitest, node:test or pytest; a real, active application with human contributors; the app is a company's product (Organization owner + a paid offer, evidence URL). Pays-for-CI is information only. No category race: all categories ranked together by DECLARED, longest first.
 
@@ -143,10 +143,10 @@ Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30
 ## Search, pool and reads
 
 - Wave 1 (q1-q6 search, commit 94ed5371f): rows 496; its report is in that commit.
-- Wave 2 pool: `hits/q7.jsonl`, 100150 repositories from dbsc@85b36b24 (postgres x runner-term pairs; `import_pool.py`). A0 read so far: 101237.
+- Wave 2 pool: `hits/q7.jsonl`, 100150 repositories from dbsc@85b36b24 (postgres x runner-term pairs; `import_pool.py`). A0 read so far: 102479.
 - Sources: q1-q6 (GitHub code search), dbsc@85b36b24 (wave 2).
 
-Decisions over all rows: dropped 1537, excluded 132, fail 5918, not screened 2, pending 71, qualifies 9, unknown 2.
+Decisions over all rows: dropped 1570, excluded 144, fail 6151, qualifies 9, unknown 2.
 
 Read errors (unknown, never a fail; one retry each): 1 — [LCNINE/almondyoung-server](https://github.com/LCNINE/almondyoung-server) (read error (retry pending)).
 Other unknowns (not read yet, e.g. homepage): 1.
@@ -333,6 +333,15 @@ Other unknowns (not read yet, e.g. homepage): 1.
 | 236 | H | 6 | results/236.jsonl, 6 lines |
 | 237 | E | 2 | results/237.jsonl, 2 lines |
 | 238 | A | 64 | results/238.jsonl, 64 lines |
+| 239 | S | 7 | results/239.jsonl, 7 lines |
+| 240 | B | 50 | results/240.jsonl, 50 lines |
+| 241 | B | 23 | results/241.jsonl, 23 lines |
+| 242 | A0 | 346 | results/242.jsonl, 346 lines |
+| 243 | A | 205 | results/243.jsonl, 205 lines |
+| 244 | A0 | 896 | results/244.jsonl, 896 lines |
+| 245 | B | 12 | results/245.jsonl, 12 lines |
+| 246 | A | 300 | no result |
+| 247 | A | 241 | no result |
 
 # T3 extension: company-backed serial-on-purpose suites
 
