@@ -466,7 +466,11 @@ Same branch, on top of ecf2ea95b. The code is Node, in `node/src/vitest/`; nothi
 |---|---|
 | 9294861 | tests first: `node/test/light-step3.test.js` (S3-F1..S3-F15, S3-MP1); the prototype's two hooks copied unchanged as a test reference (`node/test/fixtures/step3-proto/`) |
 | 471ea2e | the build: `step3.js` (main side), `step3-worker.js` (hidden worker preload), hooks in `cli.js` and `shell.js`; two test changes (12.3) |
-| (this) | the rekey runs and this section |
+| df97dc0 | the rekey harness (`compare.js`, run setup fixes) |
+| 52fcc69 | P-S3-I1: step 3 off in a run of more than one lane; test S3-I1 (lanes) |
+| eefe325 | P-S3-I1: step 3 off under `--det-sites=off`; test S3-I1 (sites off) |
+| 7867d4b | `evdiff.js` (per-test trace comparison) |
+| (this) | the rekey runs' comparisons, `flaky.js`, the chain scripts, this section |
 
 ### 12.1 What was built (plan items 1-8, as patched)
 
@@ -477,7 +481,9 @@ Same branch, on top of ecf2ea95b. The code is Node, in `node/src/vitest/`; nothi
   - Vitest is not 2.1.x;
   - the run is collect-only;
   - no project runs the forks pool (threads, vmThreads, vmForks, browser and typecheck projects are refused one by
-    one).
+    one);
+  - the run has more than one lane, or runs under `--det-sites=off`: P-S3-I1 was not met in those modes on rekey
+    (12.4).
 - **The main side (items 2, 3; D-S3-1, D-S3-3; P-S3-B1).** Per project, it wraps `vitenode.fetchResult` and
   records every `(mode, id)` key. A worker's batch request (`{v, project, since, file}`) first revalidates every
   entry of that project through that project's own server.
@@ -509,7 +515,8 @@ Same branch, on top of ecf2ea95b. The code is Node, in `node/src/vitest/`; nothi
 Command: `node --test --test-concurrency=1 test/light-step3.test.js` (in `node/`).
 - Before the build: 10 of 16 red (`harness/light_f_build/step3/red-engine-before-build.txt`). The 6 green ones assert
   results only, which a step 3 that does not exist cannot change.
-- After the build: 16 of 16 (`suite-engine-run1.txt`, with one `# OBSERVED` line per run pair).
+- After the build: 16 of 16 (`suite-engine-run1.txt`, with one `# OBSERVED` line per run pair). After the P-S3-I1
+  change: 18 of 18 (`suite-engine-run2.txt`; the 2 new S3-I1 tests were red on df97dc0, `red-s3-i1-before-change.txt`).
 - Against the prototype's hooks (`S3_ARM=prototype`, `red-prototype-arm.txt`): red on S3-F2, F3, F4, F5, F6, F12, F13
   and F14, as the plan and the review measured. F6 is red because the prototype loads through `NODE_OPTIONS`, so its
   hook reaches a test's child process.
@@ -529,6 +536,8 @@ Command: `node --test --test-concurrency=1 test/light-step3.test.js` (in `node/`
 | S3-F10 (vitest 3.2.4) | f1.test.ts passed; f2.test.ts passed | equal | off: `vitest 3.2.4 is not in the step-3 list (2.1.x)` |
 | S3-F10 (vmForks) | f1.test.ts passed; f2.test.ts passed | equal | off: `no project can run step 3: (root): pool vmForks (step 3 runs on the forks pool only)` |
 | S3-F15 (r1-threads) | f1.test.ts passed; f2.test.ts passed | equal | off: `no project can run step 3: (root): pool threads (step 3 runs on the forks pool only)` |
+| S3-I1 (lanes, `--det-workers=2`) | f1.test.ts passed; f2.test.ts passed | equal, trace body byte-equal | off: `2 parallel lanes (P-S3-I1: the hazard list on was not the list off on rekey apps/api, --det-workers=2)` |
+| S3-I1 (sites off, `--det-sites=off`) | f1.test.ts passed; f2.test.ts passed | equal, trace body byte-equal | off: `--det-sites=off (P-S3-I1: the trace bytes on were not the bytes off on rekey apps/api, --det-sites=off)` |
 | S3-F11 (r1-cachefs) | f1.test.ts passed; f2.test.ts passed; f3.test.ts passed | equal | batches 3, local 4, rpc 5, tombstones 0, no flag |
 | S3-F12 (r3-tmpclean) | a.test.ts passed; b.test.ts failed | equal | batches 2, local 0, rpc 0, tombstones 0, no flag |
 | S3-F13 (r2-pretransform) | a.test.ts passed; b.test.ts passed | equal | batches 1, local 0, rpc 8, tombstones 0, flag on `mod.ts` in `a.test.ts` |
@@ -549,7 +558,9 @@ passed, 4 failed, 4 skipped of 1056. All 4 failures fail identically on 028dfbf 
 - `bun: Level 0 controls`;
 - `node-test: adversarial`.
 
-No new failure.
+No new failure. This whole-suite run was on 471ea2e. It was not re-run after 52fcc69 and eefe325. Those two commits
+change only when step 3 is decided (after the lane count) and add two refusal reasons; with `FENVIX_LIGHT` not
+holding `step3`, `decide()` still returns null before any of it. S3-MP1 (green in run 2) checks that path.
 
 ### 12.3 Changes to tests (rule 3), each on its own line
 
@@ -562,11 +573,118 @@ No new failure.
    - S3-F8 looks for the code frame on stderr, where Vitest prints it;
    - every fixture carries a path-sorting sequencer, which plain Vitest needs in the prototype arm (the engine sorts
      files itself).
-4. **`cr_f1`, `cr_f2` and every earlier fixture:** untouched.
+4. **Two tests added after the rekey runs (no existing test changed):** S3-I1 (lanes) and S3-I1 (sites off). The
+   helper `refused()` now passes extra arguments (`--det-workers=2`, `--det-sites=off`) to `pair()`; every earlier
+   call passes none, so they run as before. The step-3 file is now 18 of 18 green (`suite-engine-run2.txt`).
+5. **`cr_f1`, `cr_f2` and every earlier fixture:** untouched.
 
 ### 12.4 P-S3-I1 and P-S3-I2, and rekey `apps/api` (MEASURED on this build machine; not exam numbers)
 
-REKEY_SECTION
+**Setup.** `harness/light_f_build/step3/rekey.sh` (rekey at 7e6f8561; pnpm 9.12.0; a fresh Postgres 16 per run;
+redis on 6379). Each run is `FENVIX_LIGHT=<value> node node/bin/detjs.js vitest run --det [args]
+--reporter=default --reporter=phase4_reporter.mjs` in `apps/api`. Its outputs (stdout, stderr, exit, trace, phase 4)
+are in `runs/<tag>/`, which is not committed (125-146 MB per run). The runs were chained one at a time on a quiet
+machine (`chain.sh`, then `chain2.sh`).
+- off = `FENVIX_LIGHT=step1`; on = `FENVIX_LIGHT=step1,step3`.
+- "serial" = no worker option. apps/api's own `singleFork` keeps the run in one lane (the header says `refused:
+  singleThread/singleFork`, `workers: 1`).
+- "w2" = `--det-workers=2` (the override of singleFork: each file in a fresh worker, 2 lanes, hazards re-run in one
+  lane).
+- "nosites" = `--det-sites=off` (serial, as above).
+- All comparisons: `harness/light_f_build/step3/compare-all.txt`, from `node compare.js A B`, `node evdiff.js A B` and
+  `node flaky.js`.
+
+Every run exits 1. With step 3 off, 158-164 tests fail on this machine (serial; 958 in w2). That is this machine's
+environment (the same failures appear with step 3 off), not step 3, and not an exam number.
+
+**The rekey runs, once each (MEASURED; plus one control pair, serial)**
+
+| run | wall s | passed / failed / skipped | phase 4 s | step 3 |
+|---|---|---|---|---|
+| off-serial | 1081.8 | 2449 / 158 / 3 | 192.33 | - |
+| on-serial | 1139.0 | 2448 / 159 / 3 | 170.96 | on |
+| off-serial-2 (control) | 1111.4 | 2456 / 164 / 3 | 200.34 | - |
+| on-serial-2 (control) | 1038.6 | 2457 / 161 / 3 | 137.62 | on |
+| off-nosites | 1054.0 | 2462 / 161 / 3 | 187.90 | - |
+| on-nosites | 1017.0 | 2460 / 160 / 3 | 137.38 | on (this build: now off in this mode, below) |
+| off-w2 | 1763.3 | 3050 / 958 / 3 | 25.60 (the hazard re-run files) | - |
+| on-w2 | 1736.0 | 3112 / 896 / 3 | 18.37 (the hazard re-run files) | on (this build: now off in this mode, below) |
+
+Phase 4 is the per-file sum of environment load, prepare, setup and collect (`phase4_reporter.mjs`). Serial phase 4
+with step 3 on is lower in all three pairs: -21.37 s, -62.73 s (control pair) and -50.52 s (nosites). The two off
+runs differ by 8.02 s and the two on runs by 33.34 s, so the size of the saving is not pinned by one pair. Wall time
+is not lower in a stable way: on-serial was 57 s slower than off-serial, and on-serial-2 73 s faster than
+off-serial-2.
+
+**The step-3 record of the on runs (MEASURED, trace header `light_step3`)**
+
+| run | batches (off) | local / rpc answers | entries sent | bytes | revalidate ms (entries revalidated) | tombstones | flag | worker failures |
+|---|---|---|---|---|---|---|---|---|
+| on-serial | 283 (0) | 151011 / 918 | 923 | 154813 | 2621.36 (217131) | 0 | none | 0 |
+| on-serial-2 | 283 (0) | 151011 / 918 | 923 | 154813 | 2210.19 (217131) | 0 | none | 0 |
+| on-nosites | 284 (0) | 151602 / 919 | 924 | 155048 | 2292.37 (218056) | 0 | none | 0 |
+| on-w2 | 444 (0) | 231186 / 1683 | 378744 | 56962914 | 6757.32 | 0 | none | 0 |
+
+- **Did the flag fire?** No, in every run. Nothing in apps/api's run calls `invalidateModule`: no file is watched or
+  changed, and no forced source-map read happened.
+- **Tombstones:** 0 everywhere. No fixture exercises them either, because in every fixture that changes a module the
+  flag fires first. A tombstone is reached only by a revalidation that fails without an invalidation. This is not
+  exercised by any test here (12.5).
+- **w2:** each file runs in a fresh worker (444 workers), so every batch starts from `since = 0`. That is why it sends
+  56.9 MB in total, against 155 KB serially.
+
+**P-S3-I2 (the `state.rpc` wrapper is not silently doing nothing): PASS.** Local answers are 151011 (serial), 151602
+(nosites) and 231186 (w2), all greater than 0. This is also the second half of S3-MP2.
+
+**P-S3-I1 (the hazard list and the trace bytes equal, on against off), with `--det-workers=2` and with
+`--det-sites=off`: NOT MET in either mode. Step 3 is now off in both, and the record says so.**
+- **w2.** The hazard list is not equal: 92 off, 96 on. 6 pairs are only in off and 10 only in on, all of the kind
+  `shared-service tcp:example.invalid:443`. The re-run file lists differ (31 files each), and the trace body is not
+  equal.
+- **nosites.** There is no hazard list in either run (serial; equal: both null). The trace body is not equal: 648 of
+  2623 test lines are byte-equal, 1592 have the same events (source, operation, site) in another order, and 383 have
+  other events.
+- **The code change** (52fcc69, eefe325), as the work order says:
+  - `decide()` now runs after the lane count is final.
+  - It returns off with the reason `2 parallel lanes (P-S3-I1: ...)` for a run of more than one lane, and
+    `--det-sites=off (P-S3-I1: ...)` under `--det-sites=off`.
+  - New tests S3-I1 (lanes) and S3-I1 (sites off) check this. Both were red on df97dc0
+    (`red-s3-i1-before-change.txt`: step 3 was on, `actual: true`). Both are green now, with the trace body
+    byte-equal to off.
+  - No fixture ran in more than one lane: every fixture's header says `workers: 1`. So no fixture lost its step-3
+    coverage.
+
+**The serial mode, and S3-MP2's "per-test results equal step 3 off": NOT MET as written. The control runs show the
+same difference between two runs with step 3 off.**
+
+| pair (MEASURED: `node compare.js`, `node evdiff.js`) | outcomes differing | byte-equal test lines | same events, other order | other events |
+|---|---|---|---|---|
+| off-serial vs on-serial | 11 | 643 / 2610 | 1606 | 361 |
+| off-serial vs off-serial-2 (control: off/off) | 25 | 637 / 2610 | 1597 | 376 |
+| on-serial vs on-serial-2 (control: on/on) | 19 | 645 / 2610 | 1614 | 351 |
+| off-serial-2 vs on-serial-2 | 13 | 651 / 2621 | 1599 | 371 |
+| off-nosites vs on-nosites | 12 | 648 / 2623 | 1592 | 383 |
+
+- The trace bytes are not stable on rekey apps/api even with step 3 off. Two off runs differ in 1973 of 2610 test
+  lines, mostly in the order of clock reads during Prisma's async work: the virtual clock gives increasing values, so
+  another order gives other values.
+- The outcomes differ by about as much between two off runs as between off and on. The tests that differ are
+  database race and concurrency tests: `end-user-profile`, `lifecycle-webhooks`, `magic-link-race`, the billing
+  webhook tests.
+- Across all six serial runs (`node flaky.js`), no test has one outcome in every off run and another in every on
+  run. 31 tests vary across the three off runs, and 25 across the three on runs.
+  - Two tests looked tied to step 3 in the four serial-only pairings. One is `end-user-erasure` "erases the address
+    ..." (passed off ×2, failed on ×2). The other is `end-user-profile` "a publishable key sees ..." (failed off ×2,
+    passed on ×2).
+  - Both flip with step 3 off as well: off-nosites failed the first and passed the second.
+- **What this does not show.** It shows no difference attributable to step 3 that two runs without it do not also
+  show. It does not show that step 3 makes no difference on rekey: equality on/off cannot be measured on a suite
+  whose own off/off runs differ.
+- **What I did and did not do.** I did not turn step 3 off in the serial mode. The work order's off-rule names the
+  two modes of P-S3-I1, and the serial on/off differences are inside the off/off control. I did not change S3-MP2's
+  criterion either (rule 3).
+- **The decision is the coordinator's.** If the serial mode must also go off under rule 6, it is the same one-line
+  rule in `decide()`, and step 3 is then off on rekey altogether.
 
 ### 12.5 Where this build differs from the plan, verified, reused, could not check
 
@@ -582,5 +700,10 @@ REKEY_SECTION
 - **S3-F12's counters.** That test empties the temporary directory, which holds step 3's own directory too. Its
   record therefore lacks the workers' counters, and the results are still equal.
 - **Reused:** the shell's preload hiding (G-2164), `addPreload`, `DetRunner.onBeforeCollect`, the trace header's meta.
+- **S3-MP2 is the rekey pair, not a `node --test` test.** Its result is in 12.4: local answers > 0 PASS; per-test
+  results equal NOT MET as written, inside the off/off control.
+- **Tombstones are not exercised.** No fixture and no rekey run produced one: the flag always fires first in the
+  fixtures, and rekey never invalidates. The tombstone path is built per item 3, but no test shows it working.
 - **Could not check:** Vitest 3, 4 and 5 (refused, by design); the threads pool (refused); the exam (the exam
-  session's job).
+  session's job); whether step 3 changes any rekey outcome at all, which needs a suite whose off/off runs are
+  equal.

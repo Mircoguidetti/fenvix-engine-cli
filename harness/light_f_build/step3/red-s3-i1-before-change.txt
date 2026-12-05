@@ -1,0 +1,120 @@
+TAP version 13
+# \# OBSERVED s3-i1-lanes [engine] off={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} on={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} step3={"on":true,"reason":null,"batches":2,"batches_off":0,"bytes":806,"revalidate_ms":0.701,"tombstones":0,"flag":null,"workers":{"local":0,"rpc":4,"failures":[],"off":[]}}
+# \# OBSERVED s3-i1-nosites [engine] off={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} on={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} step3={"on":true,"reason":null,"batches":2,"batches_off":0,"bytes":743,"revalidate_ms":0.689,"tombstones":0,"flag":null,"workers":{"local":1,"rpc":3,"failures":[],"off":[]}}
+# Subtest: S3-I1 (lanes): a run in more than one lane: step 3 off with its reason, output as off
+not ok 1 - S3-I1 (lanes): a run in more than one lane: step 3 off with its reason, output as off
+  ---
+  duration_ms: 1517.542017
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3.test.js:342:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    
+    off: {"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"}
+    on: {"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"}
+    step3: {"batches":2,"batches_off":0,"bytes":806,"errors":0,"flag":null,"on":true,"projects":{"":{"entries":5,"recorded":5}},"reason":null,"refused":{},"revalidate_ms":0.701,"revalidated":4,"tombstones":0,"version":"2.1.9","workers":{"batch_ms":22.404,"batches":2,"bytes":806,"count":2,"dropped":0,"entries":4,"failures":[],"local":0,"off":[],"rpc":4,"tombstones":0}}
+    --- on stdout
+    detjs 0.1.0: Level 0 active; runner=vitest 2.1.9; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+    detjs: parallel execution in 2 lanes with a fixed plan (--det-workers) (one file at a time per lane, each in a fresh worker); network=open; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+    
+     RUN  v2.1.9 /home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-i1-lanes
+    
+     ✓ f1.test.ts (1 test) 5ms
+     ✓ f2.test.ts (1 test) 6ms
+    
+     Test Files  2 passed (2)
+          Tests  2 passed (2)
+       Start at  21:56:07
+       Duration  264ms (transform 33ms, setup 0ms, collect 38ms, tests 11ms, environment 0ms, prepare 156ms)
+    
+    JSON report written to /home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-i1-lanes/out.json
+    detjs: trace .detjs/trace.jsonl: 2 tests, order digest 0d4dfb32c11a11155e9ab125d01beac0
+    
+    --- on stderr
+    (node:29102) [DEP0129] DeprecationWarning: _channel is deprecated. Use ChildProcess.channel instead.
+    (Use `node --trace-deprecation ...` to show where the warning was created)
+    (node:29103) [DEP0129] DeprecationWarning: _channel is deprecated. Use ChildProcess.channel instead.
+    (Use `node --trace-deprecation ...` to show where the warning was created)
+    detjs: parallel: 2 lanes, plan 0389e18cec38bea5b066c9bbf4a33d2d; 2 files; 0 placement deviations; 0 cross-worker hazards; 0 files with carried state
+    detjs: parallel: 0.064 s of test-file time ran in 0.046 s across 2 lanes (MEASURED, first file start to last file end, worker start-up included)
+    detjs: status: failed=0 not_proven=0 passed=2 skipped=0
+    
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    refused (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:331:10)
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:346:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: S3-I1 (sites off): a --det-sites=off run: step 3 off with its reason, output as off
+not ok 2 - S3-I1 (sites off): a --det-sites=off run: step 3 off with its reason, output as off
+  ---
+  duration_ms: 1391.899749
+  type: 'test'
+  location: '/home/user/fenvix-engine-cli/node/test/light-step3.test.js:349:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    
+    off: {"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"}
+    on: {"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"}
+    step3: {"batches":2,"batches_off":0,"bytes":743,"errors":0,"flag":null,"on":true,"projects":{"":{"entries":5,"recorded":5}},"reason":null,"refused":{},"revalidate_ms":0.689,"revalidated":6,"tombstones":0,"version":"2.1.9","workers":{"batch_ms":0.002,"batches":2,"bytes":743,"count":1,"dropped":0,"entries":4,"failures":[],"local":1,"off":[],"rpc":3,"tombstones":0}}
+    --- on stdout
+    detjs 0.1.0: Level 0 active; runner=vitest 2.1.9; controls=fs,isolation,net,order,seeds,time,timers; order fixed (sorted files, declaration order)
+    detjs: serial execution (one worker, files in sequence; parallel refused: singleThread/singleFork); network=open; timers=virtual; entropy=controlled (--det-urandom=off to observe it instead); node v22.23.5
+    
+     RUN  v2.1.9 /home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-i1-nosites
+    
+     ✓ f1.test.ts (1 test) 5ms
+     ✓ f2.test.ts (1 test) 1ms
+    
+     Test Files  2 passed (2)
+          Tests  2 passed (2)
+       Start at  21:56:08
+       Duration  240ms (transform 33ms, setup 0ms, collect 34ms, tests 6ms, environment 0ms, prepare 923ms)
+    
+    JSON report written to /home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-i1-nosites/out.json
+    detjs: trace .detjs/trace.jsonl: 2 tests, order digest 0d4dfb32c11a11155e9ab125d01beac0
+    
+    --- on stderr
+    detjs: parallel refused, running serially: singleThread/singleFork
+    (node:29256) [DEP0129] DeprecationWarning: _channel is deprecated. Use ChildProcess.channel instead.
+    (Use `node --trace-deprecation ...` to show where the warning was created)
+    detjs: serial run: 2 files, 0.047 s of test-file time (MEASURED); with --det-workers=4 (this machine's CPUs) about 0.038 s (ESTIMATED: a plan over these durations, worker start-up not counted)
+    detjs: status: failed=0 not_proven=0 passed=2 skipped=0
+    
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    refused (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:331:10)
+    TestContext.<anonymous> (/home/user/fenvix-engine-cli/node/test/light-step3.test.js:353:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2967.838832

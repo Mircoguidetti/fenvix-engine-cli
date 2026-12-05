@@ -1,0 +1,137 @@
+TAP version 13
+# \# OBSERVED s3-f1 [engine] off={"a.test.ts > a sees one":"passed","b.test.ts > b sees two":"passed"} on={"a.test.ts > a sees one":"passed","b.test.ts > b sees two":"passed"} step3={"on":true,"reason":null,"batches":1,"batches_off":0,"bytes":391,"revalidate_ms":0.377,"tombstones":0,"flag":{"after_batches":1,"file":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f1/a.test.ts","module":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f1/mod.ts","project":""},"workers":{"local":0,"rpc":8,"failures":[],"off":["flag: a module was invalidated in the main process"]}}
+# \# OBSERVED s3-f2 [engine] off={"a.test.ts > a sees one":"passed","b.test.ts > b: mid-file change then first import sees two":"passed"} on={"a.test.ts > a sees one":"passed","b.test.ts > b: mid-file change then first import sees two":"passed"} step3={"on":true,"reason":null,"batches":2,"batches_off":0,"bytes":715,"revalidate_ms":0.674,"tombstones":0,"flag":{"after_batches":2,"file":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f2/b.test.ts","module":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f2/mod.ts","project":""},"workers":{"local":0,"rpc":6,"failures":[],"off":["flag: a module was invalidated in the main process"]}}
+# \# OBSERVED s3-f3 [engine] off={"a.test.ts > a sees gone.ts":"passed","b.test.ts (file)":"failed"} on={"a.test.ts > a sees gone.ts":"passed","b.test.ts (file)":"failed"} step3={"on":true,"reason":null,"batches":1,"batches_off":0,"bytes":391,"revalidate_ms":0.601,"tombstones":0,"flag":{"after_batches":1,"file":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f3/a.test.ts","module":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f3/gone.ts","project":""},"workers":{"local":0,"rpc":6,"failures":[],"off":["flag: a module was invalidated in the main process"]}}
+# \# OBSERVED s3-f4-break [engine] off={"a.test.ts > a sees gone.ts":"passed","b.test.ts > b: a module broken on disk fails to import":"passed"} on={"a.test.ts > a sees gone.ts":"passed","b.test.ts > b: a module broken on disk fails to import":"passed"} step3={"on":true,"reason":null,"batches":1,"batches_off":0,"bytes":403,"revalidate_ms":0.41,"tombstones":0,"flag":{"after_batches":1,"file":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f4-break/a.test.ts","module":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f4-break/gone.ts","project":""},"workers":{"local":0,"rpc":6,"failures":[],"off":["flag: a module was invalidated in the main process"]}}
+# \# OBSERVED s3-f4-delete [engine] off={"a.test.ts > a sees gone.ts":"passed","b.test.ts > b: a module deleted fails to import":"passed"} on={"a.test.ts > a sees gone.ts":"passed","b.test.ts > b: a module deleted fails to import":"passed"} step3={"on":true,"reason":null,"batches":1,"batches_off":0,"bytes":405,"revalidate_ms":0.438,"tombstones":0,"flag":{"after_batches":1,"file":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f4-delete/a.test.ts","module":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f4-delete/gone.ts","project":""},"workers":{"local":0,"rpc":6,"failures":[],"off":["flag: a module was invalidated in the main process"]}}
+# \# OBSERVED s3-f5-p4c [engine] off={"p1.test.ts > p1 sees one":"passed","p2.test.ts > p2 sees two":"passed"} on={"p1.test.ts > p1 sees one":"passed","p2.test.ts > p2 sees two":"passed"} step3={"on":true,"reason":null,"batches":2,"batches_off":0,"bytes":798,"revalidate_ms":0.653,"tombstones":0,"flag":null,"workers":{"local":0,"rpc":4,"failures":[],"off":[]}}
+# \# OBSERVED s3-f5-p4 [engine] off={"p1.test.ts > p1 sees one":"passed","p2.test.ts > p2 sees two":"passed"} on={"p1.test.ts > p1 sees one":"passed","p2.test.ts > p2 sees two":"passed"} step3={"on":true,"reason":null,"batches":2,"batches_off":0,"bytes":794,"revalidate_ms":0.908,"tombstones":0,"flag":null,"workers":{"local":0,"rpc":4,"failures":[],"off":[]}}
+# \# OBSERVED s3-f5-p4b [engine] off={"p1.test.ts > p1 sees one":"passed","p2.test.ts > p2 sees two":"passed"} on={"p1.test.ts > p1 sees one":"passed","p2.test.ts > p2 sees two":"passed"} step3={"on":true,"reason":null,"batches":2,"batches_off":0,"bytes":798,"revalidate_ms":0.812,"tombstones":0,"flag":null,"workers":{"local":0,"rpc":6,"failures":[],"off":[]}}
+# \# OBSERVED s3-f7 [engine] off={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed","f3.test.ts > f3":"passed"} on={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed","f3.test.ts > f3":"passed"} step3={"on":true,"reason":null,"batches":1,"batches_off":0,"bytes":391,"revalidate_ms":0.425,"tombstones":0,"flag":null,"workers":{"local":0,"rpc":9,"failures":["socket: ENOENT"],"off":["transport failure: socket: ENOENT"]}}
+# \# OBSERVED s3-f8 [engine] off={"a.test.ts > a passes":"passed","b.test.ts > b fails inside check":"failed"} on={"a.test.ts > a passes":"passed","b.test.ts > b fails inside check":"failed"} step3={"on":true,"reason":null,"batches":2,"batches_off":0,"bytes":717,"revalidate_ms":1.071,"tombstones":0,"flag":null,"workers":{"local":1,"rpc":3,"failures":[],"off":[]}}
+# \# OBSERVED s3-f10-v3 [engine] off={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} on={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} step3={"on":false,"reason":"vitest 3.2.4 is not in the step-3 list (2.1.x)"}
+# \# OBSERVED s3-f10-vmforks [engine] off={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} on={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} step3={"on":false,"reason":"no project can run step 3: (root): pool vmForks (step 3 runs on the forks pool only)"}
+# \# OBSERVED s3-i1-lanes [engine] off={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} on={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} step3={"on":false,"reason":"2 parallel lanes (P-S3-I1: the hazard list on was not the list off on rekey apps/api, --det-workers=2)"}
+# \# OBSERVED s3-i1-nosites [engine] off={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} on={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} step3={"on":false,"reason":"--det-sites=off (P-S3-I1: the trace bytes on were not the bytes off on rekey apps/api, --det-sites=off)"}
+# \# OBSERVED s3-f15 [engine] off={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} on={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed"} step3={"on":false,"reason":"no project can run step 3: (root): pool threads (step 3 runs on the forks pool only)"}
+# \# OBSERVED s3-f11 [engine] off={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed","f3.test.ts > f3":"passed"} on={"f1.test.ts > f1":"passed","f2.test.ts > f2":"passed","f3.test.ts > f3":"passed"} step3={"on":true,"reason":null,"batches":3,"batches_off":0,"bytes":1049,"revalidate_ms":1.041,"tombstones":0,"flag":null,"workers":{"local":4,"rpc":5,"failures":[],"off":[]}}
+# \# OBSERVED s3-f12 [engine] off={"a.test.ts > a sees shared":"passed","b.test.ts > b: empties the temporary directory, then imports a module served before":"failed"} on={"a.test.ts > a sees shared":"passed","b.test.ts > b: empties the temporary directory, then imports a module served before":"failed"} step3={"on":true,"reason":null,"batches":2,"batches_off":0,"bytes":760,"revalidate_ms":0.578,"tombstones":0,"flag":null,"workers":{"local":0,"rpc":0,"failures":[],"off":[]}}
+# \# OBSERVED s3-f13 [engine] off={"a.test.ts > a sees one":"passed","b.test.ts > b: writes mod.ts, then imports it for the first time since the invalidation":"passed"} on={"a.test.ts > a sees one":"passed","b.test.ts > b: writes mod.ts, then imports it for the first time since the invalidation":"passed"} step3={"on":true,"reason":null,"batches":1,"batches_off":0,"bytes":393,"revalidate_ms":0.346,"tombstones":0,"flag":{"after_batches":1,"file":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f13/a.test.ts","module":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f13/mod.ts","project":""},"workers":{"local":0,"rpc":8,"failures":[],"off":["flag: a module was invalidated in the main process"]}}
+# \# OBSERVED s3-f14 [engine] off={"a.test.ts > a sees one":"passed","b.test.ts > b: writes mod.ts, then imports it for the first time since the invalidation":"failed"} on={"a.test.ts > a sees one":"passed","b.test.ts > b: writes mod.ts, then imports it for the first time since the invalidation":"failed"} step3={"on":true,"reason":null,"batches":1,"batches_off":0,"bytes":393,"revalidate_ms":0.335,"tombstones":0,"flag":{"after_batches":1,"file":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f14/a.test.ts","module":"/home/user/fenvix-engine-cli/node/test/.tmp/s3root-2.1.9/s3-f14/mod.ts","project":""},"workers":{"local":0,"rpc":8,"failures":[],"off":["flag: a module was invalidated in the main process"]}}
+# Subtest: S3-F1 (fix13): a module rewritten and invalidated between two files is served anew
+ok 1 - S3-F1 (fix13): a module rewritten and invalidated between two files is served anew
+  ---
+  duration_ms: 1429.143457
+  type: 'test'
+  ...
+# Subtest: S3-F2 (p2): a mid-file invalidation is never answered from a batch
+ok 2 - S3-F2 (p2): a mid-file invalidation is never answered from a batch
+  ---
+  duration_ms: 1299.001681
+  type: 'test'
+  ...
+# Subtest: S3-F3 (p3c): a module that no longer transforms fails exactly as without step 3
+ok 3 - S3-F3 (p3c): a module that no longer transforms fails exactly as without step 3
+  ---
+  duration_ms: 1623.662541
+  type: 'test'
+  ...
+# Subtest: S3-F4 (p3b, p3): a module broken or deleted on disk fails to import as without step 3
+ok 4 - S3-F4 (p3b, p3): a module broken or deleted on disk fails to import as without step 3
+  ---
+  duration_ms: 2611.89814
+  type: 'test'
+  ...
+# Subtest: S3-F5 (p4c, p4, p4b): each project sees its own code
+ok 5 - S3-F5 (p4c, p4, p4b): each project sees its own code
+  ---
+  duration_ms: 4971.731765
+  type: 'test'
+  ...
+# Subtest: S3-F6: no step-3 code or channel in a test's child processes or environment
+ok 6 - S3-F6: no step-3 code or channel in a test's child processes or environment
+  ---
+  duration_ms: 1455.987067
+  type: 'test'
+  ...
+# Subtest: S3-F7: the batch socket gone after file 1: the worker goes over rpc and the record shows the failure
+ok 7 - S3-F7: the batch socket gone after file 1: the worker goes over rpc and the record shows the failure
+  ---
+  duration_ms: 1333.948303
+  type: 'test'
+  ...
+# Subtest: S3-F8: a failing assertion inside a module served from the batch reports the same error, frames and code frame
+ok 8 - S3-F8: a failing assertion inside a module served from the batch reports the same error, frames and code frame
+  ---
+  duration_ms: 1350.015013
+  type: 'test'
+  ...
+# Subtest: S3-F9: a source file written mid-file with no invalidation, then imported, as without step 3
+ok 9 - S3-F9: a source file written mid-file with no invalidation, then imported, as without step 3
+  ---
+  duration_ms: 1409.206701
+  type: 'test'
+  ...
+# Subtest: S3-F10: an unlisted Vitest version (3.x) and a vm pool: step 3 off with the reason, output as off
+ok 10 - S3-F10: an unlisted Vitest version (3.x) and a vm pool: step 3 off with the reason, output as off
+  ---
+  duration_ms: 2690.993777
+  type: 'test'
+  ...
+# Subtest: S3-I1 (lanes): a run in more than one lane: step 3 off with its reason, output as off
+ok 11 - S3-I1 (lanes): a run in more than one lane: step 3 off with its reason, output as off
+  ---
+  duration_ms: 1211.023027
+  type: 'test'
+  ...
+# Subtest: S3-I1 (sites off): a --det-sites=off run: step 3 off with its reason, output as off
+ok 12 - S3-I1 (sites off): a --det-sites=off run: step 3 off with its reason, output as off
+  ---
+  duration_ms: 1248.282277
+  type: 'test'
+  ...
+# Subtest: S3-F15 (r1-threads): the threads pool: step 3 off with its reason
+ok 13 - S3-F15 (r1-threads): the threads pool: step 3 off with its reason
+  ---
+  duration_ms: 1191.884911
+  type: 'test'
+  ...
+# Subtest: S3-F11 (r1-cachefs): forks: local answers greater than 0 and results equal to step 3 off
+ok 14 - S3-F11 (r1-cachefs): forks: local answers greater than 0 and results equal to step 3 off
+  ---
+  duration_ms: 1422.892242
+  type: 'test'
+  ...
+# Subtest: S3-F12 (r3-tmpclean): a temporary file removed during the run gives the same ENOENT as without step 3
+ok 15 - S3-F12 (r3-tmpclean): a temporary file removed during the run gives the same ENOENT as without step 3
+  ---
+  duration_ms: 1351.478156
+  type: 'test'
+  ...
+# Subtest: S3-F13 (r2-pretransform): no revalidation after an invalidation (no early transform)
+ok 16 - S3-F13 (r2-pretransform): no revalidation after an invalidation (no early transform)
+  ---
+  duration_ms: 1186.6206
+  type: 'test'
+  ...
+# Subtest: S3-F14 (r2b-falsegreen): the same result as without step 3 (a test expecting the stale value fails)
+ok 17 - S3-F14 (r2b-falsegreen): the same result as without step 3 (a test expecting the stale value fails)
+  ---
+  duration_ms: 1259.584613
+  type: 'test'
+  ...
+# Subtest: S3-MP1: FENVIX_LIGHT=step1 (no step3): the shell is today's (no step-3 record, preload or channel)
+ok 18 - S3-MP1: FENVIX_LIGHT=step1 (no step3): the shell is today's (no step-3 record, preload or channel)
+  ---
+  duration_ms: 1214.589049
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30316.580527
