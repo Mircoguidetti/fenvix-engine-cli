@@ -32,6 +32,9 @@ pub fn is_f1h(n: &str) -> bool {
     F1H_EXACT.contains(&n) || F1H_PREFIX.iter().any(|p| n.starts_with(p))
 }
 
+/// The marker every changed F-1h value carries in #2 (L2 looks for it in #2's HOME state).
+pub const F1H_MARK: &str = "fenvix-f1h";
+
 /// #2's environment: every listed name changed; the exact names that are unset are set (unset -> set is a change).
 pub fn f1h_changed(env: &Env) -> Env {
     let mut e = env.clone();

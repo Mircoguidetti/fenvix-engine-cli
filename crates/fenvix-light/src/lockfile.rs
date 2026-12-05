@@ -143,22 +143,37 @@ fn yarn_lock(t: &str, out: &mut BTreeSet<String>) {
     }
 }
 
-/// P-B3 rule 4: a URL is pinned when its path holds a version (`x.y.z...`) or a commit (7+ hex digits) that is in
-/// a lockfile. The query is never looked at.
+/// P-B3 rule 4, as amended by code review round 1 (D3): a URL is pinned only by a whole path token of 40 or more
+/// hex characters (a commit) that occurs as a whole token in a lockfile. A version string never pins. The query is
+/// never looked at.
 pub fn pinned(url: &str, locks: &Locks) -> Option<String> {
     let path = url.split_once("://").map(|(_, r)| r.find('/').map(|i| &r[i..]).unwrap_or("")).unwrap_or(url);
-    let mut toks: Vec<String> = vec![];
-    for seg in path.split(['/', '-', '_', '@']) {
-        let s = seg.trim_end_matches(".tgz").trim_end_matches(".tar.gz").trim_end_matches(".gz").trim_start_matches('v');
-        let parts: Vec<&str> = s.split('.').collect();
-        if parts.len() >= 3 && parts[..3].iter().all(|p| !p.is_empty() && p.bytes().all(|c| c.is_ascii_digit())) {
-            toks.push(parts[..3].join("."));
-        }
-        if seg.len() >= 7 && seg.len() <= 64 && seg.bytes().all(|c| c.is_ascii_hexdigit()) && seg.bytes().any(|c| c.is_ascii_alphabetic()) {
-            toks.push(seg.to_ascii_lowercase());
+    for seg in path.split('/') {
+        if seg.len() >= 40 && seg.bytes().all(|c| c.is_ascii_hexdigit()) {
+            let t = seg.to_ascii_lowercase();
+            if whole_token(&locks.text.to_ascii_lowercase(), &t) {
+                return Some(t);
+            }
         }
     }
-    toks.into_iter().find(|t| locks.text.contains(t.as_str()))
+    None
+}
+
+/// `tok` occurs in `text` with no letter or digit on either side.
+fn whole_token(text: &str, tok: &str) -> bool {
+    let b = text.as_bytes();
+    let mut from = 0;
+    while let Some(i) = text[from..].find(tok) {
+        let s = from + i;
+        let e = s + tok.len();
+        let before = s == 0 || !b[s - 1].is_ascii_alphanumeric();
+        let after = e >= b.len() || !b[e].is_ascii_alphanumeric();
+        if before && after {
+            return true;
+        }
+        from = s + 1;
+    }
+    false
 }
 
 #[cfg(test)]
@@ -180,5 +195,10 @@ mod tests {
         assert!(pinned("https://binaries.prisma.sh/all_commits/605197351a3c8bdd595af2d2a9bc3025bca48ea2/x", &l).is_some());
         assert!(pinned("https://checkpoint.prisma.io/v1/check/prisma?version=5.22.0", &l).is_none());
         assert!(pinned("https://registry.npmjs.org/is-odd/latest", &l).is_none());
+        // D3: a version never pins, and a commit must be a whole token in the lockfile
+        assert!(pinned("http://h/7.0.0/engine.txt", &l).is_none());
+        assert!(pinned("https://binaries.prisma.sh/all_commits/605197351a3c8bdd595af2d2a9bc3025bca48ea/x", &l).is_none());
+        let l2 = Locks { registry: BTreeSet::new(), text: "x605197351a3c8bdd595af2d2a9bc3025bca48ea2".into() };
+        assert!(pinned("https://binaries.prisma.sh/all_commits/605197351a3c8bdd595af2d2a9bc3025bca48ea2/x", &l2).is_none());
     }
 }

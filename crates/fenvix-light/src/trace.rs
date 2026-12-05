@@ -19,6 +19,17 @@ pub struct HookRec {
     /// pid -> (method, url, module)
     pub net: BTreeMap<String, Vec<(String, String, String)>>,
     pub enum_pids: BTreeSet<String>,
+    /// pid -> socket id -> (destination, the request it serves or None for a raw socket, attempted and peer addresses)
+    pub socks: BTreeMap<String, BTreeMap<String, Sock>>,
+    /// pid -> UDP send destinations
+    pub dgram: BTreeMap<String, Vec<String>>,
+}
+
+#[derive(Default, Debug, Clone)]
+pub struct Sock {
+    pub dest: String,
+    pub req: Option<String>,
+    pub addrs: BTreeSet<String>,
 }
 
 pub struct Traced {
@@ -28,6 +39,8 @@ pub struct Traced {
     pub hook: HookRec,
     pub dir: PathBuf,
     pub hook_path: String,
+    /// L4: the strace log could not be read or parsed (no trace is never an empty read set)
+    pub parse_error: Option<String>,
 }
 
 /// Write the hook once per store (its path is excluded from the read set).
@@ -70,9 +83,13 @@ pub fn run(steps: &[(String, String)], root: &Path, env: &Env, dir: &Path, hook:
     }
     let exit = c.status().map(|s| s.code().unwrap_or(-1)).unwrap_or(-1);
     let secs = crate::util::secs(t);
-    let parsed = strace::parse(&slog, &root.display().to_string()).unwrap_or_default();
+    let (parsed, parse_error) = match strace::parse(&slog, &root.display().to_string()) {
+        Ok(p) if p.lines > 0 => (p, None),
+        Ok(p) => (p, Some(format!("the strace log {} holds no system call", slog.display()))),
+        Err(e) => (Parsed::default(), Some(format!("the strace log {}: {e}", slog.display()))),
+    };
     let hook_rec = read_hook(dir);
-    Traced { exit, secs, parsed, hook: hook_rec, dir: dir.to_path_buf(), hook_path: hook.display().to_string() }
+    Traced { exit, secs, parsed, hook: hook_rec, dir: dir.to_path_buf(), hook_path: hook.display().to_string(), parse_error }
 }
 
 fn shq(s: &str) -> String {
@@ -95,6 +112,25 @@ fn read_hook(dir: &Path) -> HookRec {
             }
             if v.get("enum").is_some() {
                 h.enum_pids.insert(pid.clone());
+            }
+            if let Some(id) = v.get("sock").and_then(|x| x.as_str()) {
+                let e = h.socks.entry(pid.clone()).or_default().entry(id.to_string()).or_default();
+                if let Some(d) = v.get("dest").and_then(|x| x.as_str()) {
+                    e.dest = d.to_string();
+                }
+                if let Some(r) = v.get("req").and_then(|x| x.as_str()) {
+                    e.req = Some(r.to_string());
+                }
+                for k in ["attempt", "peer"] {
+                    if let Some(a) = v.get(k).and_then(|x| x.as_str()) {
+                        e.addrs.insert(norm_addr(a));
+                    }
+                }
+                continue;
+            }
+            if let Some(d) = v.get("dgram").and_then(|x| x.as_str()) {
+                h.dgram.entry(pid.clone()).or_default().push(d.to_string());
+                continue;
             }
             if let Some(u) = v.get("url").and_then(|x| x.as_str()) {
                 let m = v.get("net").and_then(|x| x.as_str()).unwrap_or("GET").to_string();
@@ -182,40 +218,111 @@ pub struct Net {
     pub requests: usize,
 }
 
-/// P-B3, mechanical: (1) network is every Node-hook request and every strace connect/sendto to a non-loopback
-/// address (or a proxy the env names); (2) a connect from a process that is not Node is an offense; (3) a request
-/// is registry only when its URL is a lockfile `resolved` URL with integrity; (4) any other request must be pinned
-/// (a lockfile version or commit in its path), its writes being judged with every other write (F-1c).
-pub fn judge_net(t: &Traced, env: &Env, locks: &Locks) -> Net {
-    let mut off = vec![];
-    let px = proxies(env);
-    let node: BTreeSet<String> = t.hook.env.keys().cloned().collect();
-    let mut node_net: BTreeSet<String> = BTreeSet::new();
-    for (pid, a) in &t.parsed.net_calls {
-        let Addr::Inet(ip, port) = a else { continue };
-        let is_proxy = px.contains(&(ip.clone(), *port)) || (loopback(ip) && px.iter().any(|(h, p)| loopback(h) && p == port));
-        if loopback(ip) && !is_proxy {
-            continue;
+/// `ip:port` with an IPv4-mapped IPv6 prefix removed.
+fn norm_addr(a: &str) -> String {
+    a.strip_prefix("::ffff:").unwrap_or(a).to_string()
+}
+
+fn nameservers() -> BTreeSet<String> {
+    std::fs::read_to_string("/etc/resolv.conf")
+        .unwrap_or_default()
+        .lines()
+        .filter_map(|l| l.strip_prefix("nameserver").map(|x| x.trim().to_string()))
+        .collect()
+}
+
+/// P-B3, mechanical, with code review round 1 (D4, L10):
+/// 1. network is every Node-hook request, every hooked socket, and every strace connect/sendto: to a non-loopback
+///    address, to a proxy the env names, to a loopback port or a unix socket (a local daemon is an input too, L10).
+///    Excepted: DNS to the resolver (port 53 of a `/etc/resolv.conf` nameserver), the run's own listeners, and the
+///    endpoints in `local_ok` (the job's own service, for the db setup steps).
+/// 2. a connect from a process that is not Node is an offense;
+/// 3. every connect of a Node process must match a hooked socket that serves a hooked request (D4); a raw socket
+///    (no request) is an offense, and so is a UDP send;
+/// 4. a request is registry only when its URL is a lockfile `resolved` URL with integrity; any other request must
+///    be pinned by a whole 40+ hex commit present in a lockfile (D3).
+pub fn judge_net(t: &Traced, env: &Env, locks: &Locks, local_ok: &[String]) -> Net {
+    let mut off: Vec<String> = vec![];
+    let push = |o: String, off: &mut Vec<String>| {
+        if !off.contains(&o) {
+            off.push(o);
         }
-        let proc_ = t.parsed.process_of(pid);
-        if node.contains(&proc_) {
-            node_net.insert(proc_);
-        } else {
-            let exe = t.parsed.pid_execs.get(&proc_).and_then(|v| v.last()).cloned().unwrap_or_else(|| "?".into());
-            let o = format!("network: {exe} (not Node, pid {proc_}) connected to {ip}:{port}");
-            if !off.contains(&o) {
-                off.push(o);
+    };
+    let px = proxies(env);
+    let ns = nameservers();
+    let node: BTreeSet<String> = t.hook.env.keys().cloned().collect();
+    let allowed_local = |ep: &str| local_ok.iter().any(|x| x == ep);
+    // Node: the addresses of its sockets that serve a request
+    let mut served: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    for (pid, socks) in &t.hook.socks {
+        for (id, sk) in socks {
+            match &sk.req {
+                Some(_) => {
+                    served.entry(pid.clone()).or_default().extend(sk.addrs.iter().cloned());
+                    if sk.dest.starts_with("unix:") {
+                        served.entry(pid.clone()).or_default().insert(sk.dest.clone());
+                    }
+                }
+                None => {
+                    let ep = if sk.dest.starts_with("unix:") { sk.dest.clone() } else { sk.addrs.iter().next().cloned().unwrap_or_else(|| sk.dest.clone()) };
+                    if !allowed_local(&ep) && !allowed_local(&sk.dest) {
+                        push(format!("network: a raw socket of Node process {pid} (socket {id}) to {} serves no hooked request", sk.dest), &mut off);
+                    }
+                }
             }
+        }
+    }
+    for (pid, ds) in &t.hook.dgram {
+        for d in ds {
+            let lo = d.split_whitespace().any(|w| loopback(w) || w == "localhost");
+            if !lo {
+                push(format!("network: a UDP send of Node process {pid} ({d})"), &mut off);
+            }
+        }
+    }
+    for (pid, a) in &t.parsed.net_calls {
+        let proc_ = t.parsed.process_of(pid);
+        let exe = || t.parsed.pid_execs.get(&proc_).and_then(|v| v.last()).cloned().unwrap_or_else(|| "?".into());
+        let (ep, local) = match a {
+            Addr::Inet(ip, port) => {
+                let ip = norm_addr(ip);
+                if *port == 53 && ns.contains(&ip) {
+                    continue; // name resolution
+                }
+                if *port == 0 {
+                    continue; // getaddrinfo's address sorting (RFC 3484): a UDP connect that sends nothing
+                }
+                let is_proxy = px.contains(&(ip.clone(), *port)) || (loopback(&ip) && px.iter().any(|(h, p)| loopback(h) && p == port));
+                if loopback(&ip) && !is_proxy && t.parsed.bound_ports.contains(port) {
+                    continue; // the run's own listener
+                }
+                let ep = if ip.contains(':') { format!("[{ip}]:{port}") } else { format!("{ip}:{port}") };
+                if loopback(&ip) && !is_proxy && (allowed_local(&ep) || allowed_local(&format!("localhost:{port}"))) {
+                    continue;
+                }
+                (ep, loopback(&ip) && !is_proxy)
+            }
+            Addr::Unix(p) => {
+                if t.parsed.bound_unix.contains(p) || allowed_local(&format!("unix:{p}")) {
+                    continue;
+                }
+                (format!("unix:{p}"), true)
+            }
+        };
+        let what = if local { "a local endpoint (L10)" } else { "the network" };
+        if node.contains(&proc_) {
+            let plain = ep.trim_start_matches('[').replace("]:", ":");
+            let ok = served.get(&proc_).map(|s| s.contains(&plain) || s.contains(&ep)).unwrap_or(false);
+            if !ok {
+                push(format!("network: Node process {proc_} reached {what} at {ep} on a socket that serves no hooked request (D4)"), &mut off);
+            }
+        } else {
+            push(format!("network: {} (not Node, pid {proc_}) connected to {what} at {ep}", exe()), &mut off);
         }
     }
     let mut pins = vec![];
     let mut reg = 0;
     let mut n = 0;
-    for p in &node_net {
-        if t.hook.net.get(p).map(|v| v.is_empty()).unwrap_or(true) {
-            off.push(format!("network: Node process {p} connected without a request the hook recorded"));
-        }
-    }
     for (pid, reqs) in &t.hook.net {
         for (m, u, module) in reqs {
             n += 1;
@@ -230,6 +337,7 @@ pub fn judge_net(t: &Traced, env: &Env, locks: &Locks) -> Net {
             }
         }
     }
+    off.dedup();
     pins.sort();
     pins.dedup();
     Net { offenses: off, pins, registry_requests: reg, requests: n }

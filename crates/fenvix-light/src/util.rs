@@ -140,7 +140,7 @@ pub fn run_step(cmd: &str, cwd: &Path, env: &Env, log: Option<&Path>) -> i32 {
         }
     }
     match c.status() {
-        Ok(s) => s.code().unwrap_or(-1),
+        Ok(s) => exit_code(&s),
         Err(_) => -1,
     }
 }
@@ -204,4 +204,14 @@ pub fn under(a: &str, b: &str) -> bool {
         return a.starts_with('/');
     }
     a == b || (a.starts_with(b) && a.as_bytes().get(b.len()) == Some(&b'/'))
+}
+
+/// An exit status as a shell shows it: the code, or 128 + the signal that killed the process (D6).
+pub fn exit_code(s: &std::process::ExitStatus) -> i32 {
+    use std::os::unix::process::ExitStatusExt;
+    match (s.code(), s.signal()) {
+        (Some(c), _) => c,
+        (None, Some(sig)) => 128 + sig,
+        _ => -1,
+    }
 }

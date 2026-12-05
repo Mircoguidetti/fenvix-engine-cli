@@ -200,13 +200,20 @@ fn build_install(job: &Job, env: &Env, sha: &str) -> Value {
     }
     sec.insert("tar".into(), json!(secs(tt)));
     // #T: traced (strace + hook), the read set only (B3)
-    let _ = reset_tree(job, sha, env);
+    if let Err(e) = reset_tree(job, sha, env) {
+        let _ = std::fs::remove_dir_all(&tmp);
+        out["reason"] = json!(format!("reset failed between the build's installs (L5): {e}"));
+        return out;
+    }
     let hook = trace::hook_file(&st).unwrap_or_default();
     let tdir = tmp.join("trace");
     let tr = trace::run(&steps, &root, env, &tdir, &hook, &logd.join("install-T.log"));
     sec.insert("install_T".into(), json!(tr.secs));
     if tr.exit != 0 {
         reasons.push(format!("the traced install #T failed (exit {})", tr.exit));
+    }
+    if let Some(e) = &tr.parse_error {
+        reasons.push(format!("no trace (L4): {e}"));
     }
     let tm = Instant::now();
     let post_t = mani(job);
@@ -215,13 +222,24 @@ fn build_install(job: &Job, env: &Env, sha: &str) -> Value {
     let denied = vec![format!("{}/.git", job.root)];
     let outside = trace::writes_outside(&tr.parsed, &allowed, &denied);
     // #2: every F-1h name changed; #3: the same env
-    let _ = reset_tree(job, sha, env);
+    if let Err(e) = reset_tree(job, sha, env) {
+        let _ = std::fs::remove_dir_all(&tmp);
+        out["reason"] = json!(format!("reset failed between the build's installs (L5): {e}"));
+        return out;
+    }
     let (rc2, s2) = run_steps(&steps, &root, &key::f1h_changed(env), Some(&logd.join("install-2.log")));
     sec.insert("install_2".into(), json!(s2));
+    // L2: a per-run value written into HOME state by #2 (the changed values carry the marker) fails the proof even
+    // when the file is in the #1/#3 noise
+    let marked = files_holding(&job.home_state, key::F1H_MARK.as_bytes());
     let tm = Instant::now();
     let post2 = mani(job);
     man_s += secs(tm);
-    let _ = reset_tree(job, sha, env);
+    if let Err(e) = reset_tree(job, sha, env) {
+        let _ = std::fs::remove_dir_all(&tmp);
+        out["reason"] = json!(format!("reset failed between the build's installs (L5): {e}"));
+        return out;
+    }
     let (rc3, s3) = run_steps(&steps, &root, env, Some(&logd.join("install-3.log")));
     sec.insert("install_3".into(), json!(s3));
     let tm = Instant::now();
@@ -231,7 +249,11 @@ fn build_install(job: &Job, env: &Env, sha: &str) -> Value {
         reasons.push(format!("install #3 failed (exit {rc3})"));
     }
     // the restore into a clean tree
-    let _ = reset_tree(job, sha, env);
+    if let Err(e) = reset_tree(job, sha, env) {
+        let _ = std::fs::remove_dir_all(&tmp);
+        out["reason"] = json!(format!("reset failed between the build's installs (L5): {e}"));
+        return out;
+    }
     let copy = json!({ "tars": tars, "created_top": created_top, "paths": new.len() });
     let tr0 = Instant::now();
     let restore_ok = crate::install::restore(&tmp, &copy);
@@ -257,16 +279,20 @@ fn build_install(job: &Job, env: &Env, sha: &str) -> Value {
         reasons.push(format!("#T differs from #1 (P-B5): {}", first(&t_extra, 5)));
     }
     let p_extra: Vec<String> = diff(&post1, &post2).into_iter().filter(|p| !nset.contains(p)).collect();
-    let proof = rc2 == 0 && p_extra.is_empty();
+    let proof = rc2 == 0 && p_extra.is_empty() && marked.is_empty();
     // P-B3 and F-1c
     let locks = crate::lockfile::read(&root, &key::declared_files(&root, env), env);
-    let net = trace::judge_net(&tr, env, &locks);
+    let net = trace::judge_net(&tr, env, &locks, &[]);
     reasons.extend(net.offenses.iter().take(5).cloned());
     if !outside.is_empty() {
         reasons.push(format!("a write outside the copy roots (F-1c, FM15): {}", first(&outside, 5)));
     }
     // the key, over the clean tree
-    let _ = reset_tree(job, sha, env);
+    if let Err(e) = reset_tree(job, sha, env) {
+        let _ = std::fs::remove_dir_all(&tmp);
+        out["reason"] = json!(format!("reset failed between the build's installs (L5): {e}"));
+        return out;
+    }
     let mut excluded: Vec<String> = created_top.clone();
     excluded.extend(job.home_state.iter().cloned());
     excluded.extend(job.caches.iter().cloned());
@@ -317,6 +343,7 @@ fn build_install(job: &Job, env: &Env, sha: &str) -> Value {
     out["declared_key"] = json!(dk);
     out["f1h_proof"] = json!(if proof { "passed" } else { "failed" });
     out["f1h_proof_extra"] = json!(p_extra.iter().take(10).collect::<Vec<_>>());
+    out["f1h_proof_marked"] = json!(marked.iter().take(10).collect::<Vec<_>>());
     out["noise"] = json!(noise.iter().take(20).collect::<Vec<_>>());
     out["noise_paths"] = json!(noise.len());
     out["t_extra"] = json!(t_extra.iter().take(20).collect::<Vec<_>>());
@@ -328,5 +355,31 @@ fn build_install(job: &Job, env: &Env, sha: &str) -> Value {
     out["net"] = json!({ "requests": net.requests, "registry_requests": net.registry_requests, "pins": net.pins, "offenses": net.offenses });
     out["writes_outside"] = json!(outside.iter().take(20).collect::<Vec<_>>());
     out["seconds"] = Value::Object(sec);
+    out
+}
+
+/// Files under the roots whose bytes contain `needle`.
+fn files_holding(roots: &[String], needle: &[u8]) -> Vec<String> {
+    fn walk(p: &Path, needle: &[u8], out: &mut Vec<String>) {
+        let Ok(m) = std::fs::symlink_metadata(p) else { return };
+        if m.is_dir() {
+            if let Ok(rd) = std::fs::read_dir(p) {
+                for e in rd.flatten() {
+                    walk(&e.path(), needle, out);
+                }
+            }
+        } else if m.is_file() {
+            if let Ok(b) = std::fs::read(p) {
+                if b.windows(needle.len()).any(|w| w == needle) {
+                    out.push(p.display().to_string());
+                }
+            }
+        }
+    }
+    let mut out = vec![];
+    for r in roots {
+        walk(Path::new(r), needle, &mut out);
+    }
+    out.sort();
     out
 }

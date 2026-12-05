@@ -1,0 +1,371 @@
+warning: field `writers` is never read
+   --> crates/detpy-core/src/node_session.rs:334:5
+    |
+333 | struct Ctx<'a> {
+    |        --- field in this struct
+334 |     writers: &'a Writers,
+    |     ^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `detpy-core` (lib) generated 1 warning
+   Compiling fenvix-light v0.1.0 (/home/user/fenvix-engine-cli/crates/fenvix-light)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.86s
+     Running tests/cr_f1.rs (target/debug/deps/cr_f1-105b51ec1815595f)
+
+running 7 tests
+test cr_d1_db_node_reads_nondeterministic_install_output ... FAILED
+test cr_d2_unlogged_table_data_lost_by_db_copy ... FAILED
+test cr_d3_version_token_pin_restores_stale_download ... FAILED
+test cr_d4_node_raw_connect_beside_a_hooked_request ... FAILED
+test cr_d5_npm_prefix_content_unkeyed_and_unchecked ... FAILED
+test cr_d6_signal_exit_passed_through ... FAILED
+test cr_d7_argv_not_the_keyed_command ... FAILED
+
+failures:
+
+---- cr_d1_db_node_reads_nondeterministic_install_output stdout ----
+OBSERVED cr_d1_db_node_reads_nondeterministic_install_output | install=full_install (no index entry for the declared key (a lockfile, package.json, rc file, patch, command or tool changed, or no build yet)) | dbsetup=full_load (no db index entry for the setup steps and the service (no build yet, or they changed)) | build.install=full_install (two fresh installs (#1, #3) differ inside the tree (F-1i, F-1f): /tmp/fxl-crd1-KSQuat/repo/node_modules/.rand) f1h=passed | build.db=copy () noise=[]
+OBSERVED cr_d1_db_node_reads_nondeterministic_install_output | install=full_install (the copy's verdict is full_install: two fresh installs (#1, #3) differ inside the tree (F-1i, F-1f): /tmp/fxl-crd1-KSQuat/repo/node_modules/.rand) | dbsetup=restored () | build.install=<missing> (<missing>) f1h=<missing> | build.db=<missing> (<missing>) noise=<missing>
+CR-D1 build.db=copy dbsetup=restored () row=4052511641073351 tree=41035362702109546
+
+thread 'cr_d1_db_node_reads_nondeterministic_install_output' (348) panicked at crates/fenvix-light/tests/cr_f1.rs:108:5:
+assertion `left == right` failed: the job's database must equal serial (the row comes from this job's own install): {
+  "build": null,
+  "dbsetup": {
+    "declared_key": "6e8c0d8540d754644eebe9b81e1dba2727a6bd5979ad6decc7aa1dd4dbf20dc3",
+    "exit": 0,
+    "key": "81f96b1a1fb515da9dacff287654bdc10e11b712868cb9d6bd0f18c06d4a5dda",
+    "reason": "",
+    "restore_hash": "ok",
+    "result": "restored",
+    "seconds": {
+      "key": 0.238,
+      "restore": 0.381,
+      "total": 0.621
+    },
+    "summary": "database reused"
+  },
+  "install": {
+    "declared_key": "4950ba499f4054e2a318baf636ac9a9a5f22ed0d2724d183caa2333d2af74619",
+    "exit": 0,
+    "full_key": "8333dad9036ba384b64c3a35c0db911d7211383f8292d48c4b303814a58514ad",
+    "needs_build": true,
+    "reason": "the copy's verdict is full_install: two fresh installs (#1, #3) differ inside the tree (F-1i, F-1f): /tmp/fxl-crd1-KSQuat/repo/node_modules/.rand",
+    "restore_hash": "n/a",
+    "result": "full_install",
+    "seconds": {
+      "install": 0.293,
+      "key": 0.332,
+      "total": 0.626
+    },
+    "sha": "dd914b5ab2d1ae355e0efbc3a316e971cb88c5ee",
+    "summary": "full install: the copy's verdict is full_install: two fresh installs (#1, #3) differ inside the tree (F-1i, F-1f): /tmp/fxl-crd1-KSQuat/repo/node_modules/.rand"
+  },
+  "light": "step1",
+  "summary": "full install: the copy's verdict is full_install: two fresh installs (#1, #3) differ inside the tree (F-1i, F-1f): /tmp/fxl-crd1-KSQuat/repo/node_modules/.rand; database reused"
+}
+  left: "4052511641073351"
+ right: "41035362702109546"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:434:23
+   3: core::panicking::assert_failed::<alloc::string::String, &str>
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:394:5
+   4: cr_f1::cr_d1_db_node_reads_nondeterministic_install_output
+             at ./tests/cr_f1.rs:108:5
+   5: cr_f1::cr_d1_db_node_reads_nondeterministic_install_output::{closure#0}
+             at ./tests/cr_f1.rs:81:57
+   6: <cr_f1::cr_d1_db_node_reads_nondeterministic_install_output::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+   7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- cr_d2_unlogged_table_data_lost_by_db_copy stdout ----
+OBSERVED cr_d2_unlogged_table_data_lost_by_db_copy | install=<missing> (<missing>) | dbsetup=full_load (no db index entry for the setup steps and the service (no build yet, or they changed)) | build.install=<missing> (<missing>) f1h=<missing> | build.db=copy () noise=[]
+OBSERVED cr_d2_unlogged_table_data_lost_by_db_copy | install=<missing> (<missing>) | dbsetup=restored () | build.install=<missing> (<missing>) f1h=<missing> | build.db=<missing> (<missing>) noise=<missing>
+CR-D2 build.db=copy () dbsetup=restored serial_rows=1 light_rows=0
+
+thread 'cr_d2_unlogged_table_data_lost_by_db_copy' (1020) panicked at crates/fenvix-light/tests/cr_f1.rs:138:5:
+assertion `left == right` failed: the restored database must equal a fresh load: {
+  "build": null,
+  "dbsetup": {
+    "declared_key": "7e85cc896b0bf0d9f68b61f216a0a9678b2a77e0d57e8c2f1d7731934b8a0779",
+    "exit": 0,
+    "key": "0d670c5c1eedd5666399f4d66b7c9a624a4a077d6eeb7befb56031e4568982d9",
+    "reason": "",
+    "restore_hash": "ok",
+    "result": "restored",
+    "seconds": {
+      "key": 0.039,
+      "restore": 0.556,
+      "total": 0.597
+    },
+    "summary": "database reused"
+  },
+  "install": null,
+  "light": "step1",
+  "summary": "database reused"
+}
+  left: "0"
+ right: "1"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:434:23
+   3: core::panicking::assert_failed::<alloc::string::String, alloc::string::String>
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:394:5
+   4: cr_f1::cr_d2_unlogged_table_data_lost_by_db_copy
+             at ./tests/cr_f1.rs:138:5
+   5: cr_f1::cr_d2_unlogged_table_data_lost_by_db_copy::{closure#0}
+             at ./tests/cr_f1.rs:117:47
+   6: <cr_f1::cr_d2_unlogged_table_data_lost_by_db_copy::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+   7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- cr_d3_version_token_pin_restores_stale_download stdout ----
+OBSERVED cr_d3_version_token_pin_restores_stale_download | install=full_install (no index entry for the declared key (a lockfile, package.json, rc file, patch, command or tool changed, or no build yet)) | dbsetup=<missing> (<missing>) | build.install=copy () f1h=passed | build.db=<missing> (<missing>) noise=<missing>
+OBSERVED cr_d3_version_token_pin_restores_stale_download | install=restored () | dbsetup=<missing> (<missing>) | build.install=<missing> (<missing>) f1h=<missing> | build.db=<missing> (<missing>) noise=<missing>
+CR-D3 build.install=copy () pins=["http://192.0.2.2:19591/7.0.0/engine.txt"] job2=restored tree="engine=v1\n"
+
+thread 'cr_d3_version_token_pin_restores_stale_download' (1392) panicked at crates/fenvix-light/tests/cr_f1.rs:162:5:
+assertion `left == right` failed: serial downloads the current file; a restore must not stand in for it: {
+  "build": null,
+  "dbsetup": null,
+  "install": {
+    "declared_key": "b4c558a3f0f1756ec2fa5082e2f0cf4923ae6f26471624c30f07786793ed1421",
+    "exit": 0,
+    "full_key": "f5c84d9010b3698908a7fa97d1f98b478cfd0d242242e9d063f2daa856250d10",
+    "reason": "",
+    "restore_hash": "ok",
+    "result": "restored",
+    "seconds": {
+      "key": 0.328,
+      "prestate": 0.0,
+      "restore": 0.007,
+      "total": 0.336
+    },
+    "sha": "12bf754350a13ca120f3db72d2e00b9f383c3abd",
+    "summary": "preparation reused"
+  },
+  "light": "step1",
+  "summary": "preparation reused"
+}
+  left: "engine=v1\n"
+ right: "engine=v2\n"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:434:23
+   3: core::panicking::assert_failed::<alloc::string::String, &str>
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:394:5
+   4: cr_f1::cr_d3_version_token_pin_restores_stale_download
+             at ./tests/cr_f1.rs:162:5
+   5: cr_f1::cr_d3_version_token_pin_restores_stale_download::{closure#0}
+             at ./tests/cr_f1.rs:147:53
+   6: <cr_f1::cr_d3_version_token_pin_restores_stale_download::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+   7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- cr_d4_node_raw_connect_beside_a_hooked_request stdout ----
+OBSERVED cr_d4_node_raw_connect_beside_a_hooked_request | install=full_install (no index entry for the declared key (a lockfile, package.json, rc file, patch, command or tool changed, or no build yet)) | dbsetup=<missing> (<missing>) | build.install=copy () f1h=passed | build.db=<missing> (<missing>) noise=<missing>
+OBSERVED cr_d4_node_raw_connect_beside_a_hooked_request | install=restored () | dbsetup=<missing> (<missing>) | build.install=<missing> (<missing>) f1h=<missing> | build.db=<missing> (<missing>) noise=<missing>
+CR-D4 build.install=copy () job2=restored tree="engine=v1\n"
+
+thread 'cr_d4_node_raw_connect_beside_a_hooked_request' (1629) panicked at crates/fenvix-light/tests/cr_f1.rs:193:5:
+assertion `left == right` failed: serial fetches the current answer: {
+  "build": null,
+  "dbsetup": null,
+  "install": {
+    "declared_key": "914f526a23051f4dcfc6d60021f23ebade4c4f30f88d903926976c85e4f8eb1d",
+    "exit": 0,
+    "full_key": "f5ceb8a075cd336a7cd35bb2405440e6ca6a3c07517fc6b308f4cabeae1b9a75",
+    "reason": "",
+    "restore_hash": "ok",
+    "result": "restored",
+    "seconds": {
+      "key": 0.415,
+      "prestate": 0.0,
+      "restore": 0.01,
+      "total": 0.428
+    },
+    "sha": "bb17aef610c944d1c018d6e6c6c2d8de0f607045",
+    "summary": "preparation reused"
+  },
+  "light": "step1",
+  "summary": "preparation reused"
+}
+  left: "engine=v1\n"
+ right: "engine=v2\n"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:434:23
+   3: core::panicking::assert_failed::<alloc::string::String, &str>
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:394:5
+   4: cr_f1::cr_d4_node_raw_connect_beside_a_hooked_request
+             at ./tests/cr_f1.rs:193:5
+   5: cr_f1::cr_d4_node_raw_connect_beside_a_hooked_request::{closure#0}
+             at ./tests/cr_f1.rs:172:52
+   6: <cr_f1::cr_d4_node_raw_connect_beside_a_hooked_request::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+   7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- cr_d5_npm_prefix_content_unkeyed_and_unchecked stdout ----
+OBSERVED cr_d5_npm_prefix_content_unkeyed_and_unchecked | install=full_install (no index entry for the declared key (a lockfile, package.json, rc file, patch, command or tool changed, or no build yet)) | dbsetup=<missing> (<missing>) | build.install=copy () f1h=passed | build.db=<missing> (<missing>) noise=<missing>
+OBSERVED cr_d5_npm_prefix_content_unkeyed_and_unchecked | install=restored () | dbsetup=<missing> (<missing>) | build.install=<missing> (<missing>) f1h=<missing> | build.db=<missing> (<missing>) noise=<missing>
+CR-D5 build.install=copy () job2=restored () tree="none\n"
+
+thread 'cr_d5_npm_prefix_content_unkeyed_and_unchecked' (1889) panicked at crates/fenvix-light/tests/cr_f1.rs:225:5:
+assertion `left == right` failed: serial runs the prefix's tool: {
+  "build": null,
+  "dbsetup": null,
+  "install": {
+    "declared_key": "48f6084e627736d35015dc2a88dbdb2495c3e875c39a2d5249bf291ccc021f24",
+    "exit": 0,
+    "full_key": "c43da3da274c7c96da4acf19cd3f6db3da8bf40aa4b60392f8bbb9173c96291f",
+    "reason": "",
+    "restore_hash": "ok",
+    "result": "restored",
+    "seconds": {
+      "key": 0.383,
+      "prestate": 0.0,
+      "restore": 0.009,
+      "total": 0.394
+    },
+    "sha": "a9790c8c2dddadb16bdace70f9e5ba72c485b0b3",
+    "summary": "preparation reused"
+  },
+  "light": "step1",
+  "summary": "preparation reused"
+}
+  left: "none"
+ right: "v2"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:434:23
+   3: core::panicking::assert_failed::<&str, &str>
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:394:5
+   4: cr_f1::cr_d5_npm_prefix_content_unkeyed_and_unchecked
+             at ./tests/cr_f1.rs:225:5
+   5: cr_f1::cr_d5_npm_prefix_content_unkeyed_and_unchecked::{closure#0}
+             at ./tests/cr_f1.rs:203:52
+   6: <cr_f1::cr_d5_npm_prefix_content_unkeyed_and_unchecked::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+   7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- cr_d6_signal_exit_passed_through stdout ----
+CR-D6 off: code=None signal=Some(15); step1: code=Some(255) signal=None
+
+thread 'cr_d6_signal_exit_passed_through' (2095) panicked at crates/fenvix-light/tests/cr_f1.rs:257:5:
+assertion `left == right` failed: the install's own exit status, unchanged
+  left: (Some(255), None)
+ right: (None, Some(15))
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:434:23
+   3: core::panicking::assert_failed::<(core::option::Option<i32>, core::option::Option<i32>), (core::option::Option<i32>, core::option::Option<i32>)>
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:394:5
+   4: cr_f1::cr_d6_signal_exit_passed_through
+             at ./tests/cr_f1.rs:257:5
+   5: cr_f1::cr_d6_signal_exit_passed_through::{closure#0}
+             at ./tests/cr_f1.rs:234:38
+   6: <cr_f1::cr_d6_signal_exit_passed_through::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+   7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- cr_d7_argv_not_the_keyed_command stdout ----
+OBSERVED cr_d7_argv_not_the_keyed_command | install=full_install (no index entry for the declared key (a lockfile, package.json, rc file, patch, command or tool changed, or no build yet)) | dbsetup=<missing> (<missing>) | build.install=<missing> (<missing>) f1h=<missing> | build.db=<missing> (<missing>) noise=<missing>
+OBSERVED cr_d7_argv_not_the_keyed_command | install=full_install (no index entry for the declared key (a lockfile, package.json, rc file, patch, command or tool changed, or no build yet)) | dbsetup=<missing> (<missing>) | build.install=copy () f1h=passed | build.db=<missing> (<missing>) noise=<missing>
+OBSERVED cr_d7_argv_not_the_keyed_command | install=restored () | dbsetup=<missing> (<missing>) | build.install=<missing> (<missing>) f1h=<missing> | build.db=<missing> (<missing>) noise=<missing>
+CR-D7 job2=restored extra="<absent>"
+
+thread 'cr_d7_argv_not_the_keyed_command' (2116) panicked at crates/fenvix-light/tests/cr_f1.rs:275:5:
+assertion `left == right` failed: the command given is the job's command (serial runs it): {
+  "build": null,
+  "dbsetup": null,
+  "install": {
+    "declared_key": "c9dc86d35e578fa50221589c246630b14fea868df3095ddf9ef22112189d9998",
+    "exit": 0,
+    "full_key": "9890068f5ed1315064272416ce5266839371a80baae9bc36a51244c8b04eddde",
+    "reason": "",
+    "restore_hash": "ok",
+    "result": "restored",
+    "seconds": {
+      "key": 0.335,
+      "prestate": 0.0,
+      "restore": 0.005,
+      "total": 0.342
+    },
+    "sha": "539d056b9a89dbabd73db534aaddd0688cf5538e",
+    "summary": "preparation reused"
+  },
+  "light": "step1",
+  "summary": "preparation reused"
+}
+  left: "<absent>"
+ right: "extra"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:434:23
+   3: core::panicking::assert_failed::<&str, &str>
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:394:5
+   4: cr_f1::cr_d7_argv_not_the_keyed_command
+             at ./tests/cr_f1.rs:275:5
+   5: cr_f1::cr_d7_argv_not_the_keyed_command::{closure#0}
+             at ./tests/cr_f1.rs:265:38
+   6: <cr_f1::cr_d7_argv_not_the_keyed_command::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+   7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    cr_d1_db_node_reads_nondeterministic_install_output
+    cr_d2_unlogged_table_data_lost_by_db_copy
+    cr_d3_version_token_pin_restores_stale_download
+    cr_d4_node_raw_connect_beside_a_hooked_request
+    cr_d5_npm_prefix_content_unkeyed_and_unchecked
+    cr_d6_signal_exit_passed_through
+    cr_d7_argv_not_the_keyed_command
+
+test result: FAILED. 0 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 39.77s
+
+error: test failed, to rerun pass `-p fenvix-light --test cr_f1`

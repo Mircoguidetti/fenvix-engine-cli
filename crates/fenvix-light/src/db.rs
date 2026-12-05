@@ -38,15 +38,22 @@ fn logfile(svc: &Service) -> String {
     format!("/tmp/fenvix-light-pg-{}.log", svc.port)
 }
 
-pub fn stop(svc: &Service) {
-    if Path::new(&svc.data).join("postmaster.pid").exists() {
-        let _ = run_quiet(as_user(svc, "pg_ctl", &["-D".into(), svc.data.clone(), "-m".into(), "fast".into(), "-w".into(), "-t".into(), "60".into(), "stop".into()]));
+/// Stop the service on its data directory. Err when a server may still run there (L7): `pg_ctl stop` failed and
+/// `postmaster.pid` is still present. The caller then never touches the directory.
+pub fn stop(svc: &Service) -> Result<(), String> {
+    let pid = Path::new(&svc.data).join("postmaster.pid");
+    if pid.exists() {
+        let r = run_quiet(as_user(svc, "pg_ctl", &["-D".into(), svc.data.clone(), "-m".into(), "fast".into(), "-w".into(), "-t".into(), "60".into(), "stop".into()]));
+        if pid.exists() {
+            return Err(format!("the service did not stop (L7), its directory is left as it is: {}", r.err().unwrap_or_default().trim()));
+        }
     }
+    Ok(())
 }
 
 /// An empty data directory owned by the service user (a mount point is kept and emptied).
 fn clear(svc: &Service) -> Result<(), String> {
-    stop(svc);
+    stop(svc)?;
     let d = Path::new(&svc.data);
     crate::util::empty_dir(d).map_err(|e| format!("empty {}: {e}", d.display()))?;
     std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
@@ -66,7 +73,13 @@ pub fn init(svc: &Service) -> Result<(), String> {
     let pw = svc.env.get("POSTGRES_PASSWORD").cloned();
     let pwfile = format!("/tmp/fenvix-light-pw-{}-{}", svc.port, std::process::id());
     if let Some(p) = &pw {
-        crate::util::write_atomic(Path::new(&pwfile), format!("{p}\n").as_bytes(), 0o644).map_err(|e| e.to_string())?;
+        // L8: readable by the service user only
+        crate::util::write_atomic(Path::new(&pwfile), format!("{p}\n").as_bytes(), 0o600).map_err(|e| e.to_string())?;
+        let o = Command::new("chown").arg(format!("{}:", svc.os_user)).arg(&pwfile).output().map_err(|e| e.to_string())?;
+        if !o.status.success() {
+            let _ = std::fs::remove_file(&pwfile);
+            return Err(format!("chown the password file: {}", String::from_utf8_lossy(&o.stderr).trim()));
+        }
         args.push(format!("--pwfile={pwfile}"));
     }
     let r = run_quiet(as_user(svc, "initdb", &args)).map_err(|e| format!("initdb: {e}"));
@@ -99,7 +112,7 @@ pub fn start(svc: &Service) -> Result<(), String> {
 /// A fresh service with the setup steps (today's job, and every full load).
 fn fresh_load(job: &Job, svc: &Service, env: &Env, log: Option<&Path>) -> (i32, String) {
     if let Err(e) = init(svc).and_then(|_| start(svc)).and_then(|_| image_db(svc)) {
-        stop(svc);
+        let _ = stop(svc);
         return (1, e);
     }
     let (rc, _) = crate::util::run_steps(&job.setup_steps(), &job.root(), env, log);
@@ -278,9 +291,16 @@ pub fn cmd_dbsetup(job: &Job) -> i32 {
         None => reason = "no db index entry for the setup steps and the service (no build yet, or they changed)".into(),
         Some(spec) if spec.network => reason = "a setup step reaches the network (F-2): full load".into(),
         Some(spec) => {
-            let ik = job.read_rec("install.json").and_then(|r| r["full_key"].as_str().filter(|s| !s.is_empty()).map(String::from));
+            let irec = job.read_rec("install.json");
+            let ik = irec.as_ref().and_then(|r| r["full_key"].as_str().filter(|s| !s.is_empty()).map(String::from));
+            let trusted = |k: &str| {
+                irec.as_ref().map(|r| r["result"] == "restored").unwrap_or(false)
+                    || store::verdict(&store::copy_dir(&st, "install", k)).map(|v| v["verdict"] == "copy").unwrap_or(false)
+            };
             if spec.uses_node && ik.is_none() {
                 reason = "a setup step runs Node and the install has no full key (a declared-key miss): full load".into();
+            } else if spec.uses_node && !trusted(ik.as_deref().unwrap_or("")) {
+                reason = "a setup step runs Node and the install's tree is not a copy (its verdict is not copy, D1): full load".into();
             } else {
                 let (fk, _) = full(job, &svc, &dk, &spec, &env, ik.as_deref());
                 rec["key"] = json!(fk);
@@ -315,9 +335,13 @@ pub fn cmd_dbsetup(job: &Job) -> i32 {
             }
             Err(e) => {
                 // P-I1: stop the server, delete the restored directory, then a fresh service and the setup steps
-                stop(&svc);
-                let _ = crate::util::empty_dir(Path::new(&svc.data));
-                reason = format!("restore failed, the restored directory deleted: {e}");
+                match stop(&svc) {
+                    Ok(()) => {
+                        let _ = crate::util::empty_dir(Path::new(&svc.data));
+                        reason = format!("restore failed, the restored directory deleted: {e}");
+                    }
+                    Err(se) => reason = format!("restore failed: {e}; {se}"),
+                }
             }
         }
     }
@@ -328,6 +352,7 @@ pub fn cmd_dbsetup(job: &Job) -> i32 {
         let (rc, e) = fresh_load(job, &svc, &penv, None);
         if !e.is_empty() {
             eprintln!("fenvix-light dbsetup: {e}");
+            reason = if reason.is_empty() { format!("the full load failed: {e}") } else { format!("{reason}; the full load failed: {e}") };
         }
         sec.insert("load".into(), json!(secs(tl)));
         exit = rc;
@@ -361,7 +386,7 @@ fn install_full_key(job: &Job, ienv: Option<&Env>) -> Option<String> {
 fn load_fp(job: &Job, svc: &Service, env: &Env, log: &Path) -> Result<Fp, String> {
     let (rc, e) = fresh_load(job, svc, env, Some(log));
     if rc != 0 {
-        stop(svc);
+        let _ = stop(svc);
         return Err(format!("the setup steps failed (exit {rc}) {e}"));
     }
     let fp = fingerprint(svc);
@@ -379,7 +404,10 @@ pub fn build(job: &Job, env: &Env, sha: &str) -> Value {
         out["reason"] = json!(e);
         return out;
     }
-    let _ = crate::build::reset_tree(job, sha, env);
+    if let Err(e) = crate::build::reset_tree(job, sha, env) {
+        out["reason"] = json!(format!("cannot reset the tree (L5): {e}"));
+        return out;
+    }
     let (dk, _) = declared(job, &svc);
     let ienv = job.read_env("install.env.json");
     let ik = install_full_key(job, ienv.as_ref());
@@ -391,7 +419,7 @@ pub fn build(job: &Job, env: &Env, sha: &str) -> Value {
             return out;
         }
     }
-    stop(&svc); // the job is over: its service stops
+    let _ = stop(&svc); // the job is over: its service stops
     let tmp = match store::temp_dir(&st, "db") {
         Ok(t) => t,
         Err(e) => {
@@ -425,7 +453,7 @@ pub fn build(job: &Job, env: &Env, sha: &str) -> Value {
     let fp1 = match fp1 {
         Ok(f) => f,
         Err(e) => {
-            stop(&svc);
+            let _ = stop(&svc);
             let _ = std::fs::remove_dir_all(&tmp);
             out["reason"] = json!(format!("load #1: {e}"));
             return out;
@@ -456,7 +484,7 @@ pub fn build(job: &Job, env: &Env, sha: &str) -> Value {
         sha256 = tar_rel(&base, &list, &tmp.join("base.tar"))?;
         Ok(())
     })();
-    stop(&svc);
+    let _ = stop(&svc);
     let _ = std::fs::remove_dir_all(&base);
     sec.insert("basebackup_tar".into(), json!(secs(tb)));
     if let Err(e) = bb {
@@ -476,16 +504,16 @@ pub fn build(job: &Job, env: &Env, sha: &str) -> Value {
         }
     };
     let fpt = fingerprint(&svc).ok();
-    stop(&svc);
+    let _ = stop(&svc);
     sec.insert("load_T".into(), json!(secs(tt)));
     // #2 with the F-1h names changed (P-B4's proof), #3 with the same env
     let t2 = Instant::now();
     let fp2 = load_fp(job, &svc, &key::f1h_changed(env), &logd.join("db-2.log")).ok();
-    stop(&svc);
+    let _ = stop(&svc);
     sec.insert("load_2".into(), json!(secs(t2)));
     let t3 = Instant::now();
     let fp3 = load_fp(job, &svc, env, &logd.join("db-3.log"));
-    stop(&svc);
+    let _ = stop(&svc);
     sec.insert("load_3".into(), json!(secs(t3)));
     // the restore check: the copy into an empty directory, started, fingerprinted
     let trs = Instant::now();
@@ -493,7 +521,7 @@ pub fn build(job: &Job, env: &Env, sha: &str) -> Value {
         .and_then(|_| store::tar_extract(&tmp.join("base.tar"), Path::new(&svc.data), &sha256))
         .and_then(|_| start(&svc))
         .and_then(|_| fingerprint(&svc));
-    stop(&svc);
+    let _ = stop(&svc);
     let _ = clear(&svc);
     sec.insert("restore".into(), json!(secs(trs)));
     match &fpr {
@@ -536,8 +564,13 @@ pub fn build(job: &Job, env: &Env, sha: &str) -> Value {
         if tr.exit != 0 {
             reasons.push(format!("the traced setup #T failed (exit {})", tr.exit));
         }
+        if let Some(e) = &tr.parse_error {
+            reasons.push(format!("no trace (L4): {e}"));
+        }
         let locks = crate::lockfile::read(&root, &key::declared_files(&root, env), env);
-        let net = trace::judge_net(tr, env, &locks);
+        let p = svc.port;
+        let local_ok: Vec<String> = vec![format!("127.0.0.1:{p}"), format!("localhost:{p}"), format!("[::1]:{p}"), format!("::1:{p}"), format!("unix:/tmp/.s.PGSQL.{p}"), format!("unix:/var/run/postgresql/.s.PGSQL.{p}")];
+        let net = trace::judge_net(tr, env, &locks, &local_ok);
         spec.network = !net.offenses.is_empty() || net.requests > 0;
         if spec.network {
             reasons.push(format!("a setup step reaches the network (F-2): {}", net.offenses.iter().take(3).cloned().collect::<Vec<_>>().join("; ")));
@@ -569,9 +602,29 @@ pub fn build(job: &Job, env: &Env, sha: &str) -> Value {
         };
     }
     let _ = std::fs::remove_dir_all(&tdir);
-    let _ = crate::build::reset_tree(job, sha, env);
+    if let Err(e) = crate::build::reset_tree(job, sha, env) {
+        let _ = std::fs::remove_dir_all(&tmp);
+        out["reason"] = json!(format!("reset failed after the loads (L5): {e}"));
+        return out;
+    }
     if spec.uses_node && ik.is_none() {
         reasons.push("a setup step runs Node and the install has no full key".into());
+    }
+    if spec.uses_node {
+        if let Some(k) = &ik {
+            let v = store::verdict(&store::copy_dir(&st, "install", k));
+            if v.as_ref().map(|v| v["verdict"] != "copy").unwrap_or(true) {
+                reasons.push(format!(
+                    "a setup step runs Node and the install's verdict is {} (D1): the tree it read is not a function of the key",
+                    v.as_ref().and_then(|v| v["verdict"].as_str()).unwrap_or("missing")
+                ));
+            }
+        }
+    }
+    // D2: pg_basebackup never copies an unlogged relation's data, and a temp relation is a session's
+    let transient: Vec<String> = fp1.items.keys().filter(|k| k.contains(" unlogged ") || k.contains(" temp ")).cloned().collect();
+    if !transient.is_empty() {
+        reasons.push(format!("unlogged or temp relations, which a copy does not hold (D2): {}", transient.join(", ")));
     }
     let (fk, inputs) = full(job, &svc, &dk, &spec, env, ik.as_deref());
     let verdict = if reasons.is_empty() { "copy" } else { "full_load" };
@@ -655,7 +708,10 @@ fn tar_rel(dir: &Path, list: &Path, out: &Path) -> Result<String, String> {
 
 pub fn cmd_stop(job: &Job) -> i32 {
     if let Some(s) = &job.service {
-        stop(s);
+        if let Err(e) = stop(s) {
+            eprintln!("fenvix-light stop: {e}");
+            return 1;
+        }
     }
     0
 }

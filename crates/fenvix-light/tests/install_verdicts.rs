@@ -128,16 +128,21 @@ fn mf_f17_write_outside_roots_full_install() {
     assert!(s(&st, "/build/install/reason").contains("outside the copy roots"), "{st:#}");
 }
 
-/// fx6 (reviewer, P-B5): a postinstall whose path depends on time; under the tracer it writes a stub and never reads
-/// `gen.config`, so #T's read set misses an input of #1.
+/// fx6 (reviewer, P-B5): a postinstall whose path depends on being traced; under the tracer it writes a stub and
+/// never reads `gen.config`, so #T's read set misses an input of #1. (Code review round 1, L1: the reviewer's original
+/// took the stub path on a 400 ms timing threshold and flapped under load; this one reads `TracerPid` from
+/// `/proc/self/status`, so the traced path is taken exactly when it is traced, as rekey's Prisma postinstall did.)
 /// protects: P-B5 (#T must equal #1, or full install).
 /// fails_when: the verdict is `copy` (then a later `gen.config` change restores the old tree).
-/// no_claim: timing on this machine: #T took 1419 ms and #1 79 ms on the reviewer's (MEASURED there).
+/// no_claim: it does not reproduce a slowdown; it reproduces "the traced install takes another path".
 #[test]
 fn fx6_traced_tree_differs_full_install() {
-    let gen = "const fs=require('fs');const t0=Date.now();for(let i=0;i<20000;i++){try{fs.statSync('node_modules/.probe-'+i)}catch(e){}}\nconst ms=Date.now()-t0;\nif(ms<400)fs.writeFileSync('node_modules/.gen','generated: '+fs.readFileSync('gen.config','utf8'));else fs.writeFileSync('node_modules/.gen','stub');\n";
+    let gen = "const fs=require('fs');\nconst traced=/TracerPid:\\s*[1-9]/.test(fs.readFileSync('/proc/self/status','utf8'));\nif(!traced)fs.writeFileSync('node_modules/.gen','generated: '+fs.readFileSync('gen.config','utf8'));else fs.writeFileSync('node_modules/.gen','stub');\n";
     let t = Toy::npm("fx6", &[("package.json", &pkg("fx6", r#""postinstall": "node gen.js""#)), ("gen.js", gen), ("gen.config", "flavor=ok\n")]);
-    let st = verdict_of(&t, &[]);
+    let j = light_job(&t, &[]);
+    assert_eq!(t.read("node_modules/.gen"), "generated: flavor=ok\n", "precondition: the untraced install reads gen.config");
+    j.build();
+    let st = j.status();
     assert_eq!(s(&st, "/build/install/verdict"), "full_install", "{st:#}");
     assert!(s(&st, "/build/install/reason").contains("#T"), "{st:#}");
 }

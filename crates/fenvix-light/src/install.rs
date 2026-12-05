@@ -65,6 +65,13 @@ pub fn prestate(job: &Job, copy: &Value) -> Result<(), String> {
             return Err(format!("pre-state (B5): the HOME state root {h} exists"));
         }
     }
+    // D5: the build's pre-state has no npm prefix (its reset removes it); a prefix that exists now holds something an
+    // earlier step put there, which the key does not see
+    if let Some(p) = &job.npm_prefix {
+        if std::fs::symlink_metadata(p).is_ok() {
+            return Err(format!("pre-state (B5): the npm prefix {p} exists"));
+        }
+    }
     for c in &job.caches {
         if let Ok(mut rd) = std::fs::read_dir(c) {
             if rd.next().is_some() {
@@ -93,17 +100,35 @@ pub fn wipe(copy: &Value) {
     }
 }
 
-/// The job's own install, unchanged and untraced, with its own exit code (component 7).
-fn fallback(job: &Job, argv: &Option<Vec<String>>) -> (i32, f64) {
+/// The job's own install, unchanged and untraced, with its own exit status (component 7). Returns (exit code as a
+/// shell shows it, the signal that killed the command if any, seconds).
+fn fallback(job: &Job, argv: &Option<Vec<String>>) -> (i32, Option<i32>, f64) {
+    use std::os::unix::process::ExitStatusExt;
     let t = Instant::now();
-    let rc = match argv {
-        Some(a) if !a.is_empty() => std::process::Command::new(&a[0]).args(&a[1..]).status().map(|s| s.code().unwrap_or(-1)).unwrap_or(127),
+    let (rc, sig) = match argv {
+        Some(a) if !a.is_empty() => match std::process::Command::new(&a[0]).args(&a[1..]).status() {
+            Ok(s) => (crate::util::exit_code(&s), s.signal()),
+            Err(_) => (127, None),
+        },
         _ => {
             let env = crate::util::proc_env();
-            crate::util::run_steps(&job.install_steps(), &job.root(), &env, None).0
+            (crate::util::run_steps(&job.install_steps(), &job.root(), &env, None).0, None)
         }
     };
-    (rc, secs(t))
+    (rc, sig, secs(t))
+}
+
+/// D7: the light path is taken only when the argv given is exactly the keyed command.
+fn argv_is_keyed(job: &Job, argv: &Option<Vec<String>>) -> bool {
+    match argv {
+        None => true,
+        Some(a) if a.is_empty() => true,
+        Some(a) => {
+            job.install.len() == 1
+                && (a.join(" ") == job.install[0]
+                    || (a.len() == 3 && a[0] == "bash" && a[1] == "-c" && a[2] == job.install[0]))
+        }
+    }
 }
 
 /// Exec the given command (or the job's install steps) as today's job does: same argv, same env, same exit code.
@@ -135,7 +160,12 @@ pub fn cmd(job: &Job, argv: Option<Vec<String>>) -> i32 {
     let reason: String;
     let gate = crate::gate::frozen(&job.install);
     let mut restored = false;
+    let keyed = argv_is_keyed(job, &argv);
     match gate {
+        _ if !keyed => {
+            reason = format!("the command given differs from JOB.json install (D7): it runs as given, with no copy: {}", argv.as_ref().map(|a| a.join(" ")).unwrap_or_default());
+            rec["needs_build"] = json!(false);
+        }
         Err(c) => {
             reason = format!("the install is not frozen (F-1): {c}");
             rec["needs_build"] = json!(false);
@@ -185,11 +215,13 @@ pub fn cmd(job: &Job, argv: Option<Vec<String>>) -> i32 {
             }
         }
     }
+    let mut signal = None;
     let exit = if restored {
         0
     } else {
-        let (rc, s) = fallback(job, &argv);
+        let (rc, sig, s) = fallback(job, &argv);
         seconds.insert("install".into(), json!(s));
+        signal = sig;
         rc
     };
     seconds.insert("total".into(), json!(secs(t0)));
@@ -198,6 +230,16 @@ pub fn cmd(job: &Job, argv: Option<Vec<String>>) -> i32 {
     rec["exit"] = json!(exit);
     rec["seconds"] = Value::Object(seconds);
     rec["summary"] = json!(if restored { "preparation reused".to_string() } else { format!("full install: {reason}") });
+    if let Some(sig) = signal {
+        rec["signal"] = json!(sig);
+    }
     job.write_rec("install.json", &rec);
+    if let Some(sig) = signal {
+        // D6: the install was killed by a signal: the caller sees the same signal (as with exec, switch off)
+        unsafe {
+            libc::signal(sig, libc::SIG_DFL);
+            libc::raise(sig);
+        }
+    }
     exit
 }
