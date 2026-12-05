@@ -639,3 +639,11 @@ The coordinator's order (05:05): probe RL1 (e1), a prototype, not an exam run. D
 - CAPDUMP of every differing relation at every hold, in serial and fresh-at-k (security_events alone at 6 holds cost about 3 s per dump);
 - `%a` (application_name) in the log prefix, with the harness's connections named;
 - a scratch copy of each hold's dumped rows, for B2's rolled-back INSERTs and `count(*)` checks.
+
+**Refinement (coordinator 08:01, rule 10): a user `CREATE CONSTRAINT TRIGGER` reads no row when created,** and is tracked like `CREATE TRIGGER` (`rl3.py`, `RL3_CTRIG=tracked`). F27's `tl_fail_commit` and F45's `lo_fail_commit` run the same `RAISE EXCEPTION 'injected failure'` bodies, which name no relation.
+- **Under all the round-2 patches above: no change.** P2-B4 and I3 already close every cut (i) cleared, so (i) S 1 (1 cut), (ii) S 1, (iii) S 3 (27 cuts, 287.3 s).
+- **On the pre-patch rules (RL3b's utility rule, logged writes as rows), for reference** (`rl3-r211-ctrig.txt/.json`, MEASURED):
+  - (i) S 1 (5 cuts: 106; 107-110 by e1), longest 575.3 s;
+  - (iii) S 10 (48 cuts), longest 84.4 s. Both unchanged.
+  - The residual shrinks to **signing_keys (44 cuts) and security_events (26 cuts)**. The global `signing_keys` read (F18, F92) and security_events' reads now decide every cut e1 does not clear.
+  - Step 4: all 1592 inserts stay CLEARED.

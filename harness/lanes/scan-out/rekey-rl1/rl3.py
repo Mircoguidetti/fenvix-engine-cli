@@ -244,6 +244,8 @@ def ukind(sql):
 def util_reads(sql, diff):
     k = ukind(sql)
     if k in ('LOCK TABLE', 'CREATE/DROP FUNCTION', 'CREATE/DROP TRIGGER'): return set()
+    # coordinator 08:01 (rule 10): a user CREATE CONSTRAINT TRIGGER reads no row when created; it is tracked like CREATE TRIGGER
+    if k == 'CREATE CONSTRAINT TRIGGER' and os.environ.get('RL3_CTRIG') == 'tracked': return set()
     if k in ('ADD CONSTRAINT', 'VALIDATE CONSTRAINT', 'CREATE UNIQUE INDEX', 'ALTER COLUMN'): return tables_in(sql) & set(diff)
     if k == 'TRUNCATE':
         t = tables_in(sql); return (t | {ch for ch, _, par, _ in fks if par in t}) & set(diff)
@@ -402,7 +404,7 @@ def main():
         writers = sorted({sA[i]['k'] for i in range(len(sA)) if sA[i]['ns'] < t and sA[i]['w'] and sA[i]['w'][0] in set(out['B']) and sA[i]['k'] is not None})
         res[k] = {'differing': sorted(diff), 'reads_A': out['A'], 'reads_B': out['B'], 'why_B': out['whyB'], 'writers_B': writers, 'replay_s_B': round(sum(dur.get(x, 0) for x in writers), 1)}
         print('cut %3d %-45s diff %2d | READ A %2d B %2d %s | writers(B) %d files, %.1f s' % (k, inv.get('F%d' % k, '?')[:45], len(diff), len(out['A']), len(out['B']), ','.join(out['B'])[:80], len(writers), res[k]['replay_s_B']))
-    json.dump({'cuts': res, 'dur': dur}, open(OUT + '/rl3-%s.json' % TAG, 'w'))
+    json.dump({'cuts': res, 'dur': dur}, open(OUT + '/rl3-%s%s.json' % (TAG, '-ctrig' if os.environ.get('RL3_CTRIG') == 'tracked' else ''), 'w'))
     # counterfactual S
     times = d['times_s']
     for variant in ('A', 'B'):
