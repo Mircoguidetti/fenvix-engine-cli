@@ -2243,7 +2243,7 @@ found alive and killed. They sat in their own pid, mount and net namespaces and 
 ## CL-A2: a name relative to a dirfd, resolved through the fd map
 
 The order is new-brain d6786df, `main-eng-review-cross-lane-rule-20261205.md`, "Amendment after yourtal's re-probe on
-1e76c87", CL-A2. The fixtures came first (49d0a3c-era `mk.py`; dirfds closed in 60a70f4). The fix is 109d287 (code),
+1e76c87", CL-A2. The fixtures came first (f4749e4; their dirfds closed in 60a70f4). The fix is 109d287 (code),
 and the commit tested is **60a70f4**. Every result below is MEASURED in this container. The runs are in
 `scan/crosslane/cla2/` (`pin-*` on the pin candidate e261299, `fix-*` on 60a70f4).
 
