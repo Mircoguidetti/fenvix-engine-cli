@@ -46,7 +46,11 @@ Limits of this audit, written down rather than implied:
 * it covers resolution through `package.json` fields and file extensions, which is what the two runners do. A
   resolution that crosses a symlink (pnpm's store) would add a `readlink` of a named path — the same argument
   covers it, but it was not measured here;
-* it covers version 1.13.0 on `linux-x64-gnu`. A different version or platform binding is a different binary;
+* it covers version 1.13.0 on `linux-x64-gnu`. A different version or platform binding is a different binary.
+  Since block J (J-1, 2026-12-05) the engine enforces the version: the binding is accepted only when the
+  `package.json` of its package says `1.13.0` (`NODE_AUDITED_NATIVE_VERSIONED`); any other version, or a
+  `package.json` that cannot be read, is NOT PROVEN. Before that, the path match accepted any version.
+  MEASURED: unrs 1.11.1 under jest 30.5.2 gives `NOT PROVEN` 24 of 24 (`node/test/jest30-unrs-audit.test.js`);
 * it is a measurement of the syscalls this extension makes while resolving, not a proof about its code.
 
 ### `node:wasi` (not an addon, but the same question)

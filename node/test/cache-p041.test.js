@@ -276,13 +276,25 @@ for (const runner of RUNNERS) {
         'pre.cjs': 'globalThis.__preloadedAt = Date.now();\n', 'v.txt': '1',
       });
       const env = { NODE_OPTIONS: `--require ${path.join(dir, 'pre.cjs')}` };
-      // Both runners give the per-file reason here. A Jest run that is asked for lanes by name refuses the WHOLE
-      // project instead ("NODE_OPTIONS preloads run in Jest workers before the capture", in the summary's
-      // `misses`), because the preload then runs in every worker before the capture -- strictly stronger, and
-      // measured as limit P5 in docs/LIMITS.md. That is not this run: since Jest keeps the proof by default
-      // (node/src/jest/cli.js) a defaulted `--det` run has one lane, so the per-file detection applies.
+      // In one lane both runners give the per-file reason. Jest in lanes -- its DEFAULT since block J (J-1, the
+      // stale Jest 30 refusal removed) -- refuses the WHOLE project instead ("NODE_OPTIONS preloads run in Jest
+      // workers before the capture", in the summary's `misses`), because the preload then runs in every worker before
+      // the capture: strictly stronger, limit P5 in docs/LIMITS.md. Both are checked.
+      const one = runner === 'jest' ? ['--det-workers=1'] : [];
       refusalIsSound(runner, dir, fileOf(runner, 'a'),
-        /a preload module read the clock or OS entropy before Level 0/, { 'v.txt': '2' }, { env });
+        /a preload module read the clock or OS entropy before Level 0/, { 'v.txt': '2' }, { env, args: one });
+      if (runner === 'jest') {
+        write(dir, { 'v.txt': '1' });
+        fs.rmSync(path.join(dir, '.detjs'), { recursive: true, force: true });
+        const l1 = run(runner, dir, ['--det-workers=2'], { env });
+        assert.equal(l1.status, 0, show(l1));
+        assert.match(JSON.stringify(l1.summary.misses), /NODE_OPTIONS preloads run in Jest workers before the capture/, show(l1));
+        const l2 = run(runner, dir, ['--det-workers=2'], { env });
+        assert.ok(!reused(l2).includes(fileOf(runner, 'a')), `never reused in lanes\n${show(l2)}`);
+        write(dir, { 'v.txt': '2' });
+        const l3 = run(runner, dir, ['--det-workers=2'], { env });
+        assert.notEqual(l3.status, 0, `the cached run in lanes fails like a fresh one\n${show(l3)}`);
+      }
     });
 
     test('G-1585 loader: an off-thread loader (module.register in an --import preload) makes the tests never reused, and no longer breaks the run', T, () => {

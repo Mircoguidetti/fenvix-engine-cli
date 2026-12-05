@@ -807,15 +807,45 @@ pub const NODE_AUDITED_NATIVE: &[&str] = &[
     "/detjs.linux-x64.node",
     "/detjs.linux-arm64.node",
     "/detjs.darwin-arm64.node",
-    // jest 30's module resolver (`jest-resolve` -> `unrs-resolver`), which is also vitest's. Without this
-    // entry NO test of a jest 30 suite can ever be proven, cached or spread across cores, because the runner
-    // loads it before the first test runs.
-    "/node_modules/@unrs/resolver-binding-",
 ];
 
-/// Whether the addon at this path is one of the audited ones ([`NODE_AUDITED_NATIVE`]).
+/// Audited native addons whose audit holds for ONE version only: (marker in the path, version measured). The
+/// marker alone says which package the addon belongs to, not which binary it is, and a different version is a
+/// different binary nobody measured. So the version is read from the package's own `package.json` (the
+/// directory the marker opens), and any other version -- or a `package.json` that cannot be read or carries no
+/// version -- is NOT audited, so the test is NOT PROVEN (default-deny). Evidence in docs/NATIVE-AUDITS.md.
+pub const NODE_AUDITED_NATIVE_VERSIONED: &[(&str, &str)] = &[
+    // jest 30's module resolver (`jest-resolve` -> `unrs-resolver`), which is also vitest's. Without this
+    // entry NO test of a jest 30 suite can ever be proven, cached or spread across cores, because the runner
+    // loads it before the first test runs. Measured at 1.13.0 only (block J, J-1: before it, the path match
+    // accepted any version).
+    ("/node_modules/@unrs/resolver-binding-", "1.13.0"),
+];
+
+/// Whether the addon at this path is one of the audited ones ([`NODE_AUDITED_NATIVE`], or
+/// [`NODE_AUDITED_NATIVE_VERSIONED`] at the audited version).
 pub fn node_native_audited(path: &str) -> bool {
-    NODE_AUDITED_NATIVE.iter().any(|m| path.contains(m))
+    if NODE_AUDITED_NATIVE.iter().any(|m| path.contains(m)) {
+        return true;
+    }
+    let norm = path.replace('\\', "/");
+    for (marker, version) in NODE_AUDITED_NATIVE_VERSIONED {
+        // the LAST occurrence: a pnpm store path nests node_modules, and the package is the innermost one
+        if let Some(i) = norm.rfind(marker) {
+            let rest = &norm[i + marker.len()..];
+            let Some(slash) = rest.find('/') else { return false };
+            let pkg_dir = &norm[..i + marker.len() + slash];
+            return package_version(pkg_dir).as_deref() == Some(*version);
+        }
+    }
+    false
+}
+
+/// The `version` field of `<dir>/package.json`, or None when it cannot be read.
+fn package_version(dir: &str) -> Option<String> {
+    let text = std::fs::read_to_string(format!("{dir}/package.json")).ok()?;
+    let v: serde_json::Value = serde_json::from_str(&text).ok()?;
+    v.get("version")?.as_str().map(str::to_owned)
 }
 
 /// Builtin modules that reach outside state: every export must be named below, and anything unnamed makes the
@@ -1116,6 +1146,13 @@ fn derive_surface_digest() -> String {
             buf.extend_from_slice(s.as_bytes());
             buf.push(0);
         }
+    }
+    buf.extend_from_slice(&(NODE_AUDITED_NATIVE_VERSIONED.len() as u64).to_le_bytes());
+    for (m, v) in NODE_AUDITED_NATIVE_VERSIONED {
+        buf.extend_from_slice(m.as_bytes());
+        buf.push(b'@');
+        buf.extend_from_slice(v.as_bytes());
+        buf.push(0);
     }
     // the per-name arms, probed through the public entry points so the digest follows any change to them
     for (m, q) in PROBE_NAMES {
@@ -1787,6 +1824,32 @@ mod tests {
     fn a_native_extension_is_controlled_only_when_it_was_audited() {
         assert!(CONTROLLED_NATIVE.contains(&"detpy._core"));
         assert!(!CONTROLLED_NATIVE.contains(&"lxml.etree"));
+    }
+
+    #[test]
+    fn the_unrs_resolver_is_audited_only_at_the_measured_version() {
+        let tmp = tempfile::tempdir().unwrap();
+        let mk = |root: &std::path::Path, version: Option<&str>| -> String {
+            let pkg = root.join("node_modules/@unrs/resolver-binding-linux-x64-gnu");
+            std::fs::create_dir_all(&pkg).unwrap();
+            if let Some(v) = version {
+                std::fs::write(pkg.join("package.json"), format!("{{\"name\":\"x\",\"version\":\"{v}\"}}")).unwrap();
+            }
+            pkg.join("resolver.linux-x64-gnu.node").to_string_lossy().into_owned()
+        };
+        let ok = mk(&tmp.path().join("a"), Some("1.13.0"));
+        assert!(node_native_audited(&ok));
+        // any other version is a different binary nobody measured
+        assert!(!node_native_audited(&mk(&tmp.path().join("b"), Some("1.11.1"))));
+        assert!(!node_native_audited(&mk(&tmp.path().join("c"), Some("1.13.0-rc.1"))));
+        // no package.json, or one without a version: not audited
+        assert!(!node_native_audited(&mk(&tmp.path().join("d"), None)));
+        // pnpm's store layout: the innermost package is the one read
+        let pnpm = tmp.path().join("e/node_modules/.pnpm/@unrs+resolver-binding-linux-x64-gnu@1.13.0");
+        assert!(node_native_audited(&mk(&pnpm, Some("1.13.0"))));
+        // the engine's own addon needs no version
+        assert!(node_native_audited("/x/node/detjs.linux-x64.node"));
+        assert!(!node_native_audited("/x/node_modules/some-addon/build/Release/a.node"));
     }
 
     #[test]

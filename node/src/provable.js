@@ -96,6 +96,36 @@ const PREARM = new Set([
   'v8', 'vm', 'tty', 'async_hooks', 'readline', 'readline/promises',
 ]);
 
+/**
+ * Paths of the native addons (`.node` shared objects) this JavaScript context has already loaded.
+ *
+ * Main thread: the process report, which lists every shared object the process has mapped -- complete, whoever
+ * loaded it. Worker thread: the process report would also list what the MAIN thread loaded (Vitest's threads
+ * pool: rolldown, the bundler's binding), and a worker's JavaScript can reach an addon only through a dlopen of
+ * its own, which the wrapper above sees from the sensor's start. So a worker thread takes what IT loaded before
+ * the sensor from its own module cache (every `require` of a `.node` file is there). Declared residual: a direct
+ * `process.dlopen` (not through `require`) made in a worker thread before the sensor started is not seen; only
+ * the runner's worker bootstrap and the engine run there before it.
+ */
+function loadedAddons() {
+  let main = true;
+  try { main = require('node:worker_threads').isMainThread; } catch { main = true; }
+  const out = new Set();
+  try {
+    for (const k of Object.keys(require.cache)) if (/\.node$/i.test(k)) out.add(k);
+  } catch { /* the cache is a plain object: never fails */ }
+  if (!main) return [...out];
+  let objs;
+  try {
+    objs = process.report.getReport().sharedObjects;
+  } catch {
+    return ['<the process report could not be taken: the addons loaded before the sensor are unknown>'];
+  }
+  if (!Array.isArray(objs)) return ['<the process report lists no shared objects: the addons loaded before the sensor are unknown>'];
+  for (const f of objs) if (typeof f === 'string' && /\.node$/i.test(f)) out.add(f);
+  return [...out];
+}
+
 /** Builtin modules this sensor has already looked at. */
 const armed = new Set();
 
@@ -285,6 +315,19 @@ function install(patcher, notePut) {
       if (!audited) report('native', String(filename));
       return realDlopen.call(this, module_, filename, ...rest);
     });
+  }
+
+  // the addons ALREADY loaded when the sensor started. Escaping by timing is not a reason (the engine's own addon
+  // is listed for exactly that): in band, Jest 30 loads its native resolver in the main process before the sensor
+  // is installed, so an unaudited unrs version came out IDENTICAL at --det-workers=1 while it was NOT PROVEN in
+  // lanes (MEASURED, block J, J-1: jest 30.5.2 + unrs 1.11.1, two in-band runs, `covered by Level 0: 24`). The
+  // process report lists every shared object the process has mapped; a `.node` one is an addon, judged by the
+  // same audited check as a later dlopen. A report that cannot be taken is itself the gap: nothing is known about
+  // what was loaded, so the run is marked rather than trusted.
+  for (const f of loadedAddons()) {
+    let audited = false;
+    try { audited = native.provableNativeAudited(f); } catch { audited = false; }
+    if (!audited) report('native', f);
   }
 
   // the unknown modules already loaded when the sensor started: reported without the project-site filter,
