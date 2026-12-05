@@ -1,0 +1,7 @@
+side 2 statements on security_events 2868 | writer inserts 27 | writer owners {'tenant_id': 11, 'application_id': 11, 'actor_id': 11}
+files after the writer with a statement on security_events: 79 | READS the writer rows: [32, 52]
+by class: {('INSERT-VALUES', ''): 2050, ('CLEARED', 'tenant_id = bound value outside the writer'): 12, ('CLEARED', 'application_id = bound value outside the writer'): 85, ('CLEARED', 'subject_end_user_id = bound value outside the writer'): 1, ('READS', 'OR in WHERE'): 2, ('READS', 'no owner equality'): 2, ('CLEARED', 'actor_id = bound value outside the writer'): 3, ('READS', 'join'): 4}
+  F32 test/list-pagination.test.ts | OR in WHERE | SELECT "public"."security_events"."id", "public"."security_events"."tenant_id", "public"."security_events"."application_id", "public"."security_events"."actor_t
+  F32 test/list-pagination.test.ts | OR in WHERE | SELECT COUNT(*) AS "_count._all" FROM (SELECT "public"."security_events"."id" FROM "public"."security_events" WHERE ("public"."security_events"."tenant_id" = $1
+  F32 test/list-pagination.test.ts | no owner equality | SELECT COUNT(*) AS "_count._all" FROM (SELECT "public"."security_events"."id" FROM "public"."security_events" WHERE 1=1 OFFSET $1) AS "sub"
+  F52 test/app-stats.test.ts | join |  SELECT (SELECT "billing_config" FROM "applications" WHERE "id" = $1) AS billing_config, eu.total AS users_total, eu.verified AS users_verified, eu.new_7d AS us

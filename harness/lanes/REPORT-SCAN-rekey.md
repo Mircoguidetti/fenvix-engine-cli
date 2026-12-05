@@ -411,3 +411,87 @@ The coordinator's order (05:03): one recompute on saved data only, for both reke
 - **det-2's cut 106 is not from the counterfactual.** scan.json holds it already: "held by the read-set rule", because the slice that starts at F106 (`test/operator-oauth-rekey-provider.test.ts`) reads or writes none of its differing relations. In det-1 the same cut fails on the read-set ("relation public.security_events differs and slice 2 read or wro…"), so it holds in one run of two. Without it det-2 is the same as det-1 (8 cuts, S 2).
 
 **The last file whose cut can still be provable once F16 has run:** in `ub_fp_only`, none after F16 (`support-cases.test.ts`). The last provable cut is the one at F15 (`test/operator-mcp-write-tier-escalation.test.ts`); cut 16 fails on service bytes, and every cut from F17 names security_events. Past F16, only the read-set rule can still hold a cut, as F106 (`operator-oauth-rekey-provider.test.ts`) did in det-2 but not in det-1.
+
+## RL1 row-level read-set (scan-b, 2026-12-05)
+
+The coordinator's order (05:05): probe RL1 (e1), a prototype, not an exam run. Do the files after F16 read F16's `security_events` rows at all? Nothing else ran on the machine.
+
+**Run.**
+- `/srv/rl1/rl1.sh` (copied to `scan-out/rekey-rl1/rl1.sh`): rekey 1/4 `SERIAL2=1` on a scratch copy of b3439cb (`/srv/rl1`), into `/srv/tri/rekey-rl1-1`. Started 05:06:12, done 05:50 UTC. Boot 2a361110.
+- **The one change, by name** (`run_lane_m.sh` line 81, copied to `scan-out/rekey-rl1/run_lane_m.sh`): every lane-side Postgres starts with `-c log_statement=all -c log_line_prefix=%m_[%p]_ -c log_parameter_max_length=-1`. Before, it was `log_statement=all` with that prefix, only for Probe Q's lane mode.
+- CAPDUMP: `security_events` at F16, F17, F36, F60, F90 and F110.
+
+**Run figures** (MEASURED):
+
+| Phase | ms |
+|---|---|
+| prep | 5543 |
+| pgcopy | 1768 |
+| store | 26 |
+| index | 27408 |
+| prelude | 44028 |
+| lanes | 1002852 |
+| verify | 47 |
+| fresh | 704647 |
+| analysis | 547870 |
+| total | 2353414 |
+
+- `rec/serial2.txt` 1; 109 `rfp-F<k>.items` in rec/1 and in rec/2.
+- Statement logs: 71.6 MB per serial side (`rec/1/pg.log`, `rec/2/pg.log`).
+- Classes: noise removed gives S 1; leftover or mixed removed gives 59 cuts, S 10 (`classes.txt`).
+- **Disk:** the root volume filled during the fresh and analysis phases. To keep the run alive I removed my own scratch copies that can be recreated: `/srv/ic-repro`'s node_modules, the `/srv/eng-d551` worktree (d551a00c stays installed), `/srv/pz1`, `/srv/m0t`, `/srv/xl`, and two byte-identical copies of recorded runs in `/srv/e3b`, whose originals are kept in `/srv/tri`. The analysis logs show no ENOSPC, and the run completed.
+
+**Method** (`scan-out/rekey-rl1/rl1.py`; outputs `rl1-side<A|B>-W<writer>.txt/.json`):
+- **Statements:** every `statement:` and `execute …:` line of the lane log, with its `DETAIL: parameters`.
+- **File windows:** from `holdtimes`. File k runs from the `ack` of the previous main hold to `arr Fk`.
+- **The writer's owners:** tenant_id, application_id, actor_id and subject_end_user_id of every `security_events` INSERT in its window.
+- **Classification of a later statement on `security_events`:**
+  - **CLEARED** only by a WHERE without OR that holds an equality or IN on an owner column whose bound values are all outside the writer's owners.
+  - **A plain `INSERT … VALUES`** reads no row and is counted apart.
+  - **Everything else READS:** no WHERE, OR, an unresolved join, no owner equality.
+  - The harness's own fingerprint queries (`string_agg`) are left out.
+
+**1. The differing rows at F17** (CAPDUMP, A against B):
+
+| Hold | security_events rows A / B |
+|---|---|
+| F16 | 1058 / 1066 |
+| F17 | 1144 / 1152 |
+| F36 | 1749 / 1757 |
+| F110 | 2736 / 2744 |
+
+- **This run's difference is not F16's.**
+  - F16's own rows are equal on both sides: between holds F16 and F17 each side gains 86 rows, all owned by F16's tenants and applications (16 tenants, 16 apps), with the same counts by (actor_type, type).
+  - The 8 rows that differ are B's extra `(operator, app.auth_config_updated)` events: 12 in B against 4 in A with ip `10.95.18.1`, the lane's mirrored interface. PKs e.g. `cmx9yllgg00d17ds0rqtaztvw`, `cmx9ylljj00dk7ds0tr1vs5vf`, `cmx9yllk400dl7ds0gpevtcpf`.
+  - **Owner:** all of them belong to one tenant and one application, both F9's.
+  - **Written by F9 = `test/email-send-control.test.ts`**, in the window of file 9.
+- **Mechanism (rekey 7e6f856):** `email-send-control.test.ts:679-743` runs ROUNDS of concurrent `PATCH …/auth-config` requests and accepts `[200, 409]`; each 200 records an event. So the count depends on how the race resolves: scheduling noise of the same kind as F16's (`support-cases.test.ts:335`), which in this run happened to resolve the same way on both sides.
+- So rekey 1/4 has **at least two scheduling-noise writers on `security_events`: F9 and F16.** Which one shows depends on the run (det-1 and det-2: F16; RL1: F9).
+
+**2. Later statements on `security_events`** (serial A; serial B gives the same files):
+
+| Writer | Statements after it | INSERT … VALUES | CLEARED | READS (as classified) |
+|---|---|---|---|---|
+| F16 (files 17…110, 73 files with a statement) | 1666 | 1592 | 64 (application_id 50, tenant_id 10, actor_id 4) | 8: F32 (4), F52 (4) |
+| F9 (files 10…110, 79 files) | | 2050 | 103 | the same 8: F32 and F52 |
+
+- **F52, `test/app-stats.test.ts`, is cleared by reading it.** Its 4 statements are one stats query with joins and subqueries. Its `security_events` part is `(SELECT count(*) … FROM "security_events" WHERE "application_id" = $19 AND "created_at" >= $20) se`, where $19 is F52's own application (not one of the writer's owners). It was marked READS only because the classifier does not resolve subqueries.
+- **F32, `test/list-pagination.test.ts`: READS.**
+  - Two statements are owner disjunctions (`WHERE (tenant_id = $1 OR application_id IN ($2))`), each value F32's own, which would clear on their own.
+  - Two have no owner filter: `SELECT … FROM "public"."security_events" WHERE 1=1 ORDER BY "created_at" DESC LIMIT $1 OFFSET $2` ($1 = 100) and `SELECT COUNT(*) … FROM "public"."security_events" WHERE 1=1 OFFSET $1`.
+- **So F32 is the only file after F9 or F16 that can see their rows.**
+
+**3. The counterfactual** (`bound_rl1.py`, output `bound_rl1.txt`).
+- Counterfactual 2 of "Bound with scheduling noise" (every classed item removable; the 26 unresolved items kept failing; security_events failing after its writer), with one exception: a cut k after the writer is accepted for security_events whenever no file from k on READS the writer's rows. Only F32 does, so security_events keeps failing at cuts up to 32 and is accepted from 33 on.
+
+| Run (noise writer) | Counterfactual 2 | RL1 |
+|---|---|---|
+| det-1 (F16) | 8 cuts, S 2, 419.5 s | **34 cuts, S 8, 110.1 s** (26 of them after cut 32) |
+| det-2 (F16) | 9 cuts, S 2, 404.0 s | **36 cuts, S 8, 109.6 s** |
+| rl1-1 (F9) | 6 cuts, S 2, 430.8 s | **33 cuts, S 6, 142.6 s** |
+
+- Row-level reads move rekey 1/4's bound from S 2 to S 6-8. What still closes cuts: F32's global read (cuts up to 32) and the 26 unresolved items, which are kept failing.
+
+**4. Reads of `security_events` without an owner filter:** one test. `test/list-pagination.test.ts` "… still flattens `total` next to `items`" (lines 338-362) calls the super-admin route `GET /api/v1/admin/metrics/security-events` (`SUPER_ADMIN_KEY`), which runs the two `WHERE 1=1` statements above: a list of the newest 100 rows and a count of the whole table.
+- The test checks only the response's shape (`'total' in data` is false, the envelope), not its content.
+- So the serial result does not vary with the other files' rows. The rows it reads do vary (F9's and F16's scheduling noise), and that is what closes the cuts before F33.
