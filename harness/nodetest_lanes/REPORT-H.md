@@ -1,4 +1,4 @@
-PARTIAL: card amendment 1: H-8 done (s4's 18 pass under detjs --det; P1 C 38/38), H-9 probe done (with the app clock real all 15 s2 tests pass, 3 runs, s2 82.6-86.1 s); H-10 delivered (c: every cut of s2 and s4 not used); H-13 done; H-11 pending (question to the coordinator open). Before the amendment (H-1..H-7, 3 lane jobs): 3 lane jobs on fenvix-app. Number 1, differences against serial per step: s1 0, s2 15, rls 0, s3 0, s4 18, s5 0 (the same 33 in all 3 runs); all 33 engine-caused (detjs Level 0: virtual process.pid, virtual time), the same 33 under the engine with no lanes; 0 lane-caused, 0 real. Number 2, the job against GitHub: 255 s DECLARED (H-5, the coordinator's API read) against 1359.9 s MEASURED here: 0.19x, FAR (serial here: 201.0 s, 0.148x), because every laned step went whole-job serial (WJ) under M0's rules, after lanes, verification and analysis.
+PARTIAL: card amendment 1: H-8 done (s4's 18 pass under detjs --det; P1 C 38/38), H-9 probe done (with the app clock real all 15 s2 tests pass, 3 runs, s2 82.6-86.1 s); H-10 delivered (c: every cut of s2 and s4 not used); H-13 done; H-14 bound computed: no L reaches 85 s on the whole job (88.2 s floor), L = 3 / 8 on the span from the database step; span to confirm before H-11. Before the amendment (H-1..H-7, 3 lane jobs): 3 lane jobs on fenvix-app. Number 1, differences against serial per step: s1 0, s2 15, rls 0, s3 0, s4 18, s5 0 (the same 33 in all 3 runs); all 33 engine-caused (detjs Level 0: virtual process.pid, virtual time), the same 33 under the engine with no lanes; 0 lane-caused, 0 real. Number 2, the job against GitHub: 255 s DECLARED (H-5, the coordinator's API read) against 1359.9 s MEASURED here: 0.19x, FAR (serial here: 201.0 s, 0.148x), because every laned step went whole-job serial (WJ) under M0's rules, after lanes, verification and analysis.
 
 # Block H: node:test lanes on fenvix-app (prototype, H-7)
 
@@ -330,3 +330,47 @@ Capture notes (stated, they change no verdict above): the first capture's sequen
 no `is_called`; fixed: one query per sequence); with `FULLDUMP=1` the harness's own dumps at every hold move the
 servers' counters, so c3's backstop reads on Supabase are the harness's and are not used (c2 shows those relations
 cleared). Fixtures MF1-MF26 / MP1-MP5 belong to M0's build and were not run here.
+
+### H-14 (card amendment 3): the zero-overhead bound per lane count (ESTIMATED; no new run)
+
+`h14.py`, output `results/h14.txt`. Per node:test step (s1-s5, H-4's steps too): each file's duration is its median
+over serial-1..3 (MEASURED, plain `node --test`, this machine): for isolation=process the file-level entry of the
+reporter (the file's whole process), for s3 (isolation=none) the sum of its top-level tests. The step's wall at L lanes
+is the longest contiguous slice of the linear partition into L slices (assign_m.py's), never less than its longest file;
+test:rls is one unit (2.5 s). s3's import phase (19.0 s: Node loads every file before the first test) is in no file's
+duration: lower = none of it in a lane, upper = all of it in every lane (each lane loads its own files; the CDK library
+load is shared by all of them, so upper is the likelier). Core-seconds = L x the job.
+
+Span from the database step to the last command (our measured span; non-laned commands = the database step 8.3 s,
+the two typechecks 4.2 + 3.9 s, api:lint 0.6 s, build 9.4 s = 26.4 s, serial medians):
+
+| L | s1 | s2 | rls | s3 lower / upper | s4 | s5 | job lower | job upper | core-s (lower) |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 1.8 | 26.6 | 2.5 | 11.8 / 30.7 | 13.8 | 0.4 | 83.3 | 102.2 | 250 |
+| 4 | 1.3 | 21.1 | 2.5 | 9.9 / 28.9 | 11.9 | 0.3 | 73.5 | 92.4 | 294 |
+| 8 | 0.7 | 10.9 | 2.5 | 6.4 / 25.4 | 11.9 | 0.2 | 59.0 | 78.0 | 472 |
+| 16 | 0.7 | 7.0 | 2.5 | 6.4 / 25.4 | 11.9 | 0.1 | 55.1 | 74.1 | 882 |
+| 32 | 0.7 | 6.1 | 2.5 | 6.4 / 25.4 | 11.9 | 0.1 | 54.2 | 73.2 | 1734 |
+
+The whole job, the span GitHub's 255 s covers (+ install and the lint/check steps before the database step: 34.0 s,
+light-measure's medians, MEASURED on its machine, cold install):
+
+| L | job lower | job upper | core-s (lower) |
+|---|---|---|---|
+| 3 | 117.3 | 136.3 | 352 |
+| 4 | 107.5 | 126.5 | 430 |
+| 8 | 93.1 | 112.0 | 745 |
+| 16 | 89.1 | 108.1 | 1426 |
+| 32 | 88.2 | 107.2 | 2824 |
+
+Floor (every laned step at its longest file): 54.2 s on our span, 88.2 s on the whole job.
+
+- Smallest L at or below 85 s: on our span, L = 3 by the lower variant (83.3 s) and L = 8 by the upper (78.0 s); on the
+  whole job, NONE: even at zero overhead and any L the job is 88.2 s or more, above 85 s. Which span H-15 reads decides
+  it: GitHub's 255 s is the whole job, so by the whole-job span this is H-12's stop line and H-11 is not built. I stop
+  here and ask the coordinator to confirm the span before building or not building H-11.
+- Core-seconds: GitHub 255 s on ubuntu-24.04 (vCPU UNKNOWN: 2 vCPU 510, 4 vCPU 1020 core-s); ours above. Price per
+  core-second UNKNOWN: recorded, not judged.
+- The bound leans low: plain `node --test` durations (the engine adds ~10 % on s2: 85-92 s against 77 s), no lane
+  setup, no sensor, no verification, no analysis; the database step here has its images cached (GitHub's took 42-44 s).
+  For comparison, the lane walls MEASURED under the sensor (section 2) were s2 ~44 s at L = 3 against 26.6 s here.

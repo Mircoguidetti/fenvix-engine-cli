@@ -1,0 +1,17 @@
+serial medians (MEASURED, this machine): prepare 8.3, gh-typecheck 4.2, s1 5.0, s2 77.0, rls 2.5, infra-typecheck 3.9, s3 51.1, s4 36.6, api-lint 0.6, build 9.4, s5 1.2; total 199.8
+files: s1 15 (longest 0.7 s, sum 4.7 s), s2 21 (longest 6.1 s, sum 77.0 s), s3 16 (longest 6.4 s, sum 32.2 s), s4 11 (longest 11.9 s, sum 36.6 s), s5 12 (longest 0.1 s, sum 1.1 s); s3 import phase 19.0 s
+non-laned commands (prepare = the database step, typechecks, api:lint, build): 26.4 s
+L | s1 | s2 | rls | s3 (lower: no import) | s3 (upper: whole import per lane) | s4 | s5 | job lower | job upper | core-s lower (L x job)
+3 | 1.8 | 26.6 | 2.5 | 11.8 | 30.7 | 13.8 | 0.4 | 83.3 | 102.2 | 250
+4 | 1.3 | 21.1 | 2.5 | 9.9 | 28.9 | 11.9 | 0.3 | 73.5 | 92.4 | 294
+8 | 0.7 | 10.9 | 2.5 | 6.4 | 25.4 | 11.9 | 0.2 | 59.0 | 78.0 | 472
+16 | 0.7 | 7.0 | 2.5 | 6.4 | 25.4 | 11.9 | 0.1 | 55.1 | 74.1 | 882
+32 | 0.7 | 6.1 | 2.5 | 6.4 | 25.4 | 11.9 | 0.1 | 54.2 | 73.2 | 1734
+floor (L = number of files: every laned step at its longest file): 54.2 s
+whole job (+ install and the lint/check prepare steps, light-measure MEASURED on its machine: 34.0 s):
+  L 3: lower 117.3 s, upper 136.3 s, core-s lower 352
+  L 4: lower 107.5 s, upper 126.5 s, core-s lower 430
+  L 8: lower 93.1 s, upper 112.0 s, core-s lower 745
+  L 16: lower 89.1 s, upper 108.1 s, core-s lower 1426
+  L 32: lower 88.2 s, upper 107.2 s, core-s lower 2824
+  floor: 88.2 s
