@@ -42,8 +42,12 @@ fi
 for i in $(seq 1 100); do [ -p $OUT/hold ] && break; sleep 0.05; done
 SUITES=$(grep -vE '^[[:space:]]*(#|$)' $B/.github/database-backed-suites.txt | tr '\n' ' ')
 t0=$(date +%s.%N)
+# ENGINE=1 (J-9): the same command inside the engine, as the build runs it: detjs (/srv/jl/detjs, this branch's node
+# shell) with --det, the job's services declared (FENVIX_JOB_SERVICES=2: Postgres and Redis, as CI's job has), so real
+# clocks and seeds on. Without it: Jest as CI runs it (npx jest).
+LAUNCH="npx jest"; [ -n "${ENGINE:-}" ] && LAUNCH="FENVIX_JOB_SERVICES=2 node $J/detjs/bin/detjs.js jest --det"
 TRACE="strace -f -qq --seccomp-bpf -ttt -e trace=connect,bind -o $OUT/net.trace"; [ -n "${SERIALREF:-}${NOSTRACE:-}" ] && TRACE=""
-$TRACE su runner -c ". $J/jobenv.sh; cd $B; JLANES_DIR=$OUT JLANES_BASE_ENV=$B/tests/helpers/db-release-environment.js JLANES_ROOT=$B npx jest --runTestsByPath $SUITES --ci --maxWorkers=1 --workerIdleMemoryLimit=1GB --verbose --forceExit --json --outputFile=$OUT/results.json --runner=$J/runner.js --testEnvironment=$J/holdenv.js" > $OUT/console.txt 2>&1
+$TRACE su runner -c ". $J/jobenv.sh; cd $B; JLANES_DIR=$OUT JLANES_BASE_ENV=$B/tests/helpers/db-release-environment.js JLANES_ROOT=$B $LAUNCH --runTestsByPath $SUITES --ci --maxWorkers=1 --workerIdleMemoryLimit=1GB --verbose --forceExit --json --outputFile=$OUT/results.json --runner=$J/runner.js --testEnvironment=$J/holdenv.js" > $OUT/console.txt 2>&1
 rc=$?
 t1=$(date +%s.%N)
 echo "QUIT x" > $OUT/hold; wait $CTL
