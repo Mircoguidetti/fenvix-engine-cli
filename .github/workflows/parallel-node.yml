@@ -32,6 +32,7 @@ on:
       - "node/test/jest30-unrs-audit.test.js"
       - "harness/jest-lanes/surface.js"
       - "harness/jest-lanes/surfdiff.js"
+      - "node/test/lazy-global-carry.test.js"
       - "node/src/parallel.js"
       - "node/src/vitest/**"
       - "node/src/jest/**"
@@ -73,6 +74,59 @@ jobs:
       - name: diff
         run: node harness/jest-lanes/surfdiff.js "$RUNNER_TEMP/s20.json" "$RUNNER_TEMP/s22.json"
 
+  # block J (Amendment 3 of the J card): node20 is NOT in AUDITED_RUNTIMES until parallel-p041 passes on Node 20. This
+  # job measures that with a CANDIDATE build: node20 is added to the table inside this job only (never committed),
+  # and the parallel tests run on Node 20. Its result decides whether node20 enters the table.
+  node20-candidate:
+    name: node 20 candidate (node20 added in this job only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: candidate table (this job only)
+        run: |
+          sed -i 's/"cpython3.14", "node22"/"cpython3.14", "node20", "node22"/' crates/detpy-core/src/provable.rs
+          grep -n 'pub const AUDITED_RUNTIMES' crates/detpy-core/src/provable.rs
+          grep -q '"node20", "node22"' crates/detpy-core/src/provable.rs
+      - name: build and install the engine
+        run: |
+          pip install maturin
+          pip install -e . --no-build-isolation
+          echo "FENVIX_HOME=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+      - name: node shell dependencies
+        working-directory: node
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts --legacy-peer-deps
+          npm install --no-audit --no-fund --ignore-scripts --legacy-peer-deps --no-save vite
+          git checkout -- package.json package-lock.json || true
+          npm run build
+      - name: runner support on Node 20 (declared engines)
+        working-directory: node
+        run: node -e "for (const p of ['vitest','vite','jest']) console.log(p, require(p + '/package.json').version, JSON.stringify(require(p + '/package.json').engines))"
+      - name: carried state of a lazy global
+        working-directory: node
+        run: node --test --test-concurrency=1 test/lazy-global-carry.test.js
+      - name: jest 30 native resolver
+        working-directory: node
+        run: node --test --test-concurrency=1 test/jest30-unrs-audit.test.js
+      - name: parallel regression tests, jest
+        working-directory: node
+        env:
+          DETJS_TEST_RUNNERS: jest
+        run: node --test --test-concurrency=1 test/parallel-p041.test.js
+      - name: parallel regression tests, vitest
+        if: always()
+        working-directory: node
+        env:
+          DETJS_TEST_RUNNERS: vitest
+        run: node --test --test-concurrency=1 test/parallel-p041.test.js
+
   matrix:
     name: node ${{ matrix.node }}
     runs-on: ubuntu-latest
@@ -80,7 +134,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ["20", "22", "24", "26"]
+        node: ["22", "24", "26"]
     steps:
       - uses: actions/checkout@v4
 

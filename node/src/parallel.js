@@ -738,8 +738,20 @@ function snapshotShared() {
       } else snap.set(`${m}.${k}`, v);
     }
   }
+  // A global defined lazily (Node's `defineLazyProperties`: an accessor whose first read redefines it as a data
+  // property holding the value it returned -- `TextDecoder` on Node 20) changes its descriptor without any file
+  // changing its value. `snap.acc` keeps which globals were accessors; `sameShared` takes accessor -> data as
+  // unchanged only when the OLD getter, called now, returns exactly the new data value (a Node lazy getter returns
+  // its cached value from then on). Any other change, a getter replaced or a value replaced, is still a change.
+  // MEASURED on Node 20.20.2 (CI run 47512033857): before this, every Jest file of a lane showed
+  // `CARRIED STATE globalThis.TextDecoder` and was never cached.
+  snap.acc = new Set();
   for (const k of Object.getOwnPropertyNames(globalThis)) {
-    try { const d = Object.getOwnPropertyDescriptor(globalThis, k); snap.set(`globalThis.${k}`, d && ('value' in d ? d.value : d.get)); } catch { /* ignore */ }
+    try {
+      const d = Object.getOwnPropertyDescriptor(globalThis, k);
+      snap.set(`globalThis.${k}`, d && ('value' in d ? d.value : d.get));
+      if (d && typeof d.get === 'function') snap.acc.add(`globalThis.${k}`);
+    } catch { /* ignore */ }
   }
   for (const k of ['umask', 'cwd', 'emitWarning', 'nextTick', 'exit', 'on', 'emit']) { try { snap.set(`process.${k}`, process[k]); } catch { /* ignore */ } }
   try { snap.set('process.cwd()', process.cwd()); } catch { /* ignore */ }
@@ -753,9 +765,21 @@ function ownWrapper(v) {
   try { return Reflect.ownKeys(v).some((k) => typeof k === 'string' && k.startsWith('__detjs')); } catch { return false; }
 }
 
+/** Whether key k holds the same state in snapshots a and b (see snapshotShared on lazy globals). */
+function sameShared(a, b, k) {
+  if (!a.has(k) || !b.has(k)) return false;
+  const x = a.get(k), y = b.get(k);
+  if (Object.is(x, y)) return true;
+  // a lazy global materialized: accessor in a, data in b, and a's getter yields b's value
+  if (a.acc && a.acc.has(k) && !(b.acc && b.acc.has(k)) && typeof x === 'function') {
+    try { return Object.is(Reflect.apply(x, globalThis, []), y); } catch { return false; }
+  }
+  return false;
+}
+
 function diffShared(a, b) {
   const out = [];
-  for (const [k, v] of b) if (!a.has(k) || !Object.is(a.get(k), v)) { if (!(a.has(k) && ownWrapper(v) && (ownWrapper(a.get(k)) || typeof a.get(k) === 'function'))) out.push(k); }
+  for (const [k, v] of b) if (!sameShared(a, b, k)) { if (!(a.has(k) && ownWrapper(v) && (ownWrapper(a.get(k)) || typeof a.get(k) === 'function'))) out.push(k); }
   for (const k of a.keys()) if (!b.has(k)) out.push(k);
   return out;
 }
@@ -774,7 +798,7 @@ function carriedBefore() {
     // a value an earlier file changed is carried until it is the baseline's again (detjs re-wrapping a user's
     // replacement at the next file start does not hide it: compared by identity, not filtered)
     for (const [k, by] of CARRY.changedBy) {
-      if (!(CARRY.base.has(k) && snap.has(k) && Object.is(CARRY.base.get(k), snap.get(k)))) out.push({ key: k, by });
+      if (!sameShared(CARRY.base, snap, k)) out.push({ key: k, by });
     }
     out.sort((x, y) => (x.key < y.key ? -1 : x.key > y.key ? 1 : 0));
   } else {
@@ -789,7 +813,7 @@ function carriedAfter(label) {
   if (!CARRY.before) return [];
   const snap = snapshotShared();
   const changed = diffShared(CARRY.before, snap);
-  for (const k of changed) if (!CARRY.base.has(k) || !Object.is(CARRY.base.get(k), snap.get(k))) CARRY.changedBy.set(k, label);
+  for (const k of changed) if (!sameShared(CARRY.base, snap, k)) CARRY.changedBy.set(k, label);
   CARRY.before = null;
   return changed;
 }
@@ -1097,5 +1121,5 @@ function collect(root, dir, keysIn, plan, { shared, planned, write = true } = {}
 
 module.exports = {
   PLACEMENT_VARS, workerCount, defaultWorkers, resolveWorkers, makePlan, readReplay, writeRunPlan, enter, leave, markDone, isFinished, installFootprint, skipDirs, footprintSkip,
-  carriedBefore, carriedAfter, collect, loadState, statePath, hazards, declaredNotShared,
+  carriedBefore, carriedAfter, sameShared, collect, loadState, statePath, hazards, declaredNotShared,
 };
