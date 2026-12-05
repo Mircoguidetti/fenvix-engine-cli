@@ -325,8 +325,8 @@ const SIMPLE = {
 const SIMPLE_WANT = { 'f1.test.ts > f1': 'passed', 'f2.test.ts > f2': 'passed' };
 
 /** Step 3 asked for and refused: the reason recorded, and the trace body byte-identical to step 3 off. */
-function refused(dir, reason) {
-  const { off, on, show } = pair(dir, SIMPLE_WANT, { expectOn: false });
+function refused(dir, reason, opts = {}) {
+  const { off, on, show } = pair(dir, SIMPLE_WANT, { ...opts, expectOn: false });
   if (!engine) return;
   assert.equal(on.step3.on, false, show());
   assert.match(String(on.step3.reason), reason, show());
@@ -337,6 +337,13 @@ test('S3-F10: an unlisted Vitest version (3.x) and a vm pool: step 3 off with th
   // protects= the version and pool allow-list (D-S3-6); fails_when= step 3 runs there, or the output differs
   refused(fixture('s3-f10-v3', { ...SIMPLE, 'vitest.config.mjs': cfg() }, '3.2.4'), /vitest 3\.2\.4/);
   refused(fixture('s3-f10-vmforks', { ...SIMPLE, 'vitest.config.mjs': cfg("pool: 'vmForks'") }), /pool vmForks/);
+});
+
+test('S3-I1 (lanes): a run in more than one lane: step 3 off with its reason, output as off', T, () => {
+  // protects= the P-S3-I1 outcome on rekey apps/api (--det-workers=2: the hazard list on was not the list off), so
+  // step 3 is off in that mode; fails_when= step 3 runs in a multi-lane run, or the output differs from off;
+  // no_claim= why the rekey lists differed (REPORT-F-BUILD.md 12.4)
+  refused(fixture('s3-i1-lanes', { ...SIMPLE, 'vitest.config.mjs': cfg("pool: 'forks'") }), /2 parallel lanes/, { args: ['--det-workers=2'] });
 });
 
 test('S3-F15 (r1-threads): the threads pool: step 3 off with its reason', T, () => {

@@ -47,14 +47,17 @@ function refuse(c, pr) {
 }
 
 /**
- * The decision for this run (null when step 3 is not asked for). `projects`: [{pr, c}]. Returns {on, reason,
- * eligible: [{pr, c, name}], refused: {name: reason}}.
+ * The decision for this run (null when step 3 is not asked for). `projects`: [{pr, c}]; `lanes`: the run's final lane
+ * count. Returns {on, reason, eligible: [{pr, c, name}], refused: {name: reason}}.
  */
-function decide({ version, projects, collect }) {
+function decide({ version, projects, collect, lanes = 1 }) {
   if (!wanted()) return null;
   const out = { on: false, reason: null, version, eligible: [], refused: {} };
   if (!VERSIONS.test(String(version))) { out.reason = `vitest ${version} is not in the step-3 list (2.1.x)`; return out; }
   if (collect) { out.reason = 'a collect-only run takes no batch'; return out; }
+  // P-S3-I1 on rekey apps/api with --det-workers=2: the hazard list and the trace bytes of step 3 on were not those of
+  // step 3 off (REPORT-F-BUILD.md 12.4); work order: step 3 is off in that mode, and the record says so (rule 6)
+  if (Number(lanes) > 1) { out.reason = `${lanes} parallel lanes (P-S3-I1: the hazard list on was not the list off on rekey apps/api, --det-workers=2)`; return out; }
   for (const { pr, c } of projects) {
     const name = pr && typeof pr.getName === 'function' ? pr.getName() : ((c && c.name) || ''); // Vitest's own rule
     const why = refuse(c, pr);
