@@ -177,8 +177,15 @@ class Vals:
 
 # ---------------------------------------------------------------- plans
 plans, refused = {}, collections.Counter()
+def several(sql):
+    """more than one statement in the text (outside quotes, dollar quotes and comments): never sent to EXPLAIN, since psql
+    would run the statements after the first."""
+    t = re.sub(r'--[^\n]*', ' ', sql); t = re.sub(r'/\*.*?\*/', ' ', t, flags=re.S)
+    t = re.sub(r'(\$\w*\$).*?\1', "''", t, flags=re.S); t = re.sub(r"'(?:[^']|'')*'", "''", t)
+    return len([x for x in t.split(';') if x.strip()]) > 1
 def explain(sql):
     if sql in plans: return plans[sql]
+    if several(sql): plans[sql] = ('REFUSED', 'SEVERAL', 'several statements in one text: not sent'); return plans[sql]
     if UTIL.match(sql): plans[sql] = 'UTIL'; return 'UTIL'
     r = subprocess.run(Q + ['-c', 'EXPLAIN (GENERIC_PLAN, VERBOSE, FORMAT JSON) ' + sql], capture_output=True, text=True)
     if r.returncode != 0:
