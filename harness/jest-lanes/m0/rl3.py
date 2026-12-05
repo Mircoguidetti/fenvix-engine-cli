@@ -187,7 +187,11 @@ def explain(sql):
     if sql in plans: return plans[sql]
     if several(sql): plans[sql] = ('REFUSED', 'SEVERAL', 'several statements in one text: not sent'); return plans[sql]
     if UTIL.match(sql): plans[sql] = 'UTIL'; return 'UTIL'
-    r = subprocess.run(Q + ['-c', 'EXPLAIN (GENERIC_PLAN, VERBOSE, FORMAT JSON) ' + sql], capture_output=True, text=True)
+    e = 'EXPLAIN (GENERIC_PLAN, VERBOSE, FORMAT JSON) ' + sql
+    if len(e) < 100000:
+        r = subprocess.run(Q + ['-c', e], capture_output=True, text=True)
+    else:   # block J: a text longer than the OS allows in argv goes through stdin (same single statement, same flags)
+        r = subprocess.run(Q + ['-f', '-'], input=e + ';', capture_output=True, text=True)
     if r.returncode != 0:
         kind = sql.lstrip().split(None, 1)[0].upper() if sql.strip() else '?'
         plans[sql] = ('REFUSED', kind, (r.stderr.strip().splitlines() or ['?'])[0][:160]); return plans[sql]

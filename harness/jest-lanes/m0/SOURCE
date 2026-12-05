@@ -3,3 +3,6 @@ One configuration edit, block J (J-5): rl3.py's scratch-server connection takes 
 RL3_DB (defaults: rekey's 'rekey' / 'rekey_test', as before). No rule of the judge was changed or added. rl3.py's
 b-seq is rekey's constant ("no sequence is named at any cut of rekey: (ii) = (i)"); on backenly, cuts whose differing
 items name a sequence are counted and reported as b-seq NOT computed.
+One plumbing edit, block J (J-5): rl3.py's explain() passes a text of 100000 characters or more to psql through stdin
+('-f -') instead of '-c' (backenly has statement texts longer than the OS allows in an argument list; rekey had none).
+The statement, the EXPLAIN options and psql's flags are the same; shorter texts are passed exactly as before.
