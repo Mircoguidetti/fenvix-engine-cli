@@ -27,6 +27,12 @@ All notable changes of the fenvix engine. One version for every component (`rele
   - `selfcert.generate(commonName, { notBefore, notAfter })` takes an optional validity.
 
 ### Fixed
+- Node: the one-lane re-run of hazard files keeps a `--det-order` selection. It dropped it with the user's order
+  file name, so the re-run ran every test of the hazard files, the excluded ones too, into the merged trace
+  (`repro-p041` "--det-order: exactly the listed tests" failed in lanes). Pass 2 now gets an order file of its own:
+  the listed tests of the hazard files, in the listed order. The runners' own name filters (Vitest/Jest `-t`, Jest
+  `--testNamePattern`, node:test `--test-name-pattern` / `--test-skip-pattern`) were already passed through, and
+  stay so. Tests: `node/test/rerun-selection.test.js`, `node/test/repro-p041.test.js`.
 - Node: a runner's report file holds the whole main run under detjs. (1) node:test in parallel lanes with
   `--test-reporter-destination=<file>`: every lane's driver opened the same file and the last one won (2 of 5 tests;
   plain `node --test` 5 of 5). Each lane now records its run() events (`src/nodetest/events.js`) and detjs writes the

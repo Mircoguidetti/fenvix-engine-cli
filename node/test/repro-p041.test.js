@@ -129,7 +129,19 @@ for (const runner of RUNNERS.filter((r) => r === 'vitest' || r === 'jest')) {
       const r = det(runner, dir, [`--det-order=${writeOrder(dir, [...order, `${I.a}::nope`])}`, '--det-outcomes=o.json']);
       const o = outcomes(dir);
       assert.deepEqual(o.order, order, r.out);
-      assert.deepEqual(ran(dir), ['b2', 'beforeAll-a', 'a4', 'a2', 'a3']);
+      // every pass ran exactly the listed tests, in the listed order: the first run and, when a and b meet as a
+      // cross-worker hazard in lanes (both write ./ran), the one-lane re-run of the hazard files, which keeps the
+      // selection (before: it ran a1 and b1 too, which the order excludes; coordinator 2026-12-05)
+      // (a pass in lanes runs a and b at the same time, so their lines interleave: there each file's own order holds)
+      const pass = ['b2', 'beforeAll-a', 'a4', 'a2', 'a3'];
+      const log = ran(dir);
+      assert.ok(log.length === pass.length || log.length === 2 * pass.length, JSON.stringify(log));
+      assert.deepEqual(log.slice(-pass.length), pass, JSON.stringify(log));
+      if (log.length > pass.length) {
+        const first = log.slice(0, pass.length);
+        assert.deepEqual(first.slice().sort(), pass.slice().sort(), JSON.stringify(log));
+        assert.deepEqual(first.filter((x) => !x.startsWith('b')), pass.filter((x) => !x.startsWith('b')), JSON.stringify(log));
+      }
       assert.deepEqual(o.order_missing, [`${I.a}::nope`]);
       assert.equal(o.order_regrouped, false);
       assert.equal(o.outcomes[I.a3], 'failed');

@@ -315,6 +315,7 @@ async function main(cmd, argv) {
   // merged trace held every record of the affected files twice, and the second copy of a file had seen the state
   // the first one left. `parseNodeArgs` is the same splitter the node:test shell itself uses, so flags that take a
   // separate value (`--test-reporter foo`) keep theirs instead of being read as patterns.
+  const set2 = new Set(affected);
   const fileArgs = cmd === 'jest'
     ? ['--runTestsByPath', ...affected.map((f) => path.resolve(root, f))]
     : affected.map((f) => path.resolve(root, f));
@@ -335,10 +336,24 @@ async function main(cmd, argv) {
   // pass 1's report of the whole run; which files' verdicts come from the re-run is printed below and is in the
   // outcomes file (mergeOutcomes)
   const kept = reportFilesTo(dropPatterns(rerunArgs(argv)), path.join(work, 'reports'));
+  // A --det-order selection narrows which tests run: pass 2 keeps it, as an order file of its own holding the listed
+  // tests of the hazard files in the listed order. Before, it was dropped with the user's file name (OWN), and the
+  // re-run ran every test of those files, the ones the user excluded too, into the merged trace (repro-p041 "--det-order:
+  // exactly the listed tests", 2026-12-05). The runners' own name filters (vitest/jest -t, --testNamePattern;
+  // node:test --test-name-pattern, --test-skip-pattern) are kept by rerunArgs as they are.
+  const orderArgs = [];
+  if (opts.order) {
+    let listed = [];
+    try { listed = fs.readFileSync(path.resolve(root, opts.order), 'utf8').split('\n').map((l) => l.trim()).filter(Boolean); } catch { /* none */ }
+    const own = listed.filter((id) => set2.has(fileOf(id)));
+    const op = path.join(work, 'rerun.order.txt');
+    fs.writeFileSync(op, own.map((id) => `${id}\n`).join(''));
+    orderArgs.push(`--det-order=${op}`);
+  }
   const args2 = cmd === 'vitest'
     ? [...process.execArgv, BIN, cmd, 'run', ...(['run', 'watch', 'dev'].includes(kept[0]) ? kept.slice(1) : kept),
-      '--det-workers=1', `--det-trace=${t2path}`, ...(o2path ? [`--det-outcomes=${o2path}`] : []), ...fileArgs]
-    : [...process.execArgv, BIN, cmd, ...kept, '--det-workers=1', `--det-trace=${t2path}`, ...(o2path ? [`--det-outcomes=${o2path}`] : []), ...fileArgs];
+      '--det-workers=1', `--det-trace=${t2path}`, ...(o2path ? [`--det-outcomes=${o2path}`] : []), ...orderArgs, ...fileArgs]
+    : [...process.execArgv, BIN, cmd, ...kept, '--det-workers=1', `--det-trace=${t2path}`, ...(o2path ? [`--det-outcomes=${o2path}`] : []), ...orderArgs, ...fileArgs];
   const r0 = phases.now();
   const p2 = spawnSync(process.execPath, args2, { cwd: root, env: env2, stdio: 'inherit' });
   phases.mark('rerun_one_lane', { count: affected.length, ms: phases.now() - r0 });
