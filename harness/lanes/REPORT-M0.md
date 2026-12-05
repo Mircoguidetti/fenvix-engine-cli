@@ -1882,5 +1882,14 @@ Two incidents during the runs, neither of which affects a result above:
 
 #### Pin candidate
 
-3bf0318 carries stages 1-2, O1, this fix and the reset-hold fix. Its toy 11/11 and port 7/7 checks on 4.1.12, 5.0.5,
-5.1.2 and guard 26432 run after the reset-hold fixtures; their results follow.
+3bf0318 carries stages 1-2, O1, this fix and the reset-hold fix. MEASURED, from /srv/fdh at 3bf0318 (the files are
+`scan/crosslane/fd/pin/check-*.txt` and `run-*.log`):
+
+| Vitest | toy fixtures | port fixtures |
+|---|---|---|
+| 4.1.12 | 11/11 PASS | 7/7 PASS |
+| 5.0.5 | 11/11 PASS | 7/7 PASS |
+| 5.1.2 | 11/11 PASS | 7/7 PASS |
+| 4.1.12, guard 26432 | 11/11 PASS | 7/7 PASS |
+
+No check failed and nothing was rerun. **3bf0318 is the pin candidate.** proto/ is unchanged since 3bf0318.
