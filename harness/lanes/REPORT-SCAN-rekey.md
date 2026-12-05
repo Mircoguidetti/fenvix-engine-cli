@@ -135,7 +135,7 @@ The full per-cut classes are the `cuts:` lists above. Per item, counted over the
 | webauthn_challenges | mixed | 24 | 1 | 0 | 23 |
 | webhook_endpoints | noise | 5 | 5 | 0 | 0 |
 
-- **Leftover or mixed (8 items):** security_events, signing_keys, tenant_mcp_refresh_tokens, tenant_oauth_auth_codes, tenant_oauth_clients, webauthn_challenges (all mixed); pg_class (leftover).
+- **Leftover or mixed (7 items):** security_events, signing_keys, tenant_mcp_refresh_tokens, tenant_oauth_auth_codes, tenant_oauth_clients, webauthn_challenges (all mixed); pg_class (leftover).
   - The 5 the p5 baseline named mixed are mixed here too, at 97 to 107 cuts each.
   - Each also has 1 to 3 noise-only cuts.
 - **Noise (25 items):** the rest. They differ serial A against serial B, and their count and sequence measures are equal fresh against serial wherever they differ.
@@ -185,7 +185,7 @@ The longest times are ESTIMATED (see Machine).
 
 ### Outcome (fixed in advance; reported, not acted on)
 
-**Leftover or mixed.** Removing them unlocks S 10. Removing noise unlocks nothing: every fingerprint-only cut names at least one mixed item, security_events or signing_keys.
+**Leftover or mixed.** Removing them unlocks S 10. Removing noise unlocks nothing: all 57 fingerprint-only cuts name security_events or signing_keys (both mixed). Checked on scan.json.
 
 By the rule fixed in Patch P step 5, **rekey 1/4's method is a' plus e1, with the cache-order question to `/plan-ceo-review` first.** Freezing at the source is not chosen for rekey. Nothing was acted on: no proof code was changed, and no item was masked.
 
