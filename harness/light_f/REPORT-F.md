@@ -1,4 +1,4 @@
-DONE: copies built, checked and run 3x on both apps; seconds removed at job start backenly 91.59 s (copy equal: yes), rekey 10.77 s (copy equal: yes); must-fail fixtures give new keys except rekey's migration (not read by any copied step); F-3 done
+DONE: step 1 prototype (backenly 91.59 s removed, rekey 10.77 s, restores equal); F-9: no prepare step is eligible on either app (every one makes a telemetry network call), 0 s removed; F-10: rekey's imports are ~590 small modules per file, about half evaluation and half rpc transport, no dominant module
 
 # Block F, step 1 prototype (card F-1 to F-5, amendments 1-3)
 
@@ -156,13 +156,88 @@ MEASURED, harness 5afd566d; 444 files, 4003 passed / 2 failed / 3 skipped; test 
   1931.93 s); this run gives 134.46 s with a test wall of 1435.89 s, the same machine type on another boot. One
   run, not a median: the split is the result, the absolute seconds are this boot's.
 
+## 9. F-9 (amendment 4): speed step 2, the prepare steps that read only repository files (MEASURED)
+
+Every non-database prepare step was traced like the install (`fprep.py trace`, on a restored install copy; harness
+2f58ce34), and judged by F-9: a step that reaches the network or writes outside what the copy restores stays a
+full run.
+
+| app | step | traced wall (s) | network | other | eligible |
+|---|---|---|---|---|---|
+| backenly | `npx prisma generate` | 4.88 | 1 GET `checkpoint.prisma.io` (Prisma telemetry) | writes repo tree + HOME | **no** |
+| backenly | pgvector (`sudo apt-get ...`) | 5.93 | 34 outbound connects (apt mirrors) | apt, dpkg, sudo; writes `/etc`, `/usr` | no |
+| backenly | PostgREST (`docker pull` / `docker cp`) | 0.92 | none (image cached) | docker daemon; writes runner temp | no |
+| rekey | `pnpm exec prisma generate --schema prisma/schema.prisma` | 2.87 | 1 GET `checkpoint.prisma.io` | writes repo tree + HOME | **no** |
+| rekey | `pnpm exec turbo run build --filter="./packages/*"` | 11.60 | 2 outbound connects: turbo telemetry (they vanish with `TURBO_TELEMETRY_DISABLED=1`, MEASURED; `turbo telemetry status`: Enabled) | writes repo tree (400 paths) | **no** |
+| rekey | `pnpm run test:prepare` (shared-types build + `prisma generate`) | 7.14 | 1 GET `checkpoint.prisma.io` | writes repo tree + HOME | **no** |
+
+**Result per app (the F-9 returns):**
+
+| app | seconds removed (median of 3) | restored outputs equal a fresh run | must-fail fixture |
+|---|---|---|---|
+| backenly | **0 s**: no eligible step (no timed runs needed: the job is the step-1 job of section 2) | n/a (no copy) | n/a (no prepare copy, so no key) |
+| rekey | **0 s**: no eligible step | n/a | n/a |
+
+Information only, NOT a verdict (`FX_WHATIF=telemetry`: the telemetry-only steps treated as eligible, to show what
+the coordinator would get if those calls were allowed; 3 fresh runs each, same check as F-1/F-1f/F-1i):
+- backenly `prisma generate`: the copy would be **equal** (restored = source, 0 paths; #1 vs #2 and #1 vs #3 only the
+  two Prisma HOME noise files; F-1h proof passed). It would remove 2.78-2.88 s per job (fresh step time; the
+  combined copy is the same 1,375,539,200 B as the install copy: `prisma generate` rewrites the client the install's
+  postinstall already wrote).
+- rekey's three steps: the copy would **not be equal**: two fresh runs differ in 14 files inside the tree,
+  `.turbo/cache/<hash>-meta.json` and `-manifest.json` for the 7 package builds (turbo's local cache metadata), plus
+  the two Prisma HOME files. Under F-1i a difference inside the tree needs a named line, so it would be full run
+  unless the coordinator names those files. Fresh time of the three steps 13.35-14.65 s; the combined restore
+  3.52 s (install + outputs).
+- Also seen: turbo keeps its telemetry state in `~/.config/turborepo/telemetry.json` (random `telemetry_id`,
+  `telemetry_salt`); it was created on this machine before this harness cleared HOME state, so a cold runner would
+  write it on every job.
+
+## 10. F-10 (amendment 4): rekey's imports, per module (measure only; nothing built)
+
+One full rekey run with the job's copies (`fcopy.py f10 rekey-dev__rekey 1`; started at HEAD eff1c49e, hook code as
+committed in 2f58ce34; MEASURED, boot f4e2e597): light-measure's pinned serial command with
+`vitest_config_f3.mjs` (main-process serving and transforms) and `vn_worker_hook.mjs` loaded with `--import` in the
+worker (per module: `eval` = the module's own top-level code, exclusive of nested module requests; `rpc` = the
+worker's `fetchModule` round trip, which contains the main process's `serving`; `ext` = Node's own import of an
+externalized dependency). 4003 passed / 2 failed / 3 skipped, test wall 1471.41 s. The hooks add time: imports
+151.62 s here against 134.46 s in the F-3 run.
+
+Whole run (443 files after the first): imports 151.62 s = eval 69.08 s + rpc 71.68 s (of which main-process
+serving 9.91 s, so ~61.8 s is the round trip itself) + ext 1.35 s + ~9.5 s not attributed (resolve calls, context
+set-up, hook cost); transforms in the setup windows 5.79 s.
+
+| file (chosen on this run's imports) | role | imports (ms) | modules | eval | rpc | serving | ext | transform in window |
+|---|---|---|---|---|---|---|---|---|
+| `test/trial-eligibility.test.ts` | median | 331.2 | 591 | 157.6 | 147.0 | 15.8 | 2.2 | 6.1 |
+| `test/device-sessions.test.ts` | median | 331.7 | 593 | 177.1 | 130.0 | 19.5 | 2.1 | 10.6 |
+| `test/billing-config-unavailable-currency.test.ts` | median | 331.8 | 593 | 177.1 | 126.6 | 17.0 | 2.1 | 5.1 |
+| `test/custom-email-templates.test.ts` | slowest | 3309.7 | 591 | 465.8 | 2531.6 | 2044.2 | 264.3 | 1998.4 |
+
+- **At the median the time is flat:** ~590 modules, ~0.27 ms eval and ~0.23 ms rpc each; the top 20 modules hold
+  69-98 ms of the ~330 ms. The largest single items: `apps/api/src/lib/openapi.ts` eval 33.7 ms (in one file),
+  `stripe.routes.ts` eval 15.8 ms, the test file's own rpc 5.8-11.5 ms (mostly serving: its transform), `setup.ts`
+  rpc 9.5 ms, `shared-types/dist/index.js` eval ~5.1 ms, `app.ts` eval ~3.5-4.2 ms.
+- **The slowest file is a cold file**, not a heavy one: its setup window holds 2.0 s of transforms (new modules
+  reached for the first time), 2.04 s of serving, and the first native import of dependencies
+  (`@simplewebauthn/server` 128 ms, `bullmq` 51 ms, `fastify` 29 ms); its evaluation is 466 ms.
+- **Top 20 modules over the whole run** (summed over files): `packages/shared-types/dist/index.js` 3.37 s eval +
+  0.59 s rpc (443 files), `tenant-applications.routes.ts` 1.52 + 1.05 s, `shared-types/dist/billing-log.js` 0.75 +
+  1.67 s, `app.ts` 1.66 + 0.25 s, `test/setup.ts` 0.72 + 0.92 s, `lib/client-ip.ts` 0.07 + 1.04 s, `auth.service.ts`
+  0.72 + 0.37 s, ... down to 0.59 s (full list in `runs/rekey-dev__rekey/f10-1.profile.json`). No module holds more
+  than ~3% of the imports.
+- So per-file setup on rekey is the re-import of the same ~590 modules in every file: about half their evaluation
+  and half the worker-to-main round trips (the main process's serving is only ~10 s of 72 s rpc). Transform
+  (cached) and Node's externalized dependencies are small.
+
 ## 7. Open points for the coordinator
 
 1. rekey's migration fixture gives no new key (section 5): correct by the trace, against the fixture's wording.
 2. backenly's database is a full load only because of Prisma's telemetry GET (amendment 2 keeps it so; cost here
    1.77-1.97 s plus the fresh service start).
-3. The prepare steps that read only repository files (`prisma generate`, `turbo run build`, card speed step 2) are
-   untouched: rekey 13.1-14.7 s, backenly 5.4 s per job remain.
+3. F-9: every repo-only prepare step makes a telemetry call (Prisma checkpoint, turbo telemetry), so none is
+   eligible; with telemetry allowed backenly's `prisma generate` would copy equal (~2.8 s), rekey's turbo cache
+   metadata (14 files under `.turbo/cache`) would still differ between two fresh runs (section 9).
 
 ## 8. History (kept as measured)
 
