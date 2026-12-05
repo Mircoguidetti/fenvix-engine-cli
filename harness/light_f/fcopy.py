@@ -257,7 +257,9 @@ def install_key(job, P, ctx, readset, env_names, net_pins):
         files[rel] = file_state(src, rel, rs.get(rel, "ok"))
     env = {n: ctx["env"].get(n, "<unset>") for n in sorted(env_names)}
     inp = {"cmds": job.get("install", []), "tools": tool_versions(job, ctx), "files": files, "env": env,
-           "net_pins": sorted(net_pins)}
+           "net_pins": sorted(net_pins),
+           # F-1a: the copy is restored at the absolute paths it was built at; they are part of the key
+           "paths": {"src": P["src"], "npm": P["npm"], "home": list(HOME_STATE)}}
     return canon(inp), inp
 
 
@@ -278,12 +280,15 @@ def lookup_install(job, P, ctx, ignore_verdict=False):
     if not idx:
         return {"hit": False, "declared_key": dk, "key": None, "why": "no index entry for the declared key",
                 "key_s": time.monotonic() - t0}
-    k, _ = install_key(job, P, ctx, idx["readset"], idx["env_names"], idx["net_pins"])
+    k, _ = install_key(job, P, ctx, idx["readset"], idx["env_names_key"], idx["net_pins"])
     hit = os.path.exists(os.path.join(STORE, "install", k, "copy.tar"))
     why = "" if hit else "no copy for the full key"
     v = jload(os.path.join(STORE, "install", "verdict", k + ".json"))
-    if hit and v and v.get("full_install") and not ignore_verdict:
-        hit, why = False, "F-1: two fresh installs differ (%s): full install" % ", ".join(v["paths"][:5])
+    if hit and not ignore_verdict:
+        if not v:
+            hit, why = False, "the copy has no check verdict yet: full install"
+        elif v.get("full_install"):
+            hit, why = False, "F-1: %s: full install" % v.get("why", "")
     return {"hit": hit, "declared_key": dk, "key": k, "why": why, "key_s": time.monotonic() - t0}
 
 
@@ -312,6 +317,10 @@ def walk(root, skip_git=True):
                     dirs.remove(n)
             elif os.path.isdir(p):
                 out[rel] = ("d", mode, "")
+            elif os.path.isfile(p) and n == ".modules.yaml":
+                # F-1f: the identity leaves out exactly the prunedAt and storeDir lines of .modules.yaml
+                lines = [l for l in open(p, "rb").read().split(b"\n") if not l.startswith((b"prunedAt:", b"storeDir:"))]
+                out[rel] = ("f", mode, "F-1f:" + hashlib.sha256(b"\n".join(lines)).hexdigest())
             elif os.path.isfile(p):
                 out[rel] = ("f", mode, sha256_file(p))
             else:
@@ -324,6 +333,11 @@ def tree_manifest(P):
     m = {"src:" + k: v for k, v in walk(P["src"]).items()}
     if os.path.isdir(P["npm"]):
         m.update({"npm:" + k: v for k, v in walk(P["npm"], False).items()})
+    # F-1c: the install's writes under HOME (Prisma's engine cache, telemetry state, command history)
+    for h in HOME_STATE:
+        if os.path.isdir(h):
+            m["home:" + h.lstrip("/")] = ("d", oct(os.lstat(h).st_mode & 0o7777), "")
+            m.update({"home:" + os.path.join(h.lstrip("/"), k): v for k, v in walk(h, False).items()})
     return m
 
 
@@ -342,7 +356,7 @@ def make_copy(P, pre, post, outdir):
     os.makedirs(outdir, exist_ok=True)
     changed = sorted(k for k in post if pre.get(k) != post[k])
     removed = sorted(k for k in pre if k not in post)
-    for root, pfx in ((P["src"], "src:"), (P["npm"], "npm:")):
+    for root, pfx in ((P["src"], "src:"), (P["npm"], "npm:"), ("/", "home:")):
         lst = [k[len(pfx):] for k in changed if k.startswith(pfx)]
         lp = os.path.join(outdir, pfx[:-1] + ".list")
         with open(lp, "w") as f:
@@ -353,19 +367,20 @@ def make_copy(P, pre, post, outdir):
     jdump(os.path.join(outdir, "removed.json"), removed)
     open(os.path.join(outdir, "copy.tar"), "w").write("marker: src.tar + npm.tar\n")
     return {"changed": len(changed), "removed": len(removed),
-            "bytes": sum(os.path.getsize(os.path.join(outdir, f)) for f in ("src.tar", "npm.tar") if os.path.exists(os.path.join(outdir, f)))}
+            "home_paths": len([k for k in changed if k.startswith("home:")]),
+            "bytes": sum(os.path.getsize(os.path.join(outdir, f)) for f in ("src.tar", "npm.tar", "home.tar") if os.path.exists(os.path.join(outdir, f)))}
 
 
 def restore_copy(P, key):
     d = os.path.join(STORE, "install", key)
     t0 = time.monotonic()
-    for root, n in ((P["src"], "src"), (P["npm"], "npm")):
+    for root, n in ((P["src"], "src"), (P["npm"], "npm"), ("/", "home")):
         tp = os.path.join(d, n + ".tar")
         if os.path.exists(tp):
             os.makedirs(root, exist_ok=True)
             subprocess.run(["tar", "--numeric-owner", "-xpf", tp, "-C", root], check=True)
     for k in jload(os.path.join(d, "removed.json"), []):
-        root = P["src"] if k.startswith("src:") else P["npm"]
+        root = {"src": P["src"], "npm": P["npm"], "home": "/"}[k.split(":", 1)[0]]
         p = os.path.join(root, k.split(":", 1)[1])
         if os.path.isdir(p) and not os.path.islink(p):
             shutil.rmtree(p)
@@ -572,7 +587,7 @@ def restore_db(key, jobdir):
     return dst, time.monotonic() - t0
 
 
-def lookup_db(app, job, P, ctx, inst_key):
+def lookup_db(app, job, P, ctx, inst_key, ignore_verdict=False):
     t0 = time.monotonic()
     idx = jload(os.path.join(STORE, "db", "index", app + ".json"))
     if not idx:
@@ -581,7 +596,11 @@ def lookup_db(app, job, P, ctx, inst_key):
         return {"hit": False, "key": None, "why": "a setup step reads the network: full load", "key_s": time.monotonic() - t0}
     k, _ = db_key(app, job, P, ctx, idx["readset"], idx["uses_node"], inst_key, idx["programs"])
     hit = os.path.exists(os.path.join(STORE, "db", k, "base", "PG_VERSION"))
-    return {"hit": hit, "key": k, "why": "" if hit else "no copy for the key", "key_s": time.monotonic() - t0}
+    why = "" if hit else "no copy for the key"
+    v = jload(os.path.join(STORE, "db", "verdict", k + ".json"))
+    if hit and not ignore_verdict and not (v and v.get("pass")):
+        hit, why = False, "F-2b: no passing check for the copy: full load"
+    return {"hit": hit, "key": k, "why": why, "key_s": time.monotonic() - t0}
 
 
 # ---------------------------------------------------------------- commands
@@ -664,6 +683,9 @@ def cmd_build(app):
     nv = net_view(summ, proxy_port())
     writes_out = sorted({w for w in ft["trace"]["writes"] if not (w.startswith(P["src"]) or w.startswith(P["npm"]) or
                                                                    w.startswith(ctx["cache_dir"]) or w.startswith(("/tmp/", "/dev/", "/proc/")))})
+    # F-1c: every write outside the repo, the npm prefix, the caches and /tmp must be under a HOME root the copy holds
+    unrestorable = [w for w in writes_out if not w.startswith(HOME_STATE) and not w.startswith(os.path.join(LF, "trace"))]
+    env_key = [n for n in summ["env_names"] if not listed(n)]
     # the copy comes from an untraced fresh install (#1): tracing slows the install, and a slower install does not
     # always give the same tree (rekey: @prisma/client's postinstall then misses the Prisma CLI and leaves its stub)
     log(f"{app}: fresh install #1 (untraced, the copy's source)")
@@ -676,7 +698,8 @@ def cmd_build(app):
     # pinned downloads go into the key by URL; Prisma's checkpoint telemetry (a GET whose answer is written only to
     # ~/.cache/checkpoint-nodejs, outside the tree and cleared at every job start) is listed, not keyed
     pins = sorted({r["url"] for r in nv["other_requests"] if "checkpoint.prisma.io" not in r["url"]})
-    res["install"] = {"declared_key": dk, "net_pins": pins, "env_names": summ["env_names"], "n_enum_procs": len(summ["enum_procs"]),
+    res["install"] = {"declared_key": dk, "net_pins": pins, "unrestorable_writes": unrestorable,
+                      "listed_env_read": [n for n in summ["env_names"] if listed(n)], "env_names": summ["env_names"], "n_enum_procs": len(summ["enum_procs"]),
                       "enum_procs": summ["enum_procs"][:20], "programs": summ["programs"], "node_procs": summ["node_procs"],
                       "net": nv, "read_categories": cats, "keyed_reads": keyed, "writes_outside": writes_out[:200],
                       "wall_traced_s": ft["wall"], "fresh1_install_s": fi["wall"], "manifest_entries": len(fi["post"]),
@@ -707,7 +730,7 @@ def cmd_build(app):
                  "fp_fresh1": fp1, "pgcopy_s": pct, "pgcopy_out": pout}
     # keys are taken over the clean tree (the state at job start)
     reset_tree(job, P, ctx)
-    k, kin = install_key(job, P, ctx, keyed, summ["env_names"], pins)
+    k, kin = install_key(job, P, ctx, keyed, env_key, pins)
     dst = os.path.join(STORE, "install", k)
     if os.path.isdir(dst):
         shutil.rmtree(dst)
@@ -715,7 +738,8 @@ def cmd_build(app):
     jdump(os.path.join(dst, "manifest.json"), fi["post"])
     jdump(os.path.join(dst, "key_inputs.json"), kin)
     jdump(os.path.join(STORE, "install", "index", dk + ".json"),
-          {"readset": keyed, "env_names": summ["env_names"], "net_pins": pins, "key": k})
+          {"readset": keyed, "env_names": summ["env_names"], "env_names_key": env_key, "net_pins": pins, "key": k,
+           "unrestorable": unrestorable, "f1h_proof": "pending"})
     res["install"]["key"] = k
     res["install"]["key_inputs"] = {"cmds": kin["cmds"], "tools": kin["tools"], "n_files": len(kin["files"]),
                                     "env_names_set": sorted(n for n, v in kin["env"].items() if v != "<unset>"),
@@ -751,8 +775,9 @@ def cmd_check(app):
         raise RuntimeError("no install copy for this tree: run build first " + json.dumps(lk))
     m1 = jload(os.path.join(STORE, "install", lk["key"], "manifest.json"))
     m1 = {k: tuple(v) for k, v in m1.items()}
-    log(f"{app}: fresh install #2")
-    fi = fresh_install(app, job, P, ctx, "2")
+    log(f"{app}: fresh install #2 (every F-1h listed variable changed)")
+    ctx_b = dict(ctx, env=varied_env(ctx["env"], "B"))
+    fi = fresh_install(app, job, P, ctx_b, "2")
     m2 = fi["post"]
     res["fresh2_install_s"] = fi["wall"]
     res["fresh1_vs_fresh2"] = diff_manifests(m1, m2)
@@ -775,7 +800,7 @@ def cmd_check(app):
     mr = tree_manifest(P)
     res["restored_vs_fresh2"] = diff_manifests(mr, m2)
     res["restored_vs_fresh1"] = diff_manifests(mr, m1)
-    ld = lookup_db(app, job, P, ctx, lk["key"])
+    ld = lookup_db(app, job, P, ctx, lk["key"], ignore_verdict=True)
     res["db_lookup"] = ld
     if ld["hit"]:
         jobdir = os.path.join(LF, "jobs", app, "check")
@@ -799,13 +824,58 @@ def cmd_check(app):
     res["install_equal"] = {"fresh1_vs_fresh2": res["fresh1_vs_fresh2"]["n"] == 0,
                             "restored_vs_fresh2": res["restored_vs_fresh2"]["n"] == 0,
                             "restored_vs_fresh1": res["restored_vs_fresh1"]["n"] == 0}
-    # F-1: two fresh installs that differ make the app full install (the differing paths are the reason)
-    jdump(os.path.join(STORE, "install", "verdict", lk["key"] + ".json"),
-          {"full_install": res["fresh1_vs_fresh2"]["n"] > 0 or res["restored_vs_fresh1"]["n"] > 0,
-           "paths": [d["path"] for d in res["fresh1_vs_fresh2"]["first"]] + [d["path"] for d in res["restored_vs_fresh1"]["first"]]})
+    # F-1h proof and the verdict
+    dk = lk["declared_key"]
+    ipath = os.path.join(STORE, "install", "index", dk + ".json")
+    idx = jload(ipath)
+    key = lk["key"]
+    why = []
+    proof = res["fresh1_vs_fresh2"]["n"] == 0
+    res["f1h_proof"] = {"passed": proof, "varied": sorted(set(LISTED_VARY) | {n for n in ctx["env"] if listed(n)})}
+    same_ok = proof
+    if not proof:
+        # the listed variables stay in the key; whether the app keeps a copy is judged on a third fresh install
+        # with the unchanged environment (two fresh installs per key build, F-1 amendment 2 point 5)
+        log(f"{app}: F-1h proof failed ({res['fresh1_vs_fresh2']['n']} paths); fresh install #3 (unchanged env)")
+        f3i = fresh_install(app, job, P, ctx, "3")
+        res["fresh3_install_s"] = f3i["wall"]
+        res["fresh1_vs_fresh3"] = diff_manifests(m1, f3i["post"])
+        same_ok = res["fresh1_vs_fresh3"]["n"] == 0
+        if not same_ok:
+            why.append("two fresh installs differ (%s)" % ", ".join(d["path"] for d in res["fresh1_vs_fresh3"]["first"][:5]))
+        reset_tree(job, P, ctx)
+        idx["env_names_key"] = idx["env_names"]
+        k2, kin2 = install_key(job, P, ctx, idx["readset"], idx["env_names_key"], idx["net_pins"])
+        if k2 != key:
+            os.rename(os.path.join(STORE, "install", key), os.path.join(STORE, "install", k2))
+            jdump(os.path.join(STORE, "install", k2, "key_inputs.json"), kin2)
+            key = k2
+    idx["f1h_proof"] = "passed" if proof else "failed"
+    idx["key"] = key
+    jdump(ipath, idx)
+    if res["restored_vs_fresh1"]["n"]:
+        why.append("the restored copy differs from its source (%s)" % ", ".join(d["path"] for d in res["restored_vs_fresh1"]["first"][:5]))
+    if idx.get("unrestorable"):
+        why.append("writes outside what the copy restores (%s)" % ", ".join(idx["unrestorable"][:5]))
+    jdump(os.path.join(STORE, "install", "verdict", key + ".json"), {"full_install": bool(why), "why": "; ".join(why)})
+    res["install_verdict"] = {"key": key, "copy": not why, "why": "; ".join(why)}
+    # the key on two jobs whose listed variables differ
+    reset_tree(job, P, ctx)
+    ka = lookup_install(job, P, ctx)
+    kb = lookup_install(job, P, dict(ctx, env=varied_env(ctx["env"], "C")))
+    res["key_two_jobs"] = {"job_a": {"key": ka["key"], "hit": ka["hit"]}, "job_b_listed_changed": {"key": kb["key"], "hit": kb["hit"]},
+                           "equal": ka["key"] == kb["key"]}
+    # F-2b: the db copy passes when it equals its source load and differs from a second fresh load in no more items
+    # than two fresh loads differ from each other
+    if res.get("db_item_diff"):
+        di = res["db_item_diff"]
+        ok = di["restored_vs_fresh1"] == [] and set(di["restored_vs_fresh2"]) <= set(di["fresh1_vs_fresh2"])
+        res["db_verdict"] = {"pass": ok, "key": ld["key"]}
+        jdump(os.path.join(STORE, "db", "verdict", ld["key"] + ".json"), {"pass": ok, "diff": di})
     res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     jdump(out, res)
-    log(f"{app}: check: install {res['install_equal']} db {res.get('db_canon_equal')}")
+    log(f"{app}: check: install {res['install_equal']} verdict {res['install_verdict']} two-job keys equal "
+        f"{res['key_two_jobs']['equal']} db {res.get('db_verdict')}")
 
 
 def cmd_run(app, k, f3=False):
@@ -977,6 +1047,28 @@ def cmd_fixture(app, name):
     reset_tree(job, P, ctx)
     jdump(out, rec)
     log(f"{app}: fixture {name}: install {rec['install_path']} (new key {rec['new_install_key']}), db {rec['db_path']} (new key {rec['new_db_key']})")
+
+
+# F-1h (amendment 2): per-run runner variables that leave the key only by proof (the check's second fresh install
+# runs with every one of them changed and must equal the copy)
+LISTED_EXACT = ("GITHUB_RUN_ID", "GITHUB_RUN_NUMBER", "GITHUB_RUN_ATTEMPT", "GITHUB_JOB", "RUNNER_TRACKING_ID",
+                "GITHUB_SHA", "GITHUB_HEAD_REF", "GITHUB_BASE_REF", "INVOCATION_ID", "JOURNAL_STREAM")
+LISTED_PREFIX = ("GITHUB_ACTION", "GITHUB_REF", "GITHUB_EVENT_")
+# the names the varied install sets when they are not in the environment already (the prefixes' usual members)
+LISTED_VARY = LISTED_EXACT + ("GITHUB_ACTION", "GITHUB_ACTION_PATH", "GITHUB_ACTION_REF", "GITHUB_ACTION_REPOSITORY",
+                              "GITHUB_ACTIONS", "GITHUB_REF", "GITHUB_REF_NAME", "GITHUB_REF_TYPE", "GITHUB_REF_PROTECTED",
+                              "GITHUB_EVENT_NAME", "GITHUB_EVENT_PATH")
+
+
+def listed(n):
+    return n in LISTED_EXACT or n.startswith(LISTED_PREFIX)
+
+
+def varied_env(env, tag):
+    e = dict(env)
+    for n in set(LISTED_VARY) | {k for k in env if listed(k)}:
+        e[n] = f"fx-varied-{tag}-{n.lower()}"
+    return e
 
 
 RUN_FLAGS = ("FX_SMOKE",)   # driver flags kept through the snapshot (never passed to a job's steps)
