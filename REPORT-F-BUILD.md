@@ -10,7 +10,15 @@ time below is this machine's and is compared with the prototype's only side by s
 
 ## 0. Status
 
-**Code review round 1 (this delivery, section 10):**
+**Code review round 2, the last (this delivery, section 11):**
+- `cr_f2.rs` was added unchanged. It was 0 of 4 at 8243c34 (MEASURED) and is 4 of 4 now.
+- R2-1 to R2-4 are fixed as decided.
+- Full suite (run 9, `--test-threads=4`): 54 of 54 integration tests and 4 unit tests pass. That covers `cr_f2`,
+  `cr_f1`, `later_f1` and every earlier fixture.
+- Both apps were run once each on 950b0c4, with the verdicts in section 11.4.
+- One test changed: L7 now runs on a real cluster with a live server (11.3).
+
+**Code review round 1 (section 10):**
 - `cr_f1.rs` was added unchanged. It was 0 of 7 at 35a74bc (MEASURED) and is 7 of 7 now.
 - D1-D7 are fixed as decided.
 - L4, L5, L7, L2 and L10 are written as tests. All five were red: L5 only once its test exercised the reset after
@@ -25,7 +33,7 @@ time below is this machine's and is compared with the prototype's only side by s
   - No D4 offense came from either app's real traffic.
 
 **First delivery (35a74bc), kept below:** T1-T6 and the first probes; 38 of 38 fixtures; app runs at 6f72006
-(section 5). Seconds saved at job start: backenly 0, rekey 0.37 then, 0.59 now (one run each). No exemption was
+(section 5). Seconds saved at job start: backenly 0, rekey 0.37 then, 0.59 at round 1, 0.60 at round 2 (one run each). No exemption was
 added.
 
 ## 1. What was built (commits on `claude/block-f-build`)
@@ -382,3 +390,70 @@ adds 0.33-0.37 s on a miss.
 - L3, L6, L9, L11 and L12 stay on the later list. L11 is also covered by the D3 fix.
 - L13-L15 were not in the plan's lists for this round.
 - The exam corpus was not touched.
+
+## 11. Code review round 2, the last (new-brain b52efc7: plan section "Code review round 2, the last", `review-block-f-build-code-round-2.md`)
+
+All in commit 950b0c4.
+
+### 11.1 The reviewer's tests
+
+`crates/fenvix-light/tests/cr_f2.rs` was copied unchanged (sha256 `d8b04795...` on both, MEASURED).
+
+Command: `cargo test -p fenvix-light --test cr_f2 -- --test-threads=1 --nocapture`.
+- At 8243c34: 0 passed, 4 failed (MEASURED, `harness/light_f_build/cr_f2-red-at-8243c34.txt`). The values match the
+  reviewer's: `row=none tree=v2`, `engine=v1`, `cfg=v1`, and `dbsetup exit=Some(1) ... could not send stop signal`.
+- At 950b0c4: 4 passed (MEASURED, run 9).
+
+| defect | fix (as decided) | observed after (run 9 `CR2` lines) |
+|---|---|---|
+| R2-1 | dbsetup trusts the install key only when this job's own install was `restored`. A stored `copy` verdict is no longer enough | `job2.dbsetup=full_load (a setup step runs Node and this job's install did not restore a copy (D1, R2-1): full load) row=v2 tree=v2` |
+| R2-2 | the hook no longer uses AsyncLocalStorage. Every `net.Socket` connect is recorded with `req: null`. A request claims its own socket, and the raw socket under a TLS socket made over another socket (`_parent`, a proxy tunnel). The claim comes from the `ClientRequest`'s `socket` event, or for fetch from undici's `undici:client:sendHeaders` channel. Any unclaimed socket is raw | `full_install (network: a raw socket of Node process ... to 192.0.2.2:19593 serves no hooked request; ...)`; job 2 `engine=v2` |
+| R2-3 | the DNS exemption is removed. The hook records `dns.lookup` names and every `dns.resolve*`, `reverse` and `Resolver` query (callback and promises). A query is an offense. A Node process's port-53 traffic counts as name resolution only when it made no query and every name it looked up is the host of one of its judged requests. Non-Node port-53 traffic is an offense like any connect. The same judge serves the db setup trace | `full_install (network: DNS queries of Node process ...: promises.Resolver.resolveTxt(cfg.example.test) (R2-3); ... 127.0.0.77:53 ...)`; job 2 `cfg=v2` |
+| R2-4 | after a failed `pg_ctl stop`, the directory is left only when the pid in `postmaster.pid` is alive (`kill(pid, 0)` succeeds, or gives EPERM) and is a postgres process whose cwd is this data directory. Otherwise the file is stale: it is removed and dbsetup goes on | `dbsetup exit=Some(0) ... seed_tables=1` |
+
+- Port 0 is kept for TCP and UDP, as accepted.
+- A smaller change: `fresh_load` no longer calls `stop` a second time when `init` already failed on the stop. That
+  call only waited another 60 s on a live server.
+
+### 11.2 How the hook claims sockets (MEASURED on one script, Node 22)
+
+- An `https.get` socket is claimed by its request.
+- A `net.connect` made inside that request's response callback stays unclaimed (`req: null`). That is R2-2's case.
+- A global `fetch` socket is claimed through `sendHeaders`.
+- `dns.promises.resolveTxt` is recorded as a query.
+
+### 11.3 Test changes (rule 3), each on its own line
+
+1. **`later_f1.rs` `l7_failed_stop_leaves_the_directory`, extended as decided.** It now runs on a real cluster
+   (`initdb` + `pg_ctl start` on the job's data directory) whose postmaster is `SIGSTOP`ped. `pg_ctl stop` then times
+   out (60 s) while the server stays alive. The test asserts `full_load` with `the service did not stop`, the
+   directory untouched (marker, `PG_VERSION` and `postmaster.pid` kept), and a non-zero exit. The fake pid 999999
+   scenario is gone: a dead pid is now stale by R2-4, and `cr2_4` covers that case. The test takes about 60 s.
+2. **`cr_f2.rs`, `cr_f1.rs`, `common/mod.rs` and every other fixture:** unchanged.
+
+### 11.4 The apps, once each, at 950b0c4 (MEASURED)
+
+Command: `harness/light_f_build/run_app.sh <app> <node bin>`. The records in `harness/light_f_build/runs/` are now
+these runs.
+
+| | rekey (Node v24.22.3) | backenly (Node v20.20.2) |
+|---|---|---|
+| install verdict | **full_install**: P-B5 (#T differs from #1: Prisma's client and HOME engine cache) + P-B3, 3 offenses (the `/pnpm` packument, `pnpm-9.12.0.tgz`, `checkpoint.prisma.io`). Unchanged from rounds 0 and 1 | **full_install**: P-B3, 58 offenses (npm audit: 1 POST + 55 packument GETs; 2 x checkpoint). Unchanged |
+| new offenses from R2-2 or R2-3 | none: every socket is claimed by its request; every lookup is a judged host | none |
+| requests / registry / pins | 976 / 967 / 0 | 1417 / 1347 / 6 (`binaries.prisma.sh/all_commits/605197...`) |
+| restored install vs #1; F-1h proof | 0 of 60442 paths; passed | 0 of 105004 paths; passed |
+| installs #1 / #2 / #3 / #T (s) | 16.498 / 16.141 / 16.937 / 22.954 | 86.281 / 88.056 / 85.255 / 93.739 |
+| build after the job | 136.56 s | 571.13 s |
+| db verdict | **copy** (noise `rekey pg_authid` only) | **full_load**: the checkpoint GET (F-2), and D1 (the setup runs Node on a `full_install` install) |
+| job 2 install | full_install (the stored verdict), 13.62 s wall, key 0.426 s | full_install (the stored verdict), 83.64 s wall, key 0.357 s |
+| job 2 dbsetup | **restored**, `restore_hash ok`, 0.661 s wall (key 0.036 + restore and start 0.619) | full_load, 2.88 s |
+| serial: install / dbsetup (s) | 14.38 / 1.265 | 88.63 / 3.886 |
+
+Seconds saved at job start (one run each, MEASURED): rekey 0.60 (dbsetup 1.265 → 0.661 s wall), backenly 0. The
+key lookup adds 0.36-0.43 s on a miss.
+
+### 11.5 Later list
+
+The review's L-a to L-g stay later, as decided: ICMP and raw sockets on port 0; L10's port-only match; `socketPath`
+and `lookup` in `urlOf`; the L2 marker form; the D7 argv words; yarn v1 sha1 tokens; the 200000-entry hook cap.
+Round 1's L3, L6, L9, L11, L12 and L13-L15 are unchanged. The exam corpus was not touched.
