@@ -29,11 +29,14 @@ const CP = 'builtin:child_process';
 const MARKS = [
   'child process file: process.pid is real (DX-1)',
   'child process file: the wall clock, the monotonic clocks and the timers are real (DX-1)',
+  'child process file: file times and inode numbers are real (DX-8)',
+  'child process file: os.hostname() is real (DX-8)',
+  'child process file: os.cpus() and os.availableParallelism() are real (DX-8)',
 ];
 // detjs' own code (not its tests or their fixtures)
 const DETJS_DIRS = [__dirname, path.resolve(__dirname, '..', 'bin')].map((d) => d + path.sep);
-// the runner's own modules (not the test's code): never walked into
-const RUNNER = /[\\/]node_modules[\\/](?:\.pnpm[\\/][^\\/]+[\\/]node_modules[\\/])?(?:vitest|@vitest[\\/][^\\/]+|vite|vite-node|tinypool|tinyspy|jest|jest-[^\\/]+|@jest[\\/][^\\/]+|babel-jest|mocha)[\\/]/;
+// the runner's own modules (not the test's code): never walked into (Vitest, Jest, mocha, ava, tap, jasmine, uvu, Playwright)
+const RUNNER = /[\\/]node_modules[\\/](?:\.pnpm[\\/][^\\/]+[\\/]node_modules[\\/])?(?:vitest|@vitest[\\/][^\\/]+|vite|vite-node|tinypool|tinyspy|jest|jest-[^\\/]+|@jest[\\/][^\\/]+|babel-jest|mocha|ava|@ava[\\/][^\\/]+|tap|@tapjs[\\/][^\\/]+|jasmine|jasmine-core|uvu|@playwright[\\/][^\\/]+|playwright|playwright-core)[\\/]/;
 
 const EDGES = new Map(); // importer -> Set of imported (absolute paths, or CP)
 
@@ -98,8 +101,6 @@ function makeReal(why) {
   STATE.fileReal = true;
   STATE.fileRealWhy = why;
   for (const m of MARKS) STATE.notes.push(m);
-  // the running test (C, or a first-test decision) carries the marks from here on
-  if (STATE.testId !== null) for (const m of MARKS) STATE.recordAt('other', 'uncontrolled.level0', '<detjs>', `${m}: ${why}`);
   // DX-4: the run says which files run real, and why (one line per file)
   STATE.quiet(() => {
     try { process.stderr.write(`detjs: child processes: ${STATE.fileAbs ? short(STATE.fileAbs) : STATE.fileId} runs on the real pid, clock and timers (${why})\n`); } catch { /* ignore */ }
@@ -169,6 +170,11 @@ function install() {
   STATE.onTestStart.push(() => {
     // the shells that do not decide once collected (Jest, mocha, node:test, ...): before the file's first test
     if (!STATE.fileRealDecided && STATE.fileAbs) decide([STATE.fileAbs]);
+  });
+  // the marks, when the test ends (so a source the engine names more precisely, as uncontrolled.child, comes first and
+  // is the reason the verifier gives; the judge's clause 4): every test of a real file carries them, and a test that
+  // turned its file real (C) too
+  STATE.onTestEnd.push(() => {
     if (STATE.fileReal) for (const m of MARKS) STATE.recordAt('other', 'uncontrolled.level0', '<detjs>', `${m}: ${STATE.fileRealWhy}`);
   });
   const M = require('node:module');

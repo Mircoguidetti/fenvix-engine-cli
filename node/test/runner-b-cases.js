@@ -49,7 +49,10 @@ const EXPECT = [
   "const assert = require('node:assert/strict');",
   'const expect = (a) => ({ toBe: (b) => assert.strictEqual(a, b), toEqual: (b) => assert.deepStrictEqual(a, b), toBeGreaterThan: (b) => assert.ok(a > b, `${a} > ${b}`) });',
 ].join('\n');
-const CJS_HEAD = "const fs = require('node:fs'); const path = require('node:path'); const os = require('node:os'); const cp = require('node:child_process'); const net = require('node:net');";
+const CJS_HEAD = "const fs = require('node:fs'); const path = require('node:path'); const os = require('node:os'); const net = require('node:net');";
+// DX-10: only a test file whose body starts a child process imports child_process (such a file runs on the real pid,
+// clock and timers, src/xproc.js); the others keep their virtual expectations
+const CP_LINE = "const cp = require('node:child_process');";
 
 /** Per runner: where test files live, how a test body becomes a test file, the configuration file, the CLI. */
 const RUNNERS = {
@@ -97,7 +100,7 @@ const RUNNERS = {
 
 function tfile(runner, name, body) {
   const R = RUNNERS[runner];
-  return { [R.file(name)]: `${R.head}\n${body}\n${R.tail}\n` };
+  return { [R.file(name)]: `${R.head}\n${/\bcp\./.test(body) ? `${CP_LINE}\n` : ''}${body}\n${R.tail}\n` };
 }
 
 function fixture(runner, name, files, { config, pkg = {} } = {}) {

@@ -7,6 +7,7 @@
 //   X2         {until: Date.now() + 59000} written before spawnSync; the child checks until > its Date.now()
 //   X3         the child's Date.now() against the test's, 5 s window
 //   X4         spawn first (async), then write `until`
+//   Xhost      os.hostname() and os.cpus().length written by the test equal a plain child's (DX-8)
 //   early: at the file's start; late: after XPROC_LATE_S (70) s of real time in the run; without and with --det-cache
 //   X-dep      the child is started by a package in node_modules (CommonJS, and an ES module), never named by the test
 //   X-dyn      child_process imported inside a test body (second line C: real from the first child on)
@@ -47,6 +48,10 @@ if (mode === 'x1') {
   out({ until: u, now, valid: u > now });
 } else if (mode === 'x3') {
   out({ now: Date.now() });
+} else if (mode === 'xhost') {
+  const w = JSON.parse(fs.readFileSync(a[0], 'utf8'));
+  const os = require('node:os');
+  out({ sameHost: w.host === os.hostname(), sameCpus: w.cpus === os.cpus().length });
 } else if (mode === 'x4') {
   const t0 = Date.now();
   (function poll() {
@@ -68,6 +73,7 @@ function x1a(cp, child) { const d = tmp('x1a-'); const f = path.join(d, 'lock-' 
 function x1b(cp, child) { const d = tmp('x1b-'); fs.writeFileSync(path.join(d, 'lock-' + process.pid + '.json'), JSON.stringify({ pid: process.pid })); return childSync(cp, child, ['x1dir', d]); }
 function x2(cp, child) { const d = tmp('x2-'); const f = path.join(d, 'claim.json'); fs.writeFileSync(f, JSON.stringify({ until: Date.now() + 59000 })); return childSync(cp, child, ['x2', f]); }
 function x3(cp, child) { const o = childSync(cp, child, ['x3']); return { diffMs: Date.now() - o.now }; }
+function xhost(cp, child) { const d = tmp('xh-'); const f = path.join(d, 'host.json'); fs.writeFileSync(f, JSON.stringify({ host: os.hostname(), cpus: os.cpus().length })); return childSync(cp, child, ['xhost', f]); }
 async function x4(cp, child) {
   const d = tmp('x4-'); const f = path.join(d, 'claim.json');
   const c = cp.spawn(process.execPath, [child, 'x4', f], { stdio: ['ignore', 'pipe', 'inherit'] });
@@ -83,6 +89,8 @@ const CHECKS = {
   'X2': 'assert.equal(x2(cp, CHILD).valid, true);',
   'X3': 'assert.ok(Math.abs(x3(cp, CHILD).diffMs) < 5000);',
   'X4': 'assert.equal((await x4(cp, CHILD)).valid, true);',
+  // DX-8: the host name and the CPU count the test writes are the ones a plain child reads (plur's lock and claim files)
+  'Xhost': 'const o = xhost(cp, CHILD); assert.equal(o.sameHost, true); assert.equal(o.sameCpus, true);',
 };
 
 // one runner's test syntax: header, test(name, asyncBody), file extension, how a file is named
@@ -192,7 +200,7 @@ function allPassed(r, names) {
   assert.equal(r.status, 0, `exit${info}`);
 }
 
-const ALL = ['X1a', 'X1b', 'X2', 'X3', 'X4'];
+const ALL = ['X1a', 'X1b', 'X2', 'X3', 'X4', 'Xhost'];
 const SELECT = (process.env.XPROC_RUNNERS || 'vitest,jest,mocha,node-test').split(',');
 
 for (const runner of Object.keys(RUNNERS).filter((r) => SELECT.includes(r))) {

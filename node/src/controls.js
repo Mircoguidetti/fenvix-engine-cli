@@ -48,7 +48,12 @@ function installProcess() {
   // with time off, what the clock module also kept virtual is real: marked in every test, never silently
   if (!c.controls.has('time')) timeOffMarks();  // design A (2026-11-20): CI-volatile variables pinned, and the host name (each runner has its own)
   volatile.pinEnv();
-  PATCHER.set(require('node:os'), 'hostname', () => volatile.PINNED_HOSTNAME);
+  // DX-8: in a test file that starts child processes the host name is the real one (a child reads it on its own;
+  // src/xproc.js)
+  {
+    const realHostname = require('node:os').hostname;
+    PATCHER.set(require('node:os'), 'hostname', () => (STATE.fileReal ? realHostname.call(require('node:os')) : volatile.PINNED_HOSTNAME));
+  }
   volatile.pinCpus(PATCHER); // and the CPU count (each runner has its own)
   // environment reads (audit G-0126): every variable a test reads is an event `env.get NAME=set|unset`
   // (`env.has`, `env.list` of the names for enumerations): which variable, not its value, as detpy's envobs (design A,

@@ -583,14 +583,19 @@ test('${n} binds the fixed port', async () => {
         const outDir = path.join(TMP, 'par', `${runner}-conc-out-${label}`);
         fs.rmSync(outDir, { recursive: true, force: true });
         fs.mkdirSync(outDir, { recursive: true });
+        // DX-10: the timer tests and the child tests are two files: a file that starts child processes runs on the real
+        // clock and timers (src/xproc.js), and the timer tests keep their virtual expectations in a child-free file
         const tests = [];
+        const childTests = [];
         for (let i = 0; i < 3; i++) tests.push(`${fnName}('timer ${i}', async () => { const a = Math.random(); const t0 = Date.now(); await new Promise((r) => setTimeout(r, ${(3 - i) * 100})); expect(Date.now() - t0).toBeGreaterThanOrEqual(${(3 - i) * 100}); expect(Math.random()).not.toBe(a); });`);
         // a child process prints the real time around a real 400 ms wait: overlapping intervals = the tests ran together
-        for (let i = 0; i < 3; i++) tests.push(`${fnName}('child ${i}', async () => { const a = Math.random(); const out = await new Promise((r) => cp.execFile(process.execPath, ['-e', 'const t = Date.now(); setTimeout(() => console.log(t + " " + Date.now()), 400)'], (e, so) => r(String(so)))); fs.writeFileSync(${JSON.stringify(outDir)} + '/child-${i}.txt', out); expect(Math.random()).not.toBe(a); });`);
-        let body = tests.join('\n');
-        if (how.wrap) body = `${how.wrap}('group', () => {\n${body}\n});`;
+        for (let i = 0; i < 3; i++) childTests.push(`${fnName}('child ${i}', async () => { const a = Math.random(); const out = await new Promise((r) => cp.execFile(process.execPath, ['-e', 'const t = Date.now(); setTimeout(() => console.log(t + " " + Date.now()), 400)'], (e, so) => r(String(so)))); fs.writeFileSync(${JSON.stringify(outDir)} + '/child-${i}.txt', out); expect(Math.random()).not.toBe(a); });`);
+        const wrap = (b) => (how.wrap ? `${how.wrap}('group', () => {\n${b}\n});` : b);
+        const body = wrap(tests.join('\n'));
+        const childBody = wrap(childTests.join('\n'));
         const dir = fixture(runner, `conc-${label.replace(/\W/g, '')}`, {
-          c: `${runner === 'vitest' ? "import cp from 'node:child_process';" : "const cp = require('node:child_process');"}\n${body}`,
+          c: body,
+          e: `${runner === 'vitest' ? "import cp from 'node:child_process';" : "const cp = require('node:child_process');"}\n${childBody}`,
           d: "test('serial', () => { expect(Math.random()).toBeLessThan(1); });",
         }, { vitest: how.config || {} });
         const r1 = det(runner, dir);
@@ -617,9 +622,11 @@ test('${n} binds the fixed port', async () => {
         const evs = (r) => Object.fromEntries(r.trace.tests.map((t) => [t.nodeid,
           [t.outcome, ...t.events.filter((e) => e.o !== 'sched.concurrent').map((e) => `${e.s}|${e.o}|${e.v}`)]]));
         const conc1 = evs(r1);
-        let plain = fs.readFileSync(path.join(dir, 'tests', `c${EXT[runner]}`), 'utf8').split(`${fnName}(`).join('test(');
-        if (how.wrap) plain = plain.replace(`${how.wrap}(`, 'describe(');
-        write(dir, { [`tests/c${EXT[runner]}`]: plain });
+        for (const f of ['c', 'e']) {
+          let plain = fs.readFileSync(path.join(dir, 'tests', `${f}${EXT[runner]}`), 'utf8').split(`${fnName}(`).join('test(');
+          if (how.wrap) plain = plain.replace(`${how.wrap}(`, 'describe(');
+          write(dir, { [`tests/${f}${EXT[runner]}`]: plain });
+        }
         if (how.config) write(dir, { 'vitest.config.mjs': `export default { test: ${JSON.stringify({ include: ['tests/**/*.test.mjs'] })} };\n` });
         const ser = det(runner, dir);
         assert.equal(ser.status, 0, show(ser));

@@ -225,7 +225,9 @@ function copyMeta(real, w) {
 }
 
 function active() {
-  return clock !== null && clock.CLOCK !== null && STATE.quietDepth === 0;
+  // DX-8: a test file that starts child processes sees real file times and inode numbers (a child stats the same
+  // files on its own; src/xproc.js)
+  return clock !== null && clock.CLOCK !== null && STATE.quietDepth === 0 && !STATE.fileReal;
 }
 
 // The wrappers stay the outermost layer: a wrapper installed later over one of them (the cache capture's stat

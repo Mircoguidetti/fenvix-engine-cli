@@ -108,10 +108,12 @@ test('by default the time zone and the locale are pinned: runs under different T
 // `uncontrolled.child` event (no per-run nonce, so its replays keep one fingerprint); the verifier never reports it
 // identical and names the source; a test without such a source is stable.
 test('a constant uncontrolled source: same fingerprint in both runs, never identical, the source named', T, () => {
+  // DX-10: the plain test is in a file without child processes (a file that starts one runs on the real pid, clock and
+  // timers: src/xproc.js, never IDENTICAL), so it keeps its expectation
   const body = "import { test } from 'node:test'; import assert from 'node:assert/strict'; import cp from 'node:child_process';\n"
-    + "test('child', () => { assert.equal(cp.execFileSync(process.execPath, ['-e', 'process.stdout.write(\"1\")']).toString(), '1'); });\n"
-    + "test('plain', () => { assert.ok(true); });\n";
-  const dir = fixture('verifier-inputs', 'uncontrolled', { 'tests/a.test.mjs': body });
+    + "test('child', () => { assert.equal(cp.execFileSync(process.execPath, ['-e', 'process.stdout.write(\"1\")']).toString(), '1'); });\n";
+  const plain = "import { test } from 'node:test'; import assert from 'node:assert/strict';\ntest('plain', () => { assert.ok(true); });\n";
+  const dir = fixture('verifier-inputs', 'uncontrolled', { 'tests/a.test.mjs': body, 'tests/b.test.mjs': plain });
   const a = runTo(dir, 'a', { TZ: 'UTC' });
   const b = runTo(dir, 'b', { TZ: 'UTC' });
   const tests = (f) => Object.fromEntries(fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))

@@ -22,9 +22,12 @@ const NODE24 = fs.existsSync('/opt/node24/bin/node') ? '/opt/node24/bin/node' : 
 
 const EXT = { vitest: '.test.mjs', jest: '.test.js' };
 const HEAD = {
-  vitest: "import { test, expect, beforeEach, vi } from 'vitest'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import cp from 'node:child_process'; import http from 'node:http'; import wt from 'node:worker_threads'; import { setTimeout as sleep } from 'node:timers/promises'; const fake = vi;",
-  jest: "const fs = require('node:fs'); const path = require('node:path'); const os = require('node:os'); const cp = require('node:child_process'); const http = require('node:http'); const wt = require('node:worker_threads'); const { setTimeout: sleep } = require('node:timers/promises'); const fake = jest;",
+  vitest: "import { test, expect, beforeEach, vi } from 'vitest'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import http from 'node:http'; import wt from 'node:worker_threads'; import { setTimeout as sleep } from 'node:timers/promises'; const fake = vi;",
+  jest: "const fs = require('node:fs'); const path = require('node:path'); const os = require('node:os'); const http = require('node:http'); const wt = require('node:worker_threads'); const { setTimeout: sleep } = require('node:timers/promises'); const fake = jest;",
 };
+// DX-10 (new-brain main-eng-review-detjs-child-pid-clock-20261205): a test file that starts child processes runs on the
+// real clock and timers (src/xproc.js), so only a fixture file whose body starts one imports child_process
+const CP = { vitest: "import cp from 'node:child_process';", jest: "const cp = require('node:child_process');" };
 const PUT = "const put = (k, v) => { fs.mkdirSync('out', { recursive: true }); fs.writeFileSync(path.join('out', k + '.txt'), String(v)); };";
 const got = (dir, k) => fs.readFileSync(path.join(dir, 'out', `${k}.txt`), 'utf8');
 
@@ -33,7 +36,7 @@ function proj(runner, name, files, extra = {}, execArgv = null) {
   const ea = execArgv ? `, execArgv: ${JSON.stringify(execArgv)}` : '';
   if (runner === 'vitest') f['vitest.config.mjs'] = `export default { test: { include: ['t/**/*.test.mjs']${ea} } };\n`;
   else f['jest.config.js'] = `module.exports = { testMatch: ['**/t/**/*.test.js'], testEnvironment: 'node' };\n`;
-  for (const [n, body] of Object.entries(files)) f[`t/${n}${EXT[runner]}`] = `${HEAD[runner]}\n${PUT}\n${body}\n`;
+  for (const [n, body] of Object.entries(files)) f[`t/${n}${EXT[runner]}`] = `${HEAD[runner]}${/\bcp\./.test(body) ? ` ${CP[runner]}` : ''}\n${PUT}\n${body}\n`;
   return fixture(`time-${runner}`, name, { ...f, ...extra });
 }
 const args = (runner, a = []) => (runner === 'vitest' ? ['run', ...a] : a);
@@ -80,9 +83,10 @@ module.exports = { proj, run, events, got, fileOf, all, verify, timed, RUNNERS, 
 for (const runner of RUNNERS) {
   describe(`${runner}: runner timeouts on the virtual clock (G-0144)`, () => {
     test('G-0144: a test and a hook within their virtual timeout pass however long they take in real time', T, () => {
-      // 6 iterations: 10 virtual ms each, 150 real ms each (a blocking child process): ~0.9 s real, 60 virtual ms,
-      // against a 500 ms timeout
-      const body = "for (let i = 0; i < 6; i++) { await sleep(10); cp.spawnSync('sleep', ['0.15']); }";
+      // 6 iterations: 10 virtual ms each, 150 real ms each (a worker thread that waits 150 ms: real time that does not
+      // move the virtual clock, as the blocking child process this case used before; a file that starts a child
+      // process runs on the real clock and timers, DX-10): ~0.9 s real, 60 virtual ms, against a 500 ms timeout
+      const body = "for (let i = 0; i < 6; i++) { await sleep(10); await new Promise((res, rej) => { const w = new wt.Worker('Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 150)', { eval: true }); w.once('exit', res); w.once('error', rej); }); }";
       const dir = proj(runner, 'virtual-timeout', {
         a: `beforeEach(async () => { ${body} }, 500);
 test('slow in real time', async () => { ${body} put('done', 'yes'); }, 500);`,

@@ -174,9 +174,12 @@ test('clocks', async () => {
 // G-0134, G-0152), async crypto (G-0132, G-0133), control installation (G-0181) -----------------------------------
 const ADDON = path.join(__dirname, '..', `detjs.${process.platform}-${process.arch}.node`);
 const REQ = {
-  vitest: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); const cp = require('node:child_process'); const wt = require('node:worker_threads'); const vm = require('node:vm'); const nodeCrypto = require('node:crypto');",
-  jest: "const cp = require('node:child_process'); const wt = require('node:worker_threads'); const vm = require('node:vm'); const nodeCrypto = require('node:crypto');",
+  vitest: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); const wt = require('node:worker_threads'); const vm = require('node:vm'); const nodeCrypto = require('node:crypto');",
+  jest: "const wt = require('node:worker_threads'); const vm = require('node:vm'); const nodeCrypto = require('node:crypto');",
 };
+// DX-10: only the case that starts a child process imports child_process (a file that starts one runs on the real pid,
+// clock and timers, src/xproc.js; the other cases keep their virtual expectations in child-free files)
+const CPREQ = "const cp = require('node:child_process');";
 const evOps = (t) => Object.values(t.tests).flatMap((x) => (x.events || []).map((e) => (Array.isArray(e) ? e[1] : e.op)));
 
 function traceEvents(dir) {
@@ -238,7 +241,7 @@ test('worker', async () => {
 
     test('child_process: it runs; never reused; its result is in the trace, so a different output diverges', T, () => {
       const dir = proj(runner, 'child', {
-        a: `${REQ[runner]}\n${PUT}
+        a: `${REQ[runner]} ${CPREQ}\n${PUT}
 test('child', () => {
   const out = cp.execFileSync(process.execPath, ['-e', 'process.stdout.write(require("node:fs").readFileSync("data.txt", "utf8"))'], { encoding: 'utf8' });
   put('child', out);

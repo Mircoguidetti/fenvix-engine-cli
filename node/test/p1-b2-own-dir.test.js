@@ -37,7 +37,9 @@ const entries = (r) => (r.trace.header.meta.files_read_outside_tests || []).map(
 
 // a file whose beforeAll makes a mkdtemp directory and, when P1B2_STAT=1, stats a path inside it; when P1B2_MAKE=1 the
 // path is created first
-const body = (runner, extra = '') => `${CP[runner]}
+// DX-10: child_process is imported only by the file that starts a child (such a file runs on the real pid, clock and
+// timers, src/xproc.js)
+const body = (runner, extra = '') => `${/\bcp\./.test(extra) ? CP[runner] : ''}
 beforeAll(() => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'p1b2-'));
   ${extra}
@@ -81,7 +83,7 @@ for (const runner of RUNNERS) {
   });
 
   test(`P1 B2 ${runner}: a missing path in a directory made with mkdir (a fixed name) stays an entry`, T, () => {
-    const fixed = `${CP[runner]}
+    const fixed = `
 beforeAll(() => {
   const d = path.join(os.tmpdir(), 'p1b2-fixed-dir');
   fs.mkdirSync(d, { recursive: true });

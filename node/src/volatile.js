@@ -35,11 +35,13 @@ function realParallelism() {
 }
 
 function pinCpus(patcher) {
+  const { STATE } = require('./state');
   patcher.set(os, 'cpus', () => {
     const r = REAL.cpus.call(os);
+    if (STATE.fileReal) return r; // DX-8: a test file that starts child processes sees the real CPUs (src/xproc.js)
     return Array.from({ length: PINNED_CPUS }, (_, i) => r[i % Math.max(1, r.length)]).filter(Boolean);
   });
-  if (REAL.availableParallelism) patcher.set(os, 'availableParallelism', () => PINNED_CPUS);
+  if (REAL.availableParallelism) patcher.set(os, 'availableParallelism', () => (STATE.fileReal ? REAL.availableParallelism.call(os) : PINNED_CPUS));
 }
 const ENGINE_PREFIXES = ['DETJS_', 'DETPY_', 'VITEST_', 'JEST_WORKER', 'PYTEST_XDIST_'];
 
