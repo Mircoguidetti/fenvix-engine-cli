@@ -345,6 +345,19 @@ pub fn cmd_dbsetup(job: &Job) -> i32 {
 
 // ---------------------------------------------------------------- the db build
 
+/// The install's full key for the db key: this job's record, or (on the build after a declared-key miss) the full
+/// key over the clean tree from the index the install build just wrote, with the install step's environment.
+fn install_full_key(job: &Job, ienv: Option<&Env>) -> Option<String> {
+    if let Some(k) = job.read_rec("install.json").and_then(|r| r["full_key"].as_str().filter(|s| !s.is_empty()).map(String::from)) {
+        return Some(k);
+    }
+    let ie = ienv?;
+    let (dk, _) = key::declared(&job.repository, &job.install, &job.root(), ie);
+    let idx = crate::util::read_json(&store::index_path(&job.store(), "install", &dk))?;
+    let spec: KeySpec = serde_json::from_value(idx["spec"].clone()).ok()?;
+    Some(key::full(&dk, &spec, ie).0)
+}
+
 fn load_fp(job: &Job, svc: &Service, env: &Env, log: &Path) -> Result<Fp, String> {
     let (rc, e) = fresh_load(job, svc, env, Some(log));
     if rc != 0 {
@@ -368,7 +381,8 @@ pub fn build(job: &Job, env: &Env, sha: &str) -> Value {
     }
     let _ = crate::build::reset_tree(job, sha, env);
     let (dk, _) = declared(job, &svc);
-    let ik = job.read_rec("install.json").and_then(|r| r["full_key"].as_str().filter(|s| !s.is_empty()).map(String::from));
+    let ienv = job.read_env("install.env.json");
+    let ik = install_full_key(job, ienv.as_ref());
     if let Some(spec) = crate::util::read_json(&store::index_path(&st, "db", &dk)).and_then(|i| serde_json::from_value::<DbSpec>(i["spec"].clone()).ok()) {
         let (fk, _) = full(job, &svc, &dk, &spec, env, ik.as_deref());
         if let Some(v) = store::verdict(&store::copy_dir(&st, "db", &fk)) {
@@ -386,6 +400,24 @@ pub fn build(job: &Job, env: &Env, sha: &str) -> Value {
         }
     };
     let mut reasons: Vec<String> = vec![];
+    // the setup steps ran after the job's install: every load here runs on that tree (the job's install steps, with
+    // the install step's recorded environment), never on a clean one
+    if !job.install.is_empty() {
+        let Some(ie) = &ienv else {
+            let _ = std::fs::remove_dir_all(&tmp);
+            out["reason"] = json!("no install record: the setup steps' tree cannot be rebuilt");
+            return out;
+        };
+        let ti = Instant::now();
+        let (rc, _) = crate::util::run_steps(&job.install_steps(), &root, ie, Some(&logd.join("db-install.log")));
+        sec.insert("install_for_setup".into(), json!(secs(ti)));
+        if rc != 0 {
+            let _ = std::fs::remove_dir_all(&tmp);
+            let _ = crate::build::reset_tree(job, sha, env);
+            out["reason"] = json!(format!("the install for the setup steps failed (exit {rc})"));
+            return out;
+        }
+    }
     // #1: untraced, the copy's source: pg_basebackup after the setup steps, before any test command (F-7)
     let t1 = Instant::now();
     let fp1 = load_fp(job, &svc, env, &logd.join("db-1.log"));

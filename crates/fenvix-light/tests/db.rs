@@ -374,3 +374,48 @@ fn service_env_like_the_image() {
     assert_eq!(s(&st2, "/dbsetup/result"), "restored", "{st2:#}");
     assert_eq!(String::from_utf8_lossy(&v.stdout).trim(), "one");
 }
+
+/// A setup step that runs Node on the installed tree (backenly's `npx prisma db push`). The db build must load on
+/// the tree the job's setup ran on (its install), the db key holds the install's full key, and a job whose install
+/// missed on its declared key is a db miss.
+/// protects: component 9 ("the install's full key when a setup step runs Node") and the build's own loads (found on
+/// backenly: the build's load ran on a clean tree and `npx` fetched another prisma, MEASURED).
+/// fails_when: the build's load #1 fails, the db verdict is not `copy`, job 2 misses, or job 3 (lockfile byte)
+/// restores the db copy.
+/// no_claim: Prisma itself is not in the toy.
+#[test]
+fn db_setup_runs_node_on_the_install() {
+    let port = 55511;
+    let (t, x) = db_toy("dbnode", port, &[("seed.sql", SEED_SQL)], &["node -e \"require('is-number')\" && psql -qX -f seed.sql"]);
+    let de = db_env(port);
+    let e: Vec<(&str, &str)> = de.iter().map(|(k, v)| (*k, v.as_str())).collect();
+    t.fresh();
+    let j = t.job_with(&e, x.clone());
+    j.install();
+    j.dbsetup();
+    j.build();
+    let st = j.status();
+    stop(&j);
+    assert_eq!(s(&st, "/build/install/verdict"), "copy", "{st:#}");
+    assert_eq!(s(&st, "/build/db/verdict"), "copy", "{st:#}");
+    assert_eq!(s(&st, "/build/db/uses_node"), "true", "{st:#}");
+    t.fresh();
+    let j2 = t.job_with(&e, x.clone());
+    j2.install();
+    j2.dbsetup();
+    let st2 = j2.status();
+    stop(&j2);
+    assert_eq!(s(&st2, "/install/result"), "restored", "{st2:#}");
+    assert_eq!(s(&st2, "/dbsetup/result"), "restored", "{st2:#}");
+    let lock = t.read("package-lock.json");
+    t.write("package-lock.json", &format!("{lock}\n"));
+    t.commit("lock byte");
+    t.fresh();
+    let j3 = t.job_with(&e, x);
+    j3.install();
+    j3.dbsetup();
+    let st3 = j3.status();
+    stop(&j3);
+    assert_eq!(s(&st3, "/dbsetup/result"), "full_load", "{st3:#}");
+    assert!(s(&st3, "/dbsetup/reason").contains("no full key"), "{st3:#}");
+}
