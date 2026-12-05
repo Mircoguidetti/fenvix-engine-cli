@@ -125,6 +125,35 @@ argument alone must not admit Node 20. **`node20` is NOT in `AUDITED_RUNTIMES`**
 PROVEN in-process. To admit it: find why the capture and the timers differ on Node 20 (debugging needs a Node 20
 runtime: CI only, from this session), fix, and see `parallel-p041` green on 20.
 
+### Node 20: the 8 failures, diagnosed (Amendment 3)
+
+Read from the CI log of run 47512033857 (MEASURED), in the order Amendment 3 sets:
+
+1. **"The missed shared-path hazard" was not missed.** On Node 20 the vitest P1 shared-path run printed
+   `CROSS-WORKER read-write shared.log ...`, re-ran both files in one lane, and both passed. The assertion that failed
+   is the exit code: 2, where the test expects 1, because **Vitest's own reporter errored** (the stack ends in
+   `DefaultReporter.reportSummary`). Vitest 5.1.0 declares `"engines": {"node": "^22.12.0 || ^24.0.0 || >=26.0.0"}`
+   (READ, `node/node_modules/vitest/package.json`): Node 20 is outside the runner's support. The Jest P1 shared-path
+   and fixed-port tests PASSED on Node 20, so the same write IS reported as a hazard there. The vitest P1 fixed-port
+   failure is the same exit-code shape. To be confirmed by the candidate job (below), which prints the engines and
+   runs the vitest leg separately.
+2. **The Jest failures share one cause: `CARRIED STATE globalThis.TextDecoder`** on every file after the first in a
+   worker. Node 20 defines `TextDecoder` lazily (`defineLazyProperties`: an accessor whose first read redefines it as
+   a data property holding the value it returned), so the carried-state snapshot saw a new descriptor though no file
+   changed the value. Consequences seen in the log: files after the first are "not cached" (cache, cross-worker,
+   worker-id, carried-state and workerThreads subtests expected them cached or not flagged). This is a false
+   fail-closed, never a false green. **Fixed** (node/src/parallel.js `sameShared`): accessor -> data counts as
+   unchanged only when the OLD getter, called now, returns exactly the new value; every other change stays a change.
+   Test `node/test/lazy-global-carry.test.js`: a lazy global defined by the test environment module reproduces the
+   Node 20 symptom on Node 22 (red before the fix, green after); a unit test checks that "accessor -> another value",
+   "getter replaced", "value replaced", "data -> accessor" and "removed" are all still changes. parallel-p041 on
+   Node 22: 38/38 after the fix.
+3. The Jest `timers` fingerprints (serial vs lanes) are not explained yet: the candidate job's run decides whether
+   they follow from (2).
+
+CI for this: job `node20-candidate` in parallel-node.yml builds the engine with `node20` added to the table in that
+job only (never committed) and runs, on Node 20, the lazy-global test, the J-1 test, and parallel-p041 per runner.
+
 ## J-3: does backenly load `@prisma/client`'s native engine? Yes. Audit: not clearable
 
 backenly at `bb01014dc65d394f0e73de285a431893350142f7` (default-branch HEAD, 2026-12-05): `@prisma/client` 5.22.0
