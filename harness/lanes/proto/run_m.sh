@@ -40,7 +40,7 @@ cat /proc/sys/kernel/io_uring_disabled > /lanes/io_uring.txt 2>/dev/null || echo
 [ -n "${SERIAL2:-}" ] && echo $SERIAL2 > /lanes/serial2.txt   # (only when set) cap probe harness: SERIAL2=1, every lane the full serial order (assign_m.py, run_lane_m.sh)
 SENSOR_PIECES=6   # engine findings E1: a string field in up to 6 pieces of 199 bytes; whole up to 1193 bytes (the order says 5; 5 x 199 = 995 leaves a 995- or 1000-byte path cut, against its fixtures). The sensor is built with it (gen_sensor2.py 6)
 echo $SENSOR_PIECES > /lanes/pieces.txt
-echo NF-1 > /lanes/framing.txt   # NF-1: the sensor frames every string field by its byte count (tracefile.py reads it so)
+# NF-1: the sensor frames every string field by its byte count; CR-M0-P4: the trace's first line says so (no side file)
 ulimit -l unlimited 2>/dev/null || true; ulimit -l > /lanes/ulimit-l.txt   # the locked-memory limit the sensor runs with
 [ -z "${NODB:-}" ] && [ ! -s $PGSRC/gateway ] && cp $PGSRC/gateway.check /lanes/no-lane-db   # E3: no lane database can start: WJ (decide_m)
 # --- index and listeners (job start)

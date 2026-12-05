@@ -1,0 +1,164 @@
+# COMMANDS.txt : code review round 1 of fenvix-engine-cli 84942cf..109d28715 -- harness/lanes/proto (M0 fixes)
+# Tree under test: `git archive 109d28715 harness/lanes` extracted to src/; the base 84942cf to base/ (for "pre-existing").
+# Scratch PostgreSQL 16 (this container) on 127.0.0.1:25999, trust auth, superuser "app"; data dir
+# /var/lib/postgresql/crm0-review (the scratchpad's parent dir is mode 700, postgres could not read it).
+# Synthetic lanes: mklanes.py writes a 2-lane LANES dir (F0 in lane 1, F1 in lane 2; framed NF-1 trace, or the base
+# format with UNFRAMED=1); test_analyze.py runs analyze_m.py on it and checks F1's verdict; test_decide.py runs
+# decide_m.py. Runs land in runs/<src|base|fix>/<scenario>/ (analyze_m.txt beside each).
+
+## D1 (O1 unlogged relation with a space in its name) -- t1/
+$ psql -h 127.0.0.1 -p 25999 -U app -d app -qc 'create table t(x int); insert into t values (1);'
+$ FP_USER=app FP_DB=postgres FP_HOST=127.0.0.1 python3 src/harness/lanes/proto/svcfp.py 25999 t1/js.txt --jobstart
+$ psql ... -d app -qc 'create unlogged table "my tbl"(x int); insert into "my tbl" values (42);'
+$ python3 src/harness/lanes/proto/svcfp.py 25999 t1/js.txt > t1/fp-b.txt     # exit 0
+  plain app 3de6f886d8f4
+  canon app 51c00d7a1d41
+  unlogged app public.my tbl
+  (postgres, template1 lines)
+$ psql ... -d app -qc 'insert into "my tbl" values (43);'; python3 svcfp.py 25999 t1/js.txt > t1/fp-c.txt
+$ diff t1/fp-b.txt t1/fp-c.txt   -> identical (the unlogged rows differ, the fingerprint does not)
+$ python3 t1/test_o1_space.py src/harness/lanes/proto
+  fingerprint has unlogged line: ['unlogged app public.my tbl']
+  held = True | why = ''
+  control (no space): held = False
+  Traceback (most recent call last):
+    File "/tmp/claude-0/-home-user/8ae3d65a-ea89-594a-b548-7e3144fdfefd/scratchpad/cr-m0/t1/test_o1_space.py", line 13, in <module>
+      assert not held, 'FAIL: boundary HELD with an unlogged relation present (O1 false green)'
+             ^^^^^^^^
+  AssertionError: FAIL: boundary HELD with an unlogged relation present (O1 false green)
+  exit: 1 (AssertionError)
+$ python3 - (boundary.judge(fp-b, fp-c)) -> lane (1 row) vs verification (2 rows): held = (True, '')
+
+## D5 (svcfp crash on a relation name holding U+2028; truncated output judged held) -- t5/
+$ psql ... -d postgres -qc "create database app5"; psql ... -d postgres -qc "create database aa"
+$ psql ... -d app5: create table pt(x int) partition by range (x); create table "v<U+2028>item app5 pt q"(a int); insert ... (1)
+$ python3 svcfp.py 25999 t5/js.txt --jobstart
+$ update X set a = 1;   python3 svcfp.py 25999 t5/js.txt > t5/rfp-lane.txt 2>&1    # exit 1
+$ update X set a = 999; python3 svcfp.py 25999 t5/js.txt > t5/rfp-verif.txt 2>&1   # exit 1
+$ cat t5/rfp-lane.txt
+  plain aa 1bef02be36e6
+  canon aa 7f68d3a92096
+  plain app5 8e77a022b612
+  Traceback (most recent call last):
+    File "/tmp/claude-0/-home-user/8ae3d65a-ea89-594a-b548-7e3144fdfefd/scratchpad/cr-m0/src/harness/lanes/proto/svcfp.py", line 59, in <module>
+      o, fn, row = line.split('|', 2)
+      ^^^^^^^^^^
+  ValueError: not enough values to unpack (expected 3, got 1)
+$ diff t5/rfp-lane.txt t5/rfp-verif.txt
+  3c3
+  < plain app5 8e77a022b612
+  ---
+  > plain app5 9f00c5d8d9f3
+$ python3 t5/test_svcfp_crash.py src/harness/lanes/proto
+  svcfp fail-closed line present: False
+  canon lines compared: ['canon aa 7f68d3a92096']
+  held = True | why = ''
+  Traceback (most recent call last):
+    File "/tmp/claude-0/-home-user/8ae3d65a-ea89-594a-b548-7e3144fdfefd/scratchpad/cr-m0/t5/test_svcfp_crash.py", line 13, in <module>
+      assert not held, 'FAIL: boundary HELD although svcfp crashed before fingerprinting app5, whose table differs (false green)'
+             ^^^^^^^^
+  AssertionError: FAIL: boundary HELD although svcfp crashed before fingerprinting app5, whose table differs (false green)
+  exit: 1 (AssertionError)
+
+## D2, D3, D4, D6, D7 (analyze_m.py), checks, and D8 (decide_m.py)
+$ python3 test_analyze.py src/harness/lanes/proto   # 109d28715
+sanity_hit             want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+    JOB -> lanes (no WJ trigger)
+sanity_miss            want F1 PROVEN   got PROVEN   pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+carry_sanity           want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+    JOB -> lanes (no WJ trigger)
+dup2_same_fd           want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+    JOB -> lanes (no WJ trigger)
+dup2_same_fd_control   want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+    JOB -> lanes (no WJ trigger)
+devfd_dir              want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 2 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+path2_newdirfd         want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+dirfd_overlap          want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+leak_comm_host         want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+leak_comm_control      want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: after a leaker (F0 left 7 1 node host=101)
+    JOB -> lanes (no WJ trigger)
+dirfd_dotdot_mid       want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 2 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+dirfd_dotdot_control   want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: F0 wrote /work/out/a.json (looked up as /work/out/a.json)
+    JOB -> lanes (no WJ trigger)
+arrow_in_reason        want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x) | fail-closed: newstat under /proc/<pid> magic link: /proc/self/cwd/x -> PROVEN
+    JOB -> lanes (no WJ trigger)
+exit 1
+
+$ UNFRAMED=1 python3 test_analyze.py base/harness/lanes/proto devfd_dir path2_newdirfd leak_comm_host dirfd_dotdot_mid arrow_in_reason   # 84942cf
+devfd_dir              want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 2 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+path2_newdirfd         want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+leak_comm_host         want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+dirfd_dotdot_mid       want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 2 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+arrow_in_reason        want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x) | fail-closed: newstat under /proc/<pid> magic link: /proc/self/cwd/x -> PROVEN
+    JOB -> lanes (no WJ trigger)
+exit 1
+
+$ python3 test_analyze.py fix/src/harness/lanes/proto   # 109d28715 + the proposed fixes for D2, D3, D4, D6, D7 (sketch)
+sanity_hit             want F1 UNPROVEN got UNPROVEN pass
+sanity_miss            want F1 PROVEN   got PROVEN   pass
+carry_sanity           want F1 UNPROVEN got UNPROVEN pass
+dup2_same_fd           want F1 UNPROVEN got UNPROVEN pass
+dup2_same_fd_control   want F1 UNPROVEN got UNPROVEN pass
+devfd_dir              want F1 UNPROVEN got UNPROVEN pass
+path2_newdirfd         want F1 UNPROVEN got UNPROVEN pass
+dirfd_overlap          want F1 UNPROVEN got UNPROVEN pass
+leak_comm_host         want F1 UNPROVEN got UNPROVEN pass
+leak_comm_control      want F1 UNPROVEN got UNPROVEN pass
+dirfd_dotdot_mid       want F1 UNPROVEN got UNPROVEN pass
+dirfd_dotdot_control   want F1 UNPROVEN got UNPROVEN pass
+arrow_in_reason        want F1 UNPROVEN got UNPROVEN pass
+exit 0
+
+$ python3 test_analyze.py src/harness/lanes/proto arrow_in_reason && python3 test_decide.py src/harness/lanes/proto runs/src/arrow_in_reason   # 109d28715
+analyze7: 2 files, PROVEN 2, UNPROVEN 0; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 2; lane-persistent forks: 0
+FP-1: lookups by lane-persistent processes after their pre hold: 0 distinct; network calls: 0
+table writers: 0 files; files with a door: 0
+files red in their lane: 0
+overlap runs: none
+boundary 2: HELD
+unproven files: 0 of 2; with a network or AF_UNIX door (B4): 0
+JOB -> lanes, every file PROVEN
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 0, "analyze_m": 0, "prelude_teardown_red": 0, "FP-1a": 0, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 0}
+ 
+analyze_m says: F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x) | fail-closed: newstat under /proc/<pid> magic link: /proc/self/cwd/x
+decide_m verdict F1 = ['PROVEN', ''] | next = none
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/8ae3d65a-ea89-594a-b548-7e3144fdfefd/scratchpad/cr-m0/test_decide.py", line 24, in <module>
+    assert v[0] == 'UNPROVEN' and nxt == 'wj', 'FAIL: decide_m reads F1 as PROVEN and decides "%s" (false green)' % nxt
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FAIL: decide_m reads F1 as PROVEN and decides "none" (false green)
+exit 1
+
+$ BASEORDER=1 python3 test_decide.py base/harness/lanes/proto runs/base/arrow_in_reason   # 84942cf
+JOB -> lanes, every file PROVEN
+decide_m verdict F1 = ['PROVEN', ''] | next = none
+AssertionError: FAIL: decide_m reads F1 as PROVEN and decides "none" (false green)

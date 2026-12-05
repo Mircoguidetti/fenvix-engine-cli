@@ -1,0 +1,18 @@
+analyze7: 2 files, PROVEN 2, UNPROVEN 0; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 2; lane-persistent forks: 0
+FP-1: lookups by lane-persistent processes after their pre hold: 0 distinct; network calls: 0
+table writers: 0 files; files with a door: 0
+files red in their lane: 0
+overlap runs: none
+boundary 2: HELD
+unproven files: 0 of 2; with a network or AF_UNIX door (B4): 0
+JOB -> lanes, every file PROVEN
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 0, "analyze_m": 0, "prelude_teardown_red": 0, "FP-1a": 0, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 0}
+ 
+analyze_m says: F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x) | fail-closed: newstat under /proc/<pid> magic link: /proc/self/cwd/x
+decide_m verdict F1 = ['PROVEN', ''] | next = none
+Traceback (most recent call last):
+  File "/home/user/fenvix-engine-cli/harness/lanes/corpus/m0-review/test_decide.py", line 24, in <module>
+    assert v[0] == 'UNPROVEN' and nxt == 'wj', 'FAIL: decide_m reads F1 as PROVEN and decides "%s" (false green)' % nxt
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FAIL: decide_m reads F1 as PROVEN and decides "none" (false green)

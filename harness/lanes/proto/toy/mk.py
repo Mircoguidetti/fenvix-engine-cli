@@ -25,6 +25,8 @@ export default async function () {
   if (process.env.TOYFIX === 'fx14') { try { fs.closeSync(fs.openSync('/tmp/' + 'p'.repeat(1295), 'r')); } catch {} }
   // fx20 (cross-lane fix stage 2): the lane-persistent fd server, started in the prelude (toy/fdtool/fdsrv.py)
   if (process.env.TOYFIX === 'fx20') { const { spawn } = await import('node:child_process'); spawn('python3', [new URL('./fx20/fdsrv.py', import.meta.url).pathname], { detached: true, stdio: 'ignore' }).unref(); await new Promise(r => setTimeout(r, 500)); }
+  // fx35 (CR-M0-P1, P2, P3): fdsrv as fx20, and the seccomp supervisor (toy/fdtool/secsup.c), both lane-persistent
+  if (process.env.TOYFIX === 'fx35') { const { spawn } = await import('node:child_process'); spawn('python3', [new URL('./fx35/fdsrv.py', import.meta.url).pathname], { detached: true, stdio: 'ignore' }).unref(); spawn(new URL('./fx35/secsup', import.meta.url).pathname, [], { detached: true, stdio: 'ignore' }).unref(); await new Promise(r => setTimeout(r, 500)); }
   // fx25 / fx25e (cross-lane fix, fd carry-over): the lane-persistent fd holder (fx25/holder.py), started in the prelude
   if (process.env.TOYFIX === 'fx25' || process.env.TOYFIX === 'fx25e') {
     const T = process.env.TOYFIX === 'fx25' ? '/tmp/x' : '/usr/bin/env';
@@ -153,6 +155,17 @@ FIX['fx31'] = 'fx31'
 # removes them by unlinkat(dirfd, name). f1 (lane 2) looks up only a relative node_modules name through a dirfd of /:
 # it must not be charged by them.
 for fx_ in ('fx32', 'fx33', 'fx34'): FIX[fx_] = fx_
+# fx35 (code review round 1, probes CR-M0-P1, P2, P3; run with CUTS=2): f00 (lane 1) rewrites /tmp/x, f01 (lane 1) is
+# plain; lane 2: f02 P1a (the F8 shape through clone3, cl_args on a page no access touched), f03 P1b (the F9d shape,
+# openat2's how on such a page), f04 P2 (a seccomp user-notification supervisor started in the prelude puts /tmp/x on
+# the fd the file opened, by SECCOMP_IOCTL_NOTIF_ADDFD with SETFD), f05 P3 (a static i386 image reads /tmp/x through
+# int 0x80), f06 F5b (must pass). f02-f05 must be UNPROVEN (or the job WJ, P3), f06 PROVEN.
+FIX['fx35'] = 'fx35'
+# fx36 (CR-M0-P3 alone, run with CUTS=2): no lane-persistent helper (fx35's secsup holds /tmp/x, so the fd carry-over
+# charges /tmp/x to every lane-2 window and nothing can be told apart there). f00 (lane 1) writes /tmp/x, f01 (lane 1)
+# is plain; lane 2: f02 runs the static i386 image rd32, which opens and reads /tmp/x through int 0x80 (no recorded
+# lookup); f03 stats /usr/bin/env (must pass). f02 must be UNPROVEN or the job WJ; f03 PROVEN.
+FIX['fx36'] = 'fx36'
 # fx29k (NF-1): as fx29, with the forged head across the first K-piece boundary (the newline at byte 190 of the name).
 FIX['fx29k'] = 'fx29k'
 FX20 = ['F5b', 'F6', 'F7', 'F8', 'F8b', 'F9', 'F9b', 'F9c', 'F9d', 'F10', 'F12']
@@ -237,6 +250,42 @@ it('f%02d %s', async () => {
     await globalThis.db.query('select 1');
 });
 ''' % (i, (['writer', 'plain'] + FX20)[i], b))
+        continue
+    if files == 'fx36':
+        import shutil
+        os.makedirs(D + '/fx36', exist_ok=True)
+        shutil.copy(os.path.dirname(os.path.abspath(__file__)) + '/fdtool/rd32', D + '/fx36/rd32'); os.chmod(D + '/fx36/rd32', 0o755)
+        bodies = ["fs.writeFileSync('/tmp/x', 'from f00');", "",
+                  "console.log('P3 rd32 read: ' + execFileSync(new URL('./rd32', import.meta.url).pathname));",
+                  "fs.statSync('/usr/bin/env');"]
+        for i, b in enumerate(bodies):
+            open(D + '/fx36/f%02d.test.mjs' % i, 'w').write('''import { it } from 'vitest';
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+it('f%02d %s', async () => {
+    %s
+    await globalThis.db.query('select 1');
+});
+''' % (i, ['writer', 'plain', 'P3', 'control'][i], b))
+        continue
+    if files == 'fx35':
+        import shutil
+        os.makedirs(D + '/fx35', exist_ok=True)
+        H = os.path.dirname(os.path.abspath(__file__)) + '/fdtool'
+        for b_ in ('fdsrv.py', 'fdtool', 'secsup', 'rd32'): shutil.copy(H + '/' + b_, D + '/fx35/' + b_); os.chmod(D + '/fx35/' + b_, 0o755)
+        bodies = ["fs.writeFileSync('/tmp/x', 'from f00');", ""] + \
+                 ["execFileSync(new URL('./fdtool', import.meta.url).pathname, ['%s']);" % c for c in ('P1a', 'P1b', 'P2')] + \
+                 ["console.log('P3 rd32 read: ' + execFileSync(new URL('./rd32', import.meta.url).pathname));",
+                  "execFileSync(new URL('./fdtool', import.meta.url).pathname, ['F5b']);"]
+        for i, b in enumerate(bodies):
+            open(D + '/fx35/f%02d.test.mjs' % i, 'w').write('''import { it } from 'vitest';
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+it('f%02d %s', async () => {
+    %s
+    await globalThis.db.query('select 1');
+});
+''' % (i, ['writer', 'plain', 'P1a', 'P1b', 'P2', 'P3', 'F5b'][i], b))
         continue
     if files == 'fx22':
         os.makedirs(D + '/fx22', exist_ok=True)

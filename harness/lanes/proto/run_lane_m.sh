@@ -90,7 +90,7 @@ snapfp_after(){ # KEY : after the release: the copy recovers to the stop LSN, th
   # RH-A2: the copy server's data directory is an overlay: the copied upper layer over the job-start copy ($LOWER)
   echo "sizes: upper copy $(du -sk $D/ru-$k | cut -f1) kB, lane upper $(du -sk $D/du | cut -f1) kB, merged $(du -sk $D/img$PGD | cut -f1) kB" >> $S/rsnap-$k.log
   mkdir -p $C $D/rw-$k/u $D/rw-$k/w; chown --reference=$D/du $C $D/rw-$k/u; chmod 700 $C $D/rw-$k/u
-  mount -t overlay rs$n-$k -o lowerdir=$D/ru-$k:$LOWER,upperdir=$D/rw-$k/u,workdir=$D/rw-$k/w $C >> $S/rsnap-$k.log 2>&1 || echo "copy overlay mount failed" >> $S/rsnap-$k.log
+  mount -t overlay rs$n-$k -o lowerdir=$D/ru-$k:$LOWER,upperdir=$D/rw-$k/u,workdir=$D/rw-$k/w,metacopy=off $C >> $S/rsnap-$k.log 2>&1 || echo "copy overlay mount failed" >> $S/rsnap-$k.log
   if [ -n "${F11:-}" ] && [ -s $R/tmp/f11path ]; then   # F11 (amendment 1): a file the lane deleted must be absent in the copy server's view
     f=$(head -1 $R/tmp/f11path); { [ -e "$C/$f" ] && echo "F11 $f present in the copy" || echo "F11 $f absent in the copy"; [ -e "$D/img$PGD/$f" ] && echo "F11 $f present in the lane" || echo "F11 $f absent in the lane"; } >> $S/rsnap-$k.log; fi
   touch $C/recovery.signal; chown --reference=$C/PG_VERSION $C/recovery.signal
@@ -122,7 +122,7 @@ if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project w
   chown $(cat $PG/owner) $D/du; chmod 700 $D/du
   mount -t overlay pgroot$n -o lowerdir=$PG/img,upperdir=$D/iu,workdir=$D/iw $D/img
   mkdir -p $D/img$PGD; chown $(cat $PG/owner) $D/img$PGD
-  mount -t overlay pgdata$n -o lowerdir=$LOWER,upperdir=$D/du,workdir=$D/dw $D/img$PGD
+  mount -t overlay pgdata$n -o lowerdir=$LOWER,upperdir=$D/du,workdir=$D/dw,metacopy=off $D/img$PGD
   mount -t proc proc $D/img/proc; mount -t tmpfs -o mode=755 pgdev$n $D/img/dev
   for d in null zero random urandom; do touch $D/img/dev/$d; mount --bind /dev/$d $D/img/dev/$d; done
   mkdir -p $D/img/dev/shm; mount -t tmpfs -o mode=1777 pgshm$n $D/img/dev/shm
@@ -158,7 +158,7 @@ while :; do
     case " $FIRSTS " in *" $rest "*)
       if [ -z "${NODB:-}" ] && [ "$MODE" = lane ]; then snapfp_hold $rest $T0 $RB
       elif [ -z "${NODB:-}" ] && [ "$MODE" = fresh ]; then   # P-B3: the lane ends at this hold: both parts, in order, no bound
-        snapfp_hold $rest $T0 0; [ "$RHS" = ok ] && snapfp_after $rest
+        snapfp_hold $rest $T0 0; [ "$RHS" = ok ] && ( echo $BASHPID >> $S/hookpids; snapfp_after $rest )   # RH-E2: a subshell, so its pid is its own
       elif [ -z "${NODB:-}" ]; then FP_ITEMS=$S/rfp-$rest.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/rfp-$rest.txt 2>&1; fi
       mark $S/rbytes-$rest.json
       python3 $H/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-R$rest.txt;;
@@ -169,7 +169,9 @@ while :; do
     if [ -n "$RHS" ] && [ "$MODE" = lane ]; then
       m=$(( (HT-T0)/1000000 ))   # finding 3: the worker's wait, R to rack, over the bound: WJ in lane mode, overbound in the scan
       [ "$RHS" = over ] || [ $m -gt $RB ] && echo "overbound $rest $m" >> $S/overbound
-      [ "$RHS" = ok ] && { ( exec 9> $S/rq.lock; flock 9; snapfp_after $rest ) & RQ="$RQ $!"; }   # finding 4: one per lane at a time
+      # RH-E2: the after-part's first action writes its own pid into hookpids (before it waits on the lock), so
+      # lanelist.py's under(pid, hooks) leaves it and its descendants (pg_isready, psql, the copy server) out
+      [ "$RHS" = ok ] && { ( echo $BASHPID >> $S/hookpids; exec 9> $S/rq.lock; flock 9; snapfp_after $rest ) & RQ="$RQ $!"; }   # finding 4: one per lane at a time
     fi
     continue
   fi
@@ -213,5 +215,5 @@ if [ "$MODE" = lane ] && [ -z "${NODB:-}" ]; then   # the end of the slice: wait
   echo "client backends left at the end: ${n:-?}" > $S/stats-end.log
   stats $S/stats-end.json; stats $S/catalog.json catalog
 fi
-[ "$MODE" != verify ] && [ "$MODE" != prelude ] && [ "$MODE" != fresh ] && kill -INT $(cat $S/hookpids) 2>/dev/null; sleep 1
+[ "$MODE" != verify ] && [ "$MODE" != prelude ] && [ "$MODE" != fresh ] && kill -INT $(head -1 $S/hookpids) 2>/dev/null; sleep 1   # RH-E2: line 1 is the database and proxy; the after-parts have ended (finding 4)
 cp $C/out/* $S/ 2>/dev/null; cp $C/workers $C/main $S/ 2>/dev/null; echo "lane $n done"

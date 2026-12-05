@@ -1,0 +1,42 @@
+sanity_hit             want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+    JOB -> lanes (no WJ trigger)
+sanity_miss            want F1 PROVEN   got PROVEN   pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+carry_sanity           want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+    JOB -> lanes (no WJ trigger)
+dup2_same_fd           want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+    JOB -> lanes (no WJ trigger)
+dup2_same_fd_control   want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+    JOB -> lanes (no WJ trigger)
+devfd_dir              want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 2 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+procfd_dir             want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat under /proc/<pid> magic link: /proc/self/fd/7/out/a.json
+    JOB -> lanes (no WJ trigger)
+path2_newdirfd         want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+dirfd_overlap          want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+leak_comm_host         want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+leak_comm_control      want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: after a leaker (F0 left 7 1 node host=101)
+    JOB -> lanes (no WJ trigger)
+dirfd_dotdot_mid       want F1 UNPROVEN got PROVEN   FAIL
+    F1 lane 2 lookups 2 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+dirfd_dotdot_control   want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: F0 wrote /work/out/a.json (looked up as /work/out/a.json)
+    JOB -> lanes (no WJ trigger)
+arrow_in_reason        want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x) | fail-closed: newstat under /proc/<pid> magic link: /proc/self/cwd/x -> PROVEN
+    JOB -> lanes (no WJ trigger)

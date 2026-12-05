@@ -1,0 +1,9 @@
+[analyze_m: analyze7 + M3a (unix connect ENOENT is a lookup) + M3c (lane-persistent writes are the lane's) + M4 (one classification); per-file processes 2, lane-persistent 2, lane writes 3 paths]
+hard-link names indexed 0; job-start symlinks 0; symlinks made in the job 0; runner main served 0 paths
+lane 1 prelude store changes (snap-0 -> snap-pre), attributed to no file: /tmp/p5, /tmp/p5/sub, /tmp/p5/sub/d, /tmp/p5/sub/d/a.json
+lane 2 prelude store changes (snap-0 -> snap-pre), attributed to no file: none
+fd carry-over F0: 0 lookups carried
+fd carry-over F1: 0 lookups carried
+JOB -> lanes (no WJ trigger)
+F0 lane 1 lookups 2 writes 4 leftover 0 -> PROVEN
+F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/p5/sub2 (looked up as /tmp/p5/sub2/d/a.json)

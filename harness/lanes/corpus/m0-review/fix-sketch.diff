@@ -1,0 +1,44 @@
+--- src/harness/lanes/proto/analyze_m.py	2026-12-05 18:15:57.000000000 +0000
++++ fix/src/harness/lanes/proto/analyze_m.py	2026-12-05 19:04:10.665455343 +0000
+@@ -309,7 +309,11 @@
+     if f == 'pre' and prehold[lane]: return LANES[lane][0]
+     return None
+ MOVED, ANYMOVE = {}, [-1]   # CL-A2: path -> the last time it was renamed (either name) or unlinked; [the last time a name that resolved to no path was]
+-def resolve(path, pid, dfd, t=None):
++def resolve(path, pid, dfd, t=None, te=None):
++    m_ = re.match(r'^/dev/(fd/(\d+)|stdin|stdout|stderr)(/.*)?$', pp.normpath(path)) if path.startswith('/dev/') else None   # REVIEW FIX D2
++    if m_:
++        e_ = fd_get(pid, int(m_.group(2)) if m_.group(2) else {'stdin': 0, 'stdout': 1, 'stderr': 2}[m_.group(1)])
++        return {('any', '')} if e_ is UNK else {(k_, v_ + (m_.group(3) or '')) for k_, v_ in e_[0]} | {('p', pp.normpath(path))}
+     if path.startswith('/'):
+         n = pp.normpath(path); out = {('p', n)}
+         if '/../' in path + '/':   # a path ending in '..' leaves no suffix: it may name any file (conservative)
+@@ -317,8 +321,9 @@
+         return out
+     c = cwd.get(pid)
+     if dfd == -100 and c: return resolve(pp.join(c, path), pid, -100)
++    if t is not None and dfd >= 0 and '..' in path.split('/'): return {('any', '')}   # REVIEW FIX D7
+     if t is not None and dfd >= 0 and path and '..' not in path.split('/'):   # CL-A2: a name relative to a dirfd
+-        e = fd_get(pid, dfd)
++        fd_touch(pid, dfd, t, te if te is not None else t); e = fd_get(pid, dfd)   # REVIEW FIX D4: I3 overlap
+         if e is UNK: return {('any', '')}
+         topen = e[2] if len(e) > 2 else -1
+         if ANYMOVE[0] > topen: return {('any', '')}   # a rename or unlink whose name resolved to no path, since the open
+@@ -548,7 +553,7 @@
+         if sc in ('symlink', 'symlinkat') and q == path: continue   # the target text is not a path the call looks up
+         if q == '' and not (sc in EMPTY_OK and flags & 0x1000): fail[f].append('%s empty path' % sc)
+         if (t, h[4], 'Q' if qi else 'P') in CUT: fail[f].append('%s truncated path' % sc)   # E1: the field's own pieces did not end it
+-        full = resolve(q, pid, dfd, t if qi == 0 else None); ra = rawabs(q, pid, dfd)   # CL-A2: the second path's dirfd is not recorded: today's suffix
++        full = resolve(q, pid, dfd, t if qi == 0 else None, te) if not (qi == 1 and sc in ('renameat', 'renameat2', 'linkat', 'symlinkat') and not q.startswith('/')) else {('any', '')}; ra = rawabs(q, pid, dfd) if not (qi == 1 and sc in ('renameat', 'renameat2', 'linkat', 'symlinkat')) else (q if q.startswith('/') else None)   # REVIEW FIX D3: newdfd is not recorded
+         if ret == 0 and sc in ('rename', 'renameat', 'renameat2', 'unlink', 'unlinkat', 'rmdir'):   # CL-A2: moves, for dirfds opened before
+             for k_, v_ in full:
+                 if k_ == 'p': MOVED[v_] = max(MOVED.get(v_, -1), t)
+@@ -662,7 +667,7 @@
+         if k == 's': extra |= {('p', m) for n in alias if n.endswith('/' + v) for m in alias[n]}
+     wr[f] |= extra
+ def _perfile_left(line):   # M4: a leftover is a leak only when it is a per-file process (unknown host pid: a leak)
+-    m = re.search(r'host=(\d+)', line)
++    m = re.search(r' host=(\d+)$', line.rstrip('\n'))   # REVIEW FIX D6: the last field only
+     return not m or int(m.group(1)) in PERFILE
+ leak = {}; preleak = []
+ for l, fs in LANES.items():

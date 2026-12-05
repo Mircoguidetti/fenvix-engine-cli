@@ -90,7 +90,7 @@ if __name__ == '__main__':
     def side(d, key):
         fp = rd('%s/rfp-%s.txt' % (d, key))
         if fp is None or not fp.strip(): return None
-        return {'fp': fp, 'bytes': ld('%s/rbytes-%s.json' % (d, key)), 'items': (rd('%s/rfp-%s.items' % (d, key)) or '').splitlines()}
+        return {'fp': fp, 'bytes': ld('%s/rbytes-%s.json' % (d, key)), 'items': (rd('%s/rfp-%s.items' % (d, key)) or '').split('\n')}   # CR-M0-5
     serial = {i: side(A, order[i]) for i in range(n)}
     fresh = {i: side('%s/rec/f%d' % (R, i), order[i]) for i in range(1, n)}
     stats = {'pre': ld(A + '/stats-pre.json')}; stats.update({i: ld('%s/stats-%s.json' % (A, order[i])) for i in range(n)})

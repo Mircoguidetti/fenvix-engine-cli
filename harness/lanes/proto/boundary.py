@@ -21,7 +21,7 @@ def rd(p):
     except OSError: return None
 def fp(p, kind):
     t = rd(p)
-    return None if t is None else sorted(x for x in t.splitlines() if x.startswith(kind + ' '))
+    return None if t is None else sorted(x for x in t.split('\n') if x.startswith(kind + ' '))   # CR-M0-5: lines end at '\n' only
 def by(p, i):
     try: return [(c[i], c[2]) for c in json.load(open(p))]
     except (OSError, ValueError): return None
@@ -77,7 +77,14 @@ def judge(fp_lane, fp_verif, bytes_lane, bytes_verif, doors_verif, fpkind='canon
     """M2's rule on what was recorded at the reset hold: (held, why). fp_*: svcfp.py output text; bytes_*: the proxy's
     mark answer (a JSON list of [conn, sha256, nbytes, diag]); doors_verif: doors before the hold in the verification."""
     why = []
-    pick = lambda t: sorted(x for x in (t or '').splitlines() if x.startswith(fpkind + ' '))
+    pick = lambda t: sorted(x for x in (t or '').split('\n') if x.startswith(fpkind + ' '))   # CR-M0-5: lines end at '\n' only
+    def whole(t):   # CR-M0-5 (D5): a "dbs <n>" line and exactly one canon line per database, else the fingerprint is cut
+        ls = (t or '').split('\n'); d = [x for x in ls if x.startswith('dbs ')]
+        if len(d) != 1 or not d[0][4:].isdigit(): return False
+        c = [x.split(' ')[1] for x in ls if x.startswith('canon ') and len(x.split(' ')) == 3]
+        return len(c) == int(d[0][4:]) == len(set(c)) and len(c) == len([x for x in ls if x.startswith('canon ')])
+    for side, t in (('lane', fp_lane), ('verification', fp_verif)):
+        if t is not None and not whole(t): why.append('service fingerprint of the %s is not whole (dbs line and one canon line per database)' % side)
     if fp_lane is None or fp_verif is None or pick(fp_lane) != pick(fp_verif) or not pick(fp_lane):
         why.append('service fingerprint (%s) differs' % fpkind)
     hb = lambda b: None if b is None else [(c[1], c[2]) for c in b]
@@ -88,9 +95,10 @@ def judge(fp_lane, fp_verif, bytes_lane, bytes_verif, doors_verif, fpkind='canon
     # reset-hold review O1: an unlogged or temp relation at the hold, in either side, holds content the fingerprint
     # does not hash: not held ("unlogged relation <db>.<rel>", "temp relation <db>.<rel>")
     for t in (fp_lane or '', fp_verif or ''):
-        for x in t.splitlines():
+        for x in t.split('\n'):   # CR-M0-1 (D1): any line whose first token is unlogged or temp, whatever its fields
             k = x.split(' ')
-            if k[0] in ('unlogged', 'temp') and len(k) == 3 and '%s relation %s.%s' % (k[0], k[1], k[2]) not in why: why.append('%s relation %s.%s' % (k[0], k[1], k[2]))
+            r_ = x.encode('unicode_escape').decode('ascii')
+            if k[0] in ('unlogged', 'temp') and r_ not in why: why.append(r_)
     return (not why, '; '.join(why))
 
 
@@ -141,7 +149,7 @@ for s in (slices[1:] if __name__ == '__main__' else []):
     e['held'], e['why'] = judge(rd('%s/rfp-%s.txt' % (a, F)), rd('%s/rfp-%s.txt' % (b, F)), ld('%s/rbytes-%s.json' % (a, F)), ld('%s/rbytes-%s.json' % (b, F)), dr, FPKIND)
     if READSET:   # Probe Q: the read-set rule over what differs, with lane i's counters and the files that moved them
         import readset, re as _re
-        il, iv = (rd('%s/rfp-%s.items' % (a, F)) or '').splitlines(), (rd('%s/rfp-%s.items' % (b, F)) or '').splitlines()
+        il, iv = (rd('%s/rfp-%s.items' % (a, F)) or '').split('\n'), (rd('%s/rfp-%s.items' % (b, F)) or '').split('\n')   # CR-M0-5
         base = s.get('overlap') or 'pre'
         try:
             before, after, cat = ld('%s/stats-%s.json' % (a, base)), ld('%s/stats-end.json' % a), ld('%s/catalog.json' % a)

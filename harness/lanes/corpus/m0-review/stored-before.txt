@@ -1,0 +1,20 @@
+== t1/test_o1_space.py on before
+fingerprint has unlogged line: ['unlogged app public.my tbl']
+held = True | why = ''
+control (no space): held = False
+Traceback (most recent call last):
+  File "/home/user/fenvix-engine-cli/harness/lanes/corpus/m0-review/t1/test_o1_space.py", line 13, in <module>
+    assert not held, 'FAIL: boundary HELD with an unlogged relation present (O1 false green)'
+           ^^^^^^^^
+AssertionError: FAIL: boundary HELD with an unlogged relation present (O1 false green)
+exit 1
+== t5/test_svcfp_crash.py on before
+svcfp fail-closed line present: False
+canon lines compared: ['canon aa 7f68d3a92096']
+held = True | why = ''
+Traceback (most recent call last):
+  File "/home/user/fenvix-engine-cli/harness/lanes/corpus/m0-review/t5/test_svcfp_crash.py", line 13, in <module>
+    assert not held, 'FAIL: boundary HELD although svcfp crashed before fingerprinting app5, whose table differs (false green)'
+           ^^^^^^^^
+AssertionError: FAIL: boundary HELD although svcfp crashed before fingerprinting app5, whose table differs (false green)
+exit 1

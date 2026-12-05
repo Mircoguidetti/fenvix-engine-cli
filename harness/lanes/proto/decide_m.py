@@ -65,10 +65,18 @@ look, wr, door, fail, conflict = g['look'], g['wr'], g['door'], g['fail'], g['co
 ev, NS, ENGINE, holdt = g['ev'], g['NS'], g['ENGINE'], g['holdt']
 kernel_object = g['kernel_object']
 out7 = buf.getvalue().splitlines()
-verdict = {}
+# CR-M0-8 (D8): each file's verdict is analyze_m's own global (g['verdict']), never the printed text; the reason is
+# parsed from the printed line with an anchored pattern. A file whose line is missing, does not match, or disagrees
+# with g['verdict'] is UNPROVEN, "decide: verdict line mismatch".
+printed = {}
 for x in out7:
-    m = re.match(r'^(O?F\d+) lane (\d+) .* -> (PROVEN|UNPROVEN)(: (.*))?$', x)
-    if m: verdict[m.group(1)] = (m.group(3), _dec(m.group(5) or ''))
+    m = re.match(r'^(O?F\d+) lane (\d+) lookups \d+ writes \d+ leftover \d+ -> (PROVEN|UNPROVEN)(: (.*))?$', x)
+    if m: printed.setdefault(m.group(1), []).append((m.group(3), _dec(m.group(5) or '')))
+verdict = {}
+for k_, v_ in g['verdict'].items():
+    pl = printed.get(k_, [])
+    if len(pl) != 1 or pl[0][0] != v_: verdict[k_] = ('UNPROVEN', 'decide: verdict line mismatch')
+    else: verdict[k_] = (v_, pl[0][1])
 wj7 = [t for t in g['wj'] if not re.match(r'lane \d+ runner main exit', t)]
 emit('analyze7: %d files, PROVEN %d, UNPROVEN %d; analyze7 JOB triggers kept: %d' % (
     len(ORDER), sum(v[0] == 'PROVEN' for v in verdict.values()), sum(v[0] == 'UNPROVEN' for v in verdict.values()), len(wj7)))

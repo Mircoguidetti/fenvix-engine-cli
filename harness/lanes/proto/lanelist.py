@@ -45,4 +45,4 @@ except OSError: pass
 for pid in sorted(procs):
     ppid, state, comm = procs[pid]
     if pid in skip or state == 'Z' or under(pid, hooks): continue
-    print(pid, ppid, comm.replace('\\', '\\\\').replace('\n', '\\n').replace('\x1f', '\\x1f').replace(' ', '\\x20'), 'host=%s' % host.get(pid, '?'))   # newline-path fix: comm encoded (one line, one field)
+    print(pid, ppid, comm.replace('\\', '\\\\').replace('\n', '\\n').replace('\x1f', '\\x1f').replace(' ', '\\x20').replace('=', '\\x3d'), 'host=%s' % host.get(pid, '?'))   # newline-path fix: comm encoded (one line, one field)

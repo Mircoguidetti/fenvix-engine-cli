@@ -92,7 +92,7 @@ def _lines(path):
 END = b'Z end'   # engine findings E2: the sensor's END prints it as the trace's last line
 
 
-def _framed(path, nss, bad, z=None):
+def _framed(path, nss, bad, z=None, skip=0):
     """NF-1 (main-eng-review-newline-framing-20261205.md): the records of a framed trace, in file order, each rebuilt in
     the unframed format the analyzers read (the count fields dropped). Every string field carries its exact byte count:
         P <t> <ns> <pid> <tid> <sc> <dfd> <flags> <ret> <ptr> <te> <n>\x1f<n bytes>
@@ -105,7 +105,7 @@ def _framed(path, nss, bad, z=None):
     events, and when anything but blank lines follows "Z end". z['end'] tells whether the trace ends with "Z end"."""
     size = int(os.environ.get('TRACE_CHUNK', CHUNK))
     st = {'buf': b'', 'pos': 0, 'eof': False}   # the unread bytes are buf[pos:]; buf is rebuilt only when it is refilled
-    f = open(path, 'rb')
+    f = open(path, 'rb'); f.seek(skip)   # CR-M0-P4: past the format line
 
     def avail(): return len(st['buf']) - st['pos']
 
@@ -194,10 +194,18 @@ def _framed(path, nss, bad, z=None):
             yield line
 
 
+FORMAT = b'FENVIX-TRACE nf1'
+
+
 def _source(path, nss, bad, z=None):
-    """The trace's whole records: framed (NF-1, framing.txt beside the trace) or the unframed reader of Amendment 4."""
-    if os.path.exists(os.path.join(os.path.dirname(path), 'framing.txt')): return _framed(path, nss, bad, z)
-    return _records(_lines(path), nss, bad, z)
+    """The trace's whole records. CR-M0-P4: the format is the trace's own first line, printed by the sensor's BEGIN
+    ("FENVIX-TRACE nf1": NF-1 framing), never a side file. A trace whose first line is missing or names another
+    format is not read: the reason goes to bad (the job is WJ) and no record is yielded."""
+    try:
+        with open(path, 'rb') as f: first = f.readline(len(FORMAT) + 2)
+    except OSError as e: first = b''; bad.append('trace not readable: %s' % e); return iter([None])
+    if first.rstrip(b'\n') == FORMAT and first.endswith(b'\n'): return _framed(path, nss, bad, z, skip=len(first))
+    bad.append('trace format line missing or unknown (CR-M0-P4): %r' % first[:40]); return iter([None])
 
 
 def _records(lines, nss, bad, z=None):

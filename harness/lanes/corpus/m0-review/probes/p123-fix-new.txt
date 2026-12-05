@@ -1,0 +1,12 @@
+P1a  sensor new F1 UNPROVEN job ok  pass
+    F1 lane 2 lookups 3 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as any)
+    JOB -> lanes (no WJ trigger)
+P1b  sensor new F1 UNPROVEN job ok  pass
+    F1 lane 2 lookups 4 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as any)
+    JOB -> lanes (no WJ trigger)
+P2   sensor new F1 UNPROVEN job ok  pass
+    F1 lane 2 lookups 2 writes 1 leftover 0 -> UNPROVEN: door: seccomp
+    JOB -> lanes (no WJ trigger)
+P3   sensor new F1 UNPROVEN job WJ  pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: door: exec-elf32
+    JOB -> WJ: exec of a 32-bit image (CR-M0-P3: its ia32 system calls are not recorded): F1 (lane 2, pid 301)

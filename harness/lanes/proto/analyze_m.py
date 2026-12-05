@@ -232,9 +232,11 @@ _badhold = lambda x: x[1][0] == 'P' and x[2] and x[2][0].startswith(ENGINE + '/m
 # record is dropped, so its file has no complete window and fails closed (as at b5130012f), instead of a crash
 ev = ev.select(lambda t, h, p: not _badhold((t, h, p)))
 ev.sort_t()   # the stable sort by time, as list.sort(key=t) (engine findings E3: tracefile.Records)
-second = {}
+second = {}; SECOND_DFD = {}
 for t, h, p in ev:
-    if h[0] == 'Q': second[(int(h[1]), h[2])] = p[0] if p else ''
+    if h[0] == 'Q':
+        second[(int(h[1]), h[2])] = p[0] if p else ''
+        SECOND_DFD[(int(h[1]), h[2])] = int(h[3]) if len(h) > 3 and h[3].lstrip('-').isdigit() else None   # CR-M0-3: the second path's dirfd (newdfd)
 # The record is the job's process tree, from the exec of the runner command after the credential switch (the pid that
 # exec'd setpriv, at its next exec) and every process forked from it, from its fork on (cross-lane fix, finding 1). The engine's own tools in the lane (credential
 # switch, snapshot, process listing) are not the job.
@@ -295,7 +297,7 @@ for t, h, p in ev:   # symlinks made by symlink syscalls (the link name is the s
         if q2: JOBSL.add(pp.normpath(q2) if q2.startswith('/') else q2)
 WIN = ORDER + ['pre', 'gap', 'post']
 look = {f: set() for f in WIN}; wr = {f: set() for f in WIN}; door = {f: [] for f in WIN}; fail = {f: [] for f in WIN}
-symw = {f: [] for f in WIN}; pty = []; bound = {}; holdt = {}; pend = []
+elf32 = []; symw = {f: [] for f in WIN}; pty = []; bound = {}; holdt = {}; pend = []
 prehold = {l: False for l in LANES}; gapdb = set(); tdlook = {l: set() for l in LANES}; tdnet = {l: [] for l in LANES}   # R10-1, R10-2
 served = set(); seen = set()
 cur = {l: None for l in LANES}; last = {l: None for l in LANES}; cwd = {}
@@ -309,7 +311,13 @@ def nextfile(lane, f):   # R10-1: the file whose window comes next in this lane,
     if f == 'pre' and prehold[lane]: return LANES[lane][0]
     return None
 MOVED, ANYMOVE = {}, [-1]   # CL-A2: path -> the last time it was renamed (either name) or unlinked; [the last time a name that resolved to no path was]
-def resolve(path, pid, dfd, t=None):
+DEVFD_ABS = re.compile(r'^/dev/(fd/(\d+)|stdin|stdout|stderr)(/.*)?$')
+def resolve(path, pid, dfd, t=None, te=None):
+    if path.startswith('/dev/'):   # CR-M0-2 (D2): /dev/fd/N, /dev/stdin|stdout|stderr name an fd: resolved through the fd map, plus the literal path
+        m_ = DEVFD_ABS.match(pp.normpath(path))
+        if m_:
+            e_ = fd_get(pid, int(m_.group(2)) if m_.group(2) else {'stdin': 0, 'stdout': 1, 'stderr': 2}[m_.group(1)])
+            return {('any', '')} if e_ is UNK else {(k_, (v_ + (m_.group(3) or '')) if k_ != 'any' else '') for k_, v_ in e_[0]} | {('p', pp.normpath(path))}
     if path.startswith('/'):
         n = pp.normpath(path); out = {('p', n)}
         if '/../' in path + '/':   # a path ending in '..' leaves no suffix: it may name any file (conservative)
@@ -317,8 +325,9 @@ def resolve(path, pid, dfd, t=None):
         return out
     c = cwd.get(pid)
     if dfd == -100 and c: return resolve(pp.join(c, path), pid, -100)
-    if t is not None and dfd >= 0 and path and '..' not in path.split('/'):   # CL-A2: a name relative to a dirfd
-        e = fd_get(pid, dfd)
+    if '..' in path.split('/') and (dfd >= 0 or not c): return {('any', '')}   # CR-M0-7 (D7): a '..' component with a dirfd, or with an unknown cwd
+    if t is not None and dfd >= 0 and path:   # CL-A2: a name relative to a dirfd
+        fd_touch(pid, dfd, t, te if te is not None else t); e = fd_get(pid, dfd)   # CR-M0-4 (D4): I3's overlap rule applied to the dirfd
         if e is UNK: return {('any', '')}
         topen = e[2] if len(e) > 2 else -1
         if ANYMOVE[0] > topen: return {('any', '')}   # a rename or unlink whose name resolved to no path, since the open
@@ -466,7 +475,10 @@ for t, h, p in ev:
         if f == 'post': tdlook[lane] |= er   # R10-2
         fd_exec(pid)
         continue
-    if kind == 'D': door[f].append(h[5]); continue
+    if kind == 'D':
+        door[f].append(h[5])
+        if h[5] == 'exec-elf32': elf32.append('%s (lane %d, pid %d)' % (f, lane, pid))   # CR-M0-P3
+        continue
     if kind == 'N':
         sc, fam = h[4], h[5]
         if fam == 'unix':   # lanes-auth spec Amendment 4: line.split(' ', 6)[6].rsplit(' ', 1): the path may hold spaces or newlines
@@ -512,6 +524,8 @@ for t, h, p in ev:
             if sc == 'bind' and fam == 'inet6' and bindret.get((t, pid)) == 0: okbinds[lane].append((t, f, port))   # R8-1
         continue
     sc, dfd, flags, ret, ptr = h[5], int(h[6]), int(h[7]), int(h[8]), int(h[9], 16)
+    unkfl = sc == 'openat2' and (flags < 0 or flags >= 1 << 63)   # CR-M0-P1: the sensor could not read how->flags
+    if unkfl: flags = WRFL | O_CLOEXEC   # a write (fail closed); the fd entry is set unknown below
     path = p[0] if p else ''; path2 = second.get((t, h[4]))
     if ptr == 0 and path2 is None and sc in ('utimensat', 'futimesat'): continue   # NULL name: the fd form, seen in the upper snapshot
     if sc in ('execve', 'execveat') and ret == 0: continue   # recorded through the exec event
@@ -531,6 +545,7 @@ for t, h, p in ev:
         if hid_ == 'pre' and LANES[lane]: CSNAP.setdefault((lane, LANES[lane][0], 'T0'), (t, fdsnap(lane)))
     if path.startswith(ENGINE):
         if sc in OPENS | {'creat'} and ret >= 0: fd_set(pid, ret, (frozenset(), bool(flags & O_CLOEXEC)), t, te)   # an engine path: no lookup
+        if unkfl and ret >= 0: FDMAP.setdefault(pid, {})[ret] = UNK   # CR-M0-P1
         continue
     if sc == 'chdir' and ret == 0:
         r = resolve(path, pid, -100); cwd[pid] = next(iter(r))[1] if len(r) == 1 and next(iter(r))[0] == 'p' else None
@@ -548,7 +563,11 @@ for t, h, p in ev:
         if sc in ('symlink', 'symlinkat') and q == path: continue   # the target text is not a path the call looks up
         if q == '' and not (sc in EMPTY_OK and flags & 0x1000): fail[f].append('%s empty path' % sc)
         if (t, h[4], 'Q' if qi else 'P') in CUT: fail[f].append('%s truncated path' % sc)   # E1: the field's own pieces did not end it
-        full = resolve(q, pid, dfd, t if qi == 0 else None); ra = rawabs(q, pid, dfd)   # CL-A2: the second path's dirfd is not recorded: today's suffix
+        if qi == 1 and sc in ('renameat', 'renameat2', 'linkat', 'symlinkat') and not q.startswith('/'):   # CR-M0-3 (D3): the second path's own dirfd
+            nd_ = SECOND_DFD.get((t, h[4]))
+            full = {('any', '')} if nd_ is None else resolve(q, pid, nd_, t, te); ra = rawabs(q, pid, nd_) if nd_ is not None else None   # a trace with no newdfd: any
+        else:
+            full = resolve(q, pid, dfd, t, te); ra = rawabs(q, pid, dfd)
         if ret == 0 and sc in ('rename', 'renameat', 'renameat2', 'unlink', 'unlinkat', 'rmdir'):   # CL-A2: moves, for dirfds opened before
             for k_, v_ in full:
                 if k_ == 'p': MOVED[v_] = max(MOVED.get(v_, -1), t)
@@ -564,6 +583,7 @@ for t, h, p in ev:
         if q == '' and qi == 0 and dfd >= 0 and sc in EMPTY_OK and flags & 0x1000 and not writes:   # P-B4: an AT_EMPTY_PATH lookup is a lookup of fd dfd's file
             r = fd_lookup(pid, dfd, t, te)
         if qi == 0 and sc in OPENS | {'creat'} and ret >= 0: fd_set(pid, ret, (frozenset(r), bool(flags & O_CLOEXEC) if sc != 'creat' else False), t, te)   # I7
+        if qi == 0 and unkfl and ret >= 0: FDMAP.setdefault(pid, {})[ret] = UNK; fd_touch(pid, ret, t, te if te is not None else t)   # CR-M0-P1
         look[f] |= r
         nx = nextfile(lane, f)
         if nx: look[nx] |= r   # R10-1
@@ -640,12 +660,13 @@ for l, fs in LANES.items():
     for f in fs:
         now = snap(l, f)
         if now is None: fail[f].append('no snapshot at the end hold'); continue
+        wild = any(k in ('s', 'any') for k, v in wr[f])   # CR-M0-P5: a per-file write not known by path keeps every snapshot change
         for path in set(prev) | set(now):
             a, b = prev.get(path), now.get(path)
             if a == b: continue
             if a and b and a[1] == 'd' and b[1] == 'd' and a[5:] == b[5:]: continue   # a directory changed only through its children
             if path.startswith(ENGINE): continue
-            if path in lp_written and path not in pf_written: continue   # M3c: written by the lane, not by a file
+            if path in lp_written and path not in pf_written and not wild: continue   # M3c: written by the lane, not by a file (CR-M0-P5: unless wild)
             if b and not a and b[1] == 'd' and not any(k.endswith('opaque') for k, v in b[8]):
                 try:
                     st = os.lstat(path)
@@ -662,8 +683,8 @@ for f in WIN:
         if k == 's': extra |= {('p', m) for n in alias if n.endswith('/' + v) for m in alias[n]}
     wr[f] |= extra
 def _perfile_left(line):   # M4: a leftover is a leak only when it is a per-file process (unknown host pid: a leak)
-    m = re.search(r'host=(\d+)', line)
-    return not m or int(m.group(1)) in PERFILE
+    m = re.search(r' host=(\d+|\?)$', line.rstrip('\n'))   # CR-M0-6 (D6): the last field only; '?' or no match is a leak
+    return not m or m.group(1) == '?' or int(m.group(1)) in PERFILE
 leak = {}; preleak = []
 for l, fs in LANES.items():
     for f in fs:
@@ -692,6 +713,7 @@ for w, name in (('pre', 'prelude'), ('gap', 'between files'), ('post', 'teardown
     if door[w]: wj.append('%s door: %s' % (name, '; '.join(sorted(set(door[w]))[:2])))
     if fail[w]: wj.append('%s fail-closed: %s' % (name, fail[w][0]))
 if pty: wj.append('pseudo-terminal (P5): ' + '; '.join(sorted(set(pty))[:2]))
+if elf32: wj.append('exec of a 32-bit image (CR-M0-P3: its ia32 system calls are not recorded): ' + '; '.join(elf32[:2]))
 for l in LANES:
     x = open('%s/%d/main-exit' % (D, l)).read().strip()
     if x != '0': wj.append('lane %d runner main exit %s (prelude or teardown red)' % (l, x))

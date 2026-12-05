@@ -16,7 +16,8 @@ DOORS = ['mount','umount','unshare','setns','bpf','perf_event_open','clock_setti
   'adjtimex','add_key','keyctl','request_key','init_module','finit_module','delete_module','kexec_load',
   'kexec_file_load','reboot','swapon','swapoff','syslog','acct','quotactl','fanotify_init','open_by_handle_at',
   'shmget','semget','msgget','mq_open','sethostname','setdomainname','pivot_root','ptrace','process_vm_writev',
-  'fsopen','fsmount','move_mount','open_tree','mount_setattr','fspick','name_to_handle_at']
+  'fsopen','fsmount','move_mount','open_tree','mount_setattr','fspick','name_to_handle_at',
+  'seccomp']   # CR-M0-P2: a user-notification supervisor can install fds (SECCOMP_IOCTL_NOTIF_ADDFD) unseen
 F = 'curtask->nsproxy->mnt_ns->ns.inum'
 # Engine findings E1 (review patches 1, 3, 5): a string field that fills its 199-byte piece is followed by piece records
 # "K <enter t> <ns> <tid> <field P|Q|E> <i>\x1f<piece>", i = 2 .. SENSOR_PIECES (argument 1, default 6). Piece i is
@@ -39,6 +40,9 @@ def pieces(tp, ptr, field, state, tkey, deref):
     return r
 NS = '(%s == $1 || %s == $2 || %s == $3)' % (F, F, F)
 out = []
+# CR-M0-P4: the trace's first line names its format; tracefile.py reads the trace by it (no side file), and fails closed
+# when it is missing or unknown. BEGIN prints before any probe fires.
+out.append('BEGIN { printf("FENVIX-TRACE nf1\\n"); }')
 known = set(glob.glob('/sys/kernel/tracing/events/syscalls/sys_enter_*'))
 for f in sorted(glob.glob('/sys/kernel/tracing/events/syscalls/sys_enter_*/format')):
     sc = f.split('/')[-2][10:]; txt = open(f).read()
@@ -51,11 +55,15 @@ for f in sorted(glob.glob('/sys/kernel/tracing/events/syscalls/sys_enter_*/forma
         out.append('tracepoint:syscalls:sys_enter_%s /%s/ { printf("D %%llu %%u %%d %%d %s\\n", nsecs, %s, pid, tid); }' % (sc, NS, sc, F))
     if not paths: continue
     has = lambda n: re.search(r'field:\S+ %s;' % n, txt)
-    dfd = 'args.dfd' if has('dfd') else ('args.olddfd' if has('olddfd') else '-100')
-    flg = '*(uint64 *)uptr(args.how)' if sc == 'openat2' else 'args.flags' if has('flags') else ('args.flag' if has('flag') else ('args.mode' if sc in ('mknod','mknodat') else '0'))
+    dfd = 'args.dfd' if has('dfd') else ('args.olddfd' if has('olddfd') else ('args.fd' if sc == 'execveat' and has('fd') else '-100'))   # CR-M0-3: execveat's dirfd is its fd field
+    # CR-M0-P1: a failed user read gives zeros. openat2's flags are known only when they read non-zero, or when mode or
+    # resolve read non-zero from the same page (the 24-byte how on one page); else all bits set: unknown (analyze_m.py)
+    flg = '((*(uint64 *)uptr((uint64)args.how) != 0 || ((*(uint64 *)uptr((uint64)args.how + 8) != 0 || *(uint64 *)uptr((uint64)args.how + 16) != 0) && ((uint64)args.how & 0xfff) <= 4072)) ? *(uint64 *)uptr((uint64)args.how) : 0xffffffffffffffff)' if sc == 'openat2' else 'args.flags' if has('flags') else ('args.flag' if has('flag') else ('args.mode' if sc in ('mknod','mknodat') else '0'))
     save = ' '.join('@a%d[tid] = (uint64)args.%s;' % (i, x) for i, x in enumerate(paths[:2])) + ' @pf[tid] = 1;' + (' @qf[tid] = 1;' if len(paths) > 1 else '')
+    nd = '(int64)args.newdfd' if has('newdfd') else '-100'   # CR-M0-3 (D3): the second path's dirfd, printed in its Q record
+    if len(paths) > 1: save += ' @nd[tid] = %s;' % nd
     out.append('tracepoint:syscalls:sys_enter_%s /%s/ { %s @d[tid] = (int64)%s; @f[tid] = (uint64)%s; @t[tid] = nsecs; }' % (sc, NS, save, dfd, flg))
-    second = (cnt('c1', '@a1[tid]', 'uptr') + 'printf("Q %llu %d %d\\x1f%s\\n", @t[tid], tid, $c1, str(@a1[tid])); ' if len(paths) > 1 else '')
+    second = (cnt('c1', '@a1[tid]', 'uptr') + 'printf("Q %llu %d %lld %d\\x1f%s\\n", @t[tid], tid, @nd[tid], $c1, str(@a1[tid])); delete(@nd[tid]); ' if len(paths) > 1 else '')
     out += pieces('tracepoint:syscalls:sys_exit_%s' % sc, '@a0[tid]', 'P', 'pf', '@t[tid]', 'uptr')
     if len(paths) > 1: out += pieces('tracepoint:syscalls:sys_exit_%s' % sc, '@a1[tid]', 'Q', 'qf', '@t[tid]', 'uptr')
     out.append(('tracepoint:syscalls:sys_exit_%s /@t[tid]/ { ' + cnt('c0', '@a0[tid]', 'uptr').replace('%', '%%') + 'printf("P %%llu %%u %%d %%d %s %%d %%d %%lld %%llx %%llu %%d\\x1f%%s\\n", @t[tid], %s, pid, tid, @d[tid], @f[tid], args.ret, @a0[tid], nsecs, $c0, str(@a0[tid])); %sdelete(@a0[tid]); delete(@a1[tid]); delete(@d[tid]); delete(@f[tid]); delete(@t[tid]); delete(@pf[tid]); delete(@qf[tid]); }') % (sc, sc, F, second))
@@ -106,11 +114,18 @@ for sc, (x, y, z) in OPS:
                % (sc, sc, F))
 KNOWN = '0x8000000000000000'
 out.append('tracepoint:syscalls:sys_enter_clone /%s/ { @cf[tid] = (uint64)args.clone_flags | %s; }' % (NS, KNOWN))
-out.append('tracepoint:syscalls:sys_enter_clone3 /%s/ { @cf[tid] = *(uint64 *)uptr(args.uargs) | %s; }' % (NS, KNOWN))
+# CR-M0-P1: clone3's flags are read through a user pointer; a failed read gives zeros. KNOWN is set only when flags read
+# non-zero, or exit_signal (offset 32) read non-zero from the same page as flags; else the flags are unknown (0)
+out.append('tracepoint:syscalls:sys_enter_clone3 /%s/ { $a = (uint64)args.uargs; $f = *(uint64 *)uptr($a); $s = *(uint64 *)uptr($a + 32); @cf[tid] = ($f != 0 || ($s != 0 && ($a & 0xfff) <= 4056)) ? ($f | %s) : 0; }' % (NS, KNOWN))
 out.append('tracepoint:syscalls:sys_enter_fork /%s/ { @cf[tid] = (uint64)0x11 | %s; }' % (NS, KNOWN))
 out.append('tracepoint:syscalls:sys_enter_vfork /%s/ { @cf[tid] = (uint64)0x4111 | %s; }' % (NS, KNOWN))
 for sc in ('clone', 'clone3', 'fork', 'vfork'):
-    out.append('tracepoint:syscalls:sys_exit_%s /@cf[tid]/ { delete(@cf[tid]); }' % sc)
+    out.append('tracepoint:syscalls:sys_exit_%s /%s/ { delete(@cf[tid]); }' % (sc, NS))   # CR-M0-P1: an unknown (0) entry goes too
+# CR-M0-P2: ioctl SECCOMP_IOCTL_NOTIF_ADDFD (_IOW('!', 3, struct seccomp_notif_addfd) = 0x40182103) is a door.
+out.append('tracepoint:syscalls:sys_enter_ioctl /%s && args.cmd == 0x40182103/ { printf("D %%llu %%u %%d %%d ioctl-seccomp-addfd\\n", nsecs, %s, pid, tid); }' % (NS, F))
+# CR-M0-P3: a 32-bit (ia32) image makes int 0x80 system calls, which the syscall tracepoints do not report. At exec the
+# new mm's task_size is 0xffffe000 for an ELF32 image (TASK_SIZE of a TIF_ADDR32 task): "D ... exec-elf32" (job WJ).
+out.append('tracepoint:sched:sched_process_exec /%s && curtask->mm->task_size <= 0xffffffff/ { printf("D %%llu %%u %%d %%d exec-elf32\\n", nsecs, %s, pid, tid); }' % (NS, F))
 # Engine findings E2 (patch 6): the sensor's last line is "Z end", printed by END after every map is cleared (bpftrace
 # prints the maps left at exit, after END); tracefile.read requires it as the last line, else the record is not whole.
 maps = sorted(set(re.findall(r'@([a-z0-9_]+)\[', '\n'.join(out))))
