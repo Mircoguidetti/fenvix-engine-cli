@@ -91,6 +91,8 @@ snapfp_after(){ # KEY : after the release: the copy recovers to the stop LSN, th
   echo "sizes: upper copy $(du -sk $D/ru-$k | cut -f1) kB, lane upper $(du -sk $D/du | cut -f1) kB, merged $(du -sk $D/img$PGD | cut -f1) kB" >> $S/rsnap-$k.log
   mkdir -p $C $D/rw-$k/u $D/rw-$k/w; chown --reference=$D/du $C $D/rw-$k/u; chmod 700 $C $D/rw-$k/u
   mount -t overlay rs$n-$k -o lowerdir=$D/ru-$k:$LOWER,upperdir=$D/rw-$k/u,workdir=$D/rw-$k/w $C >> $S/rsnap-$k.log 2>&1 || echo "copy overlay mount failed" >> $S/rsnap-$k.log
+  if [ -n "${F11:-}" ] && [ -s $R/tmp/f11path ]; then   # F11 (amendment 1): a file the lane deleted must be absent in the copy server's view
+    f=$(head -1 $R/tmp/f11path); { [ -e "$C/$f" ] && echo "F11 $f present in the copy" || echo "F11 $f absent in the copy"; [ -e "$D/img$PGD/$f" ] && echo "F11 $f present in the lane" || echo "F11 $f absent in the lane"; } >> $S/rsnap-$k.log; fi
   touch $C/recovery.signal; chown --reference=$C/PG_VERSION $C/recovery.signal
   # finding 2: the recovery target is mandatory (the copy's WAL runs past the hold). M3: these settings change the
   # copy's "item server" hash; the judge never reads the server item (svcfp leaves it out of plain and canon,

@@ -132,6 +132,10 @@ FIX['fx26'] = 'fx26'
 FIX['fx27'] = 'fx27'
 FIX['fx28'] = 'fx28'
 FIX['fx29'] = 'fx29'
+# fx30 (reset-hold amendment 1, F11; 2 lanes, CUTS=1, F11=1): f0's first beforeEach writes table w's file path to
+# /tmp/f11path, drops w (made in the prelude, so in the job-start copy) and runs CHECKPOINT, so the lane's overlay holds a
+# whiteout for that file; the copy server's view must not show it.
+FIX['fx30'] = 'fx30'
 # fx29k (NF-1): as fx29, with the forged head across the first K-piece boundary (the newline at byte 190 of the name).
 FIX['fx29k'] = 'fx29k'
 FX20 = ['F5b', 'F6', 'F7', 'F8', 'F8b', 'F9', 'F9b', 'F9c', 'F9d', 'F10', 'F12']
@@ -270,6 +274,20 @@ it('f%d waits for the churn', async () => {
     await globalThis.db.query("insert into w(v) values ('f%d')");
 });
 ''' % (i, i))
+        continue
+    if files == 'fx30':
+        os.makedirs(D + '/fx30', exist_ok=True)
+        open(D + '/fx30/f0.test.mjs', 'w').write('''import { it, beforeEach } from 'vitest';
+import fs from 'node:fs';
+let done = false;
+beforeEach(async () => { if (done) return; done = true;
+    const p = (await globalThis.db.query("select pg_relation_filepath('w') as p")).rows[0].p; fs.writeFileSync('/tmp/f11path', p + '\\n');
+    await globalThis.db.query('drop table w'); await globalThis.db.query('checkpoint'); console.log('FX30 dropped w, file ' + p); });
+it('f0 drops w in its first beforeEach', async () => { await globalThis.db.query('select 1'); });
+''')
+        open(D + '/fx30/f1.test.mjs', 'w').write('''import { it } from 'vitest';
+it('f1', async () => { await globalThis.db.query('select 1'); });
+''')
         continue
     if files in ('fx26', 'fx27', 'fx28', 'fx29', 'fx29k'):
         os.makedirs(D + '/' + files, exist_ok=True)
