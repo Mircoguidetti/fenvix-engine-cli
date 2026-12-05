@@ -2239,3 +2239,56 @@ It does not carry CL-A2 (109d287, next).
 
 **Incidents during these runs.** Twelve orphaned `run_lane_m.sh p prelude` processes, from chains I had stopped, were
 found alive and killed. They sat in their own pid, mount and net namespaces and touched no run reported here.
+
+## CL-A2: a name relative to a dirfd, resolved through the fd map
+
+The order is new-brain d6786df, `main-eng-review-cross-lane-rule-20261205.md`, "Amendment after yourtal's re-probe on
+1e76c87", CL-A2. The fixtures came first (49d0a3c-era `mk.py`; dirfds closed in 60a70f4). The fix is 109d287 (code),
+and the commit tested is **60a70f4**. Every result below is MEASURED in this container. The runs are in
+`scan/crosslane/cla2/` (`pin-*` on the pin candidate e261299, `fix-*` on 60a70f4).
+
+**The fix** (`analyze_m.py` `resolve()`). For the first path of a call whose name is relative, holds no `..`, and comes
+with a dirfd that is not `AT_FDCWD`:
+- each `('p', d)` in the dirfd's fd-map entry gives `('p', normpath(join(d, name)))`;
+- an `('s', x)` entry keeps today's `('s', name)`;
+- an `any` entry, or an unknown dirfd, gives `any`;
+- the result is `any` when the directory or any of its ancestors was renamed (either name) or unlinked after the
+  dirfd's open. Entries now carry their open time, and every successful rename, unlink and rmdir is recorded with its
+  time. A move whose name resolved to no path makes every later dirfd resolution `any`;
+- a dirfd with no lookup (an engine path) keeps today's suffix.
+
+**Still a suffix:**
+- the second path of renameat or linkat, because the sensor records only the first dirfd;
+- names holding `..`.
+
+The rule applies to lookups and writes alike.
+
+**What the pin got wrong, MEASURED** (`pin-fx32`, the reason CL-F1 is red):
+- the prelude's globalSetup, a lane-persistent process, made `/tmp/cl1/a.json`;
+- F0's `unlinkat(dirfd, "a.json")` was recorded only as the suffix `a.json`;
+- the store diff saw the file go, but M3c dropped it as "written by the lane, not by a file", because no per-file
+  process had written that path;
+- so the deletion was invisible.
+
+With CL-A2, the unlinkat is F0's write of `/tmp/cl1/a.json`. That path then counts as the file's write, and the store
+change is kept.
+
+| fixture (2 lanes, CUTS=1) | must | pin e261299 | 60a70f4 |
+|---|---|---|---|
+| CL-F1, fx32 F1: F0 `unlinkat(dirfd of /tmp/cl1, "a.json")`; F1 (lane 2) lists `/tmp/cl1` | UNPROVEN, "F0 wrote /tmp/cl1/a.json" | **PROVEN (false green)** | UNPROVEN: "F0 wrote /tmp/cl1/a.json (looked up as /tmp/cl1)" |
+| CL-F2, fx32 F2: `renameat(dirfd, "a.json", dirfd, "b.json")` in /tmp/cl2; F2 lists it | UNPROVEN | UNPROVEN by the store diff only ("F0 wrote /tmp/cl2/b.json") | UNPROVEN: "F0 wrote /tmp/cl2/a.json" and "/tmp/cl2/b.json" |
+| CL-F2, fx32 F3: `openat(dirfd, "c.json", O_CREAT)` in /tmp/cl3; F3 lists it | UNPROVEN | UNPROVEN by the store diff ("F0 wrote /tmp/cl3/c.json") | UNPROVEN: "F0 wrote /tmp/cl3/c.json" |
+| CL-F3, fx33: dirfd of /tmp/cl4, then `rename /tmp/cl4 /tmp/cl4b`, then `unlinkat(dirfd, "a.json")`; F1 (lane 2) looks up only /usr/bin/env | charged as any | PROVEN | UNPROVEN: "F0 wrote / (looked up as any-write)" |
+| CL-F4, fx34 (yourtal's pattern): F0 makes /tmp/yt-XXXX, three files by absolute path, removes them by `unlinkat(dirfd, name)`; F1 (lane 2) looks up only relative names | not charged | UNPROVEN: "F0 wrote ftr-web.secret (looked up as lib)" ×3 (the suffix hits every relative lookup) | **PROVEN** |
+
+- CL-F2 was not red at the pin: the store diff names b.json and c.json.
+- **The fixture had to change once.** The first fx32 run left its helper's dirfds open. The fd carry-over keeps a dead
+  process's last entries, so `/tmp/cl1-3` became lookups in every later lane-2 window. That masked CL-F1. The helpers
+  now close their dirfds (60a70f4); the first run is removed.
+- **A pin-fx32 leftover** (F3 "leftover 1"): the engine's own `sleep` was caught by the listing with no host pid (a race,
+  fail-closed). The fix run's listing has it with its host pid, so it does not count there.
+
+**Cost:** yourtal's lane-2 UNPROVEN on scan-b's next re-probe (ESTIMATED 29, the 83 less the 54). It is not measured
+here.
+
+### Toy and port checks on 60a70f4
