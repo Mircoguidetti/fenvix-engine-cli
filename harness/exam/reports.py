@@ -6,7 +6,8 @@ Formats (suite spec field ``report_format``):
   jest-json  Jest ``--json --outputFile``: testResults[].name (absolute path, made relative to the base dir),
              assertionResults[] ancestorTitles + title joined with " > ".
   fenvix     ``fenvix-run node``'s ``<out>/outcomes.json`` ({"outcomes": {nodeid: outcome}}), used for an engine run
-             only when the runner's own report was not written.
+             only when the runner's own report was not written. A Vitest project tag after the file
+             (``<file>@@<project>``) is dropped, as the runners' reports carry none.
 Outcomes: passed | failed | skipped (todo, pending, disabled count as skipped; error counts as failed). A file that
 fails to load with no test in it gets the id ``<file>::(file)`` with outcome failed. Duplicate ids get ``#2``, ``#3``.
 """
@@ -85,6 +86,8 @@ def parse_fenvix(path: str, base: str | None = None) -> dict:
     data = json.load(open(path))
     for nid, o in sorted((data.get("outcomes") or {}).items()):
         f, _, name = nid.partition("::")
+        # under Vitest projects fenvix names the project after the file ('<file>@@<project>'); JUnit does not
+        f = f.split("@@", 1)[0]
         # fenvix joins describe blocks and the test name with '::'; the runners' reports (JUnit, Jest) with ' > '
         name = SEP.join(name.split("::"))
         _add(res, f"{_rel(f, base)}::{name or '(file)'}", _norm(o))
@@ -97,14 +100,15 @@ def align(runs: list[dict], known: set) -> list[dict]:
     reports) that is the same text once every ' > ' is read as '::'. More spellings differ between the two formats
     (drydock, 2026-12-05: 114 tests read as missing on both sides):
       * fenvix numbers a repeated name "name #2" where the JUnit reading above gives "name#2";
-      * a newline or tab of the name: an XML attribute value reads it back as a space (XML 1.0 3.3.3);
+      * a newline or tab of the name: an XML attribute value reads it back as a space (XML 1.0 3.3.3); a "\r\n"
+        is one line end (2.11), so one space (plur, 2026-12-05);
       * a C0 or C1 control character of the name (U+0000-U+001F but tab/newline/CR, U+007F-U+009F): Vitest's JUnit
         reporter drops it, so two names that differ only there become one repeated name, "name" and "name#2".
     Only exact, unique matches are renamed (a repeated one to its next free "#k" that the serial reports hold); the rest
     stay as they are and still count as missing."""
     def key(t):
         f, _, n = t.partition("::")
-        n = re.sub(r"[\r\n\t]", " ", n.replace(SEP, "::"))
+        n = re.sub(r"[\r\n\t]", " ", n.replace(SEP, "::").replace("\r\n", "\n"))
         n = _CTRL.sub("", n)
         return f + "::" + re.sub(r" #(\d+)$", r"#\1", n)
     by_key: dict = {}

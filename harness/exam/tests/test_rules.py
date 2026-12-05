@@ -188,6 +188,20 @@ def test_fenvix_ids_match_junit_ids(tmp_path):
     assert reports.read("fenvix", str(o)) == reports.read("junit", str(j)) == {"t/a.test.ts::A > B > x": P}
 
 
+def test_fenvix_project_qualified_ids_match_junit_ids(tmp_path):
+    """Under Vitest projects fenvix ids name the project after the file ('<file>@@<project>::...', plur 2026-12-05:
+    every test read as missing on both sides); Vitest's JUnit report does not. The same test must get the same id."""
+    o = tmp_path / "o.json"
+    o.write_text(json.dumps({"outcomes": {"packages/claw/t/a.test.ts@@@plur-ai/claw::A::x": "passed",
+                                          "packages/x/t/b.test.ts@@core-pglite": "error"}}))
+    j = tmp_path / "r.xml"
+    j.write_text('<testsuites><testsuite name="packages/claw/t/a.test.ts"><testcase classname="packages/claw/t/a.test.ts"'
+                 ' name="A &gt; x"/></testsuite></testsuites>')
+    got = reports.read("fenvix", str(o))
+    assert got == {"packages/claw/t/a.test.ts::A > x": P, "packages/x/t/b.test.ts::(file)": F}
+    assert {k: v for k, v in got.items() if "claw" in k} == reports.read("junit", str(j))
+
+
 def test_engine_outcomes_win_over_an_overwritten_report(tmp_path):
     run = tmp_path / "engine-1"
     (run / "engine-out").mkdir(parents=True)
@@ -305,6 +319,14 @@ def test_fenvix_repeat_suffix_and_newlines_are_aligned_with_junit():
     assert reports.align(eng, known) == [{"a.ts::d > rejects": "passed", "a.ts::d > rejects#2": "passed",
                                           "a.ts::d > paths: a: {b} ": "passed", "a.ts::d > two #2": "passed",
                                           "a.ts::d > other #2": "failed"}]
+
+
+def test_fenvix_crlf_and_cr_in_a_name_are_aligned_with_junit():
+    # plur 2026-12-05: XML reads "\r\n" and a lone "\r" of an attribute as ONE space (XML 1.0 2.11, 3.3.3), so the
+    # names "x\r\ny" and "x\ry" are "x y" and "x y#2" in the JUnit reading; fenvix keeps the characters
+    known = {"a.ts::d > x y", "a.ts::d > x y#2"}
+    eng = [{"a.ts::d > x\r\ny": "passed", "a.ts::d > x\ry": "passed"}]
+    assert reports.align(eng, known) == [{"a.ts::d > x y": "passed", "a.ts::d > x y#2": "passed"}]
 
 
 def test_fenvix_names_with_control_characters_are_aligned():
