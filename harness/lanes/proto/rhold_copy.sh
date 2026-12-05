@@ -17,7 +17,12 @@
 #         "START WAL LOCATION ... (file X)" through the stop LSN's segment (P-I1; the hold's temporary physical slot keeps
 #         them), and the timeline history files. Writes P.wal: "ok" or "wal failed: <first line>".
 set -u; export LC_ALL=C
-OP=$1; SRC=$2; DST=$3; P=$4
+OP=$1; SRC=$2; DST=$3; P=$4; MERGED=${5:-$2}
+# RH-A2 (reset-hold amendment 1): SRC is the lane data directory's overlay upper layer ($D/du: the lane's changes,
+# whiteouts and opaque directories included, kept by cp -a), MERGED the lane's merged view. The copy becomes the top
+# lower layer of the copy server's overlay, over the job-start copy: every skip-list directory is created in the copy
+# and marked opaque (trusted.overlay.opaque=y), so the job-start copy's contents of them (its WAL segments, slots...)
+# stay hidden; the tablespace check reads the merged view; the WAL part reads the merged pg_wal.
 SKIPC=" pg_wal pg_replslot pg_stat_tmp pg_dynshmem pg_notify pg_serial pg_snapshots pg_subtrans "
 if [ "$OP" = copy ]; then
   rc=0; : > $P.cperr
@@ -37,7 +42,13 @@ if [ "$OP" = copy ]; then
     fi
     cp -a "$e" $DST/ 2>> $P.cperr || rc=1
   done
-  if [ -n "$(ls -A $DST/pg_tblspc 2>/dev/null)" ]; then echo tablespace > $P.copy; exit 0; fi
+  for b in $SKIPC; do [ -d $MERGED/$b ] && { [ -d $DST/$b ] || mkd $MERGED/$b $DST/$b 2>> $P.cperr || rc=1; }; done
+  if [ "$MERGED" != "$SRC" ]; then
+    python3 -c "import os, sys
+for d in sys.argv[1:]:
+    if os.path.isdir(d): os.setxattr(d, 'trusted.overlay.opaque', b'y')" $(for b in $SKIPC; do echo $DST/$b; done) 2>> $P.cperr || { echo "copy failed: opaque mark: $(tail -1 $P.cperr)" > $P.copy; exit 0; }
+  fi
+  if [ -n "$(ls -A $MERGED/pg_tblspc 2>/dev/null)" ] || [ -n "$(ls -A $DST/pg_tblspc 2>/dev/null)" ]; then echo tablespace > $P.copy; exit 0; fi
   if [ $rc != 0 ]; then
     bad=$(grep -vE "^cp: (cannot stat '.*': No such file or directory|cannot open '.*' for reading: No such file or directory)$" $P.cperr | head -1)
     if [ -n "$bad" ] || [ ! -s $P.cperr ]; then echo "copy failed: ${bad:-cp exit non-zero with no message}" > $P.copy; exit 0; fi

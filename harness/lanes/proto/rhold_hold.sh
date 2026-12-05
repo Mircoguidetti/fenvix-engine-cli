@@ -13,17 +13,17 @@
 # The session then ends, which drops the slot. ON_ERROR_STOP: a refused slot or pg_backup_start ends psql before the
 # copy (no P.copy): the caller reads it as "no low-level backup" (P-I4).
 set -u
-P=$1; SRC=$2; DST=$3; SLOT=$4; H=$(cd $(dirname $0) && pwd)
+P=$1; SRC=$2; DST=$3; SLOT=$4; MERGED=${5:-$2}; H=$(cd $(dirname $0) && pwd)   # RH-A2: SRC the overlay's upper layer, MERGED the lane's view
 echo $$ > $P.pg   # this script leads its own session and process group (setsid): the caller's timeout kills the group
 exec 2> $P.sherr   # the script's own errors (the caller names this file when the script ends with no psql status)
 rm -f $P.copy $P.wal $P.stop $P.stoplsn $P.cperr $P.walerr
 PGPASSWORD=$FP_PASSWORD psql -h 127.0.0.1 -p 15432 -U $FP_USER -d $FP_DB -qAtX -v ON_ERROR_STOP=1 > $P.out 2> $P.err <<SQL
 select 1 from pg_create_physical_replication_slot('$SLOT', true, true);
 select 1 from pg_backup_start('fenvix', true);
-\! bash $H/rhold_copy.sh copy $SRC $DST $P
+\! bash $H/rhold_copy.sh copy $SRC $DST $P $MERGED
 \o $P.stop
 select lsn, pg_walfile_name(lsn), encode(convert_to(labelfile, 'UTF8'), 'hex') from pg_backup_stop(false);
 \o
-\! bash $H/rhold_copy.sh wal $SRC $DST $P
+\! bash $H/rhold_copy.sh wal $MERGED $DST $P
 SQL
 echo $? > $P.psql
