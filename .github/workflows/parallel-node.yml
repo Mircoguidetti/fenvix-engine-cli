@@ -33,6 +33,8 @@ on:
       - "harness/jest-lanes/surface.js"
       - "harness/jest-lanes/surfdiff.js"
       - "node/test/lazy-global-carry.test.js"
+      - "node/test/runtime-env-read.test.js"
+      - "node/src/controls.js"
       - "node/src/parallel.js"
       - "node/src/vitest/**"
       - "node/src/jest/**"
@@ -109,6 +111,9 @@ jobs:
       - name: runner support on Node 20 (declared engines)
         working-directory: node
         run: node -e "for (const p of ['vitest','vite','jest']) console.log(p, require(p + '/package.json').version, JSON.stringify(require(p + '/package.json').engines))"
+      - name: node's own environment reads are not a test's event (Node 20 compile-time reads)
+        working-directory: node
+        run: node --test --test-concurrency=1 test/runtime-env-read.test.js
       - name: carried state of a lazy global
         working-directory: node
         run: node --test --test-concurrency=1 test/lazy-global-carry.test.js
@@ -120,12 +125,18 @@ jobs:
         env:
           DETJS_TEST_RUNNERS: jest
         run: node --test --test-concurrency=1 test/parallel-p041.test.js
-      - name: parallel regression tests, vitest
+      # Vitest 5.1 (node/node_modules) declares "node": "^22.12.0 || ^24.0.0 || >=26.0.0": on Node 20 its own reporter
+      # errors. The vitest leg on Node 20 therefore runs on Vitest 3.2.7 (engines "^18 || ^20 || >=22"), the newest
+      # line that supports Node 20, installed for this job only.
+      - name: parallel regression tests, vitest (3.2.7 on Node 20)
         if: always()
         working-directory: node
         env:
           DETJS_TEST_RUNNERS: vitest
-        run: node --test --test-concurrency=1 test/parallel-p041.test.js
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts --legacy-peer-deps --no-save vitest@3.2.7 vite@6.4.6
+          node -e "console.log('vitest', require('vitest/package.json').version)"
+          node --test --test-concurrency=1 test/parallel-p041.test.js
 
   matrix:
     name: node ${{ matrix.node }}

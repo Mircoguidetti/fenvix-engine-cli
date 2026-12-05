@@ -186,6 +186,35 @@ function noteOutside(op, k, realEnv) {
     fs.appendFileSync(path.join(dir, `${process.pid}.txt`), `${name}\n`);
   } catch { /* the run directory is gone (the run ended) */ } finally { STATE.quietDepth--; }
 }
+/**
+ * Whether the code that read the environment is Node's own: the first frame below the engine's own code (node/src)
+ * is a builtin (`node:...`, `internal/...`). Such a read is the runtime configuring itself, and WHEN it happens depends on
+ * the process's history, not on the test: Node 20 reads NODE_V8_COVERAGE at every module compile
+ * (internal/source_map/source_map_cache.js maybeCacheSourceMap) and FORCE_COLOR when it first formats an error
+ * (internal/util/colors.js, loaded lazily by internal/errors.js). Recorded on the test, it lands in whichever test
+ * first compiles a given module in that process, so serial and lanes differ (MEASURED on Node 20.20.2, CI run
+ * 47514029906: `env.get FORCE_COLOR=unset` in one run of a test and not the other). It is therefore noted as a read
+ * outside any test, which the header lists and the verifier counts as read by every test -- position-independent,
+ * and still compared.
+ */
+const OWN_SRC = path.resolve(__dirname) + path.sep;
+function runtimeReader() {
+  const prev = Error.prepareStackTrace;
+  const lim = Error.stackTraceLimit;
+  try {
+    Error.stackTraceLimit = 20;
+    Error.prepareStackTrace = (_, cs) => cs;
+    const o = {};
+    Error.captureStackTrace(o, runtimeReader);
+    for (const c of o.stack) {
+      const f = (c && c.getFileName && c.getFileName()) || '';
+      if (f.startsWith(OWN_SRC)) continue;
+      return f.startsWith('node:') || f.startsWith('internal/');
+    }
+    return false;
+  } catch { return false; } finally { Error.prepareStackTrace = prev; Error.stackTraceLimit = lim; }
+}
+
 let envSeen = new Set();
 require('./concur').register({ name: 'env', save: () => envSeen, restore: (x) => { envSeen = x; } });
 /**
@@ -230,6 +259,7 @@ function installEnvRecord(proc) {
     STATE.onEnvRead = (op, k, realEnv) => {
       if (STATE.testId === null) { noteOutside(op, k, realEnv); return; }
       if (STATE.quietDepth > 0 || STATE.recorder === null) return;
+      if (STATE.quiet(() => runtimeReader())) { noteOutside(op, k, realEnv); return; }
       if (k !== '*' && OWN_ENV.test(k)) return;
       const key = `${op}\u0000${k}`;
       if (envSeen.has(key)) return;
