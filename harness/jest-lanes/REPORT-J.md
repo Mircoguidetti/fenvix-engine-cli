@@ -98,7 +98,8 @@ The closed-world argument (provable.rs:20-33) applied to the 20 Node-20-only nam
 | `stream.Readable#asIndexedPairs` | pure module | a stream helper over data in the process |
 
 `sqlite` is missing in Node 20 (no module, no channel). So no Node 20 name reaches outside state while the table
-calls it accounted: **`node20` is added to `AUDITED_RUNTIMES`**, with a unit test
+calls it accounted. **`node20` was added at 09a50823 and taken out again** (see "Node 20 in CI" below); the text
+that follows describes the state at 09a50823: **`node20` is added to `AUDITED_RUNTIMES`**, with a unit test
 (`node20_is_audited_and_its_only_callables_are_default_denied`). `cargo test -p detpy-core --lib`: 204 passed.
 Node 20 in CI: the matrix leg runs `parallel-p041` and the J-1 test on Node 20 (the first run, before `node20` was
 added, failed there as expected: "the engine's accounting table was not audited against node20"). The whole
@@ -107,6 +108,22 @@ added, failed there as expected: "the engine's accounting table was not audited 
 Also found on the way: `prove.sh` (the matrix's proof steps) compared two runs under the host epoch, so every test
 came out DIVERGENT on the `clock` input (471/471 on ufo, Nodes 22/24/26; not caused by block J). It now pins
 `--det-epoch=fixed`, as the node tests do for run comparisons.
+
+### Node 20 in CI, with node20 listed: 8 failures -- node20 taken out again
+
+CI run 47512033857 (head 960643a0, MEASURED): Nodes 22, 24, 26 all green, the proof steps included (prove.sh fix).
+Node 20 failed `node/test/parallel-p041.test.js`, 8 subtests that pass on 22/24/26:
+- vitest placement effects: "P1 shared path" (the two files' write to one path was NOT reported as a cross-worker
+  hazard, so the lane-caused failure was not re-run: status 2) and "P1 fixed port";
+- jest parallel lanes: "parallel fingerprints equal the serial ones" (the `timers N` tests' fingerprints differ
+  between serial and 4 lanes; every other test equal), "cache: recorded in parallel, reused serially", "a
+  cross-worker write/read is reported", "a read of the worker or pool id", "state a file leaves in its worker
+  process", "Jest workerThreads".
+A missed write in the capture is a path to a false green (cache reuse, a hazard nobody re-runs), so the surface
+argument alone must not admit Node 20. **`node20` is NOT in `AUDITED_RUNTIMES`** (taken out again; unit test
+`node20_is_not_audited_yet_and_its_only_callables_are_default_denied`). backenly on Node 20 therefore stays NOT
+PROVEN in-process. To admit it: find why the capture and the timers differ on Node 20 (debugging needs a Node 20
+runtime: CI only, from this session), fix, and see `parallel-p041` green on 20.
 
 ## J-3: does backenly load `@prisma/client`'s native engine? Yes. Audit: not clearable
 
