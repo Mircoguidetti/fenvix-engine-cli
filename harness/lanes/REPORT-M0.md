@@ -1375,3 +1375,120 @@ findings/e1-toy-fx12: cmp-identical
 cap/unset-rekey1: cmp-identical
 cap/a1a-fx15-wj: cmp-identical
 ```
+
+## Reset hold length
+
+The order came by message from the coordinator. The plan input is new-brain
+`gstack/projects/Mircoguidetti-new-brain/plan-reset-hold-length-20261205.md`. This is a code read plus timings from a
+scratch copy of the proto (`/srv/scratch/rh`; the timing lines are in `scan/rhold/scratch-copyfp-timing.diff`). No
+change is on the branch. Machine: this container, 4 CPUs, 16 GB.
+
+### Which holds pay copyfp
+
+This is from `run_lane_m.sh:100-113`. A reset hold runs copyfp only for a key in FIRSTS:
+- **lane mode:** each slice's first file (`/lanes/slices.json`);
+- **the scan:** every reset hold (`SCAN`);
+- **fresh-at-k:** k's reset hold. It uses copyfp too, although that lane ends right after.
+
+Every other reset hold is acked at once. The verification lane reads its own server directly (`:108`): it ends
+right after, so its reads move nothing that is used later.
+
+So in a lane run, only the first file of each slice pays the copy, not every lane file. In the scan, every file pays
+it. The capir false red is its slice's first file (capirTestClient, F0, the file whose reset hold scan-c measured).
+
+### 1. copyfp, phase by phase (MEASURED, `scan/rhold/phases.txt`)
+
+| Run | Hold | pg_basebackup | Copy-server start | svcfp | Teardown | Total |
+|---|---|---|---|---|---|---|
+| toy fx1 scan, serial lane | F0-F3 | 962-1621 ms | 255-341 ms | 986-1089 ms | 62-73 ms | 3.0-3.6 s |
+| toy fx1 scan, fresh-at-k | F1-F3 | 2217-2240 ms | 347-402 ms | 1135-1217 ms | 40-51 ms | 3.8 s |
+| rekey 1/4, 2 lanes | lane 1 F0 | 2231 ms | 117 ms | 1179 ms | 63 ms | 3.6 s |
+
+- On the toy and rekey the hold is 3.0-3.9 s. pg_basebackup is the largest part, then svcfp.
+- Lane 2's reset hold for its first file did not fire in the rekey run. Rekey runs its files in one worker
+  (singleFork, as REPORT-M0 notes), so lane 2 has one sample less.
+- capir's 6.5-10.5 s (scan-c) was not measured here. capir fingerprints six databases
+  (`capir/app.sh` DBNAME), and pg_basebackup copies all of them. The per-database parts (svcfp's fp2.sh pass per
+  database) grow with the count. That part is ESTIMATED.
+
+### 2. What "no read in the lane's server" protects
+
+**The read-set rule's counters, not the fingerprint.**
+- **The rule.** Probe Q (`readset.py`) takes the server's per-relation access counters at the holds
+  (`stats-<id>.json`). A differing relation is unread by slice i only if its counters did not move
+  (`readset.touched`, `per_item`).
+- **What a read would do.** A fingerprint read in the lane's server reads every relation (fp2.sh's
+  `string_agg` over every table). That moves `seq_scan`, `seq_tup_read` and the heap/index block counters of every
+  relation, so every differing item would look read by the slice. Every read-set boundary would fail.
+- **Where it is written.** The rule comes from run_lane_m.sh's header: "the lane side's reset-hold fingerprint is
+  taken from a copy … so the fingerprint's own reads never move the lane's counters".
+
+**The fingerprint itself is not disturbed by a read:**
+- the canon fingerprint excludes `pg_statistic` and the statistics views;
+- sequence access counts (seqio) are printed apart from the hash;
+- a read leaves sequences' `last_value` alone.
+
+**A read can be made invisible to the counters, MEASURED** (`scan/rhold/trackcounts.txt`, a throwaway
+postgres:16-alpine, a table of 100 rows and two sequences):
+- svcfp with the default moved `public.t`: seq_scan 1→2, seq_tup_read 0→100, heap_blks_hit 99→100, idx_blks_hit
+  101→102.
+- The same svcfp with `PGOPTIONS='-c track_counts=off'` moved none of the relation's or the sequences' counters.
+
+So option B (fingerprint the lane's server) keeps the read-set rule's input, provided svcfp's sessions run with
+`track_counts=off`. That needs a superuser role, which the lane's DBUSER is for rekey, the toy and capir (each
+image's `POSTGRES_USER`).
+
+Other side effects of a read are physical, not logical: hint bits, page pruning, `pg_internal.init`. The fingerprint
+is logical.
+
+### 3. The serial reference
+
+- **In the scan,** the "serial at k" side is lane 1 of the per-file arm. It runs copyfp at every reset hold, as
+  fresh-at-k does at k's. The fingerprints are compared like with like: both are taken from a copy, at the same
+  point in the file.
+- **The configured serial** (`<app>/serial.sh`, the wall that the ceiling and the speed bars use) runs the job with
+  no hold at all. So:
+  - the lanes' holds are engine overhead that the serial reference does not pay;
+  - a test sensitive to a 7 s block passes serially and fails in a lane.
+- **The M2 boundary** compares lane i's first-file fingerprint (from a copy) with the verification lane's (a direct
+  read, at the same reset hold). The state is like with like, but the block on the verification lane's worker is
+  shorter.
+
+### 4. The cheapest consistent copy (MEASURED at the same hold, `scan/rhold/phases.txt` "ALT")
+
+| Method | toy (72 MB data dir) | rekey 1/4 (78 MB data dir, 64 MB upper) |
+|---|---|---|
+| pg_basebackup (today) | 962-2240 ms | 2231 ms |
+| copy of the overlay upper (`cp -a pg/du`) | 60-148 ms | 100 ms |
+| CHECKPOINT + copy of the whole data dir | 35-51 ms + 81-188 ms | 31 ms + 216 ms |
+| `cp --reflink` | refused: the store is ext4 (reported "ext2/ext3") | refused |
+
+**Consistency.** A file copy of a running server is consistent only in one of two ways:
+- inside a low-level backup (`pg_backup_start`, copy, `pg_backup_stop`, with its WAL); that is what pg_basebackup
+  does, over the wire;
+- with every writer stopped.
+
+During the hold the worker is blocked, but the job's other backends can still write: lane-persistent processes and
+servers started in `beforeAll`. So can autovacuum and the checkpointer. A bare "CHECKPOINT + cp" is therefore not
+consistent. A low-level backup with the upper copied as files would be (ESTIMATED: about the CHECKPOINT plus copy
+time).
+
+The copy-server start (0.1-0.4 s) and svcfp (1.0-1.2 s) remain. They need not block the worker once the copy exists
+(point 5).
+
+A warm copy server cannot serve a new copy without a restart, so it saves at most the start (0.1-0.4 s).
+
+### 5. Option C: a state off the worker that equals the state after beforeEach
+
+**No.**
+- After the worker is released, the test body runs and may write.
+- Before the hold, the first beforeEach has not finished.
+- No later or earlier instant has the same state in general.
+- Other job processes can write even while the worker is held. That exposure is the same for today's copy.
+
+The one sound variant keeps the block, but only for a consistent snapshot: the low-level backup's checkpoint and
+upper copy, about 0.1-0.3 s here. It then releases the worker and runs the copy server and svcfp afterwards, off the
+worker. That is A and C together. The fingerprint describes exactly the state at the hold. If the snapshot step
+cannot finish under a bound, D's rule applies: fail closed to WJ.
+
+Outputs: `scan/rhold/` (phases.txt, trackcounts.txt, toy-scan-fx1/, rekey1/, scratch-copyfp-timing.diff).

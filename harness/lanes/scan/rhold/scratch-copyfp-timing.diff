@@ -1,0 +1,19 @@
+49a50
+>   local t1=$(date +%s%N)   # SCRATCH (reset-hold probe): phase timings
+52a54
+>   local t2=$(date +%s%N)
+53a56
+>   local t3=$(date +%s%N)
+64c67,76
+<   echo "reset fingerprint from a copy: $(( ($(date +%s%N)-t)/1000000 )) ms" >> $S/rsnap-$1.log; }
+---
+>   local t4=$(date +%s%N)
+>   echo "reset fingerprint from a copy: $(( ($(date +%s%N)-t)/1000000 )) ms" >> $S/rsnap-$1.log
+>   echo "PHASES basebackup $(( (t1-t)/1000000 )) server-start $(( (t2-t1)/1000000 )) svcfp $(( (t3-t2)/1000000 )) teardown $(( (t4-t3)/1000000 )) ms" >> $S/rsnap-$1.log
+>   # SCRATCH: the alternatives, timed at the same hold, after the real copy (the worker is still held)
+>   local a0=$(date +%s%N); cp -a $D/du $S/alt-du-$1 2>>$S/rsnap-$1.log; local a1=$(date +%s%N)
+>   local cpk0=$(date +%s%N); PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15432 -U $DBUSER -d $DBMAINT -qAtX -c CHECKPOINT >> $S/rsnap-$1.log 2>&1; local cpk1=$(date +%s%N)
+>   cp -a $D/img$PGD $S/alt-full-$1 2>>$S/rsnap-$1.log; local a2=$(date +%s%N)
+>   cp -a --reflink=always $D/img$PGD/PG_VERSION $S/alt-reflink-$1 >> $S/rsnap-$1.log 2>&1 && R=ok || R=refused
+>   echo "ALT upper-copy $(( (a1-a0)/1000000 )) ms ($(du -sk $D/du | cut -f1) kB upper) | checkpoint $(( (cpk1-cpk0)/1000000 )) ms + full-datadir-copy $(( (a2-cpk1)/1000000 )) ms ($(du -sk $D/img$PGD | cut -f1) kB) | reflink $R ($(stat -f -c %T $S))" >> $S/rsnap-$1.log
+>   rm -rf $S/alt-du-$1 $S/alt-full-$1 $S/alt-reflink-$1; }
