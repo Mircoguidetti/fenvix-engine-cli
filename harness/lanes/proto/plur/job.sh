@@ -47,4 +47,14 @@ step "Check spec schemas are in sync with Zod" "cd $B && pnpm --filter @plur-ai/
 step "Assert better-sqlite3 built — the gated suites must run, not skip" "cd $B/packages/core && node -e \"require('better-sqlite3'); console.log('better-sqlite3 present — the sqlite-gated suites will run')\""
 step "Install the outside provenance implementations" "cd $B && python3 -m pip install --quiet -r spec/examples/requirements.txt"
 step "Assert the outside implementations are importable — the conformance suite must run, not skip" "cd $B && python3 -c \"import rdflib, prov.model; print('rdflib and prov present — the conformance suite will run')\""
-echo "job.sh: $(grep -c '^step ' $S) steps done"
+# --- untimed, after the steps (coordinator 23:09, plur serial arm): the BGE model the tests load (core's default embedder,
+# Xenova/bge-small-en-v1.5 at its pinned revision, model-pins.ts) put in the checkout's own model cache, the folder
+# transformers.js and PLUR read (<@huggingface/transformers>/.cache/<model>/<revision>/<file>), so the tests do not reach
+# for it through this container's egress proxy (a door that is this container's, not the job's). The outcome goes to
+# OUTDIR/model.txt; a failed fetch does not stop the job (the tests then do what they do without the file).
+MC=$(ls -d $B/node_modules/.pnpm/@huggingface+transformers@*/node_modules/@huggingface/transformers 2>/dev/null | head -1)/.cache/Xenova/bge-small-en-v1.5/ea104dacec62c0de699686887e3f920caeb4f3e3
+for f in config.json tokenizer.json tokenizer_config.json onnx/model.onnx; do
+  RUN model "mkdir -p $MC/$(dirname $f) && { [ -s $MC/$f ] || { curl -sSfL --max-time 900 -o $MC/$f.part https://huggingface.co/Xenova/bge-small-en-v1.5/resolve/ea104dacec62c0de699686887e3f920caeb4f3e3/$f && mv $MC/$f.part $MC/$f; }; }" >> $O/model.txt 2>&1 \
+    && echo "model file $f: $(sha256sum $MC/$f | cut -c1-64)" >> $O/model.txt || { echo "model file $f: NOT FETCHED" >> $O/model.txt; rm -f $MC/$f.part; }
+done
+echo "job.sh: $(grep -c '^step ' $S) steps done; model: $(grep -c 'NOT FETCHED' $O/model.txt) of 4 files not fetched"
