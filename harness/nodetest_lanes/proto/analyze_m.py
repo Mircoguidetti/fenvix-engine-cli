@@ -654,8 +654,8 @@ for f in WIN:
 # Block H, H-10 b: the engine's run directory is per lane and lane-private (run_lane_n.sh mounts a lane's own directory
 # on <project>/.detjs inside the lane's mount namespace). The cross-lane rules (L5's cross-lane writes, FP-1 a, R10-2)
 # do not fire on the engine's own names in it: .detjs, .detjs/run-<n>, and run-<n>/{envout,parts,vpid,prov,undeclared,
-# lanes} with what is directly inside them. Any other file there (trace.jsonl, cache/, ...) stays under the rules.
-ENGINE_RUN = re.compile(r'/\.detjs(/run-[0-9]+(/(envout|parts|vpid|prov|undeclared|lanes)(/[^/]+)?)?)?$')
+# lanes, filesout (H-16)} with what is directly inside them. Any other file there (trace.jsonl, cache/, ...) stays under the rules.
+ENGINE_RUN = re.compile(r'/\.detjs(/run-[0-9]+(/(envout|parts|vpid|prov|undeclared|lanes|filesout)(/[^/]+)?)?)?$')
 ENGINE_DROPPED = 0
 for f in WIN:
     keep = {x for x in wr[f] if not (x[0] == 'p' and ENGINE_RUN.search(x[1]))}
