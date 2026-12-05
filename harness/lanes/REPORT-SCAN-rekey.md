@@ -568,3 +568,47 @@ The coordinator's order (05:05): probe RL1 (e1), a prototype, not an exam run. D
 - So with the trigger DDL and the LOCK judged by what they name, the rows can be replayed within 2× on most cuts. e1 alone does not hold more than the last four cuts, because the global `signing_keys` read (F92) and the trigger DDL (F27, F45) still read.
 
 **The 26 items unresolved in "Bound with scheduling noise"** are judged here like every other item (all items at each cut, nothing removed). In RL1's scan.json, at the fingerprint-only cuts, the differing items are those listed above plus pg_class; the 26 do not appear at those cuts.
+
+### RL3b utility statements (scan-b, 2026-12-05)
+
+**What changed:** the coordinator's fixed rule for utility statements (07:56, rule 10; R2-11), on the same saved data as RL3. It is `rl3.py` with `RL3_REFUSED=r211`, output `scan-out/rekey-rl1/rl3-r211.txt/.json`, on the same scratch server (restarted from its data directory: the first start of this step found it stopped, and every EXPLAIN of that attempt was refused for "connection refused". That output was discarded and the run repeated).
+
+**Unchanged from RL3:** 93946 statements, 1403 distinct texts, EXPLAIN accepted 1381, transaction control 6, refused 16.
+
+**Rules added:**
+- **The test's own triggers are tracked from the log.** A function's body is taken from its `CREATE FUNCTION`. A trigger is active from its `CREATE TRIGGER` to its `DROP TRIGGER`. A write on its table in that span reads what the body names: plpgsql `EXECUTE` means everything, while `EXECUTE FUNCTION/PROCEDURE` is syntax and does not count.
+- **The scratch catalog does not hold these triggers;** they come from the log only.
+
+**Refused executions, per kind and rule** (MEASURED):
+
+| Kind | Executions | Rule applied | Reads |
+|---|---|---|---|
+| `CREATE/DROP TRIGGER` (not constraint) | 41 | R2-11 2 | no row (tracked) |
+| `CREATE/DROP FUNCTION` | 24 | R2-11 2 | no row (body kept for the tracking) |
+| `LOCK TABLE` | 1 | R2-11 1 | no row |
+| `CREATE CONSTRAINT TRIGGER` | 2 | R2-11 4 (rule 2 excludes constraint triggers) | **everything** |
+| ADD CONSTRAINT, VALIDATE, CREATE UNIQUE INDEX, ALTER COLUMN, TRUNCATE | 0 | R2-11 3 | none in this run |
+
+**The three files:**
+- **F27 `test/trial-lifecycle-events.test.ts`:**
+  - Creates `tl_raise()` (body `BEGIN RAISE EXCEPTION 'injected failure'; END;`, names no relation) and triggers `tl_fail_delivery BEFORE INSERT ON webhook_deliveries` (2 creates, 12 drops) and `tl_fail_commit` (`CREATE CONSTRAINT TRIGGER … AFTER UPDATE ON subscriptions DEFERRABLE …`, 1).
+  - While they are active, 8 writes on webhook_deliveries and 1 on subscriptions fire them, and they read nothing.
+  - **The constraint trigger reads everything** (rule 4).
+- **F45 `test/auth-lifecycle-outbox.test.ts`:** the same pattern, with `lo_raise()` (same body), `lo_fail_delivery BEFORE INSERT ON webhook_deliveries` and `lo_fail_commit` (`CREATE CONSTRAINT TRIGGER … AFTER INSERT ON end_users DEFERRABLE …`, 1). 3 writes on webhook_deliveries and 1 on end_users fire them, and they read nothing. **The constraint trigger reads everything.**
+- **F88 `test/analytics-backfill.test.ts`:** `LOCK TABLE "usage_records" IN ACCESS EXCLUSIVE MODE`. It reads no row and no longer closes cuts.
+
+**Result** (variants A and B identical, MEASURED):
+
+| | Provable cuts | S | Longest slice (s) |
+|---|---|---|---|
+| (i) e1 alone | 5 (106; 107, 108, 109, 110 by e1) | 1 | 575.3 |
+| (ii) + b-seq (no sequences at any cut) | 5 | 1 | 575.3 |
+| (iii) + b-rows (replay + slice ≤ 2× slice) | **48** | **10** | **84.4** |
+
+- (iii) equals RL3's "named" sensitivity. (i) is unchanged: e1 alone holds only cuts 107-110.
+- **Residual relations over the 54 cuts e1 does not clear** (rows only): signing_keys 44, security_events 32, tenant_mcp_refresh_tokens 19, tenant_oauth_clients 19, tenant_oauth_auth_codes 15, pg_class 4.
+- **What reads first:**
+  - **The two constraint-trigger creations,** F27's and F45's: under rule 4 they read everything, so they close every cut before F45 for all relations.
+  - **The global `signing_keys` read:** `SELECT … FROM "public"."signing_keys"` with no owner condition, in F18 (8 cuts) and F92 (24 cuts). It closes signing_keys at every cut up to 92.
+- Per cut, the residual, its writer files and their summed durations are in `rl3-r211.json` (`reads_B`, `writers_B`, `replay_s_B`).
+- **Step 4 is unchanged:** all 1592 security_events `INSERT … VALUES` after hold 17 stay CLEARED under R2-1.

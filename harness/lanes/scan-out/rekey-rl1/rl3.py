@@ -220,6 +220,52 @@ def bound(conj, params):
         return col, [x.strip().strip('"') for x in v[1:-1].split(',') if x.strip()]
     return col, [v]
 
+
+# ---------------------------------------------------------------- RL3b: utility statements (R2-11, coordinator 07:56)
+def plnamed(body, among):
+    """relations a plpgsql body names; EXECUTE (dynamic SQL) means everything; `EXECUTE FUNCTION/PROCEDURE` is syntax."""
+    if re.search(r'\bEXECUTE\b(?!\s+(FUNCTION|PROCEDURE)\b)', body, re.I): return set(among)
+    return {r for r in among if re.search(r'\b%s\b' % re.escape(r), body)}
+def tables_in(sql):
+    return {m for m in re.findall(r'(?:"?public"?\.)?"?(\w+)"?', sql) if m in rels}
+UKIND = collections.Counter()
+def ukind(sql):
+    u = re.sub(r'\s+', ' ', sql.strip()).upper()
+    if u.startswith('LOCK '): return 'LOCK TABLE'
+    if re.match(r'(CREATE (OR REPLACE )?|DROP )FUNCTION', u): return 'CREATE/DROP FUNCTION'
+    if u.startswith('CREATE CONSTRAINT TRIGGER'): return 'CREATE CONSTRAINT TRIGGER'
+    if re.match(r'(CREATE (OR REPLACE )?|DROP )TRIGGER', u): return 'CREATE/DROP TRIGGER'
+    if u.startswith('ALTER TABLE') and ' ADD CONSTRAINT' in u and ' NOT VALID' not in u: return 'ADD CONSTRAINT'
+    if u.startswith('ALTER TABLE') and 'VALIDATE CONSTRAINT' in u: return 'VALIDATE CONSTRAINT'
+    if u.startswith('CREATE UNIQUE INDEX'): return 'CREATE UNIQUE INDEX'
+    if u.startswith('ALTER TABLE') and re.search(r'ALTER COLUMN \S+ (SET NOT NULL|TYPE|SET DATA TYPE)', u): return 'ALTER COLUMN'
+    if u.startswith('TRUNCATE'): return 'TRUNCATE'
+    return 'other'
+def util_reads(sql, diff):
+    k = ukind(sql)
+    if k in ('LOCK TABLE', 'CREATE/DROP FUNCTION', 'CREATE/DROP TRIGGER'): return set()
+    if k in ('ADD CONSTRAINT', 'VALIDATE CONSTRAINT', 'CREATE UNIQUE INDEX', 'ALTER COLUMN'): return tables_in(sql) & set(diff)
+    if k == 'TRUNCATE':
+        t = tables_in(sql); return (t | {ch for ch, _, par, _ in fks if par in t}) & set(diff)
+    return set(diff)   # CREATE CONSTRAINT TRIGGER (not in rule 2) and any other utility statement: everything
+def track_triggers(sA):
+    """per statement, the test's own triggers active at it: {table: [function body]} (CREATE ... DROP in the log)."""
+    funcs, active, cur = {}, {}, {}
+    for s in sA:
+        q = s['sql']; u = re.sub(r'\s+', ' ', q.strip())
+        m = re.match(r'CREATE (?:OR REPLACE )?FUNCTION (?:"?public"?\.)?"?(\w+)"?\s*\(.*?\$(\w*)\$(.*)\$\2\$', q.strip(), re.I | re.S)
+        if m: funcs[m.group(1)] = m.group(3)
+        m = re.match(r'DROP FUNCTION (?:IF EXISTS )?(?:"?public"?\.)?"?(\w+)"?', u, re.I)
+        if m: funcs.pop(m.group(1), None)
+        m = re.match(r'CREATE (?:OR REPLACE )?(?:CONSTRAINT )?TRIGGER "?(\w+)"? .*? ON (?:"?public"?\.)?"?(\w+)"? .*?EXECUTE (?:FUNCTION|PROCEDURE) (?:"?public"?\.)?"?(\w+)"?', u, re.I)
+        if m: active[(m.group(1), m.group(2))] = m.group(3); cur = None
+        m = re.match(r'DROP TRIGGER (?:IF EXISTS )?"?(\w+)"? ON (?:"?public"?\.)?"?(\w+)"?', u, re.I)
+        if m and (m.group(1), m.group(2)) in active: active.pop((m.group(1), m.group(2))); cur = None
+        if cur is None:
+            cur = {}
+            for (tg, tb), fn in active.items(): cur.setdefault(tb, []).append(funcs.get(fn, 'EXECUTE (body not in the log)'))
+        s['trig'] = cur
+
 # ---------------------------------------------------------------- judging
 REACH, UFUN = {}, {}
 def reach(sql, p):
@@ -243,11 +289,17 @@ def judge(s, diff, V, F, variant):
     p = explain(s['sql'])
     if p == 'UTIL': return set()
     if isinstance(p, tuple):
-        # refused by EXPLAIN: READS every differing relation (the order's rule); sensitivity RL3_REFUSED=named: only the
-        # relations its text names (a CREATE FUNCTION's body included; EXECUTE: all)
-        return named(s['sql'], diff) if os.environ.get('RL3_REFUSED') == 'named' else set(diff)
-    if not (reach(s['sql'], p) & diff): return set()
-    reads = set(UFUN[s['sql']] & diff)
+        mode = os.environ.get('RL3_REFUSED', 'reads')
+        if mode == 'r211': return util_reads(s['sql'], diff)
+        # refused by EXPLAIN: READS every differing relation (RL3's rule); sensitivity 'named': only what its text names
+        return named(s['sql'], diff) if mode == 'named' else set(diff)
+    fired = set()
+    if s.get('trig'):
+        for n in nodes(p):
+            if n.get('Node Type') == 'ModifyTable' and n.get('Relation Name') in s['trig']:
+                for body in s['trig'][n['Relation Name']]: fired |= plnamed(body, diff)
+    if not (reach(s['sql'], p) & diff): return fired
+    reads = set(UFUN[s['sql']] & diff) | fired
     w = write_of(s)
     for n in nodes(p):
         rel = n.get('Relation Name')
@@ -299,6 +351,7 @@ def main():
     dur = {k: (b - a) / 1e9 for k, (a, b) in win.items() if a}
     fileof = lambda ns: next((k for k, (a, b) in win.items() if a and a <= ns <= b), None)
     for s in sA: s['k'] = fileof(s['ns']); s['w'] = write_of(s)
+    track_triggers(sA)
     # EXPLAIN every distinct text once
     for s in sA: explain(s['sql'])
     acc = sum(1 for x in plans.values() if isinstance(x, dict)); util = sum(1 for x in plans.values() if x == 'UTIL')
@@ -310,7 +363,10 @@ def main():
         hA, len(sA), len(plans), acc, util, sum(ref.values()), dict(ref)))
     for k_, e in refex.items(): print('   refused %s: %s' % (k_, e))
     rf = collections.Counter((s['k'], re.sub(r'\s+', ' ', s['sql'])[:70]) for s in sA if isinstance(plans.get(s['sql']), tuple))
-    for (k_, t_), n in sorted(rf.items(), key=lambda x: (x[0][0] if x[0][0] is not None else -1)): print('   refused in F%s (%s): %dx %s' % (k_, inv.get('F%s' % k_, '?'), n, t_))
+    for (k_, t_), n in sorted(rf.items(), key=lambda x: (x[0][0] if x[0][0] is not None else -1)): print('   refused in F%s (%s): %dx %s [%s]' % (k_, inv.get('F%s' % k_, '?'), n, t_, ukind(t_ if False else next(x['sql'] for x in sA if x['k'] == k_ and re.sub(r'\s+', ' ', x['sql'])[:70] == t_))))
+    kinds = collections.Counter(ukind(x['sql']) for x in sA if isinstance(plans.get(x['sql']), tuple)); print('   refused executions by kind:', dict(kinds))
+    fires = collections.Counter((x['k'], tb) for x in sA if x.get('trig') for tb in x['trig'] if re.search(r'^\s*(INSERT|UPDATE|DELETE)\b.*?\b%s\b' % tb, x['sql'], re.I | re.S))
+    print('   writes on a table with an active test trigger:', dict(fires))
     fpk = sorted(int(k) for k, v in cuts.items() if fp_only(v))
     res = {}
     VA = Vals(); order = sorted(range(len(sA)), key=lambda i: sA[i]['ns']); ptr = 0
