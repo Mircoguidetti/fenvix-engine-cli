@@ -1,1 +1,5 @@
 Copied unchanged from claude/scan-b d2a8ed4fe (harness/lanes/proto/{readset,boundary,scan,svcfp}.py, fp2.sh; harness/lanes/scan-out/rekey-rl1/rl3.py). The judge of J-5: nothing added to these files.
+One configuration edit, block J (J-5): rl3.py's scratch-server connection takes its user and database from RL3_USER and
+RL3_DB (defaults: rekey's 'rekey' / 'rekey_test', as before). No rule of the judge was changed or added. rl3.py's
+b-seq is rekey's constant ("no sequence is named at any cut of rekey: (ii) = (i)"); on backenly, cuts whose differing
+items name a sequence are counted and reported as b-seq NOT computed.

@@ -26,7 +26,7 @@ RUN, PROTO, PORT = sys.argv[1], sys.argv[2], sys.argv[3]
 REC = RUN + '/scan/rec'
 sys.path.insert(0, PROTO); import scan
 OUT = os.path.dirname(os.path.abspath(__file__))
-Q = ['psql', '-h', '127.0.0.1', '-p', PORT, '-U', 'rekey', '-d', 'rekey_test', '-AtX', '-v', 'ON_ERROR_STOP=1']
+Q = ['psql', '-h', '127.0.0.1', '-p', PORT, '-U', os.environ.get('RL3_USER', 'rekey'), '-d', os.environ.get('RL3_DB', 'rekey_test'), '-AtX', '-v', 'ON_ERROR_STOP=1']
 def q(sql): return subprocess.run(Q + ['-c', sql], capture_output=True, text=True).stdout.strip()
 
 # ---------------------------------------------------------------- catalog
