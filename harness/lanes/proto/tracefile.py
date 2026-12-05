@@ -92,6 +92,114 @@ def _lines(path):
 END = b'Z end'   # engine findings E2: the sensor's END prints it as the trace's last line
 
 
+def _framed(path, nss, bad, z=None):
+    """NF-1 (main-eng-review-newline-framing-20261205.md): the records of a framed trace, in file order, each rebuilt in
+    the unframed format the analyzers read (the count fields dropped). Every string field carries its exact byte count:
+        P <t> <ns> <pid> <tid> <sc> <dfd> <flags> <ret> <ptr> <te> <n>\x1f<n bytes>
+        Q <t> <tid> <n>\x1f<n bytes>          K <t> <ns> <tid> <field> <i> <n>\x1f<n bytes>
+        E <t> <ns> <pid> <n> <n bytes>        N <t> <ns> <pid> <sc> unix <n> <n bytes> <port>
+    (a full 199-byte string is followed by bpftrace's ".."), then a newline. Exactly n bytes are taken, newlines and
+    0x1f included, so a line inside a string is string bytes and never a record. Fail closed (the reason goes to bad:
+    the job is WJ) when fewer bytes follow than the count, when the bytes after a record are not its end, when a line
+    is not a record head (a blank line included) or not of the trace's namespaces, when the sensor reports lost
+    events, and when anything but blank lines follows "Z end". z['end'] tells whether the trace ends with "Z end"."""
+    size = int(os.environ.get('TRACE_CHUNK', CHUNK))
+    st = {'buf': b'', 'pos': 0, 'eof': False}   # the unread bytes are buf[pos:]; buf is rebuilt only when it is refilled
+    f = open(path, 'rb')
+
+    def avail(): return len(st['buf']) - st['pos']
+
+    def fill(n):   # at least n unread bytes, or the end of the file
+        while avail() < n and not st['eof']:
+            c = f.read(max(size, n))
+            if not c: st['eof'] = True; break
+            st['buf'] = st['buf'][st['pos']:] + c; st['pos'] = 0
+        return avail() >= n
+
+    def peek(n): fill(n); return st['buf'][st['pos']:st['pos'] + n]
+
+    def take(n):
+        b = st['buf'][st['pos']:st['pos'] + n]; st['pos'] += len(b); return b
+
+    def find(c, limit):   # offset of c among the next unread bytes (up to limit), or -1
+        fill(limit); i = st['buf'].find(c, st['pos'], st['pos'] + limit); return i - st['pos'] if i >= 0 else -1
+
+    def upto_nl():   # the bytes before the next newline (consumed with it); None at the end of the file
+        while True:
+            i = st['buf'].find(b'\n', st['pos'])
+            if i >= 0: line = take(i - st['pos']); take(1); return line
+            if st['eof']: return take(avail()) if avail() else None
+            fill(avail() + size)
+
+    def counted(n, what):   # n string bytes, then the cut mark if full; None when the file ends first
+        if not fill(n): bad.append('framing: %s: %d bytes counted, fewer present (a cut trace)' % (what, n)); return None
+        s_ = take(n)
+        if n >= PIECE and peek(2) == b'..': s_ += take(2)
+        return s_
+    if z is not None: z['end'] = False
+    with f:
+        while True:
+            t0 = peek(1)
+            if not t0: return
+            head = None
+            if t0 in (b'P', b'Q', b'K'):
+                x, nl = find(b'\x1f', 4096), find(b'\n', 4096)
+                if x >= 0 and (nl < 0 or x < nl):
+                    head = take(x); take(1)
+                    h = head.split(b' ')
+                    if _head(head) and h[-1].isdigit():
+                        if h[0] != b'Q' and h[2] not in nss:
+                            bad.append('a record of no known namespace: ' + head[:100].decode('utf-8', 'replace')); upto_nl(); yield None; continue
+                        s_ = counted(int(h[-1]), head[:60].decode('utf-8', 'replace'))
+                        if s_ is None: yield None; return
+                        end = upto_nl()
+                        if end != b'':
+                            bad.append('framing: bytes after the counted string of %s' % head[:60].decode('utf-8', 'replace')); yield None; continue
+                        yield b' '.join(h[:-1]) + b'\x1f' + s_; continue
+                    st['pos'] -= len(head) + 1   # not a framed head: judged as a line below
+            if t0 in (b'E', b'N'):
+                nl = find(b'\n', 4096); first = peek(nl if nl >= 0 else 4096)
+                h = first.split(b' ')
+                k = 4 if t0 == b'E' else (6 if h[5:6] == [b'unix'] else None)
+                if k is not None and len(h) > k and h[k].isdigit() and _head(first):
+                    if h[2] not in nss:
+                        bad.append('a record of no known namespace: ' + first[:100].decode('utf-8', 'replace')); upto_nl(); yield None; continue
+                    pre = b' '.join(h[:k + 1]) + b' '; take(len(pre))
+                    s_ = counted(int(h[k]), pre[:60].decode('utf-8', 'replace'))
+                    if s_ is None: yield None; return
+                    rest = upto_nl()
+                    if t0 == b'E' and rest != b'':
+                        bad.append('framing: bytes after the counted name of %s' % pre[:60].decode('utf-8', 'replace')); yield None; continue
+                    if t0 == b'N' and not (rest[:1] == b' ' and rest[1:].lstrip(b'-').isdigit()):
+                        bad.append('framing: a unix record not ended by its port: %s' % pre[:60].decode('utf-8', 'replace')); yield None; continue
+                    yield b' '.join(h[:k]) + b' ' + s_ + (rest if t0 == b'N' else b''); continue
+            line = upto_nl()
+            if line is None: return
+            if line == END:
+                rest = b''
+                while True:
+                    l2 = upto_nl()
+                    if l2 is None: break
+                    rest += l2
+                if rest.strip(): bad.append('framing: bytes after "Z end"'); yield None
+                elif z is not None: z['end'] = True
+                return
+            if line.startswith(b'Lost'):
+                bad.append('sensor lost events: ' + line[:120].decode('utf-8', 'replace')); yield None; continue
+            h = _head(line)
+            if not h or h[0] in (b'P', b'Q', b'K', b'E') or (h[0] == b'N' and h[5:6] == [b'unix']):
+                bad.append('framing: a line of no record: ' + line[:110].decode('utf-8', 'replace')); yield None; continue
+            if h[0] != b'Q' and h[2] not in nss:
+                bad.append('a record of no known namespace: ' + line[:100].decode('utf-8', 'replace')); yield None; continue
+            yield line
+
+
+def _source(path, nss, bad, z=None):
+    """The trace's whole records: framed (NF-1, framing.txt beside the trace) or the unframed reader of Amendment 4."""
+    if os.path.exists(os.path.join(os.path.dirname(path), 'framing.txt')): return _framed(path, nss, bad, z)
+    return _records(_lines(path), nss, bad, z)
+
+
 def _records(lines, nss, bad, z=None):
     """Whole records (bytes) in file order, continuation lines joined; None for a line that is not whole (reason in bad).
     z: a dict told whether the trace ends with END. A line equal to END is END only when it is the last non-blank line
@@ -249,7 +357,7 @@ def read(path, namespaces, raw=False, compact=False):
     # pass 1: the pieces, by key
     pieces = {}
     z = {}
-    for s in _records(_lines(path), nss, bad, z):
+    for s in _source(path, nss, bad, z):
         if s is None or s[:1] != b'K': continue
         head, _, piece = s.partition(b'\x1f')
         f = head.split(b' ')
@@ -263,7 +371,7 @@ def read(path, namespaces, raw=False, compact=False):
     out, cut, used, rbad, intern = [], set(), set(), [], sys.intern
 
     def joined():
-        for s in _records(_lines(path), nss, [], {}):   # the same END rule as pass 1
+        for s in _source(path, nss, [], {}):   # the same END rule as pass 1
             if s is None or s[:1] == b'K': continue
             fd = _field(s) if pieces or s[:1] in (b'P', b'Q', b'E') else None
             if fd:

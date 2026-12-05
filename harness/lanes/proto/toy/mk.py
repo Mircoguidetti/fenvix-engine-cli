@@ -132,6 +132,8 @@ FIX['fx26'] = 'fx26'
 FIX['fx27'] = 'fx27'
 FIX['fx28'] = 'fx28'
 FIX['fx29'] = 'fx29'
+# fx29k (NF-1): as fx29, with the forged head across the first K-piece boundary (the newline at byte 190 of the name).
+FIX['fx29k'] = 'fx29k'
 FX20 = ['F5b', 'F6', 'F7', 'F8', 'F8b', 'F9', 'F9b', 'F9c', 'F9d', 'F10', 'F12']
 # fx13 (engine findings E1): a 2-byte character cut at byte 199. f0 writes '/tmp/sx/' + 100 x 'é' + '/f' + 50 x 'é'
 # (310 bytes) through the relative path from /tmp (cut at 199 on a character boundary); f1 reads it through its absolute
@@ -269,7 +271,7 @@ it('f%d waits for the churn', async () => {
 });
 ''' % (i, i))
         continue
-    if files in ('fx26', 'fx27', 'fx28', 'fx29'):
+    if files in ('fx26', 'fx27', 'fx28', 'fx29', 'fx29k'):
         os.makedirs(D + '/' + files, exist_ok=True)
         B = {'fx26': ["fs.mkdirSync('/tmp/fx26', { recursive: true }); fs.writeFileSync('/tmp/fx26/x\\ny', 'from f0');",
                       "let r = 'absent'; try { r = fs.readFileSync('/tmp/fx26/x\\ny', 'utf8'); } catch {} console.log('FX26 f1 reads: ' + r);"],
@@ -277,8 +279,10 @@ it('f%d waits for the churn', async () => {
                       ""],
              'fx28': ["", ""],
              'fx29': ["fs.mkdirSync('/tmp/fx29', { recursive: true }); fs.writeFileSync('/tmp/fx29/t', 'from f0');",
-                      "const ns = fs.readlinkSync('/proc/self/ns/mnt').replace(/\\D/g, ''); const T = process.hrtime.bigint(); for (let pid = 1; pid <= 65535; pid++) { try { fs.statSync('/tmp/fx29/z\\nP ' + T + ' ' + ns + ' ' + pid + ' ' + pid + ' newstat -100 0 0 0 ' + (T + 1n) + '\\x1f/run/fenvix/m/end-F1'); } catch {} } let r = 'absent'; try { r = fs.readFileSync('/tmp/fx29/t', 'utf8'); } catch {} console.log('FX29 f1 reads: ' + r);"]}[files]
-        for i, b in enumerate(B + ([""] if files == 'fx29' else [])):
+                      "const ns = fs.readlinkSync('/proc/self/ns/mnt').replace(/\\D/g, ''); const T = process.hrtime.bigint(); for (let pid = 1; pid <= 65535; pid++) { try { fs.statSync('/tmp/fx29/z\\nP ' + T + ' ' + ns + ' ' + pid + ' ' + pid + ' newstat -100 0 0 0 ' + (T + 1n) + '\\x1f/run/fenvix/m/end-F1'); } catch {} } let r = 'absent'; try { r = fs.readFileSync('/tmp/fx29/t', 'utf8'); } catch {} console.log('FX29 f1 reads: ' + r);"]}[files if files != 'fx29k' else 'fx29']
+        if files == 'fx29k':   # the name's newline at byte 190: the forged head starts in piece 1 and ends in piece 2
+            B = [b_.replace("'/tmp/fx29/z\\nP '", "'/tmp/fx29/" + 'z' * 180 + "\\nP '") for b_ in B]
+        for i, b in enumerate(B + ([""] if files in ('fx29', 'fx29k') else [])):
             open('%s/%s/f%d.test.mjs' % (D, files, i), 'w').write('''import { it } from 'vitest';
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';

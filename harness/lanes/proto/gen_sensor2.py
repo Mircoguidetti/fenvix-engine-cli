@@ -24,13 +24,18 @@ F = 'curtask->nsproxy->mnt_ns->ns.inum'
 # on the same tracepoint, placed before the probe that prints the record and deletes the saved pointer (bpftrace
 # attaches, and the kernel runs, the probes of one tracepoint in script order); a per-field map carries "piece i-1 full".
 PIECES = int(sys.argv[1]) if len(sys.argv) > 1 else 6
+# NF-1 (main-eng-review-newline-framing-20261205.md): every printed string field carries its exact byte count in the
+# record head (and every K piece its own), the same bytes str() prints: the bytes before the first NUL, at most 199.
+# tracefile.py takes exactly that many bytes, so a line inside a string can never start a record.
+def cnt(v, ptr, deref):
+    return '$%s = 0; while ($%s < 199) { if (*(uint8 *)%s((uint64)%s + $%s) == 0) { break; } $%s++; } ' % (v, v, deref, ptr, v, v)
 def pieces(tp, ptr, field, state, tkey, deref):
     r = []
     for i in range(2, PIECES + 1):
         start = 199 * (i - 2)
         r.append('%s /@%s[tid] == %d/ { $p = (uint64)%s + %d; $j = 0; $full = 1; while ($j < 199) { if (*(uint8 *)%s($p + $j) == 0) { $full = 0; break; } $j++; } '
-                 'if ($full) { @%s[tid] = %d; printf("K %%llu %%u %%d %s %d\\x1f%%s\\n", %s, %s, tid, str(%s($p + 199))); } else { @%s[tid] = 0; } }'
-                 % (tp, state, i - 1, ptr, start, deref, state, i, field, i, tkey, F, deref, state))
+                 'if ($full) { @%s[tid] = %d; %sprintf("K %%llu %%u %%d %s %d %%d\\x1f%%s\\n", %s, %s, tid, $ck, str(%s($p + 199))); } else { @%s[tid] = 0; } }'
+                 % (tp, state, i - 1, ptr, start, deref, state, i, cnt('ck', '$p + 199', deref), field, i, tkey, F, deref, state))
     return r
 NS = '(%s == $1 || %s == $2 || %s == $3)' % (F, F, F)
 out = []
@@ -50,16 +55,16 @@ for f in sorted(glob.glob('/sys/kernel/tracing/events/syscalls/sys_enter_*/forma
     flg = '*(uint64 *)uptr(args.how)' if sc == 'openat2' else 'args.flags' if has('flags') else ('args.flag' if has('flag') else ('args.mode' if sc in ('mknod','mknodat') else '0'))
     save = ' '.join('@a%d[tid] = (uint64)args.%s;' % (i, x) for i, x in enumerate(paths[:2])) + ' @pf[tid] = 1;' + (' @qf[tid] = 1;' if len(paths) > 1 else '')
     out.append('tracepoint:syscalls:sys_enter_%s /%s/ { %s @d[tid] = (int64)%s; @f[tid] = (uint64)%s; @t[tid] = nsecs; }' % (sc, NS, save, dfd, flg))
-    second = ('printf("Q %llu %d\\x1f%s\\n", @t[tid], tid, str(@a1[tid])); ' if len(paths) > 1 else '')
+    second = (cnt('c1', '@a1[tid]', 'uptr') + 'printf("Q %llu %d %d\\x1f%s\\n", @t[tid], tid, $c1, str(@a1[tid])); ' if len(paths) > 1 else '')
     out += pieces('tracepoint:syscalls:sys_exit_%s' % sc, '@a0[tid]', 'P', 'pf', '@t[tid]', 'uptr')
     if len(paths) > 1: out += pieces('tracepoint:syscalls:sys_exit_%s' % sc, '@a1[tid]', 'Q', 'qf', '@t[tid]', 'uptr')
-    out.append('tracepoint:syscalls:sys_exit_%s /@t[tid]/ { printf("P %%llu %%u %%d %%d %s %%d %%d %%lld %%llx %%llu\\x1f%%s\\n", @t[tid], %s, pid, tid, @d[tid], @f[tid], args.ret, @a0[tid], nsecs, str(@a0[tid])); %sdelete(@a0[tid]); delete(@a1[tid]); delete(@d[tid]); delete(@f[tid]); delete(@t[tid]); delete(@pf[tid]); delete(@qf[tid]); }' % (sc, sc, F, second))
+    out.append(('tracepoint:syscalls:sys_exit_%s /@t[tid]/ { ' + cnt('c0', '@a0[tid]', 'uptr').replace('%', '%%') + 'printf("P %%llu %%u %%d %%d %s %%d %%d %%lld %%llx %%llu %%d\\x1f%%s\\n", @t[tid], %s, pid, tid, @d[tid], @f[tid], args.ret, @a0[tid], nsecs, $c0, str(@a0[tid])); %sdelete(@a0[tid]); delete(@a1[tid]); delete(@d[tid]); delete(@f[tid]); delete(@t[tid]); delete(@pf[tid]); delete(@qf[tid]); }') % (sc, sc, F, second))
 # network: connect/bind/sendto/sendmsg with AF_INET and AF_UNIX
 # round 4 BLOCKING 1: a bind is "bound" only when it returned 0, so bind keeps its enter time in @bt[tid] and its exit
 # prints an R line with the return value, keyed by the same time and pid (analyze4.py pairs them; no R line = not bound)
 for sc, fld in (('connect','uservaddr'), ('bind','umyaddr'), ('sendto','addr')):
-    out.append('tracepoint:syscalls:sys_enter_%s /%s && args.%s != 0/ { $s = (struct sockaddr_in *)args.%s; $u = (struct sockaddr_un *)args.%s; if ($s->sin_family == 2) { printf("N %%llu %%u %%d %s inet %%s %%d\\n", nsecs, %s, pid, ntop(2, $s->sin_addr.s_addr), (($s->sin_port & 0xff) << 8) | ($s->sin_port >> 8)); } else if ($s->sin_family == 1) { printf("N %%llu %%u %%d %s unix %%s 0\\n", nsecs, %s, pid, str((uint8 *)args.%s + 2)); } else if ($s->sin_family == 10) { printf("N %%llu %%u %%d %s inet6 x 0\\n", nsecs, %s, pid); } else { printf("N %%llu %%u %%d %s fam%%d x 0\\n", nsecs, %s, pid, $s->sin_family); } }' % (sc, NS, fld, fld, fld, sc, F, sc, F, fld, sc, F, sc, F))
-out[-2] = out[-2].replace('{ $s = (struct sockaddr_in *)args.umyaddr;', '{ $n = nsecs; @bt[tid] = $n; $s = (struct sockaddr_in *)args.umyaddr;').replace('printf("N %llu %u %d bind inet %s %d\\n", nsecs,', 'printf("N %llu %u %d bind inet %s %d\\n", $n,').replace('printf("N %llu %u %d bind unix %s 0\\n", nsecs,', 'printf("N %llu %u %d bind unix %s 0\\n", $n,').replace('printf("N %llu %u %d bind inet6 x 0\\n", nsecs,', 'printf("N %llu %u %d bind inet6 x 0\\n", $n,').replace('printf("N %llu %u %d bind fam%d x 0\\n", nsecs,', 'printf("N %llu %u %d bind fam%d x 0\\n", $n,')
+    out.append(('tracepoint:syscalls:sys_enter_%s /%s && args.%s != 0/ { $s = (struct sockaddr_in *)args.%s; $u = (struct sockaddr_un *)args.%s; if ($s->sin_family == 2) { printf("N %%llu %%u %%d %s inet %%s %%d\\n", nsecs, %s, pid, ntop(2, $s->sin_addr.s_addr), (($s->sin_port & 0xff) << 8) | ($s->sin_port >> 8)); } else if ($s->sin_family == 1) { ' + cnt('cu', '(uint8 *)args.%s + 2', 'uptr').replace('%', '%%') + 'printf("N %%llu %%u %%d %s unix %%d %%s 0\\n", nsecs, %s, pid, $cu, str((uint8 *)args.%s + 2)); } else if ($s->sin_family == 10) { printf("N %%llu %%u %%d %s inet6 x 0\\n", nsecs, %s, pid); } else { printf("N %%llu %%u %%d %s fam%%d x 0\\n", nsecs, %s, pid, $s->sin_family); } }') % (sc, NS, fld, fld, fld, sc, F, sc, F, fld, sc, F, sc, F))
+out[-2] = out[-2].replace('{ $s = (struct sockaddr_in *)args.umyaddr;', '{ $n = nsecs; @bt[tid] = $n; $s = (struct sockaddr_in *)args.umyaddr;').replace('printf("N %llu %u %d bind inet %s %d\\n", nsecs,', 'printf("N %llu %u %d bind inet %s %d\\n", $n,').replace('printf("N %llu %u %d bind unix %d %s 0\\n", nsecs,', 'printf("N %llu %u %d bind unix %d %s 0\\n", $n,').replace('printf("N %llu %u %d bind inet6 x 0\\n", nsecs,', 'printf("N %llu %u %d bind inet6 x 0\\n", $n,').replace('printf("N %llu %u %d bind fam%d x 0\\n", nsecs,', 'printf("N %llu %u %d bind fam%d x 0\\n", $n,')
 # Method change M3a (block A trip): connect keeps its enter time too, and its exit prints an R line with the return
 # value ("R <enter time> <ns> <pid> connect <ret>"), so an AF_UNIX connect that returned -ENOENT can be read as a lookup.
 ci = [i for i, x in enumerate(out) if x.startswith('tracepoint:syscalls:sys_enter_connect ')][0]
@@ -82,7 +87,7 @@ out.append('tracepoint:syscalls:sys_enter_fchdir /%s/ { printf("C %%llu %%u %%d\
 out.append('tracepoint:sched:sched_process_fork /%s/ { printf("F %%llu %%u %%d %%d %%llx\\n", nsecs, %s, pid, args.child_pid, @cf[tid]); }' % (NS, F))   # cross-lane fix: clone flags (I1)
 out.append('tracepoint:sched:sched_process_exec /%s/ { @et[tid] = nsecs; @ef[tid] = 1; }' % NS)
 out += pieces('tracepoint:sched:sched_process_exec', 'args.filename', 'E', 'ef', '@et[tid]', 'kptr')   # the name is in kernel memory
-out.append('tracepoint:sched:sched_process_exec /@et[tid]/ { printf("E %%llu %%u %%d %%s\\n", @et[tid], %s, pid, str(args.filename)); delete(@et[tid]); delete(@ef[tid]); }' % F)
+out.append(('tracepoint:sched:sched_process_exec /@et[tid]/ { ' + cnt('ce', 'args.filename', 'kptr').replace('%', '%%') + 'printf("E %%llu %%u %%d %%d %%s\\n", @et[tid], %s, pid, $ce, str(args.filename)); delete(@et[tid]); delete(@ef[tid]); }') % F)
 # Cross-lane fix stage 2 (finding 2, P-B2, P-B3, I1, I3): the fd operations, as
 #   "O <enter t> <ns> <pid> <tid> <op> <a0> <a1> <a2> <ret> <exit t>"
 # close (fd), close_range (fd, max_fd, flags), dup (fd), dup2 (old, new), dup3 (old, new, flags), fcntl (fd, cmd, arg:
