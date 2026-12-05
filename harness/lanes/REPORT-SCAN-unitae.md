@@ -1415,7 +1415,7 @@ The coordinator's RL4 order (08:02), with the reviewer's round-2 patches P2-B2, 
 - **They decide no cut on unitae, MEASURED with rl4r2.py:**
   - unitae issues no DO block: 0 in serial A's log;
   - R2-14 applied to full-table DELETEs changes no READ item at any of the 157 cuts, even counting Prisma's `DELETE FROM … WHERE 1=1` as full-table (639 statements; 694 `DELETE FROM` in all);
-  - S is unchanged in both passes: scan-out/unitae-1.rl4r2.txt, rl4r2w.txt.
+  - S is unchanged in both passes: scan-out/unitae-rl4/unitae-1.rl4r2.txt and unitae-1.rl4r2w.txt.
 - **R2-13 therefore changes nothing on unitae, and no RL5 run is needed for it.**
 
 Scripts and outputs are in harness/lanes/scan-out/unitae-rl4/: rl4.sh and rl4n.sh (the launchers), run_lane_m.sh and fulldump.sh (the run's harness files), rl3.py, rl4.py and rl4r2.py with their diffs from scan-b, off.sh, run3.sh, the pass outputs, and unitae-1.rl4.json.
