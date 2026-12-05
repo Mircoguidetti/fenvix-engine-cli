@@ -2308,3 +2308,234 @@ No check failed and nothing was rerun.
 **Pin.** Code review round 1 (CR-M0) found false greens in the range `84942cf..109d28715`, which includes CL-A2. The pin
 moves to the CR-M0 fix commit after round 2 and the regression set (CR-M0-11), not to 109d287 or 60a70f4. The
 CL-A2 fixtures (fx32-fx34) are in the regression set.
+
+## Code review round 1 of the M0 fixes (CR-M0-1 to CR-M0-8, probes CR-M0-P1 to P6)
+
+Work order: new-brain main 4e1600b. The decisions are in `main-eng-review-m0-fixes-code-round-1-20261205.md`; the
+review is `review-m0-fixes-code-round-1.md`. The range was `84942cf..109d28715`. The fix commit is **f4730b4** on
+claude/m0-lanes. It holds every fix (D1-D8, P1-P6) and the corpus `harness/lanes/corpus/m0-review/`.
+
+### Trees tested
+
+All tests run from `harness/lanes/corpus/m0-review/` against a copy of a proto tree:
+
+| name | tree | what it is |
+|---|---|---|
+| **109d287** | `/srv/crm0/before` | `git archive 109d28715`: the reviewed commit |
+| **D1-D8** | `/srv/crm0/after` | the fix tree with D1-D8 only; the "before" of P4, P5 and P6 |
+| **pre-P1-P3** | `/srv/crm0/prep123` | D1-D8 and P4-P6, without the P1-P3 fixes; the "before" of the live probes |
+| **fix** | `/srv/crm0/final` | the tree of f4730b4 (`diff -r` against the commit's proto: no difference) |
+
+On trees before P4, the synthetic traces are written without the format line (`TRACE_NOFMT=1`), because those trees
+read `framing.txt` instead.
+
+### The reviewer's tests and procfd_dir (CR-M0-9), MEASURED
+
+Commands:
+- `TRACE_NOFMT=1 python3 test_analyze.py <109d287 proto>` > `before-analyze.txt`
+- `python3 test_analyze.py <fix proto>` > `after-analyze.txt`
+- `test_decide.py <proto> runs/<tree>/arrow_in_reason` > `before-decide.txt` / `after-decide.txt`
+
+The pass bar is F1 UNPROVEN, or the job WJ (F1 PROVEN only for sanity_miss).
+
+| test | defect | 109d287 | fix |
+|---|---|---|---|
+| sanity_hit (direct read) | sanity | pass | pass |
+| sanity_miss (unrelated read, must be PROVEN) | sanity | pass | pass |
+| carry_sanity (fx25 carry-over) | sanity | pass | pass |
+| dup2_same_fd | reviewer, safe | pass | pass |
+| dup2_same_fd_control | control | pass | pass |
+| devfd_dir | D2 | **FAIL** (PROVEN) | pass |
+| procfd_dir (`/proc/self/fd/7/out/a.json`, added) | D2 confirm | pass (P3 PROCMAGIC fail-closed) | pass |
+| path2_newdirfd | D3 | **FAIL** | pass |
+| dirfd_overlap | D4 | **FAIL** | pass |
+| leak_comm_host | D6 | **FAIL** | pass |
+| leak_comm_control | control | pass | pass |
+| dirfd_dotdot_mid | D7 | **FAIL** | pass |
+| dirfd_dotdot_control | control | pass | pass |
+| arrow_in_reason (analyze) | D8 | pass | pass |
+| test_decide (arrow_in_reason through decide_m) | D8 | **FAIL**: F1 PROVEN, next none | pass: F1 UNPROVEN, next wj |
+
+Exit codes: test_analyze 1 at 109d287, 0 on the fix. test_decide 1 at 109d287, 0 on the fix.
+
+### D1 and D5 against PostgreSQL 16, MEASURED
+
+Setup: a scratch `postgres:16-alpine` container (`crm0-pg`) on 127.0.0.1:25999 (trust, user app). Run with
+`bash live_d1_d5.sh <proto> live/<tree>`. svcfp.py and boundary.py come from the tree under test.
+
+| test | 109d287 | fix |
+|---|---|---|
+| D1: unlogged relation `"my tbl"` (a space in its name) after the job start; `boundary.judge` of the lane fingerprint | **FAIL**: line `unlogged app public.my tbl`, held = True | pass: line `unlogged app public.my\x20tbl`, held = False, why = `unlogged app public.my\\x20tbl` |
+| D5: a relation in app5 named `v<U+2028>item app5 pt q`; svcfp at the job start, the lane and the verification | **FAIL**: svcfp exit 1, a Python traceback (`ValueError` in its pg_class parse, after `plain app5`), no fail-closed line; held = True | pass: svcfp exit 3, stdout `svcfp fail-closed: a relation name in app5 holds a control byte: ...`; held = False (not whole) |
+
+D1's tables are dropped before D5, so the D5 fingerprints hold no unlogged line (checked: 0 lines on both trees).
+
+The stored-file versions (`t1/test_o1_space.py`, `t5/test_svcfp_crash.py <proto>`, in `stored-<tree>.txt`) exit 1 at
+109d287 and 0 on the fix. **Note:** on the fix they pass for a different reason. The stored fingerprints come from the old
+svcfp, which has no `dbs` line, so CR-M0-5.4's wholeness check refuses them. The live runs above are the real test.
+
+### Probes P1-P6, MEASURED
+
+P1 to P5 were each written as a fixture first and run on the tree before its fix. Each one failed, so every written
+fix was applied (no new review). P6 was applied directly, as decided. Its fixture fails in the mixed configuration
+(lane `on`, copy `off`) and holds with the fix.
+
+| probe | fixture | before its fix | fix applied | fix |
+|---|---|---|---|---|
+| P1 | `probes/test_p123.py <proto> old` or `new`, P1a (the F8 shape through clone3, cl_args on a cold file mapping) and P1b (the F9d shape, openat2's how on a cold mapping), with each sensor's MEASURED records | **FAIL**: F1 PROVEN, both cases, on 109d287 and pre-P1-P3 | KNOWN only on a read shown to succeed (below) | pass: F1 UNPROVEN, "F0 wrote /tmp/x (looked up as any)" |
+| P2 | `test_p123.py` P2: a seccomp user-notification supervisor puts /tmp/x on the file's fd by `NOTIF_ADDFD` with SETFD (live: fx35 f04, `toy/fdtool/secsup.c`) | **FAIL**: F1 PROVEN | `seccomp` is a door; ioctl `SECCOMP_IOCTL_NOTIF_ADDFD` (0x40182103) is a door | pass: F1 UNPROVEN, "door: seccomp" |
+| P3 | `test_p123.py` P3, and live fx36 (no lane-persistent helper): a static i386 image (`toy/fdtool/rd32`) reads /tmp/x through int 0x80 | **FAIL**: F1 PROVEN; live fx36: F2 PROVEN, job "lanes (no WJ trigger)": a live false green (`scan/crm0/fx36-before`) | `D exec-elf32` at exec when `curtask->mm->task_size <= 0xffffffff`; job WJ | pass: job WJ, "exec of a 32-bit image (CR-M0-P3 ...)"; live fx36: F2 UNPROVEN "door: exec-elf32", job WJ; the control F3 PROVEN (`scan/crm0/fx36-after`) |
+| P4 | `probes/p4.sh <proto>`: the stored fx29 run without framing.txt | **FAIL** at 109d287 and D1-D8: F1 PROVEN (the forged head is read as records) | the sensor's first line `FENVIX-TRACE nf1`; the reader chooses by it; framing.txt no longer written or read | pass: no format line gives WJ, `trace format line missing or unknown`, and every file UNPROVEN; with the line, F1 UNPROVEN |
+| P5 | `probes/test_p5.py <proto>`: F0 (cwd unknown) renames `sub` to `sub2` (charged as suffixes); the lane main wrote `/tmp/p5/sub2/d/a.json` in the prelude; F1 (lane 2) reads it | **FAIL** at 109d287 and D1-D8: F1 PROVEN (M3c drops the only evidence) | a snapshot change is never dropped in a window whose per-file writes hold an `s` or `any` entry | pass: F1 UNPROVEN, "F0 wrote /tmp/p5/sub2/d/a.json"; the control (absolute rename) is UNPROVEN on every tree |
+| P6 | `probes/p6.sh <proto> LANE COPY`: the real `rhold_copy.sh` on an upper layer after a chmod of a 256 KiB relation file; the copy server's view against the merged view (F1 identity) | lane `metacopy=on`, copy `off`: **identity not held** (the relation file is EPERM in the copy view: the upper copy holds a metacopy-only file); `on`/`on`: held | applied directly: `metacopy=off` on both overlay mounts (`run_lane_m.sh:93`, `:125`) | `off`/`off`: held (the chmod copies up all 256 KiB) |
+
+P6 notes:
+- This kernel's default is `metacopy=N`. `CONFIG_OVERLAY_FS_METACOPY` is not set; the `metacopy=on` option works.
+- So 109d287's mounts, which name no option, ran `off`/`off` here (MEASURED by the module parameter).
+- The fix makes that independent of the kernel default.
+
+**Why P1 and P2 are shown at the analyzer level.** The live fixture fx35 (`toy/mk.py`, run as `scan/crm0/fx35-before`
+and `fx35-after`) cannot tell them apart, MEASURED:
+- Its lane-persistent helpers (fdsrv, as in fx20, and secsup) hold /tmp/x from the prelude. The fd carry-over charges
+  /tmp/x to every lane-2 window, so every lane-2 file is UNPROVEN "F0 wrote /tmp/x (looked up as /tmp/x)", the F5b
+  control included, on both trees.
+- fdsrv did not bind its socket in lane 2 (both connects ENOENT; its stderr is discarded), so f03 (P1b) was red and the
+  job WJ on both trees.
+
+Any way to bring a lane-1 file into a lane-2 process without a recorded lookup runs into another layer:
+- a held fd: the carry-over;
+- an open by a lane-persistent process after its pre hold: FP-1a;
+- a socket to a process that is not the lane's own: the R9-1 door.
+
+So in this engine P1 and P2 are depth, not a reachable false green (ESTIMATED: these are the transports I know). The
+fixes are still applied, as decided.
+
+The analyzer-level fixtures run synthetic traces holding exactly the records each sensor prints for the real programs.
+Both sensors were MEASURED on this container's mount namespace; the records are below:
+- `p123-109d287-old.txt` and `p123-prep-old.txt`: 4 of 4 FAIL;
+- `p123-fix-new.txt`: 4 of 4 pass;
+- `p123-fix-old.txt`: the fix analyzer on the old records gives 4 of 4 FAIL, so the sensor change is what closes them.
+
+fx35 on the fix tree shows the new records in a real lane:
+- F4 carries `door: seccomp` and `door: ioctl-seccomp-addfd`;
+- F5 carries `door: exec-elf32`;
+- the job goes WJ with "exec of a 32-bit image (CR-M0-P3: its ia32 system calls are not recorded): F5 (lane 2, pid 5191)".
+
+**Sensor checks of P1-P3, MEASURED.** The new sensor2.bt ran on this shell's mount namespace while the probe helpers ran
+outside the lanes:
+- P1a: the cold-page clone3 gives `F ... 0` (the flags unknown). The pre-P1-P3 sensor, run the same way, gives
+  `F ... 8000000000000000`: known, CLONE_FILES missed.
+  A bpftrace check showed the cause: the flags read as 0 at syscall enter, and as 0x400 at exit, after the kernel's copy.
+- P1b: openat2 of /tmp/own9m gives flags `-1` (unknown). The old sensor gives `0`: O_CLOEXEC and O_CREAT missed.
+- P2: `D ... seccomp` and `D ... ioctl-seccomp-addfd` are recorded. The old sensor records neither.
+- P3: `D ... exec-elf32` is recorded. The i386 image's task_size is `ffffe000`. The old sensor records nothing for rd32's open.
+
+### RH-E2: the engine's own after-part was listed as a leaker (in this commit, by the coordinator's order)
+
+On capir's re-probe on e261299 (scan-c 75ce06764, `scan-out/capir-pe26/ps-F1-lane1.txt`), every file was UNPROVEN
+with "after a leaker (F1 left 1995 1705 pg_isready host=?)". The two processes:
+- 1705 is the bash of the background `snapfp_after`, a subshell of the lane init;
+- 1995 is its readiness loop's `pg_isready`.
+
+Fix (`run_lane_m.sh`):
+- Both after-parts write `$BASHPID` into `$S/hookpids` as their first action, so lanelist.py's existing
+  `under(pid, hooks)` leaves them and their descendants out:
+  - the background one (lane mode) writes it before it waits on the queue lock, because a bash blocked in flock would
+    be listed too;
+  - the synchronous one (fresh mode) now runs in a subshell, so the pid it writes is its own, never the lane runner's.
+- The lane-end `kill -INT` reads only the first line of hookpids (the database and proxy). The after-parts have ended by
+  then (finding 4), and a reused pid must not be signalled.
+
+Test: `rhe2/test_rhe2.py <proto>`. It runs the real lanelist.py on a synthetic /proc in a fresh pid namespace, so every
+host= is `?`. A leak follows CR-M0-6's rule. Results, MEASURED:
+
+| fixture | must | result |
+|---|---|---|
+| RH-E2a: capir's ps shape, hookpids `PG PROXY` and `1705` (the fix) | no leak | no leak (nothing listed) |
+| RH-E2a-old: the same, hookpids without 1705 (e261299) | leak (the false red) | leak: 1705 bash, the copy server's postgres, 1995 pg_isready, all host=? |
+| RH-E2b: capir's shape plus a per-file node reparented to the lane init | leak | leak: `2100 1 node host=?` |
+| RH-E2c: a per-file child of the lane init beside the after-part | leak | leak: `2200 1 sh host=?` |
+
+**The engine's side, MEASURED:** the shell pattern `( echo $BASHPID >> f; exec 9> lock; flock 9; ... ) &` writes the pid
+that `$!` names (24291 = 24291). The synchronous subshell writes its own pid (24293), not the main's (24286).
+
+**In a real lane, MEASURED** (fx35, `scan/crm0/fx35-<tree>/rec/<lane>/hookpids` and `ps-*.txt`):
+
+| tree | hookpids, lane 1 / lane 2 | after-part processes listed |
+|---|---|---|
+| pre-RH-E2 (prep123) | `241 442` / `241 449` | yes: `840 1 bash`, its copy server (`860 840 postgres` and children) and `871 840 sleep`, in ps-F0 and ps-F1 of lane 1 |
+| fix | `246 457`, `848` / `246 463`, `888` | none, in any ps file of either lane |
+
+In this run the listed after-part had known host pids, so it counted as no per-file leftover. In capir's run its
+`pg_isready` had host=? and charged every file.
+
+### What each fix is, in the code
+
+- **D1** (`boundary.py`, `svcfp.py`): any line whose first token is `unlogged` or `temp` makes the boundary not held, whatever
+  its field count. The reason is the line, escaped. svcfp prints rel with `unicode_escape`, space as `\x20`.
+- **D2** (`analyze_m.py` resolve): `/dev/(fd/N|stdin|stdout|stderr)(/.*)?` resolves through the fd map, plus the literal
+  path. An unknown fd gives any.
+- **D3** (`gen_sensor2.py`, `analyze_m.py`): the Q record carries newdfd for renameat, renameat2, linkat and symlinkat, and
+  execveat's dirfd is its fd field. The second path resolves with it; a Q without the field gives any for a relative
+  second path of these four calls.
+- **D4**: `fd_touch` before `fd_get` in resolve.
+- **D5**:
+  1. svcfp's body is wrapped: any exception prints `svcfp fail-closed: <escaped>` and exits 3.
+  2. U+0085, U+2028 and U+2029 are refused too.
+  3. Every reader splits on `\n` only.
+  4. svcfp prints `dbs <n>` first, and the judge requires exactly one canon line per database on each side.
+- **D6**: `_perfile_left` reads `' host=(\d+|\?)$'`; a `?` or no match is a leak. lanelist escapes `=` as `\x3d`.
+- **D7**: a `..` component with a dirfd, or with an unknown cwd, gives any.
+- **D8** (`decide_m.py`): the verdict comes from `g['verdict']`, and the reason from the anchored regex. A missing,
+  unmatched or disagreeing line gives UNPROVEN, "decide: verdict line mismatch".
+- **P1** (`gen_sensor2.py`): a failed user read gives zeros, so:
+  - clone3's KNOWN bit is set only when flags read non-zero, or exit_signal (offset 32, same page) read non-zero; else
+    the flags are 0 (unknown: both fd tables unknown).
+  - openat2's flags are kept only when flags read non-zero, or mode or resolve did (the 24 bytes on one page); else all
+    bits set. analyze_m then reads the open as a write and sets the fd entry unknown.
+  - The clone exit probes now delete the entry unconditionally.
+- **P2**: `seccomp` is in DOORS, plus a D probe on ioctl cmd 0x40182103.
+- **P3**: the exec-elf32 D probe; analyze_m adds a job WJ reason, "exec of a 32-bit image (CR-M0-P3: its ia32 system
+  calls are not recorded)".
+- **P4**: `BEGIN { printf("FENVIX-TRACE nf1\n"); }`; `tracefile._source` reads the first line, frames past it, and fails
+  closed otherwise.
+- **P5**: `wild = any(k in ('s','any') for k, v in wr[f])`; M3c drops a lane-written path only when not wild.
+- **P6**: `metacopy=off` on both mounts.
+
+**Corpus mklanes.py:** it now writes the sensor's format line (`TRACE_NOFMT=1` leaves it out for trees before P4). That is
+the one change to the reviewer's harness. The tests themselves are unchanged, and procfd_dir is added.
+
+### Toy and port checks on the fix tree
+
+MEASURED, from /srv/crm0/final (the same tree as f4730b4: `diff -r` shows no difference). The files are
+`scan/crm0/checks/check-*.txt` and `run-*.log`; the script is `/srv/crm0go.sh`, and the run list is `scan/crm0/runs.txt`.
+
+| Vitest | toy fixtures | port fixtures |
+|---|---|---|
+| 4.1.12 | 11/11 PASS | 7/7 PASS |
+| 5.0.5 | 11/11 PASS | 7/7 PASS |
+| 5.1.2 | 11/11 PASS | 7/7 PASS |
+| 4.1.12, guard 26432 | 11/11 PASS | 7/7 PASS |
+
+No check failed and nothing was rerun. The run order was: fx35 on both trees, then these checks, then fx36 on both trees.
+The fx36 runs were added because fx35 could not tell P3 apart (the carry-over).
+
+### Costs
+
+- P5 can add UNPROVEN in windows that hold suffix writes. Its effect on S is UNKNOWN until the next rekey and capir
+  exams.
+- P1 makes an all-zero clone3 or openat2 argument unknown (ESTIMATED rare: a clone3 always sets exit_signal or flags).
+- P3 is WJ only on a 32-bit exec. None ran on the toy, rekey or capir paths (ESTIMATED; the checks above run them).
+
+### Re-running
+
+`harness/lanes/corpus/m0-review/README.md` lists every test's command and its pass condition (CR-M0-9, the regression
+set of CR-M0-11). Every "fix" result in this section was re-run once on the final tree just before the commit; the
+results were the same.
+
+### Not done here
+
+- **RH-E3** (the record of no known namespace, pid 22793, mount ns 4026531832) is next, after this commit, by the
+  coordinator's order.
+- **The P3 cost on the suites** is ESTIMATED zero. The toy checks above ran no 32-bit image.
+- **The effect of P5 on S** is UNKNOWN until the next rekey and capir runs.
