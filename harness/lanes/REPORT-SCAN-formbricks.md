@@ -256,3 +256,23 @@ Per-file reasons, grouped by kind (from decision.txt; a file can have several):
   **In all 97 files, every lane-red or lane-skipped test passes in WJ and in both serial runs: 836 tests. They are false reds of ours, in the lane**: Redis 6379, SpiceDB 50051 and DNS cannot be reached from the lane's network namespace.
 - The one file red serially, `integration/management-api.integration.test.ts`, has 2 tests red in every serial run (DNS for example.com, the environment). Its other 6 lane-red tests pass serially and are counted in the 836.
 - The job stayed fail-closed. WJ is green apart from the serial reds, and merged.json comes from WJ.
+
+## O1 check (scan-b, 2026-12-05)
+
+**No. MEASURED: unlogged=0 in every job database at every saved hold (formbricks probes on 3 pins); no boundary held.**
+
+Method (MEASURED, read from saved files only, nothing re-run): every `rfp-*.items` file saved under the run folders below. fp2.sh writes one line `<db> <hash> unlogged=<n>` per connectable database, where n = `select count(*) from pg_class where relpersistence='u'` (fp2.sh line 25 at 84942cf, line 31 at 5fc18d821). Boundary verdicts from each run's `out/boundary.json`.
+
+Limit: fp2.sh counts only `relpersistence='u'`. Temp relations (`'t'`) are not counted, and no catalog dump (CAPDUMP) was saved for this app, so `'t'` at a hold is NOT MEASURED. A temp table lives only as long as its session.
+
+| Run (pin) | Saved holds read | unlogged ('u') per job database | Boundary held? |
+|---|---|---|---|
+| formbricks-probe (E3 pin) | F100 (lane 2, v2) | formbricks_ba_test 0, postgres 0, template1 0 | no |
+| formbricks-probe-5fc (5fc18d821) | F100 (lane 2, v2) | same, all 0 | no |
+| formbricks-probe-849 (84942cf) | F100 (lane 2, v2) | same, all 0 | no |
+
+Files read: /srv/tri/formbricks-probe{,-5fc,-849}/out/rec/{2,v2}/rfp-F100.items, /srv/tri/formbricks-probe{,-5fc,-849}/out/boundary.json. The serial runs /srv/tri/formbricks/serial-{1,2} have no holds and no rfp files.
+
+So at any saved hold, no boundary or provable cut was held while an unlogged relation existed. No result on these runs changes to "not held" under the fix f96d4c4. The probes saved fingerprints only at F0 and at the lane-2 first file (and v2), not at every reset hold; the boundary at those holds was not held in any run anyway (why: "service fingerprint (canon) differs").
+
+Source read (not a measurement): a grep of the checkout /home/runner/formbricks (no node_modules) for CREATE TEMP/TEMPORARY/UNLOGGED TABLE finds none.

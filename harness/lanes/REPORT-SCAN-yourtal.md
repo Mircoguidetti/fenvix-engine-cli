@@ -483,3 +483,21 @@ The coordinator ordered this as a read-only check. **Every number in this sectio
   So the job would still go to WJ.
 
 **Saved:** `harness/lanes/scan-out/yourtal-5fc/crosslane-est/` holds {a,b,ab}-analyze_m.txt.gz and count.py. The base is the run's own analyze_m.txt.gz.
+
+## O1 check (scan-b, 2026-12-05)
+
+**No. MEASURED: unlogged=0 in every job database at every saved hold (yourtal probe on 5fc18d821); no boundary held.**
+
+Method (MEASURED, read from saved files only, nothing re-run): every `rfp-*.items` file saved under the run folders below. fp2.sh writes one line `<db> <hash> unlogged=<n>` per connectable database, where n = `select count(*) from pg_class where relpersistence='u'` (fp2.sh line 25 at 84942cf, line 31 at 5fc18d821). Boundary verdicts from each run's `out/boundary.json`.
+
+Limit: fp2.sh counts only `relpersistence='u'`. Temp relations (`'t'`) are not counted, and no catalog dump (CAPDUMP) was saved for this app, so `'t'` at a hold is NOT MEASURED. A temp table lives only as long as its session.
+
+| Run (pin) | Saved holds read | unlogged ('u') per job database | Boundary held? |
+|---|---|---|---|
+| yourtal-probe-5fc-3 (5fc18d821) | F0 (lane 1), F134 (lane 2, v2) | postgres 0, template1 0, yourtal 0, yourtal_test_scan 0 | no |
+
+Files read: /srv/tri/yourtal-probe-5fc-3/out/rec/1/rfp-F0.items, .../rec/{2,v2}/rfp-F134.items, /srv/tri/yourtal-probe-5fc-3/out/boundary.json. The runs /srv/tri/yourtal-probe-5fc and -5fc-2 stopped before the engine run and saved no holds.
+
+So at any saved hold, no boundary or provable cut was held while an unlogged relation existed. No result on these runs changes to "not held" under the fix f96d4c4. The probes saved fingerprints only at F0 and at the lane-2 first file (and v2), not at every reset hold; the boundary at those holds was not held in any run anyway (why: "service fingerprint (canon) differs").
+
+Source read (not a measurement): one CREATE UNLOGGED TABLE (watch.<probe>) in packages/db/src/checkpoint-nonce-constraints.test.ts; that is a packages/db test step, not the scanned apps/api step (left_out.txt line 4).

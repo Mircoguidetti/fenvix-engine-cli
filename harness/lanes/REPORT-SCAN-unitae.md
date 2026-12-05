@@ -196,3 +196,23 @@ Per-file reasons, grouped by kind:
 - Lane 2's 2 skipped tests are the red file's, above.
 
 Outputs (analyze_m.txt, decision.txt, phases, boundary, RSS peaks, sensor-stop, door-files.json, steps, files, machine) are in `harness/lanes/scan-out/unitae-5fc/`.
+
+## O1 check (scan-b, 2026-12-05)
+
+**No. MEASURED: unlogged=0 in every job database at every saved hold (unitae probes on 3 pins); no boundary held.**
+
+Method (MEASURED, read from saved files only, nothing re-run): every `rfp-*.items` file saved under the run folders below. fp2.sh writes one line `<db> <hash> unlogged=<n>` per connectable database, where n = `select count(*) from pg_class where relpersistence='u'` (fp2.sh line 25 at 84942cf, line 31 at 5fc18d821). Boundary verdicts from each run's `out/boundary.json`.
+
+Limit: fp2.sh counts only `relpersistence='u'`. Temp relations (`'t'`) are not counted, and no catalog dump (CAPDUMP) was saved for this app, so `'t'` at a hold is NOT MEASURED. A temp table lives only as long as its session.
+
+| Run (pin) | Saved holds read | unlogged ('u') per job database | Boundary held? |
+|---|---|---|---|
+| unitae-probe (E3 pin) | F0 (lane 1), F136 (lane 2, v2) | every database 0 | no |
+| unitae-probe-5fc (5fc18d821) | F0, F136 (lane 2, v2) | all 0 | no |
+| unitae-probe-849 (84942cf, still running when read at 01:56) | F0, F136 (lane 2, v2) | all 0 | no |
+
+Files read: /srv/tri/unitae-probe{,-5fc,-849}/out/rec/1/rfp-F0.items, .../rec/{2,v2}/rfp-F136.items, /srv/tri/unitae-probe{,-5fc,-849}/out/boundary.json.
+
+So at any saved hold, no boundary or provable cut was held while an unlogged relation existed. No result on these runs changes to "not held" under the fix f96d4c4. The probes saved fingerprints only at F0 and at the lane-2 first file (and v2), not at every reset hold; the boundary at those holds was not held in any run anyway (why: "service fingerprint (canon) differs").
+
+Source read (not a measurement): 5 migrations under app/database/migrations create TEMP tables (_direct_grant_role, _succession, _auto_role, merge_part_pairs, template_copies ON COMMIT DROP). They run in the migrate step of prep, in a session that ends before F0, so they should not exist at a hold. 't' at a hold is not measured (see the limit above).
