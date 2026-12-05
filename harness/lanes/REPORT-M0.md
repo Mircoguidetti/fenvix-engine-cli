@@ -1932,3 +1932,102 @@ identical item lines: 130
   84 / 26 / 20).
 - plur's and capir's saved items are not on this machine, so the fix was not re-run on them. scan-c's unquoted
   computation reports them unchanged.
+
+## Reset hold fix
+
+The reset-hold review (`main-eng-review-reset-hold-20261205.md`, finding 1, with the round-1 patches) was built in
+e990391 and fixed in 3bf0318, which is the pin. Every result below is MEASURED in this container (4 CPUs, 16 GB). Runs
+are in `scan/rhold/fix/` (`runs.txt` and `runs.txt.note`). Variants are scratch copies of the pin's proto
+(`/srv/rhs/<variant>`, made by `/srv/rhs/mkvar.sh`, never on the branch).
+
+**A bug in e990391, fixed in 3bf0318.** `rhold_hold.sh` used DBUSER, DBPASS and DBMAINT, which `run_lane_m.sh` does not
+export. The script therefore ended at `set -u` before psql, and every hold read as "no low-level backup". The fix:
+- the script uses the exported FP_USER, FP_PASSWORD and FP_DB;
+- its own errors go to `rh-<key>.sherr`, and the caller names that file when the script leaves no psql status.
+
+The first fixture chain hit this bug and was removed; every result below is from runs after 3bf0318.
+
+### Fixtures
+
+| fixture | expected | MEASURED | |
+|---|---|---|---|
+| F1 identity, toy fx1 scan | old copyfp and the split copy give the same `rfp` | plain and canon identical at all 4 lane-1 holds | pass |
+| F1 identity, rekey 1/4, 2 lanes | as above | plain and canon identical at the paying hold (lane 1 F0) | pass |
+| F2 (a) target removed (P-I1 alone) | shows what P-I1 alone gives | copies equal the base. Recovery ends at the backup's end LSN, because only WAL up to the stop segment was copied | shown |
+| F2 (b) target removed, pg_wal copied again after the release | must fail | F0's copy holds `(1,"from f0")`, f0's write after the hold (base: empty). F1-F3: the copy server fails ("could not locate required checkpoint record"): no fingerprint, boundary not held | fails, as required |
+| F3 fx22 (2 lanes, CUTS=1) | reset fingerprint differs, boundary not held "as at the pin" | **held at the fix and at 84942cf** (canon equal in lane 1 F0, lane 2 F1 and v2 F1). Lane 2 first runs the overlap OF0, which runs f0's first beforeEach, so lane 2 has the row too. f1 reads 1 row in lane 2, as in serial | the review's expectation does not match fx22 as built (see below) |
+| F4 nowal (no WAL copied) | FATAL, the boundary fails | every copy server: "could not locate required checkpoint record"; `rfp` is svcfp's traceback; both boundaries "service fingerprint (canon) differs" | pass |
+| F4q fx5 scan (8 holds queued) | the queue works | 8 after-parts of 3.0-3.6 s run one at a time. Each copy server starts about 0.1 s after the previous one shuts down, so there is no overlap. All 7 cuts provable | pass |
+| F5 sleep 1500 ms | over bound, WJ | on-hold part stopped at 1006-1018 ms; worker released at 1067-1075 ms; WJ "reset hold over bound" for lanes 1-3 | pass |
+| F5 sleep 5000 ms | released at about 1000 ms | stopped at 1007-1018 ms, released at 1068-1083 ms; WJ | pass |
+| F6 capir, capirTestClient alone, LANES=1, x3 | 3 of 3 pass, waits printed | 15/15 tests pass in all 3 runs. Waits 1067, 1069 and 1217 ms. Each run is "reset hold over bound" (the on-hold part was stopped near 1000 ms), so each job is WJ | the false red is gone; the bound is exceeded (below) |
+| F8 noslots (max_replication_slots=0 in lane mode) | "no low-level backup" | `nolowlevel`: "ERROR: replication slots can only be used if max_replication_slots > 0" at every hold; WJ | pass |
+| F9 fx23 (tablespace) | tu keeps 600 rows, log line, boundary not held | 600 rows after every hold; "reset hold: tablespace, no split copy" at both paying holds; slice 2 not held | pass |
+| F9 notscheck (the tablespace check removed) | must fail: tu loses its rows | the copy server started on the copy's tablespace link and recovered, **but the lane still read 600 rows** | must-fail not shown (below) |
+| F10 fx24 scan (churn under the copy) | every hold gives a canon line | 5 of 7 holds had files vanish under cp (`cannot stat`), accepted by the stderr rule; all 7 copies ok, all with canon lines. The cuts are not provable (the churn makes lane and serial differ), which is not part of F10 | pass |
+| F10 tmpfs (1 MB) | no canon | "copy failed: cp: error writing ... No space left on device" at every hold, no canon line, boundaries not held | pass |
+| O1-F fx21 (unlogged) | slice 2 not held | not held: "unlogged relation toy_test.public.ul"; all three fingerprints carry the unlogged line | pass |
+| toy fx6, the pin's base | as the toy check | b2 held by the read-set rule, b3 fails by I1 | pass |
+
+Two runs had to be redone; `runs.txt.note` gives the details:
+- F8's first variant set the slot limit on the prelude's server too. The prelude's pg_basebackup then failed, so no
+  lane database started.
+- Five capir runs were refused because rk-pg still held port 5432. They were removed and rerun.
+
+**F3.** At 84942cf (`f3-fx22-pin84942cf`) and at the fix, slice 2's boundary is held, and correctly so:
+- lane 2 reproduces f0's beforeEach write through the overlap file, and f1 reads the same 1 row as in serial;
+- a fixture that shows a differing reset fingerprint would need the earlier file's write to be outside what the
+  overlap replays;
+- I did not change fx22 without an order.
+
+**F9 notscheck.** The removed check did not show damage in this run.
+- My reading, not measured: the copy server's end-of-recovery reset of unlogged relations reaches the lane's own `tu`
+  files through the link, but the lane server keeps reading `tu`'s few pages from its shared buffers.
+- A fixture that shows it would have to force `tu` out of the lane's shared buffers (for example by restarting the lane
+  server) before the count.
+- The check stays as built. F9 passes with it.
+
+### capir and the bound (MEASURED, against the review's UNKNOWN)
+
+- **capir's on-hold part takes 1676 ms with no bound** (`f6x-capironly-unbounded`, RHOLD_BOUND_MS=0, one run). The
+  worker waited 1741 ms, the copy and WAL were ok, and the test passed 15/15.
+- With the DECLARED 1000 ms bound, every capir run stops the on-hold part at about 1010 ms. The job goes WJ with "reset
+  hold over bound", in F6 (LANES=1, 3 runs) and in the 2-lane run.
+- capir fails its test from a 7000 ms hold and passes at 6000 ms, so 1676 ms is inside what the test tolerates.
+- **The bound is the coordinator's (rule 10); I did not change it.** Measured here: toy holds 459-614 ms; rekey 527 ms
+  (on-hold part) and 580 ms (wait); capir 1676 ms (on-hold part) and 1741 ms (wait).
+
+### F7: the wait and the walls, before (84942cf) and after (3bf0318), in this container
+
+The 84942cf runs from before the container restart are not comparable. 84942cf was run again in this container
+(`f7-pin84942cf-*`), because the serial phase was slower here: rekey 485 s against 310 s before the restart, and capir
+1056 s against 764 s. The "after" runs are the fd-cost runs on 3bf0318 (`scan/crosslane/fd/{capir-2lanes,rekey1}`).
+
+| | capir, 2 lanes: 84942cf | capir: 3bf0318 | rekey 1/4, 2 lanes: 84942cf | rekey: 3bf0318 |
+|---|---|---|---|---|
+| R-to-rack wait, holds with a copy: p50 / max | 13872 / 14296 ms (2 holds) | **1061 / 1065 ms** (2 holds, stopped at the bound) | 4686 ms (1 hold) | **580 ms** (1 hold) |
+| R-to-rack wait, the other holds: p50 / max | 3 / 5 ms (40) | 2 / 7 ms (40) | 2 ms (1) | 3 ms (1) |
+| lane wall (the lanes phase) | 1003.6 s | 884.1 s | 435.3 s | 436.8 s |
+| job wall | 2234.9 s | 1962.9 s | 1066.1 s | 1054.3 s |
+| serial wall at 84942cf (its WJ phase, this container) | 1056.4 s | | 485.3 s | |
+| lane wall / serial wall at 84942cf | 95.0% | 83.7% | 89.7% | 90.0% |
+| job wall / serial wall at 84942cf | 211.6% | 185.8% | 219.7% | 217.2% |
+| the job's outcome | WJ (teardown R10-2) | WJ (reset hold over bound; boundary of slice 2) | WJ (prelude DNS door) | WJ (prelude DNS door) |
+
+- **The wait at the holds that copy falls by 92% on capir and by 88% on rekey.**
+- capir's "after" wait is the bound's stop. Unbounded, it is 1741 ms (above), which would still be 87% below 13.9 s.
+- Every job here goes WJ, so each job wall includes the serial WJ run. One run per cell.
+- capir's lane wall falls by 119 s, more than its two holds' saving (about 26 s). The remainder is run-to-run variance in
+  this container, which one run per cell cannot separate.
+- rekey's lane wall is unchanged.
+
+### The prelude WJ line in the fd and toy fixtures (the coordinator's question)
+
+"openat path holds a newline or unit separator" comes from CPython, not from a test helper's own code. MEASURED with
+strace:
+- `/usr/local/bin/python3.13` (3.13.18, the build in the lane root) opens `"/usr/local/bin/python3.13\n._pth"` at
+  startup;
+- the distro's `/usr/bin/python3`, also 3.13.18, does not.
+
+Any job process that starts that interpreter in the prelude gives this WJ. Examples: a globalSetup Python helper,
+node-gyp or another build step, a Python git hook or CLI. The decided fix (DECISIONS ced57c4) is queued next.
