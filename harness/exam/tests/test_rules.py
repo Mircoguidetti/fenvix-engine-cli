@@ -6,6 +6,14 @@ import sys
 
 import pytest
 
+
+@pytest.fixture(autouse=True)
+def _runner_home_in_tmp(tmp_path, monkeypatch):
+    """job_env recreates the runner home (GitHub's /home/runner) empty: in tests it is a temporary directory."""
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import job
+    monkeypatch.setattr(job, "RUNNER_HOME", str(tmp_path / "_runner_home"))
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import exam  # noqa: E402
 import github  # noqa: E402
@@ -247,7 +255,7 @@ def test_github_unknown_when_api_refuses():
     assert g["median_s"] is None and g["label"] == "UNKNOWN" and "403" in g["reason"]
 
 
-def test_test_user(tmp_path):
+def test_test_user(tmp_path, monkeypatch):
     import job
     log = open(tmp_path / "log", "w")
     env = {"HOME": "/root"}
@@ -261,10 +269,21 @@ def test_test_user(tmp_path):
         pytest.skip("no user runner")
     run = tmp_path / "runs" / "engine-1"
     (run / "src").mkdir(parents=True)
+    home = tmp_path / "home" / "runner"  # job_env's HOME (GitHub's /home/runner layout)
+    (home / "work" / "_temp").mkdir(parents=True)
+    monkeypatch.setattr(job, "RUNNER_HOME", str(home))
+    # a HOME that is not the runner home is never handed over (it was /root once: chown -R of root's files)
+    other = tmp_path / "other-home"
+    other.mkdir()
+    r0 = tmp_path / "runs0" / "engine-0"
+    r0.mkdir(parents=True)
+    job.hand_to_test_user({"test_user": "runner"}, str(r0), {"HOME": str(other)}, log)
+    assert os.stat(other).st_uid == 0 and os.stat(r0).st_uid == uid
+    env = {"HOME": str(home)}
     assert job.hand_to_test_user({"test_user": "runner"}, str(run), env, log) == "runner"
-    assert env["HOME"] == str(run / "home")
-    assert {os.stat(p).st_uid for p in (run, run / "src", run / "home", run.parent)} == {uid}
-    code, _ = job.sh(f'test "$(id -un)" = runner && test "$HOME" = {run / "home"}', str(run), {**os.environ, **env},
+    assert env["HOME"] == str(home)
+    assert {os.stat(p).st_uid for p in (run, run / "src", run.parent, home, home / "work" / "_temp")} == {uid}
+    code, _ = job.sh(f'test "$(id -un)" = runner && test "$HOME" = {home}', str(run), {**os.environ, **env},
                      log, user="runner")
     assert code == 0
 
@@ -385,3 +404,89 @@ def test_nonfatal_step_is_recorded_and_the_job_goes_on(tmp_path, monkeypatch):
     spec["prepare"] = ["exit 3", "touch after"]
     rec = job.run_job(spec, str(tmp_path / "run2"), "test -f after")
     assert rec["failed_at"] == "db_prepare: exit 3", rec
+
+
+def test_job_env_drops_git_config_and_path_entries_the_test_user_cannot_search(tmp_path, monkeypatch):
+    # ironcurtain (scan-b, 2026-12-05): this session's GIT_CONFIG_* url.insteadOf rewrites turned a test's ssh origin
+    # into https, and a PATH entry `runner` cannot search (the session's rm-guard directory) made a spawn fail EACCES.
+    # A GitHub runner has neither (coordinator 03:50, rule 10)
+    import job
+    monkeypatch.setattr(job, "WORK", str(tmp_path))
+    monkeypatch.setattr(job, "RUNNER_HOME", str(tmp_path / "home" / "runner"))
+    closed = tmp_path / "guard"
+    (closed / "refuse").mkdir(parents=True)
+    os.chmod(closed, 0o700)
+    monkeypatch.setenv("PATH", f"{closed / 'refuse'}:/usr/bin")
+    monkeypatch.setenv("GIT_CONFIG_COUNT", "1")
+    monkeypatch.setenv("GIT_CONFIG_KEY_0", "url.https://github.com/.insteadOf")
+    monkeypatch.setenv("GIT_CONFIG_VALUE_0", "git@github.com:")
+    monkeypatch.setenv("GIT_CONFIG_PARAMETERS", "'core.x'='y'")
+    spec = {"sha": "d" * 40, "repo": "o/r", "test_user": "runner"}
+    env = job.job_env(spec, str(tmp_path / "run"), str(tmp_path / "src"))
+    assert [k for k in env if k.startswith("GIT_CONFIG") and k != "GIT_CONFIG_GLOBAL"] == []
+    assert env["GIT_CONFIG_GLOBAL"] == str(tmp_path / "run" / "gitconfig")
+    parts = env["PATH"].split(":")
+    if os.geteuid() == 0:
+        assert str(closed / "refuse") not in parts
+    assert "/usr/bin" in parts
+    # root (no test_user) searches every directory: nothing is dropped for searchability
+    root = job.job_env({"sha": "d" * 40, "repo": "o/r"}, str(tmp_path / "run2"), str(tmp_path / "src"))
+    assert str(closed / "refuse") in root["PATH"].split(":")
+    assert job.searchable("/usr/bin", "runner") and job.searchable("/usr/bin", None)
+
+
+def test_home_and_runner_temp_have_githubs_layout_recreated_empty_per_run(tmp_path, monkeypatch):
+    # ironcurtain (scan-b): a 50-byte HOME made a socket path pass macOS's sun_path budget, a long RUNNER_TEMP made a
+    # unix socket path pass Linux's 108 bytes, an empty HOME changed a directory picker; GitHub has HOME=/home/runner
+    # (with `work`) and RUNNER_TEMP=/home/runner/work/_temp (coordinator 03:50, rule 10)
+    import job
+    monkeypatch.setattr(job, "WORK", str(tmp_path))
+    home = tmp_path / "home" / "runner"
+    monkeypatch.setattr(job, "RUNNER_HOME", str(home))
+    env = job.job_env({"sha": "e" * 40, "repo": "o/r"}, str(tmp_path / "run"), str(tmp_path / "src"))
+    assert env["HOME"] == str(home)
+    assert env["RUNNER_TEMP"] == env["TMPDIR"] == str(home / "work" / "_temp")
+    assert sorted(os.listdir(home)) == ["work"] and os.listdir(home / "work") == ["_temp"]
+    (home / ".stale").write_text("from the run before")
+    (home / "work" / "_temp" / "sock").write_text("x")
+    env2 = job.job_env({"sha": "e" * 40, "repo": "o/r"}, str(tmp_path / "run2"), str(tmp_path / "src"))
+    assert sorted(os.listdir(home)) == ["work"] and os.listdir(home / "work" / "_temp") == []
+    assert env2["GITHUB_ENV"].startswith(str(home / "work" / "_temp"))
+    # the default is GitHub's path itself (read from the source: a reload would undo every test's patch)
+    src = open(job.__file__).read()
+    assert 'RUNNER_HOME = os.environ.get("EXAM_RUNNER_HOME", "/home/runner")' in src
+
+
+def test_test_step_runs_through_the_workflows_package_manager(tmp_path):
+    # ironcurtain (scan-b): `npm test` puts node_modules/.bin on PATH and a test spawns `mcp-server-filesystem` by
+    # name; the exam ran node_modules/.bin/vitest directly. Every spec names its workflow's launcher, used by both arms
+    import job
+    import shutil as _sh
+    proj = tmp_path / "proj" / "pkg"
+    (proj / "node_modules" / ".bin").mkdir(parents=True)
+    (proj / "package.json").write_text('{"name": "pkg", "version": "1.0.0"}')
+    tool = proj / "node_modules" / ".bin" / "dep-cli"
+    tool.write_text("#!/bin/sh\necho dep-cli-ran\n")
+    tool.chmod(0o755)
+    env = {k: v for k, v in os.environ.items() if not k.startswith("npm_")}
+    env["npm_config_cache"] = str(tmp_path / "npmcache")
+    log = open(tmp_path / "log.txt", "w")
+    code, _ = job.sh(job.launch({"serial": {}}, "dep-cli"), str(proj), env, log)
+    assert code == 127  # as the exam ran it before: not on PATH
+    if _sh.which("npm"):
+        code, _ = job.sh(job.launch({"serial": {"launcher": "npm"}}, "dep-cli && echo \"a b\""), str(proj), env, log)
+        assert code == 0
+    if _sh.which("pnpm"):
+        code, _ = job.sh(job.launch({"serial": {"launcher": "pnpm"}}, "dep-cli"), str(proj), env, log)
+        assert code == 0
+    log.close()
+    out = (tmp_path / "log.txt").read_text()
+    if _sh.which("npm"):
+        assert "dep-cli-ran" in out and "a b" in out
+    with pytest.raises(ValueError):
+        job.launch({"serial": {"launcher": "yarn2"}}, "x")
+    # every suite in the queue names its workflow's launcher
+    import glob
+    for p in glob.glob(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "suites", "*.json")):
+        s = json.load(open(p))
+        assert s["serial"].get("launcher") in job.LAUNCHERS, p

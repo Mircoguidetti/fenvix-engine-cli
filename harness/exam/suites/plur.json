@@ -107,6 +107,8 @@
  ],
  "workdir": "",
  "serial": {
+  "launcher": "pnpm",
+  "launcher_why": "the workflow step is `pnpm test` (ci.yml#L201); the package manager puts node_modules/.bin on PATH for the command, so the test step runs through it (job.LAUNCHERS; coordinator 2026-12-05 03:50, rule 10), in both arms",
   "bin": "node_modules/.bin/vitest",
   "args": "run --no-file-parallelism --reporter=default --reporter=junit --outputFile.junit={report}",
   "one_file": "{serial} {file}",

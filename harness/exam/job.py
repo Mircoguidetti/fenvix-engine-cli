@@ -21,6 +21,16 @@ WORK = os.environ.get("EXAM_WORK", "/root/exam")
 # onnxruntime-node's postinstall (global-agent 4.1.3) opened TLS to the proxy port and was reset, failing `npm ci`
 # (ironcurtain, scan-b 2026-12-05; coordinator decision under rule 10).
 AGENT_VARS = re.compile(r"^(CLAUDE|ANTHROPIC_|AI_AGENT|CLAUDECODE|CODEX_|MCP_|GLOBAL_AGENT_)")
+# git configuration given through the environment (this session: GIT_CONFIG_COUNT/KEY_n/VALUE_n with
+# url.https://github.com/.insteadOf rewrites, which turned a test's ssh origin into https; ironcurtain, scan-b
+# 2026-12-05, coordinator decision under rule 10). A GitHub runner sets none; the job's own GIT_CONFIG_GLOBAL is set
+# after this filter.
+GIT_CONFIG_VARS = re.compile(r"^GIT_CONFIG")
+# GitHub's runner layout (coordinator 2026-12-05 03:50, rule 10): HOME is /home/runner (with `work`), RUNNER_TEMP and
+# TMPDIR are /home/runner/work/_temp. Recreated empty at the start of every run (per-run isolation); the run's own
+# directory keeps the log, the record and the checkout. One run at a time on a machine: two runs at once would share
+# this directory (the exam runs one suite at a time; nothing else may run a job meanwhile).
+RUNNER_HOME = os.environ.get("EXAM_RUNNER_HOME", "/home/runner")
 
 
 def machine() -> dict:
@@ -170,11 +180,59 @@ def start_services(spec: dict, log) -> int:
 # ---------------------------------------------------------------- environment
 
 
+def searchable(d: str, user: str | None) -> bool:
+    """Whether ``user`` (root when None) can search every directory on the way to ``d`` (as the kernel checks a PATH
+    lookup: x permission on each component)."""
+    if not user or not os.path.isabs(d):
+        return True
+    import grp
+    import pwd
+    try:
+        pw = pwd.getpwnam(user)
+    except KeyError:
+        return True
+    if pw.pw_uid == 0:
+        return True
+    gids = {pw.pw_gid} | {g.gr_gid for g in grp.getgrall() if user in g.gr_mem}
+    cur = "/"
+    for part in [p for p in d.split("/") if p]:
+        cur = os.path.join(cur, part)
+        try:
+            st = os.stat(cur)
+        except OSError:
+            return True  # a PATH entry that does not exist is skipped by a lookup, as on any machine
+        mode = st.st_mode
+        if st.st_uid == pw.pw_uid:
+            ok = mode & 0o100
+        elif st.st_gid in gids:
+            ok = mode & 0o010
+        else:
+            ok = mode & 0o001
+        if not ok:
+            return False
+    return True
+
+
+def fresh_runner_home() -> tuple[str, str]:
+    """GitHub's layout, empty: HOME (with ``work``) and the temp directory ``work/_temp``."""
+    home = RUNNER_HOME
+    if os.path.lexists(home):
+        shutil.rmtree(home)
+    tmp = os.path.join(home, "work", "_temp")
+    os.makedirs(tmp)
+    return home, tmp
+
+
 def job_env(spec: dict, run_dir: str, checkout: str) -> dict:
-    env = {k: v for k, v in os.environ.items() if not AGENT_VARS.match(k)}
+    env = {k: v for k, v in os.environ.items() if not AGENT_VARS.match(k) and not GIT_CONFIG_VARS.match(k)}
+    # the session's PATH entries the test user cannot search (this session's rm-guard directory under /root/.claude:
+    # a spawn of a command that is not found elsewhere failed EACCES there instead of ENOENT; ironcurtain, scan-b). A
+    # runner has none
+    user = spec.get("test_user")
+    env["PATH"] = ":".join(d for d in env.get("PATH", "").split(":") if d and searchable(d, user))
     prefix = os.path.join(run_dir, "npm-global")
-    tmp = os.path.join(run_dir, "runner_temp")
-    for d in (prefix, tmp, os.path.join(run_dir, "cache")):
+    home, tmp = fresh_runner_home()
+    for d in (prefix, os.path.join(run_dir, "cache")):
         os.makedirs(d, exist_ok=True)
     # <run>/venv/bin first: a suite whose job pip-installs into the runner's Python makes its venv there
     path = [os.path.join(run_dir, "venv", "bin"), os.path.join(prefix, "bin")]
@@ -192,7 +250,7 @@ def job_env(spec: dict, run_dir: str, checkout: str) -> dict:
     env.update({
         "PATH": ":".join(path + [env.get("PATH", "")]),
         "CI": "true", "GITHUB_ACTIONS": "true", "GITHUB_SHA": spec["sha"], "GITHUB_WORKSPACE": checkout,
-        "RUNNER_TEMP": tmp, "TMPDIR": tmp,
+        "HOME": home, "RUNNER_TEMP": tmp, "TMPDIR": tmp,
         "NPM_CONFIG_PREFIX": prefix,
         # cold package caches on every run (no cache restore is reproduced)
         "npm_config_cache": os.path.join(run_dir, "cache", "npm"),
@@ -227,6 +285,28 @@ def job_env(spec: dict, run_dir: str, checkout: str) -> dict:
     return env
 
 
+# The package manager a workflow's test step runs the test command through (coordinator 2026-12-05 03:50, rule 10): it
+# puts node_modules/.bin (of the package and the directories above it) on PATH, so a test that spawns a dependency's
+# command by name finds it (ironcurtain: `mcp-server-filesystem`). Both arms and the extra serial runs of a file run
+# their test command through the same launcher, so they still differ only in the command.
+#   npm   `npm test` / `npm run <x>` / `npx <bin>`: `npm exec -c <cmd>` (npm's run-script PATH, no package install)
+#   pnpm  `pnpm <script>` / `pnpm exec <bin>`: `pnpm exec bash -eo pipefail -c <cmd>`
+LAUNCHERS = {
+    "npm": lambda c: f"npm exec -c {shlex.quote(c)}",
+    "pnpm": lambda c: f"pnpm exec bash -eo pipefail -c {shlex.quote(c)}",
+}
+
+
+def launch(spec: dict, cmd: str) -> str:
+    """The test command as the workflow's step runs it (``serial.launcher`` of the spec), or as is."""
+    name = (spec.get("serial") or {}).get("launcher")
+    if not name:
+        return cmd
+    if name not in LAUNCHERS:
+        raise ValueError(f"unknown launcher {name!r} (one of {sorted(LAUNCHERS)})")
+    return LAUNCHERS[name](cmd)
+
+
 def _step(s) -> dict:
     return {"run": s} if isinstance(s, str) else s
 
@@ -237,15 +317,19 @@ def _step(s) -> dict:
 def hand_to_test_user(spec: dict, run_dir: str, env: dict, log) -> str | None:
     """``test_user`` in a spec: GitHub's runner runs jobs as a user that is not root (``runner``); some suites refuse
     root (initdb). The test step then runs as that user: the run directory (checkout, caches, engine output) and the
-    directory of the report become its own, and HOME is a directory of the run. Not timed (outside every phase)."""
+    directory of the report become its own, and so does HOME (``RUNNER_HOME``, GitHub's /home/runner, set by
+    ``job_env``). Not timed (outside every phase)."""
     user = spec.get("test_user")
     if not user:
         return None
-    home = os.path.join(run_dir, "home")
-    os.makedirs(home, exist_ok=True)
-    env["HOME"] = home
     t0 = time.monotonic()
-    subprocess.run(["chown", "-R", f"{user}:{user}", run_dir], check=True)
+    targets = [run_dir]
+    # HOME is handed over only when it is the runner home job_env made, never whatever HOME the caller's environment
+    # holds (a chown -R of /root gave the test user root's files once, in a unit test of this change, 2026-12-05)
+    home = os.path.realpath(RUNNER_HOME)
+    if env.get("HOME") == RUNNER_HOME and home not in ("/", "/root", os.path.realpath(os.path.expanduser("~root"))):
+        targets.append(RUNNER_HOME)
+    subprocess.run(["chown", "-R", f"{user}:{user}", *targets], check=True)
     shutil.chown(os.path.dirname(run_dir.rstrip("/")), user, user)
     log.write(f"\n[exam] run directory handed to {user} for the test step ({time.monotonic() - t0:.1f} s, not timed)\n")
     return user
@@ -314,7 +398,7 @@ def run_job(spec: dict, run_dir: str, test_cmd: str, *, keep_checkout: bool = Fa
                 return _end(rec, log, spec)
         rec["phases"][phase] = total
     user = hand_to_test_user(spec, run_dir, env, log)
-    code, dt = sh(test_cmd, os.path.join(checkout, spec.get("workdir", "")), env, log, timeout, user)
+    code, dt = sh(launch(spec, test_cmd), os.path.join(checkout, spec.get("workdir", "")), env, log, timeout, user)
     rec["phases"]["test"] = dt
     rec["test_exit"] = code
     return _end(rec, log, spec, keep_checkout)
@@ -349,7 +433,7 @@ def rerun_file(spec: dict, checkout: str, run_dir: str, test_cmd: str, env_dir: 
                     break
         if not rec["failed_at"]:
             user = hand_to_test_user(spec, run_dir, env, log)
-            rec["test_exit"], rec["test_s"] = sh(test_cmd, os.path.join(checkout, spec.get("workdir", "")), env, log,
+            rec["test_exit"], rec["test_s"] = sh(launch(spec, test_cmd), os.path.join(checkout, spec.get("workdir", "")), env, log,
                                                  user=user)
     log.close()
     stop_services(spec)

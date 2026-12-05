@@ -33,6 +33,8 @@
  ],
  "workdir": "",
  "serial": {
+  "launcher": "pnpm",
+  "launcher_why": "the workflow step is `pnpm test:e2e`; the package manager puts node_modules/.bin on PATH for the command, so the test step runs through it (job.LAUNCHERS; coordinator 2026-12-05 03:50, rule 10), in both arms",
   "bin": "node_modules/.bin/vitest",
   "args": "run --config ./e2e/vitest.config.ts --reporter=default --reporter=junit --outputFile.junit={report}",
   "one_file": "{serial} {file}",

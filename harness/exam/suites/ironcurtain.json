@@ -30,6 +30,8 @@
  ],
  "workdir": "",
  "serial": {
+  "launcher": "npm",
+  "launcher_why": "the workflow step is `npm test` = scripts/test.sh, which with arguments runs `exec npx vitest run \"$@\"`: npx = npm exec, so the root run is `npm exec` of vitest with the serial arguments; the package manager puts node_modules/.bin on PATH for the command, so the test step runs through it (job.LAUNCHERS; coordinator 2026-12-05 03:50, rule 10), in both arms",
   "bin": "node_modules/.bin/vitest",
   "args": "run --no-file-parallelism --reporter=default --reporter=junit --outputFile.junit={report}",
   "one_file": "{serial} {file}",
