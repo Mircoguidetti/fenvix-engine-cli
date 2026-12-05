@@ -479,3 +479,63 @@ In this run, the F14 and F19 attributions come from pid reuse:
 - **Node:** this run used **22.23.5**. The trace shows exec `/opt/node22.23.5/bin/node`, and scan-c's capir/testenv.sh and setup.sh set 22.23.5. The 84942cf pin's own capir folder has 22.22.0. So the versions are the other way round from the order's note: 22.23.5 here, 22.22.0 in the pin's folder.
 - **job.sh:** scan-c's capir/job.sh runs `pnpm backend:ci` as the job's "Typecheck, test, and build" step: 117874 ms in this run, MEASURED (steps.txt). That step is not in the pin's capir folder.
 - **Pids:** M0's run forked child pids 15169 to 22607 with no wrap and 0 reuse. This run's pid numbers wrapped 3 times per lane: the container's pid counter was already high, and job.sh's steps forked many processes before the lanes started. A wrap is what lets a Postgres backend take a number the job held earlier.
+
+## Cross-lane estimate
+
+The coordinator's item (00:43) runs M0's scratch variants of analyze_m.py (claude/m0-lanes 5ca565b35, `harness/lanes/scan/crosslane/`) on this report's 84942cf probe record, /srv/tri/capir-p84. That trace has 3 pid wraps per lane.
+- **scratch-a.diff:** membership at every fork, against pid reuse.
+- **scratch-b.diff:** empty-path dirfd lookups placed on their own open, an upper bound.
+
+**Every number in this section is ESTIMATED:** it is scratch code, not the engine.
+
+| analyze_m.py | lane-2 files | UNPROVEN | with an "as any" reason | only cross-lane reasons |
+|---|---|---|---|---|
+| 84942cf (the branch) | 22 | **22** | 22 | 17 |
+| a | 22 | **22** | 22 | 18 |
+| b | 22 | **8** | 0 | 3 |
+| a+b | 22 | **4** | 0 | 0 |
+
+- **What each variant clears:**
+  - a alone changes no lane-2 verdict: the "looked up as any" lookups (b's target) cover every lane-2 file.
+  - b alone leaves 5 files unproven on the Postgres data-file reads that F14, F17 and F19 "wrote": F30, F31, F34, F39 and F40. Those are the pid-reuse attributions, which a removes.
+  - With both, 4 files remain, and none on a cross-lane reason.
+- **Base check:** the base run's lane-2 lines are identical to the probe's own analyze_m.txt.
+- **Lane 1:** 8 files are UNPROVEN under both base and a+b.
+
+**The 4 lane-2 files still UNPROVEN under a+b, by reason kind:**
+
+| kind | files |
+|---|---|
+| door: connect loopback 127.0.0.1:PORT (R9-1: no own-endpoint exemption) | OF19 (4 ports), F21 (4 ports), F39 (1 port) |
+| door: connect 8.8.8.8:53 and 8.8.4.4:53 (this container's resolvers) | F37 |
+
+**JOB lines:**
+- **The branch:**
+
+  `JOB -> WJ: between files door: sendmsg netlink 20 769 … | between files fail-closed: openat under /proc/<pid> magic link: /proc/self/fd | lane 1 runner main exit 1 (prelude or teardown red) | teardown of lane 1 (R10-2): F25 (lane 2) wrote /tmp/capir-memory-co…`
+- **a+b:**
+
+  `JOB -> WJ: lane 1 runner main exit 1 (prelude or teardown red)`
+
+  The lane-1 exit 1 is the false red of the E5 probe above.
+
+### How it ran
+
+- **Scratch copies:** three copies of `git archive 84942cf harness/lanes/proto` (/tmp/claude-0/s/554967275221/scratchpad/xl/{a,b,ab}/proto), each patched with `patch analyze_m.py < scratch-a.diff`, `< scratch-b.diff`, or both, in the order a then b. Nothing on the branch was changed.
+- **Records:** M0's e3prep.sh (5ca565b35:harness/lanes/scan/findings/e3/e3prep.sh) made a /lanes copy of the record at /srv/xl/w/lanes, with the traces gunzipped.
+- **Analyses:** each analyze_m.py ran on it with `nice -n 19`, beside the capir determinism run, taking 27 to 31 s each.
+- **Counts:** made with est.sh's own counting code, from the lines `(O?F\d+) lane 2`.
+
+xl.sh (outside the repository, verbatim):
+
+```bash
+#!/bin/bash
+# xl.sh : M0's est.sh, with this container's paths: e3prep.sh's /lanes copy of /srv/tri/capir-p84 at /srv/xl/w/lanes, then
+# analyze_m.py of 84942cf (base) and of the scratch variants a, b, ab on it, niced.
+X=/tmp/claude-0/s/554967275221/scratchpad/xl; R=/srv/tri/capir-p84; W=/srv/xl/w
+[ -e $W ] && { echo "$W exists: refused"; exit 2; }
+bash $X/e3prep.sh $R $W >/dev/null 2>&1 || { echo e3prep failed; exit 3; }
+for v in base:/tmp/claude-0/s/554967275221/scratchpad/eng-84942cf/harness/lanes/proto a:$X/a/proto b:$X/b/proto ab:$X/ab/proto; do
+  n=${v%%:*}; P=${v#*:}; t=$(date +%s); nice -n 19 python3 $P/analyze_m.py $W/lanes > $W/$n.txt 2>&1; echo "$n rc $? $(( $(date +%s)-t )) s"
+done; echo XL END
+```
