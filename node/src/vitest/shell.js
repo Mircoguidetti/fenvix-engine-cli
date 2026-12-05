@@ -53,9 +53,46 @@ function vitestDir() {
   return dir;
 }
 
+/**
+ * SK-3 probe 1: Vitest's `getHooks(suite)` (the suite's hook lists, `aroundEach` among them, Vitest >= 4.1), from the
+ * module instance the test files register their hooks in: `@vitest/runner` (v1-v4), or the chunk of `vitest`'s own
+ * entry that defines it (v5 bundles the runner and exports it under a short name; the function keeps its name). null
+ * when not found (before 4.1 there is no `aroundEach`).
+ */
+const HOOKS = { getHooks: null };
+async function findGetHooks(dir, imp) {
+  const named = (m) => Object.values(m || {}).find((v) => typeof v === 'function' && v.name === 'getHooks') || null;
+  try {
+    const pkg = path.dirname(require.resolve('@vitest/runner/package.json', { paths: [dir] }));
+    const f = named(await imp(pathToFileURL(exportFile(pkg, '.')).href));
+    if (f) return f;
+  } catch { /* bundled (v5) */ }
+  try {
+    const main = exportFile(dir, '.');
+    const src = fs.readFileSync(main, 'utf8');
+    for (const m of src.matchAll(/from\s+['"](\.\/chunks\/[^'"]+\.js)['"]/g)) {
+      const f = named(await imp(pathToFileURL(path.join(path.dirname(main), m[1])).href));
+      if (f) return f;
+    }
+  } catch { /* not found */ }
+  return null;
+}
+
+/** The test runs inside an `aroundEach` hook (its suite or any parent, as Vitest's getAroundEachHooks walks). */
+function hasAroundEach(test) {
+  const gh = HOOKS.getHooks;
+  if (!gh) return false;
+  for (let s = test.suite || test.file; s; s = 'filepath' in s ? null : (s.suite || s.file)) {
+    const h = gh(s);
+    if (h && h.aroundEach && h.aroundEach.length) return true;
+  }
+  return false;
+}
+
 /** The default runner class of the project's Vitest (v1-v4: vitest/runners, v5: vitest). */
 async function loadBaseRunner(imp = (url) => import(url)) {
   const dir = vitestDir();
+  if (HOOKS.getHooks === null) HOOKS.getHooks = await findGetHooks(dir, imp);
   const runners = exportFile(dir, './runners');
   if (runners) {
     const m = await imp(pathToFileURL(runners).href);
@@ -74,6 +111,12 @@ function qualified(fileId, project) {
 
 function fileIdOf(file, root) {
   return path.relative(root, file.filepath).split(path.sep).join('/');
+}
+
+/** The test belongs to the suite (a describe block or the file). */
+function inSuite(test, suite) {
+  for (let s = test.suite; s; s = s.suite) if (s === suite) return true;
+  return test.file === suite;
 }
 
 function outcomeOf(test) {
@@ -106,7 +149,7 @@ function makeRunner(Base, realm = globalThis) {
       // hook maps the closures of their beforeAll / beforeEach and what those hold (an app per file): a single fork
       // grew about twice as fast as without detjs and ran out of heap (rekey, exam 2026-12-05: 6 GB after 228 of 444
       // files; heap snapshots: the retained suites' path was DetRunner.__det.ids)
-      this.__det = { active: c.active, ids: new WeakMap(), ctx: new WeakMap(), fileOf: new WeakMap(), testsOf: new Map(), root: process.env.DETJS_ROOT || config.root, opened: null };
+      this.__det = { active: c.active, ids: new WeakMap(), ctx: new WeakMap(), fileOf: new WeakMap(), testsOf: new Map(), root: process.env.DETJS_ROOT || config.root, opened: null, open: new Set() };
       if (c.active) {
         controls.installProcess();
         controls.installRealm(realm, { sameRealm: realm === globalThis });
@@ -191,11 +234,14 @@ function makeRunner(Base, realm = globalThis) {
     }
 
     async onBeforeRunTask(test) {
+      // SK-1: a test left open by a path that skips onAfterRunTask (Vitest's pending return) ends when another begins
+      if (this.__det.active && test.type === 'test') this.__closeOpen((t) => t !== test && !t.concurrent);
       // a concurrent test (test.concurrent, describe.concurrent, sequence.concurrent): its own Level 0 context, entered
       // before the first await so that the hooks, the test and everything they start run in it (src/concur.js)
       if (this.__det.active && test.concurrent && test.type === 'test' && !this.__det.ctx.has(test)) {
         const cid = this.__det.ids.get(test) || `${test.file ? qualified(fileIdOf(test.file, this.__det.root), this.config.name) : '?'}::${test.name}`;
         this.__det.ctx.set(test, concur.begin(cid, () => { STATE.initConcurrent(cid); if (CAP) CAP.setCtx('t'); }));
+        this.__det.open.add(test);
       }
       if (super.onBeforeRunTask) await super.onBeforeRunTask(test);
       if (!this.__det.active) return;
@@ -208,12 +254,14 @@ function makeRunner(Base, realm = globalThis) {
       }
       if (STATE.testId === id) return; // retry/repeat of the running test
       STATE.beginTest(id);
+      this.__det.open.add(test);
       if (CAP) CAP.setCtx('t');
       if (test.mode !== 'run' && test.mode !== 'queued') this.__end(test, id, test.mode === 'todo' ? 'todo' : 'skipped');
       else if (test.result && test.result.state === 'fail') this.__end(test, id, 'failed');
     }
 
     __end(test, id, outcome) {
+      this.__det.open.delete(test);
       const fp = STATE.endTest(outcome);
       if (CAP) {
         CAP.testEnd(id, outcome, ((test.result && test.result.duration) || 0) / 1000, fp);
@@ -223,9 +271,37 @@ function makeRunner(Base, realm = globalThis) {
 
     /** A concurrent test ends: in its context, its events written in one piece (src/state.js deferred mode). */
     __endConcurrent(test, ctx, outcome) {
+      this.__det.open.delete(test);
       if (ctx.done) return;
       concur.within(ctx, () => this.__end(test, ctx.id, outcome));
       concur.finish(ctx);
+    }
+
+    /**
+     * SK-1 (code review round 1 of 0b8bca82, D1 and D2): the tests this shell began and has not ended. Vitest's
+     * pending return (`ctx.skip()` in the body, a hook, a fixture or `aroundEach`) skips `onAfterRunTask` on every
+     * version, and `onAfterRetryTask` exists only from 4.0 and is not reached from `aroundEach`. Such a test is ended
+     * here, when another test begins, in `onAfterRunSuite` (its suite's end) and in `onAfterRunFiles`, with the outcome
+     * read from Vitest's own final `test.result`: skip -> skipped, fail -> failed, pass -> passed; no result or any
+     * other state -> interrupted (as before). A missing result is never read as skipped. A test already ended (by
+     * onAfterRunTask or onAfterRetryTask) is no longer in the set, and a concurrent test's context ends once (ctx.done).
+     */
+    __closeOpen(which) {
+      for (const t of [...this.__det.open]) {
+        if (!which(t)) continue;
+        const st = t.result && t.result.state;
+        const outcome = { skip: 'skipped', fail: 'failed', pass: 'passed' }[st] || 'interrupted';
+        const ctx = this.__det.ctx.get(t);
+        if (ctx) this.__endConcurrent(t, ctx, outcome);
+        else if (STATE.testId !== null && STATE.testId === (this.__det.ids.get(t) || STATE.testId)) this.__end(t, STATE.testId, outcome);
+        else this.__det.open.delete(t);
+      }
+    }
+
+    async onAfterRunSuite(suite) {
+      if (this.__det.active) this.__closeOpen((t) => inSuite(t, suite));
+      if (super.onAfterRunSuite) return super.onAfterRunSuite(suite);
+      return undefined;
     }
 
     /**
@@ -236,6 +312,9 @@ function makeRunner(Base, realm = globalThis) {
     async onAfterRetryTask(test, info) {
       if (super.onAfterRetryTask) await super.onAfterRetryTask(test, info);
       if (!this.__det.active || !test.result || !(test.result.pending || test.result.state === 'skip')) return;
+      // SK-3 probe 1: under `aroundEach` its teardown still runs after this hook (and its events belong to the test,
+      // as on the pass path, where onAfterRunTask comes after it): the fallback (__closeOpen) ends the test instead
+      if (hasAroundEach(test)) return;
       const ctx = this.__det.ctx.get(test);
       if (ctx) this.__endConcurrent(test, ctx, 'skipped');
       else if (STATE.testId !== null) this.__end(test, STATE.testId, 'skipped');
@@ -271,6 +350,7 @@ function makeRunner(Base, realm = globalThis) {
     }
 
     async onAfterRunFiles(files) {
+      if (this.__det.active) this.__closeOpen(() => true);
       if (this.__det.active) {
         if (this.__det.opened !== null) this.__neverStarted(this.__det.opened);
         controls.closeFile();
