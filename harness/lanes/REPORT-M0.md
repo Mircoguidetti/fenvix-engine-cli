@@ -1836,7 +1836,7 @@ OF1 lane 2 ... -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
 F2 lane 2 ... -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
 F3 lane 2 lookups 405 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
 F4 lane 2 lookups 405 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
-fx25e: OF1, F2, F3, F4 -> PROVEN (2 lookups carried each: /usr/bin/env and the holder's own script)
+fx25e: OF1, F2, F3, F4 -> PROVEN (2 lookups carried each: /usr/bin/env, and npm's own debug log under /home/runner/.npm/_logs)
 ```
 
 | fx25 case | 802b277 | 3bf0318 |
@@ -1846,6 +1846,10 @@ fx25e: OF1, F2, F3, F4 -> PROVEN (2 lookups carried each: /usr/bin/env and the h
 | must-pass: the same on `/usr/bin/env` (fx25e F2-F4) | PROVEN | PROVEN |
 
 OF1 is UNPROVEN at 3bf0318 too, because fd B is open in every lane-2 window. That is the rule as decided.
+
+The two lookups carried in each fx25 window are `/tmp/x` and npm's debug log (`/home/runner/.npm/_logs/<time>-debug-0.log`,
+held open by the npm process that started the runner). The list at F2's hold shows no other lane-tree path outside
+`/dev`.
 
 Every fx25 and fx25e run, at both heads, goes WJ at the job level with "prelude fail-closed: openat path holds a
 newline or unit separator". This is not new: the stage-2 fx20 runs, which also start a Python helper in the prelude,
