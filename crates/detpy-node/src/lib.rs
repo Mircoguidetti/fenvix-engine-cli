@@ -876,3 +876,12 @@ pub fn import_glob_bases(source: Buffer) -> Option<Vec<GlobBaseJs>> {
     detpy_core::deps::import_glob_bases(&source)
         .map(|v| v.into_iter().map(|g| GlobBaseJs { dir: g.dir, recursive: g.recursive }).collect())
 }
+
+mod unixdiag;
+
+/// `[inode, peer inode, ...]` of every Unix socket of this network namespace that has a peer (sock_diag
+/// `UNIX_DIAG_PEER`); null when the kernel refuses the request. Used by the service guard.
+#[napi]
+pub fn unix_socket_peers() -> Option<Vec<u32>> {
+    unixdiag::peers().ok()
+}

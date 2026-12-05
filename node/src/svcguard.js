@@ -179,25 +179,32 @@ function unixTable() {
 }
 
 /**
- * A connected, unnamed Unix socket of a descendant talks to a server unless it is one end of a socket pair (a child's
- * standard streams, a `stdio: 'pipe'` or IPC channel) whose other end this process tree holds. socketpair(2) creates
- * both ends one after the other, so their inode numbers are adjacent; the other end of a connection to a server is the
- * server's (Postgres, also in another network namespace: a container whose socket directory is mounted here).
- * Read from /proc only: an `ss` call takes longer than a short-lived client (psql over a Unix socket) lives.
+ * A connected, unnamed Unix socket of a descendant talks to a server unless its peer end is held inside this process
+ * tree: a child's standard streams, a `stdio: 'pipe'` or IPC channel (a socket pair, at any descriptor of any process
+ * of the tree: a grandchild's stdout is the peer of its parent's pipe), or a server the tree runs itself. The peer is
+ * the kernel's (sock_diag UNIX_DIAG_PEER, what `ss -xp` prints), read by the native core in well under a millisecond:
+ * an `ss` call takes longer than a short-lived client (psql over a Unix socket) lives. The other end of a connection to
+ * an outside server (Postgres, also in another network namespace: a container whose socket directory is mounted here)
+ * is the server's, outside the tree. A socket whose peer is unknown (the kernel does not give it, or its peer was
+ * closed before this process first saw the pair) is not cleared.
  */
 const TREE_SEEN = new Map();
-/**
- * The other end of a pair is held by this process or at a descendant's descriptor above 2 (a pipe of the parent, an
- * IPC channel): a descendant's standard-stream end next to it is the end of another pair (the child's own stdio,
- * created just before the client's connection).
- */
-function pairedInTree(ino, tree) {
-  const n = Number(ino);
-  for (const p of [String(n - 1), String(n + 1)]) {
-    const r = tree.get(p);
-    if (r === 'own' || r === 'hi') return true;
+/** inode -> peer inode, as the kernel last gave it (a pair whose one end has closed since keeps its known peer). */
+const PEER = new Map();
+let NATIVE;
+function readPeers() {
+  if (NATIVE === undefined) {
+    try { NATIVE = require('./native'); } catch { NATIVE = null; }
+    if (NATIVE && typeof NATIVE.unixSocketPeers !== 'function') NATIVE = null;
   }
-  return false;
+  const p = NATIVE ? NATIVE.unixSocketPeers() : null;
+  if (!p) return false;
+  for (let i = 0; i + 1 < p.length; i += 2) PEER.set(String(p[i]), String(p[i + 1]));
+  return true;
+}
+function peerInTree(ino, held) {
+  const peer = PEER.get(ino);
+  return peer !== undefined && (held.has(peer) || TREE_SEEN.has(peer));
 }
 
 /**
@@ -205,7 +212,12 @@ function pairedInTree(ino, tree) {
  * not a port this process listens on over loopback. Unix: connected, at a descriptor other than the standard streams
  * and the Node IPC channel, to a named server socket.
  */
-function descendantConnections(pid = process.pid) {
+/** This process's Node IPC channel descriptor (a runner's fork worker), or -1. */
+function ownChannelFd() {
+  try { const fd = process.channel && process.channel.fd; return Number.isInteger(fd) ? fd : -1; } catch { return -1; }
+}
+
+function descendantConnections(pid = process.pid, channelFd = ownChannelFd()) {
   const kids = descendants(String(pid));
   if (!kids.length) return [];
   const per = kids.map((k) => [k, socketsOf(k)]).filter(([, m]) => m.size);
@@ -221,7 +233,12 @@ function descendantConnections(pid = process.pid) {
   // 'own' in this process, 'std' at a descendant's descriptor 0-2, 'hi' at a higher one
   for (const i of own.keys()) TREE_SEEN.set(i, 'own');
   for (const [, m] of per) for (const [i, fd] of m) if (!TREE_SEEN.has(i)) TREE_SEEN.set(i, fd <= 2 ? 'std' : 'hi');
-  const tree = TREE_SEEN;
+  // sockets the tree holds now; this process's own IPC channel and standard streams, which a child inherits across
+  // exec (a runner worker's channel to its main process): the runner's, not a connection the child opened
+  const held = new Set(own.keys());
+  for (const [, m] of per) for (const i of m.keys()) held.add(i);
+  const ownIpc = new Set();
+  for (const [i, fd] of own) if (fd <= 2 || fd === channelFd) ownIpc.add(i);
   const tcp = tcpTable();
   let unix = null;
   const ownPorts = new Set();
@@ -238,14 +255,22 @@ function descendantConnections(pid = process.pid) {
         continue;
       }
       if (fd <= 2 || fd === ipc) continue;
-      // a descriptor the child inherited from this process (a runner worker's IPC channel to its main process, which
-      // Node leaves open across exec): this process's own socket, not a connection the child opened. A connection
-      // this process opened itself is a stream of its own (noteStream)
-      if (own.has(ino) || tree.get(ino) === 'own') continue;
-      if (unix === null) unix = unixTable();
+      // a descriptor the child inherited from this process's IPC channel or standard streams (Node leaves them open
+      // across exec). Any other socket is judged by its peer: one this process opened itself and handed down, or one
+      // passed in from outside the run, is cleared only when its peer is in the tree (a connection this process
+      // opened and uses itself is a stream of its own: noteStream)
+      if (ownIpc.has(ino)) continue;
+      if (unix === null) { unix = unixTable(); readPeers(); }
       const u = unix.get(ino);
       if (!u || u.st !== '03' || u.path) continue; // connected, unnamed (the client end)
-      if (pairedInTree(ino, tree)) continue;
+      if (peerInTree(ino, held)) continue;
+      // the descriptor list was read before the peers: a child read between fork and exec still held its end of a
+      // pair at the descriptor socketpair(2) gave it (closed at exec, the end now at 0-2), and its parent may have
+      // closed the other end since (then the kernel gives no peer). A spawn returns only after the child's exec, so a
+      // descriptor that no longer holds the socket now was such a one
+      let now = '';
+      try { now = fs.readlinkSync(`/proc/${k}/fd/${fd}`); } catch { /* closed */ }
+      if (now !== `socket:[${ino}]`) continue;
       out.push(`descendant ${k} (${read(`/proc/${k}/comm`).trim()}) unix socket ${ino}`);
     }
   }
@@ -275,16 +300,16 @@ const SAMPLER_SRC = `
 const { workerData } = require('node:worker_threads');
 const g = require(workerData.self);
 const A = new Int32Array(workerData.shared);
-g.samplerLoop(A, workerData.pid);
+g.samplerLoop(A, workerData.pid, workerData.channelFd);
 `;
 
-function samplerLoop(A, pid) {
+function samplerLoop(A, pid, channelFd = -1) {
   const SEEN_W = new Set();
   let since = 0; // when the current run of children started (a short-lived client lives a few ms: scan it closely)
   for (;;) {
     if (Atomics.load(A, 0) === 0) { Atomics.wait(A, 0, 0); since = Date.now(); } // nothing alive: sleep until a child starts
     let found = [];
-    try { found = descendantConnections(pid); } catch { /* keep sampling */ }
+    try { found = descendantConnections(pid, channelFd); } catch { /* keep sampling */ }
     for (const w of found) {
       if (SEEN_W.has(w)) continue;
       SEEN_W.add(w);
@@ -332,7 +357,7 @@ function install(c) {
       ALIVE = new Int32Array(SHARED);
       // inside unseen(): where the cache capture loaded first, RealWorker is its wrapper, which would flag the
       // file as starting a worker thread (not cacheable)
-      SAMPLER = unseen(() => new RealWorker(SAMPLER_SRC, { eval: true, execArgv: [], workerData: { self: __filename, shared: SHARED, pid: process.pid }, env: { DETJS: '0' } }));
+      SAMPLER = unseen(() => new RealWorker(SAMPLER_SRC, { eval: true, execArgv: [], workerData: { self: __filename, shared: SHARED, pid: process.pid, channelFd: ownChannelFd() }, env: { DETJS: '0' } }));
       // its environment is a fixed one: copying process.env would read every variable through the recording
       // environment (the runner's pool id included) and make every file not cacheable
       SAMPLER.unref();

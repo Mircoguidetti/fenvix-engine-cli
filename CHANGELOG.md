@@ -27,6 +27,13 @@ All notable changes of the fenvix engine. One version for every component (`rele
   - `selfcert.generate(commonName, { notBefore, notAfter })` takes an optional validity.
 
 ### Fixed
+- Node undeclared-service guard: a connected, unnamed Unix socket of a test's descendant is cleared only when its
+  exact peer end (the kernel's sock_diag `UNIX_DIAG_PEER`, new native `unixSocketPeers()`) is held, at any
+  descriptor, by a process of the test's tree; a peer outside the tree or unknown stays not proven. Before, the guard
+  paired a socket with its ±1 inode neighbour and only at the parent or a descriptor above 2, so a grandchild with
+  piped stdio (`lerna exec` -> sh -> npm) tripped on every test (lerna-lite, scan-b exam 2026-12-05). A socket of
+  this process other than its IPC channel and standard streams is judged by its peer too. The native core must be
+  rebuilt (`node scripts/build.js`). Test: `node/test/service-guard-peers.test.js`.
 - Node virtual timers: a Vitest RPC call in flight (birpc request over a forked worker's IPC channel or a worker
   thread's message port, e.g. the module runner fetching a module a test imports dynamically) counts as pending I/O
   until its answer arrives; virtual time no longer jumps past it to a long timer and a runner deadline (drydock:
