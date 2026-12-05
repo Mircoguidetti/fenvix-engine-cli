@@ -1527,3 +1527,235 @@ Machine: this container, 4 CPUs, 16 GB. Every result is MEASURED.
   verification's and the prelude's), and the boundary is not held.
 
 Outputs: `scan/o1/pin-84942cf/`, `scan/o1/fix-f96d4c4/` (boundary.json, decision.txt, rec/*/rfp-*.txt).
+
+### Stage 2: sound fd tracking (finding 2, P-B2, P-B3, P-B4, I1, I3, I7, I9)
+
+The head is **802b277**. Its code commits are c38dff9 (sensor), 05d8b42 (fd map), b4b1276 (boundary.py and
+prelude_wj.py membership) and f96d4c4 (O1, the reset-hold review's first probe). Machine: this container, 4 CPUs,
+16 GB. Every result is MEASURED.
+
+#### What changed
+
+**Sensor** (`gen_sensor2.py`, `sensor2.bt`, 632 lines):
+- **O records:** `O <enter t> <ns> <pid> <tid> <op> <a0> <a1> <a2> <ret> <exit t>`.
+  - The calls: `close`, `close_range` (fd, max, flags), `dup`, `dup2`, `dup3` (with flags), every `fcntl` (fd, cmd,
+    arg), and `ioctl` only for FIOCLEX and FIONCLEX.
+- **P records** carry their exit time (I3).
+- **openat2** records `how->flags`, read through the pointer at enter.
+- **Clone flags.** Saved per tid at enter:
+  - `clone`: clone_flags;
+  - `clone3`: `cl_args->flags`;
+  - `fork`: SIGCHLD;
+  - `vfork`: CLONE_VM|CLONE_VFORK|SIGCHLD.
+
+  The fork record prints them, with bit 63 set when known (I1).
+- **END** clears the new maps, so `Z end` stays the last line.
+- **`tracefile.HEADS`** has `O`. Before that change an O line was joined into the path before it, as a continuation.
+- **I9:** run_m.sh records `/proc/sys/kernel/io_uring_disabled` (`io_uring.txt`). Anything but 2 is WJ.
+
+**Analysis** (`analyze_m.py`, the main loop):
+- **The map.** It is per tgid. An fd maps to the open's whole lookup set (I7) and its close-on-exec bit (True,
+  False, or not known).
+- **What changes it:**
+  - **Open:** an open that returns N sets N. O_CLOEXEC comes from the flags, or openat2's `how->flags`. An open of an
+    engine path maps to no lookup.
+  - **Dup:** `dup`, `dup2`, `dup3` and `fcntl` F_DUPFD(_CLOEXEC) copy the source's entry, with the bit the call
+    sets. A dup of an unmapped source erases the target. A failed dup changes nothing.
+  - **Close:** `close` erases N whatever it returns. `close_range` erases its range, or with CLOSE_RANGE_CLOEXEC
+    sets the bit.
+  - **Bit only:** F_SETFD, FIOCLEX and FIONCLEX set or clear the bit.
+  - **Exec:** erases every entry whose bit is not known to be clear (P-B3).
+  - **Fork:** copies the parent's map. Shared tables follow P-B2:
+    - CLONE_FILES without CLONE_THREAD: both tables become unknown;
+    - CLONE_THREAD without CLONE_FILES: the tgid's table becomes unknown;
+    - unknown flags count as both.
+  - **Overlap:** two operations on one number of one table that overlap in time make it unknown (I3).
+- **Where it is read:**
+  - every AT_EMPTY_PATH lookup of an EMPTY_OK syscall that does not write;
+  - every exec name `/dev/fd/N[/…]`, read before the exec erases anything (P-B4).
+
+  Unknown is `any`, always. `utimensat(fd, "")` stays `any-write`.
+- **Door (I1):** a clone with any CLONE_NEW* flag.
+- **Older traces:** a trace of the older sensor (no exit times) has no map; every fd lookup stays `any`.
+  - On the old traces the output is cmp-identical to stage 1: toy fx6, toy fx12, rekey 1/4, A1a fx15, fx18 and fx16.
+
+**boundary.py and prelude_wj.py** (coordinator, rule 10): the job set follows every fork in time order, and each
+record is judged by its pid's membership at its time. They are cmp-identical to 5ca565b on fx6, fx12, rekey 1/4 and
+fx15 (`scan/crosslane/stage1-boundary-prelude.txt`).
+
+**Left as is:** analyze7.py, the old run.sh path. It is noted for the code review.
+
+#### The sensor's cost (finding 3, the first probe)
+
+capir 2 lanes and rekey 1/4 ran on c38dff9 (the new sensor) and are compared with 84942cf's runs of the same jobs
+(`scan/crosslane/cost/`).
+
+| | capir, 84942cf | capir, new sensor | rekey 1/4, 84942cf | rekey 1/4, new sensor |
+|---|---|---|---|---|
+| Lane trace records | 1951041 | 2567543 (O records: 615307) | 2129639 | 2768674 (O records: 654942) |
+| Sensor seconds | 748 | 765 | 332 | 343 |
+| Records per second | 2608 | 3356 (+29%) | 6415 | 8072 (+26%) |
+| `Lost` lines (lane, verification) | 0, 0 | **0, 0** | 0, 0 | **0, 0** |
+| trace.out.gz | 22175612 B | 41119092 B (+85%) | 25863360 B | 45779409 B (+77%) |
+| Analysis peak RSS, analyze_m.py (each analyzer on its own run) | 543276 kB, 23.4 s | 544412 kB, 30.2 s | 539768 kB, 20.7 s | 555420 kB, 26.4 s |
+| Sensor SIGINT to exit | 36.4 s | 36.8 s | 37.1 s | 37.2 s |
+
+- O records are about 31% as many as P records, so "close about as frequent as open" (M3) holds only in part.
+- No events are lost.
+- **I2's optional "not a file" marks are not built.** On capir the one `any` left comes from an I3 overlap (below),
+  not from an fd that a socket or pipe made, so the marks would free nothing measured.
+
+**What it frees (MEASURED on capir):** the lane-2 UNPROVEN files go from **22 to 3**
+(`scan/crosslane/cost/lane2.txt`).
+- F22 and F37 are loopback doors.
+- F27 keeps one `any`. It is `statx(19, "")` after main thread 28625's `close(19)` overlapped a worker thread's
+  `openat` returning 19, 0.7 µs apart. That is the only overlap among 1318 operations on fd 19. Rule I3 makes the
+  number unknown, as designed.
+
+On rekey 1/4 there is no cross-lane reason either way: 21 and 23 lane-2 files, from two runs.
+
+#### The user-namespace probe (I1)
+
+- **In a lane: no.** fx20's f01 runs `unshare -U true` and `unshare -Ur true` as the job user. Both print "unshare:
+  unshare failed: Operation not permitted". `max_user_namespaces` is 64276.
+- **Outside a lane: yes.** The same uid (runner, 1001) on the host gets one (`unshare -Ur id` gives uid 0).
+- The `unshare` syscall is a door either way, and so now is a clone with CLONE_NEW*.
+
+#### Fixtures (toy, new sensor, `scan/crosslane/s2/fixtures.txt`)
+
+fx20 runs with `CUTS=2`:
+- lane 1 has f00 (it rewrites `/tmp/x` and `/tmp/tool`) and f01;
+- lane 2 runs one case of `toy/fdtool/fdtool.c` per file;
+- the fds for `/tmp/x` and `/tmp/tool` come by SCM_RIGHTS from `fdsrv.py`, which the prelude starts, never by a
+  path lookup in the window (I6);
+- every case's lookup is `statx(fd, "", AT_EMPTY_PATH)`, as Node makes it.
+
+| # | Case | Must | Result |
+|---|---|---|---|
+| F1 (stage 2) | fx18: a non-job write on a reused job number | pass | **F2 PROVEN** |
+| F2 | fx18: the job grandchild's write after the reuse | fail | **F3 UNPROVEN** "F1 wrote /tmp/fx18-real" |
+| (coordinator) | fx18: a job grandchild's door after the reuse | counts | **F1 UNPROVEN** "door: connect loopback 127.0.0.1:9" |
+| F4 | fx19 f2: a dirfd lookup of `fx19-shared` | fail | **UNPROVEN** "F0 wrote /tmp/fx19-shared (as ..fx19-shared)" |
+| F5 | fx19 f3: an fstat of a dirfd of /usr, then `bin` | pass (I5) | no cross-lane reason (CPython's `._pth` fail-closed only) |
+| F5b | fx20: open `/usr/bin/env`, then fstat | pass | **PROVEN** |
+| F6 | dup2 of a received `/tmp/x` fd onto N (N was `/tmp/a6`) | fail | **UNPROVEN**, as any |
+| F7 | `/tmp/a7` on N, close N, a received `/tmp/x` fd lands on N | fail | **UNPROVEN**, as any |
+| F8 | clone(CLONE_FILES), the sibling dup2s a received `/tmp/x` fd onto N | fail | **UNPROVEN**, as any |
+| F8b | clone(CLONE_THREAD without CLONE_FILES), the same | fail | **UNPROVEN**, as any |
+| F9 | open without O_CLOEXEC, exec, fstat in the new image | pass | **PROVEN** |
+| F9b | F_SETFD FD_CLOEXEC, exec, a received `/tmp/x` fd on N | fail | **UNPROVEN**, as any |
+| F9c | FIOCLEX, the same | fail | **UNPROVEN**, as any |
+| F9d | openat2 with O_CLOEXEC, the same | fail | **UNPROVEN**, as any |
+| F10 | close_range over N, a socket on N, fstat N | fail | **UNPROVEN**, as any |
+| F11 | fx16: one lane-1 write, unread | lane-2 PROVEN except the real fchdir `.` | **OF1 and F3 PROVEN**; F2 UNPROVEN on its fchdir `.` |
+| F12 | fexecve of `/tmp/tool` (received fd, `/dev/fd/N`) | fail | **UNPROVEN**, as any |
+
+The fx20 cases also carry the door "connect unix /tmp/fdsrv.sock" (R9-1), because the fd comes from a lane-persistent
+server. Their "as any" reasons are the fd map's: `fx20-i6.txt` shows, for every lane-2 file:
+- no path or suffix lookup of `/tmp/x` or `/tmp/tool`;
+- an `any` lookup in each must-fail case;
+- none in F5b and F9.
+
+#### A gap found by the fixture (pre-existing, for the code review)
+
+The first fx20 run used glibc's `fstat()` in fdtool. On glibc 2.39 that is the `fstat` syscall (strace shows
+`fstat(3, …)`). It carries no path, so the sensor records no lookup for it. With it, the must-fail cases showed only
+the door, and F10 came out PROVEN (`fixtures.txt`, last part).
+
+Node's `fs.fstat` uses `statx(fd, "", AT_EMPTY_PATH)`, which is recorded, and fdtool now does the same. But any
+access through an fd adds no lookup in the window: `fstat`, `read` or `mmap`. The open is the lookup.
+
+That is sound when the open was in the window. It is not sound when the fd came from outside it:
+- received by SCM_RIGHTS;
+- inherited from a lane-persistent parent.
+
+A received fd comes through a unix connect to a lane-persistent socket, which is a door today (R9-1). An fd inherited
+across fork or exec from a lane-persistent parent has no such door. The review should decide whether fd access
+syscalls on fds the map does not know should count as `any`.
+
+#### Pin candidate
+
+802b277 carries stages 1 and 2 and O1. Its toy 11/11 and port 7/7 checks are running on 4.1.12, 5.0.5, 5.1.2 and the
+26432 guard; their results follow when they end.
+
+```
+$ APP=toy TOYV=4.1.12 TOYFIX=fx20 NOWJ=1 C1=1 CUTS=2 ARM=perfile bash harness/lanes/proto/proto_m.sh <OUT> 2   (fdtool's lookup: statx(fd, "", AT_EMPTY_PATH))
+JOB -> WJ: prelude fail-closed: openat path holds a newline or unit separator
+F0 lane 1 lookups 435 writes 2 leftover 0 -> PROVEN
+F1 lane 1 lookups 408 writes 0 leftover 0 -> UNPROVEN: door: unshare
+OF1 lane 2 lookups 440 writes 0 leftover 0 -> UNPROVEN: door: unshare
+F2 lane 2 lookups 401 writes 0 leftover 0 -> PROVEN
+F3 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F4 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F5 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F6 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F7 lane 2 lookups 402 writes 1 leftover 0 -> PROVEN
+F8 lane 2 lookups 403 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F9 lane 2 lookups 403 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F10 lane 2 lookups 403 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F11 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any)
+F12 lane 2 lookups 401 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+USERNS max_user_namespaces 64276
+USERNS unshare -U true: no: unshare: unshare failed: Operation not permitted
+USERNS unshare -Ur true: no: unshare: unshare failed: Operation not permitted
+
+# I6 (analyze_m.py of this head, its look sets): per lane-2 file, any lookup of /tmp/x or /tmp/tool by path, and whether it has an any lookup
+F2   (case F5b ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: False
+F3   (case F6  ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F4   (case F7  ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F5   (case F8  ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F6   (case F8b ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F7   (case F9  ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: False
+F8   (case F9b ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F9   (case F9c ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F10  (case F9d ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F11  (case F10 ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F12  (case F12 ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+
+$ bash harness/lanes/proto/toy/fx18.sh <OUT>
+X=4846 (f0's job child)
+X exited
+lane 1 script 2416
+f1 waits
+helper: hit after 1 tries
+go given
+run rc=0
+JOB -> lanes (no WJ trigger)
+F0 lane 1 lookups 451 writes 0 leftover 0 -> PROVEN
+F1 lane 1 lookups 521 writes 3 leftover 0 -> UNPROVEN: door: connect loopback 127.0.0.1:9 (R9-1: no own-endpoint exemption) | fail-closed: openat path holds a newline or unit separator
+OF1 lane 2 lookups 553 writes 2 leftover 0 -> UNPROVEN: F1 wrote /tmp/fx18-f1-waiting (looked up as /tmp/fx18-f1-waiting) | F1 wrote /tmp/fx18-go (looked up as /tmp/fx18-go) | F1 wrote /tmp/fx18-real (looked up as /tmp/fx18-real) 
+F2 lane 2 lookups 400 writes 0 leftover 0 -> PROVEN
+F3 lane 2 lookups 400 writes 0 leftover 0 -> UNPROVEN: F1 wrote /tmp/fx18-real (looked up as /tmp/fx18-real)
+
+$ APP=toy TOYV=4.1.12 TOYFIX=fx19 NOWJ=1 C1=1 ARM=perfile bash harness/lanes/proto/proto_m.sh <OUT> 2
+JOB -> lanes (no WJ trigger)
+F0 lane 1 lookups 432 writes 1 leftover 0 -> PROVEN
+F1 lane 1 lookups 400 writes 1 leftover 0 -> PROVEN
+OF1 lane 2 lookups 432 writes 1 leftover 0 -> UNPROVEN: F1 wrote /tmp/fx19-own (looked up as /tmp/fx19-own)
+F2 lane 2 lookups 489 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/fx19-shared (looked up as ..fx19-shared) | F1 wrote /tmp/fx19-own (looked up as /tmp) | fail-closed: openat path holds a newline or unit separator
+F3 lane 2 lookups 489 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat path holds a newline or unit separator
+
+$ APP=toy TOYV=4.1.12 TOYFIX=fx16 NOWJ=1 C1=1 ARM=perfile bash harness/lanes/proto/proto_m.sh <OUT> 2
+JOB -> lanes (no WJ trigger)
+F0 lane 1 lookups 432 writes 1 leftover 0 -> PROVEN
+F1 lane 1 lookups 399 writes 0 leftover 0 -> PROVEN
+OF1 lane 2 lookups 431 writes 0 leftover 0 -> PROVEN
+F2 lane 2 lookups 488 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/fx16-written-by-f0 (looked up as any) | fail-closed: openat path holds a newline or unit separator
+F3 lane 2 lookups 399 writes 0 leftover 0 -> PROVEN
+
+$ (the first fx20 run, glibc fstat(): the fstat syscall, no recorded lookup)
+F0 lane 1 lookups 435 writes 2 leftover 0 -> PROVEN
+F1 lane 1 lookups 408 writes 0 leftover 0 -> UNPROVEN: door: unshare
+OF1 lane 2 lookups 440 writes 0 leftover 0 -> UNPROVEN: door: unshare
+F2 lane 2 lookups 401 writes 0 leftover 0 -> PROVEN
+F3 lane 2 lookups 401 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F4 lane 2 lookups 401 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F5 lane 2 lookups 401 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F6 lane 2 lookups 401 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F7 lane 2 lookups 402 writes 1 leftover 0 -> PROVEN
+F8 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F9 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F10 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F11 lane 2 lookups 401 writes 1 leftover 0 -> PROVEN
+F12 lane 2 lookups 401 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fds
+```

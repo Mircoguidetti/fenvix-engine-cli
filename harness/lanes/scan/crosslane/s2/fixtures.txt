@@ -1,0 +1,79 @@
+$ APP=toy TOYV=4.1.12 TOYFIX=fx20 NOWJ=1 C1=1 CUTS=2 ARM=perfile bash harness/lanes/proto/proto_m.sh <OUT> 2   (fdtool's lookup: statx(fd, "", AT_EMPTY_PATH))
+JOB -> WJ: prelude fail-closed: openat path holds a newline or unit separator
+F0 lane 1 lookups 435 writes 2 leftover 0 -> PROVEN
+F1 lane 1 lookups 408 writes 0 leftover 0 -> UNPROVEN: door: unshare
+OF1 lane 2 lookups 440 writes 0 leftover 0 -> UNPROVEN: door: unshare
+F2 lane 2 lookups 401 writes 0 leftover 0 -> PROVEN
+F3 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F4 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F5 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F6 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F7 lane 2 lookups 402 writes 1 leftover 0 -> PROVEN
+F8 lane 2 lookups 403 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F9 lane 2 lookups 403 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F10 lane 2 lookups 403 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F11 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any)
+F12 lane 2 lookups 401 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+USERNS max_user_namespaces 64276
+USERNS unshare -U true: no: unshare: unshare failed: Operation not permitted
+USERNS unshare -Ur true: no: unshare: unshare failed: Operation not permitted
+
+# I6 (analyze_m.py of this head, its look sets): per lane-2 file, any lookup of /tmp/x or /tmp/tool by path, and whether it has an any lookup
+F2   (case F5b ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: False
+F3   (case F6  ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F4   (case F7  ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F5   (case F8  ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F6   (case F8b ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F7   (case F9  ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: False
+F8   (case F9b ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F9   (case F9c ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F10  (case F9d ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F11  (case F10 ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+F12  (case F12 ): path lookups of /tmp/x or /tmp/tool: none; suffix lookups: none; any lookup: True
+
+$ bash harness/lanes/proto/toy/fx18.sh <OUT>
+X=4846 (f0's job child)
+X exited
+lane 1 script 2416
+f1 waits
+helper: hit after 1 tries
+go given
+run rc=0
+JOB -> lanes (no WJ trigger)
+F0 lane 1 lookups 451 writes 0 leftover 0 -> PROVEN
+F1 lane 1 lookups 521 writes 3 leftover 0 -> UNPROVEN: door: connect loopback 127.0.0.1:9 (R9-1: no own-endpoint exemption) | fail-closed: openat path holds a newline or unit separator
+OF1 lane 2 lookups 553 writes 2 leftover 0 -> UNPROVEN: F1 wrote /tmp/fx18-f1-waiting (looked up as /tmp/fx18-f1-waiting) | F1 wrote /tmp/fx18-go (looked up as /tmp/fx18-go) | F1 wrote /tmp/fx18-real (looked up as /tmp/fx18-real) 
+F2 lane 2 lookups 400 writes 0 leftover 0 -> PROVEN
+F3 lane 2 lookups 400 writes 0 leftover 0 -> UNPROVEN: F1 wrote /tmp/fx18-real (looked up as /tmp/fx18-real)
+
+$ APP=toy TOYV=4.1.12 TOYFIX=fx19 NOWJ=1 C1=1 ARM=perfile bash harness/lanes/proto/proto_m.sh <OUT> 2
+JOB -> lanes (no WJ trigger)
+F0 lane 1 lookups 432 writes 1 leftover 0 -> PROVEN
+F1 lane 1 lookups 400 writes 1 leftover 0 -> PROVEN
+OF1 lane 2 lookups 432 writes 1 leftover 0 -> UNPROVEN: F1 wrote /tmp/fx19-own (looked up as /tmp/fx19-own)
+F2 lane 2 lookups 489 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/fx19-shared (looked up as ..fx19-shared) | F1 wrote /tmp/fx19-own (looked up as /tmp) | fail-closed: openat path holds a newline or unit separator
+F3 lane 2 lookups 489 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat path holds a newline or unit separator
+
+$ APP=toy TOYV=4.1.12 TOYFIX=fx16 NOWJ=1 C1=1 ARM=perfile bash harness/lanes/proto/proto_m.sh <OUT> 2
+JOB -> lanes (no WJ trigger)
+F0 lane 1 lookups 432 writes 1 leftover 0 -> PROVEN
+F1 lane 1 lookups 399 writes 0 leftover 0 -> PROVEN
+OF1 lane 2 lookups 431 writes 0 leftover 0 -> PROVEN
+F2 lane 2 lookups 488 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/fx16-written-by-f0 (looked up as any) | fail-closed: openat path holds a newline or unit separator
+F3 lane 2 lookups 399 writes 0 leftover 0 -> PROVEN
+
+$ (the first fx20 run, glibc fstat(): the fstat syscall, no recorded lookup)
+F0 lane 1 lookups 435 writes 2 leftover 0 -> PROVEN
+F1 lane 1 lookups 408 writes 0 leftover 0 -> UNPROVEN: door: unshare
+OF1 lane 2 lookups 440 writes 0 leftover 0 -> UNPROVEN: door: unshare
+F2 lane 2 lookups 401 writes 0 leftover 0 -> PROVEN
+F3 lane 2 lookups 401 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F4 lane 2 lookups 401 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F5 lane 2 lookups 401 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F6 lane 2 lookups 401 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F7 lane 2 lookups 402 writes 1 leftover 0 -> PROVEN
+F8 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F9 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F10 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F11 lane 2 lookups 401 writes 1 leftover 0 -> PROVEN
+F12 lane 2 lookups 401 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fds
