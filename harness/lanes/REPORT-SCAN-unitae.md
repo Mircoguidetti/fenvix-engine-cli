@@ -1344,3 +1344,16 @@ print('first-reader reasons (relation x cut):', why.most_common(10))
 ```
 
 </details>
+
+### RL2 unitae, amended rules
+
+**Not measurable on the saved run** /srv/cr1/unitae-1, so no S is given.
+- P2-B4 needs the differing rows of every differing relation at each cut, and the run dumped none at most cuts: it dumped all 79 user tables, but no sequences, at only 4 of 272 holds (F2, F3, F4, F6; serial A and B, and fresh-at-k for those four).
+- I3 needs a backend name, and the log prefix `%m_[%p]_` records none.
+- The parser part is measured on this run. Postgres's `EXPLAIN (GENERIC_PLAN, VERBOSE, FORMAT JSON)`, on a scratch server from a fresh copy of the job-start copy (/srv/rl2/un-explain, read-only session), behaved as follows:
+  - **Sent:** 3995 of the 5317 distinct statement texts. The other 1322 were transaction control, SET and SAVEPOINT, or held more than one command and were refused without being sent.
+  - **Accepted:** 136134 logged statements (SELECT 84816, INSERT 38560, UPDATE 10023, DELETE 2721, WITH 14).
+  - **Refused:** 225 statements:
+    - migration-test DDL: ALTER 54 + 37 multi-command, CREATE 49 + 2, DROP 11;
+    - statements on tables or columns that the migration tests create later: INSERT 46, SELECT 16, UPDATE 6, DELETE 4.
+- The measured version is RL4, a new run with full dumps and named harness connections (below, when it ends).
