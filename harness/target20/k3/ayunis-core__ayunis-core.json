@@ -1,0 +1,921 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aayunis-core%2Fayunis-core+filename%3Abackend-tests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 255,
+"n_paths": 255,
+"test_paths": [
+"ayunis-core-backend/src/domain/models/infrastructure/inference-providers/provider-retry-config.spec.ts",
+"packages/provider-openai/src/openai-tokens.spec.ts",
+"packages/provider-openai/src/openai-provider.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-model.mapper.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-error.mapper.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-stream.mapper.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-request.mapper.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-response.mapper.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/presenters/http/filters/openai-exception.filter.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/application/services/openai-file-content.service.spec.ts",
+"ayunis-core-backend/src/domain/rag/embeddings/infrastructure/handler/openai-embeddings.handler.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/application/use-cases/get-openai-model/get-openai-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/application/use-cases/list-openai-models/list-openai-models.use-case.spec.ts",
+"packages/provider-openai/src/normalize-schema.spec.ts",
+"packages/provider-openai/src/client-construction.spec.ts",
+"packages/provider-openai/src/provider-error-contract.spec.ts",
+"packages/provider-openai/src/convert-chunk.spec.ts",
+"packages/provider-openai/src/convert-response-event.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/application/use-cases/execute-openai-chat-completion/execute-openai-chat-completion.use-case.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/presenters/http/chat-completions.controller.spec.ts",
+"packages/provider-openai/src/convert-request.spec.ts",
+"ayunis-core-backend/src/config/dev-port-offset.spec.ts",
+"ayunis-core-backend/src/common/errors/provider.errors.spec.ts",
+"ayunis-core-backend/src/common/util/appsignal-hooks.spec.ts",
+"ayunis-core-backend/src/domain/models/domain/models/language.model.spec.ts",
+"ayunis-core-backend/src/common/logger/nest-logger.spec.ts",
+"ayunis-core-backend/src/common/middleware/appsignal-namespace.middleware.spec.ts",
+"ayunis-core-backend/src/domain/tools/application/utils/embedding-error.utils.spec.ts",
+"ayunis-core-backend/src/common/http/http2-transport-diagnostics.spec.ts",
+"ayunis-core-backend/src/integrations/metrics/listeners/prometheus-metrics.listener.spec.ts",
+"packages/inference/src/provider-error.spec.ts",
+"ayunis-core-backend/src/common/errors/wrap-provider-failure.helper.spec.ts",
+"ayunis-core-backend/src/domain/knowledge-base-sync/domain/sync-schedule.spec.ts",
+"ayunis-core-backend/src/domain/models/application/services/model-configuration.service.spec.ts",
+"ayunis-core-backend/src/domain/models/application/registry/inference-provider.registry.spec.ts",
+"ayunis-core-backend/src/domain/rag/embeddings/application/embeddings-handler.registry.spec.ts",
+"ayunis-core-backend/src/domain/models/application/registry/image-generation-handler.registry.spec.ts",
+"ayunis-core-backend/src/domain/models/infrastructure/image-generation/azure.image-generation.spec.ts",
+"ayunis-core-backend/src/domain/models/infrastructure/inference-providers/mock.inference.spec.ts",
+"ayunis-core-backend/src/common/errors/report-unexpected-error.helper.spec.ts",
+"ayunis-core-backend/src/domain/models/infrastructure/image-generation/azure.image-generation.references.spec.ts",
+"packages/provider-openai/src/convert-response-request.spec.ts",
+"packages/core-connect-sdk/src/contracts/envelope-regressions.spec.ts",
+"ayunis-core-backend/src/domain/usage/application/use-cases/get-model-distribution/get-model-distribution.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/create-embedding-model/create-embedding-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/usage/application/services/collect-usage-async.service.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/create-permitted-model/create-permitted-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/rag/embeddings/application/use-cases/get-available-providers/get-available-providers.use-case.spec.ts",
+"ayunis-core-backend/src/iam/quotas/application/services/inference-admission-guard.service.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/delete-permitted-model/delete-permitted-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/tools/application/use-cases/execute-tool/startdeliver-mcp-payload.regression.spec.ts",
+"ayunis-core-backend/src/domain/skills/application/services/skill-text-model-resolver.service.spec.ts",
+"ayunis-core-backend/src/domain/threads/application/use-cases/create-thread/create-thread.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-embedding-model/get-permitted-embedding-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/get-default-model/get-default-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/set-org-default-language-model/set-org-default-language-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/create-image-generation-model/create-image-generation-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/get-team-permitted-models/get-team-permitted-models.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-language-model/get-permitted-language-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/set-user-default-language-model/set-user-default-language-model.use-case.spec.ts",
+"ayunis-core-e2e/tests/openai-compat/inline-file.spec.ts",
+"ayunis-core-e2e/tests/chat/model-modes.spec.ts",
+"ayunis-core-backend/src/db/migration-tests/require-context-window-size.integration.spec.ts",
+"ayunis-core-e2e/tests/outlook/token-route-access.spec.ts",
+"ayunis-core-frontend/src/widgets/model-select-options/ui/ModelSelectOptions.test.tsx",
+"ayunis-core-frontend/src/pages/admin-settings/team-model-settings/ui/TeamModelsTab.test.tsx",
+"ayunis-core-frontend/src/pages/super-admin-settings/models-catalog/ui/LanguageModelProviderFault.test.tsx",
+"ayunis-core-frontend/src/pages/super-admin-settings/models-catalog/ui/LanguageModelContextWindowSize.test.tsx",
+"ayunis-core-backend/src/domain/models/presenters/http/mappers/model-response-dto.mapper.spec.ts",
+"ayunis-core-backend/src/common/errors/extract-upstream-status.helper.spec.ts",
+"ayunis-core-backend/src/domain/models/infrastructure/inference-providers/azure.inference-provider.spec.ts",
+"ayunis-core-backend/src/common/errors/provider-transport-error.classifier.spec.ts",
+"ayunis-core-backend/src/domain/usage/application/use-cases/get-provider-usage/get-provider-usage.use-case.spec.ts",
+"ayunis-core-backend/src/common/util/strip-disallowed-nulls.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-models/get-permitted-models.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/infrastructure/persistence/local-models/local-models.repository.spec.ts",
+"ayunis-core-backend/src/domain/runs/application/services/effective-run-model-resolver.service.spec.ts",
+"ayunis-core-backend/src/integrations/metrics/classify-inference-error.helper.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/delete-model/delete-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/infrastructure/persistence/local-models/mappers/model.mapper.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/get-configured-models-by-type/get-configured-models-by-type.use-case.spec.ts",
+"ayunis-core-backend/src/integrations/webhooks/listeners/webhook-dispatch.listener.spec.ts",
+"ayunis-core-backend/src/domain/usage/application/use-cases/collect-usage/collect-usage.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/create-language-model/create-language-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/update-language-model/update-language-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/get-inference/get-inference.use-case.spec.ts",
+"ayunis-core-backend/src/domain/runs/application/use-cases/execute-run-and-set-title/execute-run-and-set-title.use-case.spec.ts",
+"ayunis-core-backend/src/domain/mcp/application/use-cases/discover-mcp-capabilities/discover-mcp-capabilities.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/update-image-generation-model/update-image-generation-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/create-team-permitted-model/create-team-permitted-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/infrastructure/persistence/local-permitted-models/local-permitted-models.repository.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/get-effective-language-models/get-effective-language-models.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-image-generation-model/get-permitted-image-generation-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/rag/indexers/infrastructure/adapters/parent-child-index/application/use-cases/ingest-bulk-content/ingest-bulk-content.use-case.spec.ts",
+"packages/chat/src/features/model-presentation/model/model-provider-metadata.test.ts",
+"ayunis-core-frontend/src/pages/super-admin-settings/models-catalog/ui/ModelItem.test.tsx",
+"ayunis-core-frontend/src/pages/admin-settings/team-model-settings/lib/buildTeamModelsForCard.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aayunis-core%2Fayunis-core+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aayunis-core%2Fayunis-core+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aayunis-core%2Fayunis-core+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 126,
+"n_paths": 126,
+"test_paths": [
+"ayunis-core-backend/src/domain/models/infrastructure/inference-providers/anthropic.inference-provider.spec.ts",
+"ayunis-core-backend/src/domain/models/infrastructure/inference-providers/provider-retry-config.spec.ts",
+"packages/provider-anthropic/src/anthropic-provider.spec.ts",
+"packages/provider-anthropic/src/anthropic-provider.smoke.spec.ts",
+"packages/provider-anthropic/src/convert-chunk.spec.ts",
+"packages/provider-anthropic/src/bedrock-provider.spec.ts",
+"packages/provider-anthropic/src/terminal-completion.spec.ts",
+"packages/provider-anthropic/src/client-construction.spec.ts",
+"packages/provider-anthropic/src/bedrock-error-contract.spec.ts",
+"packages/provider-anthropic/src/provider-error-contract.spec.ts",
+"packages/provider-anthropic/src/convert-request.spec.ts",
+"ayunis-core-backend/src/common/errors/provider.errors.spec.ts",
+"packages/provider-anthropic/src/image-limits.spec.ts",
+"packages/agent-runtime/src/engine/loop.spec.ts",
+"packages/provider-anthropic/src/normalize-schema.spec.ts",
+"packages/agent-runtime/src/engine/abort.spec.ts",
+"ayunis-core-backend/src/domain/messages/application/utils/image-upload.policy.spec.ts",
+"packages/inference/src/provider-error.spec.ts",
+"ayunis-core-backend/src/domain/runs/application/agent-runtime/runtime-model.registry.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-model.mapper.spec.ts",
+"packages/agent-runtime/src/engine/hook-runner.spec.ts",
+"ayunis-core-backend/src/common/errors/extract-upstream-status.helper.spec.ts",
+"ayunis-core-backend/src/domain/models/infrastructure/inference-providers/bedrock.inference-provider.spec.ts",
+"ayunis-core-backend/src/domain/sources/application/services/embedding-readiness.service.spec.ts",
+"ayunis-core-backend/src/domain/runs/application/agent-runtime/hooks/model-call-observability-hook.factory.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/stream-inference/stream-inference.use-case.spec.ts",
+"ayunis-core-backend/src/domain/usage/application/use-cases/get-model-distribution/get-model-distribution.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/resolve-model-provider/resolve-model-provider.use-case.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/application/use-cases/list-openai-models/list-openai-models.use-case.spec.ts",
+"ayunis-core-backend/src/domain/runs/application/agent-runtime/run-event-stream.adapter.spec.ts",
+"ayunis-core-backend/src/domain/models/application/helpers/accumulate-response.helper.spec.ts",
+"ayunis-core-backend/src/integrations/metrics/listeners/prometheus-metrics.listener.spec.ts",
+"ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-stream.mapper.spec.ts",
+"ayunis-core-backend/src/domain/usage/application/use-cases/get-provider-usage/get-provider-usage.use-case.spec.ts",
+"ayunis-core-backend/src/domain/runs/application/use-cases/execute-run/execute-run.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-models/get-permitted-models.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/set-team-default-model/set-team-default-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/get-configured-models-by-type/get-configured-models-by-type.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/delete-permitted-model/delete-permitted-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/update-team-permitted-model/update-team-permitted-model.use-case.spec.ts",
+"ayunis-core-backend/src/domain/sources/application/use-cases/start-document-processing/start-document-processing.use-case.spec.ts",
+"ayunis-core-backend/src/domain/models/application/use-cases/delete-team-permitted-model/delete-team-permitted-model.use-case.spec.ts",
+"packages/provider-anthropic/src/classify-rejection.spec.ts",
+"ayunis-core-backend/src/db/migration-tests/require-context-window-size.integration.spec.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aayunis-core%2Fayunis-core+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aayunis-core%2Fayunis-core+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aayunis-core%2Fayunis-core+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aayunis-core%2Fayunis-core+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aayunis-core%2Fayunis-core+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aayunis-core%2Fayunis-core+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/infrastructure/inference-providers/provider-retry-config.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/infrastructure/inference-providers/provider-retry-config.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/provider-openai/src/openai-tokens.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-openai/src/openai-tokens.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/provider-openai/src/openai-provider.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-openai/src/openai-provider.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-model.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-model.mapper.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-error.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-error.mapper.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-stream.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-stream.mapper.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-request.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-request.mapper.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-response.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-response.mapper.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/openai-compat/presenters/http/filters/openai-exception.filter.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/presenters/http/filters/openai-exception.filter.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/openai-compat/application/services/openai-file-content.service.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/application/services/openai-file-content.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/rag/embeddings/infrastructure/handler/openai-embeddings.handler.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/rag/embeddings/infrastructure/handler/openai-embeddings.handler.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/openai-compat/application/use-cases/get-openai-model/get-openai-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/application/use-cases/get-openai-model/get-openai-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/openai-compat/application/use-cases/list-openai-models/list-openai-models.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/application/use-cases/list-openai-models/list-openai-models.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/provider-openai/src/normalize-schema.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-openai/src/normalize-schema.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/provider-openai/src/client-construction.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-openai/src/client-construction.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/provider-openai/src/provider-error-contract.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-openai/src/provider-error-contract.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/provider-openai/src/convert-chunk.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-openai/src/convert-chunk.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/provider-openai/src/convert-response-event.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-openai/src/convert-response-event.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/openai-compat/application/use-cases/execute-openai-chat-completion/execute-openai-chat-completion.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/application/use-cases/execute-openai-chat-completion/execute-openai-chat-completion.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/openai-compat/presenters/http/chat-completions.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/presenters/http/chat-completions.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/provider-openai/src/convert-request.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-openai/src/convert-request.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/config/dev-port-offset.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/config/dev-port-offset.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/common/errors/provider.errors.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/common/errors/provider.errors.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/common/util/appsignal-hooks.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/common/util/appsignal-hooks.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/domain/models/language.model.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/domain/models/language.model.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/common/logger/nest-logger.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/common/logger/nest-logger.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/common/middleware/appsignal-namespace.middleware.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/common/middleware/appsignal-namespace.middleware.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/tools/application/utils/embedding-error.utils.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/tools/application/utils/embedding-error.utils.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/common/http/http2-transport-diagnostics.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/common/http/http2-transport-diagnostics.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/integrations/metrics/listeners/prometheus-metrics.listener.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/integrations/metrics/listeners/prometheus-metrics.listener.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/inference/src/provider-error.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/inference/src/provider-error.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/common/errors/wrap-provider-failure.helper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/common/errors/wrap-provider-failure.helper.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/knowledge-base-sync/domain/sync-schedule.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/knowledge-base-sync/domain/sync-schedule.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/services/model-configuration.service.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/services/model-configuration.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/registry/inference-provider.registry.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/registry/inference-provider.registry.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/rag/embeddings/application/embeddings-handler.registry.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/rag/embeddings/application/embeddings-handler.registry.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/registry/image-generation-handler.registry.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/registry/image-generation-handler.registry.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/infrastructure/image-generation/azure.image-generation.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/infrastructure/image-generation/azure.image-generation.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/infrastructure/inference-providers/mock.inference.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/infrastructure/inference-providers/mock.inference.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/common/errors/report-unexpected-error.helper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/common/errors/report-unexpected-error.helper.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/infrastructure/image-generation/azure.image-generation.references.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/infrastructure/image-generation/azure.image-generation.references.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/provider-openai/src/convert-response-request.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-openai/src/convert-response-request.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/core-connect-sdk/src/contracts/envelope-regressions.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/core-connect-sdk/src/contracts/envelope-regressions.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/usage/application/use-cases/get-model-distribution/get-model-distribution.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/usage/application/use-cases/get-model-distribution/get-model-distribution.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/create-embedding-model/create-embedding-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/create-embedding-model/create-embedding-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/usage/application/services/collect-usage-async.service.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/usage/application/services/collect-usage-async.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/create-permitted-model/create-permitted-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/create-permitted-model/create-permitted-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/rag/embeddings/application/use-cases/get-available-providers/get-available-providers.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/rag/embeddings/application/use-cases/get-available-providers/get-available-providers.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/iam/quotas/application/services/inference-admission-guard.service.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/iam/quotas/application/services/inference-admission-guard.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/delete-permitted-model/delete-permitted-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/delete-permitted-model/delete-permitted-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/tools/application/use-cases/execute-tool/startdeliver-mcp-payload.regression.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/tools/application/use-cases/execute-tool/startdeliver-mcp-payload.regression.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/skills/application/services/skill-text-model-resolver.service.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/skills/application/services/skill-text-model-resolver.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/threads/application/use-cases/create-thread/create-thread.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/threads/application/use-cases/create-thread/create-thread.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-embedding-model/get-permitted-embedding-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-embedding-model/get-permitted-embedding-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/get-default-model/get-default-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/get-default-model/get-default-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/set-org-default-language-model/set-org-default-language-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/set-org-default-language-model/set-org-default-language-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/create-image-generation-model/create-image-generation-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/create-image-generation-model/create-image-generation-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/get-team-permitted-models/get-team-permitted-models.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/get-team-permitted-models/get-team-permitted-models.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-language-model/get-permitted-language-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-language-model/get-permitted-language-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/set-user-default-language-model/set-user-default-language-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/set-user-default-language-model/set-user-default-language-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-e2e/tests/openai-compat/inline-file.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-e2e/tests/openai-compat/inline-file.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-e2e/tests/chat/model-modes.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-e2e/tests/chat/model-modes.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/db/migration-tests/require-context-window-size.integration.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/db/migration-tests/require-context-window-size.integration.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-e2e/tests/outlook/token-route-access.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-e2e/tests/outlook/token-route-access.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-frontend/src/widgets/model-select-options/ui/ModelSelectOptions.test.tsx",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-frontend/src/widgets/model-select-options/ui/ModelSelectOptions.test.tsx"
+},
+{
+"term": "openai",
+"path": "ayunis-core-frontend/src/pages/admin-settings/team-model-settings/ui/TeamModelsTab.test.tsx",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-frontend/src/pages/admin-settings/team-model-settings/ui/TeamModelsTab.test.tsx"
+},
+{
+"term": "openai",
+"path": "ayunis-core-frontend/src/pages/super-admin-settings/models-catalog/ui/LanguageModelProviderFault.test.tsx",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-frontend/src/pages/super-admin-settings/models-catalog/ui/LanguageModelProviderFault.test.tsx"
+},
+{
+"term": "openai",
+"path": "ayunis-core-frontend/src/pages/super-admin-settings/models-catalog/ui/LanguageModelContextWindowSize.test.tsx",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-frontend/src/pages/super-admin-settings/models-catalog/ui/LanguageModelContextWindowSize.test.tsx"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/presenters/http/mappers/model-response-dto.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/presenters/http/mappers/model-response-dto.mapper.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/common/errors/extract-upstream-status.helper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/common/errors/extract-upstream-status.helper.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/infrastructure/inference-providers/azure.inference-provider.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/infrastructure/inference-providers/azure.inference-provider.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/common/errors/provider-transport-error.classifier.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/common/errors/provider-transport-error.classifier.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/usage/application/use-cases/get-provider-usage/get-provider-usage.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/usage/application/use-cases/get-provider-usage/get-provider-usage.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/common/util/strip-disallowed-nulls.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/common/util/strip-disallowed-nulls.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-models/get-permitted-models.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-models/get-permitted-models.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/infrastructure/persistence/local-models/local-models.repository.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/infrastructure/persistence/local-models/local-models.repository.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/runs/application/services/effective-run-model-resolver.service.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/runs/application/services/effective-run-model-resolver.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/integrations/metrics/classify-inference-error.helper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/integrations/metrics/classify-inference-error.helper.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/delete-model/delete-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/delete-model/delete-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/infrastructure/persistence/local-models/mappers/model.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/infrastructure/persistence/local-models/mappers/model.mapper.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/get-configured-models-by-type/get-configured-models-by-type.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/get-configured-models-by-type/get-configured-models-by-type.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/integrations/webhooks/listeners/webhook-dispatch.listener.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/integrations/webhooks/listeners/webhook-dispatch.listener.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/usage/application/use-cases/collect-usage/collect-usage.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/usage/application/use-cases/collect-usage/collect-usage.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/create-language-model/create-language-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/create-language-model/create-language-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/update-language-model/update-language-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/update-language-model/update-language-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/get-inference/get-inference.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/get-inference/get-inference.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/runs/application/use-cases/execute-run-and-set-title/execute-run-and-set-title.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/runs/application/use-cases/execute-run-and-set-title/execute-run-and-set-title.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/mcp/application/use-cases/discover-mcp-capabilities/discover-mcp-capabilities.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/mcp/application/use-cases/discover-mcp-capabilities/discover-mcp-capabilities.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/update-image-generation-model/update-image-generation-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/update-image-generation-model/update-image-generation-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/create-team-permitted-model/create-team-permitted-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/create-team-permitted-model/create-team-permitted-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/infrastructure/persistence/local-permitted-models/local-permitted-models.repository.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/infrastructure/persistence/local-permitted-models/local-permitted-models.repository.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/get-effective-language-models/get-effective-language-models.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/get-effective-language-models/get-effective-language-models.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-image-generation-model/get-permitted-image-generation-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-image-generation-model/get-permitted-image-generation-model.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-backend/src/domain/rag/indexers/infrastructure/adapters/parent-child-index/application/use-cases/ingest-bulk-content/ingest-bulk-content.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/rag/indexers/infrastructure/adapters/parent-child-index/application/use-cases/ingest-bulk-content/ingest-bulk-content.use-case.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/chat/src/features/model-presentation/model/model-provider-metadata.test.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/chat/src/features/model-presentation/model/model-provider-metadata.test.ts"
+},
+{
+"term": "openai",
+"path": "ayunis-core-frontend/src/pages/super-admin-settings/models-catalog/ui/ModelItem.test.tsx",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-frontend/src/pages/super-admin-settings/models-catalog/ui/ModelItem.test.tsx"
+},
+{
+"term": "openai",
+"path": "ayunis-core-frontend/src/pages/admin-settings/team-model-settings/lib/buildTeamModelsForCard.test.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-frontend/src/pages/admin-settings/team-model-settings/lib/buildTeamModelsForCard.test.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/models/infrastructure/inference-providers/anthropic.inference-provider.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/infrastructure/inference-providers/anthropic.inference-provider.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/models/infrastructure/inference-providers/provider-retry-config.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/infrastructure/inference-providers/provider-retry-config.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/provider-anthropic/src/anthropic-provider.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-anthropic/src/anthropic-provider.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/provider-anthropic/src/anthropic-provider.smoke.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-anthropic/src/anthropic-provider.smoke.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/provider-anthropic/src/convert-chunk.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-anthropic/src/convert-chunk.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/provider-anthropic/src/bedrock-provider.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-anthropic/src/bedrock-provider.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/provider-anthropic/src/terminal-completion.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-anthropic/src/terminal-completion.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/provider-anthropic/src/client-construction.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-anthropic/src/client-construction.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/provider-anthropic/src/bedrock-error-contract.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-anthropic/src/bedrock-error-contract.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/provider-anthropic/src/provider-error-contract.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-anthropic/src/provider-error-contract.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/provider-anthropic/src/convert-request.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-anthropic/src/convert-request.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/common/errors/provider.errors.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/common/errors/provider.errors.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/provider-anthropic/src/image-limits.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-anthropic/src/image-limits.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agent-runtime/src/engine/loop.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/agent-runtime/src/engine/loop.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/provider-anthropic/src/normalize-schema.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-anthropic/src/normalize-schema.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agent-runtime/src/engine/abort.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/agent-runtime/src/engine/abort.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/messages/application/utils/image-upload.policy.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/messages/application/utils/image-upload.policy.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/inference/src/provider-error.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/inference/src/provider-error.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/runs/application/agent-runtime/runtime-model.registry.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/runs/application/agent-runtime/runtime-model.registry.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-model.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-model.mapper.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agent-runtime/src/engine/hook-runner.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/agent-runtime/src/engine/hook-runner.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/common/errors/extract-upstream-status.helper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/common/errors/extract-upstream-status.helper.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/models/infrastructure/inference-providers/bedrock.inference-provider.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/infrastructure/inference-providers/bedrock.inference-provider.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/sources/application/services/embedding-readiness.service.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/sources/application/services/embedding-readiness.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/runs/application/agent-runtime/hooks/model-call-observability-hook.factory.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/runs/application/agent-runtime/hooks/model-call-observability-hook.factory.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/stream-inference/stream-inference.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/stream-inference/stream-inference.use-case.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/usage/application/use-cases/get-model-distribution/get-model-distribution.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/usage/application/use-cases/get-model-distribution/get-model-distribution.use-case.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/resolve-model-provider/resolve-model-provider.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/resolve-model-provider/resolve-model-provider.use-case.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/openai-compat/application/use-cases/list-openai-models/list-openai-models.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/application/use-cases/list-openai-models/list-openai-models.use-case.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/runs/application/agent-runtime/run-event-stream.adapter.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/runs/application/agent-runtime/run-event-stream.adapter.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/models/application/helpers/accumulate-response.helper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/helpers/accumulate-response.helper.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/integrations/metrics/listeners/prometheus-metrics.listener.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/integrations/metrics/listeners/prometheus-metrics.listener.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-stream.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/openai-compat/application/mappers/openai-stream.mapper.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/usage/application/use-cases/get-provider-usage/get-provider-usage.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/usage/application/use-cases/get-provider-usage/get-provider-usage.use-case.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/runs/application/use-cases/execute-run/execute-run.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/runs/application/use-cases/execute-run/execute-run.use-case.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-models/get-permitted-models.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/get-permitted-models/get-permitted-models.use-case.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/set-team-default-model/set-team-default-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/set-team-default-model/set-team-default-model.use-case.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/get-configured-models-by-type/get-configured-models-by-type.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/get-configured-models-by-type/get-configured-models-by-type.use-case.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/delete-permitted-model/delete-permitted-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/delete-permitted-model/delete-permitted-model.use-case.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/update-team-permitted-model/update-team-permitted-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/update-team-permitted-model/update-team-permitted-model.use-case.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/sources/application/use-cases/start-document-processing/start-document-processing.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/sources/application/use-cases/start-document-processing/start-document-processing.use-case.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/domain/models/application/use-cases/delete-team-permitted-model/delete-team-permitted-model.use-case.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/domain/models/application/use-cases/delete-team-permitted-model/delete-team-permitted-model.use-case.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/provider-anthropic/src/classify-rejection.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/packages/provider-anthropic/src/classify-rejection.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "ayunis-core-backend/src/db/migration-tests/require-context-window-size.integration.spec.ts",
+"url": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/src/db/migration-tests/require-context-window-size.integration.spec.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T09:55:32Z"
+}
