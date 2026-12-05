@@ -2,6 +2,7 @@
 arithmetic, the report parsers and the GitHub median. Run: python3 -m pytest harness/exam"""
 import json
 import os
+import subprocess
 import sys
 
 import pytest
@@ -446,11 +447,11 @@ def test_home_and_runner_temp_have_githubs_layout_recreated_empty_per_run(tmp_pa
     env = job.job_env({"sha": "e" * 40, "repo": "o/r"}, str(tmp_path / "run"), str(tmp_path / "src"))
     assert env["HOME"] == str(home)
     assert env["RUNNER_TEMP"] == env["TMPDIR"] == str(home / "work" / "_temp")
-    assert sorted(os.listdir(home)) == ["work"] and os.listdir(home / "work") == ["_temp"]
+    assert sorted(os.listdir(home)) == [job.RUNNER_HOME_MARKER, "work"] and os.listdir(home / "work") == ["_temp"]
     (home / ".stale").write_text("from the run before")
     (home / "work" / "_temp" / "sock").write_text("x")
     env2 = job.job_env({"sha": "e" * 40, "repo": "o/r"}, str(tmp_path / "run2"), str(tmp_path / "src"))
-    assert sorted(os.listdir(home)) == ["work"] and os.listdir(home / "work" / "_temp") == []
+    assert sorted(os.listdir(home)) == [job.RUNNER_HOME_MARKER, "work"] and os.listdir(home / "work" / "_temp") == []
     assert env2["GITHUB_ENV"].startswith(str(home / "work" / "_temp"))
     # the default is GitHub's path itself (read from the source: a reload would undo every test's patch)
     src = open(job.__file__).read()
@@ -490,3 +491,59 @@ def test_test_step_runs_through_the_workflows_package_manager(tmp_path):
     for p in glob.glob(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "suites", "*.json")):
         s = json.load(open(p))
         assert s["serial"].get("launcher") in job.LAUNCHERS, p
+
+
+def test_runner_home_without_the_exams_marker_is_left_untouched(tmp_path, monkeypatch):
+    # scan-b (2026-12-05): /home/runner held 6.4 GB of another tool's checkouts; the harness removes the runner home
+    # only when it carries the marker the harness wrote, otherwise the run stops naming the path
+    import job
+    monkeypatch.setattr(job, "WORK", str(tmp_path))
+    home = tmp_path / "home" / "runner"
+    monkeypatch.setattr(job, "RUNNER_HOME", str(home))
+    (home / "scan-apps").mkdir(parents=True)
+    (home / "scan-apps" / "keep.txt").write_text("not the exam's")
+    with pytest.raises(job.RunnerHomeNotOurs, match=str(home)):
+        job.job_env({"sha": "f" * 40, "repo": "o/r"}, str(tmp_path / "run"), str(tmp_path / "src"))
+    assert (home / "scan-apps" / "keep.txt").read_text() == "not the exam's"
+    # with the marker (a home the harness made): a fresh, empty home
+    (home / job.RUNNER_HOME_MARKER).write_text("x")
+    env = job.job_env({"sha": "f" * 40, "repo": "o/r"}, str(tmp_path / "run"), str(tmp_path / "src"))
+    assert env["HOME"] == str(home) and sorted(os.listdir(home)) == [job.RUNNER_HOME_MARKER, "work"]
+    # an empty directory or none at all is taken as is
+    import shutil as _sh
+    _sh.rmtree(home)
+    home.mkdir()
+    job.job_env({"sha": "f" * 40, "repo": "o/r"}, str(tmp_path / "run"), str(tmp_path / "src"))
+    assert (home / job.RUNNER_HOME_MARKER).is_file()
+
+
+def test_npm_launcher_exports_no_call_config_and_a_nested_npm_exec_works(tmp_path):
+    # ironcurtain on 2140fe86 (scan-b a461e431b): `npm exec -c <cmd>` exported npm_config_call, and the app's own
+    # `npx -y <pkg>` then failed EUSAGE (27 reds). Inside the launcher, a nested `npm exec --offline -- <bin>` of a
+    # local file: package must work and npm_config_call must be absent; pnpm's launcher likewise
+    import job
+    import shutil as _sh
+    if not _sh.which("npm"):
+        pytest.skip("npm not on PATH")
+    proj = tmp_path / "proj"
+    tool = tmp_path / "tool"
+    (tool / "bin").mkdir(parents=True)
+    (tool / "package.json").write_text('{"name": "nested-tool", "version": "1.0.0", "bin": {"nested-tool": "bin/t.js"}}')
+    (tool / "bin" / "t.js").write_text("#!/usr/bin/env node\nconsole.log('nested-tool-ran call=' + (process.env.npm_config_call || 'unset'))\n")
+    (tool / "bin" / "t.js").chmod(0o755)
+    proj.mkdir()
+    (proj / "package.json").write_text('{"name": "app", "version": "1.0.0", "dependencies": {"nested-tool": "file:../tool"}}')
+    env = {k: v for k, v in os.environ.items() if not k.lower().startswith("npm_")}
+    env["npm_config_cache"] = str(tmp_path / "npmcache")
+    r = subprocess.run(["npm", "install", "--offline", "--no-audit", "--no-fund"], cwd=proj, env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    cmd = 'echo "outer call=${npm_config_call-unset}"; npm exec --offline -- nested-tool'
+    for name in ("npm", "pnpm"):
+        if not _sh.which(name):
+            continue
+        log = open(tmp_path / f"log-{name}.txt", "w")
+        code, _ = job.sh(job.launch({"serial": {"launcher": name}}, cmd), str(proj), env, log)
+        log.close()
+        out = (tmp_path / f"log-{name}.txt").read_text()
+        assert code == 0, (name, out)
+        assert "outer call=unset" in out and "nested-tool-ran call=unset" in out, (name, out)

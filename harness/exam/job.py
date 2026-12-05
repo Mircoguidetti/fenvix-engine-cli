@@ -213,13 +213,31 @@ def searchable(d: str, user: str | None) -> bool:
     return True
 
 
+# The harness removes the runner home only when it made it: a home without this marker (another tool's checkouts:
+# 6.4 GB of scan apps on scan-b's machine, 2026-12-05) stops the run instead.
+RUNNER_HOME_MARKER = ".fenvix-exam-home"
+
+
+class RunnerHomeNotOurs(RuntimeError):
+    pass
+
+
 def fresh_runner_home() -> tuple[str, str]:
-    """GitHub's layout, empty: HOME (with ``work``) and the temp directory ``work/_temp``."""
+    """GitHub's layout, empty: HOME (with ``work``) and the temp directory ``work/_temp``. An existing home is removed
+    only if it carries the marker the harness writes; otherwise RunnerHomeNotOurs names the path and nothing is
+    touched (an empty directory is taken as is)."""
     home = RUNNER_HOME
     if os.path.lexists(home):
+        if os.path.islink(home) or not os.path.isdir(home):
+            raise RunnerHomeNotOurs(f"{home} is not a directory the exam made: move it aside, then run again")
+        if os.listdir(home) and not os.path.isfile(os.path.join(home, RUNNER_HOME_MARKER)):
+            raise RunnerHomeNotOurs(f"{home} exists without the exam's marker {RUNNER_HOME_MARKER}: it was not made by "
+                                    "the exam harness and is left untouched; move it aside, then run again")
         shutil.rmtree(home)
     tmp = os.path.join(home, "work", "_temp")
     os.makedirs(tmp)
+    with open(os.path.join(home, RUNNER_HOME_MARKER), "w") as f:
+        f.write("made by harness/exam/job.py: removed and recreated at every run\n")
     return home, tmp
 
 
@@ -289,10 +307,18 @@ def job_env(spec: dict, run_dir: str, checkout: str) -> dict:
 # puts node_modules/.bin (of the package and the directories above it) on PATH, so a test that spawns a dependency's
 # command by name finds it (ironcurtain: `mcp-server-filesystem`). Both arms and the extra serial runs of a file run
 # their test command through the same launcher, so they still differ only in the command.
-#   npm   `npm test` / `npm run <x>` / `npx <bin>`: `npm exec -c <cmd>` (npm's run-script PATH, no package install)
-#   pnpm  `pnpm <script>` / `pnpm exec <bin>`: `pnpm exec bash -eo pipefail -c <cmd>`
+#   npm   `npm test` / `npm run <x>` / `npx <bin>`: `npm exec -c 'unset npm_config_call; <cmd>'` (npm's run-script PATH,
+#         no package install). `-c` sets npm's `call` config, which npm exports as `npm_config_call`: a nested
+#         `npx -y <pkg>` of the app then failed EUSAGE (ironcurtain on 2140fe86, scan-b a461e431b: 27 reds), so the
+#         command runs without it. The positional form `npm exec -- <bin> <args>` (GitHub's `npx vitest run`) cannot run
+#         the engine arm: a command that is not a bin of the project (`fenvix-run`) is fetched from the registry by
+#         that name, and a path (`node_modules/.bin/vitest`) is read as a package directory (MEASURED); with `call`
+#         unset the command's environment equals the positional form's but for npm_lifecycle_script and a repeated
+#         first PATH entry (MEASURED, env diff), in both arms alike.
+#   pnpm  `pnpm <script>` / `pnpm exec <bin>`: `pnpm exec bash -eo pipefail -c <cmd>` (pnpm exports no call config:
+#         a nested npm/npx/pnpm in the command works, tested)
 LAUNCHERS = {
-    "npm": lambda c: f"npm exec -c {shlex.quote(c)}",
+    "npm": lambda c: f"npm exec -c {shlex.quote('unset npm_config_call; ' + c)}",
     "pnpm": lambda c: f"pnpm exec bash -eo pipefail -c {shlex.quote(c)}",
 }
 
