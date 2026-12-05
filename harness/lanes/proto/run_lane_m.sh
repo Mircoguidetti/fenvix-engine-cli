@@ -75,7 +75,8 @@ snapfp_hold(){ # KEY T0 BOUND_MS (0: no bound) : sets RHS to ok, tablespace, cop
     echo "reset hold over bound: on-hold part stopped at $(( ($(date +%s%N)-t0)/1000000 )) ms (bound $b ms)" | tee -a $L > $S/rfp-$k.txt
     rm -rf $C & return; fi
   if [ ! -e $P.copy ]; then   # P-I4: the slot or pg_backup_start refused (psql ended before the copy)
-    RHS=nolow; m=$(grep -m1 . $P.err 2>/dev/null); echo "$k ${m:-psql exit $(cat $P.psql 2>/dev/null)}" >> $S/nolowlevel
+    RHS=nolow; m=$(grep -m1 . $P.err 2>/dev/null); [ -n "$m" ] || [ -e $P.psql ] || m="hold script ended with no psql status: $(grep -m1 . $P.sherr 2>/dev/null)"
+    echo "$k ${m:-psql exit $(cat $P.psql 2>/dev/null)}" >> $S/nolowlevel
     echo "reset hold: no low-level backup (${m:-psql exit $(cat $P.psql 2>/dev/null)})" | tee -a $L > $S/rfp-$k.txt; rm -rf $C & return; fi
   m=$(cat $P.copy)
   if [ "$m" = tablespace ]; then RHS=tablespace; m="reset hold: tablespace, no split copy"   # P-B1

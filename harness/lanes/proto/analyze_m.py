@@ -571,6 +571,7 @@ def fdtarget(link, R, S):
             if not kernel_object(x) and not (x == ENGINE or x.startswith(ENGINE + '/')): r.add(('p', x))
         return r, None
     if link.startswith(S + '/'): return set(), None   # the lane's engine directory (e.g. the runner's console), outside its tree
+    if kernel_object(link): return set(), None   # a host device L4 allows (e.g. the job's stdin, /dev/null), /proc or /sys
     return None, 'outside the lane tree: ' + link[:80]
 for l, fs in LANES.items():
     for i, k in enumerate(fs):
