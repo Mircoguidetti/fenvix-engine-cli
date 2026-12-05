@@ -1,4 +1,4 @@
-PARTIAL: F-1 and F-2 builds and must-pass checks done on backenly and rekey; fixtures, the 3 timed runs per app and F-3 are running
+PARTIAL: after card amendments 1+2 both apps' install verdict is full install (two Prisma HOME files differ between fresh installs); rekey db copy passes F-2b; F-3 run and the timed runs pending
 
 # Block F, step 1 prototype (card decisions F-1 to F-5)
 
@@ -13,6 +13,43 @@ a different boot: light-measure's were boot `7b29fc4f`). Harness commit: the bui
 `light_f` files as committed in this branch's first commit (the driver recorded `1711e5e` because the files were not
 yet committed); later runs record their own commit. Apps at the light-measure shas: backenly `6dd8ac864657`,
 rekey `7e6f856148c5`. Toolchains as light-measure: Node v20.20.2 (backenly), v24.23.0 (rekey), pnpm 9.12.0.
+
+## 0. After card amendments 1 and 2 (new-brain main c25d922 / a03456f), MEASURED, boot f4e2e597
+
+The harness now applies F-1a (absolute paths in the key, restore at the same path), F-1c (the copy holds the
+install's writes under HOME: `~/.cache/prisma`, `~/.cache/checkpoint-nodejs`, `~/.cache/prisma-nodejs`,
+`~/.config/prisma-nodejs`; any other write outside repo, npm prefix, caches and /tmp means full install), F-1d
+(cold reference: empty caches and HOME state at every job start), F-1e (the restore replaces the install, nothing
+installs on top), F-1f (`.modules.yaml` compared without its `prunedAt` and `storeDir` lines), F-1h (install #2 runs
+with every listed per-run variable changed; on failure the listed variables stay in the key and install #3 with
+the unchanged environment judges the copy), F-2b (the db copy passes when it equals its source load and its
+difference from a second fresh load is within the difference between two fresh loads). A copy without a passing
+check is never used.
+
+| | backenly | rekey |
+|---|---|---|
+| copy | 1,375,539,200 B, 105,004 paths (14 under HOME) | 1,197,219,840 B, 60,440 paths (18 under HOME) |
+| restored = its source install | yes (0 paths) | yes (0 paths) |
+| install #1 vs #3 (same env) | 2 paths differ | 2 paths differ |
+| the 2 paths | `~/.cache/checkpoint-nodejs/signature` (random UUID, Prisma telemetry), `~/.cache/prisma-nodejs/last-generate` (epoch-ms time of the last generate) | the same 2 |
+| install #1 vs #2 (listed vars changed) | 4 paths: the 2 above + `.prisma/client/index.js`, `edge.js` | the same 4 |
+| F-1h proof | failed: listed vars stay in the key | failed |
+| key on two jobs whose listed vars differ | different (`95e3835f...` vs `c1cbf047...`), no hit | different (`f91cd4b6...` vs `bdbe59d8...`), no hit |
+| **install verdict** | **full install** | **full install** |
+| fresh installs (#1, #2, #3) | 70.04, 69.46, 66.32 s | 13.30, 11.83, 11.72 s |
+| restore (`tar -x`, incl. HOME files) | 12.83 s | 7.68 s |
+| **db verdict** | full load (network) | **copy (F-2b pass)**: 0 items vs source; vs fresh #2 only `pg_authid`, the same item fresh #1 vs fresh #2 differ in |
+
+- **Why the client differs under F-1h:** the generated Prisma client embeds `"ciName": "GitHub Actions"` when
+  `GITHUB_ACTIONS` is set (Prisma's CI detection); `GITHUB_ACTIONS` is matched by the `GITHUB_ACTION*` pattern and
+  goes from unset to set in the varied install. With `GITHUB_ACTIONS=true` held on both sides and every other
+  listed variable changed, `prisma generate` gives the same `index.js` (sha256 `60f5c43c8cb301fa...` twice;
+  a generate-level check, not a full-install proof).
+- **Open for the coordinator** (asked 2026-12-05): whether the two Prisma HOME files stay in the identity check
+  (as written, they make every Prisma app full install), and whether `GITHUB_ACTIONS` belongs in the F-1h list.
+  Nothing is excluded here.
+
+Sections 1-3 below are the first build/check (before the amendments), kept as measured.
 
 ## 1. What the prototype does
 

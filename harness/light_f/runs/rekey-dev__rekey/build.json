@@ -1,12 +1,12 @@
 {
  "app": "rekey-dev__rekey",
- "commit": "1711e5e90d84a9dd0877ee7c2d67b79ae5728a14",
+ "commit": "d427f77b026cee3721e3a3528b0c9285bd463704",
  "db": {
   "env_names": [],
   "fp_fresh1": {
    "canon": [
     "canon postgres 99cb1153b63f",
-    "canon rekey af872673360d",
+    "canon rekey e9a454c52c0a",
     "canon rekey_test bea08ff67374",
     "canon template1 7f0ab5ec09eb"
    ],
@@ -14,7 +14,7 @@
    "other": [],
    "plain": [
     "plain postgres 0b630661fc5c",
-    "plain rekey 15c85f39cf96",
+    "plain rekey 8b42f0786c27",
     "plain rekey_test f43651be23c5",
     "plain template1 86521aed4c33"
    ],
@@ -53,8 +53,8 @@
    "requests": 0
   },
   "network": false,
-  "pgcopy_out": "pgcopy base 2817\npgcopy img 1954\n",
-  "pgcopy_s": 4.986076154000102,
+  "pgcopy_out": "pgcopy base 2592\npgcopy img 1505\n",
+  "pgcopy_s": 4.290630019999753,
   "programs": [
    "/usr/bin/bash",
    "/usr/bin/psql",
@@ -72,19 +72,20 @@
    "outside the repo (/tmp)": 1,
    "outside the repo (/usr)": 230
   },
-  "setup_wall_traced_s": 0.27875013299967577,
+  "setup_wall_traced_s": 0.22848282099994321,
   "svc_start_s": {
-   "postgres": 3.008213604000048,
-   "redis": 2.1645731650000926
+   "postgres": 2.7717885449997084,
+   "redis": 2.1642970959997
   },
   "uses_node": false
  },
- "finished": "2026-12-05T10:58:38Z",
+ "finished": "2026-12-05T11:17:57Z",
  "frozen": true,
  "install": {
   "copy": {
-   "bytes": 1144401920,
-   "changed": 60422,
+   "bytes": 1197219840,
+   "changed": 60440,
+   "home_paths": 18,
    "removed": 0
   },
   "declared_key": "ff4c35e7ccb02722ec7bbae4b51bf79399acefb03534db107bd1bdc9adae6b82",
@@ -724,8 +725,8 @@
    "npm_package_version",
    "toJSON"
   ],
-  "fresh1_install_s": 11.977937678999979,
-  "key": "5f18d56e9f215cd068ab8b1e65f8e8876a0692cf4e7e9c874065a582fd5c5ab5",
+  "fresh1_install_s": 13.295330548000038,
+  "key": "84554f69630c0ff28dd6d89f467107e65965b73315d00ba00a1f90e64680cfe0",
   "key_inputs": {
    "cmds": [
     "npm install -g pnpm@9.12.0",
@@ -780,7 +781,6 @@
     "GCM_INTERACTIVE",
     "GH_NO_UPDATE_NOTIFIER",
     "GH_TOKEN",
-    "GITHUB_SHA",
     "GITHUB_TOKEN",
     "GIT_ASKPASS",
     "GIT_AUTHOR_EMAIL",
@@ -871,8 +871,8 @@
     "npm_config_prefix",
     "npm_config_store_dir"
    ],
-   "env_names_unset": 473,
-   "env_values_digest": "not kept (in the local store key_inputs.json only)",
+   "env_names_unset": 472,
+   "env_values_digest": "6ef23350c398168bc734228b59eebbf8c65dc854f58f9b0952e4df6cee85fbdf",
    "n_files": 133,
    "tools": {
     "arch": "x86_64",
@@ -1017,7 +1017,11 @@
    "simple-git-hooks.mjs.json": "missing",
    "simple-git-hooks.mjs.node": "missing"
   },
-  "manifest_entries": 63056,
+  "listed_env_read": [
+   "GITHUB_ACTIONS",
+   "GITHUB_SHA"
+  ],
+  "manifest_entries": 63074,
   "n_enum_procs": 4,
   "net": {
    "other_requests": [
@@ -1073,10 +1077,10 @@
      "argv": [
       "/root/lm/toolchains/node-v24.23.0-linux-x64/bin/node",
       "/root/lm/rekey-dev__rekey/src/node_modules/.pnpm/prisma@6.10.1_typescript@5.9.3/node_modules/prisma/build/child",
-      "{\"product\":\"prisma\",\"version\":\"6.10.1\",\"cli_install_type\":\"local\",\"information\":\"\",\"local_timestamp\":\"2026-12-05T10:57:46Z\",\"project_hash\":\"7d8f05e5\",\"cli_path\":\"/root/lm/rekey-dev__rekey/src/node_modules/.pnpm/prisma@6.10.1_typescript@5.9.3/node_modules/prisma/build/index.js\",\"cli_path_hash\":\"8c653eab\",\"endpoint\":\"https://checkpoint.prisma.io\",\"disable\":false,\"arch\":\"x64\",\"os\":\"linux\",\"node_version\":\"v24.23.0\",\"ci\":true,\"ci_name\":\"\",\"command\":\"-v\",\"schema_providers\":[\"postgresql\"],\"schema_preview_features\":[],\"schema_generators_providers\":[\"prisma-client-js\"],\"cache_file\":\"/root/.cache/checkpoint-nodejs/prisma-8c653eab\",\"cache_duration\":43200000,\"remind_duration\":172800000,\"force\":false,\"timeout\":5000,\"unref\":true,\"child_path\":\"/root/lm/rekey-dev__rekey/src/node_modules/.pnpm/prisma@6.10.1_typescript@5.9.3/node_modules/prisma/build/child\",\"client_event_id\":\"\",\"previous_client_event_id\":\"\",\"check_if_update_available\":true}"
+      "{\"product\":\"prisma\",\"version\":\"6.10.1\",\"cli_install_type\":\"local\",\"information\":\"\",\"local_timestamp\":\"2026-12-05T11:17:02Z\",\"project_hash\":\"7d8f05e5\",\"cli_path\":\"/root/lm/rekey-dev__rekey/src/node_modules/.pnpm/prisma@6.10.1_typescript@5.9.3/node_modules/prisma/build/index.js\",\"cli_path_hash\":\"8c653eab\",\"endpoint\":\"https://checkpoint.prisma.io\",\"disable\":false,\"arch\":\"x64\",\"os\":\"linux\",\"node_version\":\"v24.23.0\",\"ci\":true,\"ci_name\":\"\",\"command\":\"-v\",\"schema_providers\":[\"postgresql\"],\"schema_preview_features\":[],\"schema_generators_providers\":[\"prisma-client-js\"],\"cache_file\":\"/root/.cache/checkpoint-nodejs/prisma-8c653eab\",\"cache_duration\":43200000,\"remind_duration\":172800000,\"force\":false,\"timeout\":5000,\"unref\":true,\"child_path\":\"/root/lm/rekey-dev__rekey/src/node_modules/.pnpm/prisma@6.10.1_typescript@5.9.3/node_modules/prisma/build/child\",\"client_event_id\":\"\",\"previous_client_event_id\":\"\",\"check_if_update_available\":true}"
      ],
      "method": "GET",
-     "url": "https://checkpoint.prisma.io/v1/check/prisma?checkpoint_version=4&local_timestamp=2026-12-05T10%3A57%3A46Z&information=&schema_providers=postgresql&schema_generators_providers=prisma-client-js&command=-v&client_event_id=0185170f-4e4a-4497-b810-52a3483250b2&signature=85fd55e9-ce6e-4ef0-b85c-d1e0f6595476&project_hash=7d8f05e5&cli_path_hash=8c653eab&arch=x64&os=linux&node_version=v24.23.0&version=6.10.1&ci=true&ci_name=&cli_install_type=local&previous_client_event_id=&check_if_update_available=true"
+     "url": "https://checkpoint.prisma.io/v1/check/prisma?checkpoint_version=4&local_timestamp=2026-12-05T11%3A17%3A02Z&information=&schema_providers=postgresql&schema_generators_providers=prisma-client-js&command=-v&client_event_id=ae3298e1-8a79-4ab6-8db0-11734e5b02ad&signature=5552ed38-68bc-4561-86c0-51228b3cbd07&project_hash=7d8f05e5&cli_path_hash=8c653eab&arch=x64&os=linux&node_version=v24.23.0&version=6.10.1&ci=true&ci_name=&cli_install_type=local&previous_client_event_id=&check_if_update_available=true"
     }
    ],
    "outbound_connects": 287,
@@ -1136,7 +1140,7 @@
    "other outside the repo (listed)": 10,
    "package cache (empty at start; the step's own writes)": 40748,
    "repo .git internals": 35,
-   "repo node_modules (the install's own output; in the copy)": 2219,
+   "repo node_modules (the install's own output; in the copy)": 2203,
    "system (/)": 1,
    "system (/dev)": 2,
    "system (/etc)": 16,
@@ -1153,14 +1157,68 @@
      "a": [
       "f",
       "0o644",
-      "88e5b29206915bda2dc3d10ad3c3da76b03f50c90fa82ecb82e92331ebd0d5d0"
+      "8bb52b41c0c77a6f3bbe18d8caed7490259b3c908cfdf6f8ab707b909f0502e7"
      ],
      "b": [
       "f",
       "0o644",
-      "07efec5cc82003f39e2aeeeba1fd899314e6ae0ccf9ca33c62047354a8064a5a"
+      "8e63d28c69072123c4239dc009acdb4bfd79a24a611863bd62838aa4955061d8"
      ],
-     "path": "src:node_modules/.modules.yaml"
+     "path": "home:root/.cache/checkpoint-nodejs/signature"
+    },
+    {
+     "a": null,
+     "b": [
+      "d",
+      "0o755",
+      ""
+     ],
+     "path": "home:root/.cache/prisma-nodejs"
+    },
+    {
+     "a": null,
+     "b": [
+      "f",
+      "0o644",
+      "3030b670379ea543ebd3405c61cd11edbd363e1b937bd518240451f96d11cd3b"
+     ],
+     "path": "home:root/.cache/prisma-nodejs/last-generate"
+    },
+    {
+     "a": null,
+     "b": [
+      "d",
+      "0o755",
+      ""
+     ],
+     "path": "home:root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/linux-arm64-openssl-3.0.x"
+    },
+    {
+     "a": null,
+     "b": [
+      "f",
+      "0o755",
+      "c42bddcbb7c0b090fffbf48a7294b8449d9c2acf83f1aa88b7e3721b8027e380"
+     ],
+     "path": "home:root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/linux-arm64-openssl-3.0.x/libquery-engine"
+    },
+    {
+     "a": null,
+     "b": [
+      "f",
+      "0o644",
+      "f1b4aa46fbee3a0ffa811468977e98133495e877fc0bc8cd7617c9569a4c498b"
+     ],
+     "path": "home:root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/linux-arm64-openssl-3.0.x/libquery-engine.gz.sha256"
+    },
+    {
+     "a": null,
+     "b": [
+      "f",
+      "0o644",
+      "29e13fb58d5992163509a6ed8efe516031326d1664af843c1033421d280c40fb"
+     ],
+     "path": "home:root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/linux-arm64-openssl-3.0.x/libquery-engine.sha256"
     },
     {
      "a": null,
@@ -1352,9 +1410,10 @@
      "path": "src:node_modules/.pnpm/prisma@6.10.1_typescript@5.9.3/node_modules/prisma/libquery_engine-linux-arm64-openssl-3.0.x.so.node"
     }
    ],
-   "n": 18
+   "n": 24
   },
-  "wall_traced_s": 25.43517173600003,
+  "unrestorable_writes": [],
+  "wall_traced_s": 24.496986216000096,
   "writes_outside": [
    "/root/.cache/checkpoint-nodejs",
    "/root/.cache/checkpoint-nodejs/signature",
@@ -1365,28 +1424,28 @@
    "/root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/debian-openssl-3.0.x/libquery-engine",
    "/root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/debian-openssl-3.0.x/libquery-engine.gz.sha256",
    "/root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/debian-openssl-3.0.x/libquery-engine.sha256",
-   "/root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/debian-openssl-3.0.x/libquery-engine.tmp17088",
+   "/root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/debian-openssl-3.0.x/libquery-engine.tmp1505",
    "/root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/debian-openssl-3.0.x/schema-engine",
    "/root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/debian-openssl-3.0.x/schema-engine.gz.sha256",
    "/root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/debian-openssl-3.0.x/schema-engine.sha256",
-   "/root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/debian-openssl-3.0.x/schema-engine.tmp17088",
+   "/root/.cache/prisma/master/9b628578b3b7cae625e8c927178f15a170e74a9c/debian-openssl-3.0.x/schema-engine.tmp1505",
    "/root/.config/prisma-nodejs/commands.json",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17051.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17070.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17088.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17095.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17105.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17107.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17119.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17159.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17162.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17191.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17205.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17279.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17288.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17301.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17318.jsonl",
-   "/root/lf/trace/rekey-dev__rekey/install-trace/node-17342.jsonl"
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1291.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1315.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1505.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1512.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1515.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1528.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1530.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1572.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1580.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1595.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1625.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1690.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1699.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1712.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1802.jsonl",
+   "/root/lf/trace/rekey-dev__rekey/install-trace/node-1824.jsonl"
   ]
  },
  "machine": {
@@ -1397,5 +1456,5 @@
   "nproc": 4
  },
  "not_frozen_cmd": null,
- "started": "2026-12-05T10:57:18Z"
+ "started": "2026-12-05T11:16:39Z"
 }

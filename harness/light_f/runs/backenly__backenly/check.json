@@ -1,24 +1,50 @@
 {
  "app": "backenly__backenly",
- "commit": "1711e5e90d84a9dd0877ee7c2d67b79ae5728a14",
+ "commit": "5afd566d66cd7bdcb10892ede1a04c1bb62bce81",
  "db_lookup": {
   "hit": false,
   "key": null,
-  "key_s": 0.00016125499996633152,
+  "key_s": 0.00014835999991191784,
   "why": "a setup step reads the network: full load"
  },
- "finished": "2026-12-05T11:05:07Z",
+ "f1h_proof": {
+  "passed": false,
+  "varied": [
+   "GITHUB_ACTION",
+   "GITHUB_ACTIONS",
+   "GITHUB_ACTION_PATH",
+   "GITHUB_ACTION_REF",
+   "GITHUB_ACTION_REPOSITORY",
+   "GITHUB_BASE_REF",
+   "GITHUB_EVENT_NAME",
+   "GITHUB_EVENT_PATH",
+   "GITHUB_HEAD_REF",
+   "GITHUB_JOB",
+   "GITHUB_REF",
+   "GITHUB_REF_NAME",
+   "GITHUB_REF_PROTECTED",
+   "GITHUB_REF_TYPE",
+   "GITHUB_RUN_ATTEMPT",
+   "GITHUB_RUN_ID",
+   "GITHUB_RUN_NUMBER",
+   "GITHUB_SHA",
+   "INVOCATION_ID",
+   "JOURNAL_STREAM",
+   "RUNNER_TRACKING_ID"
+  ]
+ },
+ "finished": "2026-12-05T11:26:29Z",
  "fp_fresh2": {
   "canon": [
    "canon backenly_test 9abac0a494d3",
-   "canon postgres 5cf96f62006c",
+   "canon postgres ed5d6e883e93",
    "canon template1 54f4d24b013e"
   ],
   "items": "/root/lf/fp/backenly__backenly/fresh2.items",
   "other": [],
   "plain": [
    "plain backenly_test 777baf34b985",
-   "plain postgres 9d83d7da463b",
+   "plain postgres 819ae51af400",
    "plain template1 eead0237d03c"
   ],
   "server": [
@@ -26,25 +52,126 @@
   ]
  },
  "fresh1_vs_fresh2": {
-  "first": [],
-  "n": 0
+  "first": [
+   {
+    "a": [
+     "f",
+     "0o644",
+     "f7c903211c58db3236287a384181a07c36f2a3599d2d571240d1cdc8cee7034c"
+    ],
+    "b": [
+     "f",
+     "0o644",
+     "6befde1b5ef1e5f8d0794d1996eb06c51a2159f2e6459b7e7f594e50bec5965d"
+    ],
+    "path": "home:root/.cache/checkpoint-nodejs/signature"
+   },
+   {
+    "a": [
+     "f",
+     "0o644",
+     "dff04a7fd0f5a5916509812d07981dc13c8ce11903dfcae1d06d8c033a7c29b1"
+    ],
+    "b": [
+     "f",
+     "0o644",
+     "e980aeeac28a76858b8c670547ee4c41a090b2367ddcf05f84a496f88658658d"
+    ],
+    "path": "home:root/.cache/prisma-nodejs/last-generate"
+   },
+   {
+    "a": [
+     "f",
+     "0o644",
+     "2f93428410ff15236925d9b6e396bddf9dbf731e6c8ec64c414eaab00cf607f6"
+    ],
+    "b": [
+     "f",
+     "0o644",
+     "59cd810e243357c0d1ec47ecea1e8814e56984bd1638f6ef1b901194fe4703d5"
+    ],
+    "path": "src:node_modules/.prisma/client/edge.js"
+   },
+   {
+    "a": [
+     "f",
+     "0o644",
+     "fc755629aee9133fbefffcc1ab557f41e806f4ea66c6161d2c6136d8bbf466fd"
+    ],
+    "b": [
+     "f",
+     "0o644",
+     "8d3f8efc175b9d607d88ca8603688abb706f4db6eecede0d16e8aff567b6baae"
+    ],
+    "path": "src:node_modules/.prisma/client/index.js"
+   }
+  ],
+  "n": 4
  },
- "fresh2_db_setup_s": 1.5671324650002134,
- "fresh2_install_s": 68.9460302399998,
+ "fresh1_vs_fresh3": {
+  "first": [
+   {
+    "a": [
+     "f",
+     "0o644",
+     "f7c903211c58db3236287a384181a07c36f2a3599d2d571240d1cdc8cee7034c"
+    ],
+    "b": [
+     "f",
+     "0o644",
+     "c65c5968f491d8adf121400d3baebdede3fe7e8834a3e3641b2a91b4d48d55f7"
+    ],
+    "path": "home:root/.cache/checkpoint-nodejs/signature"
+   },
+   {
+    "a": [
+     "f",
+     "0o644",
+     "dff04a7fd0f5a5916509812d07981dc13c8ce11903dfcae1d06d8c033a7c29b1"
+    ],
+    "b": [
+     "f",
+     "0o644",
+     "8c2b0d3761a4d6bf994ca658c1bb914000fa1fd0c4b8b3c4e4f5a11486c2c49c"
+    ],
+    "path": "home:root/.cache/prisma-nodejs/last-generate"
+   }
+  ],
+  "n": 2
+ },
+ "fresh2_db_setup_s": 1.4163812310002868,
+ "fresh2_install_s": 69.46116223399986,
  "fresh2_svc_start_s": {
-  "postgres": 1.5830100519997359,
-  "redis": 2.1645574379999744
+  "postgres": 1.5121135590002268,
+  "redis": 2.1642801889997827
  },
+ "fresh3_install_s": 66.32471954499988,
  "install_equal": {
-  "fresh1_vs_fresh2": true,
+  "fresh1_vs_fresh2": false,
   "restored_vs_fresh1": true,
-  "restored_vs_fresh2": true
+  "restored_vs_fresh2": false
+ },
+ "install_verdict": {
+  "copy": false,
+  "key": "95e3835f08d208715f6e0bbfa0d3eb4e59ffde79b1d98d71b9e0212b6634c05f",
+  "why": "two fresh installs differ (home:root/.cache/checkpoint-nodejs/signature, home:root/.cache/prisma-nodejs/last-generate)"
+ },
+ "key_two_jobs": {
+  "equal": false,
+  "job_a": {
+   "hit": false,
+   "key": "95e3835f08d208715f6e0bbfa0d3eb4e59ffde79b1d98d71b9e0212b6634c05f"
+  },
+  "job_b_listed_changed": {
+   "hit": false,
+   "key": "c1cbf0476456333fc82eacef71d120412dbbdda002f817270a9353eef44446e8"
+  }
  },
  "lookup": {
   "declared_key": "ac2d201f254272f7517fea09022ecc5bb780302118a7fb47967f280a64419e9b",
   "hit": true,
-  "key": "80f748e10097bf04e45436452751d21b2edbd6c33ce26ed80f16718b0fb4ad64",
-  "key_s": 0.2641369460002352,
+  "key": "5c958ab015fa6d772fc52a1e93b407e576f4174f43de1ce587cea68efde9173a",
+  "key_s": 0.2434356660000958,
   "why": ""
  },
  "machine": {
@@ -54,14 +181,67 @@
   "mem_total_kb": 16473424,
   "nproc": 4
  },
- "restore_s": 23.286784045999866,
+ "restore_s": 12.826235917000304,
  "restored_vs_fresh1": {
   "first": [],
   "n": 0
  },
  "restored_vs_fresh2": {
-  "first": [],
-  "n": 0
+  "first": [
+   {
+    "a": [
+     "f",
+     "0o644",
+     "f7c903211c58db3236287a384181a07c36f2a3599d2d571240d1cdc8cee7034c"
+    ],
+    "b": [
+     "f",
+     "0o644",
+     "6befde1b5ef1e5f8d0794d1996eb06c51a2159f2e6459b7e7f594e50bec5965d"
+    ],
+    "path": "home:root/.cache/checkpoint-nodejs/signature"
+   },
+   {
+    "a": [
+     "f",
+     "0o644",
+     "dff04a7fd0f5a5916509812d07981dc13c8ce11903dfcae1d06d8c033a7c29b1"
+    ],
+    "b": [
+     "f",
+     "0o644",
+     "e980aeeac28a76858b8c670547ee4c41a090b2367ddcf05f84a496f88658658d"
+    ],
+    "path": "home:root/.cache/prisma-nodejs/last-generate"
+   },
+   {
+    "a": [
+     "f",
+     "0o644",
+     "2f93428410ff15236925d9b6e396bddf9dbf731e6c8ec64c414eaab00cf607f6"
+    ],
+    "b": [
+     "f",
+     "0o644",
+     "59cd810e243357c0d1ec47ecea1e8814e56984bd1638f6ef1b901194fe4703d5"
+    ],
+    "path": "src:node_modules/.prisma/client/edge.js"
+   },
+   {
+    "a": [
+     "f",
+     "0o644",
+     "fc755629aee9133fbefffcc1ab557f41e806f4ea66c6161d2c6136d8bbf466fd"
+    ],
+    "b": [
+     "f",
+     "0o644",
+     "8d3f8efc175b9d607d88ca8603688abb706f4db6eecede0d16e8aff567b6baae"
+    ],
+    "path": "src:node_modules/.prisma/client/index.js"
+   }
+  ],
+  "n": 4
  },
- "started": "2026-12-05T11:03:09Z"
+ "started": "2026-12-05T11:23:04Z"
 }
