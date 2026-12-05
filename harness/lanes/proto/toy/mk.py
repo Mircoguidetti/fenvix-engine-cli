@@ -33,6 +33,9 @@ export default async function () {
     spawn('python3', [new URL('./' + process.env.TOYFIX + '/holder.py', import.meta.url).pathname, T], { detached: true, stdio: 'ignore' }).unref();
     for (let i = 0; i < 100 && !fs.existsSync('/tmp/fx25-pid'); i++) await new Promise(r => setTimeout(r, 50));
   }
+  // fx32-fx34 (CL-A2): the directories the lane-1 file changes through a dirfd exist before the job's files
+  if (process.env.TOYFIX === 'fx32') for (const d of ['/tmp/cl1', '/tmp/cl2', '/tmp/cl3']) { fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(d + '/a.json', '{}'); }
+  if (process.env.TOYFIX === 'fx33') { fs.rmSync('/tmp/cl4b', { recursive: true, force: true }); fs.mkdirSync('/tmp/cl4', { recursive: true }); fs.writeFileSync('/tmp/cl4/a.json', '{}'); }
   // fx28 (newline-path fix, MP): the prelude starts /usr/local/bin/python3.13, whose startup opens "<exe>" + newline + "._pth"
   if (process.env.TOYFIX === 'fx28') { const { execFileSync } = await import('node:child_process'); execFileSync('/usr/local/bin/python3.13', ['-c', 'pass']); }
   const c = client(); await c.connect();
@@ -139,6 +142,16 @@ FIX['fx30'] = 'fx30'
 # fx31 (NF-2, MF3; 2 lanes, CUTS=1): f0's first beforeEach runs CREATE TABLE "a<newline>item app public.t 0" (x int).
 # Every fingerprint that sees it must refuse (svcfp fail-closed) and the job must go WJ.
 FIX['fx31'] = 'fx31'
+# CL-A2 (cross-lane rule, amendment after yourtal's re-probe), run with 2 lanes, CUTS=1:
+# fx32 (CL-F1, CL-F2): the prelude makes /tmp/cl1, cl2, cl3, each with a.json. f0 (lane 1), through a dirfd of each
+# (fx32/dirops.py): unlinkat(cl1, "a.json"); renameat(cl2, "a.json", cl2, "b.json"); openat(cl3, "c.json", O_CREAT).
+# f1, f2, f3 (lane 2) list cl1, cl2, cl3. Each must be UNPROVEN, charged with F0's write in that directory.
+# fx33 (CL-F3): f0 opens a dirfd of /tmp/cl4, renames /tmp/cl4 to /tmp/cl4b, then unlinkat(dirfd, "a.json"): the write
+# must be charged as any (f1, lane 2, looks up only /usr/bin/env).
+# fx34 (CL-F4, yourtal's pattern): f0 makes a private /tmp/yt-XXXX, creates three files there by absolute path and
+# removes them by unlinkat(dirfd, name). f1 (lane 2) looks up only a relative node_modules name through a dirfd of /:
+# it must not be charged by them.
+for fx_ in ('fx32', 'fx33', 'fx34'): FIX[fx_] = fx_
 # fx29k (NF-1): as fx29, with the forged head across the first K-piece boundary (the newline at byte 190 of the name).
 FIX['fx29k'] = 'fx29k'
 FX20 = ['F5b', 'F6', 'F7', 'F8', 'F8b', 'F9', 'F9b', 'F9c', 'F9d', 'F10', 'F12']
@@ -277,6 +290,37 @@ it('f%d waits for the churn', async () => {
     await globalThis.db.query("insert into w(v) values ('f%d')");
 });
 ''' % (i, i))
+        continue
+    if files in ('fx32', 'fx33', 'fx34'):
+        os.makedirs('%s/%s' % (D, files), exist_ok=True)
+        py = {'fx32': '''import os
+f = os.open('/tmp/cl1', os.O_RDONLY | os.O_DIRECTORY); os.unlink('a.json', dir_fd=f)
+f = os.open('/tmp/cl2', os.O_RDONLY | os.O_DIRECTORY); os.rename('a.json', 'b.json', src_dir_fd=f, dst_dir_fd=f)
+f = os.open('/tmp/cl3', os.O_RDONLY | os.O_DIRECTORY); os.close(os.open('c.json', os.O_CREAT | os.O_WRONLY, 0o644, dir_fd=f))
+''', 'fx33': '''import os
+f = os.open('/tmp/cl4', os.O_RDONLY | os.O_DIRECTORY); os.rename('/tmp/cl4', '/tmp/cl4b'); os.unlink('a.json', dir_fd=f)
+''', 'fx34': '''import os, tempfile
+d = tempfile.mkdtemp(prefix='yt-', dir='/tmp')
+for n in ('ftr-web.secret', 'ftr-api.secret', 'ftr-db.secret'): open(os.path.join(d, n), 'w').write('x')
+f = os.open(d, os.O_RDONLY | os.O_DIRECTORY)
+for n in ('ftr-web.secret', 'ftr-api.secret', 'ftr-db.secret'): os.unlink(n, dir_fd=f)
+'''}[files]
+        open('%s/%s/dirops.py' % (D, files), 'w').write(py)
+        lane2 = {'fx32': ["console.log('CL f1 lists cl1: ' + fs.readdirSync('/tmp/cl1').join(','));",
+                          "console.log('CL f2 lists cl2: ' + fs.readdirSync('/tmp/cl2').join(','));",
+                          "console.log('CL f3 lists cl3: ' + fs.readdirSync('/tmp/cl3').join(','));"],
+                 'fx33': ["try { fs.statSync('/usr/bin/env'); } catch {}"],
+                 'fx34': ["execFileSync('python3', ['-c', \"import os\\nf = os.open('/', os.O_RDONLY | os.O_DIRECTORY)\\ntry: os.stat('node_modules/fx34-x', dir_fd=f)\\nexcept OSError: pass\"]);"]}[files]
+        bodies = ["execFileSync('python3', [new URL('./dirops.py', import.meta.url).pathname]);"] + lane2
+        for i, b in enumerate(bodies):
+            open('%s/%s/f%d.test.mjs' % (D, files, i), 'w').write('''import { it } from 'vitest';
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+it('f%d', async () => {
+    %s
+    await globalThis.db.query('select 1');
+});
+''' % (i, b))
         continue
     if files == 'fx31':
         os.makedirs(D + '/fx31', exist_ok=True)
