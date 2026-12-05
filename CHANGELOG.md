@@ -27,6 +27,12 @@ All notable changes of the fenvix engine. One version for every component (`rele
   - `selfcert.generate(commonName, { notBefore, notAfter })` takes an optional validity.
 
 ### Fixed
+- Node cache capture: a test that opens a FIFO, socket or device for reading no longer hangs. The capture keyed the
+  read by hashing the file first (`native.fileDigest`), which opened the FIFO and took the writer's data, so the
+  test's own `openSync` waited forever (scan-b PZ1 on rekey's lane harness, 2026-12-05: both lanes hung at the first
+  reset hold). `fileDigest` (detpy-core `proof::file_digest`, shared with Python) now refuses any non-regular file
+  without opening it, and such a read makes the test not cacheable ("not a regular file"). Test:
+  `node/test/cache-fifo.test.js`.
 - Node undeclared-service guard: a connected, unnamed Unix socket of a test's descendant is cleared only when its
   exact peer end (the kernel's sock_diag `UNIX_DIAG_PEER`, new native `unixSocketPeers()`) is held, at any
   descriptor, by a process of the test's tree; a peer outside the tree or unknown stays not proven. Before, the guard

@@ -502,6 +502,10 @@ class Capture {
       }
       this.memo.set(k, d);
     }
+    // a FIFO, socket or device opened for reading (never read here: native.fileDigest refuses it, reading it would take
+    // the data of the process that opens it next): what the test reads from it is not a file's content, so the test is
+    // not cacheable (scan-b PZ1, 2026-12-05)
+    if (kind === 'f' && d === 's:other') this.flag('special', `not a regular file: ${abs}`);
     return d;
   }
 

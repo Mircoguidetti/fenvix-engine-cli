@@ -263,10 +263,16 @@ fn push_part(buf: &mut Vec<u8>, part: &str) {
     buf.extend_from_slice(part.as_bytes());
 }
 
-/// Digest of a file's bytes, `None` when it cannot be read (missing, a directory, ...).
+/// Digest of a regular file's bytes, `None` when it cannot be read (missing, a directory, ...) or is not a regular
+/// file. A FIFO, socket or device is never opened: opening a FIFO blocks until a writer comes and reading it takes
+/// the writer's data from the process that opens it next (scan-b PZ1, 2026-12-05: a test's `openSync` of a FIFO hung
+/// because the capture had read the writer's line first).
 pub fn file_digest(path: &Path) -> Option<String> {
+    if !fs::metadata(path).ok()?.is_file() {
+        return None;
+    }
     let mut f = fs::File::open(path).ok()?;
-    if f.metadata().ok()?.is_dir() {
+    if !f.metadata().ok()?.is_file() {
         return None;
     }
     let mut h = blake3::Hasher::new();
