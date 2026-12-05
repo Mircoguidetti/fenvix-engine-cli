@@ -94,3 +94,31 @@ Spec `harness/exam/suites/lerna-lite.json`:
   - The parallel pass took 299.3 s (engine-2), the one-lane re-run 612.8 s of test-file time. Hence 916.7 s against serial 307 s.
 - In a serial run `Date.now()` is the wall clock, and the same directory is shared by every file in sequence, which is harmless.
 - This hazard is also of our making: lanes that are independent in a real run share one virtual instant. It cost about ×3 wall but changed no outcome, and it is routed to the coordinator.
+
+## ironcurtain, re-qualify after the GLOBAL_AGENT_* fix (2026-12-05 03:39-03:46 UTC)
+
+**Harness:** claude/exam-machine 8ddda8927 in `/srv/exam-sb` (`git log -1`: "exam: the job environment drops GLOBAL_AGENT_* …"; 8ddda892 is included). **Engine:** d551a00c, as above. **Machine:** boot 2a361110.
+
+**Not examined: qualify FAIL at the test step.**
+- The install step now passes: `npm ci --foreground-scripts`, and every `prepare` step, exit 0.
+- **Serial run 1:** test exit 1; 7689 passed, **7 failed**, 154 skipped; wall 360.8 s (MEASURED; `/root/exam/sb/ironcurtain-engine/runs/serial-1/job.log`, report `serial-1.report.xml`).
+- The two install failures are kept in `ironcurtain-engine-q1` and `ironcurtain-engine-q2`. None of the three attempts is an exam run.
+
+**The 7 reds and their causes.** All 7 come from the environment the exam gives the test step, not from the app or the engine. The causes are MEASURED: each one was reproduced on an untimed checkout (`/srv/ic-repro`: same sha, same install and prepare in `job.job_env`, the test files run as `runner` with `node_modules/.bin/vitest run --no-file-parallelism`). The failure lines below are from serial run 1.
+
+| Test (file) | First failure line | Cause | Shown by |
+|---|---|---|---|
+| `argument-validation.integration.test.ts` "argument name validation -- real filesystem server"; `mcp-roots-race.integration.test.ts` "MCP roots-expansion race -- handleCallTool retry"; `roots-expansion-bridging.integration.test.ts` "Roots expansion bridges across the relay subprocess" (3) | `spawn mcp-server-filesystem EACCES` (the third: `MCP error -32000: Connection closed`, after `WARNING: Skipping MCP server "filesystem": … spawn mcp-server-filesystem EACCES`) | The tests spawn the command `mcp-server-filesystem` by name. On GitHub the test step is `npm test` (`bash scripts/test.sh` → `npx vitest run`), and npm puts `node_modules/.bin` on PATH, where `mcp-server-filesystem` is (→ `@modelcontextprotocol/server-filesystem/dist/index.js`). The spec runs `node_modules/.bin/vitest` directly, so that directory is not on PATH: ENOENT. Here the error becomes **EACCES** because the job's PATH also carries this session's `/root/.claude/rm-guard/…/refuse`, a directory `runner` cannot search. | Without the rm-guard entry: `spawn … ENOENT`. With `node_modules/.bin` first on PATH as well: all 3 pass |
+| `domain-utils.test.ts` "resolveDefaultGitRemote > returns the origin SSH URL via fallback when no tracking branch" (1) | `expected 'https://github.com/test-org/test-repo…' to be 'git@github.com:test-org/test-repo.git'` | This session's environment sets `GIT_CONFIG_COUNT=3` with `url.https://github.com/.insteadOf` = `git@github.com:` and `ssh://git@github.com/`. `job.job_env` keeps them, so git rewrites the test's ssh origin. A GitHub runner sets none. | Passes with `GIT_CONFIG_*` removed |
+| `socket-path-budget.test.ts` "per-bundle socket path budget > every host-side UDS path stays under macOS sun_path cap …" (1) | `path exceeds macOS sun_path cap: /root/exam/sb/ironcurtain-engine/runs/serial-1/home/.ironcurtain/run/eaa0f084feed/sockets/mitm-proxy.sock: expected 105 to be less than or equal to 104` | The test bounds `$HOME/.ironcurtain/run/<id>/sockets/…` at 104 bytes. The harness's HOME (`<run>/home`, 50 bytes here) is far longer than GitHub's `/home/runner` (12). | Passes with a shorter HOME (`/srv/ic-repro/run-asis/home`, `/tmp/rh`) |
+| `docker-workload/apple-vm-egress-relay.test.ts` "… composes the real package proxy and relay for an exa…" (1) | `listen EINVAL: invalid argument /root/exam/sb/ironcurtain-engine/runs/serial-1/runner_temp/ironcurtain-package-relay-composed-pt40H4/package.sock` | A unix socket under `$TMPDIR` (= `RUNNER_TEMP` = `<run>/runner_temp`) goes past Linux's 108-byte `sun_path`. | Passes with a shorter `RUNNER_TEMP`/`TMPDIR` |
+| `mux-input-handler.test.ts` "MuxInputHandler > handlePaste > returns none in picker browse mode with list focused" (1) | `expected { kind: 'redraw-picker' } to deeply equal { kind: 'none' }` | The picker's browse phase lists the directories of `homedir()` (`src/mux/mux-input-handler.ts:232-254`), and `DOWN` moves focus into the list only if it has entries. The harness's HOME is a new empty directory; GitHub's `/home/runner` holds directories. | `HOME=/tmp/rh` empty: 1 failed of 101. The same with one subdirectory `work`: 101 passed |
+
+**With every fix together** (rm-guard entry and `GIT_CONFIG_*` dropped, `node_modules/.bin` on PATH, short HOME with a subdirectory, short TMPDIR), the 7 files run 137 tests with 0 failed (MEASURED, `/srv/ic-repro/run-fixed2`, `run-fixed` and the mux check above).
+
+**Candidate harness fixes (routed to the coordinator, not made; they are harness changes on claude/exam-machine):**
+1. `job.job_env` also drops `GIT_CONFIG_*`, and PATH entries the test user cannot search.
+2. The ironcurtain spec puts `node_modules/.bin` on PATH, as `npm test` does (or runs the test step through npm).
+3. HOME and RUNNER_TEMP/TMPDIR get GitHub-like short paths, and HOME is not empty.
+
+Fixes 1 and 3 concern every suite run as `test_user`, not only ironcurtain. The queue stops here for ironcurtain until the coordinator decides; no engine run was made.
