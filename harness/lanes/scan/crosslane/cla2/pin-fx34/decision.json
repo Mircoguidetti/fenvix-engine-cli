@@ -1,0 +1,36 @@
+{
+ "counts": {
+  "overlap_unproven": 0,
+  "boundaries_failed": 0,
+  "analyze_m": 0,
+  "prelude_teardown_red": 0,
+  "FP-1a": 1,
+  "FP-1b": 0,
+  "FP-1c": 0,
+  "FP-2": 0,
+  "B4": 0
+ },
+ "wj": [
+  "FP-1 a: F0 (lane 1) wrote /tmp/yt-yh4vtifr; a lane-persistent process looked it up as any",
+  "M6: 1 files unproven (F1: F0 wrote ftr-api.secret (looked up as lib) | F0 wrote ftr-db.secret (looked up as lib) | F0 wrote ftr-web.secret (looked up as lib) | overlap OF0 wrote ftr-api.secret (looked up as lib))"
+ ],
+ "unproven": [
+  "F1"
+ ],
+ "verdict": {
+  "F0": [
+   "PROVEN",
+   ""
+  ],
+  "OF0": [
+   "PROVEN",
+   ""
+  ],
+  "F1": [
+   "UNPROVEN",
+   "F0 wrote ftr-api.secret (looked up as lib) | F0 wrote ftr-db.secret (looked up as lib) | F0 wrote ftr-web.secret (looked up as lib) | overlap OF0 wrote ftr-api.secret (looked up as lib)"
+  ]
+ },
+ "netdoor": [],
+ "red": []
+}

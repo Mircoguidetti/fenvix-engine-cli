@@ -1,0 +1,15 @@
+analyze7: 3 files, PROVEN 1, UNPROVEN 2; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 36; lane-persistent forks: 74
+FP-1: lookups by lane-persistent processes after their pre hold: 100 distinct; network calls: 0
+table writers: 0 files; files with a door: 0
+  FP-1 a: F0 (lane 1) wrote /tmp/yt-yh4vtifr; a lane-persistent process looked it up as any
+files red in their lane: 0
+overlap runs: OF0=PROVEN
+boundary 2: HELD
+unproven files: 1 of 3; with a network or AF_UNIX door (B4): 0
+  reason x1: F* wrote ftr-api.secret
+  reason x1: F* wrote ftr-db.secret
+  reason x1: F* wrote ftr-web.secret
+  reason x1: overlap OF* wrote ftr-api.secret
+JOB -> WJ: FP-1 a: F0 (lane 1) wrote /tmp/yt-yh4vtifr; a lane-persistent process looked it up as any | M6: 1 files unproven (F1: F0 wrote ftr-api.secret (looked up as lib) | F0 wrote ftr-db.secret (looked up as lib) | F0 wrote ftr-web.secret (looked up as lib) | overlap OF0 wrote ftr-api.secret (looked up as lib))
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 0, "analyze_m": 0, "prelude_teardown_red": 0, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 0}
