@@ -160,9 +160,35 @@ Running. Smoke runs (one test file each, MEASURED): backenly install restore 7.4
 load 1.42 s, 4 tests pass; rekey full install 11.69 s, database from copy 0.25 s + key 0.07 s, globalSetup
 migrations ran on the restored copy, 4 tests pass.
 
-## 6. F-3
+## 6. F-3: rekey's per-file setup, broken down (measure only; nothing built)
 
-Pending (a separate rekey run with `vitest_config_f3.mjs`).
+One full rekey run (`fcopy.py f3 rekey-dev__rekey 1`; light-measure's pinned serial command with
+`vitest_config_f3.mjs`, which only timestamps vite-node's module serving and transforms in the main process).
+MEASURED, boot f4e2e597, harness commit 5afd566d; 444 files, 4003 passed / 2 failed / 3 skipped (light-measure's
+serial: the same counts); test wall 1435.89 s.
+
+| part of phase 4 (sum over 444 files) | s | median file (ms) |
+|---|---|---|
+| phase 4 (environmentLoad + prepareDuration + setupDuration + collectDuration) | **134.46** | 293.5 |
+| environment creation (`environmentLoad`) | 0.00 | 0.0 |
+| worker prepare (`prepareDuration`) | 0.06 (first file only) | 0.0 |
+| transform (main-process `_transformRequest`, cache misses, in the file's setup window) | **5.96** | 6.5 |
+| imports (`setupDuration` + `collectDuration` - transform) | **128.45** | 286.2 |
+| of which the setup file `test/setup.ts` (`setupDuration`) | 19.82 | |
+| of which the test file and its imports (`collectDuration`) | 114.59 | |
+| main process serving module requests, cached or not (inside imports) | 8.99 | 13.5 |
+
+- Modules per file: median 592 served to the worker, 1 transformed. In the whole run 233,324 module requests were
+  served and 1,041 transforms ran (6.82 s summed, 6.32 s as a union): with `isolate`, every file re-imports and
+  re-evaluates ~590 modules whose transform is already cached in the main process.
+- The first file carries the cold part: 45 transforms (240 ms) and 59 ms worker prepare in its setup; its window
+  also holds globalSetup (migrations).
+- So per-file setup on rekey is almost all **imports** (module evaluation in the fresh per-file context, plus the
+  rpc round trips; the main process's serving is 9 s of it), not transform (6 s) and not environment creation (0 s).
+- **Not the same total as light-measure:** light-measure measured phase 4 = 229.05 s and a test wall of 1931.93 s
+  (median of 3, boot 7b29fc4f); this run gives 134.46 s and 1435.89 s on the same machine type, another boot
+  (backenly's install is also faster on this boot: 66-70 s vs 101.01 s). One run, not a median; the split above is
+  the result, the absolute seconds are this boot's.
 
 ## Reference values (light-measure, MEASURED on boot 7b29fc4f, commit 1a4cb070 / c6ff65de, medians of 3)
 
