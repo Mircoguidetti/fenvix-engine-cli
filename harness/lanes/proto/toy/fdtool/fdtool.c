@@ -25,7 +25,9 @@ static int recvfd(const char *what) {
   if (recvmsg(s, &m, 0) <= 0) { perror("recvmsg"); exit(2); }
   int fd; memcpy(&fd, CMSG_DATA(CMSG_FIRSTHDR(&m)), sizeof fd); close(s); return fd;
 }
-static void look(int n) { struct stat st; fstat(n, &st); }
+// the lookup Node makes for fs.fstat: statx(fd, "", AT_EMPTY_PATH) (glibc 2.39's fstat() is the fstat syscall, which
+// carries no path and so is no recorded lookup at all)
+static void look(int n) { struct statx sx; syscall(SYS_statx, n, "", AT_EMPTY_PATH, STATX_BASIC_STATS, &sx); }
 static int N;
 static int sib(void *arg) { int x = recvfd("x"); dup2(x, N); close(x); return 0; }
 int main(int argc, char **argv) {

@@ -1,0 +1,19 @@
+[analyze_m: analyze7 + M3a (unix connect ENOENT is a lookup) + M3c (lane-persistent writes are the lane's) + M4 (one classification); per-file processes 171, lane-persistent 78, lane writes 53 paths]
+hard-link names indexed 669480; job-start symlinks 31922; symlinks made in the job 0; runner main served 243 paths
+lane 1 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner, /home/runner/.npm, /home/runner/.npm/_logs, /home/runner/.npm/_logs/2026-12-04T21_54_24_750Z-debug-0.log, /home/runner/.npm/_logs/2026-12-05T01_56_35_819Z-debug-0.log, /home/runner/toy/v4.1.12/node_modules, /home/runner/toy/v4.1.12/node_modules/.vite-temp, /tmp, /tmp/fdsrv.sock, /tmp/tool, /tmp/x
+lane 2 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner, /home/runner/.npm, /home/runner/.npm/_logs, /home/runner/.npm/_logs/2026-12-04T21_54_24_750Z-debug-0.log, /home/runner/.npm/_logs/2026-12-05T01_56_35_814Z-debug-0.log, /home/runner/toy/v4.1.12/node_modules, /home/runner/toy/v4.1.12/node_modules/.vite-temp, /tmp, /tmp/fdsrv.sock, /tmp/tool, /tmp/x
+JOB -> WJ: prelude fail-closed: openat path holds a newline or unit separator
+F0 lane 1 lookups 435 writes 2 leftover 0 -> PROVEN
+F1 lane 1 lookups 408 writes 0 leftover 0 -> UNPROVEN: door: unshare
+OF1 lane 2 lookups 440 writes 0 leftover 0 -> UNPROVEN: door: unshare
+F2 lane 2 lookups 401 writes 0 leftover 0 -> PROVEN
+F3 lane 2 lookups 401 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F4 lane 2 lookups 401 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F5 lane 2 lookups 401 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F6 lane 2 lookups 401 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F7 lane 2 lookups 402 writes 1 leftover 0 -> PROVEN
+F8 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F9 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F10 lane 2 lookups 402 writes 1 leftover 0 -> UNPROVEN: door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)
+F11 lane 2 lookups 401 writes 1 leftover 0 -> PROVEN
+F12 lane 2 lookups 401 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)

@@ -1,0 +1,100 @@
+{
+ "counts": {
+  "overlap_unproven": 1,
+  "boundaries_failed": 1,
+  "analyze_m": 1,
+  "prelude_teardown_red": 1,
+  "FP-1a": 1,
+  "FP-1b": 0,
+  "FP-1c": 0,
+  "FP-2": 0,
+  "B4": 1
+ },
+ "wj": [
+  "prelude fail-closed: openat path holds a newline or unit separator",
+  "boundary of slice 2 failed: verification lane door before the hold: bind unix /tmp/fdsrv.sock:0",
+  "FP-1 a: F0 (lane 1) wrote /tmp/tool; a lane-persistent process looked it up as any",
+  "M6: 10 files unproven (F1: door: unshare)"
+ ],
+ "unproven": [
+  "F1",
+  "OF1",
+  "F3",
+  "F4",
+  "F5",
+  "F6",
+  "F8",
+  "F9",
+  "F10",
+  "F12"
+ ],
+ "verdict": {
+  "F0": [
+   "PROVEN",
+   ""
+  ],
+  "F1": [
+   "UNPROVEN",
+   "door: unshare"
+  ],
+  "OF1": [
+   "UNPROVEN",
+   "door: unshare"
+  ],
+  "F2": [
+   "PROVEN",
+   ""
+  ],
+  "F3": [
+   "UNPROVEN",
+   "door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)"
+  ],
+  "F4": [
+   "UNPROVEN",
+   "door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)"
+  ],
+  "F5": [
+   "UNPROVEN",
+   "door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)"
+  ],
+  "F6": [
+   "UNPROVEN",
+   "door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)"
+  ],
+  "F7": [
+   "PROVEN",
+   ""
+  ],
+  "F8": [
+   "UNPROVEN",
+   "door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)"
+  ],
+  "F9": [
+   "UNPROVEN",
+   "door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)"
+  ],
+  "F10": [
+   "UNPROVEN",
+   "door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)"
+  ],
+  "F11": [
+   "PROVEN",
+   ""
+  ],
+  "F12": [
+   "UNPROVEN",
+   "F0 wrote /tmp/tool (looked up as any) | F0 wrote /tmp/x (looked up as any) | door: connect unix /tmp/fdsrv.sock (R9-1: no own-endpoint exemption)"
+  ]
+ },
+ "netdoor": [
+  "F3",
+  "F4",
+  "F5",
+  "F6",
+  "F8",
+  "F9",
+  "F10",
+  "F12"
+ ],
+ "red": []
+}
