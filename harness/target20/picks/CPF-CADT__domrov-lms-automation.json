@@ -1,0 +1,57 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate\\ isolated\\ integration\\ environment"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-environment",
+   "name": "Validate isolated integration environment",
+   "postgres": "https://raw.githubusercontent.com/CPF-CADT/domrov-lms-automation/cf8b422fa2a12a474bb9f5eb5a8b23d79d441a30/.github/workflows/backend-tests.yml#L82 compose step: docker compose -f integration-testing/compose.integration.yml up (postgres image in docker-compose.yml)",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CPF-CADT/domrov-lms-automation/cf8b422fa2a12a474bb9f5eb5a8b23d79d441a30/.github/workflows/backend-tests.yml#L104 step: npm run test:all",
+     "https://raw.githubusercontent.com/CPF-CADT/domrov-lms-automation/cf8b422fa2a12a474bb9f5eb5a8b23d79d441a30/apps/backend/user/package.json#L12 test:all: cross-env RABBITMQ_INTEGRATION_URL=amqp://integration:integration@127.0.0.1:55672/%2f jest --runInBand --coverage --config jest.all.config.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:all",
+   "library": null,
+   "app_test": "test target: `npm run test:all` in apps/backend/user",
+   "step_env": {},
+   "env": {},
+   "regex": "Validate\\ isolated\\ integration\\ environment",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/CPF-CADT/domrov-lms-automation/cf8b422fa2a12a474bb9f5eb5a8b23d79d441a30/apps/backend/user/package.json#L12",
+  "",
+  ""
+ ]
+}

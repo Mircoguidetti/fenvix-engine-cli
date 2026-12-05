@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api\\ \\(database\\ tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-db",
+   "name": "api (database tests)",
+   "postgres": "https://raw.githubusercontent.com/NPATELGROUP-LTD/Enzo-Interiors/55af97a0947b8a978632a611aab054d9d7ae24e0/.github/workflows/ci.yml#L54 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NPATELGROUP-LTD/Enzo-Interiors/55af97a0947b8a978632a611aab054d9d7ae24e0/.github/workflows/ci.yml#L95 step: npm run test:db",
+     "https://raw.githubusercontent.com/NPATELGROUP-LTD/Enzo-Interiors/55af97a0947b8a978632a611aab054d9d7ae24e0/apps/api/package.json#L23 test:db: tsc -p tsconfig.json && node --test --test-concurrency=1 dist/test-support/smoke.db.test.js dist/test-support/newsletter.db.test.js dist/test-support/client-aut"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:db",
+   "library": null,
+   "app_test": "test target: `npm run test:db` in apps/api",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://enzo:enzo@localhost:5432/enzo_test?schema=public",
+    "S3_ENDPOINT": "http://127.0.0.1:9000",
+    "S3_ACCESS_KEY_ID": "ci-minio",
+    "S3_SECRET_ACCESS_KEY": "ci-minio-secret",
+    "S3_PUBLIC_BUCKET": "enzo-public",
+    "S3_PRIVATE_BUCKET": "enzo-private",
+    "S3_PUBLIC_BASE_URL": "http://127.0.0.1:9000/enzo-public",
+    "JWT_SECRET": "ci-only-jwt-secret-not-for-anything-real",
+    "APP_ENCRYPTION_KEY": "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
+   },
+   "regex": "api\\ \\(database\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/NPATELGROUP-LTD/Enzo-Interiors/55af97a0947b8a978632a611aab054d9d7ae24e0/apps/api/package.json#L23",
+  "",
+  ""
+ ]
+}

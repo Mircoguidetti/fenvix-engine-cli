@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "staging",
+    "develop",
+    "dev",
+    "hackathon"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/PlayHyperia/hyperforge/809290fcb55749f5bfd3ee0def24c52b2d470116/.github/workflows/ci.yml#L53 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PlayHyperia/hyperforge/809290fcb55749f5bfd3ee0def24c52b2d470116/.github/workflows/ci.yml#L131 step: bun run stream:runtime:test",
+     "https://raw.githubusercontent.com/PlayHyperia/hyperforge/809290fcb55749f5bfd3ee0def24c52b2d470116/package.json#L253 stream:runtime:test: node --test scripts/media-runtime.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run stream:runtime:test",
+   "library": null,
+   "app_test": "test target: `bun run stream:runtime:test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://hyperia:hyperia_test@localhost:5432/hyperia_test",
+    "NODE_ENV": "test",
+    "PUBLIC_CDN_URL": "https://assets.hyperia.club"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/PlayHyperia/hyperforge/809290fcb55749f5bfd3ee0def24c52b2d470116/package.json#L253",
+  "",
+  ""
+ ]
+}

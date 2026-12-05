@@ -1,0 +1,18 @@
+{
+ "repo": "Kipnetic/bobblequest",
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "build",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Kipnetic/bobblequest/ef06bf390df599ddc7bd927b6db121758719f82d/.github/workflows/ci.yml",
+   "regex": "build( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

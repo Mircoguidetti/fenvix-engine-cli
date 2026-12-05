@@ -1,0 +1,57 @@
+{
+ "workflow_file": "verify.yml",
+ "workflow_path": ".github/workflows/verify.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/VBTRNK/kut/5eaff4ea461ad6341deb5f096fb816112df48e65/.github/workflows/verify.yml#L100 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VBTRNK/kut/5eaff4ea461ad6341deb5f096fb816112df48e65/.github/workflows/verify.yml#L104 step: npm run test:integration",
+     "https://raw.githubusercontent.com/VBTRNK/kut/5eaff4ea461ad6341deb5f096fb816112df48e65/package.json#L15 test:integration: vitest run --config vitest.integration.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "database",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/VBTRNK/kut/5eaff4ea461ad6341deb5f096fb816112df48e65/vitest.integration.config.mts#L23",
+  "https://raw.githubusercontent.com/VBTRNK/kut/5eaff4ea461ad6341deb5f096fb816112df48e65/vitest.integration.config.mts#L23",
+  ""
+ ]
+}

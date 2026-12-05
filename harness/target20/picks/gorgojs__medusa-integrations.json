@@ -1,0 +1,63 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests",
+   "postgres": "https://raw.githubusercontent.com/gorgojs/medusa-integrations/ba3c42c38b155d2278f943f40e60c29b79d02496/.github/workflows/test.yml#L60 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gorgojs/medusa-integrations/ba3c42c38b155d2278f943f40e60c29b79d02496/.github/workflows/test.yml#L122 step: yarn turbo run test:integration:http test:integration:modules --filter='[origin/main]...' --concurrency=1 --no-cache --force",
+     "https://raw.githubusercontent.com/gorgojs/medusa-integrations/ba3c42c38b155d2278f943f40e60c29b79d02496/examples/all-integrations/apps/backend/package.json#L33 test:integration:http: TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --silent=false --runInBand --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "affected": "https://raw.githubusercontent.com/gorgojs/medusa-integrations/ba3c42c38b155d2278f943f40e60c29b79d02496/.github/workflows/test.yml#L122",
+   "cmd": "yarn turbo run test:integration:http test:integration:modules --filter='[origin/main]...' --concurrency=1 --no-cache --force",
+   "library": null,
+   "app_test": "test target: `yarn turbo run test:integration:http test:integration:modules --filter='[origin/main]...' --concurrency=1 --no-cache --force` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://${{ secrets.DB_USERNAME }}:${{ secrets.DB_PASSWORD }}@localhost:5432/${{ secrets.DB_NAME }}",
+    "SECRETS_JSON": "${{ toJSON(secrets) }}"
+   },
+   "regex": "Integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/gorgojs/medusa-integrations/ba3c42c38b155d2278f943f40e60c29b79d02496/examples/all-integrations/apps/backend/package.json#L33",
+  "",
+  ""
+ ]
+}

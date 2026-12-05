@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vivo-us/tereo/0e3101fd18dcae19f8ef62d0e9addd685d3e5270/.github/workflows/ci.yml#L29 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vivo-us/tereo/0e3101fd18dcae19f8ef62d0e9addd685d3e5270/.github/workflows/ci.yml#L125 step: npx nx run-many -t test:unit --parallel=4",
+     "https://raw.githubusercontent.com/vivo-us/tereo/0e3101fd18dcae19f8ef62d0e9addd685d3e5270/packages/tereo-mcp/project.json#L32 nx @tereo-io/mcp:test:unit: {\"executor\": \"nx:run-commands\", \"options\": {\"command\": \"vitest run\", \"cwd\": \"packages/tereo-mcp\"}}"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx nx run-many -t test:unit --parallel=4",
+   "library": null,
+   "app_test": "test target: `npx nx run-many -t test:unit --parallel=4` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://core:core@localhost:5452/postgres",
+    "SHADOW_DATABASE_URL": "postgresql://core:core@localhost:5452/shadow",
+    "TEST_SHARDS": "4"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/vivo-us/tereo/0e3101fd18dcae19f8ef62d0e9addd685d3e5270/packages/tereo-mcp/project.json#L32",
+  "https://raw.githubusercontent.com/vivo-us/tereo/0e3101fd18dcae19f8ef62d0e9addd685d3e5270/packages/tereo-mcp/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

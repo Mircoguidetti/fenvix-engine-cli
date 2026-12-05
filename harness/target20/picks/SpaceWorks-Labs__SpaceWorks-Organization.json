@@ -1,0 +1,63 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": "tests",
+ "test_job_names": [
+  "tests / Integration\\ and\\ end\\-to\\-end\\ tests\\ \\(PostgreSQL,\\ Redis,\\ browser\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "Integration and end-to-end tests (PostgreSQL, Redis, browser)",
+   "postgres": "https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks-Organization/e7cfaaf09e2a86e2f1b2195ad9954ff596a967f2/.github/workflows/tests.yml#L54 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks-Organization/e7cfaaf09e2a86e2f1b2195ad9954ff596a967f2/.github/workflows/tests.yml#L98 step: npm run test:integration",
+     "https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks-Organization/e7cfaaf09e2a86e2f1b2195ad9954ff596a967f2/package.json#L24 test:integration: vitest run --config vitest.integration.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://sworg:sworg@localhost:5432/sworg_test",
+    "DATABASE_URL": "postgresql://sworg:sworg@localhost:5432/sworg_e2e",
+    "DIRECT_URL": "postgresql://sworg:sworg@localhost:5432/sworg_e2e",
+    "REDIS_URL": "redis://localhost:6379",
+    "TEST_QUEUE_REDIS_URL": "redis://localhost:6379/1",
+    "AUTH_TRUST_HOST": "true",
+    "AUTH_URL": "http://127.0.0.1:3000",
+    "NEXT_PUBLIC_BASE_URL": "http://127.0.0.1:3000",
+    "SUPER_ADMIN_EMAIL": "admin@demo.test",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "tests / Integration\\ and\\ end\\-to\\-end\\ tests\\ \\(PostgreSQL,\\ Redis,\\ browser\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks-Organization/e7cfaaf09e2a86e2f1b2195ad9954ff596a967f2/vitest.integration.config.mts#L30",
+  "https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks-Organization/e7cfaaf09e2a86e2f1b2195ad9954ff596a967f2/vitest.integration.config.mts#L30",
+  ""
+ ]
+}

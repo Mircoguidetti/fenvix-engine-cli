@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci-logigator-api.yaml",
+ "workflow_path": ".github/workflows/ci-logigator-api.yaml",
+ "test_workflow_file": ".github/workflows/ci-logigator-api.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "CI\\ logigator\\-api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "CI logigator-api",
+   "postgres": "https://raw.githubusercontent.com/logigator/logigator/4de4941140d26c92465b8e97f1c36a1eb7a15cf0/.github/workflows/ci-logigator-api.yaml#L41 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/logigator/logigator/4de4941140d26c92465b8e97f1c36a1eb7a15cf0/.github/workflows/ci-logigator-api.yaml#L98 step: yarn run test:api",
+     "https://raw.githubusercontent.com/logigator/logigator/4de4941140d26c92465b8e97f1c36a1eb7a15cf0/package.json#L41 test:api: yarn workspace logigator-api run test",
+     "https://raw.githubusercontent.com/logigator/logigator/4de4941140d26c92465b8e97f1c36a1eb7a15cf0/logigator-api/package.json#L24 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn run test:api",
+   "library": null,
+   "app_test": "test target: `yarn run test:api` in .",
+   "step_env": {},
+   "env": {
+    "YARN_ENABLE_GLOBAL_CACHE": "false",
+    "YARN_ENABLE_MIRROR": "false",
+    "YARN_NM_MODE": "hardlinks-local",
+    "YARN_INSTALL_STATE_PATH": ".yarn/ci-cache/install-state.gz",
+    "HUSKY": "0",
+    "DATABASE_URL": "postgresql://logigator:logigator@localhost:5432/postgres",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "CI\\ logigator\\-api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/logigator/logigator/4de4941140d26c92465b8e97f1c36a1eb7a15cf0/logigator-api/package.json#L24",
+  "https://raw.githubusercontent.com/logigator/logigator/4de4941140d26c92465b8e97f1c36a1eb7a15cf0/logigator-api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

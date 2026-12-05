@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MicroClub-USTHB/HR-Events/4a112fbc2b13eac4f01c438c0ad1fde4e01e8029/.github/workflows/ci.yml#L24 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MicroClub-USTHB/HR-Events/4a112fbc2b13eac4f01c438c0ad1fde4e01e8029/.github/workflows/ci.yml#L50 step: pnpm turbo run test:int",
+     "https://raw.githubusercontent.com/MicroClub-USTHB/HR-Events/4a112fbc2b13eac4f01c438c0ad1fde4e01e8029/apps/api/package.json#L19 test:int: vitest run --config ./vitest.config.int.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test:int",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test:int` in .",
+   "step_env": {
+    "DATABASE_URL_TEST": "postgres://postgres:postgres@localhost:5432/hr_events_test"
+   },
+   "env": {
+    "VITE_API_URL": "http://localhost:4000",
+    "DATABASE_URL_TEST": "postgres://postgres:postgres@localhost:5432/hr_events_test"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/MicroClub-USTHB/HR-Events/4a112fbc2b13eac4f01c438c0ad1fde4e01e8029/apps/api/package.json#L19",
+  "https://raw.githubusercontent.com/MicroClub-USTHB/HR-Events/4a112fbc2b13eac4f01c438c0ad1fde4e01e8029/apps/api/vitest.config.int.ts",
+  "config without a serial key"
+ ]
+}

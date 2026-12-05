@@ -1,0 +1,58 @@
+{
+ "workflow_file": "usecases.yml",
+ "workflow_path": ".github/workflows/usecases.yml",
+ "test_workflow_file": ".github/workflows/usecases.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "report"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "report",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/openstuff-dev/open-purpose/7384ea8e5f2de7be03967c73a88e5ff678c71dd7/.github/workflows/usecases.yml#L25 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openstuff-dev/open-purpose/7384ea8e5f2de7be03967c73a88e5ff678c71dd7/.github/workflows/usecases.yml#L50 step: npx nx run-many -t test --skip-nx-cache -- --reporter=default --reporter=junit --outputFile.junit=test-results.xml",
+     "https://raw.githubusercontent.com/openstuff-dev/open-purpose/7384ea8e5f2de7be03967c73a88e5ff678c71dd7/apps/server/package.json#L10 nx @openpurpose/server:test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx nx run-many -t test --skip-nx-cache -- --reporter=default --reporter=junit --outputFile.junit=test-results.xml",
+   "library": null,
+   "app_test": "test target: `npx nx run-many -t test --skip-nx-cache -- --reporter=default --reporter=junit --outputFile.junit=test-results.xml` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://openpurpose:openpurpose@localhost:5432/openpurpose_test",
+    "PGPASSWORD": "openpurpose",
+    "E2E_DATABASE_URL": "postgres://openpurpose:openpurpose@localhost:5432/openpurpose_e2e",
+    "OPENUSECASE_URL": "${{ vars.OPENUSECASE_URL }}",
+    "OPENUSECASE_TOKEN": "${{ secrets.OPENUSECASE_TOKEN }}"
+   },
+   "regex": "report",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/openstuff-dev/open-purpose/7384ea8e5f2de7be03967c73a88e5ff678c71dd7/apps/server/vitest.config.ts#L6",
+  "https://raw.githubusercontent.com/openstuff-dev/open-purpose/7384ea8e5f2de7be03967c73a88e5ff678c71dd7/apps/server/vitest.config.ts#L6",
+  ""
+ ]
+}

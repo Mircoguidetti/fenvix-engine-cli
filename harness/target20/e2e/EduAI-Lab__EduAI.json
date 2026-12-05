@@ -1,0 +1,30 @@
+{
+ "repo": "EduAI-Lab/EduAI",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-run",
+   "name": "E2E tests \u2014 ${{ matrix.label }}",
+   "file": ".github/workflows/pr-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/EduAI-Lab/EduAI/c3aafcd595e7ac93ab54aaa9776b3db23a9cde22/.github/workflows/pr-tests.yml",
+   "regex": "E2E\\ tests\\ \u2014\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "e2e",
+   "name": "E2E Tests",
+   "file": ".github/workflows/pr-tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/EduAI-Lab/EduAI/c3aafcd595e7ac93ab54aaa9776b3db23a9cde22/.github/workflows/pr-tests.yml",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typpr\u00fcfung,\\ Lint\\ und\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Typpr\u00fcfung, Lint und Tests",
+   "postgres": "https://raw.githubusercontent.com/OpenGewerk/opengewerk-haustechnik/ee69d5ce178cd04f585428cd09445a4b5d21db61/.github/workflows/ci.yml#L272 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenGewerk/opengewerk-haustechnik/ee69d5ce178cd04f585428cd09445a4b5d21db61/.github/workflows/ci.yml#L368 step: nohup sh -c 'pnpm exec turbo run test --only --filter=@opengewerk/platform-server; echo $? > \"$RUNNER_TEMP/foundation-tests.status\"'    > \"$RUNNER_TEMP/foundati",
+     "https://raw.githubusercontent.com/OpenGewerk/opengewerk-haustechnik/ee69d5ce178cd04f585428cd09445a4b5d21db61/packages/catalogue/package.json#L26 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/OpenGewerk/opengewerk-haustechnik/ee69d5ce178cd04f585428cd09445a4b5d21db61/.github/workflows/ci.yml#L368 step `Tests des Fundaments mit Datenbank starten`: nohup sh -c 'pnpm exec turbo run test --only --filter=@opengewerk/platform-server; echo $? > \"$RUNNER_TEMP/foundation-tests.status\"' \\",
+   "cmd": "nohup sh -c 'pnpm exec turbo run test --only --filter=@opengewerk/platform-server; echo $? > \"$RUNNER_TEMP/foundation-tests.status\"'    > \"$RUNNER_TEMP/foundation-tests.log\" 2>&1 &",
+   "library": null,
+   "app_test": "test target: `nohup sh -c 'pnpm exec turbo run test --only --filter=@opengewerk/platform-server; echo $? > \"$RUNNER_TEMP/foundation-tests.status\"'    > \"$RUNNER_TEMP/foundati` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://haustechnik:haustechnik@127.0.0.1:5435/haustechnik_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://haustechnik:haustechnik@127.0.0.1:5435/haustechnik_test"
+   },
+   "regex": "Typpr\u00fcfung,\\ Lint\\ und\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/OpenGewerk/opengewerk-haustechnik/ee69d5ce178cd04f585428cd09445a4b5d21db61/packages/catalogue/package.json#L26",
+  "https://raw.githubusercontent.com/OpenGewerk/opengewerk-haustechnik/ee69d5ce178cd04f585428cd09445a4b5d21db61/packages/catalogue/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

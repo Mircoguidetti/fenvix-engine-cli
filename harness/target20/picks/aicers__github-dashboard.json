@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/aicers/github-dashboard/f2b0e658c6049f61d8a674f2764bdccd79f708ee/.github/workflows/ci.yml#L93 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aicers/github-dashboard/f2b0e658c6049f61d8a674f2764bdccd79f708ee/.github/workflows/ci.yml#L149 step: pnpm run test",
+     "https://raw.githubusercontent.com/aicers/github-dashboard/f2b0e658c6049f61d8a674f2764bdccd79f708ee/package.json#L21 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test",
+   "library": null,
+   "app_test": "test target: `pnpm run test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres@localhost:5432/postgres",
+    "APP_BASE_URL": "http://127.0.0.1:3100",
+    "GITHUB_OAUTH_CLIENT_ID": "${{ secrets.OAUTH_CLIENT_ID }}",
+    "GITHUB_OAUTH_CLIENT_SECRET": "${{ secrets.OAUTH_CLIENT_SECRET }}",
+    "GITHUB_ALLOWED_ORG": "${{ secrets.OAUTH_ALLOWED_ORG }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/aicers/github-dashboard/f2b0e658c6049f61d8a674f2764bdccd79f708ee/package.json#L21",
+  "https://raw.githubusercontent.com/aicers/github-dashboard/f2b0e658c6049f61d8a674f2764bdccd79f708ee/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

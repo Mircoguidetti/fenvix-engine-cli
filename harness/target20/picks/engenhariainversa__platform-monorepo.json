@@ -1,0 +1,58 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/engenhariainversa/platform-monorepo/1c4e069aba8021b7cabbf0aa3b859eaa4ba3a0ca/.github/workflows/deploy.yml#L17 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/engenhariainversa/platform-monorepo/1c4e069aba8021b7cabbf0aa3b859eaa4ba3a0ca/.github/workflows/deploy.yml#L52 step: pnpm turbo run test",
+     "https://raw.githubusercontent.com/engenhariainversa/platform-monorepo/1c4e069aba8021b7cabbf0aa3b859eaa4ba3a0ca/apps/backend/package.json#L9 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:55432/ei_ci",
+    "JWT_SECRET": "ci-only-secret"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:55432/ei_ci",
+    "JWT_SECRET": "ci-only-secret"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/engenhariainversa/platform-monorepo/1c4e069aba8021b7cabbf0aa3b859eaa4ba3a0ca/apps/backend/vitest.config.ts#L13",
+  "https://raw.githubusercontent.com/engenhariainversa/platform-monorepo/1c4e069aba8021b7cabbf0aa3b859eaa4ba3a0ca/apps/backend/vitest.config.ts#L13",
+  ""
+ ]
+}

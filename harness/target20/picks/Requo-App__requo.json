@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\ \\(real\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration (real Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/.github/workflows/ci.yml#L59 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/.github/workflows/ci.yml#L88 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/package.json#L87 test:integration: node scripts/test/check-db.mjs && npm run db:migrate && vitest run tests/integration/ -c config/vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/requo",
+    "BETTER_AUTH_SECRET": "test-secret-at-least-32-characters-long-so-zod-passes",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_BETTER_AUTH_URL": "http://localhost:3000/api/auth",
+    "NEXT_PUBLIC_SUPABASE_URL": "http://localhost:54321",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "test-anon-key",
+    "SUPABASE_SERVICE_ROLE_KEY": "test-service-key"
+   },
+   "regex": "integration\\ \\(real\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/config/vitest.integration.config.ts#L31",
+  "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/config/vitest.integration.config.ts#L31",
+  ""
+ ]
+}

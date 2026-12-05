@@ -1,0 +1,97 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "apps",
+  "api \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "development",
+    "staging",
+    "production"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "apps",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/KitCollective/kit-collective/b41464719d7a718ad7d22722f7a2aa9458ef4d85/.github/workflows/ci.yml#L114 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KitCollective/kit-collective/b41464719d7a718ad7d22722f7a2aa9458ef4d85/.github/workflows/ci.yml#L141 step: pnpm exec turbo run test $PACKAGES --concurrency=1",
+     "https://raw.githubusercontent.com/KitCollective/kit-collective/b41464719d7a718ad7d22722f7a2aa9458ef4d85/apps/admin/package.json#L11 test: vitest run --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec turbo run test $PACKAGES --concurrency=1",
+   "library": null,
+   "app_test": "test target: `pnpm exec turbo run test $PACKAGES --concurrency=1` in .",
+   "step_env": {
+    "PACKAGES": "${{ needs.select.outputs.packages }}"
+   },
+   "env": {
+    "PACKAGES": "${{ needs.select.outputs.packages }}"
+   },
+   "regex": "apps",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/KitCollective/kit-collective/b41464719d7a718ad7d22722f7a2aa9458ef4d85/.github/workflows/ci.yml#L114 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KitCollective/kit-collective/b41464719d7a718ad7d22722f7a2aa9458ef4d85/.github/workflows/ci.yml#L182 step: pnpm --filter @kit/api exec vitest run --shard=${{ matrix.shard }}/2"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @kit/api exec vitest run --shard=${{ matrix.shard }}/2",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @kit/api exec vitest run --shard=${{ matrix.shard }}/2` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "api \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/KitCollective/kit-collective/b41464719d7a718ad7d22722f7a2aa9458ef4d85/apps/admin/package.json#L11",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ \\(NestJS\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": "API (NestJS)",
+   "postgres": "https://raw.githubusercontent.com/femCodersClub-vonage-program/customer-support-logistics/f94078efa03b0bebaf6e41a9d6e3b770b2e5d17d/.github/workflows/ci.yml#L37 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/femCodersClub-vonage-program/customer-support-logistics/f94078efa03b0bebaf6e41a9d6e3b770b2e5d17d/.github/workflows/ci.yml#L71 step: pnpm exec turbo run test --filter=./apps/api",
+     "https://raw.githubusercontent.com/femCodersClub-vonage-program/customer-support-logistics/f94078efa03b0bebaf6e41a9d6e3b770b2e5d17d/apps/api/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec turbo run test --filter=./apps/api",
+   "library": null,
+   "app_test": "test target: `pnpm exec turbo run test --filter=./apps/api` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://app:ci_only_password@localhost:5432/customer_support_logistics_test"
+   },
+   "regex": "API\\ \\(NestJS\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/femCodersClub-vonage-program/customer-support-logistics/f94078efa03b0bebaf6e41a9d6e3b770b2e5d17d/apps/api/vitest.config.ts#L28",
+  "https://raw.githubusercontent.com/femCodersClub-vonage-program/customer-support-logistics/f94078efa03b0bebaf6e41a9d6e3b770b2e5d17d/apps/api/vitest.config.ts#L28",
+  ""
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests\\ \\(Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests (Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Anome-AB/Malarkrets/3c832376ec2e59e3e860fbe79080857a7a3b807f/.github/workflows/ci.yml#L49 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Anome-AB/Malarkrets/3c832376ec2e59e3e860fbe79080857a7a3b807f/.github/workflows/ci.yml#L76 step: bun run test:integration",
+     "https://raw.githubusercontent.com/Anome-AB/Malarkrets/3c832376ec2e59e3e860fbe79080857a7a3b807f/package.json#L11 test:integration: vitest run --config vitest.config.integration.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:integration",
+   "library": null,
+   "app_test": "test target: `bun run test:integration` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/test"
+   },
+   "regex": "Integration\\ tests\\ \\(Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Anome-AB/Malarkrets/3c832376ec2e59e3e860fbe79080857a7a3b807f/vitest.config.integration.ts#L24",
+  "https://raw.githubusercontent.com/Anome-AB/Malarkrets/3c832376ec2e59e3e860fbe79080857a7a3b807f/vitest.config.integration.ts#L24",
+  ""
+ ]
+}

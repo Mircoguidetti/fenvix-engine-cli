@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "production"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/LiveableNG/upward/d6a274f74eede64b6ad8f64ad514c29f13a84264/.github/workflows/ci.yml#L19 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LiveableNG/upward/d6a274f74eede64b6ad8f64ad514c29f13a84264/.github/workflows/ci.yml#L69 step: pnpm turbo run test --filter=@upward/api",
+     "https://raw.githubusercontent.com/LiveableNG/upward/d6a274f74eede64b6ad8f64ad514c29f13a84264/server/apps/api/package.json#L11 test: jest --testPathIgnorePatterns=integration --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test --filter=@upward/api",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test --filter=@upward/api` in .",
+   "step_env": {},
+   "env": {
+    "TURBO_TOKEN": "${{ secrets.TURBO_TOKEN }}",
+    "TURBO_TEAM": "${{ secrets.TURBO_TEAM }}",
+    "DATABASE_URL_TEST": "postgresql://postgres:postgres@localhost:5432/upward_test?schema=public",
+    "DATABASE_URL": "${{ env.DATABASE_URL_TEST }}"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/LiveableNG/upward/d6a274f74eede64b6ad8f64ad514c29f13a84264/server/apps/api/package.json#L11",
+  "https://raw.githubusercontent.com/LiveableNG/upward/d6a274f74eede64b6ad8f64ad514c29f13a84264/server/apps/api/package.json",
+  "config without a serial key"
+ ]
+}

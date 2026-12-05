@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/KnightHacks/forge/99a1e698964a560483c9dc9418ef4efb16aff6c1/.github/workflows/ci.yml#L44 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KnightHacks/forge/99a1e698964a560483c9dc9418ef4efb16aff6c1/.github/workflows/ci.yml#L210 step: pnpm exec turbo run test --filter='!@forge/db'",
+     "https://raw.githubusercontent.com/KnightHacks/forge/99a1e698964a560483c9dc9418ef4efb16aff6c1/apps/2020/package.json#L17 test: vitest run --passWithNoTests --exclude 'e2e/**'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec turbo run test --filter='!@forge/db'",
+   "library": null,
+   "app_test": "test target: `pnpm exec turbo run test --filter='!@forge/db'` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/forge"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/forge"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/KnightHacks/forge/99a1e698964a560483c9dc9418ef4efb16aff6c1/apps/2020/package.json#L17",
+  "",
+  ""
+ ]
+}

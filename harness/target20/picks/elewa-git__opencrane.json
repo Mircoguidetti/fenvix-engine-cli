@@ -1,0 +1,98 @@
+{
+ "workflow_file": "docker.yml",
+ "workflow_path": ".github/workflows/docker.yml",
+ "test_workflow_file": ".github/workflows/docker.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build,\\ test,\\ and\\ lint\\ affected\\ projects",
+  "Database\\ authority\\ proofs"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Build, test, and lint affected projects",
+   "postgres": "https://raw.githubusercontent.com/elewa-git/opencrane/10abd0ef6182f36bec13d8f1358e43b15ead7cd5/.github/workflows/docker.yml#L170 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/elewa-git/opencrane/10abd0ef6182f36bec13d8f1358e43b15ead7cd5/.github/workflows/docker.yml#L267 step: npm run test:agent-style",
+     "https://raw.githubusercontent.com/elewa-git/opencrane/10abd0ef6182f36bec13d8f1358e43b15ead7cd5/package.json#L22 test:agent-style: node --test scripts/__tests__/inline-conditional-check.test.mjs scripts/__tests__/if-body-newline-check.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:agent-style",
+   "library": null,
+   "app_test": "test target: `npm run test:agent-style` in .",
+   "step_env": {},
+   "affected": "https://raw.githubusercontent.com/elewa-git/opencrane/10abd0ef6182f36bec13d8f1358e43b15ead7cd5/.github/workflows/docker.yml#L312",
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/opencrane",
+    "NX_BASE": "${{ needs.prepare.outputs.nx_base }}",
+    "NX_HEAD": "${{ needs.prepare.outputs.nx_head }}",
+    "GUARD_BASE": "${{ needs.prepare.outputs.guard_base }}",
+    "TF_DATA_DIR": "${{ runner.temp }}/opencrane-terraform",
+    "RIPGREP_VERSION": "14.1.1",
+    "RIPGREP_SHA256": "4cf9f2741e6c465ffdb7c26f38056a59e2a2544b51f7cc128ef28337eeae4d8e"
+   },
+   "regex": "Build,\\ test,\\ and\\ lint\\ affected\\ projects",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "database",
+   "name": "Database authority proofs",
+   "postgres": "https://raw.githubusercontent.com/elewa-git/opencrane/10abd0ef6182f36bec13d8f1358e43b15ead7cd5/.github/workflows/docker.yml#L170 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/elewa-git/opencrane/10abd0ef6182f36bec13d8f1358e43b15ead7cd5/.github/workflows/docker.yml#L378 step: npx nx run-many -t test:sql --parallel=1",
+     "https://raw.githubusercontent.com/elewa-git/opencrane/10abd0ef6182f36bec13d8f1358e43b15ead7cd5/apps/opencrane/package.json#L113 nx @opencrane/server:test:sql: {\"executor\": \"nx:run-commands\", \"options\": {\"cwd\": \"apps/opencrane\", \"commands\": [\"sh ../../scripts/run-postgres-authority-tests.sh prisma/tests/authorization-a"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx nx run-many -t test:sql --parallel=1",
+   "library": null,
+   "app_test": "test target: `npx nx run-many -t test:sql --parallel=1` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/opencrane"
+   },
+   "regex": "Database\\ authority\\ proofs",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [
+  ".github/workflows/docker.yml job history_store: runner resolved in libs/backend/server/infra/history-store/project.json; no step starts the app backend"
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/elewa-git/opencrane/10abd0ef6182f36bec13d8f1358e43b15ead7cd5/package.json#L22",
+  "",
+  ""
+ ]
+}

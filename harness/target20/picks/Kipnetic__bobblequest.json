@@ -1,0 +1,96 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test",
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test",
+   "postgres": "https://raw.githubusercontent.com/Kipnetic/bobblequest/ef06bf390df599ddc7bd927b6db121758719f82d/.github/workflows/ci.yml#L53 services.postgres-test.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kipnetic/bobblequest/ef06bf390df599ddc7bd927b6db121758719f82d/.github/workflows/ci.yml#L140 step: bunx turbo run test:coverage",
+     "https://raw.githubusercontent.com/Kipnetic/bobblequest/ef06bf390df599ddc7bd927b6db121758719f82d/apps/api/package.json#L24 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "affected": "https://raw.githubusercontent.com/Kipnetic/bobblequest/ef06bf390df599ddc7bd927b6db121758719f82d/.github/workflows/ci.yml#L120",
+   "cmd": "bunx turbo run test:coverage",
+   "library": null,
+   "app_test": "test target: `bunx turbo run test:coverage` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5434/template_test",
+    "REDIS_URL": "redis://localhost:6380"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5434/template_test",
+    "REDIS_URL": "redis://localhost:6380"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "checks",
+   "name": "checks",
+   "postgres": "https://raw.githubusercontent.com/Kipnetic/bobblequest/ef06bf390df599ddc7bd927b6db121758719f82d/.github/workflows/ci.yml#L53 services.postgres-drizzle.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kipnetic/bobblequest/ef06bf390df599ddc7bd927b6db121758719f82d/.github/workflows/ci.yml#L481 step: bun test scripts/ci",
+     "https://raw.githubusercontent.com/Kipnetic/bobblequest/ef06bf390df599ddc7bd927b6db121758719f82d/package.json#L21 test: turbo run test",
+     "https://raw.githubusercontent.com/Kipnetic/bobblequest/ef06bf390df599ddc7bd927b6db121758719f82d/apps/api/package.json#L21 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "affected": "https://raw.githubusercontent.com/Kipnetic/bobblequest/ef06bf390df599ddc7bd927b6db121758719f82d/.github/workflows/ci.yml#L120",
+   "cmd": "bun test scripts/ci",
+   "library": null,
+   "app_test": "test target: `bun test scripts/ci` in .",
+   "step_env": {},
+   "env": {
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Kipnetic/bobblequest/ef06bf390df599ddc7bd927b6db121758719f82d/apps/api/package.json#L24",
+  "https://raw.githubusercontent.com/Kipnetic/bobblequest/ef06bf390df599ddc7bd927b6db121758719f82d/apps/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

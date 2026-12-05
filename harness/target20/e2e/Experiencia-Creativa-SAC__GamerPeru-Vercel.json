@@ -1,0 +1,18 @@
+{
+ "repo": "Experiencia-Creativa-SAC/GamerPeru-Vercel",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "safety",
+   "name": "Image delivery safety",
+   "file": ".github/workflows/image-delivery.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/Experiencia-Creativa-SAC/GamerPeru-Vercel/8ac918bd01a620cfb543aee17e49870913c6f9a3/playwright.config.ts",
+   "regex": "Image\\ delivery\\ safety( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "workflow_file": "m03-triage-pg18.yml",
+ "workflow_path": ".github/workflows/m03-triage-pg18.yml",
+ "test_workflow_file": ".github/workflows/m03-triage-pg18.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "M03\\ triage\\ over\\ HTTP\\ handlers\\ \\->\\ coordinator\\ \\->\\ JDBC\\ \\->\\ PostgreSQL\\ 18\\.6\\ as\\ a\\ restricted\\ non\\-owner\\ NOBYPASSRLS\\ role"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "triage-pg18",
+   "name": "M03 triage over HTTP handlers -> coordinator -> JDBC -> PostgreSQL 18.6 as a restricted non-owner NOBYPASSRLS role",
+   "postgres": "https://raw.githubusercontent.com/opeshealth/medicuria/3b86974892ed9493a40fd59ba9d61d67ea61fe11/.github/workflows/m03-triage-pg18.yml#L79 step: docker run -d --name medicuria-m03-pg -e POSTGRES_PASSWORD=cc-ci-admin -e POSTGRES_DB=cc_ci -p 127.0.0.1:5432:5432 postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/opeshealth/medicuria/3b86974892ed9493a40fd59ba9d61d67ea61fe11/.github/workflows/m03-triage-pg18.yml#L69 step: node --test tests/m03_emergency_intake_web.test.mjs tests/m03_connected_screens_web.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/m03_emergency_intake_web.test.mjs tests/m03_connected_screens_web.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/m03_emergency_intake_web.test.mjs tests/m03_connected_screens_web.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "MEDICURIA_CC_PG_TEST": "1",
+    "MEDICURIA_CC_TEST_JDBC_URL": "jdbc:postgresql://127.0.0.1:5432/cc_ci",
+    "MEDICURIA_CC_TEST_DB_USER": "medicuria_clinical_runtime",
+    "MEDICURIA_CC_TEST_DB_PASSWORD": "cc-ci-only",
+    "MEDICURIA_CC_TEST_ADMIN_JDBC_URL": "jdbc:postgresql://127.0.0.1:5432/cc_ci",
+    "MEDICURIA_CC_TEST_ADMIN_USER": "postgres",
+    "MEDICURIA_CC_TEST_ADMIN_PASSWORD": "cc-ci-admin"
+   },
+   "regex": "M03\\ triage\\ over\\ HTTP\\ handlers\\ \\->\\ coordinator\\ \\->\\ JDBC\\ \\->\\ PostgreSQL\\ 18\\.6\\ as\\ a\\ restricted\\ non\\-owner\\ NOBYPASSRLS\\ role",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "m18-portal-ci.yml",
+   ".github/workflows/m18-portal-ci.yml"
+  ],
+  [
+   "m33-break-glass-postgres.yml",
+   ".github/workflows/m33-break-glass-postgres.yml"
+  ],
+  [
+   "m33-grant-admin-api-postgres.yml",
+   ".github/workflows/m33-grant-admin-api-postgres.yml"
+  ],
+  [
+   "m33-screens-postgres.yml",
+   ".github/workflows/m33-screens-postgres.yml"
+  ],
+  [
+   "m33-workforce-grant-admin-postgres.yml",
+   ".github/workflows/m33-workforce-grant-admin-postgres.yml"
+  ],
+  [
+   "p03-b0053-postgres-roles.yml",
+   ".github/workflows/p03-b0053-postgres-roles.yml"
+  ],
+  [
+   "p03-exact-contract-pg16-ci.yml",
+   ".github/workflows/p03-exact-contract-pg16-ci.yml"
+  ],
+  [
+   "p03-production-gates.yml",
+   ".github/workflows/p03-production-gates.yml"
+  ],
+  [
+   "p03-real-pg-tls.yml",
+   ".github/workflows/p03-real-pg-tls.yml"
+  ],
+  [
+   "p03-replay-postgres-integration.yml",
+   ".github/workflows/p03-replay-postgres-integration.yml"
+  ],
+  [
+   "p03-session-janitor.yml",
+   ".github/workflows/p03-session-janitor.yml"
+  ],
+  [
+   "p03-staff-session-postgres.yml",
+   ".github/workflows/p03-staff-session-postgres.yml"
+  ]
+ ],
+ "library_skipped": [
+  ".github/workflows/m38-device-client-ci.yml job live-rig: workflow file m38-device-client-ci.yml names a library/SDK/client package; no step starts the app backend"
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/opeshealth/medicuria/3b86974892ed9493a40fd59ba9d61d67ea61fe11/.github/workflows/m03-triage-pg18.yml#L69",
+  "",
+  ""
+ ]
+}

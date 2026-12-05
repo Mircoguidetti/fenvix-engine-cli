@@ -1,0 +1,18 @@
+{
+ "repo": "getopendash/opendash",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end (browser)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/getopendash/opendash/bf068ab91a707ce1639384b7de59224f614fe297/.github/workflows/ci.yml",
+   "regex": "End\\-to\\-end\\ \\(browser\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "Requo-App/requo",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e (Playwright smoke)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/.github/workflows/ci.yml",
+   "regex": "e2e\\ \\(Playwright\\ smoke\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

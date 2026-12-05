@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "example"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "example",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/storytold/tokencraft/c9c1ba107d2738fd7d836f6bafa0bbd9f0734a7e/.github/workflows/ci.yml#L33 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/storytold/tokencraft/c9c1ba107d2738fd7d836f6bafa0bbd9f0734a7e/.github/workflows/ci.yml#L28 step: node --test deploy/cloudflare/gateway-runtime.test.mjs deploy/cloudflare/production-profile.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/storytold/tokencraft/c9c1ba107d2738fd7d836f6bafa0bbd9f0734a7e/.github/workflows/ci.yml#L49 step `Check gateway contracts and run the bundled connector`: cargo run --locked -p tokencraft -- dev --state-dir \"$state_dir\" >\"$RUNNER_TEMP/gateway.log\" 2>&1 &",
+   "cmd": "node --test deploy/cloudflare/gateway-runtime.test.mjs deploy/cloudflare/production-profile.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test deploy/cloudflare/gateway-runtime.test.mjs deploy/cloudflare/production-profile.test.mjs` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "example",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/storytold/tokencraft/c9c1ba107d2738fd7d836f6bafa0bbd9f0734a7e/.github/workflows/ci.yml#L28",
+  "",
+  ""
+ ]
+}

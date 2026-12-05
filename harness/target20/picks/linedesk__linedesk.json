@@ -1,0 +1,63 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test (${{ matrix.part }})",
+   "postgres": "https://raw.githubusercontent.com/linedesk/linedesk/3cdd949123b718e69e4d2a50765f9578fd241e57/.github/workflows/tests.yml#L59 step: docker run -d --name linedesk-test-postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/linedesk/linedesk/3cdd949123b718e69e4d2a50765f9578fd241e57/.github/workflows/tests.yml#L74 step: \"api \"*) part=${PART#api }; pnpm --filter @linedesk/api exec vitest run --shard=\"${part%% of *}/${part##* of }\" ;;"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "\"api \"*) part=${PART#api }; pnpm --filter @linedesk/api exec vitest run --shard=\"${part%% of *}/${part##* of }\" ;;",
+   "library": null,
+   "app_test": "test target: `\"api \"*) part=${PART#api }; pnpm --filter @linedesk/api exec vitest run --shard=\"${part%% of *}/${part##* of }\" ;;` in .",
+   "step_env": {
+    "PART": "${{ matrix.part }}"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://linedesk:linedesk@localhost:5432/linedesk_test",
+    "PART": "${{ matrix.part }}"
+   },
+   "regex": "test\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "part"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (part) https://raw.githubusercontent.com/linedesk/linedesk/3cdd949123b718e69e4d2a50765f9578fd241e57/.github/workflows/tests.yml#L74",
+  "",
+  ""
+ ]
+}

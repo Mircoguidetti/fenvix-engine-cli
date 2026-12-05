@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test \\(22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sint-ai/sint-protocol/4d5ce0566e61fb4cdfb1ffc964ae8f5740293ffe/.github/workflows/ci.yml#L18 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sint-ai/sint-protocol/4d5ce0566e61fb4cdfb1ffc964ae8f5740293ffe/.github/workflows/ci.yml#L84 step: pnpm run test",
+     "https://raw.githubusercontent.com/sint-ai/sint-protocol/4d5ce0566e61fb4cdfb1ffc964ae8f5740293ffe/package.json#L8 test: turbo run test && pnpm run test:integration-gate",
+     "https://raw.githubusercontent.com/sint-ai/sint-protocol/4d5ce0566e61fb4cdfb1ffc964ae8f5740293ffe/package.json#L9 test:integration-gate: node --test scripts/__tests__/integration-gate.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test",
+   "library": null,
+   "app_test": "test target: `pnpm run test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://sint:sint_test_pw@localhost:5432/sint_test",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "build\\-and\\-test \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/sint-ai/sint-protocol/4d5ce0566e61fb4cdfb1ffc964ae8f5740293ffe/package.json#L9",
+  "",
+  ""
+ ]
+}

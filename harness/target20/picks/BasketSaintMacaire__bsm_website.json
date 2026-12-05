@@ -1,0 +1,71 @@
+{
+ "workflow_file": "cd.yml",
+ "workflow_path": ".github/workflows/cd.yml",
+ "test_workflow_file": ".github/workflows/cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/BasketSaintMacaire/bsm_website/8e47d3c2eda795f3f866c27d6b94084018205092/.github/workflows/cd.yml#L13 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BasketSaintMacaire/bsm_website/8e47d3c2eda795f3f866c27d6b94084018205092/.github/workflows/cd.yml#L103 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/BasketSaintMacaire/bsm_website/8e47d3c2eda795f3f866c27d6b94084018205092/backend/package.json#L21 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/BasketSaintMacaire/bsm_website/8e47d3c2eda795f3f866c27d6b94084018205092/.github/workflows/cd.yml#L77 step `Wait for MinIO health`: timeout 30 bash -c 'until curl -sf http://localhost:9000/minio/health/live; do sleep 1; done'",
+   "cmd": "npm run test:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://bsm:ci-test-pass@localhost:5432/bsm_test",
+    "JWT_SECRET": "ci-test-secret",
+    "ADMIN_USERNAME": "admin",
+    "ADMIN_PASSWORD_HASH": "$2a$10$EG.0SdCIs4jzimHKPm5X8eKbgRNinDIxk3BXlKIM/21cmk2971cbe",
+    "EMAILJS_SERVICE_ID": "ci-service",
+    "EMAILJS_PUBLIC_KEY": "ci-public-key",
+    "EMAILJS_PRIVATE_KEY": "ci-private-key",
+    "EMAILJS_TEMPLATE_ID_CONTACT": "ci-template-contact",
+    "CORS_ORIGINS": "http://localhost:5174",
+    "PORT": "3000",
+    "MINIO_ENDPOINT": "localhost",
+    "MINIO_PORT": "9000",
+    "MINIO_USE_SSL": "false",
+    "MINIO_ROOT_USER": "ci-minio",
+    "MINIO_ROOT_PASSWORD": "ci-minio-pass",
+    "MINIO_BUCKET": "bsm-media-ci",
+    "E2E_API_TARGET": "http://localhost:3000",
+    "CI": "true"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/BasketSaintMacaire/bsm_website/8e47d3c2eda795f3f866c27d6b94084018205092/backend/vitest.config.ts#L9",
+  "https://raw.githubusercontent.com/BasketSaintMacaire/bsm_website/8e47d3c2eda795f3f866c27d6b94084018205092/backend/vitest.config.ts#L9",
+  ""
+ ]
+}

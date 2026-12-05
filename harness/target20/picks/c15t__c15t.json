@@ -1,0 +1,63 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "Checks / Database\\ behavior\\ and\\ migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Database behavior and migrations",
+   "postgres": "https://raw.githubusercontent.com/c15t/c15t/acfb255172c120eb3b68b790b55ac1a8d4ce8bc2/.github/workflows/ci.yml#L229 services.postgres.image postgres:16@sha256:33f923b05f64ca54ac4401c01126a6b92afe839a0aa0a52bc5aeb5cc958e5f20",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/c15t/c15t/acfb255172c120eb3b68b790b55ac1a8d4ce8bc2/.github/workflows/ci.yml#L257 step: bun turbo run test --filter=@c15t/backend",
+     "https://raw.githubusercontent.com/c15t/c15t/acfb255172c120eb3b68b790b55ac1a8d4ce8bc2/apps/playground/package.json#L12 test: vitest run --config vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun turbo run test --filter=@c15t/backend",
+   "library": null,
+   "app_test": "test target: `bun turbo run test --filter=@c15t/backend` in .",
+   "step_env": {
+    "C15T_TEST_PG_URL": "postgres://postgres:c15t@127.0.0.1:5432/c15t",
+    "C15T_TEST_MYSQL_URL": "mysql://root:c15t@127.0.0.1:3306/c15t"
+   },
+   "env": {
+    "C15T_TEST_PG_URL": "postgres://postgres:c15t@127.0.0.1:5432/c15t",
+    "C15T_TEST_MYSQL_URL": "mysql://root:c15t@127.0.0.1:3306/c15t"
+   },
+   "regex": "Checks / Database\\ behavior\\ and\\ migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "validation.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/c15t/c15t/acfb255172c120eb3b68b790b55ac1a8d4ce8bc2/apps/playground/package.json#L12",
+  "https://raw.githubusercontent.com/c15t/c15t/acfb255172c120eb3b68b790b55ac1a8d4ce8bc2/apps/playground/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

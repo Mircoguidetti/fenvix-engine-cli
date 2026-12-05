@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/mindoraRwanda/BACKEND-TASK-UPDATE1/f244afebc34e2c5242f44c09e260136189c96fe4/.github/workflows/ci.yml#L223 compose step: docker compose up (postgres image in extracted_all/Mindora_V3-main/docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mindoraRwanda/BACKEND-TASK-UPDATE1/f244afebc34e2c5242f44c09e260136189c96fe4/.github/workflows/ci.yml#L252 step: npx turbo run test ${{ needs.detect-changes.outputs.turbo-filter }}",
+     "https://raw.githubusercontent.com/mindoraRwanda/BACKEND-TASK-UPDATE1/f244afebc34e2c5242f44c09e260136189c96fe4/extracted_all/Mindora_V3-main/apps/admin-service/package.json#L11 test: vitest run --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx turbo run test ${{ needs.detect-changes.outputs.turbo-filter }}",
+   "library": null,
+   "app_test": "test target: `npx turbo run test ${{ needs.detect-changes.outputs.turbo-filter }}` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://mindora:mindora@localhost:5434/mindora",
+    "AUTH_DATABASE_URL": "postgresql://mindora:mindora@localhost:5434/mindora_auth",
+    "USER_DATABASE_URL": "postgresql://mindora:mindora@localhost:5434/mindora_user",
+    "APPOINTMENT_DATABASE_URL": "postgresql://mindora:mindora@localhost:5434/mindora_appointment",
+    "MOOD_DATABASE_URL": "postgresql://mindora:mindora@localhost:5434/mindora_mood",
+    "ADMIN_DATABASE_URL": "postgresql://mindora:mindora@localhost:5434/mindora_admin",
+    "AI_DATABASE_URL": "postgresql://mindora:mindora@localhost:5434/mindora_ai",
+    "NOTIFICATION_DATABASE_URL": "postgresql://mindora:mindora@localhost:5434/mindora_notifications",
+    "REDIS_URL": "redis://localhost:6379",
+    "MONGODB_URI": "mongodb://localhost:27017/mindora",
+    "RABBITMQ_URL": "amqp://mindora:mindora@localhost:5672",
+    "KONG_URL": "http://localhost:8000",
+    "JWT_SECRET": "${{ secrets.JWT_SECRET || 'ci-only-jwt-secret-not-for-production' }}",
+    "REFRESH_SECRET": "${{ secrets.REFRESH_SECRET || 'ci-only-refresh-secret-not-for-production' }}"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/mindoraRwanda/BACKEND-TASK-UPDATE1/f244afebc34e2c5242f44c09e260136189c96fe4/extracted_all/Mindora_V3-main/apps/admin-service/package.json#L11",
+  "",
+  ""
+ ]
+}

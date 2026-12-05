@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ migration\\ integration"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-migration-integration",
+   "name": "Database migration integration",
+   "postgres": "https://raw.githubusercontent.com/agentsea/nautilo/e2361e56adfa28c42f137617ebf600c0149038d1/.github/workflows/ci.yml#L389 services.postgres.image postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agentsea/nautilo/e2361e56adfa28c42f137617ebf600c0149038d1/.github/workflows/ci.yml#L419 step: bun test packages/db/tests/integration/content-access-trigger-migration.integration.test.ts",
+     "https://raw.githubusercontent.com/agentsea/nautilo/e2361e56adfa28c42f137617ebf600c0149038d1/package.json#L11 test: turbo run test --concurrency=1",
+     "https://raw.githubusercontent.com/agentsea/nautilo/e2361e56adfa28c42f137617ebf600c0149038d1/dev/evals/security-research/accountable-fixture/package.json#L1 test: node --test test/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun test packages/db/tests/integration/content-access-trigger-migration.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `bun test packages/db/tests/integration/content-access-trigger-migration.integration.test.ts` in .",
+   "step_env": {
+    "NAUTILO_CONTENT_ACCESS_MIGRATION_TEST_ADMIN_URL": "postgres://postgres:synthetic-admin@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "NAUTILO_CONTENT_ACCESS_MIGRATION_TEST_ADMIN_URL": "postgres://postgres:synthetic-admin@127.0.0.1:5432/postgres",
+    "NAUTILO_TEST_BOLTER_MIGRATIONS": "1"
+   },
+   "regex": "Database\\ migration\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/agentsea/nautilo/e2361e56adfa28c42f137617ebf600c0149038d1/dev/evals/security-research/accountable-fixture/package.json#L1",
+  "",
+  ""
+ ]
+}

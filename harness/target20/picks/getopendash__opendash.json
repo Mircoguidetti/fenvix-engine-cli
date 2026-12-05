@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(core\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests (${{ matrix.name }})",
+   "postgres": "https://raw.githubusercontent.com/getopendash/opendash/bf068ab91a707ce1639384b7de59224f614fe297/.github/workflows/ci.yml#L51 services.postgres.image pgvector/pgvector:pg18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/getopendash/opendash/bf068ab91a707ce1639384b7de59224f614fe297/.github/workflows/ci.yml#L94 step: pnpm turbo run test ${{ matrix.filter }}",
+     "https://raw.githubusercontent.com/getopendash/opendash/bf068ab91a707ce1639384b7de59224f614fe297/apps/web/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test ${{ matrix.filter }}",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test ${{ matrix.filter }}` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_ADMIN_URL": "postgres://opendash_owner:opendash@127.0.0.1:5444/postgres",
+    "TEST_CLICKHOUSE_ADMIN_URL": "http://opendash_owner:opendash@127.0.0.1:8124",
+    "TEST_MYSQL_ADMIN_URL": "mysql://root:opendash@127.0.0.1:3307"
+   },
+   "regex": "Tests\\ \\(core\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "core",
+     "filter": "--filter=@opendash/core"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/getopendash/opendash/bf068ab91a707ce1639384b7de59224f614fe297/apps/web/package.json#L12",
+  "https://raw.githubusercontent.com/getopendash/opendash/bf068ab91a707ce1639384b7de59224f614fe297/apps/web/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

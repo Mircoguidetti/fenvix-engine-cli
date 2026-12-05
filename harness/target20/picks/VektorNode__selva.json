@@ -1,0 +1,56 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / supabase"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "supabase",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/VektorNode/selva/6672ab490d2e1adb36e5cb1d4ed44f5cc071ffa4/.github/workflows/test.yml#L257 step: supabase start",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VektorNode/selva/6672ab490d2e1adb36e5cb1d4ed44f5cc071ffa4/.github/workflows/test.yml#L278 step: pnpm exec turbo run test --filter=@selvajs/supabase-provider --env-mode=loose --force",
+     "https://raw.githubusercontent.com/VektorNode/selva/6672ab490d2e1adb36e5cb1d4ed44f5cc071ffa4/packages/cli/package.json#L42 test: node --check ./bin/cli.js && node --check ./bin/selva.js && node --input-type=module -e \"for (const m of ['./src/cli.js','./src/prompts.js','./src/env.js','./sr"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec turbo run test --filter=@selvajs/supabase-provider --env-mode=loose --force",
+   "library": null,
+   "app_test": "test target: `pnpm exec turbo run test --filter=@selvajs/supabase-provider --env-mode=loose --force` in .",
+   "step_env": {
+    "SELVA_REQUIRE_SUPABASE": "1"
+   },
+   "env": {
+    "SELVA_REQUIRE_SUPABASE": "1"
+   },
+   "regex": "test / supabase",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/VektorNode/selva/6672ab490d2e1adb36e5cb1d4ed44f5cc071ffa4/packages/cli/package.json#L42",
+  "",
+  ""
+ ]
+}

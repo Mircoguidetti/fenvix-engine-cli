@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ \\(RLS\\ policy\\ tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-tests",
+   "name": "Database (RLS policy tests)",
+   "postgres": "https://raw.githubusercontent.com/christ-in-sports/cis-app/75f1ece39ec621d00c2b4d04815cddb786c8e3fe/.github/workflows/ci.yml#L37 step: supabase start",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/christ-in-sports/cis-app/75f1ece39ec621d00c2b4d04815cddb786c8e3fe/.github/workflows/ci.yml#L54 step: npm run test:db",
+     "https://raw.githubusercontent.com/christ-in-sports/cis-app/75f1ece39ec621d00c2b4d04815cddb786c8e3fe/package.json#L13 test:db: jest --config jest.db.config.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:db",
+   "library": null,
+   "app_test": "test target: `npm run test:db` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Database\\ \\(RLS\\ policy\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "jest config https://raw.githubusercontent.com/christ-in-sports/cis-app/75f1ece39ec621d00c2b4d04815cddb786c8e3fe/jest.db.config.js#L21",
+  "https://raw.githubusercontent.com/christ-in-sports/cis-app/75f1ece39ec621d00c2b4d04815cddb786c8e3fe/jest.db.config.js#L21",
+  ""
+ ]
+}

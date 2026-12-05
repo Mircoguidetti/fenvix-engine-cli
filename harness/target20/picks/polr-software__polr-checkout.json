@@ -1,0 +1,54 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "verify",
+ "test_job_names": [
+  "verify / verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/polr-software/polr-checkout/c78ca488547394d5a0e2e252df84dad80d9fc8ee/.github/workflows/ci.yml#L44 compose step: docker compose -f compose.test.yml up (postgres image in compose.test.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/polr-software/polr-checkout/c78ca488547394d5a0e2e252df84dad80d9fc8ee/.github/workflows/ci.yml#L26 step: bun run test:unit",
+     "https://raw.githubusercontent.com/polr-software/polr-checkout/c78ca488547394d5a0e2e252df84dad80d9fc8ee/package.json#L17 test:unit: vitest run __tests__"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:unit",
+   "library": null,
+   "app_test": "test target: `bun run test:unit` in .",
+   "step_env": {},
+   "env": {
+    "POLR_TEST_WORKER_ENTRY": "${{ runner.temp }}/consumer/worker.mjs"
+   },
+   "regex": "verify / verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/polr-software/polr-checkout/c78ca488547394d5a0e2e252df84dad80d9fc8ee/package.json#L17",
+  "https://raw.githubusercontent.com/polr-software/polr-checkout/c78ca488547394d5a0e2e252df84dad80d9fc8ee/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

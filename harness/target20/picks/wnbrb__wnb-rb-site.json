@@ -1,0 +1,57 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.3\\.4\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/wnbrb/wnb-rb-site/606460129629fe23d6a402dcb9bec571e207b656/.github/workflows/test.yml#L13 services.postgres.image postgres:14",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wnbrb/wnb-rb-site/606460129629fe23d6a402dcb9bec571e207b656/.github/workflows/test.yml#L53 step: yarn jest app/javascript"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn jest app/javascript",
+   "library": null,
+   "app_test": "test target: `yarn jest app/javascript` in .",
+   "step_env": {},
+   "env": {
+    "RAILS_ENV": "test"
+   },
+   "regex": "test \\(3\\.3\\.4\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "ruby": "3.3.4"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/wnbrb/wnb-rb-site/606460129629fe23d6a402dcb9bec571e207b656/.github/workflows/test.yml#L53",
+  "https://raw.githubusercontent.com/wnbrb/wnb-rb-site/606460129629fe23d6a402dcb9bec571e207b656/package.json",
+  "config without a serial key"
+ ]
+}

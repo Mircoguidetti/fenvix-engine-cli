@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Multinode"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "Multinode",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/towns-protocol/towns/e6e9f3c3647b763832e0f320e240bb5cdc3e4a3b/.github/workflows/ci.yml#L67 services.postgres-core.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/towns-protocol/towns/e6e9f3c3647b763832e0f320e240bb5cdc3e4a3b/.github/workflows/ci.yml#L471 step: bun run test:ci:multi:ne",
+     "https://raw.githubusercontent.com/towns-protocol/towns/e6e9f3c3647b763832e0f320e240bb5cdc3e4a3b/packages/sdk/package.json#L16 test:ci:multi:ne: vitest run --silent=passed-only --config vitest.config.multi_ne.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/towns-protocol/towns/e6e9f3c3647b763832e0f320e240bb5cdc3e4a3b/.github/workflows/ci.yml#L477 step `Run Stream Metadata Nodes`: bun run --filter @towns-protocol/stream-metadata dev:local_dev > core/run_files/local_dev/stream-metadata/dev.log 2>&1 &",
+   "cmd": "bun run test:ci:multi:ne",
+   "library": "working-directory packages/sdk",
+   "app_test": "test target: `bun run test:ci:multi:ne` in packages/sdk; library target (working-directory packages/sdk) counts: the job starts the app backend",
+   "step_env": {},
+   "env": {
+    "POSTGRES_PASSWORD": "postgres",
+    "PGPASSWORD": "postgres",
+    "USE_DOCKER_CHAINS": "1"
+   },
+   "regex": "Multinode",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [
+  ".github/workflows/ci.yml job Multinode_Ent: test command targets @towns-protocol/sdk; no step starts the app backend",
+  ".github/workflows/ci.yml job Multinode_Ent_Legacy: test command targets @towns-protocol/sdk; no step starts the app backend"
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/towns-protocol/towns/e6e9f3c3647b763832e0f320e240bb5cdc3e4a3b/packages/sdk/package.json#L16",
+  "https://raw.githubusercontent.com/towns-protocol/towns/e6e9f3c3647b763832e0f320e240bb5cdc3e4a3b/packages/sdk/vitest.config.multi_ne.ts",
+  "config without a serial key"
+ ]
+}
