@@ -140,3 +140,23 @@ PROVEN** in the engine's in-process proof, whatever the Node version. What could
 service-level proof outside the process (the lanes' fingerprints, J-4), not the native-addon table.
 Also native in backenly's tree and not audited (not measured here): `bcrypt` 6 (`bcrypt` is a dependency).
 
+
+## J-3b / C5: bcrypt 6.0.0 audited (Amendment 2)
+
+My first C5 verdict (salt from OpenSSL entropy the engine does not control) was wrong about where the salt comes
+from: bcrypt 6 draws it in JavaScript (`crypto.randomBytes(16)`, `bcrypt.js:25` and `:71-77`), which the engine seeds.
+Amendment 2's two measurements:
+
+| | result | label |
+|---|---|---|
+| (a) native part alone between markers (fixed salt bytes; gen_salt, hash, compare, sync and async, 20 each) | `read 60 write 60` (threadpool wake-up fd), no `getrandom`, no random-device open | MEASURED, `j3/bcrypt_native_probe.js` under strace |
+| (b) under the engine, `bcrypt.hash('pw', 4)`: same seed twice | same hash, verify IDENTICAL | MEASURED, `node/test/bcrypt-audit.test.js` |
+| (b) another seed (`--det-seed=1`) | another hash | MEASURED |
+| (b) the entropy event | `crypto.randomBytes` at `<deps>/bcrypt/bcrypt.js:71`, `16:<digest>` | MEASURED |
+| bcrypt 6.0.0 before the table change | NOT PROVEN, `reasons: native=1` | MEASURED |
+| bcrypt 5.1.1 (real install, its own binary) after the change | NOT PROVEN, `reasons: native=1` | MEASURED |
+
+So bcrypt 6.0.0 enters `NODE_AUDITED_NATIVE_VERSIONED` at its exact version (`cargo test`: 205 passed, new test
+`bcrypt_is_audited_only_at_6_0_0`; `node --test test/bcrypt-audit.test.js`: 2/2). Evidence in docs/NATIVE-AUDITS.md.
+A salt drawn before the streams are seeded is a real, observed draw (seeds.js:10-14, DECLARED from the source): its
+digest is in the fingerprint, so it cannot come out identical by itself.

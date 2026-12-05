@@ -828,6 +828,12 @@ pub const NODE_AUDITED_NATIVE_VERSIONED: &[(&str, &str)] = &[
     // loads it before the first test runs. Measured at 1.13.0 only (block J, J-1: before it, the path match
     // accepted any version).
     ("/node_modules/@unrs/resolver-binding-", "1.13.0"),
+    // bcrypt 6 (block J, Amendment 2 of the J card): its salt is drawn in JavaScript (`bcrypt.js`:
+    // `crypto.randomBytes(16)` passed to `gen_salt`), which the engine seeds per test; its native part makes no
+    // `getrandom` and opens no random device (MEASURED, strace between markers around gen_salt, hash and compare:
+    // read/write on the threadpool's wakeup fd only); under the engine `bcrypt.hash(pw, 4)` gives the same hash at the
+    // same seed and another at another seed, with a 16-byte entropy event. Evidence in docs/NATIVE-AUDITS.md.
+    ("/node_modules/bcrypt/", "6.0.0"),
 ];
 
 /// Whether the addon at this path is one of the audited ones ([`NODE_AUDITED_NATIVE`], or
@@ -840,9 +846,15 @@ pub fn node_native_audited(path: &str) -> bool {
     for (marker, version) in NODE_AUDITED_NATIVE_VERSIONED {
         // the LAST occurrence: a pnpm store path nests node_modules, and the package is the innermost one
         if let Some(i) = norm.rfind(marker) {
-            let rest = &norm[i + marker.len()..];
-            let Some(slash) = rest.find('/') else { return false };
-            let pkg_dir = &norm[..i + marker.len() + slash];
+            // a marker ending in '/' names the package directory itself; otherwise the package name continues
+            // up to the next '/' (`@unrs/resolver-binding-linux-x64-gnu`)
+            let pkg_dir = if marker.ends_with('/') {
+                &norm[..i + marker.len() - 1]
+            } else {
+                let rest = &norm[i + marker.len()..];
+                let Some(slash) = rest.find('/') else { return false };
+                &norm[..i + marker.len() + slash]
+            };
             return package_version(pkg_dir).as_deref() == Some(*version);
         }
     }
@@ -1832,6 +1844,22 @@ mod tests {
     fn a_native_extension_is_controlled_only_when_it_was_audited() {
         assert!(CONTROLLED_NATIVE.contains(&"detpy._core"));
         assert!(!CONTROLLED_NATIVE.contains(&"lxml.etree"));
+    }
+
+    #[test]
+    fn bcrypt_is_audited_only_at_6_0_0() {
+        let tmp = tempfile::tempdir().unwrap();
+        let mk = |root: &std::path::Path, name: &str, version: &str| -> String {
+            let pkg = root.join("node_modules").join(name);
+            std::fs::create_dir_all(pkg.join("prebuilds/linux-x64")).unwrap();
+            std::fs::write(pkg.join("package.json"), format!("{{\"version\":\"{version}\"}}")).unwrap();
+            pkg.join("prebuilds/linux-x64/bcrypt.glibc.node").to_string_lossy().into_owned()
+        };
+        assert!(node_native_audited(&mk(&tmp.path().join("a"), "bcrypt", "6.0.0")));
+        assert!(!node_native_audited(&mk(&tmp.path().join("b"), "bcrypt", "5.1.1")));
+        assert!(!node_native_audited(&mk(&tmp.path().join("c"), "bcrypt", "6.0.1")));
+        // a package whose name merely starts with "bcrypt" is not bcrypt
+        assert!(!node_native_audited(&mk(&tmp.path().join("d"), "bcrypt-native", "6.0.0")));
     }
 
     #[test]

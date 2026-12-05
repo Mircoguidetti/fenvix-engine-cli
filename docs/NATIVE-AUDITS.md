@@ -53,6 +53,36 @@ Limits of this audit, written down rather than implied:
   MEASURED: unrs 1.11.1 under jest 30.5.2 gives `NOT PROVEN` 24 of 24 (`node/test/jest30-unrs-audit.test.js`);
 * it is a measurement of the syscalls this extension makes while resolving, not a proof about its code.
 
+### `bcrypt` 6.0.0 (block J, Amendment 2 of the J card)
+
+Why it matters: backenly (`lib/auth/password.ts`) hashes passwords with `bcrypt.hash(password, rounds)`; without an
+audit every file that loads it is NOT PROVEN.
+
+Where its salt comes from (READ, `bcrypt.js` of 6.0.0): `genSalt`/`genSaltSync` draw `crypto.randomBytes(16)` in
+JavaScript and pass the bytes to the native `gen_salt`. The engine's `seeds.js` replaces `crypto.randomBytes` with a
+per-test seeded stream by default and records each draw as an `entropy` event.
+
+Measurements (2026-12-05, this container, linux-x64 glibc prebuild, node 22.23.5):
+
+* the native part alone (`harness/jest-lanes/j3/bcrypt_native_probe.js`: the binding's `gen_salt_sync`, `gen_salt`,
+  `encrypt_sync`, `encrypt`, `compare_sync`, `compare` with FIXED salt bytes, 20 rounds each) under `strace -f` over
+  `getrandom, openat, open, read, write, getpid, statx, clock_gettime, socket, connect`, between two markers:
+  `read 60  write 60` -- the libuv threadpool's wake-up fd, one pair per asynchronous call -- and nothing else: no
+  `getrandom`, no `/dev/urandom` or `/dev/random` open, no clock, no socket;
+* under the engine (`node/test/bcrypt-audit.test.js`, jest 30.5.2, `--det-workers=1`): `bcrypt.hash('pw', 4)` gives
+  the same hash in two runs at the same seed (verify IDENTICAL), a different hash with `--det-seed=1`, and the trace
+  carries `entropy crypto.randomBytes <deps>/bcrypt/bcrypt.js:71 16:<digest>`;
+* the whole JS+native path earlier (`bcrypt_probe.js`): `getpid` per `genSalt` (OpenSSL's fork check inside Node's
+  real `randomBytes`, when the engine is not running), no `getrandom` after start.
+
+The argument: the only outside input of a salt is the 16 bytes, and those are the engine's seeded stream. A draw made
+before the streams are seeded is a real draw, observed with its digest in the fingerprint (seeds.js), so it cannot
+pass as identical.
+
+Limits: version 6.0.0 only, enforced (`NODE_AUDITED_NATIVE_VERSIONED`, marker `/node_modules/bcrypt/`; bcrypt 5.1.1
+is NOT PROVEN, MEASURED by the same test); linux-x64 glibc prebuild measured; a measurement of its syscalls, not a
+proof about its code.
+
 ### `node:wasi` (not an addon, but the same question)
 
 `node:wasi` is a builtin, so it is the accounting table's business and not this file's, but the judgement is of
