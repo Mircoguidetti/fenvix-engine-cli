@@ -258,3 +258,71 @@ The coordinator's read (03:00), run in the same gap under `nice -n 19`, read-onl
 - 8 of the 444 test files call `vi.useFakeTimers`, 6 of them with `toFake: ['Date']` (e.g. `mfa-replay.test.ts:47`, `session-stamp-same-instant.test.ts:44`, `sign-in-lockout.test.ts:253`), each within its own tests.
 - Unitae, by contrast, freezes Date for its fixtures (`vi.useFakeTimers({ toFake: ['Date'], now: REFERENCE_NOW })`).
 - **So rekey's time noise comes from both clocks:** Postgres's `CURRENT_TIMESTAMP` (4 columns) and the live JS clock (4 columns). The larger share is random: Prisma's client-side cuids, the values derived from them, and crypto-random tokens and keys (22 columns).
+
+## PZ1 detjs in the lane (scan-b, 2026-12-05)
+
+The coordinator's order (03:50, amended 03:54 and 04:09): rekey 1/4 with `SERIAL2=1`, on the lanes harness b3439cb, with the job's test command under detjs d551a00c. It is a prototype, not an exam run, and nothing else ran on the machine during it.
+
+**Result: stopped at check (a). detjs and the harness's reset-hold hook conflict: both lanes hang at the F0 reset hold.**
+
+**Run.**
+- `/srv/pz1/pz1.sh` (copied to `scan-out/rekey-pz1/pz1.sh`), into `/srv/tri/rekey-pz1-1`, started 03:56:13 UTC. It is rk-det.sh with two changes: the scratch harness `/srv/pz1`, and CAPDUMP `F36 F2 F3 F4 F8` plus `F9:security_events` … `F35:security_events`.
+- **Harness: b3439cb** (`/srv/pb34` copied to `/srv/pz1`). Only `rekey/testenv.sh` `testcmd` is changed (copied to `scan-out/rekey-pz1/testenv.sh`):
+  `env FENVIX_HOME=/root/exam/fenvix-home /root/exam/fenvix-home/bin/fenvix-run node --project . --runner vitest --out $(dirname <json>)/fenvix-out --cache $(mktemp -d /tmp/fxc.XXXXXX) -- run --shard=1/4 --reporter=default --reporter=json --outputFile.json=<json> --det --det-epoch=2025-01-01T00:00:00Z --det-disable=order,isolation,net,fs --det-workers=1`
+- **The change, by name:**
+  - The coordinator's detjs flags go after `--`, where `fenvix-run node` passes runner arguments on to detjs. `--det` is detjs's own switch; `fenvix-run` has none.
+  - `--det-workers=1`: rekey runs as one fork by its config file, which detjs's lane default does not read, so detjs would otherwise run several files at once across the harness's per-file holds.
+  - A fresh empty `--cache` per invocation, so nothing can be reused.
+  - `--out` next to the json report.
+  - `FENVIX_JOB_SERVICES` is not set (declared services would put detjs on the real clock).
+- **The epoch is in effect:** `epoch_ns` 1735689600000000000 = 2025-01-01T00:00:00Z (serial `fenvix-out/summary.json`).
+- **The first start (03:54) used detjs's defaults.** It was stopped at its serial step, as the amendment ordered, and its numbers do not count (`/srv/tri/rekey-pz1-void-defaults`).
+
+**What ran** (MEASURED, boot 2a361110, 4 CPU, 16087 MiB):
+
+| Phase | ms |
+|---|---|
+| prep | 5539 |
+| pgcopy | 2002 |
+| store | 27 |
+| index | 14040 |
+| prelude | 52888 |
+
+- **The configured serial reference** (`run/serial`, under detjs) completed: exit 1, wall 358724 ms (the saved det run's serial: 258577 ms).
+- **The pre hold, on the main's ack FIFO, worked.**
+- **Lanes 1 and 2** (lane mode, SERIAL2) each reached the reset hold of their first file, F0 (`test/access-control.test.ts`):
+  - Their `holdtimes` record `rarr F0` at …451 and `rack F0` at …455 (ns), i.e. the harness acked F0 at 04:04:15.
+  - Each wrote `rfp-F0.items`.
+  - Then nothing more: no new hold for 301 s (stall watch), both consoles unchanged since 04:04:09, 0 % CPU.
+- Stopped at 04:10, as the order says; no workaround. No OOM: node peak RSS 438312 kB (VmRSS, sampled every 10 s).
+
+**The conflict, MEASURED** (process state, then the code that explains it):
+- **The worker** (`node (vitest 1)`, pid 22949; the same in lane 2, pid 22950): main thread in `wait_for_partner`, syscall 257 `openat(AT_FDCWD, "/run/fenvix/rack", O_RDONLY|O_CLOEXEC)`. It is opening the reset-hold ack FIFO again.
+- **The harness** (`run_lane_m.sh` 1 / 2, pids 21625 / 21626): `openat("/lanes/<n>/ctl/hold", O_RDONLY)`, waiting for the worker's next hold.
+- **Mechanism:**
+  - The harness's reset hook (`patch_vitest.py` RHOLD, in `@vitest/runner`) writes `R F0` to `/run/fenvix/hold` and then reads `/run/fenvix/rack` with `fs.openSync(p, 'r')`.
+  - Under detjs's cache capture, `fs.openSync` with a read flag first records the path as an input: `cache/capture.js` `open('r')` → `cap.read(path, 'f')` → `dep('f', abs)` → `native.fileDigest(abs)`, which **reads the file to hash it, before the real open**.
+  - On a FIFO, that digest read consumes the harness's `ok`. The real `openSync` then waits for a writer that has already written and gone.
+  - The same holds for any FIFO a test process opens for reading. It does not depend on `--det-disable`: `fs` is disabled, but cache capture is on, because `fenvix-run` passes `--det-cache`.
+- **The first failure line:** there is no failure line, the run hangs. The last lines are the worker blocked in `openat("/run/fenvix/rack")`, and `rack F0` in `holdtimes` with no `rarr F1`.
+- **Check (a): FAIL.** `serial2.txt` was never written, and `rfp-F<k>.items` reached only F0 in rec/1 and rec/2 (saved det run: 108 of 110 cuts). So (b), (c), (d) and the noise columns were not measured.
+
+**What the serial reference shows about detjs here** (its own output, MEASURED; not part of the checks above):
+
+| | detjs serial (PZ1) | saved det run serial |
+|---|---|---|
+| Tests | 1036 | 1036 |
+| Failed | **15** | 1 (`ssrf-guard`, DNS, red serially) |
+| NOT PROVEN | all 1036 (guard: `native service client: prisma library engine`, Postgres undeclared) | – |
+
+- **14 reds appear under detjs only.** `fenvix-run`'s single-test rerun found 1 flaky (`auth-lifecycle-outbox` "a password change whose event cannot be written keeps the old password" passes alone); 13 stayed red. First lines:
+  - `support-cases.test.ts` (3), `support-cases-surfaces.test.ts`: `expected 1735689600008 to be greater than 1796443217965`. A JS-side stamp on the 2025-01-01 virtual epoch against a Postgres `now()` stamp of the real 2026-12-05. **The two clocks disagree.**
+  - `app-stats.test.ts`: `expected +0 to be 2` (a 30-day window). `custom-email-topics-and-recipients.test.ts`: `expected 3 to be +0` (a time filter). `usage-idempotency.test.ts` (2): `expected 201 to be 402`, `expected 400 to be 201` (billing month).
+  - `end-user-ban.test.ts`, `unverified-operator-claim.test.ts`: `MFA_CHALLENGE_INVALID … invalid or expired` (expiry across the two clocks).
+  - `operator-account-enumeration.test.ts`: `expected 0.001 to be greater than 0.01` (measured duration on the virtual clock).
+  - `checkout-provider-binding.test.ts`: `Cannot read properties of undefined (reading 'accessToken')`.
+  - `auth-lifecycle-outbox.test.ts`, `support-cases.test.ts` "secret key …": `Test timed out in 15000ms`.
+  - These are engine-only reds of ours (a virtual JS clock against a live database clock). They are routed, not fixed.
+- **One more wrapper conflict:** `fenvix-run`'s failure reruns ("once more, alone") pass the job's `--outputFile.json` again, so the job's `results.json` ends as the last rerun's (1 file, 8 tests). The run's outcomes are in `fenvix-out/outcomes.json` (1021 passed, 15 failed). Inside the harness, the lanes' `results.json` would be overwritten the same way.
+
+**Also asked, not measured because of the stop:** the per-column detjs `random`/`time` events (c.1), and the first hold where serial A's extra security_events row appears (c.2). The latter does not need detjs; it can come from the cross-run probe's `F9`-`F35` dumps if they are added there (not ordered for I4, so not added).
