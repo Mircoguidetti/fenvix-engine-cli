@@ -228,6 +228,19 @@ function makeRunner(Base, realm = globalThis) {
       concur.finish(ctx);
     }
 
+    /**
+     * A test that skips itself from its body (`ctx.skip()`, a PendingError): @vitest/runner's runTest returns on that
+     * path before `onAfterRunTask` ("skipped with new PendingError"), so the test ends here, skipped, after its
+     * afterEach hooks. Without it the test stayed open and was closed as `interrupted` (an error; plur 2026-12-05).
+     */
+    async onAfterRetryTask(test, info) {
+      if (super.onAfterRetryTask) await super.onAfterRetryTask(test, info);
+      if (!this.__det.active || !test.result || !(test.result.pending || test.result.state === 'skip')) return;
+      const ctx = this.__det.ctx.get(test);
+      if (ctx) this.__endConcurrent(test, ctx, 'skipped');
+      else if (STATE.testId !== null) this.__end(test, STATE.testId, 'skipped');
+    }
+
     onAfterRunTask(test) {
       const ctx = this.__det.active ? this.__det.ctx.get(test) : undefined;
       if (ctx) this.__endConcurrent(test, ctx, outcomeOf(test));
