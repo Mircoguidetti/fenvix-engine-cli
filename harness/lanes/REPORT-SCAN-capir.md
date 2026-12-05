@@ -1241,3 +1241,130 @@ The coordinator's RL4 order (08:02), for capir, with the round-2 patches P2-B2, 
 **CR1 and RL4 on capir:** the column-level answer ("CR1 column read-set" above: 92 of 92 READ, S 1) comes from the CR1 run, /srv/cr1/capir-1. That run had ended (08:36Z) before RL4's harness changes were ordered, so the row-level answer is this RL4 run's.
 
 Scripts and outputs are in harness/lanes/scan-out/capir-rl4/: rl4c.py (and its diff from unitae's rl4.py), rl4comb.py, runcap.sh, runcap2.sh, offcap.sh, rl4n.sh, the run's run_lane_m.sh, each database's pass output, the combined outputs and capir.rl4comb.json.
+
+## Re-probe on e261299
+
+The coordinator's order (18:45), from new-brain main e5110cf, main-eng-review-determinism-outcome-20261205.md R2-21: capir's re-probe on M0's pin **e261299** (claude/m0-lanes). The pin carries:
+- the cross-lane fix: stages 1-2, O1, the fd carry-over;
+- the reset-hold fix: RH-A2, and RH-A3 with its 3000 ms bound;
+- NF-1 and NF-2.
+
+This run is the exam of both fixes. Everything is MEASURED against the 84942cf probe (/srv/tri/capir-p84, "Probe on 84942cf") and the E5 lane runs (/srv/tri/e5/cc-lane1-\*, "E5 probe").
+
+**How it ran:**
+- **Engine:** `git archive e261299 harness/lanes/proto`, unchanged, into a new scratch directory (eng-e261299).
+  - The capir app folder is claude/scan-c's, as for the 84942cf probe. It differs from the pin only inside the app folder: job.sh, files.sh and left_out.txt, which the pin lacks, plus Node 22.23.5 and `pnpm backend:ci` in setup.sh and testenv.sh.
+  - The container had restarted (boot 47ee5ef9), so the pin's own prereqs.sh ran first: tracefs 722 events, io_uring_disabled 2, bpftrace v0.20.2, docker 29.9.3.
+- **Scripts:** the same as before, with only the engine path changed (scan-out/capir-pe26/; the diffs are the path and the header line). re26.sh ran them in a row:
+  1. the 2-lane probe: pe26.sh, which is probe84.sh;
+  2. F6: e5b.sh, which is e5.sh, kind lane1, capirTestClient alone, 3 runs;
+  3. the serial reference: capir/serial.sh, 3 runs, on this boot.
+- **Machine, MEASURED (machine.json):** 4 CPU Intel(R) Xeon(R) Processor **@ 2.10GHz**, 16087 MiB, kernel 6.18.44-fc-v1252. The 84942cf probe ran on a 2.30GHz CPU, boot 31b8d0a2. **This is a different host, so walls compare only within each machine.**
+- **Traces:** trace, trace-v2 and trace-wj: 0 Lost lines, each ending in `Z end`. sensor-stop: wait-status 0 for both lane traces.
+
+**Verdict:** next `wj`. analyze7 finds 42 files: **PROVEN 0, UNPROVEN 42**. 84942cf had PROVEN 12, UNPROVEN 30.
+
+**Why every file is UNPROVEN: a leaker the engine makes, not the app.**
+- 40 files carry `after a leaker (F1 left 1995 1705 pg_isready host=?)`. That is every file after F1, in both lanes.
+- Lane 1's process list at F1's end hold (rec/1/ps-F1.txt, copied to scan-out/capir-pe26/ps-F1-lane1.txt) is:
+
+  ```
+  1705 1 bash host=30570
+  1724 1705 postgres host=30593
+  ... (the copy server's postgres children) ...
+  1995 1705 pg_isready host=?
+  ```
+
+- **Host pid 30593 is the reset hold's copy server.** The trace shows it exec'ing `/usr/sbin/chroot`, `/usr/bin/env`, `/usr/local/bin/gosu` and `/usr/local/bin/postgres`. Bash 1705 (host 30570) is its parent.
+- **`pg_isready` is the copy server's readiness loop** in run_lane_m.sh's `snapfp_after` (line 102: `for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15433 && break; ...`).
+  - Under RH-A2 the hold releases first, and this part (the copy server, svcfp, CAPDUMP, the teardown) runs while the file's tests run.
+- **How it becomes a leak:** at F1's end hold the loop's `pg_isready` was still listed but had already exited, so its host pid is unknown (`host=?`). analyze_m.py's M4 rule (`_perfile_left`) counts a leftover with an unknown host pid as a per-file leak. Only F1's snapshot caught one.
+- **My reading, not proven:** this is the engine's own process, and a race between the background after-part of RH-A2 and the end-hold process list. It is an engine matter. I changed nothing.
+- **The fd carry-over fix:** `fd carry-over F<k>: 0 lookups carried` for all 42 files.
+
+**Lane-2 UNPROVEN files, with their remaining reasons** (22 of 22: OF19 and F20..F40):
+
+| reasons | files |
+|---|---|
+| after a leaker (F1) only | 18: F20 F22..F36 F38 F40 |
+| after a leaker (F1) + door: connect loopback 127.0.0.1:PORT (R9-1: no own-endpoint exemption) | 3: OF19, F21, F39 |
+| after a leaker (F1) + door: connect 8.8.8.8:53 and 8.8.4.4:53 | 1: F37 |
+
+- **The cross-lane reasons are gone.** On 84942cf, all 22 lane-2 files read /tmp paths that lane-1 files wrote, and all 22 read Postgres data files that F14, F17 and F19 "wrote". Here no lane-2 line names a lane-1 write.
+- **Apart from the leaker, lane 2's doors are exactly the a+b estimate's 4 files** ("Cross-lane estimate": OF19, F21, F39 loopback; F37 DNS).
+- **Lane 1:**
+  - 12 files have only the leaker: F2 F3 F5 F6 F7 F8 F10 F12 F13 F14 F15 F16. That is 84942cf's 12 PROVEN files exactly.
+  - F0 F1 F4 F9 F11 F17 F18 F19 have loopback doors, as on 84942cf. F0 also has `door: connect job-start port N`.
+
+**Every JOB -> WJ reason** (decision.txt; trigger counts `{"overlap_unproven": 1, "boundaries_failed": 1, "analyze_m": 1, "prelude_teardown_red": 1, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}`):
+1. `a record of no known namespace: P 636437740811 4026531832 22793 22793 openat -100 0 3 7f202aaf75b0 836238386315 0 (and 1 more)`.
+   - Two records of pid 22793 in mount namespace 4026531832, outside the lanes. The trace has no exec or fork of 22793, so its program is not known.
+2. `lane 1 runner main exit 1 (prelude or teardown red)`: lane 1's 3 red tests, below.
+3. `boundary of slice 2 failed: service fingerprint (canon) differs`.
+4. `FP-1 a: F2 (lane 1) wrote /tmp/lab-consumer-gUUvat; a lane-persistent process looked it up as any`.
+5. `M6: 42 files unproven`.
+- **Gone since 84942cf:** the netlink `sendmsg`, the `/proc/self/fd` magic-link open, and both R10-2 teardown lookups.
+- **New since 84942cf:** reason 1.
+
+**Reset holds, MEASURED** (holdtimes `rack − rarr`, by the pin's holdwait.py; scan-out/capir-pe26/holdwait.txt):
+
+| run | fingerprint-copy holds: n, p50, max (ms) | other holds: n, p50, max (ms) |
+|---|---|---|
+| e261299 probe | 2, 1365, 1421 | 40, 3, 12 |
+| e261299 F6 runs 1 / 2 / 3 | 1, 1534 / 1518 / 1541 | 0 |
+| 84942cf probe | 2, 10615, 10656 | 40, 2, 5 |
+| E5 cc-lane1 runs 1 / 2 / 3 (84942cf) | 1, 10124 / 9458 / 9137 | 0 |
+
+**No hold goes over the 3000 ms bound.** The longest is 1541 ms, about a seventh of 84942cf's.
+
+**Walls, MEASURED** (ms; the serial reference is 3 runs of capir/serial.sh on this boot):
+
+| | e261299 (2.10GHz) | 84942cf probe (2.30GHz) |
+|---|---|---|
+| lanes phase (the lane wall) | 697366 | 537637 |
+| job wall (proto_m.sh wall_ms, prep to WJ end) | 2142390 | 1535549 |
+| phases | prep 18588, pgcopy 11011, index 130253, lanes 697366, verify 76484, analysis 136662, wj 1060672 | prep 13870, pgcopy 7164, index 1954, lanes 537637, verify 59509, analysis 63892, wj 845248 |
+| serial walls | 908526, 867485, 923504 (mean 899838) | triangle serial-1..3: 761045, 748495, 734929 (mean 748156) |
+| lane wall / serial mean | **77.5%** | 71.9% |
+| job wall / serial mean | **238.1%** | 205.2% |
+
+- The job goes to WJ, so its wall includes a full serial WJ run (1060672 ms).
+- The pin's index phase took 130253 ms, against 1954 ms on 84942cf.
+- **job.sh steps on this run (ms):** Check out repository 5901, Set up pnpm 7833, Set up Node.js 12, Install dependencies 19472, Typecheck, test, and build 147076, Verify local research configuration and recovery 27045, Verify AI entry and isolated default fixture 4110.
+
+**F6: capirTestClient alone in a lane, LANES=1, 3 runs. Each passed:** 15 of 15 tests, 0 failed.
+
+| run | tests passed | 401 never-settles test (ms) | the reset hold's wait (ms) | next | job wall (ms) |
+|---|---|---|---|---|---|
+| 1 | 15/15 | 253.0 passed | 1534 | wj | 210937 |
+| 2 | 15/15 | 252.8 passed | 1518 | wj | 214500 |
+| 3 | 15/15 | 255.1 passed | 1541 | wj | 215658 |
+| E5 cc-lane1 1..3 (84942cf) | 14/15 each | 5004.6, 5003.5, 5004.2 **failed** (TestTimeoutError) | 10124, 9458, 9137 | | |
+
+- **The 401 red is gone,** and the test takes what it takes serially (about 252 ms).
+- Each run goes to WJ on M6 alone: F0 is unproven on its loopback doors (the test's own `127.0.0.1` servers, R9-1).
+
+**Lane reds, and whether any lane-red file is PROVEN:**
+
+| file | lane | lane result | serial on this boot (serial-1..3) |
+|---|---|---|---|
+| F8 capirAuth.integration.test.ts, "capir-auth.v2 real routes keeps old entries revoked after entitlement regrant; re-login owns prior runs, …" | 1 | failed, TestTimeoutError 5000 ms (7164 ms) | passed 5843.8, 5106.4, 5666.5 |
+| F18 legacyChatRecovery.integration.test.ts, "… scrubs an actually committed ready …" | 1 | failed, TestTimeoutError (5006 ms) | passed 3718.5 / 3610.8 / 3435.7 (and the second case 3610.4 / 3542.8 / 3886.2) |
+| F18 legacyChatRecovery.integration.test.ts, "… keeps original publisher A live but denies a re…" | 1 | failed, TestTimeoutError (5003 ms) | passed 4605.1, passed 4600.8, **failed 5010.0 (TestTimeoutError) in serial-3** |
+
+- Lane 1: 423 passed, 3 failed. Lane 2: 637 passed, 0 failed. Serial: 1043/1043, 1043/1043, 1042/1043.
+- **No lane-red file is PROVEN**, since PROVEN is 0. **But that is only because of the leaker:**
+  - F8's only reason is `after a leaker`, so without the leaker F8 would be a lane-red file marked PROVEN;
+  - F18 also has a loopback door.
+- **The three tests run near their 5 s timeout on this machine serially:** 3.4 to 5.8 s. One went red in serial-3, so this is timing on a slower host, not a lane-only fact for F18.
+- **F8's test passes serially at 5.1 to 5.8 s** under the same 5000 ms TestTimeoutError limit. Vitest's duration includes the test's hooks.
+
+**Summary of the exam:**
+- **Cross-lane fix:** the 84942cf cross-lane reasons are gone from all 22 lane-2 files. fd carry-over is 0 everywhere.
+- **Reset-hold fix:** every hold is under the 3000 ms bound (max 1541 ms, against about 10.6 s before), and the capirTestClient 401 red is gone in 3 of 3 runs.
+- **New on this pin:**
+  - an engine leaker (the RH-A2 after-part's `pg_isready`, counted by M4 because its host pid is unknown) that makes all 42 files UNPROVEN;
+  - a JOB trigger for 2 records of a process outside the lanes;
+  - 3 lane-1 timeouts in two files whose tests run within about 1 s of their limit serially.
+
+Scripts and outputs are in harness/lanes/scan-out/capir-pe26/: pe26.sh, e5b.sh and re26.sh; the probe's decision.txt, analyze_m.txt, phases.txt, wall_ms, machine.json and steps.txt; ps-F1-lane1.txt, holdwait.txt and the chain log. The runs are under /srv/tri/pe26/.

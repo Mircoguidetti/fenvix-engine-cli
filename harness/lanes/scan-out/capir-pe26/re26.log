@@ -1,0 +1,906 @@
+== 2026-12-05T18:49:00Z capir pe26 /srv/tri/pe26/probe
+capir services up
+11.18.0
+v22.23.5
+Scope: all 10 workspace projects
+? Verifying lockfile against supply-chain policies (968 entries)...
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +798
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 798, reused 0, downloaded 0, added 0
+Progress: resolved 798, reused 0, downloaded 1, added 0
+Progress: resolved 798, reused 0, downloaded 53, added 0
+✓ Lockfile passes supply-chain policies (968 entries in 10s)
+Progress: resolved 798, reused 0, downloaded 54, added 0
+Progress: resolved 798, reused 0, downloaded 55, added 0
+Progress: resolved 798, reused 0, downloaded 56, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/runner/.local/share/pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 798, reused 0, downloaded 136, added 8
+Progress: resolved 798, reused 0, downloaded 229, added 12
+Progress: resolved 798, reused 0, downloaded 504, added 36
+Progress: resolved 798, reused 0, downloaded 798, added 387
+Progress: resolved 798, reused 0, downloaded 798, added 798, done
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+
+devDependencies:
++ typescript <- @typescript/typescript6 6.0.2
+
+Done in 19.3s using pnpm v11.18.0
+$ ./apps/backend/scripts/ci.sh
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/capir/apps/agent[39m
+
+ [32m✓[39m src/claudeChatProvider.test.ts [2m([22m[2m41 tests[22m[2m)[22m[33m 937[2mms[22m[39m
+   [32m✓[39m Claude natural chat product adapter [2m(30)[22m
+     [33m[2m✓[22m[39m supplies the frozen calendar clock as trusted instructions in both chat entry points[33m 824[2mms[22m[39m
+ [32m✓[39m src/claudeHarness.test.ts [2m([22m[2m49 tests[22m[2m)[22m[33m 1137[2mms[22m[39m
+   [32m✓[39m Claude harness deployment configuration [2m(14)[22m
+     [33m[2m✓[22m[39m lists the complete production workspace tool set through the pinned MCP converter[33m 613[2mms[22m[39m
+ [32m✓[39m src/chatAnswerProvider.test.ts [2m([22m[2m78 tests[22m[2m)[22m[32m 171[2mms[22m[39m
+ [32m✓[39m src/screenshotSourceReview.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 222[2mms[22m[39m
+ [32m✓[39m src/claudeHarnessPreparation.test.ts [2m([22m[2m40 tests[22m[2m)[22m[33m 853[2mms[22m[39m
+   [32m✓[39m host-validated preparation terminal [2m(40)[22m
+     [33m[2m✓[22m[39m executes actual pinned SDK through the production provider/harness against loopback synthetic SSE[33m 596[2mms[22m[39m
+ [32m✓[39m src/personResearchRunner.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [32m✓[39m src/runtimeObservation.test.ts [2m([22m[2m45 tests[22m[2m)[22m[33m 2740[2mms[22m[39m
+   [32m✓[39m private runtime observation [2m(37)[22m
+     [33m[2m✓[22m[39m tombstones a source revoked during export instead of retaining a stale body[33m 869[2mms[22m[39m
+ [32m✓[39m src/publicSubjectRegistry.test.ts [2m([22m[2m44 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m src/runner.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m src/publicResearchRunner.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 142[2mms[22m[39m
+ [32m✓[39m src/currentImageInspection.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 128[2mms[22m[39m
+ [32m✓[39m src/claudeHarnessSteering.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+ [32m✓[39m src/claudeContactProvider.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m src/openRouterProvider.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m src/providerCompletionUsage.test.ts [2m([22m[2m64 tests[22m[2m)[22m[32m 142[2mms[22m[39m
+ [32m✓[39m src/screenshotPreprocess.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 398[2mms[22m[39m
+ [32m✓[39m src/memoryReviewTool.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m src/claudeProvider.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 65[2mms[22m[39m
+ [2m[90m↓[39m[22m src/claudeHarnessToolContext.offline.test.ts [2m([22m[2m13 tests[22m[2m | [22m[33m13 skipped[39m[2m)[22m
+ [32m✓[39m src/claudeHarness.capture.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 78[2mms[22m[39m
+ [32m✓[39m src/calendarDraft.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m src/bigModelProvider.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m src/claudeRelationshipMemory.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m src/toolCatalog.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/relationshipTaskConfiguration.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [2m[90m↓[39m[22m src/claudeHarness.offline.test.ts [2m([22m[2m10 tests[22m[2m | [22m[33m10 skipped[39m[2m)[22m
+ [32m✓[39m src/personResearchPolicy.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/contactIntakeProvider.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+ [2m[90m↓[39m[22m src/runtimeObservation.opik.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m src/contactResearchSchemas.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/screenshotImageViews.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 868[2mms[22m[39m
+   [32m✓[39m original screenshot views [2m(11)[22m
+     [33m[2m✓[22m[39m rejects an excessive raster pixel budget before deriving any view[33m 473[2mms[22m[39m
+ [32m✓[39m src/conversationHistoryTools.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 135[2mms[22m[39m
+ [32m✓[39m src/claudeHarnessWorkspace.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 69[2mms[22m[39m
+ [32m✓[39m src/researchToolExecution.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/runBudget.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/personResearchServiceSchemas.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/prompts/assistant-workspace.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/claudeHarnessContinuation.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m src/arkScreenshotPreprocessor.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 166[2mms[22m[39m
+ [32m✓[39m src/promptRegistry.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 491[2mms[22m[39m
+   [32m✓[39m bundled product prompts [2m(7)[22m
+     [33m[2m✓[22m[39m assistant/conversation exposes fidelity rules in its bundled text and supported workspace SDK composition[33m 445[2mms[22m[39m
+ [32m✓[39m src/claudeHarnessAuthority.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m src/evidenceImageTool.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m src/memoryContext.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/runFileTools.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 818[2mms[22m[39m
+   [32m✓[39m Run files and derived computation [2m(6)[22m
+     [33m[2m✓[22m[39m bounds failed computation attempts without creating files[33m 317[2mms[22m[39m
+ [32m✓[39m src/productRunCapture.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/visibleTextFilter.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/claudeToolContextPolicy.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/providerRunConfiguration.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/conversationHistoryProvider.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/responsePreference.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/quickJsSandbox.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 8155[2mms[22m[39m
+   [32m✓[39m isolated Run JavaScript [2m(12)[22m
+     [33m[2m✓[22m[39m rejects infinite computation within the unchanged production deadline[33m 2108[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects unresolved or fulfilled promises instead of pretending asynchronous work completed[33m 364[2mms[22m[39m
+     [33m[2m✓[22m[39m bounds JSON serialization including hostile toJSON and multibyte outputs[33m 2292[2mms[22m[39m
+     [33m[2m✓[22m[39m caps simultaneous child processes and restores capacity after failure[33m 2188[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m48 passed[39m[22m[2m | [22m[33m3 skipped[39m[90m (51)[39m
+[2m      Tests [22m [1m[32m702 passed[39m[22m[2m | [22m[33m24 skipped[39m[90m (726)[39m
+[2m   Start at [22m 18:50:53
+[2m   Duration [22m 16.34s[2m (tests 61%, import 28%, transform 10%, worker 1%)[22m
+
+[2m    Isolate [22m [33m51 workers spawned[39m[2m · ~110ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.75s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/capir/apps/backend[39m
+
+ [2m[90m↓[39m[22m src/modules/screenshotContactTasks.integration.test.ts [2m([22m[2m70 tests[22m[2m | [22m[33m70 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/conversationQueue.integration.test.ts [2m([22m[2m103 tests[22m[2m | [22m[33m103 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/memoryReview.integration.test.ts [2m([22m[2m201 tests[22m[2m | [22m[33m201 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/mcpInteractions.integration.test.ts [2m([22m[2m65 tests[22m[2m | [22m[33m65 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/agentSessions.integration.test.ts [2m([22m[2m55 tests[22m[2m | [22m[33m55 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/workspaceConversationAgent.test.ts [2m([22m[2m85 tests[22m[2m)[22m[32m 163[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/personSourceSync.integration.test.ts [2m([22m[2m38 tests[22m[2m | [22m[33m38 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/capirTests.integration.test.ts [2m([22m[2m30 tests[22m[2m | [22m[33m30 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/accountIdentity.integration.test.ts [2m([22m[2m54 tests[22m[2m | [22m[33m54 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/mcpConversation.integration.test.ts [2m([22m[2m8 tests[22m[2m | [22m[33m8 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/legacyChatAuthority.integration.test.ts [2m([22m[2m14 tests[22m[2m | [22m[33m14 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/feedback.integration.test.ts [2m([22m[2m30 tests[22m[2m | [22m[33m29 skipped[39m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/modules/research.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+ [32m✓[39m src/modules/workspacePublicResearch.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/memoryLiteralSql.integration.test.ts [2m([22m[2m45 tests[22m[2m | [22m[33m45 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/workspaceConversationIdentityAcceptance.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 105[2mms[22m[39m
+ [32m✓[39m src/modules/desktopBrowserLogin.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/mcpOauthCleanup.integration.test.ts [2m([22m[2m12 tests[22m[2m | [22m[33m12 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/persistentSession.postgres.test.ts [2m([22m[2m33 tests[22m[2m | [22m[33m33 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/meetingDrafts.integration.test.ts [2m([22m[2m9 tests[22m[2m | [22m[33m9 skipped[39m[2m)[22m
+ [32m✓[39m src/database/schema.test.ts [2m([22m[2m42 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m src/modules/chatAnswerProvider.test.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+ [32m✓[39m src/resourceContracts.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/timeActivities.integration.test.ts [2m([22m[2m14 tests[22m[2m | [22m[33m14 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/legacyChatRecovery.integration.test.ts [2m([22m[2m16 tests[22m[2m | [22m[33m16 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/proposalWithdrawal.integration.test.ts [2m([22m[2m13 tests[22m[2m | [22m[33m13 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/mcpExtensions.integration.test.ts [2m([22m[2m12 tests[22m[2m | [22m[33m12 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/chatMediaLifecycle.integration.test.ts [2m([22m[2m18 tests[22m[2m | [22m[33m18 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/personSourceSync.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/capirAuth.integration.test.ts [2m([22m[2m18 tests[22m[2m | [22m[33m18 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/workspaceProposalScopes.test.ts [2m([22m[2m96 tests[22m[2m)[22m[32m 165[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/memoryDraftTarget.integration.test.ts [2m([22m[2m15 tests[22m[2m | [22m[33m15 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/desktopPersistentSession.postgres.test.ts [2m([22m[2m17 tests[22m[2m | [22m[33m17 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/harnessSourceGuard.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/legacyChatSessionContinuity.integration.test.ts [2m([22m[2m20 tests[22m[2m | [22m[33m20 skipped[39m[2m)[22m
+ [32m✓[39m src/contracts.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/legacyChatProcess.integration.test.ts [2m([22m[2m8 tests[22m[2m | [22m[33m8 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/legacyChatLabLifecycle.integration.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/privateConversation.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 4555[2mms[22m[39m
+   [32m✓[39m private conversation route [2m(16)[22m
+     [33m[2m✓[22m[39m cancels the upstream provider stream when the request aborts[33m 4049[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/memoryLiteralWriter.integration.test.ts [2m([22m[2m20 tests[22m[2m | [22m[33m20 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/harnessSessions.integration.test.ts [2m([22m[2m14 tests[22m[2m | [22m[33m14 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/legacyChatAuthority.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+[90mstdout[2m | src/modules/legacyChatCheckpoint.test.ts[2m > [22m[2manswer-only legacy checkpoint[2m > [22m[2mmeasures worst escaped body and finite metadata bytes without altering Unicode or real zero
+[22m[39mLEGACY_CHAT_CHECKPOINT_JSONB_SAFE_MAX_FIXTURE { byteLength: [33m46008[39m, cap: [33m1048576[39m }
+
+ [32m✓[39m src/modules/legacyChatCheckpoint.test.ts [2m([22m[2m78 tests[22m[2m)[22m[32m 123[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/captureActivity.integration.test.ts [2m([22m[2m15 tests[22m[2m | [22m[33m15 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/productRuns.integration.test.ts [2m([22m[2m11 tests[22m[2m | [22m[33m11 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/memoryFinalClock.integration.test.ts [2m([22m[2m8 tests[22m[2m | [22m[33m8 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/agentHistory.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/memoryContentLabDeadline.integration.test.ts [2m([22m[2m20 tests[22m[2m | [22m[33m20 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/workspaceDefaultContact.test.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+{"level":50,"time":1796496714504,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/people.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/harnessRunFiles.integration.test.ts [2m([22m[2m9 tests[22m[2m | [22m[33m9 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/labTaskConfiguration.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 72[2mms[22m[39m
+{"level":50,"time":1796496716185,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/mcpServer.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 233[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/memoryContentReadEnvelope.integration.test.ts [2m([22m[2m17 tests[22m[2m | [22m[33m17 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/memoryLiteralConfirmation.test.ts [2m([22m[2m43 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m src/modules/memoryProposalPagination.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m src/modules/memoryLiteralProjection.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 94[2mms[22m[39m
+ [32m✓[39m src/modules/unscopedChat.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+{"level":50,"time":1796496717856,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/memoryLiteralContent.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m src/modules/labCIVerifier.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 128[2mms[22m[39m
+ [32m✓[39m src/evaluation/labRegressionConsumer.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 103[2mms[22m[39m
+ [32m✓[39m src/modules/memoryLiteralProtocol.test.ts [2m([22m[2m43 tests[22m[2m)[22m[32m 117[2mms[22m[39m
+{"level":50,"time":1796496719449,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/auth.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 370[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/desktopBrowserLogin.postgres.test.ts [2m([22m[2m3 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/mcpClient.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 163[2mms[22m[39m
+{"level":50,"time":1796496720680,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/memoryDraftTarget.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m src/lib/requestLogger.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 146[2mms[22m[39m
+{"level":50,"time":1796496721978,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/mcpAgentTools.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/modules/memoryLiteralPreparation.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 199[2mms[22m[39m
+{"level":50,"time":1796496723262,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/workspaceImageIntent.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 78[2mms[22m[39m
+ [32m✓[39m src/modules/memoryReview.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/modules/capirTestClient.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 5620[2mms[22m[39m
+ [32m✓[39m src/modules/conversationQueueRecoveryMonitoring.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/modules/chatMediaStorage.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 170[2mms[22m[39m
+{"level":50,"time":1796496724817,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/identityHandles.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/modules/memoryAcceptedLiteralProtocol.test.ts [2m([22m[2m40 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m src/modules/agentRuns.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/modules/timeWorkspaceRoutes.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 225[2mms[22m[39m
+ [32m✓[39m src/modules/chat.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+{"level":50,"time":1796496726297,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [2m[90m↓[39m[22m src/modules/people.integration.test.ts [2m([22m[2m15 tests[22m[2m | [22m[33m15 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/firstContactResearch.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 72[2mms[22m[39m
+{"level":50,"time":1796496727623,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [2m[90m↓[39m[22m src/modules/memoryProposalCommitOrder.integration.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/productRunStorage.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/modules/researchNotebookImport.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1355[2mms[22m[39m
+ [32m✓[39m src/modules/memoryLiteralPureReviewRegressions.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+{"level":50,"time":1796496728899,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/accountOnboarding.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/modules/unscopedSessionHistory.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/legacyChatSessionLifecycle.integration.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m
+{"level":50,"time":1796496730114,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/labJobRunner.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m src/modules/mcpToolCall.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 573[2mms[22m[39m
+   [32m✓[39m real MCP tools/call transport [2m(11)[22m
+     [33m[2m✓[22m[39m reports an unreadable outcome after send as outcome_unknown, never a retryable failure[33m 402[2mms[22m[39m
+ [32m✓[39m src/modules/workspaceContactReviewBridge.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m src/modules/memoryLiteralWriter.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+{"level":50,"time":1796496731347,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/sessionHistorySnapshot.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/accountSettingsIsolation.integration.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m5 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/systemHealth.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 262[2mms[22m[39m
+{"level":50,"time":1796496732633,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [2m[90m↓[39m[22m src/modules/languagePreferences.integration.test.ts [2m([22m[2m8 tests[22m[2m | [22m[33m8 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/nango.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m src/modules/screenshotContactTasks.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+{"level":50,"time":1796496733844,"pid":3021,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+{"level":50,"time":1796496733952,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/memoryLiteralV2Dtos.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/modules/contactResearchClient.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+{"level":50,"time":1796496735221,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+{"level":50,"time":1790733600000,"pid":3021,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/peopleDirectoryQueryRoutes.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 855[2mms[22m[39m
+ [32m✓[39m src/modules/agentSessions.memoryDraftTarget.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/modules/mcpSchema.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+{"level":50,"time":1796496736879,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+{"level":50,"time":1796496737056,"pid":3021,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+{"level":30,"time":1796496733847,"pid":3021,"hostname":"vm","reqId":"fe745627-7285-4ac7-b644-69c76d64d8ea","req":{"id":"fe745627-7285-4ac7-b644-69c76d64d8ea","method":"GET","url":"/v1/workspace/usage/weekly","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496733858,"pid":3021,"hostname":"vm","reqId":"fe745627-7285-4ac7-b644-69c76d64d8ea","res":{"statusCode":401},"responseTime":10.738388999999643,"msg":"request completed"}
+{"level":30,"time":1790733600000,"pid":3021,"hostname":"vm","reqId":"86e29a9e-f7bf-47fe-b41f-487ed6b02f8c","req":{"id":"86e29a9e-f7bf-47fe-b41f-487ed6b02f8c","method":"GET","url":"/v1/workspace/usage/weekly","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1790733600000,"pid":3021,"hostname":"vm","reqId":"86e29a9e-f7bf-47fe-b41f-487ed6b02f8c","res":{"statusCode":200},"responseTime":1.5902810000006866,"msg":"request completed"}
+{"level":30,"time":1796496737056,"pid":3021,"hostname":"vm","reqId":"430e0c7c-3990-4317-b3ee-b698e470828f","req":{"id":"430e0c7c-3990-4317-b3ee-b698e470828f","method":"GET","url":"/v1/workspace/usage/weekly","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496737057,"pid":3021,"hostname":"vm","reqId":"430e0c7c-3990-4317-b3ee-b698e470828f","res":{"statusCode":200},"responseTime":0.8284819999998945,"msg":"request completed"}
+ [32m✓[39m src/modules/weeklyUsage.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 5157[2mms[22m[39m
+   [32m✓[39m registered weekly usage endpoint [2m(3)[22m
+     [33m[2m✓[22m[39m denies unauthenticated access before reading any usage[33m 1940[2mms[22m[39m
+     [33m[2m✓[22m[39m returns the exact usage contract for the authenticated member with private no-store caching[33m 1573[2mms[22m[39m
+     [33m[2m✓[22m[39m scopes the aggregate to the session's own account and user[33m 1625[2mms[22m[39m
+ [32m✓[39m src/modules/meetingDrafts.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/accountSettingsHttp.integration.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m5 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/legacyChatSessionSourceSnapshot.test.ts [2m([22m[2m41 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/modules/timeReview.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+{"level":50,"time":1796496738282,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/chatMedia.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/memoryContentReviewSnapshot.integration.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/modules/legacyChatLifecycle.integration.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m
+{"level":50,"time":1796496739592,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/resourceIntakePublicProfile.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/modules/conversationQueueSteering.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/agentPreferences.integration.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/compilationQuality.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+{"level":50,"time":1796496740863,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/sourceAuthorization.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/runtimeObservationLifecycle.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+{"level":50,"time":1796496742250,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/workspaceConversationBudget.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/desktopBrowserLogin.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+{"level":50,"time":1796496743477,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/legacyChatSourceSnapshot.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/lib/requestLogger.integration.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 3543[2mms[22m[39m
+   [33m[2m✓[22m[39m keeps the shipped buildApp global error handler log policy safe and correlated[33m 2057[2mms[22m[39m
+   [33m[2m✓[22m[39m normalizes every error-bearing shape on the shipped logger stream[33m 1484[2mms[22m[39m
+ [32m✓[39m src/lib/labDiagnostics.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+{"level":50,"time":1796496744890,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/conversationQueueMonitoring.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/modules/workspaceConversationScopedDeclines.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m src/modules/memoryLiteralReferenceSchemas.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/modules/mcpSecurity.test.ts [2m([22m[2m46 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/modules/persistentSession.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+{"level":50,"time":1796496746175,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/lib/diagnosticCodes.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/modules/captureActivityService.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/modules/voiceTranscription.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+{"level":50,"time":1796496747596,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+{"level":30,"time":1796496716186,"pid":2491,"hostname":"vm","reqId":"044e237b-74c4-4cfc-9004-99f86dada6de","req":{"id":"044e237b-74c4-4cfc-9004-99f86dada6de","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716187,"pid":2491,"hostname":"vm","reqId":"044e237b-74c4-4cfc-9004-99f86dada6de","res":{"statusCode":200},"responseTime":1.4689070000003994,"msg":"request completed"}
+{"level":30,"time":1796496716188,"pid":2491,"hostname":"vm","reqId":"7830a8c2-8d01-4bd4-9a60-1cf5388869e8","req":{"id":"7830a8c2-8d01-4bd4-9a60-1cf5388869e8","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716188,"pid":2491,"hostname":"vm","reqId":"7830a8c2-8d01-4bd4-9a60-1cf5388869e8","res":{"statusCode":200},"responseTime":0.4265379999997094,"msg":"request completed"}
+{"level":30,"time":1796496716189,"pid":2491,"hostname":"vm","reqId":"ceddf06a-1b03-4438-8cb1-c41222245ab1","req":{"id":"ceddf06a-1b03-4438-8cb1-c41222245ab1","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716189,"pid":2491,"hostname":"vm","reqId":"ceddf06a-1b03-4438-8cb1-c41222245ab1","res":{"statusCode":200},"responseTime":0.38112200000068697,"msg":"request completed"}
+{"level":30,"time":1796496716190,"pid":2491,"hostname":"vm","reqId":"fe0353c4-b3f9-4420-96fb-3ac1c899bd28","req":{"id":"fe0353c4-b3f9-4420-96fb-3ac1c899bd28","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716190,"pid":2491,"hostname":"vm","reqId":"fe0353c4-b3f9-4420-96fb-3ac1c899bd28","res":{"statusCode":200},"responseTime":0.3417799999997442,"msg":"request completed"}
+{"level":30,"time":1796496716191,"pid":2491,"hostname":"vm","reqId":"c937fb05-f354-413e-83bf-95d6036dd928","req":{"id":"c937fb05-f354-413e-83bf-95d6036dd928","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716191,"pid":2491,"hostname":"vm","reqId":"c937fb05-f354-413e-83bf-95d6036dd928","res":{"statusCode":200},"responseTime":0.2320659999995769,"msg":"request completed"}
+{"level":30,"time":1796496716191,"pid":2491,"hostname":"vm","reqId":"6493569c-4445-4aa7-bc7f-dd6a694334a6","req":{"id":"6493569c-4445-4aa7-bc7f-dd6a694334a6","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716191,"pid":2491,"hostname":"vm","reqId":"6493569c-4445-4aa7-bc7f-dd6a694334a6","res":{"statusCode":200},"responseTime":0.31854999999995925,"msg":"request completed"}
+{"level":30,"time":1796496716192,"pid":2491,"hostname":"vm","reqId":"0935136c-841c-42a8-aad7-eef3ee4b691b","req":{"id":"0935136c-841c-42a8-aad7-eef3ee4b691b","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716193,"pid":2491,"hostname":"vm","reqId":"0935136c-841c-42a8-aad7-eef3ee4b691b","res":{"statusCode":200},"responseTime":0.7116359999999986,"msg":"request completed"}
+{"level":30,"time":1796496716194,"pid":2491,"hostname":"vm","reqId":"a5f04964-bb4b-4d8f-b4e8-85ed59e95cd2","req":{"id":"a5f04964-bb4b-4d8f-b4e8-85ed59e95cd2","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716194,"pid":2491,"hostname":"vm","reqId":"a5f04964-bb4b-4d8f-b4e8-85ed59e95cd2","res":{"statusCode":200},"responseTime":0.5174619999997958,"msg":"request completed"}
+{"level":30,"time":1796496716194,"pid":2491,"hostname":"vm","reqId":"53ff4633-27cb-4974-8a2b-bc6d760bf0f6","req":{"id":"53ff4633-27cb-4974-8a2b-bc6d760bf0f6","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716195,"pid":2491,"hostname":"vm","reqId":"53ff4633-27cb-4974-8a2b-bc6d760bf0f6","res":{"statusCode":200},"responseTime":0.2599289999998291,"msg":"request completed"}
+{"level":30,"time":1796496716195,"pid":2491,"hostname":"vm","reqId":"30270871-e11a-409d-9802-7b27fe77c1ab","req":{"id":"30270871-e11a-409d-9802-7b27fe77c1ab","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716195,"pid":2491,"hostname":"vm","reqId":"30270871-e11a-409d-9802-7b27fe77c1ab","res":{"statusCode":200},"responseTime":0.26637600000049133,"msg":"request completed"}
+{"level":30,"time":1796496716196,"pid":2491,"hostname":"vm","reqId":"cbfbf217-2252-40df-8838-62f2aee47a5f","req":{"id":"cbfbf217-2252-40df-8838-62f2aee47a5f","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716196,"pid":2491,"hostname":"vm","reqId":"cbfbf217-2252-40df-8838-62f2aee47a5f","res":{"statusCode":200},"responseTime":0.3542109999998502,"msg":"request completed"}
+{"level":30,"time":1796496716197,"pid":2491,"hostname":"vm","reqId":"8d9fc5fc-d050-403f-ad7c-525e15b03644","req":{"id":"8d9fc5fc-d050-403f-ad7c-525e15b03644","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716197,"pid":2491,"hostname":"vm","reqId":"8d9fc5fc-d050-403f-ad7c-525e15b03644","res":{"statusCode":200},"responseTime":0.18516399999953137,"msg":"request completed"}
+{"level":30,"time":1796496716197,"pid":2491,"hostname":"vm","reqId":"0f693685-013c-4624-a51d-f5fc4ba8b505","req":{"id":"0f693685-013c-4624-a51d-f5fc4ba8b505","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716197,"pid":2491,"hostname":"vm","reqId":"0f693685-013c-4624-a51d-f5fc4ba8b505","res":{"statusCode":200},"responseTime":0.25605999999970663,"msg":"request completed"}
+{"level":30,"time":1796496716198,"pid":2491,"hostname":"vm","reqId":"65ee0f7d-72e0-40f0-85fb-3e3f19983fb4","req":{"id":"65ee0f7d-72e0-40f0-85fb-3e3f19983fb4","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716198,"pid":2491,"hostname":"vm","reqId":"65ee0f7d-72e0-40f0-85fb-3e3f19983fb4","res":{"statusCode":200},"responseTime":0.15351000000009662,"msg":"request completed"}
+{"level":30,"time":1796496716198,"pid":2491,"hostname":"vm","reqId":"4cee4199-e7b7-4110-82a7-0b150de1f099","req":{"id":"4cee4199-e7b7-4110-82a7-0b150de1f099","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716198,"pid":2491,"hostname":"vm","reqId":"4cee4199-e7b7-4110-82a7-0b150de1f099","res":{"statusCode":200},"responseTime":0.14073300000018207,"msg":"request completed"}
+{"level":30,"time":1796496716198,"pid":2491,"hostname":"vm","reqId":"07c79ee0-b005-416c-820f-8e96f62ca6a8","req":{"id":"07c79ee0-b005-416c-820f-8e96f62ca6a8","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716199,"pid":2491,"hostname":"vm","reqId":"07c79ee0-b005-416c-820f-8e96f62ca6a8","res":{"statusCode":200},"responseTime":0.237329999999929,"msg":"request completed"}
+{"level":30,"time":1796496716199,"pid":2491,"hostname":"vm","reqId":"00b0149f-4096-4cd6-92d2-e0675631d0af","req":{"id":"00b0149f-4096-4cd6-92d2-e0675631d0af","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716199,"pid":2491,"hostname":"vm","reqId":"00b0149f-4096-4cd6-92d2-e0675631d0af","res":{"statusCode":200},"responseTime":0.139458999999988,"msg":"request completed"}
+{"level":30,"time":1796496716199,"pid":2491,"hostname":"vm","reqId":"7baefb94-cd4d-4912-bb88-cf12ff44f241","req":{"id":"7baefb94-cd4d-4912-bb88-cf12ff44f241","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716199,"pid":2491,"hostname":"vm","reqId":"7baefb94-cd4d-4912-bb88-cf12ff44f241","res":{"statusCode":200},"responseTime":0.170191999999588,"msg":"request completed"}
+{"level":30,"time":1796496716199,"pid":2491,"hostname":"vm","reqId":"012deb83-1964-487d-b036-05ab7b2ae82f","req":{"id":"012deb83-1964-487d-b036-05ab7b2ae82f","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716200,"pid":2491,"hostname":"vm","reqId":"012deb83-1964-487d-b036-05ab7b2ae82f","res":{"statusCode":200},"responseTime":0.16716899999937596,"msg":"request completed"}
+{"level":30,"time":1796496716200,"pid":2491,"hostname":"vm","reqId":"570ac797-8b81-4067-be4e-d0723c974cd2","req":{"id":"570ac797-8b81-4067-be4e-d0723c974cd2","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716200,"pid":2491,"hostname":"vm","reqId":"570ac797-8b81-4067-be4e-d0723c974cd2","res":{"statusCode":200},"responseTime":0.25908999999955995,"msg":"request completed"}
+{"level":30,"time":1796496716201,"pid":2491,"hostname":"vm","reqId":"8685ae32-e7aa-4933-92c5-62039c7a6c5c","req":{"id":"8685ae32-e7aa-4933-92c5-62039c7a6c5c","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716201,"pid":2491,"hostname":"vm","reqId":"8685ae32-e7aa-4933-92c5-62039c7a6c5c","res":{"statusCode":200},"responseTime":0.17202500000075815,"msg":"request completed"}
+{"level":30,"time":1796496716201,"pid":2491,"hostname":"vm","reqId":"3d99685c-3047-43a2-8045-9c0ca09a5115","req":{"id":"3d99685c-3047-43a2-8045-9c0ca09a5115","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716201,"pid":2491,"hostname":"vm","reqId":"3d99685c-3047-43a2-8045-9c0ca09a5115","res":{"statusCode":200},"responseTime":0.17413699999997334,"msg":"request completed"}
+{"level":30,"time":1796496716202,"pid":2491,"hostname":"vm","reqId":"f370d840-2b38-432e-9409-d204c638704e","req":{"id":"f370d840-2b38-432e-9409-d204c638704e","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716202,"pid":2491,"hostname":"vm","reqId":"f370d840-2b38-432e-9409-d204c638704e","res":{"statusCode":200},"responseTime":0.13444799999979296,"msg":"request completed"}
+{"level":30,"time":1796496716202,"pid":2491,"hostname":"vm","reqId":"d6aea741-c654-4ddd-bbcd-bef89325a764","req":{"id":"d6aea741-c654-4ddd-bbcd-bef89325a764","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716202,"pid":2491,"hostname":"vm","reqId":"d6aea741-c654-4ddd-bbcd-bef89325a764","res":{"statusCode":200},"responseTime":0.11398499999995693,"msg":"request completed"}
+{"level":30,"time":1796496716202,"pid":2491,"hostname":"vm","reqId":"be7b39fe-cf6c-4d8a-bc75-a5c2d9aca685","req":{"id":"be7b39fe-cf6c-4d8a-bc75-a5c2d9aca685","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716202,"pid":2491,"hostname":"vm","reqId":"be7b39fe-cf6c-4d8a-bc75-a5c2d9aca685","res":{"statusCode":200},"responseTime":0.16707800000040152,"msg":"request completed"}
+{"level":30,"time":1796496716202,"pid":2491,"hostname":"vm","reqId":"44db4510-d0de-4a1e-9cd5-f4a25e7a8170","req":{"id":"44db4510-d0de-4a1e-9cd5-f4a25e7a8170","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716203,"pid":2491,"hostname":"vm","reqId":"44db4510-d0de-4a1e-9cd5-f4a25e7a8170","res":{"statusCode":200},"responseTime":0.1737749999992957,"msg":"request completed"}
+{"level":30,"time":1796496716203,"pid":2491,"hostname":"vm","reqId":"e91c1d79-00eb-41ae-8953-8c8eabb4a61c","req":{"id":"e91c1d79-00eb-41ae-8953-8c8eabb4a61c","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716203,"pid":2491,"hostname":"vm","reqId":"e91c1d79-00eb-41ae-8953-8c8eabb4a61c","res":{"statusCode":200},"responseTime":0.13263300000016898,"msg":"request completed"}
+{"level":30,"time":1796496716203,"pid":2491,"hostname":"vm","reqId":"ef880b22-59fb-4693-95f6-58c5b260e9a8","req":{"id":"ef880b22-59fb-4693-95f6-58c5b260e9a8","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716203,"pid":2491,"hostname":"vm","reqId":"ef880b22-59fb-4693-95f6-58c5b260e9a8","res":{"statusCode":200},"responseTime":0.1854379999995217,"msg":"request completed"}
+{"level":30,"time":1796496716204,"pid":2491,"hostname":"vm","reqId":"330e08dd-108e-45d1-9a8d-3ee372dcd5b3","req":{"id":"330e08dd-108e-45d1-9a8d-3ee372dcd5b3","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716204,"pid":2491,"hostname":"vm","reqId":"330e08dd-108e-45d1-9a8d-3ee372dcd5b3","res":{"statusCode":200},"responseTime":0.13760400000046502,"msg":"request completed"}
+{"level":30,"time":1796496716204,"pid":2491,"hostname":"vm","reqId":"db86382d-c047-4c7f-9c04-677281a34847","req":{"id":"db86382d-c047-4c7f-9c04-677281a34847","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716204,"pid":2491,"hostname":"vm","reqId":"db86382d-c047-4c7f-9c04-677281a34847","res":{"statusCode":200},"responseTime":0.11584600000060163,"msg":"request completed"}
+{"level":30,"time":1796496716204,"pid":2491,"hostname":"vm","reqId":"4eace7b8-aec5-4755-9dd8-6468da20c8de","req":{"id":"4eace7b8-aec5-4755-9dd8-6468da20c8de","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716204,"pid":2491,"hostname":"vm","reqId":"4eace7b8-aec5-4755-9dd8-6468da20c8de","res":{"statusCode":200},"responseTime":0.24308900000050926,"msg":"request completed"}
+{"level":30,"time":1796496716205,"pid":2491,"hostname":"vm","reqId":"f4f44ace-6af0-4e6e-9804-22cad1206887","req":{"id":"f4f44ace-6af0-4e6e-9804-22cad1206887","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716205,"pid":2491,"hostname":"vm","reqId":"f4f44ace-6af0-4e6e-9804-22cad1206887","res":{"statusCode":200},"responseTime":0.14583399999992253,"msg":"request completed"}
+{"level":30,"time":1796496716205,"pid":2491,"hostname":"vm","reqId":"d20a8e63-1e1e-413d-927e-70c17e91967c","req":{"id":"d20a8e63-1e1e-413d-927e-70c17e91967c","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716205,"pid":2491,"hostname":"vm","reqId":"d20a8e63-1e1e-413d-927e-70c17e91967c","res":{"statusCode":200},"responseTime":0.12044700000024022,"msg":"request completed"}
+{"level":30,"time":1796496716205,"pid":2491,"hostname":"vm","reqId":"c541ffff-1802-47c5-9109-d2787959418f","req":{"id":"c541ffff-1802-47c5-9109-d2787959418f","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716205,"pid":2491,"hostname":"vm","reqId":"c541ffff-1802-47c5-9109-d2787959418f","res":{"statusCode":200},"responseTime":0.15364399999998568,"msg":"request completed"}
+{"level":30,"time":1796496716206,"pid":2491,"hostname":"vm","reqId":"a0404ef7-dea8-4a3d-9936-6ebac8dc2a92","req":{"id":"a0404ef7-dea8-4a3d-9936-6ebac8dc2a92","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716206,"pid":2491,"hostname":"vm","reqId":"a0404ef7-dea8-4a3d-9936-6ebac8dc2a92","res":{"statusCode":200},"responseTime":0.1154129999995348,"msg":"request completed"}
+{"level":30,"time":1796496714506,"pid":2491,"hostname":"vm","reqId":"75dc9ae9-92cc-46b4-9af4-4cadb0dba581","req":{"id":"75dc9ae9-92cc-46b4-9af4-4cadb0dba581","method":"GET","url":"/health/live","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496714510,"pid":2491,"hostname":"vm","reqId":"75dc9ae9-92cc-46b4-9af4-4cadb0dba581","res":{"statusCode":200},"responseTime":3.822654000000057,"msg":"request completed"}
+{"level":30,"time":1796496714512,"pid":2491,"hostname":"vm","reqId":"50dc7549-d951-4963-854d-eab0ca508042","req":{"id":"50dc7549-d951-4963-854d-eab0ca508042","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496714517,"pid":2491,"hostname":"vm","reqId":"50dc7549-d951-4963-854d-eab0ca508042","res":{"statusCode":200},"responseTime":4.974826000000121,"msg":"request completed"}
+{"level":30,"time":1796496717856,"pid":2491,"hostname":"vm","reqId":"6894c8d3-fc67-4525-b8af-5d56753ed254","req":{"id":"6894c8d3-fc67-4525-b8af-5d56753ed254","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496717857,"pid":2491,"hostname":"vm","reqId":"6894c8d3-fc67-4525-b8af-5d56753ed254","res":{"statusCode":503},"responseTime":0.4324539999997796,"msg":"request completed"}
+{"level":30,"time":1796496719449,"pid":2491,"hostname":"vm","reqId":"6d9c58a7-99c4-451c-af49-6fdf45dbc3e2","req":{"id":"6d9c58a7-99c4-451c-af49-6fdf45dbc3e2","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496719450,"pid":2491,"hostname":"vm","reqId":"6d9c58a7-99c4-451c-af49-6fdf45dbc3e2","res":{"statusCode":503},"responseTime":0.38614400000005844,"msg":"request completed"}
+{"level":30,"time":1796496720680,"pid":2491,"hostname":"vm","reqId":"4f2c4949-db73-4450-8412-d88c1eb5e2df","req":{"id":"4f2c4949-db73-4450-8412-d88c1eb5e2df","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496720681,"pid":2491,"hostname":"vm","reqId":"4f2c4949-db73-4450-8412-d88c1eb5e2df","res":{"statusCode":503},"responseTime":0.34676800000124786,"msg":"request completed"}
+{"level":30,"time":1796496721978,"pid":2491,"hostname":"vm","reqId":"f05359dc-7fec-4548-bcb3-8af04b54dd17","req":{"id":"f05359dc-7fec-4548-bcb3-8af04b54dd17","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496721979,"pid":2491,"hostname":"vm","reqId":"f05359dc-7fec-4548-bcb3-8af04b54dd17","res":{"statusCode":503},"responseTime":0.3344860000015615,"msg":"request completed"}
+{"level":30,"time":1796496723263,"pid":2491,"hostname":"vm","reqId":"32c6a00c-c652-4736-94e9-44cbbdbceb4d","req":{"id":"32c6a00c-c652-4736-94e9-44cbbdbceb4d","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496723263,"pid":2491,"hostname":"vm","reqId":"32c6a00c-c652-4736-94e9-44cbbdbceb4d","res":{"statusCode":503},"responseTime":0.33657099999982165,"msg":"request completed"}
+{"level":30,"time":1796496724818,"pid":2491,"hostname":"vm","reqId":"8ea20023-53dd-476f-89b3-7bd3aceca2ea","req":{"id":"8ea20023-53dd-476f-89b3-7bd3aceca2ea","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496724818,"pid":2491,"hostname":"vm","reqId":"8ea20023-53dd-476f-89b3-7bd3aceca2ea","res":{"statusCode":503},"responseTime":0.35307300000022224,"msg":"request completed"}
+{"level":30,"time":1796496726297,"pid":2491,"hostname":"vm","reqId":"4714d964-f2b3-4676-b014-8989032369e7","req":{"id":"4714d964-f2b3-4676-b014-8989032369e7","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496726297,"pid":2491,"hostname":"vm","reqId":"4714d964-f2b3-4676-b014-8989032369e7","res":{"statusCode":503},"responseTime":0.35605300000133866,"msg":"request completed"}
+{"level":30,"time":1796496727623,"pid":2491,"hostname":"vm","reqId":"0c9cce51-a7bb-478b-b5e3-363bae5593f3","req":{"id":"0c9cce51-a7bb-478b-b5e3-363bae5593f3","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496727623,"pid":2491,"hostname":"vm","reqId":"0c9cce51-a7bb-478b-b5e3-363bae5593f3","res":{"statusCode":503},"responseTime":0.4323790000016743,"msg":"request completed"}
+{"level":30,"time":1796496728899,"pid":2491,"hostname":"vm","reqId":"7c7ff570-d8ca-4baf-b52a-d7cf084a809e","req":{"id":"7c7ff570-d8ca-4baf-b52a-d7cf084a809e","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496728899,"pid":2491,"hostname":"vm","reqId":"7c7ff570-d8ca-4baf-b52a-d7cf084a809e","res":{"statusCode":503},"responseTime":0.35447500000009313,"msg":"request completed"}
+{"level":30,"time":1796496730114,"pid":2491,"hostname":"vm","reqId":"32a9d2f9-561e-4447-aac2-10ed6a1129d9","req":{"id":"32a9d2f9-561e-4447-aac2-10ed6a1129d9","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496730114,"pid":2491,"hostname":"vm","reqId":"32a9d2f9-561e-4447-aac2-10ed6a1129d9","res":{"statusCode":503},"responseTime":0.3835990000006859,"msg":"request completed"}
+{"level":30,"time":1796496731347,"pid":2491,"hostname":"vm","reqId":"1dcd3e68-314a-4a3a-9661-d3c04dee8206","req":{"id":"1dcd3e68-314a-4a3a-9661-d3c04dee8206","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496731348,"pid":2491,"hostname":"vm","reqId":"1dcd3e68-314a-4a3a-9661-d3c04dee8206","res":{"statusCode":503},"responseTime":0.3579600000011851,"msg":"request completed"}
+{"level":30,"time":1796496732633,"pid":2491,"hostname":"vm","reqId":"e0af17ce-1fda-4fe4-9e97-60fbdf0f3b59","req":{"id":"e0af17ce-1fda-4fe4-9e97-60fbdf0f3b59","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496732634,"pid":2491,"hostname":"vm","reqId":"e0af17ce-1fda-4fe4-9e97-60fbdf0f3b59","res":{"statusCode":503},"responseTime":0.30568899999707355,"msg":"request completed"}
+{"level":30,"time":1796496733952,"pid":2491,"hostname":"vm","reqId":"0d1a138d-aa51-4695-871a-84c1d96b7e35","req":{"id":"0d1a138d-aa51-4695-871a-84c1d96b7e35","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496733952,"pid":2491,"hostname":"vm","reqId":"0d1a138d-aa51-4695-871a-84c1d96b7e35","res":{"statusCode":503},"responseTime":0.3979639999997744,"msg":"request completed"}
+{"level":30,"time":1796496735221,"pid":2491,"hostname":"vm","reqId":"6278965a-5627-4336-91a5-a88359fb2e9a","req":{"id":"6278965a-5627-4336-91a5-a88359fb2e9a","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496735221,"pid":2491,"hostname":"vm","reqId":"6278965a-5627-4336-91a5-a88359fb2e9a","res":{"statusCode":503},"responseTime":0.3378359999987879,"msg":"request completed"}
+{"level":30,"time":1796496738283,"pid":2491,"hostname":"vm","reqId":"7549b3e9-333a-4d5c-a356-99e3ed4ea0f5","req":{"id":"7549b3e9-333a-4d5c-a356-99e3ed4ea0f5","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496738283,"pid":2491,"hostname":"vm","reqId":"7549b3e9-333a-4d5c-a356-99e3ed4ea0f5","res":{"statusCode":503},"responseTime":0.3101649999989604,"msg":"request completed"}
+{"level":30,"time":1796496736879,"pid":2491,"hostname":"vm","reqId":"98139489-8f9d-44b6-a3bf-c063ea6dfcfb","req":{"id":"98139489-8f9d-44b6-a3bf-c063ea6dfcfb","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496736880,"pid":2491,"hostname":"vm","reqId":"98139489-8f9d-44b6-a3bf-c063ea6dfcfb","res":{"statusCode":503},"responseTime":0.35739900000044145,"msg":"request completed"}
+{"level":30,"time":1796496739592,"pid":2491,"hostname":"vm","reqId":"8894f9df-b296-495d-b3dd-9e573df3b6d3","req":{"id":"8894f9df-b296-495d-b3dd-9e573df3b6d3","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496739593,"pid":2491,"hostname":"vm","reqId":"8894f9df-b296-495d-b3dd-9e573df3b6d3","res":{"statusCode":503},"responseTime":0.3492630000000645,"msg":"request completed"}
+{"level":30,"time":1796496740863,"pid":2491,"hostname":"vm","reqId":"8b1d3b7d-3828-4429-97b1-94d17d1bcf72","req":{"id":"8b1d3b7d-3828-4429-97b1-94d17d1bcf72","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496740864,"pid":2491,"hostname":"vm","reqId":"8b1d3b7d-3828-4429-97b1-94d17d1bcf72","res":{"statusCode":503},"responseTime":0.432502999999997,"msg":"request completed"}
+{"level":30,"time":1796496742250,"pid":2491,"hostname":"vm","reqId":"3239f669-2da7-40a2-a90c-56bb4f189a6b","req":{"id":"3239f669-2da7-40a2-a90c-56bb4f189a6b","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496742251,"pid":2491,"hostname":"vm","reqId":"3239f669-2da7-40a2-a90c-56bb4f189a6b","res":{"statusCode":503},"responseTime":0.28974499999822,"msg":"request completed"}
+{"level":30,"time":1796496743477,"pid":2491,"hostname":"vm","reqId":"221b7c59-32f8-480b-a9f5-5baa830f1360","req":{"id":"221b7c59-32f8-480b-a9f5-5baa830f1360","method":"GET","url":"/v1/lab","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496743561,"pid":2491,"hostname":"vm","reqId":"221b7c59-32f8-480b-a9f5-5baa830f1360","res":{"statusCode":200},"responseTime":83.28981500000009,"msg":"request completed"}
+{"level":30,"time":1796496744890,"pid":2491,"hostname":"vm","reqId":"0945b19d-5129-4104-8152-673c793f2022","req":{"id":"0945b19d-5129-4104-8152-673c793f2022","method":"GET","url":"/v1/lab/experiments","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496744891,"pid":2491,"hostname":"vm","reqId":"0945b19d-5129-4104-8152-673c793f2022","res":{"statusCode":403},"responseTime":0.6771300000036717,"msg":"request completed"}
+{"level":30,"time":1796496746175,"pid":2491,"hostname":"vm","reqId":"0aaa2347-8043-495b-b4ca-bc569c7b94dd","req":{"id":"0aaa2347-8043-495b-b4ca-bc569c7b94dd","method":"GET","url":"/v1/lab/feature-configuration","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496746176,"pid":2491,"hostname":"vm","reqId":"0aaa2347-8043-495b-b4ca-bc569c7b94dd","res":{"statusCode":403},"responseTime":0.42548399999941466,"msg":"request completed"}
+{"level":30,"time":1796496747596,"pid":2491,"hostname":"vm","reqId":"3b3a889a-ce1c-43c0-be3b-b67ab82c4d37","req":{"id":"3b3a889a-ce1c-43c0-be3b-b67ab82c4d37","method":"POST","url":"/v1/lab/sessions","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+ [2m[90m↓[39m[22m src/modules/harnessLab.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/sourceRetention.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/modules/conversationMessageImages.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 160[2mms[22m[39m
+{"level":50,"time":1796496749017,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+{"level":30,"time":1796496716206,"pid":2491,"hostname":"vm","reqId":"87913586-ddcc-4beb-a486-b7556d636f9d","req":{"id":"87913586-ddcc-4beb-a486-b7556d636f9d","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716206,"pid":2491,"hostname":"vm","reqId":"87913586-ddcc-4beb-a486-b7556d636f9d","res":{"statusCode":200},"responseTime":0.104921999999533,"msg":"request completed"}
+{"level":30,"time":1796496716206,"pid":2491,"hostname":"vm","reqId":"a042dda3-bbf7-4752-9a43-b96ef29768f5","req":{"id":"a042dda3-bbf7-4752-9a43-b96ef29768f5","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716206,"pid":2491,"hostname":"vm","reqId":"a042dda3-bbf7-4752-9a43-b96ef29768f5","res":{"statusCode":200},"responseTime":0.14804600000024948,"msg":"request completed"}
+{"level":30,"time":1796496716206,"pid":2491,"hostname":"vm","reqId":"63434f49-f701-4265-a411-0627fc2d15b6","req":{"id":"63434f49-f701-4265-a411-0627fc2d15b6","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716207,"pid":2491,"hostname":"vm","reqId":"63434f49-f701-4265-a411-0627fc2d15b6","res":{"statusCode":200},"responseTime":0.13008800000079646,"msg":"request completed"}
+{"level":30,"time":1796496716207,"pid":2491,"hostname":"vm","reqId":"e83c3a06-fc76-4e47-aa52-f78eb307ee14","req":{"id":"e83c3a06-fc76-4e47-aa52-f78eb307ee14","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716207,"pid":2491,"hostname":"vm","reqId":"e83c3a06-fc76-4e47-aa52-f78eb307ee14","res":{"statusCode":200},"responseTime":0.11110100000041712,"msg":"request completed"}
+{"level":30,"time":1796496716207,"pid":2491,"hostname":"vm","reqId":"6933d272-453c-46b2-a1ec-dbb0bdd9e470","req":{"id":"6933d272-453c-46b2-a1ec-dbb0bdd9e470","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716207,"pid":2491,"hostname":"vm","reqId":"6933d272-453c-46b2-a1ec-dbb0bdd9e470","res":{"statusCode":200},"responseTime":0.1590009999999893,"msg":"request completed"}
+{"level":30,"time":1796496716207,"pid":2491,"hostname":"vm","reqId":"7434a979-a9d4-4e2e-aba0-c209f53df3d4","req":{"id":"7434a979-a9d4-4e2e-aba0-c209f53df3d4","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716208,"pid":2491,"hostname":"vm","reqId":"7434a979-a9d4-4e2e-aba0-c209f53df3d4","res":{"statusCode":200},"responseTime":0.18865100000039092,"msg":"request completed"}
+{"level":30,"time":1796496716208,"pid":2491,"hostname":"vm","reqId":"8b944a22-2239-400f-a495-6f32e2a9aef3","req":{"id":"8b944a22-2239-400f-a495-6f32e2a9aef3","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716208,"pid":2491,"hostname":"vm","reqId":"8b944a22-2239-400f-a495-6f32e2a9aef3","res":{"statusCode":200},"responseTime":0.12368500000047788,"msg":"request completed"}
+{"level":30,"time":1796496716208,"pid":2491,"hostname":"vm","reqId":"71ed8243-587a-4d92-878b-33b256e7e8c0","req":{"id":"71ed8243-587a-4d92-878b-33b256e7e8c0","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716208,"pid":2491,"hostname":"vm","reqId":"71ed8243-587a-4d92-878b-33b256e7e8c0","res":{"statusCode":200},"responseTime":0.14952400000038324,"msg":"request completed"}
+{"level":30,"time":1796496716208,"pid":2491,"hostname":"vm","reqId":"ff68c1eb-0519-4f59-bcbb-dc92152c2848","req":{"id":"ff68c1eb-0519-4f59-bcbb-dc92152c2848","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716209,"pid":2491,"hostname":"vm","reqId":"ff68c1eb-0519-4f59-bcbb-dc92152c2848","res":{"statusCode":200},"responseTime":0.11999800000012328,"msg":"request completed"}
+{"level":30,"time":1796496716209,"pid":2491,"hostname":"vm","reqId":"bb2a29bd-4e72-4efe-bfd6-040a8119ccab","req":{"id":"bb2a29bd-4e72-4efe-bfd6-040a8119ccab","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716209,"pid":2491,"hostname":"vm","reqId":"bb2a29bd-4e72-4efe-bfd6-040a8119ccab","res":{"statusCode":200},"responseTime":0.10076399999979913,"msg":"request completed"}
+{"level":30,"time":1796496716209,"pid":2491,"hostname":"vm","reqId":"84c5fe45-dde6-44e1-9cf1-b769b889aee6","req":{"id":"84c5fe45-dde6-44e1-9cf1-b769b889aee6","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716209,"pid":2491,"hostname":"vm","reqId":"84c5fe45-dde6-44e1-9cf1-b769b889aee6","res":{"statusCode":200},"responseTime":0.2281940000002578,"msg":"request completed"}
+{"level":30,"time":1796496716209,"pid":2491,"hostname":"vm","reqId":"723c8c3a-c753-41b6-b846-2469aa42a620","req":{"id":"723c8c3a-c753-41b6-b846-2469aa42a620","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716210,"pid":2491,"hostname":"vm","reqId":"723c8c3a-c753-41b6-b846-2469aa42a620","res":{"statusCode":200},"responseTime":0.16041599999971368,"msg":"request completed"}
+{"level":30,"time":1796496716210,"pid":2491,"hostname":"vm","reqId":"3654a4af-59a9-4ba9-beee-46f7ad1735e5","req":{"id":"3654a4af-59a9-4ba9-beee-46f7ad1735e5","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716210,"pid":2491,"hostname":"vm","reqId":"3654a4af-59a9-4ba9-beee-46f7ad1735e5","res":{"statusCode":200},"responseTime":0.12546499999916705,"msg":"request completed"}
+{"level":30,"time":1796496716210,"pid":2491,"hostname":"vm","reqId":"aa38bdc7-7aa4-4608-9408-feec4e0cf785","req":{"id":"aa38bdc7-7aa4-4608-9408-feec4e0cf785","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716210,"pid":2491,"hostname":"vm","reqId":"aa38bdc7-7aa4-4608-9408-feec4e0cf785","res":{"statusCode":200},"responseTime":0.1603640000002997,"msg":"request completed"}
+{"level":30,"time":1796496716210,"pid":2491,"hostname":"vm","reqId":"1ce6289f-cf17-4d02-84ab-538f889585e1","req":{"id":"1ce6289f-cf17-4d02-84ab-538f889585e1","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716211,"pid":2491,"hostname":"vm","reqId":"1ce6289f-cf17-4d02-84ab-538f889585e1","res":{"statusCode":200},"responseTime":0.1546699999998964,"msg":"request completed"}
+{"level":30,"time":1796496716211,"pid":2491,"hostname":"vm","reqId":"d9afd5a2-12db-4522-bc5e-94558b150563","req":{"id":"d9afd5a2-12db-4522-bc5e-94558b150563","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716211,"pid":2491,"hostname":"vm","reqId":"d9afd5a2-12db-4522-bc5e-94558b150563","res":{"statusCode":200},"responseTime":0.1947889999992185,"msg":"request completed"}
+{"level":30,"time":1796496716211,"pid":2491,"hostname":"vm","reqId":"0388c92b-21dc-4194-817b-1b293f25d26e","req":{"id":"0388c92b-21dc-4194-817b-1b293f25d26e","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716212,"pid":2491,"hostname":"vm","reqId":"0388c92b-21dc-4194-817b-1b293f25d26e","res":{"statusCode":200},"responseTime":0.24145800000042072,"msg":"request completed"}
+{"level":30,"time":1796496716212,"pid":2491,"hostname":"vm","reqId":"53dfd2a0-8db5-424f-9daa-148d4b8be2c8","req":{"id":"53dfd2a0-8db5-424f-9daa-148d4b8be2c8","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716212,"pid":2491,"hostname":"vm","reqId":"53dfd2a0-8db5-424f-9daa-148d4b8be2c8","res":{"statusCode":200},"responseTime":0.18113700000048993,"msg":"request completed"}
+{"level":30,"time":1796496716212,"pid":2491,"hostname":"vm","reqId":"fa5ac386-c9d1-4574-9830-1d704ba3c19a","req":{"id":"fa5ac386-c9d1-4574-9830-1d704ba3c19a","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716213,"pid":2491,"hostname":"vm","reqId":"fa5ac386-c9d1-4574-9830-1d704ba3c19a","res":{"statusCode":200},"responseTime":0.21594700000059674,"msg":"request completed"}
+{"level":30,"time":1796496716213,"pid":2491,"hostname":"vm","reqId":"81ba0470-e5e1-4b94-ba4a-960433b50c38","req":{"id":"81ba0470-e5e1-4b94-ba4a-960433b50c38","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716213,"pid":2491,"hostname":"vm","reqId":"81ba0470-e5e1-4b94-ba4a-960433b50c38","res":{"statusCode":200},"responseTime":0.16117600000052335,"msg":"request completed"}
+{"level":30,"time":1796496716213,"pid":2491,"hostname":"vm","reqId":"61e98ee4-406d-4707-b230-858bd3b24e8a","req":{"id":"61e98ee4-406d-4707-b230-858bd3b24e8a","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716213,"pid":2491,"hostname":"vm","reqId":"61e98ee4-406d-4707-b230-858bd3b24e8a","res":{"statusCode":200},"responseTime":0.23802400000022317,"msg":"request completed"}
+{"level":30,"time":1796496716214,"pid":2491,"hostname":"vm","reqId":"2c06c841-ff8e-48a6-8adc-ee6fc2bf74bc","req":{"id":"2c06c841-ff8e-48a6-8adc-ee6fc2bf74bc","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716214,"pid":2491,"hostname":"vm","reqId":"2c06c841-ff8e-48a6-8adc-ee6fc2bf74bc","res":{"statusCode":200},"responseTime":0.29262699999981123,"msg":"request completed"}
+{"level":30,"time":1796496716214,"pid":2491,"hostname":"vm","reqId":"546ca05c-bcc4-45bd-b353-ac7304a95a3f","req":{"id":"546ca05c-bcc4-45bd-b353-ac7304a95a3f","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716214,"pid":2491,"hostname":"vm","reqId":"546ca05c-bcc4-45bd-b353-ac7304a95a3f","res":{"statusCode":200},"responseTime":0.20795599999928527,"msg":"request completed"}
+{"level":30,"time":1796496716215,"pid":2491,"hostname":"vm","reqId":"2413189d-b912-4c21-8be4-c31bbe67ee08","req":{"id":"2413189d-b912-4c21-8be4-c31bbe67ee08","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716215,"pid":2491,"hostname":"vm","reqId":"2413189d-b912-4c21-8be4-c31bbe67ee08","res":{"statusCode":200},"responseTime":0.22920499999963795,"msg":"request completed"}
+{"level":30,"time":1796496716218,"pid":2491,"hostname":"vm","reqId":"0c151fda-fde1-4ff1-8872-0607e3151a4f","req":{"id":"0c151fda-fde1-4ff1-8872-0607e3151a4f","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716218,"pid":2491,"hostname":"vm","reqId":"0c151fda-fde1-4ff1-8872-0607e3151a4f","res":{"statusCode":200},"responseTime":0.2510840000004464,"msg":"request completed"}
+{"level":30,"time":1796496716219,"pid":2491,"hostname":"vm","reqId":"1954180a-a083-4f1d-856e-480367ced9aa","req":{"id":"1954180a-a083-4f1d-856e-480367ced9aa","method":"GET","url":"/health/ready","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496716219,"pid":2491,"hostname":"vm","reqId":"1954180a-a083-4f1d-856e-480367ced9aa","res":{"statusCode":429},"responseTime":0.7758800000001429,"msg":"request completed"}
+{"level":30,"time":1796496747607,"pid":2491,"hostname":"vm","reqId":"3b3a889a-ce1c-43c0-be3b-b67ab82c4d37","res":{"statusCode":403},"responseTime":10.101590000005672,"msg":"request completed"}
+ [32m✓[39m src/modules/productRunProjection.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 96[2mms[22m[39m
+ [32m✓[39m src/modules/legacyChatOriginalProof.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/modules/googleAuth.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+ [32m✓[39m src/modules/timeWorkspaceShared.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/modules/desktopPersistentSession.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+{"level":50,"time":1796496750853,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+{"level":30,"time":1796496749017,"pid":2491,"hostname":"vm","reqId":"89b64c81-1676-4675-a24b-bf6fbf7870c5","req":{"id":"89b64c81-1676-4675-a24b-bf6fbf7870c5","method":"POST","url":"/v1/voice-transcriptions","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496749031,"pid":2491,"hostname":"vm","reqId":"89b64c81-1676-4675-a24b-bf6fbf7870c5","res":{"statusCode":401},"responseTime":13.93032200000016,"msg":"request completed"}
+{"level":30,"time":1796496750853,"pid":2491,"hostname":"vm","reqId":"376e37fe-8a4e-45c3-acce-71a0b7adf1e5","req":{"id":"376e37fe-8a4e-45c3-acce-71a0b7adf1e5","method":"POST","url":"/v1/voice-transcriptions","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+ [32m✓[39m src/modules/researchProjection.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/modules/mcpContinuationDiagnostics.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+{"level":50,"time":1796496752300,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+{"level":30,"time":1796496750861,"pid":2491,"hostname":"vm","reqId":"376e37fe-8a4e-45c3-acce-71a0b7adf1e5","res":{"statusCode":200},"responseTime":7.067500000004657,"msg":"request completed"}
+{"level":30,"time":1796496752300,"pid":2491,"hostname":"vm","reqId":"784d661b-5189-41b4-ac02-3afdb94c5307","req":{"id":"784d661b-5189-41b4-ac02-3afdb94c5307","method":"POST","url":"/v1/private-conversation","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+ [32m✓[39m src/modules/workspaceConversationSteering.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+{"level":50,"time":1796496753682,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [2m[90m↓[39m[22m src/modules/memoryContentReadEnvelope.transaction.integration.test.ts [2m([22m[2m6 tests[22m[2m | [22m[33m6 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/agentSessionMemoryTargetReader.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 8074[2mms[22m[39m
+   [32m✓[39m historical Memory target reader negotiation [2m(15)[22m
+     [33m[2m✓[22m[39m GET exposes target metadata only for the exact reader opt-in undefined[33m 926[2mms[22m[39m
+     [33m[2m✓[22m[39m GET exposes target metadata only for the exact reader opt-in 0[33m 677[2mms[22m[39m
+     [33m[2m✓[22m[39m GET exposes target metadata only for the exact reader opt-in 1[33m 522[2mms[22m[39m
+     [33m[2m✓[22m[39m PUT exposes target metadata only for the exact reader opt-in undefined[33m 560[2mms[22m[39m
+     [33m[2m✓[22m[39m PUT exposes target metadata only for the exact reader opt-in 0[33m 681[2mms[22m[39m
+     [33m[2m✓[22m[39m PUT exposes target metadata only for the exact reader opt-in 1[33m 593[2mms[22m[39m
+     [33m[2m✓[22m[39m DELETE exposes target metadata only for the exact reader opt-in undefined[33m 611[2mms[22m[39m
+     [33m[2m✓[22m[39m DELETE exposes target metadata only for the exact reader opt-in 0[33m 527[2mms[22m[39m
+     [33m[2m✓[22m[39m DELETE exposes target metadata only for the exact reader opt-in 1[33m 519[2mms[22m[39m
+     [33m[2m✓[22m[39m LIST exposes target metadata only for the exact reader opt-in undefined[33m 523[2mms[22m[39m
+     [33m[2m✓[22m[39m LIST exposes target metadata only for the exact reader opt-in 0[33m 567[2mms[22m[39m
+     [33m[2m✓[22m[39m LIST exposes target metadata only for the exact reader opt-in 1[33m 489[2mms[22m[39m
+     [33m[2m✓[22m[39m does not invent content when the canonical Session is a tombstone[33m 464[2mms[22m[39m
+ [32m✓[39m src/modules/sourceLifecycle.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/modules/identityResolution.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/modules/legacyChatOwner.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m src/modules/personResearchTasks.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/modules/memoryLiteralSource.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+{"level":30,"time":1796496755217,"pid":2491,"hostname":"vm","reqId":"f2e7cdb1-e5cd-4aa0-b5c7-27b2c40c2645","req":{"id":"f2e7cdb1-e5cd-4aa0-b5c7-27b2c40c2645","method":"POST","url":"/v1/captures/11111111-1111-4111-8111-111111111111/source-authorization-decisions","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496752302,"pid":2491,"hostname":"vm","reqId":"784d661b-5189-41b4-ac02-3afdb94c5307","res":{"statusCode":200},"responseTime":2.2777549999955227,"msg":"request completed"}
+{"level":30,"time":1796496753683,"pid":2491,"hostname":"vm","reqId":"eedd5650-0f54-4b8a-b99b-f0e94ae399a4","req":{"id":"eedd5650-0f54-4b8a-b99b-f0e94ae399a4","method":"GET","url":"/synthetic/throwing-route","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":50,"time":1796496753683,"pid":2491,"hostname":"vm","reqId":"eedd5650-0f54-4b8a-b99b-f0e94ae399a4","err":{"type":"error"},"msg":"Unhandled control-plane request failure"}
+{"level":30,"time":1796496753683,"pid":2491,"hostname":"vm","reqId":"eedd5650-0f54-4b8a-b99b-f0e94ae399a4","res":{"statusCode":500},"responseTime":0.5380799999984447,"msg":"request completed"}
+{"level":30,"time":1796496755238,"pid":2491,"hostname":"vm","reqId":"f2e7cdb1-e5cd-4aa0-b5c7-27b2c40c2645","res":{"statusCode":201},"responseTime":20.407209999997576,"msg":"request completed"}
+ [32m✓[39m src/modules/chatMediaDeletion.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/modules/conversationQueueWithdrawalContract.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 283[2mms[22m[39m
+ [32m✓[39m src/modules/personResearchAgentClient.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/modules/memoryProposalCursor.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/modules/conversationQueueStream.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 334[2mms[22m[39m
+ [32m✓[39m src/modules/accountIdentity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/modules/legacyChatDatabase.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+{"level":50,"time":1796496756681,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/modules/labScenarios.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/modules/desktopCaptureResult.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/modules/workspaceProposalWithdrawal.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m src/modules/personResearchChatIngress.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/modules/sessionTitles.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m src/modules/memoryDraftTargetRoutes.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 404[2mms[22m[39m
+{"level":50,"time":1796496758136,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+ [32m✓[39m src/lib/mail.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m src/modules/captureAPNsProvider.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/accountMcpLifecycle.integration.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/personResearchChat.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/modules/peopleDirectoryQuery.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/modules/runtimeConfiguration.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 78[2mms[22m[39m
+{"level":50,"time":1796496759581,"pid":2491,"hostname":"vm","code":"LEGACY_CHAT_RETIREMENT_PENDING","msg":"Legacy Chat retirement is pending and will retry."}
+{"level":30,"time":1796496756682,"pid":2491,"hostname":"vm","reqId":"f6504642-8264-4d77-8ad2-0a47a5557bf4","req":{"id":"f6504642-8264-4d77-8ad2-0a47a5557bf4","method":"GET","url":"/v1/people/70000000-0000-4000-8000-000000000001","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496756682,"pid":2491,"hostname":"vm","reqId":"f6504642-8264-4d77-8ad2-0a47a5557bf4","res":{"statusCode":401},"responseTime":0.6271180000039749,"msg":"request completed"}
+{"level":30,"time":1796496756683,"pid":2491,"hostname":"vm","reqId":"0008fef6-ad0b-4eb8-a4f2-80e1705b1c51","req":{"id":"0008fef6-ad0b-4eb8-a4f2-80e1705b1c51","method":"GET","url":"/v1/people/not-a-uuid","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496756683,"pid":2491,"hostname":"vm","reqId":"0008fef6-ad0b-4eb8-a4f2-80e1705b1c51","res":{"statusCode":400},"responseTime":0.3841690000044764,"msg":"request completed"}
+{"level":30,"time":1796496758136,"pid":2491,"hostname":"vm","reqId":"ca2bf432-5053-428b-ab7c-e0c3fc466bbf","req":{"id":"ca2bf432-5053-428b-ab7c-e0c3fc466bbf","method":"GET","url":"/v1/people/70000000-0000-4000-8000-000000000001","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496758170,"pid":2491,"hostname":"vm","reqId":"ca2bf432-5053-428b-ab7c-e0c3fc466bbf","res":{"statusCode":200},"responseTime":33.36753299999691,"msg":"request completed"}
+{"level":30,"time":1796496759582,"pid":2491,"hostname":"vm","reqId":"ac3cca55-a357-4508-bb7d-476e1392bbc6","req":{"id":"ac3cca55-a357-4508-bb7d-476e1392bbc6","method":"GET","url":"/v1/people/70000000-0000-4000-8000-000000000001","hostname":"localhost","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796496759582,"pid":2491,"hostname":"vm","reqId":"ac3cca55-a357-4508-bb7d-476e1392bbc6","res":{"statusCode":404},"responseTime":0.5448679999972228,"msg":"request completed"}
+ [32m✓[39m src/app.test.ts [2m([22m[2m33 tests[22m[2m)[22m[33m 47398[2mms[22m[39m
+   [32m✓[39m readiness rate limiting [2m(21)[22m
+     [33m[2m✓[22m[39m keeps liveness database-free and returns the exact readiness contract[33m 2335[2mms[22m[39m
+     [33m[2m✓[22m[39m bounds repeated public database readiness probes[33m 1700[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the image path unavailable until the queue clock migration is applied[33m 1637[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 058_account_management is missing[33m 1593[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 065_screenshot_directory_authority is missing[33m 1231[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 069_account_access_event_details is missing[33m 1298[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 070_meeting_drafts is missing[33m 1284[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 071_agent_session_list_snapshots is missing[33m 1555[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 072_mcp_extensions is missing[33m 1480[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 073_conversation_queue is missing[33m 1326[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 073_account_onboarding is missing[33m 1276[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 074_time_workspace is missing[33m 1215[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 075_conversation_message_images is missing[33m 1233[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 076_memory_review is missing[33m 1286[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 077_memory_review_corrections is missing[33m 1318[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 078_memory_review_hardening is missing[33m 1269[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 079_memory_source_authority is missing[33m 1659[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 105_conversation_queue_session_expiry is missing[33m 1403[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 106_desktop_persistent_sessions is missing[33m 1309[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 107_persistent_user_sessions is missing[33m 1271[2mms[22m[39m
+     [33m[2m✓[22m[39m stays unavailable when required migration 108_capir_persistent_login is missing[33m 1387[2mms[22m[39m
+   [32m✓[39m Talent Signal Lab capability policy [2m(4)[22m
+     [33m[2m✓[22m[39m returns a disabled manifest and performs no Lab read in a non-internal build[33m 1311[2mms[22m[39m
+     [33m[2m✓[22m[39m denies real experiments before reading experiment state when disabled[33m 1329[2mms[22m[39m
+     [33m[2m✓[22m[39m denies feature configuration before reading override state when disabled[33m 1285[2mms[22m[39m
+     [33m[2m✓[22m[39m denies Lab mutation when the backend capability is disabled[33m 1431[2mms[22m[39m
+   [32m✓[39m voice transcription route [2m(2)[22m
+     [33m[2m✓[22m[39m requires an authenticated account before audio reaches the provider[33m 1424[2mms[22m[39m
+     [33m[2m✓[22m[39m returns only an editable draft receipt from the authenticated provider[33m 1830[2mms[22m[39m
+   [32m✓[39m private conversation persistence boundary [2m(1)[22m
+     [33m[2m✓[22m[39m runs only authentication SQL and never sends transient text to the pool[33m 1441[2mms[22m[39m
+   [32m✓[39m unhandled request failure contract [2m(1)[22m
+     [33m[2m✓[22m[39m returns the fixed internal error shape without echoing error content[33m 1382[2mms[22m[39m
+   [32m✓[39m source authorization compile fallback diagnostics [2m(1)[22m
+     [33m[2m✓[22m[39m responds with the fixed diagnostic and persists only bounded metadata[33m 1555[2mms[22m[39m
+   [32m✓[39m exact person detail route [2m(3)[22m
+     [33m[2m✓[22m[39m requires authentication and validates the person ID before fetching detail[33m 1445[2mms[22m[39m
+     [33m[2m✓[22m[39m returns the exact detail contract through real authentication and serialization[33m 1486[2mms[22m[39m
+     [33m[2m✓[22m[39m returns a bounded 404 when an authenticated account cannot read that person[33m 1413[2mms[22m[39m
+ [32m✓[39m src/modules/mcpDiscoveryBoundary.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/modules/telemetry.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/modules/workspaceProposalIntent.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m src/modules/mergeContactExtractions.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/modules/deploymentExposure.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m src/configTls.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/modules/sessionResolver.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m src/modules/chatMediaMaintenance.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/modules/resourceClaims.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/modules/agentSessionConversationHistory.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/modules/readinessRoutes.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [32m✓[39m src/modules/legacyChatTransport.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m src/modules/captureActivity.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/modules/legacyChatExecutions.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/modules/timeSchedules.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m src/modules/productRunMonitoringWithdrawal.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 344[2mms[22m[39m
+ [32m✓[39m src/modules/labExperiments.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/modules/workspaceSessionHistory.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/modules/memoryReviewRecallPermissions.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/modules/resources.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/modules/workspaceMcpCapabilities.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m src/modules/meetingDraftRoutes.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 199[2mms[22m[39m
+ [32m✓[39m src/modules/onboardingPublicHttp.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/modules/memoryContentReadEnvelope.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [2m[90m↓[39m[22m src/modules/unscopedChatRetry.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m src/modules/conversationRunDiagnostics.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/recurringJob.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+ [32m✓[39m src/modules/memoryFinalClock.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/modules/agentSessions.sweep.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/modules/workspaceProposalDeclines.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m src/modules/desktopCaptureContext.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/modules/legacyChatRetirement.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/evaluation/probeRuntimeObservation.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 115[2mms[22m[39m
+ [32m✓[39m src/modules/contactProfileDraft.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/modules/feedbackExecutions.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/modules/claimReviewAuthority.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/modules/onboardingRobots.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/modules/desktopCaptureReceipt.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/evaluation/prepareIOSPursuitProposalFixture.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/modules/runtimeManifest.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/database/upsertOwnerProfile.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/modules/memoryRegenerationAgent.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/modules/mcpResultImages.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/hash.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/modules/passwordCredential.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 206[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m164 passed[39m[22m[2m | [22m[33m49 skipped[39m[90m (213)[39m
+[2m      Tests [22m [1m[32m2166 passed[39m[22m[2m | [22m[33m1093 skipped[39m[90m (3259)[39m
+[2m   Start at [22m 18:51:36
+[2m   Duration [22m 70.83s[2m (tests 47%, import 46%, transform 7%, worker 1%)[22m
+
+[2m     Import [22m [33m614 modules were evaluated 2545 times[39m[2m · 84.53s total, 46% of tracked time[22m
+[2m            [22m [2m~12.85s faster with [22m[33misolate: false[39m[2m — shared modules are evaluated once per worker instead of once per file[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-isolation[22m
+
+$ tsc6 -p tsconfig.json --noEmit
+$ tsc6 -p tsconfig.build.json
+$ vitest run src
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/capir/apps/agent-host[39m
+
+(node:4257) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4263) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4255) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/localPersonResearchStore.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2611[2mms[22m[39m
+   [32m✓[39m local person-research journal [2m(8)[22m
+     [33m[2m✓[22m[39m converges duplicate artifact commits and preserves authority fields[33m 819[2mms[22m[39m
+     [33m[2m✓[22m[39m converges duplicate no-action commits on one persisted ID[33m 766[2mms[22m[39m
+     [33m[2m✓[22m[39m allows one semantic winner when conflicting person terminal receipts race across processes[33m 669[2mms[22m[39m
+ [32m✓[39m src/researchJournalRecovery.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 2707[2mms[22m[39m
+   [32m✓[39m completed no-action Run replay [2m(1)[22m
+     [33m[2m✓[22m[39m replays a completed no_action Run in a fresh process without any provider call[33m 1315[2mms[22m[39m
+(node:4455) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/localResearchStore.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 5928[2mms[22m[39m
+   [32m✓[39m local public-research journal [2m(18)[22m
+     [33m[2m✓[22m[39m allows one semantic winner when conflicting run starts race across processes[33m 750[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the original startedAt when an equivalent start replays across processes[33m 1235[2mms[22m[39m
+     [33m[2m✓[22m[39m allows one semantic winner when conflicting terminal receipts race across processes[33m 586[2mms[22m[39m
+     [33m[2m✓[22m[39m replays an equivalent terminal receipt unchanged across processes[33m 1022[2mms[22m[39m
+     [33m[2m✓[22m[39m converges duplicate artifact commits on one persisted ID and timestamp[33m 792[2mms[22m[39m
+     [33m[2m✓[22m[39m converges duplicate no-action commits on one persisted ID and timestamp[33m 737[2mms[22m[39m
+(node:4656) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/localResearchFiles.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 175[2mms[22m[39m
+(node:4699) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/personResearchCommand.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 6129[2mms[22m[39m
+   [32m✓[39m local person-research cross-process admission [2m(2)[22m
+     [33m[2m✓[22m[39m invokes the vision provider once for a held Run and rejects the busy duplicate[33m 1240[2mms[22m[39m
+     [33m[2m✓[22m[39m replays a completed person Run in a fresh process without any provider call[33m 1334[2mms[22m[39m
+   [32m✓[39m local person-research interrupted journal publication [2m(2)[22m
+     [33m[2m✓[22m[39m fails closed when a durable result checkpoint has no journal event instead of resuming with a gap[33m 1125[2mms[22m[39m
+     [33m[2m✓[22m[39m fails closed when a durable terminal receipt has no terminal event instead of replaying it[33m 1217[2mms[22m[39m
+   [32m✓[39m local person-research orphaned Run evidence [2m(2)[22m
+     [33m[2m✓[22m[39m fails closed on orphaned reserved evidence instead of attaching it to a changed image or objective[33m 573[2mms[22m[39m
+     [33m[2m✓[22m[39m fails closed on orphaned terminal evidence instead of replaying it under new metadata[33m 532[2mms[22m[39m
+(node:4890) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/cli.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 7362[2mms[22m[39m
+   [32m✓[39m local Agent host CLI cross-process admission [2m(3)[22m
+     [33m[2m✓[22m[39m invokes the provider once for a held Run and rejects the busy duplicate[33m 1761[2mms[22m[39m
+     [33m[2m✓[22m[39m replays a completed Run in a fresh process without any provider call[33m 1175[2mms[22m[39m
+     [33m[2m✓[22m[39m logs only a fixed content-free message for malformed persisted state[33m 732[2mms[22m[39m
+   [32m✓[39m local Agent host CLI interrupted journal publication [2m(2)[22m
+     [33m[2m✓[22m[39m fails closed when a durable result checkpoint has no journal event instead of resuming with a gap[33m 1265[2mms[22m[39m
+     [33m[2m✓[22m[39m fails closed when a durable terminal receipt has no terminal event instead of replaying it[33m 1124[2mms[22m[39m
+   [32m✓[39m local Agent host CLI orphaned Run evidence [2m(2)[22m
+     [33m[2m✓[22m[39m fails closed on orphaned reserved evidence instead of attaching it to a changed objective[33m 630[2mms[22m[39m
+     [33m[2m✓[22m[39m fails closed on orphaned terminal evidence instead of replaying it under new metadata[33m 590[2mms[22m[39m
+ [32m✓[39m src/localResearchJournal.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 1102[2mms[22m[39m
+   [32m✓[39m local research journal secure child reads [2m(2)[22m
+     [33m[2m✓[22m[39m rejects a FIFO journal in a bounded real child without blocking[33m 567[2mms[22m[39m
+     [33m[2m✓[22m[39m reports a fixed content-free failure for a corrupted journal in a bounded real child[33m 450[2mms[22m[39m
+ [32m✓[39m src/contactResearchService.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m src/firecrawlWebFetch.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 107[2mms[22m[39m
+ [32m✓[39m src/browserExecutor.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 430[2mms[22m[39m
+(node:5038) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/localRunAdmission.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 265[2mms[22m[39m
+(node:5032) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/providerReasoningIdentity.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 266[2mms[22m[39m
+(node:5095) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/personResearchService.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 127[2mms[22m[39m
+ [32m✓[39m src/safeWebFetch.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 67[2mms[22m[39m
+ [32m✓[39m src/tikHubProvider.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m src/exaProvider.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+(node:5170) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/providerConfig.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/personResearchServer.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m src/browserExecutorRuntime.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/browserContainerCleanup.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/researchBudgetRecovery.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 8905[2mms[22m[39m
+   [33m[2m✓[22m[39m waits for the real build lock before trusting a fresh entry[33m 304[2mms[22m[39m
+   [32m✓[39m research interrupted-call allowance recovery [2m(3)[22m
+     [33m[2m✓[22m[39m consumes one authorized search call on disk before dispatch and denies the replay after process death[33m 1222[2mms[22m[39m
+     [33m[2m✓[22m[39m persists one discovered result and recovers a fetch interruption with a fetch step[33m 1193[2mms[22m[39m
+     [33m[2m✓[22m[39m consumes one authorized profile call on disk before dispatch and denies the replay after process death[33m 1098[2mms[22m[39m
+   [32m✓[39m concurrent research tool serialization on real stores [2m(5)[22m
+     [33m[2m✓[22m[39m keeps concurrent public tool callbacks serialized with contiguous journal sequences[33m 1622[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps concurrent person profile callbacks serialized with contiguous journal sequences[33m 1560[2mms[22m[39m
+     [33m[2m✓[22m[39m dispatches no later public gateway after a fatal checkpoint write failure[33m 616[2mms[22m[39m
+     [33m[2m✓[22m[39m dispatches no later person gateway after a fatal checkpoint write failure[33m 616[2mms[22m[39m
+     [33m[2m✓[22m[39m cancels queued public work at execution without a second gateway dispatch[33m 638[2mms[22m[39m
+ [32m✓[39m src/diagnosticCodes.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/webSearchProviders.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m src/isolatedPublicBrowser.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m24 passed[39m[22m[90m (24)[39m
+[2m      Tests [22m [1m[32m230 passed[39m[22m[90m (230)[39m
+[2m   Start at [22m 18:53:18
+[2m   Duration [22m 17.87s[2m (tests 73%, import 18%, transform 8%)[22m
+
+TAP version 13
+# Subtest: requires explicit environment before dispatch
+ok 1 - requires explicit environment before dispatch
+  ---
+  duration_ms: 35.976517
+  type: 'test'
+  ...
+# Subtest: valid authorization enters replay without another login
+ok 2 - valid authorization enters replay without another login
+  ---
+  duration_ms: 105.377666
+  type: 'test'
+  ...
+# Subtest: expired authorization stops before any allocation or login
+ok 3 - expired authorization stops before any allocation or login
+  ---
+  duration_ms: 71.890568
+  type: 'test'
+  ...
+# Subtest: check-only is read-only
+ok 4 - check-only is read-only
+  ---
+  duration_ms: 86.952046
+  type: 'test'
+  ...
+# Subtest: existing sandbox is reopened without creating another
+ok 5 - existing sandbox is reopened without creating another
+  ---
+  duration_ms: 115.067426
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid arguments dispatch nothing
+ok 6 - ambiguous or invalid arguments dispatch nothing
+  ---
+  duration_ms: 152.031325
+  type: 'test'
+  ...
+# Subtest: installed capir accepts the real entry command shapes
+ok 7 - installed capir accepts the real entry command shapes # SKIP
+  ---
+  duration_ms: 0.164227
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 630.154289
+{"passed":true,"seededTwice":true,"username":"test@gmail.com","email":"test@gmail.com","normalizedLogin":true,"foreignAliasRejected":true,"legacyHandlePreserved":true,"productionAndDisabledSeedRejected":true,"cleanupVerified":true,"remainingDatabases":0}
+job.sh: 7 steps done
+proto: wall 2142390 ms
+prep 18588
+pgcopy 11011
+store 42
+index 130253
+lanes 697366
+verify 76484
+analysis 136662
+wj 1060672
+total 2141608
+node VmHWM_kB 1543272
+decide_m.py VmHWM_kB 383976
+analyze_m.py VmHWM_kB 381296
+bpftrace VmHWM_kB 183140
+postgres VmHWM_kB 123296
+vitest VmHWM_kB 48620
+proxy.py VmHWM_kB 21836
+svcfp.py VmHWM_kB 17456
+readset.py VmHWM_kB 14524
+MemAvailable_min_kB 11925100
+store_peak_kB 3732696
+1553352	/home/runner/capir
+merged.json present
+== 2026-12-05T19:29:23Z done /srv/tri/pe26/probe
+== 2026-12-05T19:29:23Z capir src/modules/capirTestClient.test.ts lane1 /srv/tri/pe26/cc-lane1-1
+proto: wall 210937 ms
+prep 20657
+pgcopy 8178
+store 34
+index 2815
+lanes 100984
+verify 56
+analysis 17537
+wj 58117
+total 209853
+next wj
+== 2026-12-05T19:32:56Z done /srv/tri/pe26/cc-lane1-1
+== 2026-12-05T19:32:56Z capir src/modules/capirTestClient.test.ts lane1 /srv/tri/pe26/cc-lane1-2
+proto: wall 214500 ms
+prep 19745
+pgcopy 11029
+store 33
+index 2905
+lanes 100373
+verify 69
+analysis 18850
+wj 59087
+total 213528
+next wj
+== 2026-12-05T19:36:32Z done /srv/tri/pe26/cc-lane1-2
+== 2026-12-05T19:36:32Z capir src/modules/capirTestClient.test.ts lane1 /srv/tri/pe26/cc-lane1-3
+proto: wall 215658 ms
+prep 19210
+pgcopy 8992
+store 35
+index 2774
+lanes 106399
+verify 54
+analysis 17200
+wj 58402
+total 214622
+next wj
+== 2026-12-05T19:40:10Z done /srv/tri/pe26/cc-lane1-3
+== 2026-12-05T19:40:12Z serial-1
+capir services up
+NOTICE:  database "account_proof" does not exist, skipping
+NOTICE:  database "capri_persistent_test_ci" does not exist, skipping
+NOTICE:  database "capir_test_ci" does not exist, skipping
+NOTICE:  database "talent_signal_get298_ci" does not exist, skipping
+NOTICE:  database "talent_signal_get451_literal_ci" does not exist, skipping
+$ tsx src/database/migrate.ts
+$ tsx src/database/seed.ts
+$ tsx src/database/migrate.ts
+$ tsx src/database/migrate.ts
+$ tsx src/database/migrate.ts
+$ tsx src/database/migrate.ts
+serial-1 exit 0 wall 908526
+== 2026-12-05T19:55:43Z serial-2
+capir services up
+NOTICE:  database "account_proof" does not exist, skipping
+NOTICE:  database "capri_persistent_test_ci" does not exist, skipping
+NOTICE:  database "capir_test_ci" does not exist, skipping
+NOTICE:  database "talent_signal_get298_ci" does not exist, skipping
+NOTICE:  database "talent_signal_get451_literal_ci" does not exist, skipping
+$ tsx src/database/migrate.ts
+$ tsx src/database/seed.ts
+$ tsx src/database/migrate.ts
+$ tsx src/database/migrate.ts
+$ tsx src/database/migrate.ts
+$ tsx src/database/migrate.ts
+serial-2 exit 0 wall 867485
+== 2026-12-05T20:10:30Z serial-3
+capir services up
+NOTICE:  database "account_proof" does not exist, skipping
+NOTICE:  database "capri_persistent_test_ci" does not exist, skipping
+NOTICE:  database "capir_test_ci" does not exist, skipping
+NOTICE:  database "talent_signal_get298_ci" does not exist, skipping
+NOTICE:  database "talent_signal_get451_literal_ci" does not exist, skipping
+$ tsx src/database/migrate.ts
+$ tsx src/database/seed.ts
+$ tsx src/database/migrate.ts
+$ tsx src/database/migrate.ts
+$ tsx src/database/migrate.ts
+$ tsx src/database/migrate.ts
+serial-3 exit 1 wall 923504
+RE26 END
