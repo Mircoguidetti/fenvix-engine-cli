@@ -326,3 +326,60 @@ The coordinator's order (03:50, amended 03:54 and 04:09): rekey 1/4 with `SERIAL
 - **One more wrapper conflict:** `fenvix-run`'s failure reruns ("once more, alone") pass the job's `--outputFile.json` again, so the job's `results.json` ends as the last rerun's (1 file, 8 tests). The run's outcomes are in `fenvix-out/outcomes.json` (1021 passed, 15 failed). Inside the harness, the lanes' `results.json` would be overwritten the same way.
 
 **Also asked, not measured because of the stop:** the per-column detjs `random`/`time` events (c.1), and the first hold where serial A's extra security_events row appears (c.2). The latter does not need detjs; it can come from the cross-run probe's `F9`-`F35` dumps if they are added there (not ordered for I4, so not added).
+
+## Cross-run noise (scan-b, 2026-12-05)
+
+The coordinator's order (I4, 03:54 and 04:12): a second plain rekey 1/4 `SERIAL2=1` run (no detjs) on the same harness b3439cb, compared with the saved det run (`/srv/tri/rekey-det-1`, "Determinism probe") at every k. Add `F9:security_events` … `F35:security_events` CAPDUMP holds to find where the serial A/B row difference first appears. Nothing else ran on the machine.
+
+**Run.**
+- `/srv/pb34/xrun.sh` (copied to `scan-out/rekey-det-2/xrun.sh`): rk-det.sh with a new OUT `/srv/tri/rekey-det-2`, and CAPDUMP `F36 F2 F3 F4 F8` plus the 27 security_events holds. Started 04:19:56, done 05:01:57 UTC.
+- The machine is the same container (boot 2a361110). Before the run, rekey's setup recreated its services (`docker rm -f`, then setup.sh at 7e6f856), exactly as the saved run did.
+- An earlier start at 04:11 was stopped in its set-up, for the ironcurtain re-qualify (coordinator 04:11); it is kept as `/srv/tri/rekey-det-2-stopped`.
+
+**Run figures** (MEASURED):
+
+| | This run | Saved det run |
+|---|---|---|
+| Phases (ms) | prep 6201, pgcopy 1904, store 32, index 25972, prelude 42476, **lanes 1030408**, verify 54, fresh 732695, analysis 355562, total 2195405 | lanes 1049701 |
+| `rec/serial2.txt` | 1 | 1 |
+| `rfp-F<k>.items` in rec/1 and rec/2 | 109 each | 109 each |
+| fresh-at-k directories | 110 | 110 |
+
+- **The hold protocol behaves the same in both runs.**
+- **Classes** (`classes.py probe`): the same 32 items with the same class, except `email_logs`, which is **noise** in the saved run and **mixed** here.
+- **S under ub_fp_only:** noise removed gives 1 provable cut, S 1, longest 585.6 s (saved: 0, S 1, 598.7 s). Leftover or mixed removed gives 57 cuts, S 10, longest 87.2 s (saved: 57, S 10, 89.5 s). Same outcome.
+
+**rec/1 against rec/1, every k** (`classes.load` on both runs' `rec/1/rfp-F<k>.items`, k = 0…110; 109 holds compared; `scan-out/rekey-det-2/xrun.txt`). **45 items differ across the two runs:**
+
+| Group | Items | Differs across runs | Differs A against B within the saved run |
+|---|---|---|---|
+| **Catalog of rekey_test** | pg_class, pg_attribute, pg_depend, pg_index, pg_constraint, pg_type, pg_proc, pg_trigger, pg_attrdef, pg_enum, pg_sequence (11) | at **all 109** holds, row counts equal (e.g. pg_attribute n=6181, pg_depend 4165, pg_proc 3300) | **never** |
+| **Shared catalog, from database rekey** | pg_database (n=5), pg_authid (n=15) | all 109, counts equal | never |
+| **`_prisma_migrations`** | (n=165) | all 109, count equal | never |
+| **App tables** | security_events, signing_keys, tenant_mcp_refresh_tokens, tenant_oauth_clients, tenant_oauth_auth_codes, webauthn_challenges, tenants, applications, application_roles, organization_roles, api_keys, email_logs, tenant_users, tenant_memberships, tenant_refresh_tokens, tenant_email_verification_tokens, billing_events, billing_credentials, plans, plan_prices, end_users, refresh_tokens, webhook_endpoints, support_capabilities, tenant_invitations, application_grants, usage_meters, coupons, coupon_amounts, subscriptions, plan_entitlements (31) | at 1 to 108 holds | **at exactly the same number of holds** (e.g. security_events 108/108, signing_keys 106/106, tenants 47/47), counts equal |
+
+- **Cross-run-only items** (catalog, pg_database, pg_authid, `_prisma_migrations`): 16 items, same counts, different values. Every run recreates the Postgres container and the test database and re-applies the migrations, so OIDs, the migration rows' ids and timestamps, and the roles' stored values are new. My reading: the hashes do not say which column; not resolved further.
+  - They never differ within a run (A against B, same container). So a seed taken from the previous run's serial state (a') would carry all 16 as cross-run noise, unless the fingerprint leaves them out.
+- **The app tables' noise is the same across runs as within a run:** at every k where serial A of one run differs from serial A of the other, A and B of the saved run differ too, and nowhere else.
+
+**Serial A's extra security_events row (c.2)** (CAPDUMP rows, this run's rec/1 against rec/2; the saved run has dumps only at F2, F3, F4, F8 and F36, as said in "Noise sources"):
+
+| Hold | Rows A / B |
+|---|---|
+| F2 … F16 | equal (F16: 1058 / 1058) |
+| **F17** | **1142 / 1144** (first difference) |
+| F18 | 1197 / 1199 |
+| F36 | 1747 / 1749 |
+| saved run F36 | 1749 / 1748 |
+
+- **The extra rows:** grouped by (actor_type, type), B has 2 more `(operator, end_user.support_updated)` rows from F17 on. In the saved run, A had 1 more of the same.
+- **The file:** the difference first shows between holds F16 and F17, so it is written by **F16 = `test/support-cases.test.ts`** (keys.json; F17 is `test/entitlement-overrides.test.ts`).
+- **Per subject** (operator `support_updated` events per end user, sorted):
+  - This run: A [4, 2, 1, 1, 1], B [6, 2, 1, 1, 1].
+  - Saved run: A [6, 2, 1, 1, 1], B [5, 2, 1, 1, 1].
+  - Only one user's count moves. Which user it is was not resolved by name; the reading below rests on the code.
+- **Mechanism: neither clock-driven nor random-driven; it depends on the order of concurrent requests.** Read in rekey 7e6f856:
+  - `support-cases.test.ts:335` "eight changes racing eight first sign-ins on new devices do not deadlock" sends 8 concurrent `PATCH`es with alternating capabilities (`i % 2 === 0 ? 'beta-builds' : 'log_export'`), together with 8 sign-ins.
+  - Each PATCH locks the open case (`lockOpenCase`, `SELECT … FOR UPDATE`), and only a PATCH that changes the case writes an event (`changeCaseIn` → `recordSupportEvent(tx, 'end_user.support_updated', …)`; test line 181: "a PATCH that changes nothing writes nothing").
+  - So the event count is the number of value changes in the order the 8 PATCHes take the lock, between 1 and 8.
+  - A virtual clock or seeded random values would not fix it. It is scheduling noise, and it stays noise.
