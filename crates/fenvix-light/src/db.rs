@@ -400,12 +400,12 @@ pub fn build(job: &Job, env: &Env, sha: &str) -> Value {
         }
     };
     let mut reasons: Vec<String> = vec![];
-    // the setup steps ran after the job's install: every load here runs on that tree (the job's install steps, with
-    // the install step's recorded environment), never on a clean one
-    if !job.install.is_empty() {
+    // the setup steps ran on the tree the job gave them: after the job's install when this job installed (its
+    // install record), on the checkout otherwise. Every load here runs on that same tree.
+    if !job.install.is_empty() && job.read_rec("install.json").is_some() {
         let Some(ie) = &ienv else {
             let _ = std::fs::remove_dir_all(&tmp);
-            out["reason"] = json!("no install record: the setup steps' tree cannot be rebuilt");
+            out["reason"] = json!("no install environment record: the setup steps' tree cannot be rebuilt");
             return out;
         };
         let ti = Instant::now();
