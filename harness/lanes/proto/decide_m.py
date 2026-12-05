@@ -105,7 +105,7 @@ def res_path(path, pid, dfd):
     return ('any', '') if s in ('', '.', '..') else ('s', s)
 for t, h, p in ev:
     k = h[0]
-    if k in ('Q', 'R'): continue
+    if k in ('Q', 'R', 'O'): continue
     l = NS.get(h[2])
     if l is None: continue
     pid = int(h[3]); w = window(l)

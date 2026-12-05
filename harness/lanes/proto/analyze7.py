@@ -282,7 +282,7 @@ def rawabs(path, pid, dfd):
     return c + '/' + path if dfd == -100 and c else None
 for t, h, p in ev:
     kind = h[0]
-    if kind in ('Q', 'R'): continue
+    if kind in ('Q', 'R', 'O'): continue
     lane = NS.get(h[2])
     if lane is None: continue
     pid = int(h[3])

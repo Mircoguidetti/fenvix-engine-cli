@@ -36,6 +36,7 @@ SENSOR_RB=4096   # the sensor's perf buffer, pages per CPU: the largest of 4096,
 echo $SENSOR_RB > /lanes/rbpages.txt
 SENSOR_BUF=${SENSOR_BUF:-line}   # engine findings E2: bpftrace -B line|full|none (the probe picks the one with the fewest Lost lines)
 echo $SENSOR_BUF > /lanes/buffer.txt
+cat /proc/sys/kernel/io_uring_disabled > /lanes/io_uring.txt 2>/dev/null || echo unknown > /lanes/io_uring.txt   # cross-lane fix I9: anything but 2 is WJ
 [ -n "${SERIAL2:-}" ] && echo $SERIAL2 > /lanes/serial2.txt   # (only when set) cap probe harness: SERIAL2=1, every lane the full serial order (assign_m.py, run_lane_m.sh)
 SENSOR_PIECES=6   # engine findings E1: a string field in up to 6 pieces of 199 bytes; whole up to 1193 bytes (the order says 5; 5 x 199 = 995 leaves a 995- or 1000-byte path cut, against its fixtures). The sensor is built with it (gen_sensor2.py 6)
 echo $SENSOR_PIECES > /lanes/pieces.txt
@@ -119,14 +120,14 @@ if [ -n "${SCAN:-}" ]; then
   phase fresh
 fi
 # --- analysis and decision
-mkdir -p $O/rec; cp -a /lanes/serial2.txt /lanes/buffer.txt /lanes/sensor-stop.txt /lanes/strlen.txt /lanes/pieces.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/plan.json /lanes/slices.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
+mkdir -p $O/rec; cp -a /lanes/io_uring.txt /lanes/serial2.txt /lanes/buffer.txt /lanes/sensor-stop.txt /lanes/strlen.txt /lanes/pieces.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/plan.json /lanes/slices.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
 for n in $LANESET $(cd /lanes && ls -d v[0-9]* p f[0-9]* 2>/dev/null); do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/; done
 python3 $H/analyze_m.py /lanes > $O/analyze_m.txt 2>&1
 rm -f $O/next.txt $O/decision.json   # no stale decision from an earlier run in this OUT (triangle review, Amendment 3)
 python3 $H/decide_m.py /lanes $O > $O/decision.txt 2>&1
 phase analysis
 else   # A1a: the decision is WJ, from the prelude; no lanes, verify or analysis phase
-  mkdir -p $O/rec; cp -a /lanes/serial2.txt /lanes/buffer.txt /lanes/sensor-stop.txt /lanes/strlen.txt /lanes/pieces.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/jobstart-ports.txt /lanes/trace-p.err $O/rec/ 2>/dev/null
+  mkdir -p $O/rec; cp -a /lanes/io_uring.txt /lanes/serial2.txt /lanes/buffer.txt /lanes/sensor-stop.txt /lanes/strlen.txt /lanes/pieces.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/jobstart-ports.txt /lanes/trace-p.err $O/rec/ 2>/dev/null
   mkdir -p $O/rec/p; (cd /lanes/p && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/p/)
   rm -f $O/next.txt $O/decision.json
   { echo "JOB -> WJ (A1a, decided at the prelude): $(head -1 $O/early-wj.txt)"; cat $O/early-wj.txt; } > $O/decision.txt

@@ -30,7 +30,7 @@
 # (t, tid, field) of the fields that are not whole.
 import atexit, heapq, os, struct, sys, tempfile
 
-HEADS = ('P', 'D', 'N', 'F', 'E', 'C', 'Q', 'R', 'S', 'K')
+HEADS = ('P', 'D', 'N', 'F', 'E', 'C', 'Q', 'R', 'S', 'K', 'O')   # O: fd operations (cross-lane fix stage 2)
 PIECE = 199
 PIECES = int(os.environ.get('SENSOR_PIECES', '6'))
 

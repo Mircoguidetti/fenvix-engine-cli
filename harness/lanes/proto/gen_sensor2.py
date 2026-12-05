@@ -47,13 +47,13 @@ for f in sorted(glob.glob('/sys/kernel/tracing/events/syscalls/sys_enter_*/forma
     if not paths: continue
     has = lambda n: re.search(r'field:\S+ %s;' % n, txt)
     dfd = 'args.dfd' if has('dfd') else ('args.olddfd' if has('olddfd') else '-100')
-    flg = 'args.flags' if has('flags') else ('args.flag' if has('flag') else ('args.mode' if sc in ('mknod','mknodat') else '0'))
+    flg = '*(uint64 *)uptr(args.how)' if sc == 'openat2' else 'args.flags' if has('flags') else ('args.flag' if has('flag') else ('args.mode' if sc in ('mknod','mknodat') else '0'))
     save = ' '.join('@a%d[tid] = (uint64)args.%s;' % (i, x) for i, x in enumerate(paths[:2])) + ' @pf[tid] = 1;' + (' @qf[tid] = 1;' if len(paths) > 1 else '')
     out.append('tracepoint:syscalls:sys_enter_%s /%s/ { %s @d[tid] = (int64)%s; @f[tid] = (uint64)%s; @t[tid] = nsecs; }' % (sc, NS, save, dfd, flg))
     second = ('printf("Q %llu %d\\x1f%s\\n", @t[tid], tid, str(@a1[tid])); ' if len(paths) > 1 else '')
     out += pieces('tracepoint:syscalls:sys_exit_%s' % sc, '@a0[tid]', 'P', 'pf', '@t[tid]', 'uptr')
     if len(paths) > 1: out += pieces('tracepoint:syscalls:sys_exit_%s' % sc, '@a1[tid]', 'Q', 'qf', '@t[tid]', 'uptr')
-    out.append('tracepoint:syscalls:sys_exit_%s /@t[tid]/ { printf("P %%llu %%u %%d %%d %s %%d %%d %%lld %%llx\\x1f%%s\\n", @t[tid], %s, pid, tid, @d[tid], @f[tid], args.ret, @a0[tid], str(@a0[tid])); %sdelete(@a0[tid]); delete(@a1[tid]); delete(@d[tid]); delete(@f[tid]); delete(@t[tid]); delete(@pf[tid]); delete(@qf[tid]); }' % (sc, sc, F, second))
+    out.append('tracepoint:syscalls:sys_exit_%s /@t[tid]/ { printf("P %%llu %%u %%d %%d %s %%d %%d %%lld %%llx %%llu\\x1f%%s\\n", @t[tid], %s, pid, tid, @d[tid], @f[tid], args.ret, @a0[tid], nsecs, str(@a0[tid])); %sdelete(@a0[tid]); delete(@a1[tid]); delete(@d[tid]); delete(@f[tid]); delete(@t[tid]); delete(@pf[tid]); delete(@qf[tid]); }' % (sc, sc, F, second))
 # network: connect/bind/sendto/sendmsg with AF_INET and AF_UNIX
 # round 4 BLOCKING 1: a bind is "bound" only when it returned 0, so bind keeps its enter time in @bt[tid] and its exit
 # prints an R line with the return value, keyed by the same time and pid (analyze4.py pairs them; no R line = not bound)
@@ -79,10 +79,33 @@ mi = [i for i, x in enumerate(out) if x.startswith('tracepoint:syscalls:sys_ente
 out[mi] = out[mi].replace('if ($m->msg_name != 0) { $s = (struct sockaddr_in *)$m->msg_name;', 'if ($m->msg_name != 0) { $s = (struct sockaddr_in *)$m->msg_name; if ($s->sin_family == 16) { $iov = (struct iovec *)$m->msg_iov; $b = (uint8 *)$iov->iov_base; printf("N %%llu %%u %%d sendmsg fam16 %%d %%d %%d\\n", nsecs, %s, pid, *(uint16 *)uptr($b + 4), *(uint16 *)uptr($b + 6), args.fd); return; }' % F, 1)
 out.append('tracepoint:syscalls:sys_enter_sendmmsg /%s/ { printf("D %%llu %%u %%d %%d sendmmsg\\n", nsecs, %s, pid, tid); }' % (NS, F))
 out.append('tracepoint:syscalls:sys_enter_fchdir /%s/ { printf("C %%llu %%u %%d\\n", nsecs, %s, pid); }' % (NS, F))
-out.append('tracepoint:sched:sched_process_fork /%s/ { printf("F %%llu %%u %%d %%d\\n", nsecs, %s, pid, args.child_pid); }' % (NS, F))
+out.append('tracepoint:sched:sched_process_fork /%s/ { printf("F %%llu %%u %%d %%d %%llx\\n", nsecs, %s, pid, args.child_pid, @cf[tid]); }' % (NS, F))   # cross-lane fix: clone flags (I1)
 out.append('tracepoint:sched:sched_process_exec /%s/ { @et[tid] = nsecs; @ef[tid] = 1; }' % NS)
 out += pieces('tracepoint:sched:sched_process_exec', 'args.filename', 'E', 'ef', '@et[tid]', 'kptr')   # the name is in kernel memory
 out.append('tracepoint:sched:sched_process_exec /@et[tid]/ { printf("E %%llu %%u %%d %%s\\n", @et[tid], %s, pid, str(args.filename)); delete(@et[tid]); delete(@ef[tid]); }' % F)
+# Cross-lane fix stage 2 (finding 2, P-B2, P-B3, I1, I3): the fd operations, as
+#   "O <enter t> <ns> <pid> <tid> <op> <a0> <a1> <a2> <ret> <exit t>"
+# close (fd), close_range (fd, max_fd, flags), dup (fd), dup2 (old, new), dup3 (old, new, flags), fcntl (fd, cmd, arg:
+# every cmd), ioctl (fd, cmd) for FIOCLEX 0x5451 and FIONCLEX 0x5450 only. The fork record gets the clone flags saved
+# at enter of clone (clone_flags), clone3 (cl_args->flags, read through the pointer), fork (SIGCHLD) and vfork
+# (CLONE_VM|CLONE_VFORK|SIGCHLD), with bit 63 set when known: "F <t> <ns> <pid> <child> <flags hex>" (0: not known).
+OPS = (('close', ('fd', '0', '0')), ('close_range', ('fd', 'max_fd', 'flags')), ('dup', ('fildes', '0', '0')),
+       ('dup2', ('oldfd', 'newfd', '0')), ('dup3', ('oldfd', 'newfd', 'flags')), ('fcntl', ('fd', 'cmd', 'arg')),
+       ('ioctl', ('fd', 'cmd', '0')))
+for sc, (x, y, z) in OPS:
+    arg = lambda v: '(int64)args.%s' % v if v != '0' else '0'
+    pred = NS + (' && (args.cmd == 0x5451 || args.cmd == 0x5450)' if sc == 'ioctl' else '')
+    out.append('tracepoint:syscalls:sys_enter_%s /%s/ { @ot[tid] = nsecs; @o0[tid] = %s; @o1[tid] = %s; @o2[tid] = %s; }'
+               % (sc, pred, arg(x), arg(y), arg(z)))
+    out.append('tracepoint:syscalls:sys_exit_%s /@ot[tid]/ { printf("O %%llu %%u %%d %%d %s %%lld %%lld %%lld %%lld %%llu\\n", @ot[tid], %s, pid, tid, @o0[tid], @o1[tid], @o2[tid], args.ret, nsecs); delete(@ot[tid]); delete(@o0[tid]); delete(@o1[tid]); delete(@o2[tid]); }'
+               % (sc, sc, F))
+KNOWN = '0x8000000000000000'
+out.append('tracepoint:syscalls:sys_enter_clone /%s/ { @cf[tid] = (uint64)args.clone_flags | %s; }' % (NS, KNOWN))
+out.append('tracepoint:syscalls:sys_enter_clone3 /%s/ { @cf[tid] = *(uint64 *)uptr(args.uargs) | %s; }' % (NS, KNOWN))
+out.append('tracepoint:syscalls:sys_enter_fork /%s/ { @cf[tid] = (uint64)0x11 | %s; }' % (NS, KNOWN))
+out.append('tracepoint:syscalls:sys_enter_vfork /%s/ { @cf[tid] = (uint64)0x4111 | %s; }' % (NS, KNOWN))
+for sc in ('clone', 'clone3', 'fork', 'vfork'):
+    out.append('tracepoint:syscalls:sys_exit_%s /@cf[tid]/ { delete(@cf[tid]); }' % sc)
 # Engine findings E2 (patch 6): the sensor's last line is "Z end", printed by END after every map is cleared (bpftrace
 # prints the maps left at exit, after END); tracefile.read requires it as the last line, else the record is not whole.
 maps = sorted(set(re.findall(r'@([a-z0-9_]+)\[', '\n'.join(out))))

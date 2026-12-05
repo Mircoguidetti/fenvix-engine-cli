@@ -218,7 +218,10 @@ def suffix_crosses(s):
 lost = []
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tracefile   # lanes-auth spec Amendment 4: one reader
 _recs, _bad, CUT = tracefile.read(D + '/trace.out', set(NS), compact=True)   # CUT: (t, tid, field) not whole (engine findings E1)
-lost += _bad + tracefile.killed(D)   # 'Lost', a line of no record, a record of no known namespace, a killed sensor: WJ
+lost += _bad + tracefile.killed(D)
+try: _iou = open(D + '/io_uring.txt').read().split()[0]   # cross-lane fix I9: io_uring must be off (2), or the fd map
+except (OSError, IndexError): _iou = None   # can miss fd changes (a run without the file predates the fix)
+if _iou is not None and _iou != '2': lost.append('kernel.io_uring_disabled is %s, not 2: io_uring can change fds unseen' % _iou)   # 'Lost', a line of no record, a record of no known namespace, a killed sensor: WJ
 ev = _recs; del _recs   # engine findings E3: (t, head, parts), no second list
 _badhold = lambda x: x[1][0] == 'P' and x[2] and x[2][0].startswith(ENGINE + '/m/') and ('\n' in x[2][0] or '\x1f' in x[2][0])
 # a hold path that holds a newline (a line joined to it, e.g. a map dump or "Z end") is not a hold the engine wrote: the
@@ -318,7 +321,7 @@ def rawabs(path, pid, dfd):
     return c + '/' + path if dfd == -100 and c else None
 for t, h, p in ev:
     kind = h[0]
-    if kind in ('Q', 'R'): continue
+    if kind in ('Q', 'R', 'O'): continue   # O: fd operations (cross-lane fix stage 2), read by the fd map
     lane = NS.get(h[2])
     if lane is None: continue
     pid = int(h[3])
