@@ -908,7 +908,7 @@ def mutate_one_byte(path, comment):
         off = 0
         for ln in lines:
             s = ln.lstrip()
-            if s.startswith(comment):
+            if s.startswith(comment.encode()):
                 for j in range(len(ln)):
                     c = ln[j]
                     if (65 <= c <= 90 or 97 <= c <= 122) and j > ln.index(comment.encode()) + len(comment):
