@@ -472,8 +472,8 @@ The coordinator's order (05:05): probe RL1 (e1), a prototype, not an exam run. D
 
 | Writer | Statements after it | INSERT … VALUES | CLEARED | READS (as classified) |
 |---|---|---|---|---|
-| F16 (files 17…110, 73 files with a statement) | 1666 | 1592 | 64 (application_id 50, tenant_id 10, actor_id 4) | 8: F32 (4), F52 (4) |
-| F9 (files 10…110, 79 files) | | 2050 | 103 | the same 8: F32 and F52 |
+| F16 (files 17…110, 73 files with a statement) | 1664 | 1592 | 64 (application_id 50, tenant_id 10, actor_id 4) | 8: F32 (4), F52 (4) |
+| F9 (files 10…110, 79 files) | 2161 | 2050 | 103 (application_id 86, tenant_id 12, actor_id 4, subject_end_user_id 1) | the same 8: F32 and F52 |
 
 - **F52, `test/app-stats.test.ts`, is cleared by reading it.** Its 4 statements are one stats query with joins and subqueries. Its `security_events` part is `(SELECT count(*) … FROM "security_events" WHERE "application_id" = $19 AND "created_at" >= $20) se`, where $19 is F52's own application (not one of the writer's owners). It was marked READS only because the classifier does not resolve subqueries.
 - **F32, `test/list-pagination.test.ts`: READS.**
