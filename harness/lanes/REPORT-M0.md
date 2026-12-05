@@ -2113,3 +2113,15 @@ Check, MEASURED: the N prints of 1e76c87 equal those of 388bbd4 but for the coun
   regression check.
 
 ### Toy and port checks on 1e76c87
+
+MEASURED, from /srv/nl at 1e76c87 (the files are `scan/newline/nf1/checks/check-*.txt` and `run-*.log`):
+
+| Vitest | toy fixtures | port fixtures |
+|---|---|---|
+| 4.1.12 | 11/11 PASS | 7/7 PASS |
+| 5.0.5 | 11/11 PASS | 7/7 PASS |
+| 5.1.2 | 11/11 PASS | 7/7 PASS |
+| 4.1.12, guard 26432 | 11/11 PASS | 7/7 PASS |
+
+No check failed and nothing was rerun. 1e76c87 carries the pin's stages, the newline-path fix and NF-1. It does not
+carry RH-A2, which was reverted until NF-1 was verified and is re-applied next.
