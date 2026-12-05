@@ -190,6 +190,7 @@ HARNESS = os.path.dirname(os.path.dirname(HERE))
 # history): a GitHub runner starts without it, so every job here starts without it too (removed in reset_tree)
 HOME_STATE = ("/root/.cache/prisma", "/root/.cache/checkpoint-nodejs", "/root/.config/prisma-nodejs",
               "/root/.cache/prisma-nodejs")
+INSTALL_HOME_STATE = HOME_STATE   # the install key's HOME roots (fprep.py widens HOME_STATE for its own copy)
 SYSTEM = ("/proc/", "/sys/", "/dev/", "/usr/", "/lib", "/bin/", "/sbin/", "/etc/", "/tmp/", "/run/", "/var/", "/opt/")
 
 
@@ -260,7 +261,7 @@ def install_key(job, P, ctx, readset, env_names, net_pins):
     inp = {"cmds": job.get("install", []), "tools": tool_versions(job, ctx), "files": files, "env": env,
            "net_pins": sorted(net_pins),
            # F-1a: the copy is restored at the absolute paths it was built at; they are part of the key
-           "paths": {"src": P["src"], "npm": P["npm"], "home": list(HOME_STATE)}}
+           "paths": {"src": P["src"], "npm": P["npm"], "home": list(INSTALL_HOME_STATE)}}
     return canon(inp), inp
 
 
@@ -883,18 +884,20 @@ def cmd_check(app):
         f"{res['key_two_jobs']['equal']} db {res.get('db_verdict')}")
 
 
-def cmd_run(app, k, f3=False):
+def cmd_run(app, k, f3=False, f10=False):
     """The job with the copies, timed per phase. f3: the F-3 measurement run (rekey), with vite-node's module
     serving timed by vitest_config_f3.mjs (written to the run's .vn.jsonl)."""
     job, P, ctx = ctx_of(app)
-    tag = "f3" if f3 else "copy"
+    f3 = f3 or f10
+    tag = "f10" if f10 else ("f3" if f3 else "copy")
     out = os.path.join(HERE, "runs", app, f"{tag}-{k}.json")
     if f3:
         M.VITEST_CONFIG = os.path.join(HERE, "vitest_config_f3.mjs")
-        vn = os.path.join(LF, "logs", app, f"f3-{k}.vn.jsonl")
+        vn = os.path.join(LF, "logs", app, f"{tag}-{k}.vn.jsonl")
         if os.path.exists(vn):
             os.remove(vn)
         ctx["env"]["FX_VN_OUT"] = vn
+
     rec = {"app": app, "k": k, "machine": machine.record(), "commit": M.commit_sha(),
            "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     reset_tree(job, P, ctx)
@@ -939,6 +942,15 @@ def cmd_run(app, k, f3=False):
         if bad:
             raise RuntimeError("prepare failed: " + bad["cmd"][:200])
         ph["prepare_other_s"], rec["prepare_steps"] = w0, steps
+        if f10:
+            wd = os.path.join(LF, "logs", app, f"f10-{k}.worker")
+            if os.path.isdir(wd):
+                shutil.rmtree(wd)
+            os.makedirs(wd)
+            vt = os.path.realpath(os.path.join(P["src"], job.get("workdir", ""), "node_modules", "vitest"))
+            ctx["env"]["FX_VNW_DIR"] = wd
+            ctx["env"]["FX_VN_CLIENT"] = os.path.join(os.path.dirname(vt), "vite-node", "dist", "client.mjs")
+            ctx["env"]["NODE_OPTIONS"] = (ctx["env"].get("NODE_OPTIONS", "") + " --import " + os.path.join(HERE, "vn_worker_hook.mjs")).strip()
         ctx["postgres"] = {"mode": job.get("postgres_mode"), "version": job.get("pg_version"), "services": infos}
         if FLAGS.get("FX_SMOKE"):   # a short check of this driver: the first test file only
             ta = job.get("test_args", [])
@@ -1106,6 +1118,7 @@ def main():
         return
     {"build": lambda: cmd_build(a[1]), "check": lambda: cmd_check(a[1]), "run": lambda: cmd_run(a[1], int(a[2])),
      "f3": lambda: cmd_run(a[1], int(a[2]), f3=True),
+     "f10": lambda: cmd_run(a[1], int(a[2]), f10=True),
      "fixture": lambda: cmd_fixture(a[1], a[2])}[a[0]]()
 
 
