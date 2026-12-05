@@ -10,4 +10,6 @@ const shell = require('./shell.js');
 
 // Vitest's default runner class is imported from here, so that in the vm pools it is the context's own copy of Vitest;
 // the realm of the test file is this module's global object (the vm context there, the worker's global elsewhere)
+// SK2-3: Vitest's getHooks of this realm's copy of Vitest (the aroundEach rule of onAfterRetryTask)
+await shell.lookHooks(globalThis, (url) => import(url));
 export default shell.makeRunner(await shell.loadBaseRunner((url) => import(url)), globalThis);

@@ -60,7 +60,14 @@ function vitestDir() {
  * entry that defines it (v5 bundles the runner and exports it under a short name; the function keeps its name). null
  * when not found (before 4.1 there is no `aroundEach`).
  */
-const HOOKS = { getHooks: null };
+// per realm (SK2-3): the worker's global, or each file's vm context in the vm pools, whose runner module imports its own
+// copy of Vitest; looked up by the runner module of that realm (runner.mjs, and a composed project runner, cli.js)
+const HOOKS = new WeakMap(); // realm -> getHooks | null
+async function lookHooks(realm, imp) {
+  if (HOOKS.has(realm)) return;
+  HOOKS.set(realm, null);
+  try { HOOKS.set(realm, await findGetHooks(vitestDir(), imp)); } catch { /* not found: the fallback ends the test */ }
+}
 async function findGetHooks(dir, imp) {
   const named = (m) => Object.values(m || {}).find((v) => typeof v === 'function' && v.name === 'getHooks') || null;
   try {
@@ -80,8 +87,8 @@ async function findGetHooks(dir, imp) {
 }
 
 /** The test runs inside an `aroundEach` hook (its suite or any parent, as Vitest's getAroundEachHooks walks). */
-function hasAroundEach(test) {
-  const gh = HOOKS.getHooks;
+function hasAroundEach(test, realm) {
+  const gh = HOOKS.get(realm) || null;
   if (!gh) return false;
   for (let s = test.suite || test.file; s; s = 'filepath' in s ? null : (s.suite || s.file)) {
     const h = gh(s);
@@ -93,7 +100,6 @@ function hasAroundEach(test) {
 /** The default runner class of the project's Vitest (v1-v4: vitest/runners, v5: vitest). */
 async function loadBaseRunner(imp = (url) => import(url)) {
   const dir = vitestDir();
-  if (HOOKS.getHooks === null) HOOKS.getHooks = await findGetHooks(dir, imp);
   const runners = exportFile(dir, './runners');
   if (runners) {
     const m = await imp(pathToFileURL(runners).href);
@@ -169,7 +175,7 @@ function makeRunner(Base, realm = globalThis) {
       // hook maps the closures of their beforeAll / beforeEach and what those hold (an app per file): a single fork
       // grew about twice as fast as without detjs and ran out of heap (rekey, exam 2026-12-05: 6 GB after 228 of 444
       // files; heap snapshots: the retained suites' path was DetRunner.__det.ids)
-      this.__det = { active: c.active, ids: new WeakMap(), ctx: new WeakMap(), fileOf: new WeakMap(), testsOf: new Map(), root: process.env.DETJS_ROOT || config.root, opened: null, open: new Set() };
+      this.__det = { active: c.active, ids: new WeakMap(), ctx: new WeakMap(), fileOf: new WeakMap(), testsOf: new Map(), root: process.env.DETJS_ROOT || config.root, opened: null, open: new Set(), realm };
       if (c.active) {
         controls.installProcess();
         controls.installRealm(realm, { sameRealm: realm === globalThis });
@@ -263,7 +269,7 @@ function makeRunner(Base, realm = globalThis) {
 
     async onBeforeRunTask(test) {
       // SK-1: a test left open by a path that skips onAfterRunTask (Vitest's pending return) ends when another begins
-      if (this.__det.active && test.type === 'test') this.__closeOpen((t) => t !== test && !t.concurrent);
+      if (this.__det.active && test.type === 'test') this.__closeOpen((t) => t !== test && !t.concurrent, true);
       // a concurrent test (test.concurrent, describe.concurrent, sequence.concurrent): its own Level 0 context, entered
       // before the first await so that the hooks, the test and everything they start run in it (src/concur.js)
       if (this.__det.active && test.concurrent && test.type === 'test' && !this.__det.ctx.has(test)) {
@@ -314,16 +320,30 @@ function makeRunner(Base, realm = globalThis) {
      * other state -> interrupted (as before). A missing result is never read as skipped. A test already ended (by
      * onAfterRunTask or onAfterRetryTask) is no longer in the set, and a concurrent test's context ends once (ctx.done).
      */
-    __closeOpen(which) {
+    __closeOpen(which, atBegin = false) {
       for (const t of [...this.__det.open]) {
         if (!which(t)) continue;
         const st = t.result && t.result.state;
-        const outcome = { skip: 'skipped', fail: 'failed', pass: 'passed' }[st] || 'interrupted';
+        // SK2-1: when another test begins, only `skip` is final (Vitest's pending return); a `pass` or `fail` there can
+        // still change (two non-concurrent tests that overlap: its afterEach is pending), so it is not read: the test's
+        // record ends `interrupted`, as before c11c1d5d (the next test's record replaces it). Its suite's end and the
+        // files' end read pass, fail and skip as final.
+        const outcome = (atBegin ? { skip: 'skipped' } : { skip: 'skipped', fail: 'failed', pass: 'passed' })[st] || 'interrupted';
         const ctx = this.__det.ctx.get(t);
         if (ctx) this.__endConcurrent(t, ctx, outcome);
         else if (STATE.testId !== null && STATE.testId === (this.__det.ids.get(t) || STATE.testId)) this.__end(t, STATE.testId, outcome);
         else this.__det.open.delete(t);
       }
+    }
+
+    /**
+     * SK2-2: the open serial record is this test's own (it is open, and the record is its id), never another test's
+     * that began meanwhile (two non-concurrent tests that overlap: P1 of code review round 2).
+     */
+    __ownRecord(test) {
+      if (STATE.testId === null || !this.__det.open.has(test)) return false;
+      const id = this.__det.ids.get(test);
+      return id === undefined || STATE.testId === id;
     }
 
     async onAfterRunSuite(suite) {
@@ -342,16 +362,17 @@ function makeRunner(Base, realm = globalThis) {
       if (!this.__det.active || !test.result || !(test.result.pending || test.result.state === 'skip')) return;
       // SK-3 probe 1: under `aroundEach` its teardown still runs after this hook (and its events belong to the test,
       // as on the pass path, where onAfterRunTask comes after it): the fallback (__closeOpen) ends the test instead
-      if (hasAroundEach(test)) return;
+      if (hasAroundEach(test, this.__det.realm)) return;
       const ctx = this.__det.ctx.get(test);
       if (ctx) this.__endConcurrent(test, ctx, 'skipped');
-      else if (STATE.testId !== null) this.__end(test, STATE.testId, 'skipped');
+      else if (this.__ownRecord(test)) this.__end(test, STATE.testId, 'skipped');
     }
 
     onAfterRunTask(test) {
       const ctx = this.__det.active ? this.__det.ctx.get(test) : undefined;
       if (ctx) this.__endConcurrent(test, ctx, outcomeOf(test));
-      else if (this.__det.active && STATE.testId !== null) this.__end(test, STATE.testId, outcomeOf(test));
+      else if (this.__det.active && this.__ownRecord(test)) this.__end(test, STATE.testId, outcomeOf(test));
+      else if (this.__det.active) this.__det.open.delete(test); // its record was already ended (another test began)
       if (super.onAfterRunTask) return super.onAfterRunTask(test);
       return undefined;
     }
@@ -442,4 +463,4 @@ function reproSide(file, det, project) {
   });
 }
 
-module.exports = { makeRunner, loadBaseRunner, exportFile, fileIdOf };
+module.exports = { makeRunner, loadBaseRunner, lookHooks, exportFile, fileIdOf };

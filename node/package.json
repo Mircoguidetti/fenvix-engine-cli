@@ -10,7 +10,8 @@
   },
   "scripts": {
     "build": "node scripts/build.js",
-    "test": "node --test --test-concurrency=1 test/*.test.js"
+    "test": "node scripts/vitest-matrix.js && node --test --test-concurrency=1 test/*.test.js",
+    "vitest-matrix": "node scripts/vitest-matrix.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

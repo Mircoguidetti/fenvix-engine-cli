@@ -380,6 +380,7 @@ function composedRunner(root, own, cache) {
     + "import { createRequire } from 'node:module';\n"
     + "const host = typeof process.getBuiltinModule === 'function' ? process.getBuiltinModule('node:module') : null;\n"
     + `const shell = (host || { createRequire }).createRequire(${JSON.stringify(pathToFileURL(SHELL).href)})(${JSON.stringify(SHELL)});\n`
+    + 'await shell.lookHooks(globalThis, (url) => import(url));\n' // SK2-3: this realm's getHooks
     + 'export default shell.makeRunner(Base, globalThis);\n';
   const dir = path.join(root, '.detjs');
   const file = path.join(dir, `runner-${process.pid}-${cache.size + 1}.mjs`);
