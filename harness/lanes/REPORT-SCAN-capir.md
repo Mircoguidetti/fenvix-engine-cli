@@ -226,3 +226,158 @@ My reading, which I have not proven: an engine Postgres process, either the lane
 - **Cause: not found.** I did not change anything to find it.
 
 Lane totals: lane 1 had 425 passed and 1 failed; lane 2 had 637 passed. WJ had 1043 of 1043 passed.
+
+## E5 probe
+
+The coordinator's order (23:07): E5's first probe (`main-eng-review-engine-findings-20261204.md` E5), on the lane false red `capirTestClient.test.ts › preserves_401_headers_when_the_response_body_never_settles`.
+
+**Result: the lane red comes from the engine's reset hold, by its length. It is not the sensor's cost, not CPU sharing between lanes, and not the lane's network namespace.**
+- The reset hold blocks the Vitest worker's thread for about 6.5 to 10.5 s while copyfp takes the reset fingerprint.
+- When the worker is blocked for 7 s or more before the file's tests, one of the file's "never settles" tests times out at 5000 ms. This happens in the lane, and also serially on the host with no sensor and no namespace.
+- **E5's decision: the job stays WJ.**
+  - The timeout does not go away with one lane fewer: the file alone with LANES=1 fails 3 of 3.
+  - It passed alone with LANES=2 in 3 of 3, where the hold happened to be shorter (6.5 to 7.0 s). It failed in the full 2-lane probe, where the hold was 10.5 s.
+  - So the lane count is not what decides it, and the rule min(S, 3, CPUs - 1) does not apply. The red was not rerun to green.
+
+### Runs
+
+- **Engine and folders:**
+  - the engine is `git archive 84942cf harness/lanes/proto`, the same scratch copy as "Probe on 84942cf";
+  - the app folders are claude/scan-c's;
+  - the sensor is 84942cf's sensor2.bt (6 pieces).
+- **Script:** each run is `e5.sh APP FILE KIND OUT` (verbatim below).
+  - Every run first does `docker rm -f` on all containers and makes the app's databases fresh: serial kinds through app_prep, lane kinds through services.sh and the engine's own prep.
+  - Every OUT is new.
+- **Machine:** this container, 4 CPU Intel(R) Xeon(R) Processor @ 2.30GHz, 16087 MiB.
+- **What the run kinds do:**
+
+| kind | what runs |
+|---|---|
+| serial | the test command with FILES=FILE on the host, as the job user |
+| sensor | the same, inside a fresh private mount namespace, with sensor2.bt tracing that namespace (`bpftrace -B line`, MAX_STRLEN 200, RB pages 4096). 0 Lost lines in all 6 sensor runs |
+| netns | the same, without the sensor, inside a fresh network namespace with only `lo` up |
+| netmirror | netns plus the engine's own `mirror_if.py` (M3b), as run_lane_m.sh:29 does in a lane. The host's links are rebuilt as ifb links and routes are removed |
+| lane1, lane2 | `FILES=FILE APP=capir proto_m.sh OUT 1` or `OUT 2`. The file alone. With LANES=2 and one file, lane 2 gets no file |
+| pauseall, paNNNN | serial, with `--config /srv/tri/e5-cfg/pa….config.mjs`: the app's own vitest config (environment node, include src/\*\*/\*.test.ts) plus a setup file. The setup file blocks the worker's thread synchronously (`Atomics.wait`) for 10000 ms (pauseall) or NNNN ms, once, in a setup-file `beforeAll` before the test file's own `beforeAll`. No test timer runs then. This imitates the reset hold, which blocks the worker in a synchronous read of /run/fenvix/rack. No engine or app change |
+| pause | as pauseall, but the 10 s block is at the first test's `beforeEach`. So it counts against that test's 5 s timeout too, and that test also fails |
+
+### capirTestClient.test.ts (15 tests). The 401 never-settles test (MEASURED, ms)
+
+| kind | run 1 | run 2 | run 3 | the file (ms) | reset hold (ms) |
+|---|---|---|---|---|---|
+| serial | passed 252.7 | passed 251.1 | passed 251.1 | 1584, 1567, 1560 | – |
+| sensor | passed 252.7 | passed 251.1 | passed 251.8 | 1611, 1562, 1561 | – |
+| netns | passed 251.8 | passed 251.8 | passed 251.9 | 1572, 1564, 1588 | – |
+| netmirror | passed 252.8 | passed 251.6 | passed 251.3 | 1621, 1560, 1561 | – |
+| lane1 (lane 1) | **failed 5004.6** | **failed 5003.5** | **failed 5004.2** | 16473, 15781, 15463 | 10124, 9458, 9137 |
+| lane1 (its WJ) | passed 252.1 | passed 251.2 | passed 252.5 | 1668, 1661, 1668 | 90, 84, 82 |
+| lane2 (lane 1) | passed 252.7 | passed 252.0 | passed 252.0 | 8615, 8081, 8190 | 7029, 6506, 6628 |
+| lane2 (its WJ) | passed 252.3 | passed 252.2 | passed 251.2 | 1652, 1685, 1642 | 87, 113, 74 |
+| pauseall (10 s) | **failed 5005.7** | **failed 5004.1** | **failed 5003.5** | 6355, 6336, 6347 | – |
+| pause (10 s at the first beforeEach) | **failed 5004.3** (and the first test, 10006.2) | – | – | 16356 | – |
+
+The reset hold is `rack - rarr` of F0 in the lane's holdtimes. The first test of the file carries the hold: in lane1, 'rejects_a_200_success_with_a_wrong-version_wrapper…' took 10162.7 ms in the lane against 34.8 ms serially. In every lane run, the other 14 tests passed. The full 2-lane probe on 84942cf (/srv/tri/capir-p84) had a reset hold of 10529 ms for F0 (rsnap-F0.log) and the same failure.
+
+**Block length, serial (one run each, MEASURED):**
+
+| block before the file's beforeAll | result |
+|---|---|
+| 6000 ms | 15 of 15 passed (401: 251.6 ms) |
+| 7000 ms | **403** never-settles failed, 5004.5 ms (401 passed, 251.4 ms) |
+| 8000 ms | **401** failed, 5005.3 ms |
+| 9000 ms | **401** failed, 5004.4 ms |
+| 10000 ms | **401** failed, 5005.7 / 5004.1 / 5003.5 ms |
+
+A block of 7 s or more makes one "never settles" test time out, and which one moves with the block's length. The test sets `timeoutMs: 250` on the client, which passes `AbortSignal.timeout(250)` to `fetch` and then awaits `response.text()` on a body the server never ends. In the failing test, that 250 ms abort does not end the body read.
+
+So some time-based state, set up before the block, goes wrong when the worker's thread is stopped for 7 s or more. I have not found which: Node's or undici's timers, or the http servers the file starts in its `beforeAll`. That would need a change in the app or in Node to look at, and the order allows neither.
+
+### legacyChatRecovery.integration.test.ts (16 tests; no red). The file and its slowest test (MEASURED, ms)
+
+| kind | run 1 | run 2 | run 3 | reset hold (ms) |
+|---|---|---|---|---|
+| serial | 16/16, file 35589; slowest 'fences completed-publication delivery after its real COMMIT ACK (readerExpired=true)' 6520.9 | 16/16, 36008; 6520.6 | 16/16, 33447; 6219.8 | – |
+| sensor | 16/16, 34079; 6451.5 | 16/16, 35035; 6507.0 | 16/16, 33639; 6389.7 | – |
+| lane1 (lane 1) | 16/16, 48833 | 16/16, 44676 | 16/16, 45160 | 9795, 10357, 9858 |
+| lane1 (WJ) | 16/16, 36478 | 16/16, 35169 | 16/16, 36707 | – |
+| lane2 (lane 1) | 16/16, 47576 | 16/16, 47244 | 16/16, 43697 | 9379, 10147, 10002 |
+| lane2 (WJ) | 16/16, 35584 | 16/16, 34894 | 16/16, 33873 | – |
+
+- **Lane file time:** in the lanes, the file takes the serial time plus the reset hold, within about 3 s.
+- **Which test carries the hold:** the first test, 'preserves disabled local201 without inventing a model descriptor or dispatch', took 11564 to 12395 ms in lane 1, which is what the slowest-test column picks up.
+- **Sensor cost:** with the sensor on, the file took 33639 to 35035 ms, against 33447 to 36008 ms without it. That is within run-to-run spread.
+
+### What makes the time
+
+| candidate | measured | verdict |
+|---|---|---|
+| the sensor's cost | serial with the sensor: 401 at 251.1 to 252.7 ms, file 1561 to 1611 ms, the same as without (1560 to 1584 ms); legacyChatRecovery the same within spread; 0 Lost | **not the cause** |
+| CPU sharing between lanes | the file alone with LANES=1 (no other lane, no verification lane) fails 3 of 3 | **not the cause** |
+| the lane's network namespace (loopback) | serial in a network namespace with only `lo`, and with the engine's mirror_if.py, passes 3 of 3 each | **not the cause** |
+| **the reset hold's length** | lane failures at holds of 9137 to 10529 ms; lane passes at 6506 to 7029 ms; serial with an imitated block fails from 7000 ms and passes at 6000 ms | **the cause** (the trigger; the mechanism inside the app's runtime is not found) |
+
+**For the engine (not changed):**
+- The reset hold's length is copyfp: a pg_basebackup, a copy server start and svcfp, run while the worker waits.
+- The hold blocks the test's own process, not just a gap between files. So a file with time-sensitive state set up before its first test can fail in a lane only.
+
+### unitae part-preset-student-slip
+
+Not run. To make it possible, I gave unitae/testenv.sh a `FILES` filter (d20b36ac, app folder only). The coordinator then queued the Postgres attribution item and the determinism probe ahead of it. The capir result above already decides E5.
+
+### e5.sh (outside the repository, verbatim)
+
+```bash
+#!/bin/bash
+# e5.sh APP FILE KIND OUT : one E5 probe run of one test file, alone (engine 84942cf proto, scan-c app folders).
+#   serial  : docker rm -f all; app_prep; the test command with FILES=FILE, on the host, as the job user
+#   sensor  : as serial, inside a fresh private mount namespace, with the 84942cf sensor2.bt (6 pieces) tracing that namespace
+#   netns   : as serial, inside a fresh network namespace with only loopback up (no sensor)
+#   netmirror : as netns, plus the engine's own mirror_if.py (M3b: the host's links rebuilt as ifb links, routes removed), as run_lane_m.sh:29 does
+#   pause   : as serial, with --config /srv/tri/e5-cfg/pause.config.mjs (the app config plus setupFiles pause-setup.mjs, (blocks the worker 10 s once, at the first test's beforeEach: the reset hold imitated)
+#   pauseall: as pause, but the 10 s block is in a setup-file beforeAll (before the test file's own beforeAll; no test timer runs)
+#   paNNNN  : as pauseall, with an NNNN ms block
+#   lane1 / lane2 : docker rm -f all; services.sh; FILES=FILE APP=APP proto_m.sh OUT 1|2
+set -u
+P=/tmp/claude-0/s/554967275221/scratchpad/eng-84942cf/harness/lanes/proto; H=$P
+APP=$1; F=$2; K=$3; O=$4
+[ ! -e $O ] || { echo "OUT $O exists: refused"; exit 2; }
+ls /srv/lanes-img/store-* >/dev/null 2>&1 && rm -f /srv/lanes-img/store-*
+mkdir -p $O; chmod 777 $O; exec > >(tee -a $O.log) 2>&1; echo "== $(date -u +%FT%TZ) $APP $F $K $O"
+c=$(docker ps -aq); [ -n "$c" ] && docker rm -f $c >/dev/null
+export FILES=$F
+case $K in
+lane1|lane2) bash $P/$APP/services.sh >/dev/null || exit 3; APP=$APP bash $P/proto_m.sh $O ${K#lane}; echo "next $(cat $O/next.txt 2>/dev/null)";;
+serial|sensor|netns|netmirror|pause|pauseall|pa6000|pa7000|pa8000|pa9000)
+  . $P/$APP/testenv.sh; . $P/$APP/app.sh; app_prep >/dev/null 2>&1 || { echo prep failed; exit 3; }
+  CMD="cd $APIDIR && $(testcmd $O/results.json)"; RUN="setpriv --reuid=1001 --regid=1001 --init-groups env -i $TESTENV sh -c"
+  [ $K = pauseall ] && CMD="$CMD --config /srv/tri/e5-cfg/pauseall.config.mjs"
+  case $K in pa[0-9]*) CMD="$CMD --config /srv/tri/e5-cfg/$K.config.mjs";; esac
+  [ $K = pause ] && CMD="$CMD --config /srv/tri/e5-cfg/pause.config.mjs"
+  t=$(date +%s%N)
+  if [ $K = serial ] || [ $K = pause ] || [ $K = pauseall ] || [ "${K#pa[0-9]}" != "$K" ]; then $RUN "$CMD" > $O/console.txt 2>&1; echo $? > $O/exit
+  elif [ $K = netns ]; then unshare -n bash -c "ip link set lo up; $RUN \"\$0\"" "$CMD" > $O/console.txt 2>&1; echo $? > $O/exit
+  elif [ $K = netmirror ]; then
+    python3 -c "import json,subprocess as s; print(json.dumps({'link':json.loads(s.run(['ip','-j','link'],capture_output=True,text=True).stdout),'addr':json.loads(s.run(['ip','-j','addr'],capture_output=True,text=True).stdout)}))" > $O/hostif.json
+    unshare -n bash -c "ip link set lo up; python3 $P/mirror_if.py $O/hostif.json > $O/mirror.log 2>&1 || echo MIRROR FAILED; $RUN \"\$0\"" "$CMD" > $O/console.txt 2>&1; echo $? > $O/exit
+  else
+    unshare -m --propagation private sleep 100000 & HP=$!; sleep 0.5; NS=$(stat -Lc %i /proc/$HP/ns/mnt)
+    BPFTRACE_MAX_STRLEN=200 BPFTRACE_PERF_RB_PAGES=4096 BPFTRACE_MAX_PROBES=1024 bpftrace -B line -q $P/sensor2.bt $NS 0 0 > $O/trace.out 2> $O/trace.err & BP=$!
+    until grep -q . $O/trace.out 2>/dev/null; do sleep 0.2; nsenter -t $HP -m true; kill -0 $BP 2>/dev/null || { echo sensor died; break; }; done
+    t=$(date +%s%N); nsenter -t $HP -m $RUN "$CMD" > $O/console.txt 2>&1; echo $? > $O/exit
+    echo $(( ($(date +%s%N)-t)/1000000 )) > $O/wall_ms; kill -INT $BP; wait $BP; kill $HP
+    echo "trace lines $(grep -ac . $O/trace.out) Lost $(grep -c '^Lost' $O/trace.out)"; gzip $O/trace.out
+  fi
+  [ -s $O/wall_ms ] || echo $(( ($(date +%s%N)-t)/1000000 )) > $O/wall_ms; echo "exit $(cat $O/exit) wall_ms $(cat $O/wall_ms)";;
+esac
+echo "== $(date -u +%FT%TZ) done $O"
+```
+
+The setup files (/srv/tri/e5-cfg/), for example `pauseall-setup.mjs`:
+
+```js
+// E5 probe variant: block the worker's thread 10 s once, in a setup-file beforeAll (before the test file's own beforeAll).
+import { beforeAll } from "/home/runner/capir/node_modules/.pnpm/vitest@5.1.2_@opentelemetry+api@1.9.1_@types+node@26.6.11_happy-dom@21.0.4_vite@8.4.0_@_10c065c9e683c65441b4831179603293/node_modules/vitest/dist/index.js";
+beforeAll(() => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10000); }, 20000);
+```
+
+The runs and their logs are in /srv/tri/e5/ (local to this container). The run commands: `bash e5.sh capir src/modules/capirTestClient.test.ts KIND /srv/tri/e5/cc-KIND-i` and `bash e5.sh capir src/modules/legacyChatRecovery.integration.test.ts KIND /srv/tri/e5/lcr-KIND-i`. Runs 1 were by hand, and the rest came from e5all.sh, which loops over the same calls. The results were read with e5res.py (each results.json: test counts, the file's endTime - startTime, and the 401 test or the slowest test).
