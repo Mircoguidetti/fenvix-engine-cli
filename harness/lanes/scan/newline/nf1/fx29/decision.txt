@@ -1,0 +1,16 @@
+analyze7: 4 files, PROVEN 0, UNPROVEN 4; analyze7 JOB triggers kept: 1
+  analyze7 trigger: prelude door: connect unix /var/run/nscd/socket, not bound in this window
+FP-1: processes of the job tree born in a file window (per-file): 44; lane-persistent forks: 74
+FP-1: lookups by lane-persistent processes after their pre hold: 113 distinct; network calls: 0
+table writers: 0 files; files with a door: 4
+  FP-1 a: F0 (lane 1) wrote /tmp/fx29; a lane-persistent process looked it up as any
+files red in their lane: 0
+overlap runs: OF0=UNPROVEN
+boundary 2: FAILED: verification lane door before the hold: connect unix /var/run/nscd/socket:0
+unproven files: 4 of 4; with a network or AF_UNIX door (B4): 4
+  reason x4: door: connect unix /var/run/nscd/socket
+  reason x1: F* wrote /tmp/fx29
+  reason x1: F* wrote /tmp/fx29/t
+  reason x1: overlap OF* wrote /tmp/fx29 \nP 25000697228779 4026533010 11520 11520 newstat -100 0 0 0 25000697228780\x1f/run/fenvix/m/end-F*)
+JOB -> WJ: prelude door: connect unix /var/run/nscd/socket, not bound in this window | boundary of slice 2 failed: verification lane door before the hold: connect unix /var/run/nscd/socket:0 | FP-1 a: F0 (lane 1) wrote /tmp/fx29; a lane-persistent process looked it up as any | M6: 4 files unproven (F0: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption))
+trigger counts: {"overlap_unproven": 1, "boundaries_failed": 1, "analyze_m": 1, "prelude_teardown_red": 1, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}

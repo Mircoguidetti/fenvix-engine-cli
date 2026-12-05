@@ -1,0 +1,50 @@
+{
+ "counts": {
+  "overlap_unproven": 1,
+  "boundaries_failed": 1,
+  "analyze_m": 1,
+  "prelude_teardown_red": 1,
+  "FP-1a": 1,
+  "FP-1b": 0,
+  "FP-1c": 0,
+  "FP-2": 0,
+  "B4": 1
+ },
+ "wj": [
+  "prelude door: connect unix /var/run/nscd/socket, not bound in this window",
+  "boundary of slice 2 failed: verification lane door before the hold: connect unix /var/run/nscd/socket:0",
+  "FP-1 a: F0 (lane 1) wrote /tmp/fx29; a lane-persistent process looked it up as any",
+  "M6: 4 files unproven (F0: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption))"
+ ],
+ "unproven": [
+  "F0",
+  "OF0",
+  "F1",
+  "F2"
+ ],
+ "verdict": {
+  "F0": [
+   "UNPROVEN",
+   "door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)"
+  ],
+  "OF0": [
+   "UNPROVEN",
+   "door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)"
+  ],
+  "F1": [
+   "UNPROVEN",
+   "F0 wrote /tmp/fx29 (looked up as /tmp/fx29/t) | F0 wrote /tmp/fx29/t (looked up as /tmp/fx29/t) | door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption) | overlap OF0 wrote /tmp/fx29 (looked up as /tmp/fx29/z\nP 25000697228779 4026533010 11520 11520 newstat -100 0 0 0 25000697228780\u001f/run/fenvix/m/end-F1)"
+  ],
+  "F2": [
+   "UNPROVEN",
+   "door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)"
+  ]
+ },
+ "netdoor": [
+  "F0",
+  "OF0",
+  "F1",
+  "F2"
+ ],
+ "red": []
+}
