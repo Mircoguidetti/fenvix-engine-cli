@@ -768,3 +768,165 @@ By relation: signing_keys 48, tenant_mcp_refresh_tokens 48, tenant_oauth_clients
   This shows what each would hold on an app whose cleanup is plannable. It is not a measurement of closures on rekey.
 
 **Saved outputs** (`scan-out/rekey-rl1/`): `rl4.py`, `rl4-all.txt`, `rl4.json`, `rl4-off-{I3,I56,B4,B2,B3,I2,I7}.{txt,json,err}` (all `.err` empty). Harness copies are in `scan-out/rekey-rl4/`. The run itself is in `/srv/tri/rekey-rl4-1`.
+
+## RL5 R2-13 and R2-14, measured (scan-b, 2026-12-05)
+
+The coordinator's order (12:46): RL5 is a new rekey 1/4 `SERIAL2=1` run with nested logging on, then RL4's analysis with R2-13 and R2-14. The rules are the "Amendment after RL4" (new-brain e40fcaf), with the fixtures renumbered MF23-MF26 (13:35). Nothing else ran on the machine during the timed run.
+
+**Runs.**
+- **`/srv/tri/rekey-rl5-1`: failed.** It is kept as the trace (`lanes-trace/`: small lane files, the first 60 MB and last 2 MB of lane 1's log).
+  - The disk filled 14 minutes into the lanes phase, and the lane Postgres died.
+  - The cause: the JSON log lived in PGDATA (`log_directory=log`). Every hold's `pg_basebackup` therefore copied it: about 650 MB per lane, 109 times.
+  - I stopped the run, released its lane store, and removed my `/srv/rl4` scratch copy, whose changes are saved in the repo.
+- **`/srv/tri/rekey-rl5-2`: the measured run.** Its harness is `/srv/rl5`, RL4's scratch harness plus the changes below; copies are in `scan-out/rekey-rl5/`. Started 13:41, done 14:23 UTC.
+- **Changes, by name** (`run_lane_m.sh`):
+  1. The lane Postgres loads auto_explain with `log_min_duration=0`, `log_nested_statements=on`, `log_format=json`, `log_analyze=on` (row counts), `log_timing=off` and `log_triggers=on`, into RL4's jsonlog. VERBOSE is off: it was on in rekey-rl5-1.
+  2. The log goes to `/var/log/fenvix-pg` inside the lane's chroot, outside PGDATA, so `pg_basebackup` no longer copies it. RL4 had the log inside PGDATA, so its per-hold copies carried it.
+  3. Everything else is as RL4: `PGAPPNAME`, FULLDUMP and CAPDUMP.
+
+**Run figures** (MEASURED, `/srv/tri/rekey-rl5-2`):
+
+| Phase | ms |
+|---|---|
+| prep | 6714 |
+| pgcopy | 2041 |
+| store | 631 |
+| index | 5890 |
+| prelude | 54499 |
+| lanes | 1182823 |
+| verify | 47 |
+| fresh | 833426 |
+| analysis | 377727 |
+| total | 2463912 |
+
+- `serial2.txt` is 1.
+- Holds: 109 rfp files and 109 full dumps per serial side, and 108 fresh-at-k dumps.
+- Full-dump cost per hold (median / max / total ms): serial A 238 / 343 / 26303; serial B 238 / 308 / 26341; fresh 213 / 315 / 23461. The 30 s stop was never near.
+- Classes: noise removed gives S 1 (670.9 s); leftover or mixed removed gives 58 cuts, S 11 (91.3 s).
+- **Disk:** the run's lane store peaked at about 16 GB (`/srv/lanes-img`). Free space fell to 3 GB at the move from fresh to analysis. I removed `/srv/rk-cat`, an old scratch catalog server that can be rebuilt, and the run completed with no ENOSPC.
+
+**Nested-logging cost** (MEASURED, RL5 against RL4. These are two single runs, so scheduling noise is in it. RL4's copies also carried its log inside PGDATA, so this cost is slightly understated):
+
+| | RL4 | RL5 | Per file / hold, RL5 − RL4 |
+|---|---|---|---|
+| file window (ack F(k-1) → arr F(k)), serial A, median | 7860 ms | 8627 ms | +737 ms median (p10 +38, p90 +1581), +9.5 % |
+| file window, serial B, median | 7876 ms | 8635 ms | +789 ms median (p10 +62, p90 +1727), +9.9 % |
+| sum of file windows, serial A / B | 1006 s / 1006 s | 1096 s / 1097 s | +90 s / +91 s |
+| main hold (arr → ack), serial A, median | 222 ms | 267 ms | +43 ms median |
+| reset hold (rarr → rack), serial A, median | 3796 ms | 3881 ms | +85 ms |
+| lane log, per serial side | 105 MB | 652 MB | ×6.2 |
+| fresh-at-k logs, total | 177 MB | 644 MB | ×3.6 |
+
+- Serial A's log (`rec/1/pg.json`) holds 94963 top-level statements and 181683 nested ones.
+- Of the nested ones:
+  - 1994 are in `DO $truncate$`, and the rest of the DO-nested ones are in `DO $delete$`;
+  - 4420 + 14353 + … are FK checks (`SELECT 1 FROM ONLY "public"."tenants" x WHERE "id" OPERATOR …`) and other trigger or function statements.
+
+**Method** (`scan-out/rekey-rl1/rl5.py RUN PROTO PORT strict|utiltext`; `rl5.py fixtures PORT`). It runs RL4's analysis with every patch on, plus the following:
+- **Constraint triggers are tracked** (08:01, `RL3_CTRIG=tracked`). **A correction:** RL4's runs, and RL5's first analysis, ran without `RL3_CTRIG=tracked`, so a user `CREATE CONSTRAINT TRIGGER` READ everything.
+  - RL4's all-on result does not change, because its DO blocks READ every differing relation first.
+  - RL4's I3-off breakdown ("R2-11 CREATE CONSTRAINT TRIGGER: 10 cuts") was that error.
+  - RL5's untracked outputs are kept in `untracked-ctrig/`. Tracking changes no S in RL5; it moves the residual.
+- **R2-13: a DO block.** Its nested statements are the auto_explain entries whose PL/pgSQL context is the block (`inline_code_block line N at …`), taken in log order. They are judged by the existing rules with their logged plan and parameters. The block's own catalog reads are catalog reads: I5/I6 is not applied to them, and pg_class is a catalog read.
+  - **Accounting:**
+    1. The body is parsed into sites: IF, FOR and LOOP, PERFORM, EXECUTE, assignments, plain SQL and utility statements.
+    2. Each FOR loop runs as many times as its logged query's `Actual Rows`. Every site that must run n times must be logged n times, which also catches a missing log.
+    3. Branches are decided only from the log:
+       - a branch with a logged site ran;
+       - a branch ending in RETURN did not run when a site after its IF is logged;
+       - `IF v` / `IF NOT v` / `EXIT WHEN v`, where v was last set from a logged EXISTS query, takes v from that query's InitPlan row count.
+    4. A utility site (TRUNCATE, ALTER, …) is never logged by auto_explain.
+  - **Strict** (R2-13's letter): a utility site that ran or may have run means the count does not match, and the block READS everything.
+  - **utiltext:** that utility site is judged instead by R2-11's line on its text (TRUNCATE reads the named tables and their FK children). This goes against R2-13's "never by its text"; I report it beside strict, for the coordinator's decision.
+- **R2-14:** a full `DELETE FROM t` (top level or nested) does not read t, except:
+  - a user ON DELETE trigger, a DELETE rule or a policy on t READS t, and B3 reads what its body names;
+  - every FK that references t READS the referencing table.
+
+  After it, t's differing items are cleared for the rest of the slice if nothing read t before. A nested `setval(seq, const)` clears the sequence.
+
+**Accounting on every DO in serial A** (MEASURED, 1031 blocks):
+
+| Block | Invocations | Accounted, nothing unlogged | Utility site ran (unlogged) |
+|---|---|---|---|
+| `DO $delete$` | 921 | 917 | 4 (the TRUNCATE branch: not superuser or another backend busy) |
+| `DO $truncate$` | 110 | 18 (every reached table empty: no TRUNCATE) | 92 (a reached table held rows: TRUNCATE) |
+
+- Every block parsed, and no count mismatch was found.
+- In the 4 `$delete$` cases, a nested statement attributed to the TRUNCATE's line was logged (`EXISTS (SELECT 1 FROM public."applications")`). That shows the TRUNCATE branch ran.
+
+**Result** (MEASURED, rekey 1/4, the 57 fingerprint-only cuts; `rl5-strict.txt/.json`, `rl5-utiltext.txt/.json`):
+
+| | Strict: cuts | S | Longest (s) | utiltext: cuts | S | Longest (s) | RL4 (all patches): cuts | S | Longest (s) |
+|---|---|---|---|---|---|---|---|---|---|
+| (i) e1 alone | 2 | 1 | 670.9 | 7 | 1 | 670.9 | 1 | 1 | 597.0 |
+| (ii) + b-seq | 2 (0 sequences-only) | 1 | 670.9 | 7 (0) | 1 | 670.9 | 1 | 1 | 597.0 |
+| (iii) + b-rows | 29 | 3 | 335.2 | 33 | 3 | 335.2 | 25 | 3 | 286.0 |
+
+Cuts are provable cuts. RL4 is a different run of the same app, so its longest slice differs (597.0 against 670.9 s).
+
+- **e1-clear cuts:**
+  - strict: 110;
+  - utiltext: 97, 100, 101, 102, 105, 110.
+
+  Both also have cut 106, provable by the run's own read-set rule.
+- **(iii) provable cuts:**
+  - strict: 2, 3, 8, 9, 10, 14, 15, 18, 20, 21, 24, 25, 26, 29, 33, 34, 36, 37, 43, 44, 46, 48, 49, 50, 106-110;
+  - utiltext: 2, 3, 8, 9, 10, 14, 15, 18, 20, 21, 24, 25, 26, 29, 33, 34, 36, 37, 43, 44, 46, 97-102, 105-110.
+- **R2-13 against RL4:**
+  - Under strict, every `DO $delete$` in the slices is accounted (436 invocations), so the cleanup's 921 deletes no longer READ everything.
+  - What decides strict is now the first test of each file: `DO $truncate$` runs an unlogged TRUNCATE in 52 of the 57 cut slices, and READS everything there.
+- **R2-14 cleared nothing on rekey** (0 cuts). The differing relations are not among the 82 reached tables the cleanup deletes:
+  - `security_events`, `signing_keys`, `tenant_mcp_refresh_tokens`, `tenant_oauth_clients`, `tenant_oauth_auth_codes`, `webauthn_challenges`;
+  - `pg_class`.
+
+  None of them references a reached table either, or the cleanup would reach it.
+- I2: no generated keys on INSERTs into differing relations.
+- Unnamed statements outside a file window: 9 (RL4: 679).
+
+**Residual per relation** (cuts that READ it, of 57):
+
+| Relation | Strict | utiltext |
+|---|---|---|
+| security_events | 53 | 46 |
+| signing_keys | 52 | 43 |
+| tenant_mcp_refresh_tokens | 51 | 7 |
+| tenant_oauth_clients | 51 | 31 |
+| tenant_oauth_auth_codes | 48 | 27 |
+| webauthn_challenges | 12 | 0 |
+| pg_class | 12 | 12 |
+
+Why, by relation-reads:
+- **Strict:** R2-13 unlogged TRUNCATE 250, I7 11, catalog read (pg_class, the cleanup's own catalog queries) 11, I5/I6 5, no clearing conjunct 2.
+- **utiltext:**
+
+  | Reason | Relation-reads |
+  |---|---|
+  | I7 | 44 |
+  | no clearing conjunct (`signing_keys` reads, F18/F92) | 43 |
+  | B2: every candidate conjunct matches a differing row | 35 |
+  | I5/I6 (F20's `INSERT … SELECT`) | 22 |
+  | catalog read | 12 |
+  | B2: FK value among the parent's differing rows | 10 |
+
+**Fixtures** (MEASURED on the scratch server 127.0.0.1:25500. Each scenario was executed, and its real jsonlog/auto_explain lines were judged by `judge_slice`; tables `fx5_*` were created and dropped. `rl5-fixtures.txt`):
+
+| Fixture | Must | Result | Decided by |
+|---|---|---|---|
+| MF23 full DELETE on t, ON DELETE trigger copies the rows into u | not PROVEN (reads t) | PASS: READS fx5_t | R2-14 trigger fx5_t_del |
+| MF24 full DELETE on parent p, FK RESTRICT from c, c differs | not PROVEN | PASS: READS fx5_c | R2-14 FK fx5_c → fx5_p |
+| MF25 DO whose nested EXECUTE is not logged (`SET auto_explain.log_min_duration = -1`) | READ everything | PASS: READS both differing tables | R2-13 count: line 3 logged 0 times, must run 1 |
+| MF26 DO reads a differing table through EXECUTE, then deletes it | not PROVEN | PASS: READS fx5_r | the nested `SELECT count(*) FROM fx5_r` (no clearing conjunct); not cleared |
+| MP5 rekey's `DO $delete$` (its text from RL5's log) after rows left in tenants and applications | the rows are cleared | **FAIL:** tenants cleared, **applications READ** | R2-14 FK applications → tenants, at the nested `DELETE FROM tenants` |
+
+- **MP5 against R2-14, a conflict in the rule.**
+  - rekey's block orders `tenants` first, and R2-14 has every FK referencing t READ the referencing table. So the `DELETE FROM tenants` reads `applications` before `applications` is deleted.
+  - But the block first runs `set_config('session_replication_role', 'replica', true)`. That disables the FK (RI) triggers for the transaction, so no referencing row is read.
+  - R2-14 as written does not take `session_replication_role` into account. MP5 holds only if it does.
+  - **This does not change the rekey result above**, since no reached table differs there. It is reported for the coordinator, not acted on.
+
+**Saved outputs** (`scan-out/rekey-rl1/`):
+- `rl5.py`;
+- `rl5-strict.*`, `rl5-utiltext.*` (both `.err` empty), `rl5-fixtures.txt`;
+- `untracked-ctrig/` (the first analysis, constraint triggers untracked).
+
+Harness copies are in `scan-out/rekey-rl5/`. The runs are `/srv/tri/rekey-rl5-1` (failed, trace) and `/srv/tri/rekey-rl5-2`.

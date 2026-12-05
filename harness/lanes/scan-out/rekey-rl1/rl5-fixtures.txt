@@ -1,0 +1,12 @@
+MF23: PASS | READS ['fx5_t'] | cleared - | must: not PROVEN (reads fx5_t)
+    fx5_t: R2-14 trigger fx5_t_del on fx5_t sees its rows: F0 DELETE FROM fx5_t;
+MF24: PASS | READS ['fx5_c'] | cleared - | must: not PROVEN
+    fx5_c: R2-14 FK fx5_c -> fx5_p: F0 DELETE FROM fx5_p;
+MF25: PASS | READS ['fx5_r', 'fx5_t'] | cleared - | must: READ everything
+    fx5_r: R2-13 DO not accounted (count does not match: line 3 logged 0 times, must run 1): DO $x$
+    fx5_t: R2-13 DO not accounted (count does not match: line 3 logged 0 times, must run 1): DO $x$
+MF26: PASS | READS ['fx5_r'] | cleared - | must: not PROVEN
+    fx5_r: no clearing conjunct: nested F0 SELECT count(*) FROM fx5_r
+MP5: FAIL | READS ['applications'] | cleared ['tenants'] | must: the rows are cleared (seed: ok)
+    applications: R2-14 FK applications -> tenants: nested F0 DELETE FROM tenants
+fixtures: 4 of 5 pass
