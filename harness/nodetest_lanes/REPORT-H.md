@@ -1,4 +1,4 @@
-PARTIAL: card amendment 1: H-8 done (s4's 18 pass under detjs --det; P1 C 38/38), H-9 probe done (with the app clock real all 15 s2 tests pass, 3 runs, s2 82.6-86.1 s); H-10 and H-11 pending. Before the amendment (H-1..H-7, 3 lane jobs): 3 lane jobs on fenvix-app. Number 1, differences against serial per step: s1 0, s2 15, rls 0, s3 0, s4 18, s5 0 (the same 33 in all 3 runs); all 33 engine-caused (detjs Level 0: virtual process.pid, virtual time), the same 33 under the engine with no lanes; 0 lane-caused, 0 real. Number 2, the job against GitHub: 255 s DECLARED (H-5, the coordinator's API read) against 1359.9 s MEASURED here: 0.19x, FAR (serial here: 201.0 s, 0.148x), because every laned step went whole-job serial (WJ) under M0's rules, after lanes, verification and analysis.
+PARTIAL: card amendment 1: H-8 done (s4's 18 pass under detjs --det; P1 C 38/38), H-9 probe done (with the app clock real all 15 s2 tests pass, 3 runs, s2 82.6-86.1 s); H-10 delivered except c (definitions unreadable here); H-11 pending. Before the amendment (H-1..H-7, 3 lane jobs): 3 lane jobs on fenvix-app. Number 1, differences against serial per step: s1 0, s2 15, rls 0, s3 0, s4 18, s5 0 (the same 33 in all 3 runs); all 33 engine-caused (detjs Level 0: virtual process.pid, virtual time), the same 33 under the engine with no lanes; 0 lane-caused, 0 real. Number 2, the job against GitHub: 255 s DECLARED (H-5, the coordinator's API read) against 1359.9 s MEASURED here: 0.19x, FAR (serial here: 201.0 s, 0.148x), because every laned step went whole-job serial (WJ) under M0's rules, after lanes, verification and analysis.
 
 # Block H: node:test lanes on fenvix-app (prototype, H-7)
 
@@ -226,3 +226,53 @@ s2 only, each run after a fresh database step, 3 runs (`results/h9-{1,2,3}`), ME
 - no test still differs, so none goes to WJ on this account.
 Information: detjs' second header line still prints `timers=virtual` with time disabled; the first line (controls) is
 the one that says the timers are off.
+
+### H-10, the WJ triggers (delivered: a, b, d, e, f, g, h; c blocked)
+
+Code: `proto/analyze_m.py` (a, b), `run_lane_n.sh` (a, b, f, h), `proto/proxy.py` (h), `proto/gen_sensor2.py` and
+`proto/sensor2.bt` (e), `run_n.sh` (e, h). Runs on this machine, from the step-start copies of an earlier database step
+(`/srv/nt/start-test`), with `--det-disable=time` on the engine's steps (H-9's decided fix; a stand-in until M0's pin
+carries it). Records: `results/h10/`.
+
+- a (MEASURED, fixture `results/h10/fx-1`): each lane writes its service list (`services.txt`: 54320, 54321, 54322,
+  54329 with their listener pids) before the job starts; R9-2 does not apply the ephemeral-range rule to those ports, and
+  a port-0 bind by the job does not count as a bind to them (an explicit bind to the number still does: the kernel cannot
+  hand a port-0 bind a port the lane's listener holds, and the listener is checked at the hold before). Must-fail holds:
+  the fixture file connecting to 54399 (declared a hook port for the fixture, bound by nothing in the lane) is UNPROVEN
+  with "port 54399 is inside the ephemeral range ... and not a port the lane's services bound (H-10 a)"; the file
+  connecting to 54329 is PROVEN. Step 4 under the new rules: 5 of 13 files PROVEN (before: 0).
+- b: the engine's run directory is the lane's own directory mounted on `<project>/.detjs` in the lane's mount namespace
+  (checked: each lane's `detjs-run` holds its own trace); the cross-lane rules skip `.detjs`, `.detjs/run-<n>` and the six
+  named entries. FOUND: the engine writes a seventh name, `run-<n>/filesout` (one file per process), not in the card's
+  list, so per the card it stays under the rules, and it still fires FP-1 a and R10-2 in s2 and s4. Adding it to the
+  list is the card's decision, not mine.
+- d (probe, MEASURED with strace on the machine): the type-20 netlink messages are `SOCK_DIAG_BY_FAMILY` on
+  `NETLINK_SOCK_DIAG` (not NETLINK_ROUTE), 40-byte AF_UNIX dump requests sent by the ENGINE's service guard inside the
+  test process (`crates/detpy-node/src/unixdiag.rs`, called from `node/src/svcguard.js`). The kernel accepts every
+  send (returns 40: not refused); the answers differ between two serial runs of the same file (first reply 1920 bytes
+  in both, different content: socket inodes; 35 against 43 sends). By the card's rule: WJ stays.
+- e: the sensor drops, at the source, a `/proc` path record identical (pid, syscall, path's first 48 bytes, return) to
+  one already printed in the same window (every start/end marker clears the set), and the close/fcntl records of fds
+  that a `/proc` open returned; buffers 8192 pages per CPU (M0: 4096). Checked on a toy: a path repeated in one window
+  prints once, again after a marker; other paths untouched; `Z end` last. Step 4: 2.1 M records, 0 lost (before:
+  4.5-6 M on s4). s3 with 0 lost: not run yet under the new sensor (comes with H-11's jobs).
+- f: /tmp and HOME were already lane-private: M0's mklane.sh overlays every data mount, / included, per lane. The rule
+  still fires on them by name and correctly so: in s4, F2 leaves `/tmp/fenvix-bootstrap-*` that OF4 in another lane
+  lists through `/tmp` (in serial it would see them).
+- g (probe): the `/proc/<pid>/fd` reader is the same engine service guard, the test process listing its `psql` child's
+  fds (`svcguard.js` `descendants`, strace: reader 14315 = the test file's process, target 14322 = `psql`). Not its own
+  fds: per the card it stays a door.
+- h: GoTrue (54321) and the auth proxy (54320) are served per lane from the step-start copy behind M0's proxy (a raw mode
+  hashes every byte they send); their ports are hook ports. Step 2: F0 and F1 (api-dashboard, api-warm-cache, the files
+  that use them) are PROVEN under the new rules (before: unproven on `connect job-start port 54320`).
+- c: NOT BUILT. Its definitions (e1, b, b-seq, b-rows, "the same fixed rule per cut", J-5) are in new-brain, which this
+  session cannot read; asked the coordinator for the text.
+
+What still sends s2 and s4 to WJ after H-10 (MEASURED, `results/h10/new-s2`, `new-s4`):
+- s2: every file but F0, F1 and F5: R9-1 "connect loopback 127.0.0.1:<ephemeral> (no own-endpoint exemption)", the test
+  harness's own app server (M0's rule; the card does not touch it); the port-0 bind clause (fixed after this run, see a);
+  `filesout` (b); boundaries 2 and 3: fingerprint and bytes differ (c).
+- s4: d and g (the engine's service guard) in 6 files; R9-1 loopback; DNS connects to 1.1.1.1:53, 8.8.8.8:53, 8.8.4.4:53
+  (an app test); an explicit job bind to 54329 (review-r024's own proxy); `/tmp` (f); `filesout` (b); boundaries (c).
+So under the card's rules every DB step still goes WJ for reasons outside H-10's reach (R9-1, the engine's service
+guard, app network) or waiting on c. H-11 follows as ordered.

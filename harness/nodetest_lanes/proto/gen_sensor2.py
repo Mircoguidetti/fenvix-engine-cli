@@ -53,7 +53,20 @@ for f in sorted(glob.glob('/sys/kernel/tracing/events/syscalls/sys_enter_*/forma
     second = ('printf("Q %llu %d\\x1f%s\\n", @t[tid], tid, str(@a1[tid])); ' if len(paths) > 1 else '')
     out += pieces('tracepoint:syscalls:sys_exit_%s' % sc, '@a0[tid]', 'P', 'pf', '@t[tid]', 'uptr')
     if len(paths) > 1: out += pieces('tracepoint:syscalls:sys_exit_%s' % sc, '@a1[tid]', 'Q', 'qf', '@t[tid]', 'uptr')
-    out.append('tracepoint:syscalls:sys_exit_%s /@t[tid]/ { printf("P %%llu %%u %%d %%d %s %%d %%d %%lld %%llx %%llu\\x1f%%s\\n", @t[tid], %s, pid, tid, @d[tid], @f[tid], args.ret, @a0[tid], nsecs, str(@a0[tid])); %sdelete(@a0[tid]); delete(@a1[tid]); delete(@d[tid]); delete(@f[tid]); delete(@t[tid]); delete(@pf[tid]); delete(@qf[tid]); }' % (sc, sc, F, second))
+    # Block H, H-10 e (filter at the source): a /proc path record identical (pid, syscall, path, return) to one already
+    # printed in the same window is not printed again; every start/end marker (/run/fenvix/m/) clears the set. The analysis
+    # reads /proc paths only as kernel objects (ignored) or as a fail-closed event of the window (one is enough), so a
+    # repeat carries nothing it reads (the set is keyed by the path's first 63 bytes: the BPF stack holds no more). An fd that an open of a /proc path returned is marked (@pfd), and its close and
+    # fcntl records are not printed (the engine's own /proc polling: millions of them on infra). A full map prints.
+    # (The set is keyed by the path's first 48 bytes read as six 8-byte words, and the prefixes are compared as integers:
+    # a string key does not fit the BPF stack beside the record's own string. Bytes after a shorter path's NUL are part of
+    # the key, so a repeat may still print: never the other way round.)
+    W = ' '.join('$w%d = *(uint64 *)uptr(@a0[tid] + %d);' % (i, 8 * i) for i in range(6))
+    out.append(('tracepoint:syscalls:sys_exit_%s /@t[tid]/ { ' % sc) + W + ' if ($w0 == 0x6e65662f6e75722f && ($w1 & 0xffffffffffff) == 0x2f6d2f786976) { clear(@seen); } @np[tid] = 0; '
+               'if (($w0 & 0xffffffffffff) == 0x2f636f72702f) { if (@seen[pid, args.ret, $w0, $w1, $w2, $w3, $w4, $w5] == 1) { @np[tid] = 1; } '
+               'else { @seen[pid, args.ret, $w0, $w1, $w2, $w3, $w4, $w5] = 1; } if (args.ret >= 0 && %s) { @pfd[pid, args.ret] = 1; } } }'
+               % ('1' if sc in ('open', 'openat', 'openat2', 'creat') else '0'))
+    out.append('tracepoint:syscalls:sys_exit_%s /@t[tid]/ { if (@np[tid] == 0) { printf("P %%llu %%u %%d %%d %s %%d %%d %%lld %%llx %%llu\\x1f%%s\\n", @t[tid], %s, pid, tid, @d[tid], @f[tid], args.ret, @a0[tid], nsecs, str(@a0[tid])); %s} delete(@np[tid]); delete(@a0[tid]); delete(@a1[tid]); delete(@d[tid]); delete(@f[tid]); delete(@t[tid]); delete(@pf[tid]); delete(@qf[tid]); }' % (sc, sc, F, second))
 # network: connect/bind/sendto/sendmsg with AF_INET and AF_UNIX
 # round 4 BLOCKING 1: a bind is "bound" only when it returned 0, so bind keeps its enter time in @bt[tid] and its exit
 # prints an R line with the return value, keyed by the same time and pid (analyze4.py pairs them; no R line = not bound)
@@ -97,8 +110,9 @@ for sc, (x, y, z) in OPS:
     pred = NS + (' && (args.cmd == 0x5451 || args.cmd == 0x5450)' if sc == 'ioctl' else '')
     out.append('tracepoint:syscalls:sys_enter_%s /%s/ { @ot[tid] = nsecs; @o0[tid] = %s; @o1[tid] = %s; @o2[tid] = %s; }'
                % (sc, pred, arg(x), arg(y), arg(z)))
-    out.append('tracepoint:syscalls:sys_exit_%s /@ot[tid]/ { printf("O %%llu %%u %%d %%d %s %%lld %%lld %%lld %%lld %%llu\\n", @ot[tid], %s, pid, tid, @o0[tid], @o1[tid], @o2[tid], args.ret, nsecs); delete(@ot[tid]); delete(@o0[tid]); delete(@o1[tid]); delete(@o2[tid]); }'
-               % (sc, sc, F))
+    skip = ('if (@pfd[pid, @o0[tid]] == 1) { %s} else { ' % ('delete(@pfd[pid, @o0[tid]]); ' if sc == 'close' else '')) if sc in ('close', 'fcntl') else 'if (1) { '
+    out.append('tracepoint:syscalls:sys_exit_%s /@ot[tid]/ { %sprintf("O %%llu %%u %%d %%d %s %%lld %%lld %%lld %%lld %%llu\\n", @ot[tid], %s, pid, tid, @o0[tid], @o1[tid], @o2[tid], args.ret, nsecs); } delete(@ot[tid]); delete(@o0[tid]); delete(@o1[tid]); delete(@o2[tid]); }'
+               % (sc, skip, sc, F))
 KNOWN = '0x8000000000000000'
 out.append('tracepoint:syscalls:sys_enter_clone /%s/ { @cf[tid] = (uint64)args.clone_flags | %s; }' % (NS, KNOWN))
 out.append('tracepoint:syscalls:sys_enter_clone3 /%s/ { @cf[tid] = *(uint64 *)uptr(args.uargs) | %s; }' % (NS, KNOWN))

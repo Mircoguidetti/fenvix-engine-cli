@@ -62,15 +62,25 @@ done
 # GoTrue: its image with the container's own environment, its database URL on the lane's Supabase copy; the auth proxy:
 # the repository's own scripts/local-supabase/auth-proxy.mjs, in the lane
 svc supa
-sed -e "s|@fenvix-db:5432/|@127.0.0.1:$LP/|" -e "s|^GOTRUE_API_PORT=.*|GOTRUE_API_PORT=$GOTRUE_PORT|" -e "s|^GOTRUE_API_HOST=.*|GOTRUE_API_HOST=127.0.0.1|" /lanes/start/gotrue.env > $LD/gotrue.env
+sed -e "s|@fenvix-db:5432/|@127.0.0.1:$LP/|" -e "s|^GOTRUE_API_PORT=.*|GOTRUE_API_PORT=15452|" -e "s|^GOTRUE_API_HOST=.*|GOTRUE_API_HOST=127.0.0.1|" /lanes/start/gotrue.env > $LD/gotrue.env
 docker run -d --name $NET-gotrue --network container:$NET --env-file $LD/gotrue.env $GOTRUE_IMG > $S/cid-gotrue 2> $S/gotrue.err
 docker inspect $NET-gotrue --format '{{.State.Pid}}' >> $S/cpids 2>/dev/null
-for i in $(seq 1 600); do curl -sf http://127.0.0.1:$GOTRUE_PORT/health >/dev/null && break; sleep 0.1; done
-chroot $R /usr/bin/env -i PATH=/opt/node22/bin:/usr/bin:/bin GOTRUE_URL=http://127.0.0.1:$GOTRUE_PORT PORT=$AUTHPROXY_PORT node $SRC/scripts/local-supabase/auth-proxy.mjs > $S/authproxy.log 2>&1 &
+for i in $(seq 1 600); do curl -sf http://127.0.0.1:15452/health >/dev/null && break; sleep 0.1; done
+chroot $R /usr/bin/env -i PATH=/opt/node22/bin:/usr/bin:/bin GOTRUE_URL=http://127.0.0.1:15452 PORT=15453 node $SRC/scripts/local-supabase/auth-proxy.mjs > $S/authproxy.log 2>&1 &
 HOOKPIDS="$HOOKPIDS $!"
-for i in $(seq 1 300); do curl -sf http://127.0.0.1:$AUTHPROXY_PORT/auth/v1/health >/dev/null && break; sleep 0.1; done
+for i in $(seq 1 300); do curl -sf http://127.0.0.1:15453/auth/v1/health >/dev/null && break; sleep 0.1; done
+# H-10 h: both behind M0's proxy on their job ports (raw byte hashes): GoTrue 54321 -> 15452, auth proxy 54320 -> 15453
+PROXY_RAW=1 python3 $P/proxy.py $GOTRUE_PORT 15452 $S/proxy-gotrue.sock > $S/proxy-gotrue.log 2>&1 & HOOKPIDS="$HOOKPIDS $!"
+PROXY_RAW=1 python3 $P/proxy.py $AUTHPROXY_PORT 15453 $S/proxy-authproxy.sock > $S/proxy-authproxy.log 2>&1 & HOOKPIDS="$HOOKPIDS $!"
+for i in $(seq 1 300); do [ -S $S/proxy-gotrue.sock ] && [ -S $S/proxy-authproxy.sock ] && break; sleep 0.05; done
 curl -sf http://127.0.0.1:$AUTHPROXY_PORT/auth/v1/health >/dev/null || { docker logs $NET-gotrue > $S/gotrue.log 2>&1; echo "lane auth service did not answer" > $S/error; }
 echo $HOOKPIDS > $S/hookpids
+# H-10 a: the lane's service list, before the job starts: each job port a lane service listens on, with its listener's pid
+ss -ltnpH | awk -v want=" $SVCPORTS_PG $SVCPORTS_HTTP " '{n=split($4,a,":"); p=a[n]; if (index(want, " " p " ")) { match($0, /pid=[0-9]+/); print p, substr($0, RSTART+4, RLENGTH-4) }}' | sort -un > $S/services.txt
+# H-10 b: the engine's run directory, per lane and lane-private: the lane's own empty directory mounted on <project>/.detjs
+# in this lane's mount namespace (no lane sees another's, nor the job-start tree's). H-10 f: /tmp and HOME (/root) are
+# lane-private already: mklane.sh overlays every data mount, / included, with the lane's own upper (N/mounts).
+if [ "$KIND" != unit ]; then mkdir -p $S/detjs-run $R$SRC/$CWD/.detjs; mount --bind $S/detjs-run $R$SRC/$CWD/.detjs; fi
 # --- the keys and the lane's file list (assign_m.py ran before the lanes)
 if [ -e $S/keys.json ]; then cp $S/keys.json $C/keys; else cp /lanes/keys.json $C/keys; fi
 cp $S/assign $C/lane; cp /lanes/order $S/order
@@ -79,8 +89,8 @@ FIRSTS=$(python3 -c "import json; print(' '.join(s['first'] for s in json.load(o
 [ "$MODE" = verify ] && FIRSTS=$(python3 -c "import json,sys; k=json.load(open('/lanes/keys.json')); print(k[open(sys.argv[1]).read().split()[0]])" $S/assign)
 fp(){ : > $1; local s; for s in $PGSVCS; do svc $s
   FP_USER=$U FP_PASSWORD=$PW FP_DB=$MAINT FP_ITEMS=$1.$s.items python3 $P/svcfp.py $LP $S/jobstart-fn-$s.txt 2>&1 | sed -E "s/^(plain|canon|unlogged|temp) /\1 $s:/" >> $1; done; }
-mark(){ local s; for s in $PGSVCS; do python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX);s.connect(sys.argv[1]);s.sendall(b'mark\\n');print(s.recv(1<<20).decode().strip())" $S/proxy-$s.sock > $1.$s 2>&1; done
-  python3 -c "import json,sys; out=[]; [out.extend(json.load(open(x))) for x in sys.argv[2:]]; json.dump(out, open(sys.argv[1], 'w'))" $1 $(for s in $PGSVCS; do echo $1.$s; done) 2>> $1.err; }
+mark(){ local s; for s in $PGSVCS gotrue authproxy; do python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX);s.connect(sys.argv[1]);s.sendall(b'mark\\n');print(s.recv(1<<20).decode().strip())" $S/proxy-$s.sock > $1.$s 2>&1; done
+  python3 -c "import json,sys; out=[]; [out.extend(json.load(open(x))) for x in sys.argv[2:]]; json.dump(out, open(sys.argv[1], 'w'))" $1 $(for s in $PGSVCS gotrue authproxy; do echo $1.$s; done) 2>> $1.err; }
 records(){ python3 $P/fdlist.py $R $S > $S/fd-$1.json 2> $S/fd-$1.err
   python3 $P/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-$1.txt
   python3 $P/snap.py $S > $S/snap-$1.json; ss -tuanpH > $S/ss-$1.txt; mark $S/bytes-$1.json; }

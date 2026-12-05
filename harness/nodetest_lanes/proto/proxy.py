@@ -10,6 +10,9 @@
 # SCRAM exchange ('R' messages of type 10, 11, 12: the server nonce and signature are random per connection): a
 # DIAGNOSTIC for the Step 1 report, not the method (removing them would be an exemption nobody has decided).
 import asyncio, hashlib, json, os, re, struct, sys
+# Block H, H-10 h: PROXY_RAW=1 serves a service that is not Postgres (GoTrue, the auth proxy: HTTP): every byte the
+# server sends is hashed as sent (no message framing, nothing dropped or canonicalised); the diagnostic hash is the same.
+RAW = os.environ.get('PROXY_RAW') == '1'
 
 LP, UP, CTL = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
 conns = []          # [no, hasher, nbytes] of the current interval, per connection
@@ -34,6 +37,8 @@ class Server2Client:
     def __init__(self, rec):
         self.rec = rec; self.buf = b''; self.pending_neg = 0
     def feed(self, data):
+        if RAW:
+            self.hash(data); self.rec[3].update(data); return
         self.buf += data
         while True:
             if self.pending_neg:

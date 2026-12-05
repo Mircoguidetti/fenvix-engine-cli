@@ -146,6 +146,15 @@ plan = json.load(open(D + '/plan.json'))
 ORDER = plan['order'].split(); LANES = {int(l): fs.split() for l, fs in plan['lanes'].items()}
 LANE_OF = {f: l for l, fs in LANES.items() for f in fs}; SERIAL = plan.get('serial')
 DBPORTS = {int(x) for x in plan.get('db_ports', [])}
+# Block H, H-10 a: the lane's service list (N/services.txt, written by run_lane_n.sh after the lane's services started and
+# before the job's command: "port pid" per listener the engine's services hold). A connect to one of those ports is that
+# service whatever its range: the ephemeral-range rule (R10, round 7 MINOR 2) is not applied to it. Every other check of
+# R9-2 stays (the port held only by the lane server at the hold before, no job bind to it since). A port the lane's
+# services did not bind keeps the ephemeral-range rule.
+SVCPORTS = {}
+for _l in LANES:
+    try: SVCPORTS[_l] = {int(x.split()[0]) for x in open('%s/%d/services.txt' % (D, _l)) if x.split()}
+    except (OSError, ValueError): SVCPORTS[_l] = set()
 NS = {open('%s/%d/ns' % (D, l)).read().strip(): l for l in LANES}
 JOBPORTS = {int(x) for x in open(D + '/jobstart-ports.txt').read().split()}
 ENGINE = '/run/fenvix'
@@ -642,6 +651,15 @@ for f in WIN:
         if k == 'p' and v in alias: extra |= {('p', n) for n in alias[v]}
         if k == 's': extra |= {('p', m) for n in alias if n.endswith('/' + v) for m in alias[n]}
     wr[f] |= extra
+# Block H, H-10 b: the engine's run directory is per lane and lane-private (run_lane_n.sh mounts a lane's own directory
+# on <project>/.detjs inside the lane's mount namespace). The cross-lane rules (L5's cross-lane writes, FP-1 a, R10-2)
+# do not fire on the engine's own names in it: .detjs, .detjs/run-<n>, and run-<n>/{envout,parts,vpid,prov,undeclared,
+# lanes} with what is directly inside them. Any other file there (trace.jsonl, cache/, ...) stays under the rules.
+ENGINE_RUN = re.compile(r'/\.detjs(/run-[0-9]+(/(envout|parts|vpid|prov|undeclared|lanes)(/[^/]+)?)?)?$')
+ENGINE_DROPPED = 0
+for f in WIN:
+    keep = {x for x in wr[f] if not (x[0] == 'p' and ENGINE_RUN.search(x[1]))}
+    ENGINE_DROPPED += len(wr[f]) - len(keep); wr[f] = keep
 def _perfile_left(line):   # M4: a leftover is a leak only when it is a per-file process (unknown host pid: a leak)
     m = re.search(r'host=(\d+)', line)
     return not m or int(m.group(1)) in PERFILE
@@ -701,13 +719,15 @@ for t, lane, f, sc, addr, port in pend:   # R9-2: the hook's ports
     tab = sstab(lane, hid); hs = [x for x in holdt.get(lane, []) if x < t]; h0 = hs[-1] if hs else 0
     why = None
     if sc != 'connect': why = '%s is not a connect (R10, round 7 MINOR 1: only connect is exempt)' % sc
-    elif ephemeral(lane, port): why = 'port %d is inside the ephemeral range (R10, round 7 MINOR 2)' % port
+    elif ephemeral(lane, port) and port not in SVCPORTS.get(lane, set()): why = 'port %d is inside the ephemeral range (R10, round 7 MINOR 2) and not a port the lane\'s services bound (H-10 a)' % port
     elif tab is None: why = 'no socket table at hold %s' % hid
     else:
         on = [x for x in tab if x[0] == port]
         if not on or any(not x[2] or x[2] & JOBPIDS for x in on): why = 'port not held only by the lane server at hold %s' % hid
         elif not any(x[3] == 'LISTEN' and x[1] in (addr, '0.0.0.0', '*', '::') for x in on): why = 'address %s is not one the lane server listens on' % addr
-        elif [b for b in okbinds[lane] if h0 < b[0] < t and (b[2] == port or (b[2] == 0 and ephemeral(lane, port)))]: why = 'a job bind to port %d since hold %s' % (port, hid)
+        # H-10 a also here: a port-0 bind cannot be given a port the lane's service already listens on (checked just above:
+        # held only by the lane server at the hold before), so for a service port only an explicit bind to its number counts
+        elif [b for b in okbinds[lane] if h0 < b[0] < t and (b[2] == port or (b[2] == 0 and ephemeral(lane, port) and port not in SVCPORTS.get(lane, set())))]: why = 'a job bind to port %d since hold %s' % (port, hid)
     if why: door[f].append('%s database port %s:%d, %s (R9-2)' % (sc, addr, port, why))
     else: look[f].add(('p', 'pg:tables'))
 for l, fs in LANES.items():   # the hook's verdicts (stand-in: DBSIM's rows at each hold, fp-<hold>.txt): a changed fingerprint

@@ -50,11 +50,12 @@ if [ "$KIND" = unit ]; then   # one unit, one lane: no slices to assign
   python3 -c "import json; f=open('/lanes/order').read().split()[0]; json.dump({f:'F0'},open('/lanes/keys.json','w')); json.dump({f:'F0'},open('/lanes/1/keys.json','w')); open('/lanes/1/assign','w').write(f+'\n'); json.dump({'order':'F0','lanes':{'1':'F0'},'serial':None,'db_ports':[],'config':{'custom_reporter':False,'teardown':True}},open('/lanes/plan.json','w')); json.dump([{'slice':1,'keys':['F0'],'first':'F0','first_path':f,'overlap':None,'prev_last':None}],open('/lanes/slices.json','w'))"
   echo "unit: one lane" > $O/assign.txt; L=1
 else python3 $P/assign_m.py /lanes /lanes/durcache $L > $O/assign.txt 2>&1 || echo "assign failed" >> $O/assign.txt; fi
-# the job's Postgres ports are the database hooks' ports (R9-2); the HTTP services (GoTrue, auth proxy) are not
-python3 -c "import json; p=json.load(open('/lanes/plan.json')); p['db_ports']=[int(x) for x in '$SVCPORTS_PG'.split()]; json.dump(p,open('/lanes/plan.json','w'))"
+# the job's service ports are the hooks' ports (R9-2): the Postgres ones and, behind M0's proxy since H-10 h, GoTrue and the
+# auth proxy
+python3 -c "import json; p=json.load(open('/lanes/plan.json')); p['db_ports']=[int(x) for x in '$SVCPORTS_PG $SVCPORTS_HTTP ${EXTRA_DB_PORTS:-}'.split()]; json.dump(p,open('/lanes/plan.json','w'))"
 L=$(python3 -c "import json; print(len(json.load(open('/lanes/plan.json'))['lanes']))")
 phase assign
-echo 200 > /lanes/strlen.txt; echo 4096 > /lanes/rbpages.txt; echo line > /lanes/buffer.txt; echo 6 > /lanes/pieces.txt
+echo 200 > /lanes/strlen.txt; echo 8192 > /lanes/rbpages.txt; echo line > /lanes/buffer.txt; echo 6 > /lanes/pieces.txt
 cat /proc/sys/kernel/io_uring_disabled > /lanes/io_uring.txt 2>/dev/null || echo unknown > /lanes/io_uring.txt
 ulimit -l unlimited 2>/dev/null || true; ulimit -l > /lanes/ulimit-l.txt
 i=0; mkdir -p /lanes/idx
@@ -66,9 +67,9 @@ cat /lanes/idx/hl.* > /lanes/hl.txt; cat /lanes/idx/sl.* > /lanes/sl.txt; rm -rf
 python3 -c "import json,subprocess as s; print(json.dumps({'link':json.loads(s.run(['ip','-j','link'],capture_output=True,text=True).stdout),'addr':json.loads(s.run(['ip','-j','addr'],capture_output=True,text=True).stdout)}))" > /lanes/hostif.json
 ss -ltnuH | awk '{print $5}' | sed 's/.*://' | sort -un > /lanes/jobstart-ports.txt
 phase index
-SENSOR_L=200; SENSOR_RB=4096; SENSOR_BUF=line
+SENSOR_L=200; SENSOR_RB=8192; SENSOR_BUF=line   # H-10 e: 8192 pages per CPU (M0: 4096)
 sensor_start(){ local o=$1 e=$2; shift 2
-  SENSOR_OUT=$o; BPFTRACE_MAX_STRLEN=$SENSOR_L BPFTRACE_PERF_RB_PAGES=$SENSOR_RB BPFTRACE_MAX_PROBES=1024 bpftrace -B $SENSOR_BUF -q $P/sensor2.bt ${1:-0} ${2:-0} ${3:-0} > $o 2>$e &
+  SENSOR_OUT=$o; BPFTRACE_MAX_STRLEN=$SENSOR_L BPFTRACE_PERF_RB_PAGES=$SENSOR_RB BPFTRACE_MAX_PROBES=2048 bpftrace -B $SENSOR_BUF -q $P/sensor2.bt ${1:-0} ${2:-0} ${3:-0} > $o 2>$e &
   BP=$!; SENSOR_T0=$(date +%s%N); while ! grep -q . $o 2>/dev/null; do sleep 0.2; kill -0 $BP 2>/dev/null || { echo "sensor died before its first record: $(head -c 300 $e)" >&2; exit 3; }
     for u in $UPIDS; do nsenter -t $(pgrep -P $u | head -1) -m true 2>/dev/null; done; done; }
 sensor_stop(){ sleep 1; local t0=$(date +%s%N) st k=""; kill -INT $BP; for i in $(seq 1 1500); do kill -0 $BP 2>/dev/null || break; sleep 0.2; done
