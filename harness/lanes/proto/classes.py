@@ -100,12 +100,30 @@ def probe_mode(R):
     return per
 
 
+def unquote(name):
+    """An item name as scan.json writes it: each double-quoted identifier part unquoted ("a""b" -> a"b), so Prisma's
+    mixed-case names ("Congregation_id_seq", public."Event") match scan.json's differing names (Congregation_id_seq,
+    public.Event). A name with no quote is returned unchanged; an unterminated quote is kept as written."""
+    if '"' not in name: return name
+    out, i = [], 0
+    while i < len(name):
+        if name[i] != '"': out.append(name[i]); i += 1; continue
+        j = i + 1; part = []
+        while j < len(name):
+            if name[j] == '"' and j + 1 < len(name) and name[j + 1] == '"': part.append('"'); j += 2; continue
+            if name[j] == '"': break
+            part.append(name[j]); j += 1
+        if j >= len(name): return name   # unterminated: unchanged
+        out.append(''.join(part)); i = j + 1
+    return ''.join(out)
+
+
 def outcome(scan_json, item_class):
     """S under ub_fp_only with each class removed: a fingerprint-only cut becomes provable when every differing item it
-    names belongs to the removed class(es)."""
+    names belongs to the removed class(es). Item names are unquoted first (unquote), as scan.json writes them."""
     import scan
     d = json.load(open(scan_json)); c = d['cuts']
-    names = {name.rsplit(':', 1)[-1]: cl for (db, name), cl in item_class.items()}
+    names = {unquote(name.rsplit(':', 1)[-1]): cl for (db, name), cl in item_class.items()}
     def fp_only(v):
         w = v.get('why') or ''
         return not v.get('provable') and w.startswith('service fingerprint') and 'did not reach' not in w and 'unflushed' not in w and 'bytes since' not in w
