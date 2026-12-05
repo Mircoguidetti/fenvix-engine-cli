@@ -276,3 +276,23 @@ What still sends s2 and s4 to WJ after H-10 (MEASURED, `results/h10/new-s2`, `ne
   (an app test); an explicit job bind to 54329 (review-r024's own proxy); `/tmp` (f); `filesout` (b); boundaries (c).
 So under the card's rules every DB step still goes WJ for reasons outside H-10's reach (R9-1, the engine's service
 guard, app network) or waiting on c. H-11 follows as ordered.
+
+### H-13 (card amendment 2): the lane job declares its services
+
+`FENVIX_JOB_SERVICES` = the number of services the lane serves (4: two Postgres, GoTrue, the auth proxy) is set for the
+job's command in every lane (`run_lane_n.sh`) and for steps 1 and 5 (`run_job.sh`): the engine's contract
+(`node/src/svcguard.js`), its undeclared-service guard off, the run on the real clock. MEASURED (`results/h13/`), lanes
+from the step-start copies of an earlier database step:
+- must-fail holds (`fx13`): in a lane with the services declared, a test whose `psql` child connects to 54398 (not
+  served) is UNPROVEN, "door: connect loopback 127.0.0.1:54398 (R9-1)", and the step goes WJ; the file whose `psql`
+  connects to the served 54329 is PROVEN.
+- must-pass holds: s2 and s4 under the lane runner: no sock_diag send and no `/proc/<pid>/fd` read in the job's tree
+  (0 such reasons in the analysis of either step), and their tests pass: 0 differences against serial in 224 (s2) and 91
+  (s4), both in the job's result and in the raw lane results (every lane: all passed).
+- Not a new finding, stated so nobody reads the raw trace wrong: the sensor still records sock_diag sends and
+  `/proc/<pid>/fd` reads in the lanes' mount namespaces, by the harness's own tools at the holds (`ss -p` uses
+  sock_diag; `fdlist.py` lists every lane process's fds). They are not in the job's tree and the analysis does not read
+  them.
+- PROVEN files after H-10 and H-13: s2 2 of 23, s4 7 of 13. Both steps still go WJ: s2 on R9-1 (the test harness's own
+  app server on an ephemeral loopback port) in 21 files, boundaries 2 and 3 (c), `filesout`; s4 on R9-1 in 6 files,
+  boundaries (c), `filesout`.

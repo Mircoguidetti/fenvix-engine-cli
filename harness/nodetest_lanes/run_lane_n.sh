@@ -94,7 +94,9 @@ mark(){ local s; for s in $PGSVCS gotrue authproxy; do python3 -c "import socket
 records(){ python3 $P/fdlist.py $R $S > $S/fd-$1.json 2> $S/fd-$1.err
   python3 $P/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-$1.txt
   python3 $P/snap.py $S > $S/snap-$1.json; ss -tuanpH > $S/ss-$1.txt; mark $S/bytes-$1.json; }
-# --- the job's command: the lane's files, one detjs node:test driver; the hold hook after detjs' preload
+# --- the job's command: the lane's files, one detjs node:test driver; the hold hook after detjs' preload. H-13: the job
+# declares the services the lane serves (FENVIX_JOB_SERVICES: two Postgres, GoTrue, the auth proxy), the engine's
+# contract (node/src/svcguard.js): its undeclared-service guard is off and the run is on the real clock
 if [ "$KIND" = unit ]; then
   # the unit's window: its start and end markers are stat'ed by the job's own shell (the analysis reads the job's tree);
   # what the engine hands the unit (FP-1 c) is the same at the pre hold and at the unit's start
@@ -104,7 +106,7 @@ if [ "$KIND" = unit ]; then
       sh -c "stat /run/fenvix/m/start-$UK >/dev/null 2>&1; cd $SRC/$CWD && $UNITCMD; e=\$?; stat /run/fenvix/m/end-$UK >/dev/null 2>&1; exit \$e" > $S/console.txt 2>&1
     echo $? > $S/main-exit; echo $UK > $C/hold; read a < $C/ack; echo __exit > $C/hold ) &
 else
-  ( chroot $R setpriv --reuid=0 --regid=0 --init-groups env -i $JOBENV PATH=$(cat /lanes/binpath):/opt/node22/bin:/usr/bin:/bin NODE_OPTIONS="--require $H/hold.cjs" \
+  ( chroot $R setpriv --reuid=0 --regid=0 --init-groups env -i $JOBENV PATH=$(cat /lanes/binpath):/opt/node22/bin:/usr/bin:/bin NODE_OPTIONS="--require $H/hold.cjs" FENVIX_JOB_SERVICES=$(( $(echo $PGSVCS | wc -w) + 2 )) \
       sh -c "cd $SRC/$CWD && exec $(testcmd /run/fenvix/out/results.jsonl) $(tr '\n' ' ' < $S/assign)" > $S/console.txt 2>&1
     echo $? > $S/main-exit; echo __exit > $C/hold ) &
 fi

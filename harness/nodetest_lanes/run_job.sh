@@ -12,8 +12,8 @@ now(){ date +%s%N; }
 binpath(){ local d=$1 p=""; while [ "$d" != / ]; do [ -d $d/node_modules/.bin ] && p="$p:$d/node_modules/.bin"; d=$(dirname $d); done; echo ${p#:}; }
 other(){ local t=$(now); (cd $SRC/$2 && env -i $JOBENV PATH=$(binpath $SRC/$2):/opt/node22/bin:/usr/bin:/bin bash -c "$3") > $O/$1.log 2>&1; local e=$?
   echo "$1 $(( ($(now)-t)/1000000 )) exit $e" >> $O/times.txt; }
-nt(){ IFS='|' read k cwd pre post files <<< "$1"
-  other $k $cwd "node $DETJS node-test --det --det-disable=time $pre $post --test-reporter=spec --test-reporter-destination=stdout --test-reporter=$H/node_test_reporter.mjs --test-reporter-destination=$O/$k.jsonl $files"; }
+nt(){ IFS='|' read k cwd pre post files <<< "$1"   # H-13: the job declares its 4 services
+  other $k $cwd "FENVIX_JOB_SERVICES=4 node $DETJS node-test --det --det-disable=time $pre $post --test-reporter=spec --test-reporter-destination=stdout --test-reporter=$H/node_test_reporter.mjs --test-reporter-destination=$O/$k.jsonl $files"; }
 laned(){ # KEY FROM
   local t=$(now); unshare -m --propagation private bash $H/run_n.sh $H/steps/$1.sh $O/$1 $L $2 > $O/$1.log 2>&1; local e=$?
   echo "$1 $(( ($(now)-t)/1000000 )) exit $e lanes $(head -1 $O/$1/next.txt 2>/dev/null)" >> $O/times.txt; }
