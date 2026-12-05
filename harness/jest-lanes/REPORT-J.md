@@ -1,5 +1,30 @@
 # REPORT-J: Jest lanes (block J)
 
+## Outcome (J-11, card amendment 7): the J-8 stop line is reached on backenly
+
+**backenly's lanes are bounded at 1.06x of serial at most (4 lanes; 1.04x on 2, 1.05x on 3), below the 1.5x stop
+line. Per J-8 nothing else was tried; the decision goes to the founder.** The deciding measurement is C4 (J-9):
+inside the engine, only 80 of 439 files with database traffic send the same statement sequence on each pooled
+connection in 3 serial runs; those 80 files are 128.1 s of 1795.4 s of file time, so the other 365 files (1667.2 s)
+take the serial path whatever else holds. The J-5 re-record (e1 + b on a corrected record, inside the engine) was
+stopped on the coordinator's order: it cannot change the verdict, because the judge only removes files from lanes.
+J-5's first record was void (a recorder defect, below) and decides nothing.
+
+What stands, delivered and measured (details in the sections below):
+
+| step | result |
+|---|---|
+| J-1 | Jest 30's default-lane refusal removed; unrs audited at 1.13.0 only; a false green closed (addons loaded before the sensor are judged) |
+| J-2 / Amendment 3 | `node20` audited: builtin surface diffed on CI; parallel-p041 green on Node 20 after 4 fixes (lazy global carried state, Node's own env reads, Vitest 3.2.7 on Node 20, Playwright placement once per process); CI 20/22/24/26 green |
+| J-3 / C5 | Prisma's library engine is a native network client (not clearable in-process); bcrypt 6.0.0 audited by measurement, pinned to its version |
+| C1 | holds: every SSLRequest answered `N` (11934 in the references, 3992 in the lane) |
+| J-6 | C0 by class with M0's socket-table rule and a must-fail fixture: 21 files with doors (13 DNS, 8 loopback not bound in their window) |
+| J-7 | serial reference alone: 1733.4 / 1814.6 / 1896.9 s (median 1814.6 s = 30.2 min), 4590 passed / 7 failed, 0 differences between runs |
+| J-9 | C4 harness (statement sequences per pooled connection) and its must-fail fixture; 80 of 439 pass inside the engine |
+| tenancy-migration | timing-sensitive: fails every time under the strace sensor, and in 1 of 6 strace-free serial runs; serial path |
+| the runner work | holds (pre in a custom runner; S/R/E in a wrapping environment, R per file at circus `test_fn_start`), per-lane Postgres + proxy + Redis in a namespace, M0-layout recorder |
+
+
 Branch `claude/block-j`, from `claude/exam-machine` at `0404410`. Every number is MEASURED (command and what it
 ran on), DECLARED (source) or UNKNOWN. Machine for every MEASURED number unless stated: this container, 4 CPUs,
 15 GiB, Linux 6.18, Node 22.23.5 (`/opt/node22`), jest 30.5.2 and unrs 1.13.0 from `node/node_modules`.
@@ -451,3 +476,11 @@ Engine run 3 (serial, the host's network, no strace) failed the same 2 tests. So
 it also fails without strace when the run is slower: 1 of 6 strace-free serial runs (3 plain, 3 engine). It is timing
 sensitive (a flake by Amendment 4's evidence rule: it fails in a serial run with nothing of the lanes involved), and it
 stays on the serial path.
+
+
+## J-11: stopped
+
+The J-5 re-record was stopped on the coordinator's order (amendment 7) before its serial record finished; its partial
+data is not used. Every process of the measurements was ended and the machine freed. J-8's number is the C4 bound
+above (1.06x at most, an upper bound: MEASURED file times, ESTIMATED perfect balance and proof of every C4-pass file).
+Waiting for the founder's decision.
