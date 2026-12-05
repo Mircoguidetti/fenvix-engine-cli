@@ -1,0 +1,115 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 21,
+"n_paths": 21,
+"test_paths": [
+"tests/unit/ai-capacity-selector.test.ts",
+"tests/unit/ai-catalog-invariants.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 13,
+"n_paths": 13,
+"test_paths": [
+"tests/unit/ai-router.test.ts",
+"tests/unit/ai-embedding-metering.test.ts",
+"tests/unit/ai-importer-sanitization.test.ts",
+"tests/unit/ai-stream-fallback.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 29,
+"n_paths": 29,
+"test_paths": [
+"tests/support/mock-model.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARequo-App%2Frequo+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/unit/ai-capacity-selector.test.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/unit/ai-capacity-selector.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/ai-catalog-invariants.test.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/unit/ai-catalog-invariants.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/ai-router.test.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/unit/ai-router.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/ai-embedding-metering.test.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/unit/ai-embedding-metering.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/ai-importer-sanitization.test.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/unit/ai-importer-sanitization.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/ai-stream-fallback.test.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/unit/ai-stream-fallback.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "tests/support/mock-model.ts",
+"url": "https://raw.githubusercontent.com/Requo-App/requo/696a67103561ee59dd2c4a4cc5f34a011cb85608/tests/support/mock-model.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T12:41:53Z"
+}
