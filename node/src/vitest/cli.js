@@ -163,6 +163,8 @@ async function main(argv) {
   if (options.maxWorkers === undefined) delete options.maxWorkers;
 
   let finished = false;
+  let s3decision = null; // block F speed step 3: the decision and the main side (set below, read by finalize)
+  let s3main = null;
   // after the run, before the cache records: placement against the plan, hazards, carried state (src/parallel.js)
   const collectParallel = () => {
     if (par.result) return par.result;
@@ -185,6 +187,7 @@ async function main(argv) {
       runner: 'vitest', runner_version: pkg.version, isolation, serial: !par.plan,
       pool: info.pool, isolate: info.isolate, projects: info.projects, cli_args: args, parallel: par.result.meta,
       files_outside_scope: info.fileScope ? 'file' : 'run',
+      ...(s3decision ? { light_step3: s3main ? s3main.meta(s3decision) : { on: false, reason: s3decision.reason, version: s3decision.version, refused: s3decision.refused } } : {}),
     });
     for (const l of lines) fs.writeSync(1, `${l}\n`); // sync: the runner may be exiting
   };
@@ -238,6 +241,25 @@ async function main(argv) {
   // custom environment named by a file's pragma: in the sequencer); added after the configuration digest, which
   // covers the project's own execArgv (the preload modules and what they read are recorded as inputs of the tests)
   if (pc) for (const pr of projects) { const c = pr.config || pr.getConfig?.(); if (needsEarly(c)) addEarlyCapture(c); }
+  // block F speed step 3 (FENVIX_LIGHT holds `step3`; src/vitest/step3.js): its worker preload goes first among the
+  // worker's preloads, so it keeps the real net and fs functions before anything else wraps them (P-S3-I1)
+  const s3 = require('./step3');
+  s3decision = s3.decide({ version: pkg.version, projects: projects.map((pr) => ({ pr, c: pr.config || pr.getConfig?.() })), collect: process.env.DETJS_COLLECT === '1' });
+  if (s3decision && s3decision.on) {
+    s3main = new s3.Main(s3decision.eligible);
+    // Vitest 2.1's forks pool takes its execArgv from the root configuration's poolOptions.forks only (resolveConfig
+    // createForksPool), whatever the project: the preload goes there too, so a workspace's workers load it (a worker
+    // of a project without a step-3 main side gets "off" from its batch)
+    for (const c of [ctx.config, ...s3decision.eligible.map((e) => e.c)]) {
+      if (!c) continue;
+      addPreload(c, s3.PRELOAD);
+      c.poolOptions = c.poolOptions || {};
+      c.poolOptions.forks = c.poolOptions.forks || {};
+      const ea = Array.isArray(c.poolOptions.forks.execArgv) ? c.poolOptions.forks.execArgv : [];
+      if (!ea.includes(s3.PRELOAD)) c.poolOptions.forks.execArgv = ['--require', s3.PRELOAD, ...ea];
+    }
+    process.env.DETJS_S3 = s3main.channel();
+  }
   // parallel lanes need one file per fresh worker: a worker shared by several files (isolate=false, vm pools),
   // browser mode, the typecheck pool or network recording (one cassette file per process) keep the run serial
   if (par.workers !== 1) {

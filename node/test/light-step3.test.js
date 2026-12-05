@@ -125,9 +125,17 @@ function runOnce(dir, on, { args = [], env = {}, originals = {}, light = null } 
 function pair(dir, want, opts = {}) {
   const off = runOnce(dir, false, opts);
   const on = runOnce(dir, true, opts);
+  // the observed results and record, one line per pair (shown in the TAP output; REPORT-F-BUILD.md cites them)
+  const rec = on.step3 ? { on: on.step3.on, reason: on.step3.reason, batches: on.step3.batches, batches_off: on.step3.batches_off, bytes: on.step3.bytes,
+    revalidate_ms: on.step3.revalidate_ms, tombstones: on.step3.tombstones, flag: on.step3.flag, workers: on.step3.workers && { local: on.step3.workers.local, rpc: on.step3.workers.rpc, failures: on.step3.workers.failures, off: on.step3.workers.off } } : null;
+  process.stdout.write(`# OBSERVED ${path.basename(dir)} [${ARM}] off=${JSON.stringify(off.results)} on=${JSON.stringify(on.results)} step3=${JSON.stringify(rec)}\n`);
   const show = () => `\noff: ${JSON.stringify(off.results)}\non: ${JSON.stringify(on.results)}\nstep3: ${JSON.stringify(on.step3)}\n--- on stdout\n${on.stdout.slice(-3000)}\n--- on stderr\n${on.stderr.slice(-3000)}`;
   assert.deepEqual(off.results, want, `the run without step 3 is the reference${show()}`);
   assert.deepEqual(on.results, off.results, `step 3 on gives the results of step 3 off${show()}`);
+  // engine arm: step 3 really ran (on, and at least one batch), unless the fixture expects it refused
+  if (ARM === 'engine' && opts.expectOn !== false) {
+    assert.ok(on.step3 && on.step3.on === true && on.step3.batches > 0, `step 3 ran (on, batches > 0)${show()}`);
+  }
   return { off, on, show };
 }
 
@@ -223,7 +231,10 @@ test('S3-F5 (p4c, p4, p4b): each project sees its own code', T, () => {
   for (const [name, extra] of Object.entries(variants)) {
     const dir = fixture(`s3-f5-${name}`, { ...tests, ...extra });
     const { on, show } = pair(dir, { 'p1.test.ts > p1 sees one': 'passed', 'p2.test.ts > p2 sees two': 'passed' }, { args: ['--workspace', path.join(dir, 'vitest.workspace.mjs')] });
-    if (engine) assert.deepEqual(Object.keys(on.step3.projects || {}).sort(), ['p1', 'p2'], `per-project main sides${show()}`);
+    if (engine) {
+      assert.deepEqual(Object.keys(on.step3.projects || {}).sort(), ['p1', 'p2'], `per-project main sides${show()}`);
+      assert.ok(on.step3.workers.count >= 2, `the workers of both projects loaded the step-3 preload${show()}`);
+    }
   }
 });
 
@@ -315,7 +326,7 @@ const SIMPLE_WANT = { 'f1.test.ts > f1': 'passed', 'f2.test.ts > f2': 'passed' }
 
 /** Step 3 asked for and refused: the reason recorded, and the trace body byte-identical to step 3 off. */
 function refused(dir, reason) {
-  const { off, on, show } = pair(dir, SIMPLE_WANT);
+  const { off, on, show } = pair(dir, SIMPLE_WANT, { expectOn: false });
   if (!engine) return;
   assert.equal(on.step3.on, false, show());
   assert.match(String(on.step3.reason), reason, show());

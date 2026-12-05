@@ -37,6 +37,12 @@ function writeCapture(file, det, project) {
   CAP.beginFileTests();
 }
 
+/** The step-3 worker module when its preload loaded it in this worker (never loaded here otherwise), or null. */
+function step3Worker() {
+  const m = require.cache[path.join(__dirname, 'step3-worker.js')];
+  return m && m.exports && m.exports.enabled && m.exports.enabled() ? m.exports : null;
+}
+
 /** Absolute file of a package export (`exports[sub]`), for ESM-only packages. */
 function exportFile(pkgDir, sub) {
   const pkg = JSON.parse(fs.readFileSync(path.join(pkgDir, 'package.json'), 'utf8'));
@@ -138,6 +144,10 @@ function makeRunner(Base, realm = globalThis) {
 
     async onBeforeCollect(paths) {
       if (this.__det.active) this.__hookModules();
+      // block F speed step 3: the file's batch, before the shell opens the file (P-S3-I1) and before its setup files
+      // and imports; only when the step-3 worker preload is loaded (src/vitest/step3-worker.js)
+      const s3 = step3Worker();
+      if (s3 && paths && paths.length) await s3.beforeFile(globalThis.__vitest_worker__, typeof paths[0] === 'string' ? paths[0] : paths[0].filepath);
       if (this.__det.active && paths && paths.length) {
         const p = typeof paths[0] === 'string' ? paths[0] : paths[0].filepath;
         this.__open(p, this.config.name);
@@ -252,6 +262,8 @@ function makeRunner(Base, realm = globalThis) {
     }
 
     async onAfterRunFiles(files) {
+      const s3 = step3Worker();
+      if (s3) s3.flush();
       if (this.__det.active) {
         if (this.__det.opened !== null) this.__neverStarted(this.__det.opened);
         controls.closeFile();
