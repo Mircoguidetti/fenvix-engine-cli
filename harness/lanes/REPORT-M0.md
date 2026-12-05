@@ -2539,3 +2539,52 @@ results were the same.
   coordinator's order.
 - **The P3 cost on the suites** is ESTIMATED zero. The toy checks above ran no 32-bit image.
 - **The effect of P5 on S** is UNKNOWN until the next rekey and capir runs.
+
+## RH-E3: the record of no known namespace on capir's re-probe (probe)
+
+The record, as scan-c's analyze_m.txt prints it (`scan-out/capir-pe26`, scan-c 75ce06764):
+`P 636437740811 4026531832 22793 22793 openat -100 0 3 7f202aaf75b0 836238386315 0`, "(and 1 more)".
+
+**Access.** scan-c's trace (`/srv/tri/pe26/` on its machine) is not in this container, and neither branch holds it. So
+the program behind pid 22793 is not found here (UNKNOWN).
+
+**What the record itself shows, MEASURED from its fields:**
+- **The 200 s gap.** The enter time is 636.44 s and the exit time 836.24 s (boot clock): one openat that took 199.8 s, inside
+  the 697 s lanes phase.
+- **The empty path.** The path is 0 bytes long. At exit, the sensor reads `@a0[tid]` (a pointer saved at enter) in the
+  current task's memory.
+- **The fields.** dfd -100 and flags 0 come from the enter's maps; ret 3 and the namespace come from the task at exit.
+- **The namespace.** 4026531832 is this machine's initial mount namespace (the host's). The enter probe only fires for the
+  lanes' namespaces, but the exit probes test only `@t[tid]` (sensor2.bt, every `sys_exit_*` P probe), not the namespace.
+
+**Reading (ESTIMATED, not confirmed without the trace).** This is the shape of a stale map entry. A lane thread's enter
+set `@t[tid]` and its exit never matched it. About 200 s later a host task with the same tid ran openat; the exit probe
+took the stale entry and printed the host task's return with the old thread's enter fields.
+
+If that is right:
+- 22793 is not the engine's own process. Leaving it out by pid would hide the real fault.
+- The fault is in the sensor: a lane thread's lookup (the openat with no exit) was never recorded. Today it surfaces
+  only by luck, because the tid was reused outside the lanes. Inside a lane it would be printed as a lookup of the wrong
+  path.
+- The trigger stays (fail-closed), as decided. No exclusion is added.
+
+**What would confirm it.** On scan-c's machine, the records of tid 22793 in both traces of the run, and the "1 more" record:
+`zcat rec/trace.out.gz rec/trace-p.out.gz | grep -a -E '^[A-Z] [0-9]+ [0-9]+ 22793 |^F [0-9]+ [0-9]+ [0-9]+ 22793 '`.
+The stale-entry reading predicts the following:
+- a lane-namespace record of thread 22793 before t=636437740811, or its fork in trace-p.out (a thread born in the prelude);
+- no lane-namespace P record of it at or after that time.
+scan-c reports no exec or fork of 22793 in the trace; I do not know whether trace-p.out was searched.
+
+**The sensor change I propose for the next run (instead of comm on every P record).** At enter, save the task's tgid
+and namespace with `@t`. At exit, if the tgid or namespace differs, print a separate record naming the enter's pid,
+tid, namespace and syscall, so the analysis can treat it as that window's unknown lookup: `any`, UNPROVEN, or WJ outside a
+window.
+- It names the lane thread that lost its record, whatever program reused the tid.
+- It costs nothing on ordinary records.
+- It needs one new record type in tracefile.py and analyze_m.py.
+
+Comm on every P record is a counted string on millions of records, and it would name only the host task that reused
+the tid.
+
+**Waiting on** the coordinator's choice: (a) scan-c runs the grep above; (b) I build the stale-entry record; or both.
+Until then RH-E3 has no code change, and the next item (e1) proceeds.
