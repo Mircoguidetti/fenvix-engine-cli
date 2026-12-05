@@ -27,6 +27,12 @@ All notable changes of the fenvix engine. One version for every component (`rele
   - `selfcert.generate(commonName, { notBefore, notAfter })` takes an optional validity.
 
 ### Fixed
+- Node virtual timers: a Vitest RPC call in flight (birpc request over a forked worker's IPC channel or a worker
+  thread's message port, e.g. the module runner fetching a module a test imports dynamically) counts as pending I/O
+  until its answer arrives; virtual time no longer jumps past it to a long timer and a runner deadline (drydock:
+  "Hook timed out in 10000ms" on an `import()` in `beforeEach`). The adaptive clock tick doubles once every
+  `--det-tick-adapt` reads of a streak, not on every read past the first ones (drydock: 1200 awaited calls passed a
+  60 s window). Fixture `node/test/fixtures/timers-runner-rpc`.
 - Node `--det`: a test that waits on real work is no longer timed out by the virtual clock in three shapes
   (P3, 2026-11-27; the regression test (b), `node/test/host-values-timers.test.js`, passes):
   - Vitest's `vi.waitFor` / `expect.poll` (the runner's safe timers a test starts, not its deadlines) count as

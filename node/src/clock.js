@@ -72,9 +72,14 @@ class VirtualClock {
   read() {
     this.elapsed += this.tick;
     if (this.tick > this.baseTick) this.surplus += this.tick - this.baseTick;
+    // Adaptive tick: a streak of clock reads with no other event (a loop waiting on the clock) doubles the tick once
+    // every `adaptAfter` reads, so a busy wait for t virtual ns ends after O(adaptAfter * log t) reads. It doubled on
+    // every read past the first `adaptAfter` before: ~30 more reads reached 1 s per read, so code that reads the clock
+    // a few thousand times between events (drydock api/api-key-auth.test.ts: 1200 awaited authentications, each
+    // stamping Date.now()) saw minutes pass where a real run sees milliseconds, and a 60 s window expired.
     if (this.adaptAfter) {
       this.streak += 1;
-      if (this.streak >= this.adaptAfter) this.tick = Math.min(Math.max(1, this.tick) * 2, MAX_TICK_NS);
+      if (this.streak % this.adaptAfter === 0) this.tick = Math.min(Math.max(1, this.tick) * 2, MAX_TICK_NS);
     }
     return this.elapsed;
   }

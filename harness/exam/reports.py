@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import xml.etree.ElementTree as ET
 
 SEP = " > "
@@ -93,22 +94,42 @@ def parse_fenvix(path: str, base: str | None = None) -> dict:
 def align(runs: list[dict], known: set) -> list[dict]:
     """fenvix ids join describe blocks and name with '::', so a test name that itself holds '::' (e.g. "an explicit
     ::uuid cast") is read back split at the wrong place. Rename such an id to the one known id (from the serial
-    reports) that is the same text once every ' > ' is read as '::'. Only exact, unique matches are renamed; the
-    rest stay as they are and still count as missing."""
+    reports) that is the same text once every ' > ' is read as '::'. More spellings differ between the two formats
+    (drydock, 2026-12-05: 114 tests read as missing on both sides):
+      * fenvix numbers a repeated name "name #2" where the JUnit reading above gives "name#2";
+      * a newline or tab of the name: an XML attribute value reads it back as a space (XML 1.0 3.3.3);
+      * a C0 or C1 control character of the name (U+0000-U+001F but tab/newline/CR, U+007F-U+009F): Vitest's JUnit
+        reporter drops it, so two names that differ only there become one repeated name, "name" and "name#2".
+    Only exact, unique matches are renamed (a repeated one to its next free "#k" that the serial reports hold); the rest
+    stay as they are and still count as missing."""
     def key(t):
         f, _, n = t.partition("::")
-        return f + "::" + n.replace(SEP, "::")
+        n = re.sub(r"[\r\n\t]", " ", n.replace(SEP, "::"))
+        n = _CTRL.sub("", n)
+        return f + "::" + re.sub(r" #(\d+)$", r"#\1", n)
     by_key: dict = {}
     for t in known:
         by_key.setdefault(key(t), []).append(t)
     out = []
     for res in runs:
-        new = {}
+        new = {t: o for t, o in res.items() if t in known}  # exact ids first: they keep their own name
         for t, o in res.items():
-            m = by_key.get(key(t), []) if t not in known else []
-            new[m[0] if len(m) == 1 else t] = o
+            if t in known:
+                continue
+            m = by_key.get(key(t), [])
+            target = t
+            if len(m) == 1:
+                target, k = m[0], 2
+                while target in new and f"{m[0]}#{k}" in known:
+                    target, k = f"{m[0]}#{k}", k + 1
+                if target in new:
+                    target = t
+            new[target] = o
         out.append(new)
     return out
+
+
+_CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
 
 
 PARSERS = {"junit": parse_junit, "jest-json": parse_jest_json, "fenvix": parse_fenvix}

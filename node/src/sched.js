@@ -17,6 +17,13 @@
 //   `crypto.pbkdf2`, `scrypt`, `randomBytes`, `randomFill`, `randomInt`, `generateKeyPair`, `generateKey`,
 //   `generatePrime`, `checkPrime`, `hkdf`, `sign`, `verify` and of the zlib convenience methods (`gzip`, `inflate`,
 //   `brotliCompress`, ...). Before, virtual timers (and so a runner deadline, src/deadline.js) could outrun them.
+// * a runner RPC call in flight: a request the test process sent to the runner's main process (birpc: `t: 'q'` with
+//   an id, over a forked worker's IPC channel or a worker thread's message port) counts until its response
+//   (`t: 's'`, the same id) arrives. Vitest loads a module the test imports dynamically during a test through such a
+//   call (`fetch` of its module runner): the import is real work done by another process, invisible to libuv's lists,
+//   so virtual time jumped past it to the next timer, and with that timer later than the hook timeout the hook failed
+//   with a virtual timeout (drydock agent/portwing-event-digest.test.ts: `import()` of a watcher provider inside
+//   beforeEach, a 30 s liveness timer pending, "Hook timed out in 10000ms").
 // * local I/O first, then timers: when an operation of the test completes and nothing else is pending, the driver
 //   goes back to fast time at once (before, a timer kept waiting its whole real delay). A timer whose real delay has
 //   passed while an operation of the test that just started (a file operation, a connection waiting for its first
@@ -98,6 +105,7 @@ function installProcess(patcher) {
   trackWork(patcher, require('node:zlib'), ['deflate', 'deflateRaw', 'inflate', 'inflateRaw', 'gzip', 'gunzip', 'unzip',
     'brotliCompress', 'brotliDecompress', 'zstdCompress', 'zstdDecompress']);
   installNativeWork(patcher);
+  installRunnerRpc(patcher);
 }
 
 // Native addons whose callback-style calls run on the libuv thread pool and leave no active resource (so pending()
@@ -369,6 +377,7 @@ function pending() {
   const out = [];
   for (let i = 0; i < held; i++) out.push('held');
   for (let i = 0; i < work; i++) out.push('work');
+  for (let i = 0; i < RPC_OUT.size; i++) out.push('rpc');
   for (const r of process._getActiveRequests()) {
     if (baseline.has(r)) continue;
     out.push(r && r.constructor ? r.constructor.name : 'request');
@@ -392,6 +401,7 @@ function pendingByNames() {
   for (const [k, n] of m) for (let i = baselineNames.get(k) || 0; i < n; i++) out.push(k);
   for (let i = 0; i < held; i++) out.push('held'); // as pending(): what isPending() counts
   for (let i = 0; i < work; i++) out.push('work');
+  for (let i = 0; i < RPC_OUT.size; i++) out.push('rpc');
   return out;
 }
 
@@ -400,7 +410,74 @@ let held = 0; // completions src/ioorder.js holds for ordering: delivered later,
 function setHeld(n) { held = n; }
 
 function isPending() {
-  return held > 0 || work > 0 || pending().length > 0;
+  return held > 0 || work > 0 || RPC_OUT.size > 0 || pending().length > 0;
+}
+
+// Runner RPC calls in flight (birpc ids). Only the shape of birpc's messages is read: a request carries `t: 'q'`, a
+// string id `i` and a method name `m` (an event, which expects no answer, has no id); its response carries `t: 's'`
+// and the same id.
+const RPC_OUT = new Set();
+function isRpcRequest(m) {
+  return m !== null && typeof m === 'object' && m.t === 'q' && typeof m.i === 'string' && typeof m.m === 'string';
+}
+function isRpcResponse(m) {
+  return m !== null && typeof m === 'object' && m.t === 's' && typeof m.i === 'string';
+}
+
+let HYBRID = undefined; // Node's internal symbol through which a message port delivers a message (per port lookup)
+function hybridSymbol(port) {
+  if (HYBRID !== undefined) return HYBRID;
+  HYBRID = null;
+  for (let p = port; p && HYBRID === null; p = Object.getPrototypeOf(p)) {
+    HYBRID = Object.getOwnPropertySymbols(p).find((x) => x.description === 'nodejs.internal.kHybridDispatch') || null;
+  }
+  return HYBRID;
+}
+
+const HOOKED_PORTS = new WeakSet();
+/** See the responses that arrive on `port` (the port a request was posted on): without adding a listener. */
+function hookPort(port) {
+  if (HOOKED_PORTS.has(port)) return;
+  HOOKED_PORTS.add(port);
+  const k = hybridSymbol(port);
+  const real = k && port[k];
+  if (typeof real !== 'function') return;
+  try {
+    Object.defineProperty(port, k, {
+      configurable: true,
+      writable: true,
+      value: function hybridDispatch(data, type, ...rest) {
+        if (type === 'message' && isRpcResponse(data)) RPC_OUT.delete(data.i);
+        return real.call(this, data, type, ...rest);
+      },
+    });
+  } catch { /* the port keeps its own dispatch: its calls are not counted */ }
+}
+
+function installRunnerRpc(patcher) {
+  // forked worker (Vitest's `forks` pool): the IPC channel to the runner. Vitest keeps `process.send.bind(process)`
+  // from before this hook; Node's `send` passes every message on to `process._send`, which is wrapped instead.
+  if (typeof process._send === 'function') {
+    const send = process._send;
+    patcher.set(process, '_send', function send2(m, ...a) {
+      if (isRpcRequest(m)) RPC_OUT.add(m.i);
+      return send.call(this, m, ...a);
+    });
+    const emit = process.emit;
+    patcher.set(process, 'emit', function emit2(ev, m, ...a) {
+      if (ev === 'message' && isRpcResponse(m)) RPC_OUT.delete(m.i);
+      return emit.call(this, ev, m, ...a);
+    });
+  }
+  // worker thread (Vitest's `threads` pool): the message port a request is posted on
+  const MP = wt.MessagePort && wt.MessagePort.prototype;
+  if (MP && typeof MP.postMessage === 'function') {
+    const post = MP.postMessage;
+    patcher.set(MP, 'postMessage', function postMessage(m, ...a) {
+      if (isRpcRequest(m)) { hookPort(this); RPC_OUT.add(m.i); }
+      return post.call(this, m, ...a);
+    });
+  }
 }
 
 /** Wrap callback-style thread-pool functions of module `m`: pending while their job runs. */

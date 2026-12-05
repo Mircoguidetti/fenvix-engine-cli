@@ -276,6 +276,40 @@ def test_fenvix_id_with_colons_in_the_name_is_aligned():
                                           "a.ts::d > plain": "passed", "a.ts::x > y": "failed"}]
 
 
+def test_fenvix_repeat_suffix_and_newlines_are_aligned_with_junit():
+    # drydock 2026-12-05: JUnit "x#2" (harness numbering) and a newline read back as a space by the XML parser;
+    # fenvix "x #2" and the newline kept
+    known = {"a.ts::d > rejects", "a.ts::d > rejects#2", "a.ts::d > paths: a: {b} ", "a.ts::d > two #2"}
+    eng = [{"a.ts::d > rejects": "passed", "a.ts::d > rejects #2": "passed", "a.ts::d > paths: a: {b}\n": "passed",
+            "a.ts::d > two #2": "passed", "a.ts::d > other #2": "failed"}]
+    assert reports.align(eng, known) == [{"a.ts::d > rejects": "passed", "a.ts::d > rejects#2": "passed",
+                                          "a.ts::d > paths: a: {b} ": "passed", "a.ts::d > two #2": "passed",
+                                          "a.ts::d > other #2": "failed"}]
+
+
+def test_fenvix_names_with_control_characters_are_aligned():
+    # drydock label-override: Vitest's JUnit drops U+007F and U+009F, so "a\x7fb" and "a\x9fb" read "ab" and "ab#2";
+    # an escaped "\\u0000" (text, not a character) and a bidi character (not a control) are kept as they are
+    known = {"v.ts::d > (ab)", "v.ts::d > (ab)#2", "v.ts::d > (a\\u0000b)", "v.ts::d > (a\u202eb)"}
+    eng = [{"v.ts::d > (a\x7fb)": "passed", "v.ts::d > (a\x9fb)": "failed", "v.ts::d > (a\\u0000b)": "passed",
+            "v.ts::d > (a\u202eb)": "passed"}]
+    assert reports.align(eng, known) == [{"v.ts::d > (ab)": "passed", "v.ts::d > (ab)#2": "failed",
+                                          "v.ts::d > (a\\u0000b)": "passed", "v.ts::d > (a\u202eb)": "passed"}]
+    # a third such name with no third JUnit id stays as it is (missing), it does not overwrite another
+    eng3 = [{"v.ts::d > (a\x7fb)": "passed", "v.ts::d > (a\x9fb)": "passed", "v.ts::d > (a\x81b)": "failed"}]
+    got = reports.align(eng3, {"v.ts::d > (ab)", "v.ts::d > (ab)#2"})[0]
+    assert sorted(got.values()) == ["failed", "passed", "passed"] and "v.ts::d > (a\x81b)" in got
+
+
+def test_fenvix_alignment_is_not_ambiguous():
+    # two known ids with the same key: neither is chosen, the fenvix id stays and counts as missing
+    known = {"a.ts::d > x#2", "a.ts::d > x #2"}
+    eng = [{"a.ts::d > y #2": "passed"}]
+    assert reports.align(eng, known) == eng
+    known2 = {"a.ts::d > t\tu", "a.ts::d > t u"}
+    assert reports.align([{"a.ts::d > t\nu": "passed"}], known2) == [{"a.ts::d > t\nu": "passed"}]
+
+
 def test_runs_on_different_machines_are_flagged():
     m1 = {"kernel": "6.18.44-fc-v1157", "boot_id": "aaaa1111"}
     m2 = {"kernel": "6.18.44-fc-v1252", "boot_id": "bbbb2222"}
