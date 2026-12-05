@@ -217,6 +217,26 @@ function traceStamp(p) {
 }
 
 /** The first pass's arguments, less the ones the second pass must not inherit. */
+const REPORT_FILE = (name) => name === '--outputFile' || name.startsWith('--outputFile.') || name === '--test-reporter-destination';
+/** `args` with every report-file option's path moved into `dir` (same base name; stdout/stderr stay). */
+function reportFilesTo(args, dir) {
+  const move = (v) => {
+    if (v === 'stdout' || v === 'stderr') return v;
+    fs.mkdirSync(dir, { recursive: true });
+    return path.join(dir, path.basename(String(v)) || 'report');
+  };
+  const out = [];
+  for (let i = 0; i < args.length; i++) {
+    const a = String(args[i]);
+    const eq = a.indexOf('=');
+    const name = eq < 0 ? a : a.slice(0, eq);
+    if (!a.startsWith('--') || !REPORT_FILE(name)) { out.push(args[i]); continue; }
+    if (eq >= 0) out.push(`${name}=${move(a.slice(eq + 1))}`);
+    else if (i + 1 < args.length) { out.push(a, move(args[i + 1])); i++; } else out.push(a);
+  }
+  return out;
+}
+
 function rerunArgs(argv) {
   const out = [];
   for (let i = 0; i < argv.length; i++) {
@@ -309,7 +329,12 @@ async function main(cmd, argv) {
   };
   // Vitest's subcommand is positional: drop whatever the user wrote (`run`, `watch`, `dev`) and always re-run with
   // `run`, as src/isolate.js does. Appending `run` to a `watch` would have produced `watch ... run`.
-  const kept = dropPatterns(rerunArgs(argv));
+  // the runner's report files (vitest --outputFile[.<reporter>], jest --outputFile, node:test
+  // --test-reporter-destination): pass 2 writes its own into the work directory. Before, it wrote the user's file
+  // and the file ended with the re-run files' tests only (2 of 7, MEASURED, 2026-12-05). The user's file keeps
+  // pass 1's report of the whole run; which files' verdicts come from the re-run is printed below and is in the
+  // outcomes file (mergeOutcomes)
+  const kept = reportFilesTo(dropPatterns(rerunArgs(argv)), path.join(work, 'reports'));
   const args2 = cmd === 'vitest'
     ? [...process.execArgv, BIN, cmd, 'run', ...(['run', 'watch', 'dev'].includes(kept[0]) ? kept.slice(1) : kept),
       '--det-workers=1', `--det-trace=${t2path}`, ...(o2path ? [`--det-outcomes=${o2path}`] : []), ...fileArgs]
@@ -321,6 +346,10 @@ async function main(cmd, argv) {
   const status2 = p2.status ?? 1;
   try {
     const { status, complete } = finishRerun({ t1Path: tracePath, t2Path: t2path, status1, status2, affected, tracePath, root, t1 });
+    if (rerunArgs(argv).some((x) => REPORT_FILE(String(x).split('=')[0]))) {
+      process.stdout.write('detjs: parallel: the runner\'s report file(s) hold the first run\'s report of every file;'
+        + ` the one-lane re-run's verdicts for ${affected.join(', ')} are in the line above and the outcomes\n`);
+    }
     if (opts.outcomes) mergeOutcomes(path.resolve(root, opts.outcomes), o2path, affected, Boolean(complete), { fresh: o1Fresh, selected: Boolean(opts.order) });
     return { status };
   } finally {

@@ -27,6 +27,15 @@ All notable changes of the fenvix engine. One version for every component (`rele
   - `selfcert.generate(commonName, { notBefore, notAfter })` takes an optional validity.
 
 ### Fixed
+- Node: a runner's report file holds the whole main run under detjs. (1) node:test in parallel lanes with
+  `--test-reporter-destination=<file>`: every lane's driver opened the same file and the last one won (2 of 5 tests;
+  plain `node --test` 5 of 5). Each lane now records its run() events (`src/nodetest/events.js`) and detjs writes the
+  file once through the same reporter, files in the plan's order, top-level tests numbered anew, one plan and the run's
+  totals: the same tests, results and totals as plain node. (2) The one-lane re-run of hazard files passed the user's
+  report file again (Vitest `--outputFile`, Jest `--outputFile`, node:test `--test-reporter-destination`), and the
+  file ended with the re-run's tests only (2 of 7). The re-run writes its reports in its work directory; the user's
+  file keeps the first run's report of every file, and detjs says so. Vitest's and Jest's report files in lanes
+  were already whole (one main process writes them). Test: `node/test/report-files.test.js`.
 - fenvix-run node: a single-test re-run ("once more, alone") no longer overwrites the job's own runner report file.
   It passed the job's `--outputFile.json=<path>` again, so the job's `results.json` ended as the last re-run's (scan-b
   PZ1: 1 file and 8 tests of 1036). A re-run keeps its report options but writes to `<out>/rerun-<i>/` (vitest

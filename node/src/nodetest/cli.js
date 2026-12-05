@@ -271,8 +271,17 @@ async function main(argv) {
   } else {
     // one driver per lane, at the same time; each reporter's output is kept apart and printed lane by lane
     const { spawn } = require('node:child_process');
+    // a reporter that writes a file: each lane records its events, the file is written once below (a lane writing
+    // it directly overwrote the others: the last lane's tests only)
+    const toFile = (d) => d !== 'stdout' && d !== 'stderr';
+    const fileDests = plan.destinations.map((d, i) => (toFile(d) ? i : -1)).filter((i) => i >= 0);
+    const eventsOf = (i) => path.join(run.dir, `node-test-events-${i}.jsonl`);
     const outs = await Promise.all(lanes.map((laneFiles, i) => new Promise((resolve) => {
       const lp = { ...plan, files: laneFiles, results: path.join(run.dir, `node-test-results-${i}.json`) };
+      if (fileDests.length) {
+        lp.destinations = plan.destinations.map((d) => (toFile(d) ? null : d));
+        lp.eventsOut = eventsOf(i);
+      }
       const planPath = path.join(run.dir, `node-test-plan-${i}.json`);
       fs.writeFileSync(planPath, JSON.stringify(lp));
       const chunks = [];
@@ -282,6 +291,16 @@ async function main(argv) {
       ch.on('error', (e) => { chunks.push(Buffer.from(`detjs node-test: lane ${i + 1} driver failed: ${e.message}\n`)); });
       ch.on('close', (code) => resolve({ code: code ?? 1, out: Buffer.concat(chunks), results: lp.results }));
     })));
+    if (fileDests.length) {
+      const ev = require('./events');
+      const merged = ev.merge(lanes.map((_, i) => eventsOf(i)), plan.files, root);
+      for (const j of fileDests) {
+        try { await ev.replay(merged, plan.reporters[j] || plan.defaultReporter, plan.destinations[j], root); } catch (e) {
+          process.stderr.write(`detjs node-test: writing ${plan.destinations[j]} failed: ${e && e.message}\n`);
+          status = status || 1;
+        }
+      }
+    }
     for (const [i, o] of outs.entries()) {
       process.stdout.write(`detjs: lane ${i + 1}/${outs.length}: ${lanes[i].length} files\n`);
       process.stdout.write(o.out);

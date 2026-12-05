@@ -70,7 +70,11 @@ async function main() {
   const reporters = plan.reporters.length ? plan.reporters : [plan.defaultReporter];
   const dests = plan.destinations.length ? plan.destinations : reporters.map(() => 'stdout');
   if (dests.length !== reporters.length) throw new Error('detjs: --test-reporter must match the number of --test-reporter-destination');
+  // lane mode (src/nodetest/cli.js): a reporter that writes a file gets this lane's events instead; the main process
+  // writes the file once from every lane's (src/nodetest/events.js)
+  if (plan.eventsOut && dests.some((d) => d === null)) require('./events').record(stream, plan.eventsOut);
   for (let i = 0; i < reporters.length; i++) {
+    if (dests[i] === null) continue;
     const rep = await reporterOf(reporters[i]);
     stream.compose(rep).pipe(destinationOf(dests[i]));
   }
