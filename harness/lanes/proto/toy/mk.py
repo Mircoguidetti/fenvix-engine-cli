@@ -33,7 +33,7 @@ export default async function () {
     spawn('python3', [new URL('./' + process.env.TOYFIX + '/holder.py', import.meta.url).pathname, T], { detached: true, stdio: 'ignore' }).unref();
     for (let i = 0; i < 100 && !fs.existsSync('/tmp/fx25-pid'); i++) await new Promise(r => setTimeout(r, 50));
   }
-  // fx28 (newline-path fix, MP): the prelude starts /usr/local/bin/python3.13, whose startup opens "<exe>\n._pth"
+  // fx28 (newline-path fix, MP): the prelude starts /usr/local/bin/python3.13, whose startup opens "<exe>" + newline + "._pth"
   if (process.env.TOYFIX === 'fx28') { const { execFileSync } = await import('node:child_process'); execFileSync('/usr/local/bin/python3.13', ['-c', 'pass']); }
   const c = client(); await c.connect();
   await c.query(`create table if not exists t(id serial primary key, v text); create table if not exists x(id int primary key, v text);
