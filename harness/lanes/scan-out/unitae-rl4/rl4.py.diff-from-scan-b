@@ -1,0 +1,56 @@
+--- ../sb/rl4.py	2026-12-05 08:33:24.876708245 +0000
++++ rl4.py	2026-12-05 13:44:07.702188616 +0000
+@@ -36,7 +36,7 @@
+ _argv = sys.argv; sys.argv = ['rl3', RUN, PROTO, PORT]
+ exec(open(HERE + '/rl3.py').read().replace('\nmain()\n', '\n'))   # catalog, explain, nodes, conjuncts, bound, ukind, plnamed
+ sys.argv = _argv
+-REC = RUN + '/scan/rec'; DB = 'rekey_test'
++REC = RUN + '/scan/rec'; DB = os.environ['RL_DB']   # scan-c: app from the environment
+ def qsql(sql):
+     r = subprocess.run(Q[:-2] + ['-f', '-'], input=sql, capture_output=True, text=True); return r.stdout, r.stderr   # no ON_ERROR_STOP: one refused check must not stop the rest
+ 
+@@ -147,9 +147,9 @@
+     else: sA = [s for s in sA if not HARN.search(s['sql'])]   # I3 off: the text rule of RL3
+     HA = holds(REC + '/1/holdtimes')
+     d = json.load(open(RUN + '/scan.json')); cuts = d['cuts']
+-    keys = json.load(open(REC + '/keys.json')); inv = {v: k_.split('/apps/api/')[-1] for k_, v in keys.items()}
++    _a = open(REC + '/1/assign').read().split(); inv = {'F%d' % i: x.split('/' + os.environ.get('RL_APP', '') + '/')[-1] for i, x in enumerate(_a)}   # scan-c: names from the run's assign
+     win, prev = {}, HA.get(('ack', 'pre'))
+-    for k in range(0, 200):
++    for k in range(0, 400):
+         a = HA.get(('arr', 'F%d' % k))
+         if a is None: continue
+         win[k] = (prev, a); prev = HA.get(('ack', 'F%d' % k), a)
+@@ -295,13 +295,16 @@
+                     a0, a1 = st0.get('public.' + r) or st0.get(r), st1.get('public.' + r) or st1.get(r)
+                     if a0 is not None and a1 is not None and a0 != a1: R([r], 'B3 backstop: counters moved, no statement names it')
+             except (OSError, ValueError): pass
+-        writers = set()
++        writers = set(); unknown = []
+         for r in reads:
++            if r.endswith('_seq'): continue
++            found = False
+             for line in (rows.get(r) or ([], []))[0]:
+                 for j in range(0, k + 1):
+                     a = dump(1, j, r)
+-                    if a is not None and line in a: writers.add(max(j - 1, 0)); break
+-        res[k] = {'differing': sorted(diff), 'reads': sorted(reads), 'why': why, 'writers': sorted(writers), 'replay_s': round(sum(dur.get(x, 0) for x in writers), 1)}
++                    if a is not None and line in a: writers.add(max(j - 1, 0)); found = True; break
++            if not found: unknown.append(r)   # scan-c: no writer found (not dumped, fresh-only rows, ...): the replay cost is unknown
++        res[k] = {'differing': sorted(diff), 'reads': sorted(reads), 'why': why, 'writers': sorted(writers), 'replay_s': round(sum(dur.get(x, 0) for x in writers), 1), 'replay_unknown': unknown}
+         print('cut %3d %-40s diff %d | READS %d %s | writers %d, %.1f s' % (k, inv.get('F%d' % k, '?')[:40], len(diff), len(reads), ','.join(sorted(reads))[:70], len(writers), res[k]['replay_s']))
+     print('I2 generated keys on INSERT into differing relations: %s; I7 alone decides %d cut(s)' % (dict(I2c), I7only))
+     times = d['times_s']; base = {int(k): bool(v.get('provable')) for k, v in cuts.items()}
+@@ -316,10 +319,11 @@
+         if ii[k]: continue
+         nxt = min([x for x in acc if x > k] + [max(base) + 1])
+         sl = sum(dur.get(x, 0) for x in range(k, nxt))
++        if res[k]['replay_unknown']: continue   # scan-c: an unknown replay is not admitted
+         if res[k]['replay_s'] + sl <= 2 * sl: iii[k] = True
+     tag = ('-off-' + '-'.join(sorted(OFF))) if OFF else ''
+     for lab, pr in (('(i) e1 alone', i_), ('(ii) + b-seq (%d sequences-only cuts)' % len(seqonly), ii), ('(iii) + b-rows', iii)):
+         n_, s_, lg = S(pr); print('%s%s: provable cuts %d, S %d, longest %s s' % (lab, (' [off: %s]' % ','.join(sorted(OFF))) if OFF else '', n_, s_, lg))
+     print('e1-clear cuts:', sorted(k for k in res if not res[k]['reads']))
+-    json.dump({'cuts': res, 'dur': dur}, open(HERE + '/rl4%s.json' % tag, 'w'))
++    json.dump({'cuts': res, 'dur': dur}, open(os.environ['RL_OUT'] + '%s.json' % tag, 'w'))
+ main()

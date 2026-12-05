@@ -1357,3 +1357,65 @@ print('first-reader reasons (relation x cut):', why.most_common(10))
     - migration-test DDL: ALTER 54 + 37 multi-command, CREATE 49 + 2, DROP 11;
     - statements on tables or columns that the migration tests create later: INSERT 46, SELECT 16, UPDATE 6, DELETE 4.
 - The measured version is RL4, a new run with full dumps and named harness connections (below, when it ends).
+
+## RL4 the patched rule, measured
+
+The coordinator's RL4 order (08:02), with the reviewer's round-2 patches P2-B2, B3, B4, I2, I3, I5-I7 and R2-11, as completed at 08:11. Answered on a new run.
+
+**The run:** /srv/rl4/unitae-1, from 11:28:57Z to 13:38:44Z UTC.
+- Command: `SERIAL2=1 FULLDUMP=1 APP=unitae bash scan_app.sh 1/1`.
+- Engine: a scratch copy of b3439cb with exactly scan-b's two RL4 files (claude/scan-b 8f5ac037f; copies in scan-out/unitae-rl4/):
+  - run_lane_m.sh:
+    - every lane-side Postgres logs every statement as JSON (`log_statement=all`, `log_parameter_max_length=-1`, `log_destination=jsonlog`, `logging_collector=on`);
+    - `export PGAPPNAME=fenvix-harness` for every harness connection (the job runs under `env -i` and does not inherit it);
+    - a FULLDUMP at every reset-hold copy;
+  - fulldump.sh: every user relation by COPY, and every sequence's `last_value, is_called`.
+- Nothing else changed: no app code, no exam, no engine code in the repository.
+- **Phases, MEASURED (ms):** prep 10380, pgcopy 2233, index 4125, prelude 52838, lanes 3532697, fresh 2581866, analysis 350222; total 6617473.
+- **Dumps:** 812 (serial A 271, serial B 271, fresh-at-k 270), 227 to 439 ms each, median 291. None reached 30 s. About 224 KB per hold.
+- **Statement log:** serial A's pg.json is 146807016 bytes.
+- **The first attempt was cut.** It started 08:36:34Z and is kept as /srv/rl4/unitae-1.cut-diskfull.
+  - The lanes write into a loop-mounted 40 GB sparse ext4 file (run_m.sh). Blocks that ext4 freed inside it stayed allocated on the host: at hold F227 it held 5.1 GB live in 19 GB of host disk. The host disk filled at about 09:48, and the lane file system went `emergency_ro`.
+  - **The rerun's launcher (rl4.sh) runs `fstrim /lanes` in the run's mount namespace every 60 s.** This is outside the engine; it returns freed blocks to the host. Its free-space log is /srv/rl4.disk (at least 11.6 GB free throughout).
+  - That launcher also checks the 30 s rule in the live lane folders. The first attempt's check looked in rec/, which exists only at the end.
+- This run orders its files differently from the CR1 run (its F6 is import-meeting-rooms, CR1's F6 board-programme). Every figure below uses this run's own order.
+
+**Analysis:** scan-b's rl4.py and rl3.py from claude/scan-b (8f5ac037f), so both lanes apply the patches the same way. The changes are in scan-out/unitae-rl4/*.diff-from-scan-b:
+- the database, user and file names come from the environment, and windows go up to 400 files;
+- **my one change to the rule:** a READ relation whose writer cannot be found (no dumped rows, such as the catalog items, or fresh-only rows) makes the b-rows replay cost unknown, and (iii) does not admit that cut.
+  - scan-b's code counted it as 0 s.
+  - Without this change, (iii) gives 158 provable cuts and S 52, nearly all of it from `pg_namespace` replayed for free. That number is not a result.
+- **Scratch server:** /srv/rl2/un-explain, from a fresh copy of the engine's job-start copy. B2 builds its `ds`/`df` copies there.
+- **Statements, serial A:** 146190, with 2872 harness statements left out by application_name (I3); 0 unnamed statements outside a file window; 5317 distinct texts.
+  - EXPLAIN accepted 136133; transaction control 9832.
+  - Refused 225: utility "other" 181, CREATE/DROP FUNCTION 13, CREATE/DROP TRIGGER 6, CREATE UNIQUE INDEX 8, ADD CONSTRAINT 17.
+- **I2 generated keys** on INSERTs into differing relations: sequence or identity 1234, other default 818. No random default appears.
+
+**Result, MEASURED on /srv/rl4/unitae-1, every patch applied** (157 fingerprint-only cuts of 271; 1 cut provable as run):
+
+| | provable cuts | S | longest slice |
+|---|---|---|---|
+| (i) e1 alone | 1 | 1 | 1527.4 s |
+| (ii) + b-seq (2 sequences-only cuts: 3, 4) | 3 | 1 | 1527.4 s |
+| (iii) + b-rows (replay + slice ≤ 2 × slice) | 3 | 1 | 1527.4 s |
+
+- **No cut is e1-clear.** Every differing item is READ at 147 of 157 cuts.
+  - Each cut names 18 to 72 differing items, 18 to 60 of them sequences.
+  - The code counts every differing sequence as READ. A sequence is not a dumped table to it, so the fdump sequence values are not used to judge it.
+  - Under R2-11, migration-test DDL reads everything: `ALTER TABLE "Member" ADD COLUMN IF NOT EXISTS "type" …`, `ALTER TABLE "TemplateServicePart" ADD COLUMN …`, `CREATE TABLE "PartPresetAllowedRole" …`. So does a test's own `SELECT * FROM "NoSuchTable"`, which EXPLAIN refuses.
+- **Sequences only:** cuts 3 and 4. Accepting them (b-seq) leaves S 1.
+- **b-rows** is priced at only 2 cuts. At the other 155 cuts the replay is unknown, because pg_namespace (155 cuts), pg_trigger and pg_depend (104 each) differ and have no rows to find a writer by: temp schemas and test-created triggers.
+- **Per patch, the cuts it newly closes** (rl4.py with that patch switched off, scan-out/unitae-rl4/unitae-1.rl4-off-*.txt):
+  - B4, B2, B3, I3, I7: 0 cuts. No READ item changes at any cut.
+  - I2: 0 cuts. 1 item at 1 cut is READ only with I2 on.
+  - I5/I6: 0 cuts. 9 items at 2 cuts are READ only with it on.
+  - Every cut fails on sequences and on R2-11 DDL whatever patch is switched off, so no single patch decides a cut on unitae.
+
+**R2-13 and R2-14 (amendment after RL4, coordinator 12:46):** this run was already in its timed part, so it finished as ordered without nested logging.
+- **They decide no cut on unitae, MEASURED with rl4r2.py:**
+  - unitae issues no DO block: 0 in serial A's log;
+  - R2-14 applied to full-table DELETEs changes no READ item at any of the 157 cuts, even counting Prisma's `DELETE FROM … WHERE 1=1` as full-table (639 statements; 694 `DELETE FROM` in all);
+  - S is unchanged in both passes: scan-out/unitae-1.rl4r2.txt, rl4r2w.txt.
+- **R2-13 therefore changes nothing on unitae, and no RL5 run is needed for it.**
+
+Scripts and outputs are in harness/lanes/scan-out/unitae-rl4/: rl4.sh and rl4n.sh (the launchers), run_lane_m.sh and fulldump.sh (the run's harness files), rl3.py, rl4.py and rl4r2.py with their diffs from scan-b, off.sh, run3.sh, the pass outputs, and unitae-1.rl4.json.

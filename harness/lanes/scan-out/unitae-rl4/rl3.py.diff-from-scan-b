@@ -1,0 +1,20 @@
+--- ../sb/rl3.py	2026-12-05 08:33:24.600708228 +0000
++++ rl3.py	2026-12-05 08:33:46.157611820 +0000
+@@ -26,7 +26,7 @@
+ REC = RUN + '/scan/rec'
+ sys.path.insert(0, PROTO); import scan
+ OUT = os.path.dirname(os.path.abspath(__file__))
+-Q = ['psql', '-h', '127.0.0.1', '-p', PORT, '-U', 'rekey', '-d', 'rekey_test', '-AtX', '-v', 'ON_ERROR_STOP=1']
++Q = ['psql', '-h', '127.0.0.1', '-p', PORT, '-U', os.environ['RL_USER'], '-d', os.environ['RL_DB'], '-AtX', '-v', 'ON_ERROR_STOP=1']   # scan-c: app from the environment (scan-b had rekey)
+ def q(sql): return subprocess.run(Q + ['-c', sql], capture_output=True, text=True).stdout.strip()
+ 
+ # ---------------------------------------------------------------- catalog
+@@ -346,7 +346,7 @@
+         return not v.get('provable') and w.startswith('service fingerprint') and 'did not reach' not in w and 'unflushed' not in w and 'bytes since' not in w
+     # file windows (serial A): file k from the ack of the previous main hold to arr Fk
+     win, prev = {}, HA.get(('ack', 'pre'))
+-    for k in range(0, 200):
++    for k in range(0, 400):
+         a = HA.get(('arr', 'F%d' % k))
+         if a is None: continue
+         win[k] = (prev, a); prev = HA.get(('ack', 'F%d' % k), a)
