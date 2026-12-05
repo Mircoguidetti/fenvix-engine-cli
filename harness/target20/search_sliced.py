@@ -51,10 +51,13 @@ Q11_TERMS = ['"node --test"', '"vitest run"', '"test:integration"', '"prisma mig
 Q11_BASE = "postgres {t} language:YAML path:.github/workflows"
 
 
-Q13_TERMS = ['"fileParallelism: false" filename:vitest.config', '"--test-concurrency=1" filename:package.json',
-             '"--no-file-parallelism" filename:package.json', '"maxWorkers: 1" filename:vitest.config',
-             '"singleFork: true" filename:vitest.config', '"maxWorkers: 1" filename:jest.config',
+Q13_TERMS = ['"fileParallelism: false" DATABASE_URL filename:vitest.config',
+             '"fileParallelism: false" postgres filename:vitest.config', '"singleFork" postgres filename:vitest.config',
+             '"maxWorkers: 1" DATABASE_URL filename:vitest.config', '"maxWorkers: 1" DATABASE_URL filename:jest.config',
+             '"maxWorkers: 1" postgres filename:jest.config', '"--test-concurrency=1" "pg" filename:package.json',
              '"--runInBand" "postgres" filename:package.json', '"--runInBand" "pg" filename:package.json']
+# 2026-12-05: q12 hits mostly had no Postgres (400 of 404 picks: no Postgres test job), so q13 keeps only terms
+# that tie the serial setting to Postgres in the same file; the two terms already sliced stay in slices_q13.jsonl
 Q13_BASE = "{t}"  # q12 terms that hit the 1,000 cap, size-sliced (2026-12-05)
 
 
