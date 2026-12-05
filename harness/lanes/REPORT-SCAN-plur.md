@@ -274,3 +274,123 @@ The sum of the projects, 1072, equals the root listing (`vitest list --filesOnly
 - **Services and doors for the full step.**
   - **Postgres:** the job's Postgres service is the only service. The lane already proxies it on JOBPGPORT. The 5 parallel core files above would need it too.
   - **The BGE embedder** downloads from huggingface.co through this container's egress proxy, 127.0.0.1:36659, which appears as a door in the probe. That port is this container's, not plur's: on a GitHub runner there is no such proxy. To keep it out of the result, the lane would need the model in the checkout's cache before the run (for example, in job.sh's untimed part) or the runner's own network path.
+
+## Determinism probe
+
+The order is the coordinator's (23:12): `main-eng-review-cap-work-list-20261204.md`, finding 8, as replaced by Patch P. The harness is M0's, as reported in REPORT-M0.md "Cap probe harness" (m0-lanes 2851e2f6f).
+
+**Outcome for plur: neither class decides.**
+- With noise removed, S under ub_fp_only is **3**.
+- With leftover or mixed removed, S is also **3**.
+- This run's own S is 3, so neither removal unlocks more S. The fixed outcome table has no row for a tie.
+- Leftover or mixed removal does make one more cut provable (4 against 3), but S does not move.
+- Reported, not acted on.
+
+### How it ran
+
+- **Proto:** `git archive b3439cb harness/lanes/proto` (m0-lanes, the harness head) into /tmp/claude-0/s/554967275221/scratchpad/eng-b3439cb, with claude/scan-c's app folders. No proof code was changed, and no item was masked.
+- **Run:** `SERIAL2=1 CAPDUMP="F1 F6 F9" APP=plur scan_app.sh 1/1 /srv/det/plur-1`, from det.sh (verbatim at the end of this section).
+  - Before the run: `docker rm -f` on all containers. This was the only app on the machine.
+  - The file set is the scan's: core-pglite `postgres-*`, 11 files.
+  - `FP_ITEMS` is set at every reset hold by run_lane_m.sh itself (copyfp and the lane's own reset fingerprint). With it set, svcfp.py turns on fp2.sh's counts (`n=`, `lv=`).
+  - **CAPDUMP:** the first 4 cuts whose failure is fingerprint-only in plur's existing scan.json (harness/lanes/scan/plur/scan.json), using classes.py's `fp_only` rule. plur has only 3: k = 1, 6, 9.
+- **Machine:** this container, 4 CPU, 16087 MiB.
+- **Run (MEASURED):**
+  - configured serial: exit 0, 13885 ms;
+  - phases (ms): prep 223, pgcopy 1551, store 24, index 3150, prelude 48506, lanes 100677, verify 51, fresh 47879, analysis 18223, total 221787;
+  - rec/serial2.txt is `1`;
+  - rec/1 is serial A and rec/2 is serial B, both the full order;
+  - rec/f1..f10 are fresh-at-k.
+- **This run's scan.json:** S 3, cuts [2, 8], longest 7.983 s; provable cuts 3 (k = 2, 4, 8); status `does not fit (S < 4); doors also present`.
+
+### classes.py probe (full output)
+
+```
+$ python3 harness/lanes/proto/classes.py probe /srv/det/plur-1/scan /srv/det/plur-1/scan.json
+plur_test pg_attrdef leftover cuts: F3:leftover F5:leftover F6:leftover F7:leftover F9:leftover F10:leftover
+plur_test pg_attribute mixed cuts: F1:noise F3:noise F5:noise F6:noise F7:noise F9:noise F10:mixed
+plur_test pg_class leftover cuts: F3:leftover F5:leftover F6:leftover F7:leftover F9:leftover F10:leftover
+plur_test pg_constraint leftover cuts: F3:leftover F5:leftover F6:leftover F7:leftover F9:leftover F10:leftover
+plur_test pg_depend leftover cuts: F3:leftover F5:leftover F6:leftover F7:leftover F9:leftover F10:leftover
+plur_test pg_index leftover cuts: F3:leftover F5:leftover F6:leftover F7:leftover F9:leftover F10:leftover
+plur_test pg_namespace mixed cuts: F1:noise F3:leftover F5:leftover F6:leftover F7:leftover F9:noise F10:mixed
+plur_test pg_trigger leftover cuts: F3:leftover F5:leftover F6:leftover F7:leftover F9:leftover F10:leftover
+plur_test pg_type leftover cuts: F3:leftover F5:leftover F6:leftover F7:leftover F9:leftover F10:leftover
+plur_test plur_close_1963_1.engram_embeddings noise cuts: F9:noise F10:noise
+plur_test plur_close_1963_1.engrams noise cuts: F9:noise F10:noise
+plur_test plur_close_1963_2.engram_embeddings noise cuts: F9:noise F10:noise
+plur_test plur_close_1963_2.engrams noise cuts: F9:noise F10:noise
+plur_test plur_close_1963_3.engram_embeddings noise cuts: F9:noise F10:noise
+plur_test plur_close_1963_3.engrams noise cuts: F9:noise F10:noise
+plur_test plur_close_1978_1.engram_embeddings mixed cuts: F9:mixed F10:mixed
+plur_test plur_close_1978_1.engrams mixed cuts: F9:mixed F10:mixed
+plur_test plur_close_1978_2.engram_embeddings mixed cuts: F9:mixed F10:mixed
+plur_test plur_close_1978_2.engrams mixed cuts: F9:mixed F10:mixed
+plur_test plur_close_1978_3.engram_embeddings mixed cuts: F9:mixed F10:mixed
+plur_test plur_close_1978_3.engrams mixed cuts: F9:mixed F10:mixed
+plur_test plur_close_308_1.engram_embeddings leftover cuts: F9:leftover
+plur_test plur_close_308_1.engrams leftover cuts: F9:leftover
+plur_test plur_close_308_2.engram_embeddings leftover cuts: F9:leftover
+plur_test plur_close_308_2.engrams leftover cuts: F9:leftover
+plur_test plur_close_308_3.engram_embeddings leftover cuts: F9:leftover
+plur_test plur_close_308_3.engrams leftover cuts: F9:leftover
+plur_test plur_inject_store_1913.engrams noise cuts: F10:noise
+plur_test plur_parity_c3hitvkg.engram_embeddings leftover cuts: F1:leftover
+plur_test plur_parity_c3hitvkg.engrams leftover cuts: F1:leftover
+plur_test plur_parity_hl2c7ii8.engram_embeddings noise cuts: F1:noise
+plur_test plur_parity_hl2c7ii8.engrams noise cuts: F1:noise
+plur_test plur_parity_ypakjkey.engram_embeddings mixed cuts: F1:mixed
+plur_test plur_parity_ypakjkey.engrams mixed cuts: F1:mixed
+plur_test plur_recall_pushdown.engrams noise cuts: F7:noise
+ub_fp_only with noise removed: provable cuts 3, S 3, longest 8.0 s
+ub_fp_only with leftover or mixed removed: provable cuts 4, S 3, longest 8.0 s
+```
+
+With the old scan.json (harness/lanes/scan/plur/scan.json) as the S input, the last two lines are:
+- `ub_fp_only with noise removed: provable cuts 3, S 3, longest 8.8 s`;
+- `ub_fp_only with leftover or mixed removed: provable cuts 4, S 3, longest 8.8 s`.
+
+### Classes per item and cut (from the output above)
+
+| item group | class over the cuts | per cut |
+|---|---|---|
+| catalogs pg_attrdef, pg_class, pg_constraint, pg_depend, pg_index, pg_trigger, pg_type | leftover | leftover at F3 F5 F6 F7 F9 F10 |
+| pg_attribute | mixed | noise at F1 F3 F5 F6 F7 F9, mixed at F10 |
+| pg_namespace | mixed | noise at F1 F9, leftover at F3 F5 F6 F7, mixed at F10 |
+| plur_parity_\<random\>.engrams / .engram_embeddings | one name per side: leftover (fresh's name), noise (B's), mixed (A's) | F1 |
+| plur_close_\<pid\>_\<n\>.\* (n = 1..3) | 1963_\*: noise; 1978_\*: mixed; 308_\*: leftover | F9, F10 |
+| plur_inject_store_1913.engrams | noise | F10 |
+| plur_recall_pushdown.engrams | noise | F7 |
+
+**What the CAPDUMP rows show (MEASURED, rdump-F1/F6/F9 in rec/1, rec/2 and rec/f\<k\>):**
+- **The noise and mixed user items are tables in schemas whose names change per run.**
+  - postgres-close.test.ts names its schemas `plur_close_${process.pid}_${counter++}`, so serial A has plur_close_1978_\*, serial B plur_close_1963_\*, and fresh-at-9 plur_close_308_\*.
+  - The parity test's schema has a random suffix: A ypakjkey, B hl2c7ii8, fresh c3hitvkg.
+  - Each side has its own names, so each name differs between A and B, and between fresh and serial. The tables are empty: 0 rows in every dump at F1 and F9.
+- **The schemas are not dropped,** so they stay in the database as leftovers, and the catalogs (pg_class, pg_attribute, pg_namespace, …) differ with them.
+- **At F6, the one table the tests keep a fixed name for, plur_phase4_pushdown.engrams and .engram_embeddings, is byte-identical** in A, B and fresh-at-6 (64 rows, `diff` empty). So F6's failure is the catalogs (leftover) and pg_attribute (noise).
+
+**My reading (not part of the fixed outcome):** both classes have one source, the per-run schema names (`process.pid`, and a random suffix) of schemas the tests leave behind. Freezing the clock and the random values would not fix names built from `process.pid`, and a' plus e1 would not make the names equal. Neither removal raises S above 3 here.
+
+det.sh (outside the repository, verbatim; it runs plur, then capir, then unitae):
+
+```bash
+#!/bin/bash
+# det.sh : the determinism probe (main-eng-review-cap-work-list-20261204.md finding 8 / Patch P), one run per app, one app
+# at a time, on the proto from `git archive b3439cb harness/lanes/proto` with claude/scan-c's app folders.
+P=/tmp/claude-0/s/554967275221/scratchpad/eng-b3439cb/harness/lanes/proto
+run(){ local A=$1 CD=$2 O=/srv/det/$1-1
+  [ ! -e $O ] || { echo "$O exists: refused"; return; }
+  ls /srv/lanes-img/store-* >/dev/null 2>&1 && rm -f /srv/lanes-img/store-*
+  c=$(docker ps -aq); [ -n "$c" ] && docker rm -f $c >/dev/null
+  echo "== $(date -u +%FT%TZ) $A SERIAL2=1 CAPDUMP=\"$CD\" scan_app.sh 1/1 $O"
+  ( cd $P && SERIAL2=1 CAPDUMP="$CD" APP=$A bash scan_app.sh 1/1 $O )
+  echo "== $(date -u +%FT%TZ) $A done"; }
+mkdir -p /srv/det
+run plur "F1 F6 F9"
+run capir "F1 F2 F4 F6"
+run unitae "F2 F3 F4 F6"
+echo DET END
+```
+
+The run is /srv/det/plur-1 (log /srv/det.log), local to this container.
