@@ -1016,3 +1016,151 @@ Every mixed relation's noise comes from both sides at once: app-made random ids 
 **So for capir, a noise freeze would need both:**
 - Node: seeded random and the virtual clock, for `randomUUID()` and `new Date()`;
 - Postgres: `now()`, `clock_timestamp()` and the app's own SQL clocks.
+
+## CR1 column read-set
+
+The coordinator's CR1 order (04:20 UTC), for capir. Since RL2 dropped the column-level read-set as a method, this is for the record.
+- **Question:** how many of capir's clock noise columns (determinism review P2: 81 DB, 11 JS Date) does a later file in the same run read?
+- **The run:** /srv/cr1/capir-1, from 07:27:39Z to 08:36:24Z UTC.
+  - Command: `SERIAL2=1 CAPDUMP="F1 F2 F4 F6" APP=capir bash scan_app.sh 1/1 /srv/cr1/capir-1`.
+  - Engine: the same scratch copy of b3439cb as unitae's CR1 run, with the same single change (run_lane_m.sh line 81: every lane-side Postgres logs every statement with `%m_[%p]_`; see REPORT-SCAN-unitae.md, "CR1 column read-set").
+  - Scan wall: 3195169 ms, measured on this run.
+- **Method, statement mapping and READ test:** as for unitae; the scripts are verbatim in REPORT-SCAN-unitae.md. The column set comes from /srv/det/capir-1.noise.json:
+  - the 52 `src=db` columns;
+  - plus app timestamp columns, split by precision: 29 with µs values, a Postgres clock in the app's SQL (INFERRED); 11 with ms values, JS Date.
+  - So 81 DB and 11 JS, as in P2.
+- **Two databases:** the log prefix has no database name, so a table name counts in both capir_test_ci and lab_regression_ci (in doubt, READ).
+- **Statements** (serial A, rec/1/pg.log, 108382009 bytes): 126035 statements, 125674 mapped to a file (of 41), 61 before the first file, 300 inside holds (engine).
+
+**Result, MEASURED on /srv/cr1/capir-1: 92 of 92 READ (81 DB, 11 JS Date), 0 NEVER READ.**
+- **Readers by kind:** 89 columns are named by a statement, 2 are read through the trigger on account_email_reservations, and 1 through the function `product_run_source_available`.
+- **First cut where A and B differ (dumped holds F1, F2, F4, F6):** F1 for 47 columns, F2 for 30, F4 for 12, F6 for 2. lab_regression_ci.mcp_interaction_requests.resolved_at does not differ at any dumped hold, so its cut is P2's (F6).
+- files from the cut to the first reader (0 = the cut file after its reset hold): {0: 32, 1: 8, 2: 18, 3: 10, 4: 1, 6: 2, 7: 6, 8: 1, 11: 5, 14: 2, 25: 1, 26: 4, 27: 2}
+- readers per column: min 1, median 12, max 37; last reader from F28 to F38
+- **Coarser than unitae's:** capir's SQL is hand-written with unqualified columns across joins and CTEs. The READ test counts a statement that names the table and a column of that name anywhere, even when the name belongs to another table of the statement (in doubt, READ).
+- **Even so, the reads are direct:**
+  - 7484 logged statements use `SELECT *` and 1160 use `RETURNING *`, for example `SELECT * FROM memory_review_scopes WHERE account_id = $1 AND …` and `SELECT * FROM password_credentials WHERE account_id=$1 AND user_id=$2 FOR UPDATE`;
+  - the session lookup `SELECT sessions.id AS session_id, … AND sessions.revoked_at IS NULL AND sessions.expires_at > now()` names its clock columns directly.
+
+**ORM default:** capir's backend has no ORM. It uses `pg` (^8.23.1) with hand-written SQL, so nothing selects every column by default. Its own SQL does it often: `SELECT *` in 7484 statements and `RETURNING *` in 1160, on this run's serial A.
+
+<details><summary>Per column (first dumped cut where A and B differ; first reading file from that cut; the scan's first cut naming the relation, and the first reader from there)</summary>
+
+| app | table.column | first cut A≠B (dumped) | first reading file | the statement, shortened | first cut in the scan | first reader from that cut |
+|---|---|---|---|---|---|---|
+| capir | accounts.created_at | F4 | F5 | names it (or *): `WITH transaction_boundary AS MATERIALIZED (SELECT pg_current … Z"') AS accepted_deadline FROM sessions JOIN accounts ON accounts.id=sessions.account_id AND accou` | F1 | READ F3 |
+| capir | capir_test_provisioners.created_at | F4 | F5 | names it (or *): `WITH transaction_boundary AS MATERIALIZED (SELECT pg_current … AND r.principal_id=e.owner_principal_id JOIN capir_test_provisioners p ON p.id=r.principal_id WHERE w.target_acco` | F1 | READ F3 |
+| capir | capir_test_runs.created_at | F4 | F5 | names it (or *): `WITH transaction_boundary AS MATERIALIZED (SELECT pg_current … ce_id=w.id AND e.session_id=sessions.id JOIN capir_test_runs r ON r.workspace_id=w.id AND r.principal_id=` | F1 | READ F3 |
+| capir | lab_test_workspace_entries.created_at | F4 | F5 | names it (or *): `WITH transaction_boundary AS MATERIALIZED (SELECT pg_current …  valid_until FROM lab_test_workspaces w JOIN lab_test_workspace_entries e ON e.workspace_id=w.id AND e.session_id=se` | F1 | READ F3 |
+| capir | lab_test_workspace_entries.expires_at | F4 | F4 (after its reset hold) | names it (or *): `SELECT sessions.id AS session_id, sessions.account_id, accou … AND sessions.revoked_at IS NULL AND sessions.expires_at > now() AND users.status = 'active' AND acco` | F1 | READ F1 (after its reset hold) |
+| capir | lab_test_workspace_entries.revoked_at | F4 | F4 (after its reset hold) | names it (or *): `SELECT sessions.id AS session_id, sessions.account_id, accou … ious_token_expires_at > now())) AND sessions.revoked_at IS NULL AND sessions.expires_at > now() AND ` | F1 | READ F1 (after its reset hold) |
+| capir | lab_test_workspaces.created_at | F4 | F5 | names it (or *): `WITH transaction_boundary AS MATERIALIZED (SELECT pg_current … infinity'::timestamptz)) AS valid_until FROM lab_test_workspaces w JOIN lab_test_workspace_entries e ON e.wor` | F1 | READ F3 |
+| capir | lab_test_workspaces.deleted_at | F4 | F5 | names it (or *): `WITH transaction_boundary AS MATERIALIZED (SELECT pg_current … e.processing_state <> 'deleted' AND resource.deleted_at IS NULL )) AND (i.evidence_fragment_id IS NU` | F1 | READ F3 |
+| capir | lab_test_workspaces.expires_at | F4 | F4 (after its reset hold) | through a trigger on account_email_reservations (reads it): `INSERT INTO account_email_reservations(normalized_email,state,account_id,user_id) VALUES($1,'owned',$2,$3)` | F1 | READ F1 (after its reset hold) |
+| capir | lab_test_workspaces.stopped_at | F4 | F5 | names it (or *): `WITH transaction_boundary AS MATERIALIZED (SELECT pg_current … infinity'::timestamptz)) AS valid_until FROM lab_test_workspaces w JOIN lab_test_workspace_entries e ON e.wor` | F1 | READ F3 |
+| capir | users.created_at | F4 | F5 | names it (or *): `WITH transaction_boundary AS MATERIALIZED (SELECT pg_current … ount_id AND accounts.retired_at IS NULL JOIN users ON users.account_id=sessions.account_id AND ` | F1 | READ F3 |
+| capir | account_email_reservations.created_at | F1 | F28 | names it (or *): `-- Normalized-email ownership, verified password signup, ste … ger NOT NULL DEFAULT 1 CHECK (revision > 0), created_at timestamptz NOT NULL DEFAULT now(), updated_` | F1 | READ F28 |
+| capir | account_email_reservations.updated_at | F1 | F7 | names it (or *): `SELECT revision, updated_at, verification_source, verified_at FROM account_email_reservations WHERE normalized_email = $1` | F1 | READ F7 |
+| capir | accounts.created_at | F1 | F3 | names it (or *): `SELECT * FROM accounts WHERE id=$1 FOR SHARE` | F1 | READ F3 |
+| capir | agent_session_chat_tasks.created_at | F2 | F9 | names it (or *): `WITH history_deadlines AS MATERIALIZED (SELECT (SELECT min(e … xpires_at) FROM agent_session_chat_tasks WHERE account_id=$2 AND actor_user_id=$3 AND` | F2 | READ F9 |
+| capir | agent_session_chat_tasks.expires_at | F2 | F2 (after its reset hold) | names it (or *): `SELECT account_id,idempotency_id FROM legacy_chat_executions … esAt'>=e.source_snapshot->>'expiresAt' AND s.expires_at>clock_timestamp() AND to_char(s.expires_at A` | F2 | READ F2 (after its reset hold) |
+| capir | agent_session_operations.created_at | F1 | F9 | names it (or *): `SELECT * FROM agent_session_operations WHERE session_id=$1` | F1 | READ F9 |
+| capir | agent_session_retracted_tasks.retracted_at | F2 | F28 | names it (or *): `-- Sessions retain conversation display and recovery identit … ERENCES accounts(id), task_id text NOT NULL, retracted_at timestamptz NOT NULL DEFAULT now(), PRIMARY ` | F2 | READ F28 |
+| capir | agent_sessions.created_at | F1 | F1 (after its reset hold) | names it (or *): `SELECT * FROM agent_sessions WHERE account_id=$1 AND id=$2` | F1 | READ F1 (after its reset hold) |
+| capir | agent_sessions.deleted_at | F2 | F2 (after its reset hold) | names it (or *): `SELECT account_id,idempotency_id FROM legacy_chat_executions … _id::text=e.source_snapshot->>'userId' AND s.deleted_at IS NULL AND e.source_snapshot->>'expiresAt'=` | F1 | READ F1 (after its reset hold) |
+| capir | agent_sessions.expires_at | F1 | F1 (after its reset hold) | names it (or *): `SELECT account_id,idempotency_id FROM legacy_chat_executions … esAt'>=e.source_snapshot->>'expiresAt' AND s.expires_at>clock_timestamp() AND to_char(s.expires_at A` | F1 | READ F1 (after its reset hold) |
+| capir | agent_sessions.payload | F1 | F1 (after its reset hold) | names it (or *): `SELECT account_id,idempotency_id FROM legacy_chat_executions … essionExpiresAt' AND md5(jsonb_build_array(s.payload->'turns',s.payload->'personID',s.payload->'r` | F1 | READ F1 (after its reset hold) |
+| capir | agent_sessions.updated_at | F1 | F1 (after its reset hold) | names it (or *): `SELECT * FROM agent_sessions WHERE account_id=$1 AND id=$2` | F1 | READ F1 (after its reset hold) |
+| capir | audit_events.occurred_at | F1 | F26 | names it (or *): `SELECT media.account_id,media.id,media.subject_id, media.obj … ta @> '{"submitted":false}'::jsonb AND event.occurred_at=media.deleted_at) AS trusted_intent, (SELECT` | F1 | READ F26 |
+| capir | capir_auth_codes.consumed_at | F1 | F8 | names it (or *): `SELECT count(*) AS count FROM capir_auth_codes WHERE browser … _session_id = $1 AND consumed_at IS NULL AND expires_at > now()` | F1 | READ F8 |
+| capir | capir_auth_codes.created_at | F1 | F28 | names it (or *): `-- GET-139 browser-owned CLI authorization (`capir-auth.v2`) … f0-9]{64}$'), access_expires_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(), last_ver` | F1 | READ F28 |
+| capir | capir_auth_codes.expires_at | F1 | F8 | names it (or *): `SELECT count(*) AS count FROM capir_auth_codes WHERE browser … _session_id = $1 AND consumed_at IS NULL AND expires_at > now()` | F1 | READ F8 |
+| capir | capir_auth_grants.absolute_expires_at | F1 | F1 (after its reset hold) | names it (or *): `SELECT sessions.id AS session_id, sessions.account_id, accou … ion_id=parent.id AND g.state='active' AND (g.absolute_expires_at IS NULL OR g.absolute_expires_at>clock_times` | F1 | READ F1 (after its reset hold) |
+| capir | capir_auth_grants.access_expires_at | F1 | F3 | names it (or *): `SELECT mcp_client_grants.* FROM mcp_client_grants JOIN users … t>clock_timestamp() OR EXISTS (SELECT 1 FROM capir_auth_grants pg WHERE pg.backing_session_id=parent.id AND` | F1 | READ F3 |
+| capir | capir_auth_grants.created_at | F1 | F3 | names it (or *): `SELECT mcp_client_grants.* FROM mcp_client_grants JOIN users … t>clock_timestamp() OR EXISTS (SELECT 1 FROM capir_auth_grants pg WHERE pg.backing_session_id=parent.id AND` | F1 | READ F3 |
+| capir | capir_auth_grants.last_verified_at | F1 | F3 | names it (or *): `SELECT mcp_client_grants.* FROM mcp_client_grants JOIN users … t>clock_timestamp() OR EXISTS (SELECT 1 FROM capir_auth_grants pg WHERE pg.backing_session_id=parent.id AND` | F1 | READ F3 |
+| capir | capir_auth_refresh_tokens.absolute_expires_at | F1 | F8 | names it (or *): `SELECT g.id, g.account_id, a.slug AS account_slug, g.user_id … g.state, g.created_at, g.last_verified_at, g.absolute_expires_at, g.access_expires_at, g.backing_session_id, ` | F1 | READ F8 |
+| capir | capir_auth_refresh_tokens.created_at | F1 | F8 | names it (or *): `SELECT g.id, g.account_id, a.slug AS account_slug, g.user_id … igin, g.backend_origin, g.scopes, g.state, g.created_at, g.last_verified_at, g.absolute_expires_at, ` | F1 | READ F8 |
+| capir | capir_auth_refresh_tokens.expires_at | F1 | F8 | names it (or *): `SELECT g.id, g.account_id, a.slug AS account_slug, g.user_id … AND (g.protocol_version='capir-auth.v3' OR s.expires_at > clock_timestamp())) AS backing_live, (u.st` | F1 | READ F8 |
+| capir | capir_test_provisioners.created_at | F1 | F3 | names it (or *): `SELECT r.id, r.request_id, r.principal_id, r.principal_gener …  r.counts, r.web_origin, r.backend_origin, r.created_at, w.state AS workspace_state, w.expires_at AS` | F1 | READ F3 |
+| capir | capir_test_runs.created_at | F1 | F3 | names it (or *): `SELECT r.id, r.request_id, r.principal_id, r.principal_gener …  r.counts, r.web_origin, r.backend_origin, r.created_at, w.state AS workspace_state, w.expires_at AS` | F1 | READ F3 |
+| capir | capir_user_test_entitlements.created_at | F1 | F3 | names it (or *): `SELECT mcp_client_grants.* FROM mcp_client_grants JOIN users … STS ( SELECT 1 FROM capir_auth_grants g JOIN capir_user_test_entitlements t ON t.account_id=g.account_id AND t.user_id` | F1 | READ F3 |
+| capir | conversation_queue_entries.created_at | F2 | F4 | names it (or *): `SELECT EXISTS (SELECT 1 FROM conversation_queue_entries WHER … T 1 FROM conversation_queue_operations WHERE created_at < now()-interval '30 days' AND ($1::uuid IS ` | F2 | READ F4 |
+| capir | conversation_queue_entries.expires_at | F2 | F2 (after its reset hold) | names it (or *): `SELECT account_id,idempotency_id FROM legacy_chat_executions … esAt'>=e.source_snapshot->>'expiresAt' AND s.expires_at>clock_timestamp() AND to_char(s.expires_at A` | F2 | READ F2 (after its reset hold) |
+| capir | conversation_queue_entries.updated_at | F2 | F13 | names it (or *): `SELECT * FROM conversation_queue_entries WHERE account_id=$1 AND session_id=$2 AND message_id=$3` | F2 | READ F13 |
+| capir | idempotency_records.completed_at | F1 | F1 (after its reset hold) | names it (or *): `SELECT e.*,to_char(execution_deadline AT TIME ZONE 'UTC','YY … ine_exact FROM legacy_chat_executions e JOIN idempotency_records p ON p.account_id=e.account_id AND p.id=e.id` | F1 | READ F1 (after its reset hold) |
+| capir | idempotency_records.created_at | F1 | F1 (after its reset hold) | names it (or *): `SELECT e.*,to_char(execution_deadline AT TIME ZONE 'UTC','YY … ine_exact FROM legacy_chat_executions e JOIN idempotency_records p ON p.account_id=e.account_id AND p.id=e.id` | F1 | READ F1 (after its reset hold) |
+| capir | lab_test_workspace_entries.created_at | F1 | F3 | names it (or *): `SELECT mcp_client_grants.* FROM mcp_client_grants JOIN users … S ( SELECT 1 FROM lab_test_workspaces w JOIN lab_test_workspace_entries e ON e.workspace_id=w.id AND e.session_id=se` | F1 | READ F3 |
+| capir | lab_test_workspace_entries.expires_at | F1 | F1 (after its reset hold) | names it (or *): `SELECT sessions.id AS session_id, sessions.account_id, accou … AND sessions.revoked_at IS NULL AND sessions.expires_at > now() AND users.status = 'active' AND acco` | F1 | READ F1 (after its reset hold) |
+| capir | lab_test_workspace_entries.revoked_at | F1 | F1 (after its reset hold) | names it (or *): `SELECT sessions.id AS session_id, sessions.account_id, accou … ious_token_expires_at > now())) AND sessions.revoked_at IS NULL AND sessions.expires_at > now() AND ` | F1 | READ F1 (after its reset hold) |
+| capir | lab_test_workspaces.created_at | F1 | F3 | names it (or *): `SELECT r.id, r.request_id, r.principal_id, r.principal_gener …  r.counts, r.web_origin, r.backend_origin, r.created_at, w.state AS workspace_state, w.expires_at AS` | F1 | READ F3 |
+| capir | lab_test_workspaces.deleted_at | F1 | F3 | names it (or *): `SELECT * FROM lab_test_workspaces WHERE id=$1` | F1 | READ F3 |
+| capir | lab_test_workspaces.empty_verified_at | F1 | F3 | names it (or *): `SELECT * FROM lab_test_workspaces WHERE id=$1` | F1 | READ F3 |
+| capir | lab_test_workspaces.expires_at | F1 | F1 (after its reset hold) | through a trigger on account_email_reservations (reads it): `INSERT INTO account_email_reservations(normalized_email,state,account_id,user_id) VALUES($1,'owned',$2,$3)` | F1 | READ F1 (after its reset hold) |
+| capir | lab_test_workspaces.stopped_at | F1 | F3 | names it (or *): `SELECT * FROM lab_test_workspaces WHERE id=$1` | F1 | READ F3 |
+| capir | legacy_chat_executions.completed_at | F2 | F2 (after its reset hold) | names it (or *): `INSERT INTO legacy_chat_executions( account_id,idempotency_id,task_id,attempt_id,state,owner_instance,owner_generation,owner_nonce, original_proof,sou` | F2 | READ F2 (after its reset hold) |
+| capir | legacy_chat_executions.content_retired_at | F2 | F2 (after its reset hold) | names it (or *): `INSERT INTO legacy_chat_executions( account_id,idempotency_id,task_id,attempt_id,state,owner_instance,owner_generation,owner_nonce, original_proof,sou` | F2 | READ F2 (after its reset hold) |
+| capir | legacy_chat_executions.created_at | F2 | F2 (after its reset hold) | names it (or *): `INSERT INTO legacy_chat_executions( account_id,idempotency_id,task_id,attempt_id,state,owner_instance,owner_generation,owner_nonce, original_proof,sou` | F2 | READ F2 (after its reset hold) |
+| capir | legacy_chat_executions.dispatch_started_at | F2 | F2 (after its reset hold) | names it (or *): `INSERT INTO legacy_chat_executions( account_id,idempotency_id,task_id,attempt_id,state,owner_instance,owner_generation,owner_nonce, original_proof,sou` | F2 | READ F2 (after its reset hold) |
+| capir | legacy_chat_executions.execution_deadline | F2 | F2 (after its reset hold) | names it (or *): `SELECT account_id,idempotency_id FROM legacy_chat_executions … ed','dispatch_started','result_ready') AND ( execution_deadline<=clock_timestamp() OR (state<>'result_ready'` | F2 | READ F2 (after its reset hold) |
+| capir | legacy_chat_executions.lease_until | F2 | F2 (after its reset hold) | names it (or *): `SELECT account_id,idempotency_id FROM legacy_chat_executions … ck_timestamp() OR (state<>'result_ready' AND lease_until<=clock_timestamp()) OR (source_snapshot->>'v` | F2 | READ F2 (after its reset hold) |
+| capir | legacy_chat_executions.updated_at | F2 | F2 (after its reset hold) | names it (or *): `INSERT INTO legacy_chat_executions( account_id,idempotency_id,task_id,attempt_id,state,owner_instance,owner_generation,owner_nonce, original_proof,sou` | F2 | READ F2 (after its reset hold) |
+| capir | mcp_continuation_outbox.created_at | F2 | F16 | names it (or *): `SELECT account_id, created_by_user_id, call_id, session_id,  … tate = 'pending' AND attempts < 100 ORDER BY created_at LIMIT 20` | F2 | READ F16 |
+| capir | mcp_continuation_outbox.updated_at | F2 | F28 | names it (or *): `-- Durable continuation outbox for user-owned MCP human inte … clock_timestamp(), delivered_at timestamptz, updated_at timestamptz NOT NULL DEFAULT clock_timestamp` | F2 | READ F28 |
+| capir | mcp_interaction_requests.created_at | F2 | F16 | names it (or *): `SELECT account_id, id, created_by_user_id, call_id, kind, st … _user_id, resolved_at, expires_at, revision, created_at, updated_at FROM mcp_interaction_requests r ` | F2 | READ F16 |
+| capir | mcp_interaction_requests.expires_at | F2 | F2 (after its reset hold) | names it (or *): `SELECT account_id,idempotency_id FROM legacy_chat_executions … esAt'>=e.source_snapshot->>'expiresAt' AND s.expires_at>clock_timestamp() AND to_char(s.expires_at A` | F2 | READ F2 (after its reset hold) |
+| capir | mcp_interaction_requests.resolved_at | F6 | F6 (after its reset hold) | names it (or *): `UPDATE mcp_interaction_requests SET state = 'expired', resolved_at = coalesce(resolved_at, clock_timestamp()), resolution_display = 'session_ended', r` | F2 | READ F4 |
+| capir | mcp_interaction_requests.updated_at | F2 | F4 | names it (or *): `WITH account_fence AS MATERIALIZED ( SELECT id FROM accounts … point_sha256=NULL,checkpoint_expires_at=NULL,updated_at=clock_timestamp() FROM executions x WHERE e.` | F2 | READ F4 |
+| capir | mcp_oauth_connect_requests.created_at | F2 | F28 | names it (or *): `-- User-owned MCP human interactions and guarded tool calls. … ger NOT NULL DEFAULT 1 CHECK (revision > 0), created_at timestamptz NOT NULL DEFAULT clock_timestamp` | F2 | READ F28 |
+| capir | mcp_oauth_connect_requests.expires_at | F2 | F2 (after its reset hold) | names it (or *): `SELECT account_id,idempotency_id FROM legacy_chat_executions … esAt'>=e.source_snapshot->>'expiresAt' AND s.expires_at>clock_timestamp() AND to_char(s.expires_at A` | F2 | READ F2 (after its reset hold) |
+| capir | mcp_oauth_connect_requests.updated_at | F2 | F28 | names it (or *): `-- User-owned MCP human interactions and guarded tool calls. … estamptz NOT NULL DEFAULT clock_timestamp(), updated_at timestamptz NOT NULL DEFAULT clock_timestamp` | F2 | READ F28 |
+| capir | memory_proposal_items.created_at | F1 | F4 | names it (or *): `SELECT * FROM memory_proposal_items WHERE account_id=$1 AND proposal_id=$2 ORDER BY id` | F1 | READ F4 |
+| capir | memory_proposals.created_at | F1 | F4 | names it (or *): `SELECT * FROM memory_proposals WHERE account_id = $1 AND id = $2 ` | F1 | READ F4 |
+| capir | memory_proposals.expires_at | F1 | F4 | names it (or *): `SELECT * FROM memory_proposals WHERE account_id = $1 AND id = $2 ` | F1 | READ F4 |
+| capir | memory_proposals.frozen_at | F1 | F4 | names it (or *): `SELECT * FROM memory_proposals WHERE account_id = $1 AND id = $2 ` | F1 | READ F4 |
+| capir | memory_proposals.updated_at | F1 | F4 | names it (or *): `SELECT * FROM memory_proposals WHERE account_id = $1 AND id = $2 ` | F1 | READ F4 |
+| capir | memory_review_credentials.created_at | F1 | F5 | names it (or *): `WITH unused_authority_slots AS (SELECT $3::uuid,$4::text,$5: … credential AS MATERIALIZED ( SELECT c.* FROM memory_review_credentials c JOIN review_scope r ON r.id=c.review_scope` | F1 | READ F5 |
+| capir | memory_review_credentials.expires_at | F1 | F4 | names it (or *): `SELECT id FROM memory_review_credentials WHERE account_id =  … dential_hash = $3 AND revoked_at IS NULL AND expires_at > now()` | F1 | READ F4 |
+| capir | memory_review_credentials.revoked_at | F6 | F12 | names it (or *): `SELECT id FROM memory_review_credentials WHERE account_id =  … w_scope_id = $2 AND credential_hash = $3 AND revoked_at IS NULL AND expires_at > now()` | F1 | READ F4 |
+| capir | memory_review_scopes.created_at | F1 | F4 | names it (or *): `SELECT * FROM memory_review_scopes WHERE account_id = $1 AND … OM $10::uuid AND expires_at > now() ORDER BY created_at DESC LIMIT 1 FOR UPDATE` | F1 | READ F4 |
+| capir | memory_review_scopes.expires_at | F1 | F4 | names it (or *): `SELECT * FROM memory_review_scopes WHERE account_id = $1 AND … agment_id IS NOT DISTINCT FROM $10::uuid AND expires_at > now() ORDER BY created_at DESC LIMIT 1 FOR` | F1 | READ F4 |
+| capir | memory_review_scopes.updated_at | F1 | F4 | names it (or *): `SELECT * FROM memory_review_scopes WHERE account_id = $1 AND proposal_id = $2 AND reader_user_id = $3 AND purpose = $4 AND proposal_revision = $5 AND ` | F1 | READ F4 |
+| capir | memory_source_revocations.created_at | F2 | F5 | names it (or *): `WITH unused_authority_slots AS (SELECT $3::uuid,$4::text,$5: … d IS NOT NULL) AND NOT EXISTS (SELECT 1 FROM memory_source_revocations revoked WHERE revoked.account_id=capture.acc` | F2 | READ F5 |
+| capir | password_credentials.created_at | F1 | F3 | names it (or *): `SELECT * FROM password_credentials WHERE account_id=$1 AND user_id=$2 FOR UPDATE` | F1 | READ F3 |
+| capir | password_credentials.password_changed_at | F1 | F3 | names it (or *): `SELECT * FROM password_credentials WHERE account_id=$1 AND user_id=$2 FOR UPDATE` | F1 | READ F3 |
+| capir | product_run_spans.created_at | F2 | F13 | names it (or *): `SELECT r.*,product_run_source_available(r.id) AS content_ava … >'metadata'->>'model' IS NOT NULL ORDER BY s.created_at DESC LIMIT 1) AS model FROM product_runs r W` | F2 | READ F13 |
+| capir | product_runs.created_at | F2 | F13 | names it (or *): `SELECT id,status FROM product_runs WHERE session_id=$1 ORDER BY created_at` | F2 | READ F13 |
+| capir | product_runs.expires_at | F2 | F2 (after its reset hold) | through function product_run_source_available (reads it): `UPDATE product_runs SET task_id=COALESCE(task_id,$3::uuid), output=CASE WHEN $6 NOT IN ('failed','deleted','expired','cancelled') AND product_run_sour` | F2 | READ F2 (after its reset hold) |
+| capir | product_runs.finished_at | F2 | F2 (after its reset hold) | names it (or *): `UPDATE product_runs SET task_id=COALESCE(task_id,$3::uuid),  … D,output_hash=$5, status=$6,updated_at=now(),finished_at=CASE WHEN $6='running' THEN NULL WHEN status` | F2 | READ F2 (after its reset hold) |
+| capir | product_runs.input | F2 | F13 | names it (or *): `SELECT r.*,product_run_source_available(r.id) AS content_ava …  BY s.created_at DESC LIMIT 1) AS model FROM product_runs r WHERE r.account_id=$1 AND r.user_id=$2 AND` | F2 | READ F13 |
+| capir | product_runs.output | F2 | F2 (after its reset hold) | names it (or *): `SELECT id,task_id,task_kind, COALESCE((output->>'revision')::int,0) AS revision FROM product_runs WHERE ($1::uuid IS NOT NULL AND id=$1 OR $1 IS NULL ` | F2 | READ F2 (after its reset hold) |
+| capir | product_runs.updated_at | F2 | F13 | names it (or *): `SELECT r.*,product_run_source_available(r.id) AS content_ava …  BY s.created_at DESC LIMIT 1) AS model FROM product_runs r WHERE r.account_id=$1 AND r.user_id=$2 AND` | F2 | READ F13 |
+| capir | sessions.created_at | F1 | F3 | names it (or *): `WITH owned_sessions AS ( SELECT id,client_label,created_at,expires_at, (EXISTS (SELECT 1 FROM desktop_persistent_session_credentials d WHERE d.session` | F1 | READ F3 |
+| capir | sessions.expires_at | F1 | F1 (after its reset hold) | names it (or *): `SELECT sessions.id AS session_id, sessions.account_id, accou … AND sessions.revoked_at IS NULL AND sessions.expires_at > now() AND users.status = 'active' AND acco` | F1 | READ F1 (after its reset hold) |
+| capir | sessions.previous_token_expires_at | F6 | F6 (after its reset hold) | names it (or *): `SELECT sessions.id AS session_id, sessions.account_id, accou … ssions.previous_token_hash = $1 AND sessions.previous_token_expires_at > now())) AND sessions.revoked_at IS NULL AN` | F1 | READ F1 (after its reset hold) |
+| capir | sessions.revoked_at | F4 | F4 (after its reset hold) | names it (or *): `SELECT sessions.id AS session_id, sessions.account_id, accou … ious_token_expires_at > now())) AND sessions.revoked_at IS NULL AND sessions.expires_at > now() AND ` | F1 | READ F1 (after its reset hold) |
+| capir | users.created_at | F1 | F3 | names it (or *): `SELECT * FROM users WHERE account_id=$1 AND id=$2` | F1 | READ F3 |
+
+</details>
+
+**Counterfactual S**, MEASURED on /srv/cr1/capir-1 (cr1cf.py, as for unitae):
+
+```
+as run: provable cuts 0, S 1, longest 923.4 s; fingerprint-only cuts 35
+conservative  provable cuts 0, S 1, longest 923.4 s
+estimated     provable cuts 0, S 1, longest 923.4 s
+  conservative: 6 cuts stay failing on the first item: a CR1 relation not noise at the cut
+  conservative: 29 cuts stay failing on the first item: an item with no CR1 column (sequence or other relation)
+  estimated: 6 cuts stay failing on the first item: a CR1 relation not noise at the cut
+  estimated: 29 cuts stay failing on the first item: an item with no CR1 column (sequence or other relation)
+fingerprint-only cuts: {'cuts with a sequence item': 34, 'cuts with a non-CR1 relation item': 35, 'cuts with a CR1 relation item': 35} | cuts where some CR1 relation is NEVER READ: 10, where every CR1 relation is: 2
+counterfactuals.py on the same run:
+as run: provable cuts 0, S 1, longest 923.4 s; fingerprint-only cuts 35, with service bytes 5
+1 leftover removed only (a' alone)                   provable cuts 0, S 1, longest 923.4 s
+2 leftover and mixed removed (a' + freeze on mixed)  provable cuts 3, S 2, longest 533.9 s
+3 noise and mixed removed (a freeze alone)           provable cuts 0, S 1, longest 923.4 s
+4 everything removed                                 provable cuts 3, S 2, longest 533.9 s
+```
+
+- **S stays 1.** All 35 fingerprint-only cuts also name a relation with no CR1 column, and 34 name a sequence.
+- Even counterfactuals.py's "everything removed" gives only S 2 (3 cuts), so the bound is not set by the clock columns.
