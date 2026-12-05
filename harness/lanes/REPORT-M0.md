@@ -1492,3 +1492,38 @@ worker. That is A and C together. The fingerprint describes exactly the state at
 cannot finish under a bound, D's rule applies: fail closed to WJ.
 
 Outputs: `scan/rhold/` (phases.txt, trackcounts.txt, toy-scan-fx1/, rekey1/, scratch-copyfp-timing.diff).
+
+## O1 unlogged
+
+The order is new-brain `main-eng-review-reset-hold-20261205.md`, "O1", with the fix decided under rule 10.
+Machine: this container, 4 CPUs, 16 GB. Every result is MEASURED.
+
+- **The gap.** `fp2.sh` hashes only `relpersistence='p'` relations, so an unlogged or temp table's content is
+  invisible to the reset fingerprint.
+  - pg_basebackup, which makes the verification lane's copy, does not copy unlogged data either.
+- **The fix** (head f96d4c4):
+  - **svcfp.py** prints one line per unlogged or temp relation (`relkind` r, p, m, S) of every database,
+    "unlogged <db> <rel>" or "temp <db> <rel>", outside the hashes.
+  - **boundary.judge** does not hold a boundary while any such line is present on either side. The reason is
+    "unlogged relation <db>.<rel>" (or "temp relation …").
+  - The reason does not start with "service fingerprint", so the read-set rule cannot hold it either. scan.py's cuts
+    use the same judge.
+- **The fixture, O1-F (toy fx21).**
+  - f0's own first beforeEach runs `create unlogged table ul(v int)` and inserts a row.
+  - f1, the first file of slice 2, reads `ul`.
+  - The command, run in the 84942cf worktree and then on this head:
+    `APP=toy TOYV=4.1.12 TOYFIX=fx21 NOWJ=1 C1=1 CUTS=1 ARM=perfile bash proto_m.sh <OUT> 2`
+
+| Head | Slice-2 boundary | Reason | JOB |
+|---|---|---|---|
+| 84942cf (the pin) | **held** | (none) | lanes |
+| f96d4c4 (the fix) | **not held** | unlogged relation toy_test.public.ul | WJ: boundary of slice 2 failed: unlogged relation toy_test.public.ul |
+
+- At the pin, f1 in lane 2 printed "FX21 rows in ul: 1": the row came through the overlap run OF0 of slice 1's last
+  file.
+- The boundary was held because neither fingerprint sees the unlogged table. That is the false green the review
+  predicted.
+- After the fix, all three reset fingerprints of the run carry "unlogged toy_test public.ul" (the lane's, the
+  verification's and the prelude's), and the boundary is not held.
+
+Outputs: `scan/o1/pin-84942cf/`, `scan/o1/fix-f96d4c4/` (boundary.json, decision.txt, rec/*/rfp-*.txt).
