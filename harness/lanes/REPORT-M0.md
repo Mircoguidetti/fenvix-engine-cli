@@ -2031,3 +2031,85 @@ strace:
 
 Any job process that starts that interpreter in the prelude gives this WJ. Examples: a globalSetup Python helper,
 node-gyp or another build step, a Python git hook or CLI. The decided fix (DECISIONS ced57c4) is queued next.
+
+## Newline paths and string framing (DECISIONS ced57c4; NF-1, main-eng-review-newline-framing-20261205.md)
+
+Every result below is MEASURED in this container. The runs are in `scan/newline/` (`runs.txt`): the ced57c4 step on
+388bbd4, and NF-1 in `nf1/` on **1e76c87**.
+
+### Step 1, ced57c4: judge a joined path by its exact bytes (388bbd4)
+
+**Fail-closed checks removed:**
+- analyze_m.py: the exec name, the unix path and the path itself;
+- boundary.py: the unix path.
+
+`_badhold` and every truncated-path rule stay.
+
+**Path-carrying line files, now encoded:**
+- `hl.txt` and `sl.txt` (`run_m.sh` find): NUL-separated records;
+- `N/order` (the runner's file order, written by the Vitest patch, which is Node): a JSON array;
+- analyze_m.py and decide_m.py: every printed line escaped (`\\`, `\n`, `\x1f`). decide_m.py parses analyze_m.py's
+  lines for the verdicts, so a raw path holding "\nF3 lane 2 ... -> PROVEN" could have forged a verdict there;
+- lanelist.py: the process name escaped (`ps-*.txt`, the leftover scan).
+
+**A sink not changed:** svcfp.py's `.items` and plain/canon lines carry relation names, not paths. A relation name
+holding a newline would split its line there. It is named here and left as it is.
+
+**The probe.** It found a false green, present at both the pin and 388bbd4 (`{pin,fix}-fx29`):
+- lane 2's F1 stats names holding `"\nP <t> <ns> <pid> <pid> newstat ... \x1f/run/fenvix/m/end-F1"`, for pids 1 to
+  65535, then reads F0's `/tmp/fx29/t`;
+- analyze_m takes the forged end marker, so F1's read falls in the gap and is charged to F2;
+- F1 comes out PROVEN.
+
+ced57c4's rule (no matching enter record) had nothing to match, because the sensor prints no enter record. That led
+to NF-1.
+
+### Step 2, NF-1: every string framed by its byte count (1e76c87)
+
+**The sensor** (`gen_sensor2.py`):
+- every string field carries its exact byte count. That is the bytes str() prints: those before the first NUL, at most
+  199. A loop over the field computes it in the probe;
+- the formats:
+  - `P ... <te> <n>\x1f<path>`;
+  - `Q <t> <tid> <n>\x1f<path>`;
+  - `K <t> <ns> <tid> <field> <i> <n>\x1f<piece>`;
+  - `E <t> <ns> <pid> <n> <name>`;
+  - `N <t> <ns> <pid> <sc> unix <n> <path> <port>`.
+
+**The reader** (`tracefile.py` `_framed`, used when `framing.txt` sits beside the trace):
+- it takes exactly n bytes, newlines and 0x1f included, then bpftrace's `..` on a full piece, then a newline;
+- it rebuilds each record in the unframed format, so analyze_m.py and boundary.py are unchanged;
+- the trace fails closed (the reason goes to `bad`, so the job is WJ) on any of these:
+  - fewer bytes than the count;
+  - bytes after the counted string;
+  - a line that is not a record head (a blank line included);
+  - a record of no known namespace;
+  - `Lost` events;
+  - anything but blank lines after `Z end`;
+- a trace with no `framing.txt` keeps the Amendment 4 reader.
+
+**Two of my own errors on the way.** Both gave void runs, which are removed (`runs.txt`):
+- the unix count loop kept a literal `args.%s`, a sensor syntax error;
+- connect's unix print kept `nsecs` instead of the saved enter time. Its R record then no longer paired, so a failed
+  nscd lookup read as a door.
+
+Check, MEASURED: the N prints of 1e76c87 equal those of 388bbd4 but for the count.
+
+| fixture | must | 1e76c87 (NF-1) | before |
+|---|---|---|---|
+| fx29, the forged head | fail: F1 not PROVEN | **F1 UNPROVEN**: "F0 wrote /tmp/fx29/t (looked up as /tmp/fx29/t)"; F2 PROVEN; the 65535 forged names are path bytes (F1: 65936 lookups) | F1 PROVEN (pin and 388bbd4) |
+| fx29k, the forged head across the first K-piece boundary (newline at byte 190) | fail | **F1 UNPROVEN**, as fx29; 65535 K pieces in the trace | (new) |
+| MF1, lane 1 writes "/tmp/fx26/x\ny", lane 2 opens it | fail | **F1 UNPROVEN**: "F0 wrote /tmp/fx26/x\ny (looked up as /tmp/fx26/x\ny)" | same at 388bbd4 |
+| MF2, lane 1 leaves "/tmp/fx27/x\ny" running | fail: the leftover seen | F0 leftover 1; later files "after a leaker (F0 left ... x\\ny ...)" | same at 388bbd4 |
+| a count larger than the bytes present (fx29's trace cut inside a counted path) | fail closed | WJ: "framing: ... 23 bytes counted, fewer present (a cut trace)" | (new) |
+| MP, python3.13 started in the prelude | pass | **lanes, every file PROVEN** | the pin: WJ, "prelude fail-closed: openat path holds a newline" |
+
+- MF2's name shows as `x\\ny` in analyze_m's output: `ps-*.txt` holds it encoded, and the printed line encodes it again.
+- The cut-trace output is `scan/newline/nf1/cut-trace.analyze_m.txt`.
+
+**Not done here:**
+- the Rust carrying of NF-1 (it is part of the build);
+- the cost of the count loops in the sensor, which is not measured separately. The toy and port checks below are the
+  regression check.
+
+### Toy and port checks on 1e76c87
