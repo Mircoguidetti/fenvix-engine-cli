@@ -1,0 +1,11 @@
+analyze7: 8 files, PROVEN 8, UNPROVEN 0; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 88; lane-persistent forks: 111
+FP-1: lookups by lane-persistent processes after their pre hold: 160 distinct; network calls: 0
+table writers: 0 files; files with a door: 0
+files red in their lane: 0
+overlap runs: OF1=PROVEN, OF3=PROVEN
+boundary 2: FAILED: the verification lane did not reach the reset hold of F2
+boundary 3: FAILED: the verification lane did not reach the reset hold of F4
+unproven files: 0 of 8; with a network or AF_UNIX door (B4): 0
+JOB -> WJ: boundary of slice 2 failed: the verification lane did not reach the reset hold of F2 | boundary of slice 3 failed: the verification lane did not reach the reset hold of F4 | reset hold: no low-level backup (ERROR:  replication slots can only be used if max_replication_slots > 0) (lane 1 F0) | reset hold: no low-level backup (ERROR:  replication slots can only be used if max_replication_slots > 0) (lane 2 F2) | reset hold: no low-level backup (ERROR:  replication slots can only be used if max_replication_slots > 0) (lane 3 F4)
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 2, "analyze_m": 0, "prelude_teardown_red": 5, "FP-1a": 0, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 0}
