@@ -1,0 +1,314 @@
+{
+"mode": "B",
+"route": "search",
+"entries": [
+{
+"repo": "visualbravo/zenstack-live",
+"sha": "525282fe69ff5982f329df37ccef4e2c28a62795",
+"default_branch": "dev",
+"workflow_file": "build-and-test.yaml",
+"test_workflow_file": ".github/workflows/build-and-test.yaml",
+"caller_job": null,
+"test_job_names": [
+"build\\-and\\-test"
+],
+"events": [
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Avisualbravo%2Fzenstack-live+filename%3Abuild-and-test.yaml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avisualbravo%2Fzenstack-live+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avisualbravo%2Fzenstack-live+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avisualbravo%2Fzenstack-live+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avisualbravo%2Fzenstack-live+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avisualbravo%2Fzenstack-live+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avisualbravo%2Fzenstack-live+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T19:02:26Z"
+}
+},
+{
+"repo": "FiligranHQ/xtm-browser-extension",
+"sha": "9e4615b4580124a288f388d70d4e96b19a6fe890",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"OpenAEV\\ Integration\\ Tests"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": false
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [
+"E2E\\ Tests\\ \\(Playwright\\ \\+\\ Coverage\\)( \\(.*\\))?"
+],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AFiligranHQ%2Fxtm-browser-extension+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [
+"tests/e2e/ai-settings.spec.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFiligranHQ%2Fxtm-browser-extension+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [
+"tests/e2e/ai-settings.spec.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFiligranHQ%2Fxtm-browser-extension+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFiligranHQ%2Fxtm-browser-extension+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFiligranHQ%2Fxtm-browser-extension+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFiligranHQ%2Fxtm-browser-extension+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFiligranHQ%2Fxtm-browser-extension+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/e2e/ai-settings.spec.ts",
+"url": "https://raw.githubusercontent.com/FiligranHQ/xtm-browser-extension/9e4615b4580124a288f388d70d4e96b19a6fe890/tests/e2e/ai-settings.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/e2e/ai-settings.spec.ts",
+"url": "https://raw.githubusercontent.com/FiligranHQ/xtm-browser-extension/9e4615b4580124a288f388d70d4e96b19a6fe890/tests/e2e/ai-settings.spec.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T19:03:11Z"
+}
+},
+{
+"repo": "technologiestiftung/freiburg-giesst-postgres-api",
+"sha": "054504cd14a00de6c4c3fd8affed707f3e9bf5a3",
+"default_branch": "main",
+"workflow_file": "tests.yml",
+"test_workflow_file": ".github/workflows/tests.yml",
+"caller_job": null,
+"test_job_names": [
+"test"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "merge_group",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": false
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Atechnologiestiftung%2Ffreiburg-giesst-postgres-api+filename%3Atests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atechnologiestiftung%2Ffreiburg-giesst-postgres-api+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atechnologiestiftung%2Ffreiburg-giesst-postgres-api+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atechnologiestiftung%2Ffreiburg-giesst-postgres-api+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atechnologiestiftung%2Ffreiburg-giesst-postgres-api+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atechnologiestiftung%2Ffreiburg-giesst-postgres-api+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atechnologiestiftung%2Ffreiburg-giesst-postgres-api+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T19:03:57Z"
+}
+}
+]
+}
