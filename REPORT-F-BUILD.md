@@ -470,7 +470,9 @@ Same branch, on top of ecf2ea95b. The code is Node, in `node/src/vitest/`; nothi
 | 52fcc69 | P-S3-I1: step 3 off in a run of more than one lane; test S3-I1 (lanes) |
 | eefe325 | P-S3-I1: step 3 off under `--det-sites=off`; test S3-I1 (sites off) |
 | 7867d4b | `evdiff.js` (per-test trace comparison) |
-| (this) | the rekey runs' comparisons, `flaky.js`, the chain scripts, this section |
+| dfd8b19 | the rekey runs' comparisons, `flaky.js`, the chain scripts, section 12.4 |
+| 81907ec | S3-F16, the tombstone path (amendment S3-A3); the mutant script; the real-trigger attempt |
+| (this) | P-S3-A2 (`off-w2-2`, `hazards.js`, `p-s3-a2.txt`), section 12.6 |
 
 ### 12.1 What was built (plan items 1-8, as patched)
 
@@ -702,8 +704,69 @@ same difference between two runs with step 3 off.**
 - **Reused:** the shell's preload hiding (G-2164), `addPreload`, `DetRunner.onBeforeCollect`, the trace header's meta.
 - **S3-MP2 is the rekey pair, not a `node --test` test.** Its result is in 12.4: local answers > 0 PASS; per-test
   results equal NOT MET as written, inside the off/off control.
-- **Tombstones are not exercised.** No fixture and no rekey run produced one: the flag always fires first in the
-  fixtures, and rekey never invalidates. The tombstone path is built per item 3, but no test shows it working.
+- **Tombstones.** No end-to-end fixture and no rekey run produced one: the flag always fires first in the fixtures,
+  and rekey never invalidates. S3-F16 (12.6) now covers the path at the main and worker level.
 - **Could not check:** Vitest 3, 4 and 5 (refused, by design); the threads pool (refused); the exam (the exam
   session's job); whether step 3 changes any rekey outcome at all, which needs a suite whose off/off runs are
   equal.
+
+### 12.6 After the amendment (new-brain eefd9b6, "Speed step 3: amendment after the build report", S3-A1..S3-A4)
+
+- **S3-A1 (serial stays on) and S3-A2 (lanes and `--det-sites=off` stay off):** no code change. `decide()` is as at
+  eefe325.
+
+**S3-A3: S3-F16, the tombstone path (81907ec).**
+- The test is `node/test/light-step3-tombstone.test.js`.
+- **Setup.** The real main side (`step3.js`) runs with a project server whose `fetchResult` answers `{id}` while it
+  holds. It then fails in one of three ways, one case each: it throws, it rejects, or it returns `{code}` without
+  `id`. Nothing calls `invalidateModule` (asserted: 0 calls, flag null). The real worker (`step3-worker.js`) is loaded
+  fresh per case on that main side's channel. A stand-in for Vitest's worker state has an `rpc.fetch` that calls the
+  project server as the forks rpc does (async, answered as `{id}`).
+- **Checks, per case:**
+  - the next batch carries the tombstone with a new sequence number (1 -> 2, the newest);
+  - the worker deletes the entry;
+  - the next `fetch` goes over rpc (one call of the server) and gives the same result as the rpc itself, step 3 off.
+    That result is the same error message for throws and rejects, and the same `{code}` object for the third case;
+  - the record counts it: main `tombstones` 1, workers `tombstones` 1, local 1 (before the tombstone), no failures.
+- **Red first.** `harness/light_f_build/step3/mutant-keep-old-answer.sh` builds a copy of `step3.js` whose revalidation
+  keeps the old answer on any failure (the prototype's p3c path; the one-line diff is in the output). It runs S3-F16
+  against it with `S3_F16_MAIN`. Result: 3 of 3 red on `the tombstone carries a new sequence number (1 -> 1)`
+  (`red-s3-f16-mutant.txt`). On the build: 3 of 3 green, `node --test node/test/light-step3-tombstone.test.js`
+  (`s3-f16-build.txt`, with one `# OBSERVED` line per case). It was not red on the build, so no fix was needed.
+- **A test change before the first green (rule 3).** In the first run the stand-in rpc called the server
+  synchronously, so the "throws" case threw out of the test itself. Vitest's rpc fetch is an async birpc call, where a
+  server throw arrives as a rejection, so the stand-in is now `async`. The step-3 code is unchanged.
+- **A real Vitest 2.1.9 trigger: none found.** What I tried is in `try-real-tombstone-trigger.txt`. With Vitest 2.1.9,
+  forks, singleFork and no plugin, file a's `afterAll` deletes `gone.ts` and rewrites `keep.ts`; file b imports both.
+  - Step 3 off and on give the same result: `gone.ts` fails with "Failed to load url ./gone" at resolve, before any
+    `fetch`, and `keep.ts` is served at its old value by vite-node's own cache in both modes.
+  - The step-3 record shows 0 tombstones, no flag, local 1 and rpc 7. `vitest run` has no watcher, so nothing
+    invalidated.
+  - The other way to reach the path is a cached result whose revalidation fails or loses its `id` with no
+    invalidation. I found no 2.1.9 code path that does this: `fetchResult` answers from its cache by file path. So
+    S3-F16 (the unit fixture) is the check.
+
+**P-S3-A2: a second `--det-workers=2` run with step 3 off on rekey `apps/api` (`off-w2-2`), its hazard list compared
+with `off-w2`'s (MEASURED).**
+- Commands: `./rekey.sh run off-w2-2 step1 --det-workers=2` (wall 1717.6 s, exit 1), then `node hazards.js off-w2
+  off-w2-2` and `node compare.js off-w2 off-w2-2`. The output is in `p-s3-a2.txt`.
+- **Result: NOT EQUAL. The lanes' hazard list changes from run to run with step 3 off.**
+  - off-w2 has 92 hazards (24 `6379`, 66 `tcp:example.invalid:443`, 2 `tcp:example.com:443`); off-w2-2 has 98 (24, 70,
+    4). The re-run files differ too: 31 vs 32. Only off-w2 re-ran `webhook-scheduler-teardown`; only off-w2-2 re-ran
+    `cancel-at-period-end` and `checkout-paypal-onetime`.
+  - The 6 pairs only in off-w2 are all `<file> | test/webhook-scheduler-teardown.test.ts | shared-service |
+    tcp:example.invalid:443`, with auth-lifecycle-outbox, credit-events, end-user-profile, lifecycle-webhooks,
+    trial-eligibility-checkout and trial-lifecycle-events.
+  - The 12 pairs only in off-w2-2:
+    - 10 `test/checkout-paypal-onetime.test.ts` pairs on `tcp:example.invalid:443`, with billing-outbound-events,
+      dunning, end-user-client-platform, external-billing-webhook, magic-link-race, onboarding-lifecycle,
+      onboarding-skip, stripe-renewal-lifecycle, subscription-grant and unverified-account-claim;
+    - 2 `test/cancel-at-period-end.test.ts` pairs on `tcp:example.com:443`, with end-user-erasure and
+      unverified-operator-claim.
+  - Those 10 checkout-paypal-onetime pairs are exactly the 10 pairs that on-w2 had and off-w2 lacked (12.4).
+    `node hazards.js off-w2-2 on-w2`: nothing only in on-w2; only in off-w2-2 are the 2 cancel-at-period-end pairs.
+  - Outcomes off-w2 vs off-w2-2: 564 of 4011 differ (off/on was 570); the trace body is not equal.
+- **What this says (S3-A2's "not equal" branch).** The 92/96 difference of 12.4 is within what the lanes' hazard list
+  does between two runs with nothing changed. It is a fact for the engine's lane rule, not step 3's: a hazard pair
+  found in one run and missed in another is a file pair that ran concurrently unflagged, a path to a false green. Step
+  3 stays off with lanes, as decided; the coordinator gives the lane rule an owner.

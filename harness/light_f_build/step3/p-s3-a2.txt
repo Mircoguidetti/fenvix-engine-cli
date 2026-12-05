@@ -1,0 +1,43 @@
+$ node hazards.js off-w2 off-w2-2
+off-w2: 92 hazards {"shared-service 6379":24,"shared-service tcp:example.invalid:443":66,"shared-service tcp:example.com:443":2}; off-w2-2: 98 hazards {"shared-service 6379":24,"shared-service tcp:example.invalid:443":70,"shared-service tcp:example.com:443":4}
+hazard list equal: false; re-run files equal: false (31 / 32)
+only in off-w2 (6):
+  test/auth-lifecycle-outbox.test.ts | test/webhook-scheduler-teardown.test.ts | shared-service | tcp:example.invalid:443
+  test/credit-events.test.ts | test/webhook-scheduler-teardown.test.ts | shared-service | tcp:example.invalid:443
+  test/end-user-profile.test.ts | test/webhook-scheduler-teardown.test.ts | shared-service | tcp:example.invalid:443
+  test/lifecycle-webhooks.test.ts | test/webhook-scheduler-teardown.test.ts | shared-service | tcp:example.invalid:443
+  test/trial-eligibility-checkout.test.ts | test/webhook-scheduler-teardown.test.ts | shared-service | tcp:example.invalid:443
+  test/trial-lifecycle-events.test.ts | test/webhook-scheduler-teardown.test.ts | shared-service | tcp:example.invalid:443
+only in off-w2-2 (12):
+  test/billing-outbound-events.test.ts | test/checkout-paypal-onetime.test.ts | shared-service | tcp:example.invalid:443
+  test/cancel-at-period-end.test.ts | test/end-user-erasure.test.ts | shared-service | tcp:example.com:443
+  test/cancel-at-period-end.test.ts | test/unverified-operator-claim.test.ts | shared-service | tcp:example.com:443
+  test/checkout-paypal-onetime.test.ts | test/dunning.test.ts | shared-service | tcp:example.invalid:443
+  test/checkout-paypal-onetime.test.ts | test/end-user-client-platform.test.ts | shared-service | tcp:example.invalid:443
+  test/checkout-paypal-onetime.test.ts | test/external-billing-webhook.test.ts | shared-service | tcp:example.invalid:443
+  test/checkout-paypal-onetime.test.ts | test/magic-link-race.test.ts | shared-service | tcp:example.invalid:443
+  test/checkout-paypal-onetime.test.ts | test/onboarding-lifecycle.test.ts | shared-service | tcp:example.invalid:443
+  test/checkout-paypal-onetime.test.ts | test/onboarding-skip.test.ts | shared-service | tcp:example.invalid:443
+  test/checkout-paypal-onetime.test.ts | test/stripe-renewal-lifecycle.test.ts | shared-service | tcp:example.invalid:443
+  test/checkout-paypal-onetime.test.ts | test/subscription-grant.test.ts | shared-service | tcp:example.invalid:443
+  test/checkout-paypal-onetime.test.ts | test/unverified-account-claim.test.ts | shared-service | tcp:example.invalid:443
+re-run files only in off-w2: ["test/webhook-scheduler-teardown.test.ts"]; only in off-w2-2: ["test/cancel-at-period-end.test.ts","test/checkout-paypal-onetime.test.ts"]
+
+$ node hazards.js off-w2-2 on-w2
+off-w2-2: 98 hazards {"shared-service 6379":24,"shared-service tcp:example.invalid:443":70,"shared-service tcp:example.com:443":4}; on-w2: 96 hazards {"shared-service 6379":24,"shared-service tcp:example.invalid:443":70,"shared-service tcp:example.com:443":2}
+hazard list equal: false; re-run files equal: false (32 / 31)
+only in off-w2-2 (2):
+  test/cancel-at-period-end.test.ts | test/end-user-erasure.test.ts | shared-service | tcp:example.com:443
+  test/cancel-at-period-end.test.ts | test/unverified-operator-claim.test.ts | shared-service | tcp:example.com:443
+only in on-w2 (0):
+re-run files only in off-w2-2: ["test/cancel-at-period-end.test.ts"]; only in on-w2: []
+
+$ node compare.js off-w2 off-w2-2
+off-w2: exit 1 wall_s 1763.309133882; off-w2-2: exit 1 wall_s 1717.591450302
+tests: 4011; off-w2 {"passed":3050,"failed":958,"skipped":3}; off-w2-2 {"passed":3086,"failed":922,"skipped":3}; outcomes differing: 564 [["test/active-org.test.ts::Active organization (oid claim)::in a USER-billed Application a switch leaves the default on the personal pool","failed","passed"],["test/admin-tenant-members.test.ts::admin: add an operator to a workspace::is idempotent and does NOT r
+trace body bytes equal: false (127593684 / 129711201)
+hazard list equal: false; off-w2 [{"a":"test/analytics-cache.test.ts","b":"test/analytics-rollup-trigger.test.ts","kind":"shared-service","what":"6379"},{"a":"test/analytics-cache.test.ts","b":"test/analytics-rollup.test.ts","kind":"shared-service","what":"6379"},{"a":"test/analytics-cache.test.ts","b":"test/authorization-request-store.test.ts","kind":"shared-service","what":"6379"},{"a":"test/ana
+phase 4 (s): off-w2 25.60 over 31 files; off-w2-2 22.40; on - off -3.20
+step 3 record (off-w2-2): undefined
+step 3 record (off-w2): undefined
+first differing trace line 2:
