@@ -85,6 +85,10 @@ FIX['fx19'] = 'fx19'
 # is plain; f02-f12 (lane 2) each run one case of toy/fdtool/fdtool.c, whose fds for /tmp/x and /tmp/tool come by
 # SCM_RIGHTS from fdsrv.py (a lane-persistent helper started in the prelude), never by a path lookup in the window.
 FIX['fx20'] = 'fx20'
+# fx21 (reset-hold review, O1-F; run with 2 lanes and CUTS=1): f0's own first beforeEach writes a row into an unlogged
+# table; f1 (the first file of slice 2) reads it. The boundary of slice 2 must not be held (fp2.sh hashes only permanent
+# relations, so an unlogged table's content is invisible to the fingerprint).
+FIX['fx21'] = 'fx21'
 FX20 = ['F5b', 'F6', 'F7', 'F8', 'F8b', 'F9', 'F9b', 'F9c', 'F9d', 'F10', 'F12']
 # fx13 (engine findings E1): a 2-byte character cut at byte 199. f0 writes '/tmp/sx/' + 100 x 'é' + '/f' + 50 x 'é'
 # (310 bytes) through the relative path from /tmp (cut at 199 on a character boundary); f1 reads it through its absolute
@@ -167,6 +171,19 @@ it('f%02d %s', async () => {
     await globalThis.db.query('select 1');
 });
 ''' % (i, (['writer', 'plain'] + FX20)[i], b))
+        continue
+    if files == 'fx21':
+        os.makedirs(D + '/fx21', exist_ok=True)
+        open(D + '/fx21/f0.test.mjs', 'w').write('''import { it, beforeEach } from 'vitest';
+beforeEach(async () => { await globalThis.db.query('create unlogged table if not exists ul(v int)'); await globalThis.db.query('insert into ul values (1)'); });
+it('f0 writes an unlogged row in its first beforeEach', async () => { await globalThis.db.query('select 1'); });
+''')
+        open(D + '/fx21/f1.test.mjs', 'w').write('''import { it } from 'vitest';
+it('f1 reads the unlogged table', async () => {
+    let n = 'no table'; try { n = (await globalThis.db.query('select count(*)::int as n from ul')).rows[0].n; } catch {}
+    console.log('FX21 rows in ul: ' + n);
+});
+''')
         continue
     if files == 'fx16':
         os.makedirs(D + '/fx16', exist_ok=True)

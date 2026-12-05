@@ -85,6 +85,12 @@ def judge(fp_lane, fp_verif, bytes_lane, bytes_verif, doors_verif, fpkind='canon
         why.append('service bytes since the file start differ (%s connections in the lane, %s in the verification)' % (
             len(bytes_lane or []), len(bytes_verif or [])))
     if doors_verif: why.append('verification lane door before the hold: %s' % doors_verif[0])
+    # reset-hold review O1: an unlogged or temp relation at the hold, in either side, holds content the fingerprint
+    # does not hash: not held ("unlogged relation <db>.<rel>", "temp relation <db>.<rel>")
+    for t in (fp_lane or '', fp_verif or ''):
+        for x in t.splitlines():
+            k = x.split(' ')
+            if k[0] in ('unlogged', 'temp') and len(k) == 3 and '%s relation %s.%s' % (k[0], k[1], k[2]) not in why: why.append('%s relation %s.%s' % (k[0], k[1], k[2]))
     return (not why, '; '.join(why))
 
 

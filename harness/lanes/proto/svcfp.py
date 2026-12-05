@@ -47,3 +47,10 @@ for db in dbs:
     pgc = 'item %s pg_class %s' % (db, hashlib.md5('|'.join(sorted(canon_rows)).encode()).hexdigest())
     print('canon %s %s' % (db, md5(sorted([x for x in items if not x.startswith('item %s pg_class ' % db)] + [pgc]))))
     if DETAIL: open(DETAIL, 'a').write('c' + pgc + '\n')   # "citem <db> pg_class <hash>": the canonical pg_class item (readset.py)
+    # reset-hold review O1 (rule 10): fp2.sh hashes only permanent relations, so an unlogged or temp relation's content
+    # is invisible to the fingerprint. Each one is printed ("unlogged <db> <rel>", "temp <db> <rel>"); the judge does not
+    # hold a boundary while any is present (boundary.judge).
+    for line in q(db, "select c.relpersistence, n.nspname||'.'||c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace "
+                      "where c.relpersistence in ('u', 't') and c.relkind in ('r', 'p', 'm', 'S') order by 2").splitlines():
+        kind, rel = line.split('|', 1)
+        print('%s %s %s' % ('unlogged' if kind == 'u' else 'temp', db, rel))
