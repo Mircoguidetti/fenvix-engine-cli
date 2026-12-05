@@ -176,6 +176,10 @@ def main():
                 if os.path.exists(os.path.join(D, 'lane.next')):
                     os.rename(os.path.join(D, 'lane.next'), os.path.join(D, 'lane'))
                 ht('arr', 'pre')
+                # M0 (run_lane_m.sh): the proxy is marked at every main hold, so a reset hold's interval starts at
+                # the file's start (block J: J-5's first record marked only at reset holds -- every cut's bytes then
+                # spanned the previous file's end, a defect of this recorder)
+                json.dump(proxy_mark(), open(os.path.join(D, 'bytes-pre.json'), 'w'))
                 if MODE == 'serial':
                     stats('pre')
                 last_main = 'pre'
@@ -195,6 +199,7 @@ def main():
                 hj('E', f)
                 key = keys.get(f, 'X-' + f.replace('/', '_'))
                 ht('arr', key)
+                json.dump(proxy_mark(), open(os.path.join(D, 'bytes-%s.json' % key), 'w'))
                 if MODE == 'serial':
                     if not settle():
                         unflushed.append(key)
