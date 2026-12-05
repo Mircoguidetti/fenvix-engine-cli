@@ -18,9 +18,11 @@ if [ -z "${JL_INSIDE:-}" ]; then
   if [ -n "${SERIALREF:-}" ]; then JL_INSIDE=1 exec bash $0 "$@"; fi
   JL_INSIDE=1 exec unshare -n -m --propagation private bash $0 "$@"
 fi
+# diagnosis switches (J-7, the tenancy-migration false red): NOTMPFS=1 keeps the host's /tmp, LIGHT=1 makes every hold
+# record only the proxy interval (as SERIALREF), NOSTRACE=1 runs the job without strace
 if [ -z "${SERIALREF:-}" ]; then
   ip link set lo up
-  mount -t tmpfs -o mode=1777 tmpfs /tmp
+  [ -z "${NOTMPFS:-}" ] && mount -t tmpfs -o mode=1777 tmpfs /tmp
 fi
 PGD=$OUT/pgdata; cp -a $J/pg-jobstart $PGD; mkdir -p $OUT/sock; chown -R postgres $PGD $OUT/sock; chmod 700 $PGD
 # M0REC=serial|fresh (J-5): M0's record layout (m0rec.py) and the server's statement log as M0's RL1 ran it
@@ -35,12 +37,12 @@ if [ -n "${M0REC:-}" ]; then
   [ "$M0REC" = fresh ] && cp $M0KEYS $OUT/keys.json
   READSET_DB=backenly_test python3 $J/m0rec.py $OUT $M0REC > $OUT/ctl.log 2>&1 & CTL=$!
 else
-  CTL_ONLY_PROXY=${SERIALREF:-0} CTL_PROXY=$OUT/proxy.sock CTL_R_FULL=0 python3 $J/ctl.py $OUT 127.0.0.1 15432 postgres postgres 6379 > $OUT/ctl.log 2>&1 & CTL=$!
+  CTL_ONLY_PROXY=${SERIALREF:-${LIGHT:-0}} CTL_PROXY=$OUT/proxy.sock CTL_R_FULL=0 python3 $J/ctl.py $OUT 127.0.0.1 15432 postgres postgres 6379 > $OUT/ctl.log 2>&1 & CTL=$!
 fi
 for i in $(seq 1 100); do [ -p $OUT/hold ] && break; sleep 0.05; done
 SUITES=$(grep -vE '^[[:space:]]*(#|$)' $B/.github/database-backed-suites.txt | tr '\n' ' ')
 t0=$(date +%s.%N)
-TRACE="strace -f -qq --seccomp-bpf -ttt -e trace=connect,bind -o $OUT/net.trace"; [ -n "${SERIALREF:-}" ] && TRACE=""
+TRACE="strace -f -qq --seccomp-bpf -ttt -e trace=connect,bind -o $OUT/net.trace"; [ -n "${SERIALREF:-}${NOSTRACE:-}" ] && TRACE=""
 $TRACE su runner -c ". $J/jobenv.sh; cd $B; JLANES_DIR=$OUT JLANES_BASE_ENV=$B/tests/helpers/db-release-environment.js JLANES_ROOT=$B npx jest --runTestsByPath $SUITES --ci --maxWorkers=1 --workerIdleMemoryLimit=1GB --verbose --forceExit --json --outputFile=$OUT/results.json --runner=$J/runner.js --testEnvironment=$J/holdenv.js" > $OUT/console.txt 2>&1
 rc=$?
 t1=$(date +%s.%N)

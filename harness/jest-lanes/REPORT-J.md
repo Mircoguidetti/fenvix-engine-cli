@@ -333,3 +333,59 @@ lane's Postgres copy) and the holds (synchronous, they stop the worker's event l
 files in a different order (serial: regional, tenancy, project-region; lane: regional, project-region, tenancy --
 Jest's sequencer orders by the durations it cached in `/tmp`, which the lane's private `/tmp` does not have), but the
 full one-lane run had the same order as serial and still failed, so order alone does not explain it.
+
+## Amendment 4: J-6 and J-7
+
+### J-7: the serial reference, alone on the machine (MEASURED)
+
+`SERIALREF=1 lane.sh` (`j7.sh`): CI's command as written, on the host's network and `/tmp`, a cold Jest cache each
+time, the job-start cluster copy behind the proxy (so C4 can be read), holds that only close the proxy's interval.
+Nothing else ran on the machine.
+
+| run | wall | tests |
+|---|---|---|
+| ref1 | 1733.4 s | 4590 passed, 7 failed |
+| ref2 | 1814.6 s | 4590 passed, 7 failed |
+| ref3 | 1896.9 s | 4590 passed, 7 failed |
+| **median** | **1814.6 s (30.2 min)** | test by test: 0 differences between the three, and 0 against the earlier plain serial run |
+
+(The walls rise run after run by about 80 s; the cause is not measured -- the host's `/tmp` and the leftovers the
+suite leaves there are the candidates.) The exam measured 1651.5 s on its machine; GitHub 31.38 min (DECLARED).
+
+**C4 fails broadly** (per-connection proxy hashes per file, equal in the 3 runs): 6 of 439 files with database traffic
+are equal. The rest: 276 differ in bytes and in byte counts, 121 have the same byte counts with other bytes, 35 the
+same total split differently across connections, 1 the same hashes in another order. These runs are plain Jest,
+without the engine's controls, so ids and timestamps drawn in JavaScript differ between runs as well as the
+server's own (`now()`, generated keys); C4 under the engine's controls is NOT measured (UNKNOWN). By Amendment 1, a
+file whose hashes differ takes the serial path.
+
+C1 holds on all three: 11934 SSLRequests, every answer `N`.
+
+### The 2 `tenancy-migration` differences: caused by the prototype's strace sensor
+
+Separated on the first three files (one run per arm, MEASURED; earlier strace arms failed 4 of 4):
+
+| lane variant | tenancy-migration |
+|---|---|
+| namespace, private `/tmp`, light holds, **strace** | failed |
+| namespace, private `/tmp`, light holds, no strace | passed |
+| namespace, host `/tmp`, light holds, no strace | passed |
+| host network (the 3 references: proxy, light holds, no strace) | passed (3 of 3) |
+
+So the lane's environment and the holds are not the cause: the ptrace stops of the connect/bind sensor change the
+timing of a background schema registration the file depends on (its `before.carried` already holds the API roles'
+grants). It is a false red of ours, made by the measurement instrument. The build's sensor is not strace (M0's is
+eBPF, which stops nothing); with strace, this file's lane result must not be trusted, and in the counts below it
+takes the serial path.
+
+### J-6: C0 by class (M0's bind-in-window rule, with the socket table)
+
+`c0.py`: a connect in a file's window (or in the gap before it) to the lane's proxied database port is C0's target;
+to the lane's Redis, a lane service; to a loopback port or unix path is the file's OWN only when a process of the job
+bound it (return 0) inside the same window -- exactly, or with port 0 for an ephemeral port -- and it was NOT
+listening in the lane's socket table at the file's `S` hold (M0 R8-1). DNS, any non-loopback address,
+`/var/run/docker.sock` and everything else are doors: the file takes the serial path.
+
+Must-fail fixture `fixtures/c0_fixture.sh` (Jest 30, a lane, strace, holds; MEASURED): `a` listens on 45999 and keeps
+it; `b` connects to it -> **DOOR "listening before the file started (a leftover)"**; `c` listens on port 0 and connects
+to itself -> not a door. 3 passed.

@@ -15,8 +15,8 @@ P=$OUT/proj
 cat > $P/package.json <<'J'
 {"name":"c0fx","private":true}
 J
-cat > $P/seq.js <<'J'
-const Sequencer = require('@jest/test-sequencer').default;
+cat > $P/seq.js <<J
+const Sequencer = require('$N/node_modules/@jest/test-sequencer').default;
 module.exports = class extends Sequencer { sort(t) { return [...t].sort((a, b) => (a.path < b.path ? -1 : 1)); } };
 J
 cat > $P/jest.config.js <<J
