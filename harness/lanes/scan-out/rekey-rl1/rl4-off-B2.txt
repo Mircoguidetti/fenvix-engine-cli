@@ -1,0 +1,57 @@
+RL4 serial A: 95581 statements (harness, by application_name: 287 left out), 1569 distinct texts; by kind: {'transaction control': 16340, 'EXPLAIN accepted': 77981, 'utility: other': 1192, 'utility: CREATE/DROP TRIGGER': 41, 'utility: CREATE/DROP FUNCTION': 24, 'utility: CREATE CONSTRAINT TRIGGER': 2, 'utility: LOCK TABLE': 1}
+unnamed statements outside a file window: 679
+cut   2 test/mcp-org-binding.test.ts             diff 1 | READS 1 security_events | writers 2, 28.4 s
+cut   4 test/operator-email-confirmation.test.ts diff 4 | READS 4 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_cl | writers 4, 48.4 s
+cut   8 test/webhook-endpoint-isolation.test.ts  diff 4 | READS 4 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_cl | writers 8, 93.6 s
+cut   9 test/email-send-control.test.ts          diff 5 | READS 5 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant | writers 8, 93.6 s
+cut  10 test/operator-mcp-write.test.ts          diff 4 | READS 4 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_cl | writers 9, 102.7 s
+cut  14 test/billing-outbound-events.test.ts     diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 13, 139.7 s
+cut  15 test/operator-mcp-write-tier-escalation. diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 13, 139.7 s
+cut  20 test/custom-email-topics-and-recipients. diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 18, 195.0 s
+cut  21 test/revocation-reaches-derived-tokens.t diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 19, 204.7 s
+cut  24 test/provider-refunds.test.ts            diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 22, 232.5 s
+cut  25 test/uncovered-error-codes.test.ts       diff 6 | READS 6 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant | writers 22, 232.5 s
+cut  26 test/billing-log-read.test.ts            diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 23, 239.8 s
+cut  29 test/workspace-bound-operator-invite.tes diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 26, 266.2 s
+cut  33 test/operator-mcp-org-members.test.ts    diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 30, 297.1 s
+cut  36 test/operator-scopes-mcp.test.ts         diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 33, 321.3 s
+cut  37 test/email-address-change.test.ts        diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 34, 329.2 s
+cut  43 test/error-contract.test.ts              diff 6 | READS 6 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant | writers 39, 373.8 s
+cut  44 test/cancel-at-period-end.test.ts        diff 6 | READS 6 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant | writers 39, 373.8 s
+cut  46 test/auth-config-surface-parity.test.ts  diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 41, 390.0 s
+cut  48 test/tenant-payment-read.test.ts         diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 43, 403.1 s
+cut  49 test/webhook-price-id.test.ts            diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 44, 412.4 s
+cut  50 test/request-log.test.ts                 diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 45, 420.9 s
+cut  51 test/operator-mcp-admin.test.ts          diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 46, 428.3 s
+cut  52 test/app-stats.test.ts                   diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 47, 435.7 s
+cut  58 test/checkout-geo-routing.test.ts        diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 53, 482.3 s
+cut  59 test/organization-role-cache-pubsub.test diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 54, 489.2 s
+cut  62 test/contact-lists-tenant.test.ts        diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 57, 509.3 s
+cut  66 test/cancel-timing-contract.test.ts      diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 61, 541.6 s
+cut  69 test/ssrf-guard.test.ts                  diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 63, 557.6 s
+cut  73 test/operator-mcp-members.test.ts        diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 67, 587.8 s
+cut  74 test/admin-tenant-members.test.ts        diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 68, 594.3 s
+cut  78 test/contact-lists-members.test.ts       diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 71, 643.8 s
+cut  81 test/authorize-screen-branding.test.ts   diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 74, 667.4 s
+cut  82 test/razorpay-embedded-wire.test.ts      diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 75, 674.8 s
+cut  84 test/operator-account-enumeration.test.t diff 6 | READS 6 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant | writers 75, 674.8 s
+cut  85 test/end-user-mfa-enrolment.test.ts      diff 6 | READS 6 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant | writers 75, 674.8 s
+cut  86 test/passkey-start-rate-limit.test.ts    diff 5 | READS 5 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 76, 681.9 s
+cut  87 test/operator-sign-in-failure-events.tes diff 6 | READS 6 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 77, 690.4 s
+cut  90 test/access-control.test.ts              diff 6 | READS 6 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 80, 714.5 s
+cut  96 test/operator-mcp-analytics.test.ts      diff 6 | READS 6 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 86, 761.1 s
+cut  97 test/contact-lists-mcp.test.ts           diff 6 | READS 6 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 87, 769.9 s
+cut  98 test/smtp-delivery.test.ts               diff 7 | READS 7 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant | writers 88, 777.3 s
+cut  99 test/license-verify-and-revoke.test.ts   diff 7 | READS 7 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant | writers 88, 777.3 s
+cut 101 test/webhook-scheduler-teardown.test.ts  diff 6 | READS 6 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 89, 784.1 s
+cut 102 test/billing-log-diagnostic-coverage.tes diff 6 | READS 6 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 89, 784.1 s
+cut 105 test/billing-config-concurrent-writers.t diff 6 | READS 6 security_events,signing_keys,tenant_mcp_refresh_tokens,tenant_oauth_au | writers 91, 799.0 s
+cut 107 test/argon2-gate.test.ts                 diff 7 | READS 7 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant | writers 92, 806.3 s
+cut 108 test/docker-image-node-env.test.ts       diff 7 | READS 7 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant | writers 92, 806.3 s
+cut 109 test/encryption-key-format.test.ts       diff 7 | READS 7 pg_class,security_events,signing_keys,tenant_mcp_refresh_tokens,tenant | writers 92, 806.3 s
+cut 110 test/billing-org-required.test.ts        diff 7 | READS 1 pg_class | writers 0, 0.0 s
+I2 generated keys on INSERT into differing relations: {}; I7 alone decides 0 cut(s)
+(i) e1 alone [off: B2]: provable cuts 1, S 1, longest 597.0 s
+(ii) + b-seq (0 sequences-only cuts) [off: B2]: provable cuts 1, S 1, longest 597.0 s
+(iii) + b-rows [off: B2]: provable cuts 25, S 3, longest 286.0 s
+e1-clear cuts: []
