@@ -183,10 +183,14 @@ function realPid(pid) {
  * The ONE mapping from what test code holds to what the operating system knows (P1 C): every boundary where a pid
  * leaves the process (process.kill, child_process arguments, command strings and environment values, `/proc/<pid>`
  * paths, os.getPriority / os.setPriority) passes its value through it. A number above VPID_BASE that is this file's
- * virtual pid or another process's of the run (`<run dir>/vpid/`) becomes the real pid; a string gets every such
- * number in it (as a whole decimal number) replaced; anything else is returned as it is.
+ * virtual pid or another process's of the run (`<run dir>/vpid/`) becomes the real pid. In a string only a pid that is
+ * a token of its own is mapped (block H, H-8): the whole value, a token standing alone between whitespace or quotes
+ * (`kill <pid>`, `sh -c "kill <pid>"`), or the pid segment of a `/proc/<pid>` path (P1 C's /proc boundary, also inside a command).
+ * A pid inside a longer token is data the test made from its pid and stays as the test wrote it (`deploy_x_<pid>`,
+ * `/tmp/t-<pid>`): the test created that name with the same virtual pid, so mapping it named another object.
+ * Anything else is returned as it is.
  */
-const PID_IN_TEXT = /(?<![0-9])[0-9]{7,10}(?![0-9])/g;
+const PID_IN_TEXT = /(?<=^|[\s'"]|(?:^|[\s'"])\/proc\/)[0-9]{7,10}(?=$|[\s'"]|(?<=(?:^|[\s'"])\/proc\/[0-9]+)\/)/g;
 function toRealPid(v) {
   if (typeof v === 'number') return realPid(v);
   if (typeof v !== 'string' || v.length < 7 || !/[0-9]{7}/.test(v)) return v;

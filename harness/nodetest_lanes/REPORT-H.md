@@ -1,4 +1,4 @@
-DONE: 3 lane jobs on fenvix-app. Number 1, differences against serial per step: s1 0, s2 15, rls 0, s3 0, s4 18, s5 0 (the same 33 in all 3 runs); all 33 engine-caused (detjs Level 0: virtual process.pid, virtual time), the same 33 under the engine with no lanes; 0 lane-caused, 0 real. Number 2, the job against GitHub: UNKNOWN (H-5: the GitHub API is refused to this session); FAR on this machine: the lane job takes 1359.9 s against 201.0 s serial (0.148x), because every laned step went whole-job serial (WJ) under M0's rules, after lanes, verification and analysis.
+DONE: 3 lane jobs on fenvix-app. Number 1, differences against serial per step: s1 0, s2 15, rls 0, s3 0, s4 18, s5 0 (the same 33 in all 3 runs); all 33 engine-caused (detjs Level 0: virtual process.pid, virtual time), the same 33 under the engine with no lanes; 0 lane-caused, 0 real. Number 2, the job against GitHub: 255 s DECLARED (H-5, the coordinator's API read) against 1359.9 s MEASURED here: 0.19x, FAR (serial here: 201.0 s, 0.148x), because every laned step went whole-job serial (WJ) under M0's rules, after lanes, verification and analysis.
 
 # Block H: node:test lanes on fenvix-app (prototype, H-7)
 
@@ -15,12 +15,18 @@ App: `Mircoguidetti/fenvix-app@1542d564ddc6` (light-measure's commit). Harness c
   permission check ("[Unauthorized Access]"). I worked from the decisions as the work order restates them (H-1, H-2,
   H-3, H-4, H-5, H-7). H-6 is not restated there: not applied.
 
-## 1. H-5 first probe: fenvix-app's GitHub job time
+## 1. H-5: fenvix-app's GitHub job time
 
-UNKNOWN. `GET https://api.github.com/repos/Mircoguidetti/fenvix-app/actions/workflows/test.yml/runs?status=success&per_page=10`
--> HTTP 403 from the session's proxy: "GitHub access to this repository is not enabled for this session ...";
-`gh api` the same; attaching the repository with API access (`add_repo`, access push) was denied by the session's
-permission check ("[Unauthorized Access]"). light-measure has it as UNKNOWN too (G missing).
+255 s DECLARED (median of 5; source: the coordinator's session, which read the GitHub Actions API
+`repos/Mircoguidetti/fenvix-app/actions/runs/<id>/jobs`, the "Tests" job of test.yml, started_at to completed_at,
+GitHub-hosted runners; recorded in the card's "H-5 result"). Runs: 46157738654 249 s, 46156824811 256 s,
+46156398500 255 s, 46152176640 234 s, 46149462248 263 s; all pull_request runs of 2026-11-28, newest head
+2a8f561f745b (not the pin 1542d564). Their "Databases for the tests" step took 42-44 s (68 s once). My own probe from
+this session stays UNKNOWN: HTTP 403 from the session's proxy ("GitHub access to this repository is not enabled for
+this session"), and attaching the repository with API access was denied by the session's permission check.
+
+Against it: lane jobs 1-3 take 1359.9 s (median, MEASURED, the database step to the last command; GitHub's 255 s is
+the whole job, install included): 0.19x, FAR. Our plain serial (201.0 s, same span) is 1.27x.
 
 ## 2. The two numbers (3 lane jobs)
 
@@ -64,7 +70,7 @@ tcp 127.0.0.1:37932" (the test's own local server).
 
 ### Number 2: the job time against GitHub
 
-UNKNOWN against GitHub (H-5). FAR on what can be measured: the lane job is 6.8x SLOWER than serial on this machine, so
+Against GitHub's 255 s (DECLARED, section 1): 0.19x, FAR. On this machine: the lane job is 6.8x SLOWER than serial on this machine, so
 it cannot be 1.5x faster than GitHub unless GitHub's job is over 10 times slower than our serial (nothing suggests it).
 MEASURED, the database step to the last command (the same span in every run), s:
 
@@ -195,3 +201,28 @@ tests, all passed (s1 237, s2 224, s3 144, s4 91, s5 91; light-measure's counts)
 `results/serial-{1,2,3}/`, `results/serialdet-{1,2,3}/`, `results/lanejob-{1,2,3}/` (times, per-step phases, assignment, boundary,
 analysis, decision, merged results, each lane's holds, reporter lines and console). Sensor traces and snapshots stay on
 the machine (s3's lane trace alone is 137 MB gzipped).
+
+## 8. Card amendment 1 (relayed by the coordinator; new-brain 486a5fa): deliveries
+
+### H-8, the pid rewrite: whole token only (`node/src/facts.js` `toRealPid`)
+
+A virtual pid in a string is mapped only when it is the whole value, a token standing alone between whitespace or
+quotes (`kill <vpid>`, `sh -c "kill <vpid>"`), or the pid segment of a `/proc/<vpid>` path. The `/proc` case is kept
+because a must-keep test passes `... && test -d /proc/<pid>` inside a command string (`p1-c-pid-boundaries`, "exec
+command string" / "execSync command string"); without it that test fails. A pid inside a longer token
+(`deploy_x_<vpid>`, `/tmp/t-<vpid>`) stays as the test wrote it. MEASURED:
+- must-pass: the 10-line repro passes under `detjs node-test --det` (`results/h8/repro-before.out`: `database
+  "dett_6586" does not exist`; `results/h8/repro-after.out`: passes); s4 under `detjs --det`, whole serial job
+  (`results/serialdet-h8`): 0 differences in 91 (the 18 pass). s1, rls, s3, s5: 0; s2: 15 (H-9).
+- must-keep: `node --test test/p1-c-virtual-pid.test.js test/p1-c-pid-boundaries.test.js`: 38 tests, 38 pass
+  (`results/h8/p1c.txt`; `npm ci` in `node/` first: its dev dependencies were not installed).
+
+### H-9 probe: s2 with the app clock real
+
+`detjs node-test --det --det-disable=time` (time and timers off; detjs' header: `controls=fs,isolation,net,order,seeds`),
+s2 only, each run after a fresh database step, 3 runs (`results/h9-{1,2,3}`), MEASURED:
+- all 15 pass in every run; s2: 0 differences in 224 in each run;
+- s2's time: 86.1 / 85.7 / 82.6 s (under the default `--det`: 85.6 / 92.2 / 89.8 s; plain serial: 76.1 / 77.0 / 78.0 s);
+- no test still differs, so none goes to WJ on this account.
+Information: detjs' second header line still prints `timers=virtual` with time disabled; the first line (controls) is
+the one that says the timers are off.
