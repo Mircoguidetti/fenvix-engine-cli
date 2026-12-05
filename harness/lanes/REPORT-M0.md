@@ -1675,8 +1675,17 @@ syscalls on fds the map does not know should count as `any`.
 
 #### Pin candidate
 
-802b277 carries stages 1 and 2 and O1. Its toy 11/11 and port 7/7 checks are running on 4.1.12, 5.0.5, 5.1.2 and the
-26432 guard; their results follow when they end.
+802b277 carries stages 1 and 2 and O1. MEASURED, from /srv/cand at 802b277 (files in `scan/crosslane/s2/check-*.txt`
+and `run-*.log`):
+
+| Vitest | toy fixtures | port fixtures |
+|---|---|---|
+| 4.1.12 | 11/11 PASS | 7/7 PASS |
+| 5.0.5 | 11/11 PASS | 7/7 PASS |
+| 5.1.2 | 11/11 PASS | 7/7 PASS |
+| 4.1.12, guard 26432 | 11/11 PASS | 7/7 PASS |
+
+No red on any version; nothing was rerun. 802b277 is the stage-2 pin candidate.
 
 ```
 $ APP=toy TOYV=4.1.12 TOYFIX=fx20 NOWJ=1 C1=1 CUTS=2 ARM=perfile bash harness/lanes/proto/proto_m.sh <OUT> 2   (fdtool's lookup: statx(fd, "", AT_EMPTY_PATH))

@@ -1,0 +1,13 @@
+PASS 1 first-file-only reader unprovable: service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0
+PASS 2 last file, last statement reader unprovable: service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0
+PASS 3 fixed row by file k-1 provable: None
+PASS 4 conditional insert on earlier state unprovable: service fingerprint (canon) differs; read-set: relation public.w differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0
+PASS 5 four balanced cuts and a DNS door not counted: {"S": 8, "cuts": [1, 2, 3, 4, 5, 6, 7], "longest": 0.763815041, "total": 5.542712617, "status": "fits pending doors", "counted": false, "door_kinds": ["DNS"], "ceiling": 7.374822041505203}
+PASS 6 engine: boundary 2 held by the read-set rule, boundary 3 fails by I1: b2: held by the read-set rule: x differ, none read by slice 2 | b3: I1: slice 3 touched public.x, which differed at an earlier boundary held by the read-set rule
+PASS 7 a table the reset empties is not differing: None
+PASS 8 a wrong password is refused in the lane as in serial: serial passed, lane passed
+PASS 9 all-trust service: no password accepted in the lane as in serial: serial passed, lane passed
+PASS 10 the job address not decided (host network): no lane database, the job runs WJ: next wj; JOB -> WJ: no lane database: gateway (docker inspect) 'invalid', job address as the service sees it '127.0.0.1'; WJ tests {'f0': 'passed', 'f1': 'passed'}
+PASS 11 a test file names pg_hba: the job runs WJ: next wj; JOB -> WJ: a test file names pg_hba: /home/runner/toy/v5.1.2/fx11/f1.test.mjs; WJ tests {'f0': 'passed', 'f1': 'passed'}
+PORT FIXTURES 1-7: 7/7 pass
+PORT PASSES Vitest 5.1.2
