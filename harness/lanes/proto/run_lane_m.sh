@@ -167,6 +167,7 @@ while :; do
     continue
   fi
   ht arr $id
+  python3 $H/fdlist.py $R $S > $S/fd-$id.json 2> $S/fd-$id.err   # fd carry-over: every lane process's open fds, first, before the release
   python3 $H/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-$id.txt
   python3 $H/snap.py $S > $S/snap-$id.json
   ss -tuanpH > $S/ss-$id.txt

@@ -333,14 +333,15 @@ def rawabs(path, pid, dfd):
 # - a trace of the older sensor (no exit times, no fd operations) has no map: every fd lookup stays `any`.
 FDON = any(h[0] == 'P' and len(h) > 10 for t, h, p in ev)
 FDMAP, FDUNK, FDLAST = {}, set(), {}
+UNKT = {}   # fd carry-over: per tgid, the last time any of its entries, or its whole table, became unknown
 UNK = ('unk',)
 O_CLOEXEC = 0o2000000; CLONE_FILES, CLONE_THREAD = 0x400, 0x10000
 CLONE_NEW = {0x20000: 'NEWNS', 0x2000000: 'NEWCGROUP', 0x4000000: 'NEWUTS', 0x8000000: 'NEWIPC', 0x10000000: 'NEWUSER',
              0x20000000: 'NEWPID', 0x40000000: 'NEWNET', 0x80: 'NEWTIME'}
 def fd_touch(tg, n, t0, t1):   # I3: an operation on (tg, n) that overlaps an earlier one makes n unknown
     k = (tg, n)
-    if t1 is None: FDMAP.setdefault(tg, {})[n] = UNK; return
-    if FDLAST.get(k, -1) > t0: FDMAP.setdefault(tg, {})[n] = UNK
+    if t1 is None: FDMAP.setdefault(tg, {})[n] = UNK; UNKT[tg] = max(UNKT.get(tg, -1), t0); return
+    if FDLAST.get(k, -1) > t0: FDMAP.setdefault(tg, {})[n] = UNK; UNKT[tg] = max(UNKT.get(tg, -1), t0)
     FDLAST[k] = max(FDLAST.get(k, -1), t1)
 def fd_get(tg, n):
     if not FDON or tg in FDUNK: return UNK
@@ -356,6 +357,7 @@ def fd_op(h):
     def copy(src, dst, cx):
         e = m.get(src, UNK) if tg not in FDUNK else UNK
         m[dst] = UNK if e is UNK else (e[0], cx); fd_touch(tg, src, t0, t1); fd_touch(tg, dst, t0, t1)
+        if e is UNK: UNKT[tg] = max(UNKT.get(tg, -1), t0)
     if op == 'close': m.pop(a0, None); fd_touch(tg, a0, t0, t1)
     elif op == 'close_range':
         for n in [x for x in m if a0 <= x <= a1]:
@@ -372,27 +374,52 @@ def fd_op(h):
 def fd_exec(tg):   # P-B3: an entry survives exec only when its close-on-exec bit is known to be clear
     m = FDMAP.get(tg, {})
     for n in [x for x, e in m.items() if e is UNK or e[1] is not False]: del m[n]
-def fd_fork(par, ch, fl):
+def fd_fork(par, ch, fl, t=-1):
     known = bool(fl >> 63 & 1); fl &= ~(1 << 63)
-    if not known: FDUNK.update((par, ch)); return
+    def unk(*x):
+        FDUNK.update(x)
+        for y in x: UNKT[y] = max(UNKT.get(y, -1), t)
+    if not known: unk(par, ch); return
     if fl & CLONE_THREAD:
-        if not fl & CLONE_FILES: FDUNK.add(par)
+        if not fl & CLONE_FILES: unk(par)
         return
-    if fl & CLONE_FILES: FDUNK.update((par, ch)); return
-    FDUNK.discard(ch); FDMAP[ch] = dict(FDMAP.get(par, {}))
+    if fl & CLONE_FILES: unk(par, ch); return
+    FDUNK.discard(ch); FDMAP[ch] = dict(FDMAP.get(par, {})); UNKT[ch] = UNKT.get(par, -1)
     if par in FDUNK: FDUNK.add(ch)
 DEVFD = re.compile(r'^/dev/fd/(\d+)(/.*)?$')
+# Cross-lane fix, fd carry-over (the addendum after stage 2, rule 10): an access through an fd (read, pread, mmap, the
+# fstat syscall) is no lookup, so an fd opened before a window carries its open's lookups into it. For every file k of a
+# lane: the lookup sets of every entry the map knows in the lane's job processes, at T0 (the end marker of the lane's
+# previous file, or the pre hold for its first file: from there the gap's work is k's, R10-1) and at k's start marker,
+# are k's lookups. The fds the map does not know (missing from it: opened before the record or received unseen; or
+# unknown) are read from the hold's fd list (fdlist.py, at the main's hold between T0 and k's start, before the
+# release): a path in the lane's tree is that path's lookup; a socket, pipe, anon inode or memfd follows today's door
+# rules (no lookup); a file in the lane's engine directory is the engine's; anything else is `any`. An fd the map made
+# unknown after the hold began, a list that is missing or unreadable, or a process born after the hold whose
+# inherited fds no listed ancestor shows, is `any`. read and mmap are not traced.
+TGLANE, BORN, PARENT = {}, {}, {}
+HOLDENT = {}; CSNAP = {}   # (lane, hold id) -> the main's hold time; (file, 'T0' | 'start') -> (time, snapshot)
+def fdsnap(lane):
+    out = {}
+    for tg, l_ in TGLANE.items():
+        if l_ != lane or tg not in JOBPIDS: continue
+        if not FDON or tg in FDUNK: out[tg] = (None, None, None, UNKT.get(tg, -1)); continue
+        m = FDMAP.get(tg, {})
+        kn = {n for n, e in m.items() if e is not UNK}
+        out[tg] = (frozenset().union(*[m[n][0] for n in kn]) if kn else frozenset(), frozenset(kn),
+                   frozenset(n for n, e in m.items() if e is UNK), UNKT.get(tg, -1))
+    return out
 for t, h, p in ev:
     kind = h[0]
     if kind in ('Q', 'R'): continue
     lane = NS.get(h[2])
     if lane is None: continue
-    pid = int(h[3])
+    pid = int(h[3]); TGLANE[pid] = lane
     if kind == 'S': nlproto[(pid, h[4])] = int(h[5]); continue   # M3b: a netlink socket's protocol, by fd
     if kind == 'O': fd_op(h); continue   # cross-lane fix stage 2: the fd map
     if kind == 'F':
         cwd[int(h[4])] = cwd.get(pid); fl = int(h[5], 16) if len(h) > 5 else 0
-        fd_fork(pid, int(h[4]), fl)
+        fd_fork(pid, int(h[4]), fl, t); BORN[int(h[4])] = t; PARENT[int(h[4])] = pid; TGLANE[int(h[4])] = lane
         if fl >> 63 & 1 and any(fl & b for b in CLONE_NEW):   # I1: a clone that makes a new namespace is a door
             door[window(lane)].append('clone with CLONE_%s' % '|CLONE_'.join(v for b, v in CLONE_NEW.items() if fl & b))
         continue
@@ -465,13 +492,18 @@ for t, h, p in ev:
     if sc in ('execve', 'execveat') and ret == 0: continue   # recorded through the exec event
     if path.startswith(ENGINE + '/m/'):
         k, name = path.rsplit('/', 1)[1].split('-', 1); seen.add((k, name))
-        if k == 'start': cur[lane] = name
-        else: cur[lane] = None; last[lane] = name
+        if k == 'start': cur[lane] = name; CSNAP.setdefault((lane, name, 'start'), (t, fdsnap(lane)))
+        else:
+            cur[lane] = None; last[lane] = name
+            if name in LANES[lane] and name != LANES[lane][-1]: CSNAP.setdefault((lane, LANES[lane][LANES[lane].index(name) + 1], 'T0'), (t, fdsnap(lane)))
         continue
     if path == ENGINE + '/ack':
         holdt.setdefault(lane, []).append(t)   # R8-1: a hold (enter time)
         if f == 'pre': prehold[lane] = True    # R10-1: what follows the pre hold is a lookup of the first file
     te = int(h[10]) if len(h) > 10 else None
+    if path == ENGINE + '/hold' and cur[lane] is None:   # fd carry-over: the main's hold (pre, or after a file), entry time
+        hid_ = 'pre' if last[lane] is None else last[lane]; HOLDENT.setdefault((lane, hid_), t)
+        if hid_ == 'pre' and LANES[lane]: CSNAP.setdefault((lane, LANES[lane][0], 'T0'), (t, fdsnap(lane)))
     if path.startswith(ENGINE):
         if sc in OPENS | {'creat'} and ret >= 0: fd_set(pid, ret, (frozenset(), bool(flags & O_CLOEXEC)), t, te)   # an engine path: no lookup
         continue
@@ -525,6 +557,55 @@ for t, h, p in ev:
             if owner:   # P2: a mutating path through a symlink
                 via = crossed[0] if crossed else (suffix_crosses(next(v for k, v in full if k == 's')) if any(k == 's' for k, v in full) else None)
                 if via or SLMISSING: symw[owner].append('%s %s crosses symlink %s' % (sc, q, via))
+CARRY = {}   # file -> (lookups carried, [reasons for `any`])
+def fdtarget(link, R, S):
+    if link is None: return None, 'unreadable link'
+    for pf in ('socket:[', 'pipe:[', 'anon_inode:', '/memfd:'): 
+        if link.startswith(pf): return set(), None
+    if link == R or link.startswith(R + '/'):
+        lp = link[len(R):] or '/'; ps = {lp}
+        if lp.endswith(' (deleted)'): ps.add(lp[:-len(' (deleted)')])
+        r = set()
+        for x in ps:
+            x = pp.normpath(x)
+            if not kernel_object(x) and not (x == ENGINE or x.startswith(ENGINE + '/')): r.add(('p', x))
+        return r, None
+    if link.startswith(S + '/'): return set(), None   # the lane's engine directory (e.g. the runner's console), outside its tree
+    return None, 'outside the lane tree: ' + link[:80]
+for l, fs in LANES.items():
+    for i, k in enumerate(fs):
+        hid = 'pre' if i == 0 else fs[i - 1]; got = set(); why = []
+        t0s, st = CSNAP.get((l, k, 'start'), (None, None)); _, s0 = CSNAP.get((l, k, 'T0'), (None, None)); th = HOLDENT.get((l, hid))
+        if st is None or th is None: CARRY[k] = ({('any', '')}, ['no start marker or no hold in the record']); continue
+        for sn in (s0 or {}, st):
+            for tg, (kl, kn, un, ut) in sn.items():
+                if kl: got |= kl
+        try: dl = json.load(open('%s/%d/fd-%s.json' % (D, l, hid)))
+        except (OSError, ValueError): dl = None
+        if dl is None: CARRY[k] = ({('any', '')}, ['no fd list at hold %s' % hid]); continue
+        Rr, Sr = dl['root'], dl['lanedir']; procs = {int(x): v for x, v in dl['procs'].items()}
+        for u in dl.get('unread', []):
+            if u in JOBPIDS: why.append('fd list of %d unreadable' % u)
+        def links(tg, fds, kn, un, tabunk, ut):
+            for n, link in fds.items():
+                n = int(n)
+                if not tabunk and kn is not None and n in kn: continue   # the map knows it: carried above
+                if (tabunk or (un and n in un)) and ut >= th: why.append('fd %d of %d unknown since after the hold' % (n, tg)); continue
+                r, w = fdtarget(link, Rr, Sr)
+                if w: why.append('fd %d of %d: %s' % (n, tg, w))
+                else: got.update(r)
+        for tg, (kl, kn, un, ut) in st.items():
+            if tg in procs: links(tg, procs[tg], kn, un, kn is None, ut)
+            elif BORN.get(tg, -1) >= th and BORN.get(tg, -1) <= t0s:   # born after the hold began: not in the list
+                if kn is None or un: why.append('%d born after the hold with unknown fds' % tg); continue
+                a = PARENT.get(tg); seen_ = set()
+                while a is not None and a not in procs and a not in seen_: seen_.add(a); a = PARENT.get(a)
+                if a is None or a not in procs: why.append('%d born after the hold, no listed ancestor' % tg); continue
+                aa = st.get(a, (None, None, None, -1)); links(a, procs[a], set(), aa[2], aa[1] is None, aa[3])
+        if why: got.add(('any', ''))
+        CARRY[k] = (got, why)
+for k, (got, why) in CARRY.items():
+    look[k] |= got
 for l, fs in LANES.items():
     prev = snap(l, 'pre') or snap(l, '0')   # I3: the first file's baseline is the hold before the first start marker
     for f in fs:
@@ -646,6 +727,8 @@ for l in LANES:   # R10-2: each lane's teardown, as a file after every file of e
             if other: wj.append('teardown of lane %d (R10-2): %s database port %d while lane(s) %s have database files (%s)' % (l, sc, port, ','.join(str(LANE_OF[f]) for f in other[:1]), ' '.join(other[:3]))); break
         else:
             wj.append('teardown of lane %d (R10-2): %s %s %s:%s' % (l, sc, fam, addr or '(unnamed)', port)); break
+for k in ORDER:
+    if k in CARRY: print('fd carry-over %s: %d lookups carried%s' % (k, len(CARRY[k][0] - {('any', '')}), ('; any: ' + '; '.join(CARRY[k][1][:3]) + (' (and %d more)' % (len(CARRY[k][1]) - 3) if len(CARRY[k][1]) > 3 else '')) if CARRY[k][1] else ''))
 print('JOB ->', 'WJ: ' + ' | '.join(wj) if wj else 'lanes (no WJ trigger)')
 leaked = list(preleak); verdict = {}
 for i, k in enumerate(ORDER):

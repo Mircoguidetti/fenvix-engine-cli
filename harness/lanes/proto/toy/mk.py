@@ -25,6 +25,14 @@ export default async function () {
   if (process.env.TOYFIX === 'fx14') { try { fs.closeSync(fs.openSync('/tmp/' + 'p'.repeat(1295), 'r')); } catch {} }
   // fx20 (cross-lane fix stage 2): the lane-persistent fd server, started in the prelude (toy/fdtool/fdsrv.py)
   if (process.env.TOYFIX === 'fx20') { const { spawn } = await import('node:child_process'); spawn('python3', [new URL('./fx20/fdsrv.py', import.meta.url).pathname], { detached: true, stdio: 'ignore' }).unref(); await new Promise(r => setTimeout(r, 500)); }
+  // fx25 / fx25e (cross-lane fix, fd carry-over): the lane-persistent fd holder (fx25/holder.py), started in the prelude
+  if (process.env.TOYFIX === 'fx25' || process.env.TOYFIX === 'fx25e') {
+    const T = process.env.TOYFIX === 'fx25' ? '/tmp/x' : '/usr/bin/env';
+    if (T === '/tmp/x') fs.writeFileSync('/tmp/x', 'prelude');
+    const { spawn } = await import('node:child_process');
+    spawn('python3', [new URL('./' + process.env.TOYFIX + '/holder.py', import.meta.url).pathname, T], { detached: true, stdio: 'ignore' }).unref();
+    for (let i = 0; i < 100 && !fs.existsSync('/tmp/fx25-pid'); i++) await new Promise(r => setTimeout(r, 50));
+  }
   const c = client(); await c.connect();
   await c.query(`create table if not exists t(id serial primary key, v text); create table if not exists x(id int primary key, v text);
     create table if not exists u(id int primary key); create table if not exists w(id serial primary key, v text)`);
@@ -102,6 +110,15 @@ FIX['fx23'] = 'fx23'
 # separate job process that for 4 s creates and drops tables, spills a sort to disk and runs CHECKPOINT, so files vanish
 # under the reset hold's copy; the body waits for it. Every reset hold must give a canon line.
 FIX['fx24'] = 'fx24'
+# fx25 (cross-lane fix, fd carry-over: the addendum after stage 2; run with 2 lanes, CUTS=2): the prelude writes /tmp/x
+# and starts fx25/holder.py, a lane-persistent job process that opens /tmp/x at once (fd B) and keeps it. f0 (lane 1)
+# rewrites /tmp/x; f1 (lane 1) is plain. f2 (lane 2's first file) has the holder open /tmp/x again (fd A); f3 has it
+# pread fd A (must-fail 1: opened in an earlier lane-2 file); f4 has it pread fd B (must-fail 2: opened in the
+# prelude). The holder takes each command by SIGUSR1 from /tmp/fx25-cmd and answers in /tmp/fx25-out-<cmd>; the file
+# logs what was read ("from f0" in serial, "prelude" in lane 2). f3 and f4 must be UNPROVEN "F0 wrote /tmp/x".
+# fx25e (the must-pass): the same shape on /usr/bin/env, which nothing writes: f2-f4 must be PROVEN.
+FIX['fx25'] = 'fx25'
+FIX['fx25e'] = 'fx25e'
 FX20 = ['F5b', 'F6', 'F7', 'F8', 'F8b', 'F9', 'F9b', 'F9c', 'F9d', 'F10', 'F12']
 # fx13 (engine findings E1): a 2-byte character cut at byte 199. f0 writes '/tmp/sx/' + 100 x 'é' + '/f' + 50 x 'é'
 # (310 bytes) through the relative path from /tmp (cut at 199 on a character boundary); f1 reads it through its absolute
@@ -238,6 +255,39 @@ it('f%d waits for the churn', async () => {
     await globalThis.db.query("insert into w(v) values ('f%d')");
 });
 ''' % (i, i))
+        continue
+    if files in ('fx25', 'fx25e'):
+        os.makedirs(D + '/' + files, exist_ok=True)
+        open(D + '/%s/holder.py' % files, 'w').write('''import os, signal, sys
+T = sys.argv[1]; fds = {'B': os.open(T, os.O_RDONLY)}   # fd B: opened in the prelude, kept
+def on(sig, fr):
+    cmd = open('/tmp/fx25-cmd').read().strip()
+    if cmd == 'open': fds['A'] = os.open(T, os.O_RDONLY); res = 'opened'   # fd A: opened in lane 2's first file
+    else: res = os.pread(fds[cmd], 16, 0).decode('latin-1')   # no lookup: a read through a kept fd
+    with open('/tmp/fx25-out-' + cmd + '.tmp', 'w') as f: f.write(res)
+    os.rename('/tmp/fx25-out-' + cmd + '.tmp', '/tmp/fx25-out-' + cmd)
+signal.signal(signal.SIGUSR1, on)
+with open('/tmp/fx25-pid.tmp', 'w') as f: f.write(str(os.getpid()))
+os.rename('/tmp/fx25-pid.tmp', '/tmp/fx25-pid')
+while True: signal.pause()
+''')
+        ask = '''const ask = async (cmd) => {
+    fs.writeFileSync('/tmp/fx25-cmd', cmd); process.kill(Number(fs.readFileSync('/tmp/fx25-pid', 'utf8')), 'SIGUSR1');
+    for (let i = 0; i < 200; i++) { try { return fs.readFileSync('/tmp/fx25-out-' + cmd, 'latin1'); } catch {} await new Promise(r => setTimeout(r, 50)); }
+    throw new Error('no answer from the holder');
+};'''
+        bodies = ["fs.writeFileSync('/tmp/x', 'from f0');", "", "console.log('FX25 f2 open: ' + await ask('open'));",
+                  "console.log('FX25 f3 fd A (opened in f2) reads: ' + JSON.stringify(await ask('A')));",
+                  "console.log('FX25 f4 fd B (opened in the prelude) reads: ' + JSON.stringify(await ask('B')));"]
+        for i, b in enumerate(bodies):
+            open('%s/%s/f%d.test.mjs' % (D, files, i), 'w').write('''import { it } from 'vitest';
+import fs from 'node:fs';
+%s
+it('f%d', async () => {
+    %s
+    await globalThis.db.query('select 1');
+});
+''' % (ask, i, b))
         continue
     if files == 'fx21':
         os.makedirs(D + '/fx21', exist_ok=True)
