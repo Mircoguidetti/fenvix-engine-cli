@@ -1,0 +1,21 @@
+[package]
+name = "fenvix-light"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Block F speed step 1: the install copy and the database copy at job start (fenvix-light)."
+
+[[bin]]
+name = "fenvix-light"
+path = "src/main.rs"
+
+[dependencies]
+detpy-core = { path = "../detpy-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
