@@ -1,0 +1,65 @@
+{
+ "run": "/home/user/fenvix-engine-cli/harness/lanes/scan/rhold/fix/f2a-notgt/scan",
+ "files": 4,
+ "configured_serial_s": 1.527,
+ "perfile_file_time_sum_s": 1.167960798,
+ "per_file_cost": 0.7648728212180746,
+ "times_s": [
+  0.31755204,
+  0.302513002,
+  0.288700549,
+  0.259195207
+ ],
+ "unflushed": [],
+ "cuts": {
+  "1": {
+   "k": 1,
+   "provable": true,
+   "differing": [],
+   "first_reader": null,
+   "why": null
+  },
+  "2": {
+   "k": 2,
+   "provable": false,
+   "differing": [
+    "public.x"
+   ],
+   "first_reader": [
+    "public.x",
+    2
+   ],
+   "why": "service fingerprint (canon) differs; read-set: relation public.x differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0] -> [2, 1, 0, 0, 1, 0, 0, 0, 1, 1, 3, 0, 0, 0, 0])"
+  },
+  "3": {
+   "k": 3,
+   "provable": true,
+   "differing": [
+    "public.x"
+   ],
+   "first_reader": null,
+   "why": "held by the read-set rule: x differ, none read by slice 2"
+  }
+ },
+ "provable_cuts": 2,
+ "file_doors": {},
+ "file_names": {
+  "F0": "f0.test.mjs",
+  "F1": "f1.test.mjs",
+  "F2": "f2.test.mjs",
+  "F3": "f3.test.mjs"
+ },
+ "job_doors": [],
+ "result": {
+  "S": 2,
+  "cuts": [
+   1
+  ],
+  "longest": 0.8504087579999999,
+  "total": 1.167960798,
+  "status": "does not fit (S < 4)",
+  "counted": false,
+  "door_kinds": [],
+  "ceiling": 1.795607095570387
+ }
+}
