@@ -495,3 +495,26 @@ The coordinator's order (05:05): probe RL1 (e1), a prototype, not an exam run. D
 **4. Reads of `security_events` without an owner filter:** one test. `test/list-pagination.test.ts` "… still flattens `total` next to `items`" (lines 338-362) calls the super-admin route `GET /api/v1/admin/metrics/security-events` (`SUPER_ADMIN_KEY`), which runs the two `WHERE 1=1` statements above: a list of the newest 100 rows and a count of the whole table.
 - The test checks only the response's shape (`'total' in data` is false, the envelope), not its content.
 - So the serial result does not vary with the other files' rows. The rows it reads do vary (F9's and F16's scheduling noise), and that is what closes the cuts before F33.
+
+## RL3 row-level read-set on every item (scan-b, 2026-12-05)
+
+**Parser: not available, so RL3 stopped at step 1.** pglast does not build here because it could not be installed. This session's permission check refused `pip install pglast` with: "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]". Per the launch rules this was not worked around: no other parser was installed and no regex was put in its place.
+- Neither `pglast` nor `pg_query` (libpg_query) is importable on this container (`ModuleNotFoundError`).
+- **Parsed: 0. Unparsed: every statement** (RL1's serial A log alone has 2862 statements on `security_events`; the full logs, serial and fresh-at-k, were not counted further).
+
+**What follows under the order's own rule ("an unparsed statement READS"), on saved data only (MEASURED from scan.json):**
+- **(i) e1 alone clears no statement,** so only the cuts that are already provable count:
+
+  | Run | Provable cuts | S | Longest slice (s) |
+  |---|---|---|---|
+  | rl1-1 | 1 (cut 106, read-set rule) | 1 | 575.3 |
+  | det-1 | 0 | 1 | 598.7 |
+  | det-2 | 1 (cut 106) | 1 | 585.6 |
+
+- **(ii) b-seq adds nothing:** of the 58 / 57 / 56 fingerprint-only cuts, none names only sequences, and no sequence item is named at any cut.
+- **(iii) b-rows is not computed.** The residual rows' writer files need the statement classification this step lacks.
+- Steps 2 to 6 (the differing rows by primary key, CLEARED/READS per statement, INSERT and UPDATE as reads with the catalog's constraints, RL1's 1592 `INSERT … VALUES`) were not run.
+
+**Inputs, for when a parser is available:**
+- RL1 (`/srv/tri/rekey-rl1-1`) has full statement logs for every lane-side Postgres: serial A and B (`rec/1/pg.log`, `rec/2/pg.log`, 71.6 MB each) and every fresh-at-k (`rec/f<k>/pg.log`, e.g. f17 1.9 MB). Bind parameters are included.
+- det-1 and det-2 have **no statement logs**: their harness logs statements only in Probe Q's lane mode (C1 without SCAN), and neither run set it. They cannot be used for RL3.
