@@ -1,0 +1,40 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/runner/toy/v4.1.12[39m
+
+ [32m✓[39m fx35/f01.test.mjs [2m([22m[2m1 test[22m[2m)[22m[32m 28[2mms[22m[39m
+connect: No such file or directory
+ [32m✓[39m fx35/f02.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 716[2mms[22m[39m
+   [33m[2m✓[22m[39m f02 P1a [33m 706[2mms[22m[39m
+connect: No such file or directory
+ [31m❯[39m fx35/f03.test.mjs [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 80[2mms[22m[39m
+[31m   [31m×[31m f03 P1b[39m[32m 77[2mms[22m[39m
+ [32m✓[39m fx35/f04.test.mjs [2m([22m[2m1 test[22m[2m)[22m[32m 28[2mms[22m[39m
+[90mstdout[2m | fx35/f05.test.mjs[2m > [22m[2mf05 P3
+[22m[39mP3 rd32 read: 
+
+ [32m✓[39m fx35/f05.test.mjs [2m([22m[2m1 test[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m fx35/f06.test.mjs [2m([22m[2m1 test[22m[2m)[22m[32m 28[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m fx35/f03.test.mjs[2m > [22mf03 P1b
+[31m[1mError[22m: Command failed: /home/runner/toy/v4.1.12/fx35/fdtool P1b
+connect: No such file or directory
+[39m
+[36m [2m❯[22m fx35/f03.test.mjs:[2m5:5[22m[39m
+    [90m  3|[39m [35mimport[39m { execFileSync } [35mfrom[39m [32m'node:child_process'[39m[33m;[39m
+    [90m  4|[39m [34mit[39m([32m'f03 P1b'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m  5|[39m     execFileSync(new URL('./fdtool', import.meta.url).pathname, ['P1b'…
+    [90m   |[39m     [31m^[39m
+    [90m  6|[39m     [35mawait[39m globalThis[33m.[39mdb[33m.[39m[34mquery[39m([32m'select 1'[39m)[33m;[39m
+    [90m  7|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 21:30:24
+[2m   Duration [22m 10.90s[2m (transform 56ms, setup 415ms, import 76ms, tests 920ms, environment 0ms)[22m
+
+JSON report written to /run/fenvix/out/results.json

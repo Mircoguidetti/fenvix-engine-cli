@@ -1,0 +1,21 @@
+[analyze_m: analyze7 + M3a (unix connect ENOENT is a lookup) + M3c (lane-persistent writes are the lane's) + M4 (one classification); per-file processes 94, lane-persistent 80, lane writes 41 paths]
+hard-link names indexed 669480; job-start symlinks 31915; symlinks made in the job 0; runner main served 237 paths
+lane 1 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner, /home/runner/.npm, /home/runner/.npm/_logs, /home/runner/.npm/_logs/2026-12-05T20_33_39_348Z-debug-0.log, /home/runner/.npm/_logs/2026-12-05T21_27_12_459Z-debug-0.log, /home/runner/toy/v4.1.12/node_modules, /home/runner/toy/v4.1.12/node_modules/.vite-temp, /tmp, /tmp/secsup.sock, /tmp/x
+lane 2 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner, /home/runner/.npm, /home/runner/.npm/_logs, /home/runner/.npm/_logs/2026-12-05T20_33_39_348Z-debug-0.log, /home/runner/.npm/_logs/2026-12-05T21_27_12_523Z-debug-0.log, /home/runner/toy/v4.1.12/node_modules, /home/runner/toy/v4.1.12/node_modules/.vite-temp, /tmp, /tmp/secsup.sock, /tmp/x
+fd carry-over F0: 2 lookups carried
+fd carry-over F1: 2 lookups carried
+fd carry-over OF1: 2 lookups carried
+fd carry-over F2: 2 lookups carried
+fd carry-over F3: 3 lookups carried
+fd carry-over F4: 3 lookups carried
+fd carry-over F5: 4 lookups carried
+fd carry-over F6: 4 lookups carried
+JOB -> WJ: lane 2 runner main exit 1 (prelude or teardown red)
+F0 lane 1 lookups 433 writes 1 leftover 0 -> PROVEN
+F1 lane 1 lookups 401 writes 0 leftover 0 -> PROVEN
+OF1 lane 2 lookups 433 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+F2 lane 2 lookups 405 writes 2 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+F3 lane 2 lookups 409 writes 2 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+F4 lane 2 lookups 404 writes 1 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x) | door: connect unix /tmp/secsup.sock (R9-1: no own-endpoint exemption)
+F5 lane 2 lookups 404 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+F6 lane 2 lookups 405 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
