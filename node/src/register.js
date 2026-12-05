@@ -18,8 +18,16 @@
 // does not reach their tests), and the placement report is written when the worker exits.
 const PW_WORKER = /[\\/]playwright[\\/]lib[\\/](?:worker[\\/]workerProcessEntry|common[\\/]process)\.js$/;
 
+// One placement report per worker process. On Node 20 this module runs twice in a Playwright worker (MEASURED, CI run
+// 47516002867: the same pid reported once with level0 true and again at exit with level0 false): first before the
+// worker set TEST_WORKER_INDEX (which queues the exit-time report), then after it (which installs the controls and
+// reports at once). The first report made is the process's; a later one is skipped.
+const PLACEMENT_DONE = Symbol.for('detjs.playwright.placementReported');
+
 function reportPlacement(controlled) {
   const report = () => {
+    if (globalThis[PLACEMENT_DONE]) return;
+    globalThis[PLACEMENT_DONE] = true;
     const parallelIndex = process.env.TEST_PARALLEL_INDEX;
     if (process.env.DETJS_PLAYWRIGHT_QUIET !== '1') {
       process.stderr.write(`detjs: Playwright worker ${process.env.TEST_WORKER_INDEX} (parallel index ${parallelIndex}): `
