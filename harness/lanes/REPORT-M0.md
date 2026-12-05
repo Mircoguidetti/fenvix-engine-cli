@@ -1182,3 +1182,148 @@ P 211728904525 4026532327 3910 3910 statx 17 4096 0 3f534e8
 P 211735928217 4026532369 3913 3913 statx 17 4096 0 3f534e8
 P 211774254410 4026532327 3910 3910 statx 17 4096 0 3f534e8
 ```
+
+### Follow-up: membership at each fork (a), placing `any` lookups (b), what they free (c)
+
+The coordinator's points come after scan-b's measurement on yourtal (claude/scan-b cc05efcca), which found the two
+causes:
+- **pid reuse into the job set:** 107 forks by non-job parents of numbers already in the job set; lane 1 had 2 pid
+  wraps;
+- **`any` lookups.**
+
+Nothing below is on the branch's proof code. The variants are scratch copies of analyze_m.py
+(`scan/crosslane/scratch-a.diff`, `scratch-b.diff`), run by `scan/crosslane/est.sh`.
+
+#### (a) Membership set at every fork
+
+**The scratch change.** At every fork record:
+- the child takes its parent's membership: added if the parent is in the job set, removed if not (also out of
+  after_setpriv);
+- every record is kept or dropped by the membership its pid has at that record's time (the same loop as today);
+- `JOBPIDS` becomes every pid that was ever the job's, for the later uses (lane-persistent, port holders).
+
+**What could be lost** (code read: gen_sensor2.py, analyze_m.py:234-245):
+- **clone, vfork, threads.** `sched_process_fork` fires for every fork, vfork, clone and clone3, threads included.
+  For a thread, `args.child_pid` is the thread id. Records carry the thread group id (`pid`), so a thread's number
+  in the set changes nothing. No job process is lost.
+- **A fork with no record while the trace is whole.** The fork probe records a fork whose parent's mount namespace
+  is one of the lanes'. Two cases leave no record:
+  - a process that enters a lane's namespace from outside (setns/nsenter). In the engine that is only sensor_start's
+    `nsenter -t … -m true`, before the job starts, and this report's fx18 watcher. Its number keeps whatever
+    membership it had, as today;
+  - a job process that unshares its mount namespace. Its records then fall outside the lanes' namespaces, and
+    `unshare`/`setns` are door syscalls, so the file fails closed as today.
+
+  A `Lost` line makes the trace not whole: WJ.
+- **A process that becomes the job through exec only.** The setpriv rule: the child is forked (and removed from the
+  set), execs setpriv, and is added at its next exec. The order is the same as today: the fork record comes before
+  its exec. The A1a fixtures and the toy calibration are unchanged.
+
+**MEASURED:** on runs without reuse, (a) gives analyze_m.txt **cmp-identical** to the branch on toy fx6, toy fx12,
+rekey 1/4 and A1a fx15 (`scan/crosslane/a-identity.txt`).
+
+**Toy fixture fx18** (`toy/fx18.sh`: a watcher forces pid numbers with `/proc/sys/kernel/ns_last_pid`), MEASURED
+(`scan/crosslane/fx18*`):
+- X = 25584 is a job pid: f0's shell, forked in F0's window by job pid 25583.
+- In F1's window, a helper inside lane 1's mount namespace (not the job's) forks X, which writes
+  `/tmp/fx18-nonjob-written` and `/tmp/fx18-hit`.
+- Then f1's own shell (job pid 25664) forks X again, which writes `/tmp/fx18-real`.
+- pgwhy shows all three forks of 25584. The lane script also forked `date` onto the reused job number 25585: the
+  real-world case.
+
+| File (lane 2) | Branch | (a) | (b) | (a)+(b) |
+|---|---|---|---|---|
+| F2: stats `/tmp/fx18-nonjob-written` (**must pass**: that write is not the job's) | UNPROVEN: the non-job writes, the `any` lookups, a door from a reused pid | UNPROVEN, `any` only | UNPROVEN, the non-job write | **PROVEN** |
+| F3: stats `/tmp/fx18-real` (**must fail**: a job grandchild's write after the reuse) | UNPROVEN | UNPROVEN | UNPROVEN | **UNPROVEN** "F1 wrote /tmp/fx18-real" |
+
+F1's writes go from 5 on the branch to 3 under (a). `/tmp/fx18-hit` and `/tmp/fx18-nonjob-written` are gone. Under
+(a), F1 is still charged with:
+- `/tmp/fx18-real`, the grandchild's real write;
+- `/tmp/fx18-f1-waiting`, f1's own write;
+- `/tmp/fx18-go`, made by the watcher in lane 1's upper. It is charged through the store diff, not by pid.
+
+#### (b) `any` lookups
+
+**Can fd tracking place them?** Partly, and only with sensor work. The sensor records the fd an open returns (the
+P record's `ret`). It records no `close`, `dup`/`dup2`/`dup3`, `fcntl(F_DUPFD)`, `socket`/`pipe`/`accept`/`eventfd`,
+or the fds an exec closes (CLOEXEC). So "the last open that returned fd N" can be stale: N may since have been closed
+and reused by a socket.
+
+`proto/fdshare.py` classes every empty-path dirfd lookup by where the same pid's last open returning that fd was
+(MEASURED, `scan/crosslane/fdshare.txt`):
+
+| Run | Empty-path dirfd lookups | Last open of that fd in the same window | In an earlier window | No recorded open |
+|---|---|---|---|---|
+| capir, 2 lanes, 84942cf | 37959 (statx 37949, utimensat 10) | 37949 (100.0%) | 0 | 10 (the utimensat) |
+| toy fx16/fx18/fx19 | 599 each | 589 (98.3%) | 0 | 10 |
+
+So nearly every fstat follows an open of the same fd, in the same window, by the same pid. Placing it on that open's
+path adds no new lookup: the open is already one. This is an upper bound, since close and dup are not recorded.
+
+What would be left as `any`:
+- the `utimensat(fd, "")` writes (futimens);
+- `.` and `..` with no known cwd (after fchdir);
+- absolute paths ending in `..`.
+
+A sound rule needs the sensor to record `close`, `dup*` and `fcntl(F_DUPFD)` (plus the fd-creating calls, or failing
+closed on an fd of unknown origin).
+
+**The scratch (b)** drops an empty-path dirfd lookup, as if fd tracking had placed it on its own open. It is an
+upper bound, labelled ESTIMATED.
+
+**What the lanes really share:** fx17 prints `/proc/self/mountinfo` from one file in each lane
+(`scan/crosslane/fx17/rec/<n>/console.txt`, MEASURED):
+- **Per lane:**
+  - every data mount is a separate overlay with the lane's own upper (`upperdir=/lanes/<n>/u/<i>`): `/`, so the
+    checkout, `/tmp`, `/var/tmp` and node_modules;
+  - `/dev/shm` (`upperdir=/lanes/<n>/u/shm`);
+  - `/run/fenvix` (the lane's control dir);
+  - `/proc`, in the lane's pid namespace.
+- **Shared:** `/sys`, the cgroup trees and devtmpfs `/dev`. None of them is writable by the job user: fx17's
+  `WRITABLE` lines say `no` for `/dev`, `/dev/mqueue`, `/run`, `/sys/fs/cgroup`, `/var/lib/docker` and `/run/docker`.
+- **Writable by the job:** `/tmp`, `/var/tmp`, `/dev/shm` and the checkout, all private per lane.
+- **The store `/lanes`** is not visible inside the lane's root.
+
+So no path the job can write is physically shared between lanes. The rule must still count a lane-1 write that a
+lane-2 file looks up by its path string, because in the serial run they share it.
+
+**Toy fixture fx19** (MEASURED, `scan/crosslane/fx19*`):
+- f0 (lane 1) writes `/tmp/fx19-shared`, and f1 (lane 1) writes `/tmp/fx19-own`.
+- f2 (lane 2) looks up `fx19-shared` relative to a dirfd of `/tmp`.
+- f3 (lane 2) fstats a dirfd of `/usr` and looks up `bin` relative to it.
+
+| File (lane 2) | Branch | (b) |
+|---|---|---|
+| F2 (**must fail**: a dirfd lookup of a lane-1 path) | UNPROVEN "F0 wrote /tmp/fx19-shared (looked up as ..fx19-shared)" | **UNPROVEN**, the same |
+| F3 (**must pass**: no lookup of a lane-1 path) | UNPROVEN "F0 wrote /tmp/fx19-shared (looked up as any)" | no cross-lane reason left |
+
+F3's one remaining reason is CPython's own `<python>\n._pth` open, a path holding a newline. It fails closed in the
+job by the Amendment 4 rule. That is the fixture's helper (python3 for `dir_fd`), not the cross-lane rule.
+
+Writes to the store `/lanes/<n>` cannot be made by the job: it is not visible in the lane root. They reach `wr[f]`
+only by pid reuse, which is (a).
+
+#### (c) What they would free (ESTIMATED: scratch code on saved traces)
+
+`scan/crosslane/estimates.txt` gives the lane-2 files UNPROVEN under each variant:
+
+| Run | Lane-2 files | Branch | (a) | (b) | (a)+(b) |
+|---|---|---|---|---|---|
+| capir, 2 lanes, 84942cf (this container; 0 pid wraps) | 22 | 22 | 22 | 3 | 3 |
+| rekey 1/4, 2 lanes | 57 | 20 | 20 | 20 | 20 |
+| toy fx16 | 3 | 3 | 3 | 1 (F2, the real fchdir `any`) | 1 |
+| toy fx18 | 3 | 3 | 3 | 3 | 2 |
+
+- **capir.** On this container, (b) alone frees 19 of capir's 22; the 3 left have doors. scan-c's capir trace
+  (22 lane-2 files) and scan-b's yourtal trace (135) had pid wraps, which my runs do not. Their numbers need the
+  same scratch code on their traces:
+
+      git show <this head>:harness/lanes/scan/crosslane/scratch-a.diff | patch -o /tmp/a/analyze_m.py harness/lanes/proto/analyze_m.py
+      (likewise scratch-b.diff, or both), then: python3 <variant>/analyze_m.py <run>/lanes-from-rec
+      or est.sh <run> (it expects the variants under /srv/scratch/{a,b,ab}/proto and e3prep.sh)
+
+  On those traces: (a) alone frees the files whose only reasons are writes of reused pids. (b) alone frees those
+  whose only reason is an `any` from fstat. Files with both need (a)+(b).
+- **rekey 1/4:** its 20 lane-2 UNPROVEN files have no cross-lane reason, so neither change moves it.
+
+No change is made to the branch's proof code. The facts above go to /plan-eng-review.

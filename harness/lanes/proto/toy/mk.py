@@ -67,6 +67,18 @@ FIX['fx15'] = [["select 1"], ["select 1"]]
 # f0 (lane 1) writes /tmp/fx16-written-by-f0; f2 (lane 2) looks up "." after fchdir (cwd unknown to the analysis, so
 # the lookup is kind 'any') and never touches that path. f2 comes out UNPROVEN on f0's write, "looked up as any".
 FIX['fx16'] = 'fx16'
+# fx17 (cross-lane rule, point b): two files, one per lane, each print the lane's /proc/self/mountinfo (and which
+# candidate shared paths the job user can write) to the console, for the report's mount tables.
+FIX['fx17'] = 'fx17'
+# fx18 (cross-lane rule, point a; run by toy/fx18.sh, whose watcher forces pid numbers through ns_last_pid): f0 (lane 1)
+# runs a job child "fx18-job-child" (global pid X). In f1's window a process that is not the job's (forked inside lane
+# 1's mount namespace by the watcher's helper) takes X and writes /tmp/fx18-nonjob-written; then f1's own grandchild
+# takes X again and writes /tmp/fx18-real. f2 (lane 2) stats /tmp/fx18-nonjob-written; f3 stats /tmp/fx18-real.
+FIX['fx18'] = 'fx18'
+# fx19 (cross-lane rule, point b): f0 (lane 1) writes /tmp/fx19-shared, f1 (lane 1) writes /tmp/fx19-own; f2 (lane 2)
+# looks up fx19-shared relative to a dirfd of /tmp (must stay UNPROVEN); f3 (lane 2) fstats a dirfd of /usr and looks
+# up "bin" relative to it (no lookup of a lane-1 path, nor of /tmp: PROVEN once fd-relative empty paths are placed).
+FIX['fx19'] = 'fx19'
 # fx13 (engine findings E1): a 2-byte character cut at byte 199. f0 writes '/tmp/sx/' + 100 x 'é' + '/f' + 50 x 'é'
 # (310 bytes) through the relative path from /tmp (cut at 199 on a character boundary); f1 reads it through its absolute
 # path (byte 199 falls inside an 'é'). f1 must be UNPROVEN: it reads what f0 wrote.
@@ -84,6 +96,51 @@ it('f%d opens a %d-byte path', async () => {
     await globalThis.db.query('select 1');
 });
 ''' % (i, n, json.dumps(path)))
+        continue
+    if files == 'fx17':
+        os.makedirs(D + '/fx17', exist_ok=True)
+        for i in range(2):
+            open(D + '/fx17/f%d.test.mjs' % i, 'w').write('''import { it } from 'vitest';
+import fs from 'node:fs';
+it('f%d prints the lane mount table', async () => {
+    console.log('MOUNTINFO-BEGIN\\n' + fs.readFileSync('/proc/self/mountinfo', 'utf8') + 'MOUNTINFO-END');
+    for (const d of ['/tmp', '/dev/shm', '/dev', '/dev/mqueue', '/run', '/var/tmp', '/sys/fs/cgroup', '/var/lib/docker', '/run/docker', process.cwd()]) {
+        let w = 'no'; try { fs.accessSync(d, fs.constants.W_OK); w = 'yes'; } catch {}
+        console.log('WRITABLE ' + d + ' ' + w);
+    }
+    await globalThis.db.query('select 1');
+});
+''' % i)
+        continue
+    if files == 'fx18':
+        os.makedirs(D + '/fx18', exist_ok=True)
+        body = {0: "execSync(\"sh -c 'sleep 2; : fx18-job-child'\");",
+                1: "fs.writeFileSync('/tmp/fx18-f1-waiting', '1'); execSync(\"sh -c 'i=0; while [ ! -e /tmp/fx18-go ] && [ $i -lt 3000000 ]; do i=$((i+1)); done; sh -c \\\"echo real > /tmp/fx18-real\\\"; :'\");",
+                2: "try { fs.statSync('/tmp/fx18-nonjob-written'); } catch {}",
+                3: "try { fs.statSync('/tmp/fx18-real'); } catch {}"}
+        for i in range(4):
+            open(D + '/fx18/f%d.test.mjs' % i, 'w').write('''import { it } from 'vitest';
+import fs from 'node:fs';
+import { execSync } from 'node:child_process';
+it('f%d', async () => {
+    %s
+    await globalThis.db.query('select 1');
+}, 60000);
+''' % (i, body[i]))
+        continue
+    if files == 'fx19':
+        os.makedirs(D + '/fx19', exist_ok=True)
+        py = lambda d, name: "execFileSync('python3', ['-c', \"import os; fd = os.open('%s', os.O_RDONLY); os.fstat(fd); os.access('%s', os.F_OK, dir_fd=fd)\"]);" % (d, name)
+        body = {0: "fs.writeFileSync('/tmp/fx19-shared', 'x');", 1: "fs.writeFileSync('/tmp/fx19-own', 'x');", 2: py('/tmp', 'fx19-shared'), 3: py('/usr', 'bin')}
+        for i in range(4):
+            open(D + '/fx19/f%d.test.mjs' % i, 'w').write('''import { it } from 'vitest';
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+it('f%d', async () => {
+    %s
+    await globalThis.db.query('select 1');
+});
+''' % (i, body[i]))
         continue
     if files == 'fx16':
         os.makedirs(D + '/fx16', exist_ok=True)

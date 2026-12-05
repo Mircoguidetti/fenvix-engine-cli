@@ -1,0 +1,12 @@
+analyze7: 3 files, PROVEN 0, UNPROVEN 3; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 33; lane-persistent forks: 74
+FP-1: lookups by lane-persistent processes after their pre hold: 100 distinct; network calls: 0
+table writers: 0 files; files with a door: 3
+files red in their lane: 0
+overlap runs: OF0=UNPROVEN
+boundary 2: HELD
+unproven files: 3 of 3; with a network or AF_UNIX door (B4): 3
+  reason x3: door: LIVE lookup /run/docker
+  reason x3: door: LIVE lookup /var/lib/docker
+JOB -> WJ: M6: 3 files unproven (F0: door: LIVE lookup /run/docker | door: LIVE lookup /var/lib/docker)
+trigger counts: {"overlap_unproven": 1, "boundaries_failed": 0, "analyze_m": 0, "prelude_teardown_red": 0, "FP-1a": 0, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}

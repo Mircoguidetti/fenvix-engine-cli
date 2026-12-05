@@ -1,0 +1,51 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/runner/toy/v4.1.12[39m
+
+[90mstdout[2m | fx17/f0.test.mjs[2m > [22m[2mf0 prints the lane mount table
+[22m[39mMOUNTINFO-BEGIN
+198 162 0:43 / / rw,relatime - overlay overlay rw,lowerdir=/,upperdir=/lanes/1/u/1,workdir=/lanes/1/w/1,redirect_dir=on,index=on,uuid=on
+206 198 0:58 / /opt/rclone rw,relatime - overlay overlay rw,lowerdir=/opt/rclone,upperdir=/lanes/1/u/2,workdir=/lanes/1/w/2,redirect_dir=on,index=on,uuid=on
+211 198 0:64 / /opt/env-runner rw,relatime - overlay overlay rw,lowerdir=/opt/env-runner,upperdir=/lanes/1/u/3,workdir=/lanes/1/w/3,redirect_dir=on,index=on,uuid=on
+217 198 0:69 / /opt/claude-code rw,relatime - overlay overlay rw,lowerdir=/opt/claude-code,upperdir=/lanes/1/u/4,workdir=/lanes/1/w/4,redirect_dir=on,index=on,uuid=on
+221 198 0:75 / /mnt/skills/public rw,relatime - overlay overlay rw,lowerdir=/mnt/skills/public,upperdir=/lanes/1/u/5,workdir=/lanes/1/w/5,redirect_dir=on,index=on,uuid=on
+227 198 0:81 / /mnt/skills/examples rw,relatime - overlay overlay rw,lowerdir=/mnt/skills/examples,upperdir=/lanes/1/u/6,workdir=/lanes/1/w/6,redirect_dir=on,index=on,uuid=on
+233 198 0:87 / /run/sandbox-telemetry rw,relatime - overlay overlay rw,lowerdir=/run/sandbox-telemetry,upperdir=/lanes/1/u/7,workdir=/lanes/1/w/7,redirect_dir=on,index=on,uuid=on
+242 198 0:94 / /mnt/sandboxing/model_tools_env/v1/python rw,relatime - overlay overlay rw,lowerdir=/mnt/sandboxing/model_tools_env/v1/python,upperdir=/lanes/1/u/8,workdir=/lanes/1/w/8,redirect_dir=on,index=on,uuid=on
+243 198 0:99 / /proc rw,relatime - proc proc rw
+258 198 0:22 / /sys rw,relatime - sysfs sysfs rw
+259 258 0:28 / /sys/fs/cgroup rw,relatime - tmpfs tmpfs rw,mode=755
+260 259 0:29 / /sys/fs/cgroup/cpu rw,relatime - cgroup cgroup rw,cpu
+261 259 0:30 / /sys/fs/cgroup/cpuacct rw,relatime - cgroup cgroup rw,cpuacct
+262 259 0:31 / /sys/fs/cgroup/cpuset rw,relatime - cgroup cgroup rw,cpuset
+263 259 0:32 / /sys/fs/cgroup/memory rw,relatime - cgroup cgroup rw,memory
+264 259 0:33 / /sys/fs/cgroup/devices rw,relatime - cgroup cgroup rw,devices
+265 259 0:34 / /sys/fs/cgroup/freezer rw,relatime - cgroup cgroup rw,freezer
+266 259 0:35 / /sys/fs/cgroup/blkio rw,relatime - cgroup cgroup rw,blkio
+267 259 0:36 / /sys/fs/cgroup/pids rw,relatime - cgroup cgroup rw,pids
+268 259 0:37 / /sys/fs/cgroup/systemd rw,relatime - cgroup cgroup rw,name=systemd
+269 259 0:38 / /sys/fs/cgroup/unified rw,relatime - cgroup2 cgroup2 rw
+270 258 0:13 / /sys/kernel/tracing rw,relatime - tracefs nodev rw
+271 198 0:6 / /dev rw,relatime - devtmpfs devtmpfs rw,size=8227144k,nr_inodes=2056786,mode=755
+275 271 0:101 / /dev/shm rw,relatime - overlay overlay rw,lowerdir=/dev/shm,upperdir=/lanes/1/u/shm,workdir=/lanes/1/w/shm,redirect_dir=on,index=on,uuid=null
+280 198 7:0 /1/ctl /run/fenvix rw,relatime - ext4 /dev/loop0 rw
+MOUNTINFO-END
+WRITABLE /tmp yes
+WRITABLE /dev/shm yes
+WRITABLE /dev no
+WRITABLE /dev/mqueue no
+WRITABLE /run no
+WRITABLE /var/tmp yes
+WRITABLE /sys/fs/cgroup no
+WRITABLE /var/lib/docker no
+WRITABLE /run/docker no
+WRITABLE /home/runner/toy/v4.1.12 yes
+
+ [32m✓[39m fx17/f0.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 3619[2mms[22m[39m
+   [33m[2m✓[22m[39m f0 prints the lane mount table [33m 3616[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 00:05:44
+[2m   Duration [22m 7.22s[2m (transform 11ms, setup 52ms, import 7ms, tests 3.62s, environment 0ms)[22m
+
+JSON report written to /run/fenvix/out/results.json

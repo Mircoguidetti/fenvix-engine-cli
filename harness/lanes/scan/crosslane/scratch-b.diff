@@ -1,0 +1,10 @@
+--- proto/analyze_m.py	2026-12-04 19:10:32.642910169 +0000
++++ scratch-b/analyze_m.py	2026-12-05 00:00:29.035979204 +0000
+@@ -417,6 +417,7 @@
+             pty.append('%s %s in %s (lane %d)' % (sc, q, f, lane))
+         r = {x for x in full if not (x[0] == 'p' and kernel_object(x[1]))}
+         if real and real != next((v for k, v in full if k == 'p'), None) and not kernel_object(real): r.add(('p', real))   # L3 realpath
++        if path == '' and dfd != -100: r = set()   # SCRATCH (b), upper bound: an fd-relative empty path (fstat) is placed on its fd's own open
+         look[f] |= r
+         nx = nextfile(lane, f)
+         if nx: look[nx] |= r   # R10-1

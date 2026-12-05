@@ -1,0 +1,20 @@
+$ python3 harness/lanes/proto/fdshare.py scan/pgattr/capir-2lanes/rec
+empty-path dirfd lookups: 37959 ({'utimensat': 10, 'statx': 37949})
+  same window        37949  100.0%
+  earlier window         0    0.0%
+  none                  10    0.0%
+$ python3 harness/lanes/proto/fdshare.py scan/crosslane/fx16/rec
+empty-path dirfd lookups: 599 ({'utimensat': 10, 'statx': 589})
+  same window          589   98.3%
+  earlier window         0    0.0%
+  none                  10    1.7%
+$ python3 harness/lanes/proto/fdshare.py scan/crosslane/fx18/rec
+empty-path dirfd lookups: 599 ({'utimensat': 10, 'statx': 589})
+  same window          589   98.3%
+  earlier window         0    0.0%
+  none                  10    1.7%
+$ python3 harness/lanes/proto/fdshare.py scan/crosslane/fx19/rec
+empty-path dirfd lookups: 599 ({'utimensat': 10, 'statx': 589})
+  same window          589   98.3%
+  earlier window         0    0.0%
+  none                  10    1.7%

@@ -1,0 +1,47 @@
+{
+ "counts": {
+  "overlap_unproven": 0,
+  "boundaries_failed": 0,
+  "analyze_m": 0,
+  "prelude_teardown_red": 0,
+  "FP-1a": 1,
+  "FP-1b": 0,
+  "FP-1c": 0,
+  "FP-2": 0,
+  "B4": 1
+ },
+ "wj": [
+  "FP-1 a: F1 (lane 1) wrote /tmp/fx18-f1-waiting; a lane-persistent process looked it up as any",
+  "M6: 2 files unproven (F2: F1 wrote /tmp/fx18-f1-waiting (looked up as any) | F1 wrote /tmp/fx18-go (looked up as any) | F1 wrote /tmp/fx18-hit (looked up as any) | F1 wrote /tmp/fx18-nonjob-written (looked up as /tmp/fx18-nonj)"
+ ],
+ "unproven": [
+  "F2",
+  "F3"
+ ],
+ "verdict": {
+  "F0": [
+   "PROVEN",
+   ""
+  ],
+  "F1": [
+   "PROVEN",
+   ""
+  ],
+  "OF1": [
+   "PROVEN",
+   ""
+  ],
+  "F2": [
+   "UNPROVEN",
+   "F1 wrote /tmp/fx18-f1-waiting (looked up as any) | F1 wrote /tmp/fx18-go (looked up as any) | F1 wrote /tmp/fx18-hit (looked up as any) | F1 wrote /tmp/fx18-nonjob-written (looked up as /tmp/fx18-nonjob-written) | F1 wrote /tmp/fx18-real (looked up as any) | door: connect unix /var/run/postgresql/.s.PGSQL.15432 (R9-1: no own-endpoint exemption) | overlap OF1 wrote /tmp/fx18-f1-waiting (looked up as any)"
+  ],
+  "F3": [
+   "UNPROVEN",
+   "F1 wrote /tmp/fx18-f1-waiting (looked up as any) | F1 wrote /tmp/fx18-go (looked up as any) | F1 wrote /tmp/fx18-hit (looked up as any) | F1 wrote /tmp/fx18-nonjob-written (looked up as any) | F1 wrote /tmp/fx18-real (looked up as /tmp/fx18-real) | overlap OF1 wrote /tmp/fx18-f1-waiting (looked up as any)"
+  ]
+ },
+ "netdoor": [
+  "F2"
+ ],
+ "red": []
+}
