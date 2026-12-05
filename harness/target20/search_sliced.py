@@ -51,11 +51,21 @@ Q11_TERMS = ['"node --test"', '"vitest run"', '"test:integration"', '"prisma mig
 Q11_BASE = "postgres {t} language:YAML path:.github/workflows"
 
 
+Q13_TERMS = ['"fileParallelism: false" filename:vitest.config', '"--test-concurrency=1" filename:package.json',
+             '"--no-file-parallelism" filename:package.json', '"maxWorkers: 1" filename:vitest.config',
+             '"singleFork: true" filename:vitest.config', '"maxWorkers: 1" filename:jest.config',
+             '"--runInBand" "postgres" filename:package.json', '"--runInBand" "pg" filename:package.json']
+Q13_BASE = "{t}"  # q12 terms that hit the 1,000 cap, size-sliced (2026-12-05)
+
+
 def main(qn=8):
     global TERMS, BASE, HITS, SLICES, COUNTS
     if qn == 11:  # size-sliced q10 terms (toward 20 Node apps)
         TERMS, BASE = Q11_TERMS, Q11_BASE
         HITS, SLICES, COUNTS = (os.path.join(OUT, f) for f in ("q11.jsonl", "slices_q11.jsonl", "counts_q11.jsonl"))
+    if qn == 13:
+        TERMS, BASE = Q13_TERMS, Q13_BASE
+        HITS, SLICES, COUNTS = (os.path.join(OUT, f) for f in ("q13.jsonl", "slices_q13.jsonl", "counts_q13.jsonl"))
     os.makedirs(OUT, exist_ok=True)
     logp = os.path.join(S.OUT, "log.txt")
     done = set()
