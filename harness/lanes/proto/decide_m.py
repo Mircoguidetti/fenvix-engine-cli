@@ -27,7 +27,7 @@
 #    hold a door, so the engine goes to WJ without PSR). Else the unproven files, in serial order, are the PSR chain
 #    (the prototype's chain is the unproven files only: no closure with wide members, see the Step 0 report).
 # Writes OUT/next.txt: first line wj, psr or none; for psr the chain's keys follow.
-import io, json, os, re, runpy, sys, contextlib, posixpath as pp
+import glob, io, json, os, re, runpy, sys, contextlib, posixpath as pp
 from collections import Counter
 import builtins as _bi
 def _enc(s): return s.replace('\\', '\\\\').replace('\n', '\\n').replace('\x1f', '\\x1f')
@@ -218,6 +218,11 @@ for l in LANES:
         elif p[0] == 'rack': rk.add(p[1])
     for k in ra:
         if k not in rk: red.append('reset hold over bound: lane %d %s (no release at the lane\'s end)' % (l, k))
+# NF-2: a fingerprint that svcfp.py refused (a name or line holding a control byte) is a WJ reason, named
+for l in LANES:
+    for fn in sorted(glob.glob('%s/%d/rfp-*.txt' % (D, l)) + glob.glob('%s/%d/prefp.txt' % (D, l))):
+        for x in open(fn, errors='replace'):
+            if x.startswith('svcfp fail-closed: '): red.append('lane %d %s: %s' % (l, os.path.basename(fn), x.strip())); break
 # --- B4 and the decision (M6: anything unproven goes to WJ; overlap runs count through their own verdict)
 unp = [f for f in ORDER if verdict.get(f, ('UNPROVEN',))[0] != 'PROVEN']
 netdoor = [f for f in unp if re.search(r'door: (connect|sendto|sendmsg|bind)|job-start port|LIVE lookup', verdict.get(f, ('', ''))[1])]

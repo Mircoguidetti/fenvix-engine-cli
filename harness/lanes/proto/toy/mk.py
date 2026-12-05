@@ -136,6 +136,9 @@ FIX['fx29'] = 'fx29'
 # /tmp/f11path, drops w (made in the prelude, so in the job-start copy) and runs CHECKPOINT, so the lane's overlay holds a
 # whiteout for that file; the copy server's view must not show it.
 FIX['fx30'] = 'fx30'
+# fx31 (NF-2, MF3; 2 lanes, CUTS=1): f0's first beforeEach runs CREATE TABLE "a<newline>item app public.t 0" (x int).
+# Every fingerprint that sees it must refuse (svcfp fail-closed) and the job must go WJ.
+FIX['fx31'] = 'fx31'
 # fx29k (NF-1): as fx29, with the forged head across the first K-piece boundary (the newline at byte 190 of the name).
 FIX['fx29k'] = 'fx29k'
 FX20 = ['F5b', 'F6', 'F7', 'F8', 'F8b', 'F9', 'F9b', 'F9c', 'F9d', 'F10', 'F12']
@@ -274,6 +277,17 @@ it('f%d waits for the churn', async () => {
     await globalThis.db.query("insert into w(v) values ('f%d')");
 });
 ''' % (i, i))
+        continue
+    if files == 'fx31':
+        os.makedirs(D + '/fx31', exist_ok=True)
+        open(D + '/fx31/f0.test.mjs', 'w').write('''import { it, beforeEach } from 'vitest';
+let done = false;
+beforeEach(async () => { if (done) return; done = true; await globalThis.db.query('create table if not exists "a\\nitem app public.t 0" (x int)'); });
+it('f0 makes a table whose name holds a newline', async () => { await globalThis.db.query('select 1'); });
+''')
+        open(D + '/fx31/f1.test.mjs', 'w').write('''import { it } from 'vitest';
+it('f1', async () => { await globalThis.db.query('select 1'); });
+''')
         continue
     if files == 'fx30':
         os.makedirs(D + '/fx30', exist_ok=True)

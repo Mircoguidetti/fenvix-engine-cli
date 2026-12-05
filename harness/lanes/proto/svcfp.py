@@ -16,7 +16,19 @@ def q(db, sql):
     return subprocess.run(['psql', '-h', HOST, '-p', PORT, '-U', USER, '-d', db, '-qAtX', '-c', sql],
                           capture_output=True, text=True, env=ENV, check=True).stdout
 USER0 = os.environ.get('FP_DB', 'rekey')
+# NF-2 (main-eng-review-newline-framing-20261205.md amendment 1): fp2.sh's output is read by lines, so a name holding a
+# byte below 0x20 or 0x7f (a newline could forge an item line) fails the fingerprint closed: "svcfp fail-closed: <why>"
+# and exit 3 (decide_m.py turns the line into a WJ reason). Checked on the names (databases; every relation's schema and
+# name in every database) and on fp2.sh's raw output (any such byte but the line ends).
+def fail(why):
+    print('svcfp fail-closed: ' + why.encode('unicode_escape').decode('ascii')); sys.exit(3)
+CTRL_SQL = "~ '[\\x01-\\x1f\\x7f]'"
+bad = q(USER0, 'select datname from pg_database where datname %s' % CTRL_SQL)
+if bad.strip(): fail('a database name holds a control byte: %r' % bad.strip()[:80])
 dbs = q(USER0, 'select datname from pg_database where datallowconn order by 1').split()
+for db in dbs:
+    bad = q(db, "select n.nspname||'.'||c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname %s or c.relname %s" % (CTRL_SQL, CTRL_SQL))
+    if bad.strip(): fail('a relation name in %s holds a control byte: %r' % (db, bad.strip()[:80]))
 PGC = "select c.oid, c.relfilenode, (%s)::text from pg_class c"
 cols = [x for x in q(USER0, "select attname from pg_attribute where attrelid='pg_class'::regclass and attnum>0 and not attisdropped order by attnum").split()
         if x not in ('relpages', 'reltuples', 'relallvisible', 'relfrozenxid', 'relminmxid')]
@@ -33,7 +45,9 @@ DETAIL = os.environ.get('FP_ITEMS')   # a file: every hashed item, to name what 
 # cap probe harness (patch P2): with an items file, fp2.sh also writes " n=<count(*)>" / " lv=<last_value>" on the item
 # lines (FP_COUNTS); the items file keeps them, the hashes below are taken without them (the same as at the pin)
 fp2 = subprocess.run(['sh', os.path.join(H, 'fp2.sh'), HOST, PORT, USER, USER0], capture_output=True, text=True,
-                     env=dict(ENV, FP_DETAIL='1', **({'FP_COUNTS': '1'} if DETAIL else {})), check=True).stdout.splitlines()
+                     env=dict(ENV, FP_DETAIL='1', **({'FP_COUNTS': '1'} if DETAIL else {})), check=True).stdout.split('\n')   # NF-2: lines end at '\n' only (splitlines also splits on U+0085, U+2028)
+if fp2 and fp2[-1] == '': fp2.pop()
+if re.search(r'[\x00-\x09\x0b-\x1f\x7f]', '\n'.join(fp2)): fail('fp2.sh printed a control byte inside a line')
 if DETAIL: open(DETAIL, 'w').write('\n'.join(fp2) + '\n')
 fp2 = [re.sub(r' (n|lv)=\S*$', '', x) if x.startswith('item ') else x for x in fp2]
 for db in dbs:
