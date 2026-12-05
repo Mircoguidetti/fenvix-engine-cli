@@ -13,7 +13,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const Base = require(process.env.JLANES_BASE_ENV);
+const baseModule = require(process.env.JLANES_BASE_ENV);
+// a project's environment exports the class; jest-environment-node exports it as TestEnvironment
+const Base = baseModule.TestEnvironment || baseModule.default || baseModule;
 const DIR = process.env.JLANES_DIR || '';
 const ROOT = process.env.JLANES_ROOT || process.cwd();
 

@@ -105,8 +105,27 @@ def proxy_mark():
     return json.loads(data)
 
 
+
+def sockets():
+    """The lane's listening sockets (M0 R8-1: the socket table at the hold before a window): TCP ports and unix paths."""
+    tcp, unix = set(), set()
+    try:
+        for ln in subprocess.run(['ss', '-tlnH'], capture_output=True, text=True).stdout.splitlines():
+            p = ln.split()
+            if len(p) >= 4:
+                tcp.add(int(p[3].rsplit(':', 1)[1]))
+        for ln in subprocess.run(['ss', '-xlH'], capture_output=True, text=True).stdout.splitlines():
+            p = ln.split()
+            if len(p) >= 5 and p[4].startswith(('/', '@')):
+                unix.add(p[4])
+    except Exception:   # noqa: BLE001 -- no table: c0.py then treats every connect of the window as a door
+        return None
+    return {'tcp': sorted(tcp), 'unix': sorted(unix)}
+
 def snapshot(kind):
     s = {}
+    if kind == 'S':
+        s['ss'] = sockets()
     if os.environ.get('CTL_ONLY_PROXY') == '1':
         # J-7: the serial reference with the proxy's per-connection hashes per file and nothing else (cheap holds)
         s['proxy'] = proxy_mark()

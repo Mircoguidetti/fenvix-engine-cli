@@ -8,8 +8,9 @@ lookup of the next file) -- by any process of the job:
   db        127.0.0.1:5432, the lane's proxied database port                         -> C0 holds (Amendment 1)
   redis     127.0.0.1:6379, the lane's own Redis                                      -> a lane service, not a door
   own       a loopback port, or a unix socket path, that a process of the job BOUND (return 0) inside this same
-            window -- exactly, or with port 0 when the connected port is in the ephemeral range -- and no process
-            that bound a matching endpoint in an EARLIER window is still alive at the connect (a leftover)
+            window -- exactly, or with port 0 when the connected port is in the ephemeral range -- and that was NOT
+            listening in the lane's socket table at the file's S hold (M0 R8-1: an endpoint already there when the file
+            started is a leftover of something earlier, so a door). No socket table at the hold: door.
   lookup    AF_UNIX connect that returned ENOENT (M0 M3a: a path lookup, nothing answered)
   door      everything else: a loopback endpoint the file did not bind in its window (a leftover of an earlier file
             included), DNS (:53), any non-loopback address, /var/run/docker.sock, a unix socket not bound in the window
@@ -27,15 +28,16 @@ try:
 except OSError:
     lo, hi = 32768, 60999
 
-# file windows
-S, win = {}, []
+# file windows, with the socket table at each S hold
+S, SS, win, table = {}, {}, [], []
 for l in open(HOLDS):
     r = json.loads(l)
     if r['kind'] == 'S':
         S[r['key']] = r['t'] / 1e9
+        SS[r['key']] = r.get('ss')
     elif r['kind'] == 'E' and r['key'] in S:
-        win.append((S.pop(r['key']), r['t'] / 1e9, r['key']))
-win.sort()
+        win.append((S.pop(r['key']), r['t'] / 1e9, r['key'], SS.pop(r['key'], None)))
+win.sort(key=lambda w: w[0])
 starts = [w[0] for w in win]
 
 
@@ -124,13 +126,19 @@ for t, pid, call, ep, res in events:
             why[key].append('%s %s:%d' % ('DNS' if port == 53 else 'network', addr, port))
             continue
     mine = [b for b in binds if b[2] == w and b[0] <= t and matches(b[3], ep)]
-    leftover = [b for b in binds if b[2] is not None and b[2] < w and matches(b[3], ep) and alive_until.get(b[1], float('inf')) >= t]
+    tab = win[w][3]
+    if tab is None:
+        leftover = True
+    elif ep[0] == 'unix':
+        leftover = ep[1] in tab['unix'] or ('@' + ep[1]) in tab['unix']
+    else:
+        leftover = ep[2] in tab['tcp']
     if mine and not leftover:
         per[key]['own'] += 1
     else:
         per[key]['door'] += 1
         label = ep[1] if ep[0] == 'unix' else '%s:%d' % (ep[1], ep[2])
-        why[key].append('%s %s' % (label, 'a leftover of an earlier file' if leftover else 'not bound in this window'))
+        why[key].append('%s %s' % (label, ('listening before the file started (a leftover)' if tab is not None else 'no socket table at the hold') if leftover else 'not bound in this window'))
 
 doors = sorted(k for k in per if per[k]['door'])
 print('files with a window: %d; files with a door (serial path): %d' % (len(win), len(doors)))

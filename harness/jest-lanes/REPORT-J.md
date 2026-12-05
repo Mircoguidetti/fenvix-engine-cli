@@ -296,3 +296,23 @@ serial path whatever the database says.
 - Or a per-file database state the suite itself guarantees (a reset), which backenly does not have.
 - C0's doors: the loopback servers and `initdb` clusters a test starts need the M0 bind-in-window rule (R9-1/R9-2), and
   DNS needs the job's resolver inside the lane.
+
+### The 2 `tenancy-migration` differences: caused by the lane, deterministic (classification, Amendment 4 J-7)
+
+The first three files of the order (`regional-bootstrap`, `project-region`, `tenancy-migration`), twice in plain
+serial (`run_serial.sh`, host) and twice in a lane (`lane.sh`), MEASURED:
+
+| run | regional-bootstrap | project-region | tenancy-migration |
+|---|---|---|---|
+| serial 1, 2 | failed (1, PostgREST) | passed | **passed** |
+| lane 1, 2 | failed (1, PostgREST) | passed | **failed (2)** |
+
+So the 2 differences are not a flake: the lane makes them, every time. That is a **false red of ours** and must be
+fixed (Amendment 4). What is known so far: the failing assertions are on the grants the test sees for role
+`authenticated` on its table `notes` (`before.carried` already holds INSERT/UPDATE/DELETE in the lane: a schema
+registration ran before the test's snapshot); the file starts its own `initdb` cluster. Two variables differ between
+the arms and are being separated: the lane's own environment (network namespace, private `/tmp`, the proxy, the
+lane's Postgres copy) and the holds (synchronous, they stop the worker's event loop). Also seen: the two arms ran the
+files in a different order (serial: regional, tenancy, project-region; lane: regional, project-region, tenancy --
+Jest's sequencer orders by the durations it cached in `/tmp`, which the lane's private `/tmp` does not have), but the
+full one-lane run had the same order as serial and still failed, so order alone does not explain it.

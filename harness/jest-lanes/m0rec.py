@@ -50,6 +50,12 @@ def ht(ev, key):
         f.write('%s %s %d\n' % (ev, key, now()))
 
 
+def hj(kind, f, **kw):
+    """holds.jsonl, ctl.py's format (kind, key, t), for c0.py."""
+    with open(os.path.join(D, 'holds.jsonl'), 'a') as out:
+        out.write(json.dumps(dict(kind=kind, key=f, t=now(), **kw)) + '\n')
+
+
 def proxy_mark():
     c = socket.socket(socket.AF_UNIX)
     c.connect(os.path.join(D, 'proxy.sock'))
@@ -115,6 +121,23 @@ def fingerprint_copy(key):
         shutil.rmtree(c, ignore_errors=True)
 
 
+
+def sockets():
+    """The lane's listening sockets (M0 R8-1: the socket table at the hold before a window): TCP ports and unix paths."""
+    tcp, unix = set(), set()
+    try:
+        for ln in subprocess.run(['ss', '-tlnH'], capture_output=True, text=True).stdout.splitlines():
+            p = ln.split()
+            if len(p) >= 4:
+                tcp.add(int(p[3].rsplit(':', 1)[1]))
+        for ln in subprocess.run(['ss', '-xlH'], capture_output=True, text=True).stdout.splitlines():
+            p = ln.split()
+            if len(p) >= 5 and p[4].startswith(('/', '@')):
+                unix.add(p[4])
+    except Exception:   # noqa: BLE001 -- no table: c0.py then treats every connect of the window as a door
+        return None
+    return {'tcp': sorted(tcp), 'unix': sorted(unix)}
+
 def stats(name):
     s = readset.stats('127.0.0.1', '15432', 'postgres', PW, DB)
     json.dump(s, open(os.path.join(D, 'stats-%s.json' % name), 'w'))
@@ -158,6 +181,7 @@ def main():
                 last_main = 'pre'
                 ht('ack', 'pre')
             elif kind == 'S':
+                hj('S', f, ss=sockets())
                 if MODE == 'serial' and f not in keys:
                     keys[f] = 'F%d' % len(keys)
                 started.append(f)
@@ -168,6 +192,7 @@ def main():
                 fingerprint_copy(key)
                 ht('rack', key)
             elif kind == 'E':
+                hj('E', f)
                 key = keys.get(f, 'X-' + f.replace('/', '_'))
                 ht('arr', key)
                 if MODE == 'serial':
