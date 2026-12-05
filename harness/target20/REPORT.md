@@ -1,6 +1,6 @@
 NOT DONE
 
-# Target 20 — report (built at b3caedb56, branch claude/target-20)
+# Target 20 — report (built at c62c7ee5c, branch claude/target-20)
 
 Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30 min; serial today; Postgres in the test job; Jest, Vitest, node:test or pytest; a real, active application with human contributors; the app is a company's product (Organization owner + a paid offer, evidence URL). Pays-for-CI is information only. No category race: all categories ranked together by DECLARED, longest first.
 
@@ -143,10 +143,10 @@ Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30
 ## Search, pool and reads
 
 - Wave 1 (q1-q6 search, commit 94ed5371f): rows 496; its report is in that commit.
-- Wave 2 pool: `hits/q7.jsonl`, 100150 repositories from dbsc@85b36b24 (postgres x runner-term pairs; `import_pool.py`). A0 read so far: 102479.
+- Wave 2 pool: `hits/q7.jsonl`, 100150 repositories from dbsc@85b36b24 (postgres x runner-term pairs; `import_pool.py`). A0 read so far: 103336.
 - Sources: q1-q6 (GitHub code search), dbsc@85b36b24 (wave 2).
 
-Decisions over all rows: dropped 1646, excluded 152, fail 6608, qualifies 9, unknown 2.
+Decisions over all rows: dropped 1647, excluded 153, fail 7010, qualifies 9, unknown 2.
 
 Read errors (unknown, never a fail; one retry each): 1 — [LCNINE/almondyoung-server](https://github.com/LCNINE/almondyoung-server) (read error (retry pending)).
 Other unknowns (not read yet, e.g. homepage): 1.
@@ -344,6 +344,12 @@ Other unknowns (not read yet, e.g. homepage): 1.
 | 247 | A | 241 | results/247.jsonl, 241 lines |
 | 248 | B | 50 | results/248.jsonl, 50 lines |
 | 249 | B | 2 | results/249.jsonl, 2 lines |
+| 250 | A0 | 857 | results/250.jsonl, 857 lines |
+| 251 | A | 300 | results/251.jsonl, 300 lines |
+| 252 | A | 104 | results/252.jsonl, 104 lines |
+| 253 | B | 3 | results/253.jsonl, 3 lines |
+| 254 | A0 | 3000 | no result |
+| 255 | A0 | 2053 | no result |
 
 # T3 extension: company-backed serial-on-purpose suites
 
