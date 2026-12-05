@@ -80,3 +80,33 @@ export default class R extends Base {
 `,
   }));
 });
+
+// SK2-8 / SK2-9 (code review round 2, amendment): two non-concurrent tests that overlap (sibling suites under
+// describe.concurrent, each test { concurrent: false }; the order fixed by promises) get their own records, the
+// outcomes Vitest gives, and the mark uncontrolled.overlap: never IDENTICAL in detjs verify; a plain test stays stable.
+test(`[vitest ${V}] probe 4: overlapping non-concurrent tests: Vitest's outcomes, never IDENTICAL`, T, () => {
+  const body = `
+let ra; let rb; const pa = new Promise((r) => { ra = r; }); const pb = new Promise((r) => { rb = r; });
+describe.concurrent('outer', () => {
+  describe('s1', () => {
+    V.afterEach(async () => { await pb; });
+    test('a', { concurrent: false }, () => { ra(); });
+  });
+  describe('s2', () => {
+    V.beforeAll(async () => { await pa; });
+    test('b', { concurrent: false }, () => { rb(); });
+  });
+});
+test('c plain', () => { expect(1).toBe(1); });`;
+  const r = run(V, 'probe4-overlap', body);
+  check(r);
+  const env = { ...process.env };
+  for (const k of ['CI', 'GITHUB_ACTIONS', 'DETJS', 'NODE_OPTIONS']) delete env[k];
+  for (const n of ['1', '2']) {
+    const x = spawnSync(process.execPath, [BIN, 'vitest', 'run', '--det', '--det-epoch=2026-12-05T00:00:00Z', `--det-trace=t${n}.jsonl`], { cwd: r.dir, encoding: 'utf8', env, timeout: 180000 });
+    assert.equal(x.status, 0, `${x.stdout}\n${x.stderr}`);
+  }
+  const v = spawnSync(process.execPath, [BIN, 'verify', 't1.jsonl', 't2.jsonl', '--json'], { cwd: r.dir, encoding: 'utf8', env, timeout: 180000 });
+  const by = Object.fromEntries(JSON.parse(v.stdout).tests.map((t) => [t.nodeid.split('::').pop(), t.status]));
+  assert.deepEqual(by, { a: 'not-proven', b: 'not-proven', 'c plain': 'stable' }, v.stdout.slice(0, 3000));
+});

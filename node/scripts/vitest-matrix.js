@@ -13,7 +13,8 @@ const ROOT = process.env.DETJS_VITEST_MATRIX || path.join(__dirname, '..', 'test
 const PINS = {
   '2.1.9': { vitest: '2.1.9', vite: '5.4.21' },
   '3.2.4': { vitest: '3.2.4', vite: '7.3.8' },
-  '4.0.0': { vitest: '4.0.0', vite: '7.3.8' },
+  // vite 7.3.8 made Vitest 4.0.0 find no test ("Unknown method: getBuiltins"); 7.1.12 runs it
+  '4.0.0': { vitest: '4.0.0', vite: '7.1.12' },
   '4.1.1': { vitest: '4.1.1', vite: '8.4.1' },
   '5.1.0': { vitest: '5.1.0', vite: '7.3.8' },
 };

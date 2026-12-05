@@ -135,9 +135,12 @@ describe.concurrent('outer', () => {
 });`],
 };
 const re = process.env.CASE ? new RegExp(process.env.CASE) : null;
+// Vitest 5 has no test.sequential: those cases fail to collect in both arms there (a vacuous match before the harness
+// required a plain result), so they run on 2-4 only (gated here when copied into node/test)
+const NEEDS_SEQUENTIAL = (b) => /test\.sequential\(/.test(b);
 for (const [name, [body, cfg]] of Object.entries(CASES)) {
   if (re && !re.test(name)) continue;
-  test(`[vitest ${V}] ${name}`, T, () => {
+  test(`[vitest ${V}] ${name}`, { ...T, skip: Number(V.split('.')[0]) >= 5 && NEEDS_SEQUENTIAL(body) && 'no test.sequential in Vitest 5' }, () => {
     const r = run(V, `r2-${name}`, body, cfg);
     const info = `\nplain vitest: ${JSON.stringify(r.plain)} exit ${r.plainStatus}\nvitest under detjs: ${JSON.stringify(r.vit)}\n`
       + `det-outcomes: ${JSON.stringify(r.det)}\ntrace: ${JSON.stringify(r.trace)}\ndetjs exit ${r.status}\n${r.out.slice(-1500)}`;

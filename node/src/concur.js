@@ -99,6 +99,16 @@ function within(ctx, fn) {
   return ALS.run(ctx, () => { sync(); return fn(); });
 }
 
+/**
+ * Run `fn` in the serial state (no concurrent context): the serial test record, for code whose asynchronous flow may
+ * carry a concurrent context it did not start (SK2-8: a non-concurrent test overlapped by one that began in its own
+ * context, src/vitest/shell.js).
+ */
+function serial(fn) {
+  if (ACTIVE.size === 0) return fn();
+  return ALS.run(undefined, () => { sync(); return fn(); });
+}
+
 /** The test of `ctx` ended (after its events were written): the context is no longer active. */
 function finish(ctx) {
   ctx.done = true;
@@ -131,4 +141,4 @@ function currentCtx() {
   return current;
 }
 
-module.exports = { register, sync, begin, create, within, finish, store, bind, active, currentCtx, ALS };
+module.exports = { register, sync, begin, create, within, finish, store, bind, active, currentCtx, ALS, serial };

@@ -7,8 +7,8 @@
 // The matrix: one npm project per version under DETJS_VITEST_MATRIX (default node/test/.vt), <root>/<version>/
 // node_modules/vitest, installed by scripts/vitest-matrix.js (run by `npm test` first) with the exam machine's pins.
 // SK2-4: a version that is not installed FAILS (a fixture that does not run is not a fixture).
-// r2-cases.test.js (code review round 2) is not in the list: its overlap cases still read `error` where Vitest says
-// failed or passed (an engine red, no false green; at 0b8bca821 too), pending the coordinator's decision.
+// r2-cases.test.js (code review round 2): the overlap cases, with SK2-8 (an overlapping non-concurrent test in its own
+// context) equal to Vitest on every version.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -17,7 +17,7 @@ const { spawnSync } = require('node:child_process');
 
 const ROOT = process.env.DETJS_VITEST_MATRIX || path.join(__dirname, '.vt');
 const VERSIONS = (process.env.DETJS_VITEST_VERSIONS || '2.1.9,3.2.4,4.0.0,4.1.1,5.1.0').split(',');
-const FILES = ['skip-cases.test.js', 'skip-cases-2.test.js', 'skip-probes.test.js', 'r2-probe1-variants.test.js'];
+const FILES = ['skip-cases.test.js', 'skip-cases-2.test.js', 'skip-probes.test.js', 'r2-probe1-variants.test.js', 'r2-cases.test.js'];
 
 for (const v of VERSIONS) {
   const installed = fs.existsSync(path.join(ROOT, v, 'node_modules', 'vitest', 'package.json'));

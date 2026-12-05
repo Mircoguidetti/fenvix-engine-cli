@@ -175,7 +175,7 @@ function makeRunner(Base, realm = globalThis) {
       // hook maps the closures of their beforeAll / beforeEach and what those hold (an app per file): a single fork
       // grew about twice as fast as without detjs and ran out of heap (rekey, exam 2026-12-05: 6 GB after 228 of 444
       // files; heap snapshots: the retained suites' path was DetRunner.__det.ids)
-      this.__det = { active: c.active, ids: new WeakMap(), ctx: new WeakMap(), fileOf: new WeakMap(), testsOf: new Map(), root: process.env.DETJS_ROOT || config.root, opened: null, open: new Set(), realm };
+      this.__det = { active: c.active, ids: new WeakMap(), ctx: new WeakMap(), fileOf: new WeakMap(), testsOf: new Map(), root: process.env.DETJS_ROOT || config.root, opened: null, open: new Set(), realm, overlapped: new WeakSet() };
       if (c.active) {
         controls.installProcess();
         controls.installRealm(realm, { sameRealm: realm === globalThis });
@@ -268,11 +268,25 @@ function makeRunner(Base, realm = globalThis) {
     }
 
     async onBeforeRunTask(test) {
-      // SK-1: a test left open by a path that skips onAfterRunTask (Vitest's pending return) ends when another begins
-      if (this.__det.active && test.type === 'test') this.__closeOpen((t) => t !== test && !t.concurrent, true);
-      // a concurrent test (test.concurrent, describe.concurrent, sequence.concurrent): its own Level 0 context, entered
-      // before the first await so that the hooks, the test and everything they start run in it (src/concur.js)
-      if (this.__det.active && test.concurrent && test.type === 'test' && !this.__det.ctx.has(test)) {
+      let overlap = null;
+      if (this.__det.active && test.type === 'test') {
+        // SK-1 / SK2-1: a test left open by Vitest's pending return (skip) ends when another begins, as skipped
+        this.__closeOpen((t) => t !== test && !t.concurrent && t.result && t.result.state === 'skip', true);
+        // SK2-8: another non-concurrent test is still open with any other state (two non-concurrent tests that overlap:
+        // sibling suites under describe.concurrent or sequence.concurrent). This one begins in its own context, as a
+        // concurrent test does; the open one keeps the serial record until its own end (SK2-2) or its suite's end
+        // (SK2-1). Both are marked uncontrolled.overlap (never IDENTICAL): they lose proof, never a correct outcome.
+        if (!test.concurrent) {
+          for (const t of this.__det.open) {
+            if (t !== test && !this.__det.ctx.get(t)) { overlap = t; break; }
+          }
+        }
+      }
+      if (overlap) { this.__det.overlapped.add(overlap); this.__det.overlapped.add(test); }
+      // a concurrent test (test.concurrent, describe.concurrent, sequence.concurrent), or an overlapping one (SK2-8): its
+      // own Level 0 context, entered before the first await so that the hooks, the test and everything they start run
+      // in it (src/concur.js)
+      if (this.__det.active && (test.concurrent || overlap) && test.type === 'test' && !this.__det.ctx.has(test)) {
         const cid = this.__det.ids.get(test) || `${test.file ? qualified(fileIdOf(test.file, this.__det.root), this.config.name) : '?'}::${test.name}`;
         this.__det.ctx.set(test, concur.begin(cid, () => { STATE.initConcurrent(cid); if (CAP) CAP.setCtx('t'); }));
         this.__det.open.add(test);
@@ -296,6 +310,8 @@ function makeRunner(Base, realm = globalThis) {
 
     __end(test, id, outcome) {
       this.__det.open.delete(test);
+      // SK2-8: a test that overlapped another non-concurrent test: its record says so (never IDENTICAL)
+      if (this.__det.overlapped.has(test)) STATE.recordAt('other', 'uncontrolled.overlap', '<detjs>', 'two non-concurrent tests ran at the same time (SK2-8)');
       const fp = STATE.endTest(outcome);
       if (CAP) {
         CAP.testEnd(id, outcome, ((test.result && test.result.duration) || 0) / 1000, fp);
@@ -330,9 +346,12 @@ function makeRunner(Base, realm = globalThis) {
         // files' end read pass, fail and skip as final.
         const outcome = (atBegin ? { skip: 'skipped' } : { skip: 'skipped', fail: 'failed', pass: 'passed' })[st] || 'interrupted';
         const ctx = this.__det.ctx.get(t);
-        if (ctx) this.__endConcurrent(t, ctx, outcome);
-        else if (STATE.testId !== null && STATE.testId === (this.__det.ids.get(t) || STATE.testId)) this.__end(t, STATE.testId, outcome);
-        else this.__det.open.delete(t);
+        if (ctx) { this.__endConcurrent(t, ctx, outcome); continue; }
+        // the serial record, in the serial state (SK2-8: an overlapping test's context may be the current one)
+        concur.serial(() => {
+          if (STATE.testId !== null && STATE.testId === (this.__det.ids.get(t) || STATE.testId)) this.__end(t, STATE.testId, outcome);
+          else this.__det.open.delete(t);
+        });
       }
     }
 
@@ -365,14 +384,19 @@ function makeRunner(Base, realm = globalThis) {
       if (hasAroundEach(test, this.__det.realm)) return;
       const ctx = this.__det.ctx.get(test);
       if (ctx) this.__endConcurrent(test, ctx, 'skipped');
-      else if (this.__ownRecord(test)) this.__end(test, STATE.testId, 'skipped');
+      else concur.serial(() => { if (this.__ownRecord(test)) this.__end(test, STATE.testId, 'skipped'); });
     }
 
     onAfterRunTask(test) {
       const ctx = this.__det.active ? this.__det.ctx.get(test) : undefined;
       if (ctx) this.__endConcurrent(test, ctx, outcomeOf(test));
-      else if (this.__det.active && this.__ownRecord(test)) this.__end(test, STATE.testId, outcomeOf(test));
-      else if (this.__det.active) this.__det.open.delete(test); // its record was already ended (another test began)
+      else if (this.__det.active) {
+        // the serial record, in the serial state (SK2-8: this flow may carry an overlapping test's context)
+        concur.serial(() => {
+          if (this.__ownRecord(test)) this.__end(test, STATE.testId, outcomeOf(test));
+          else this.__det.open.delete(test); // its record was already ended
+        });
+      }
       if (super.onAfterRunTask) return super.onAfterRunTask(test);
       return undefined;
     }

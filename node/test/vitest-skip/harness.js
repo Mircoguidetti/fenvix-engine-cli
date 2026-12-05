@@ -55,6 +55,9 @@ function run(version, name, body, cfg, files) {
   } catch { trace = null; }
   try { vit = vitestStates(path.join(dir, 'v.json')); } catch { /* none */ }
   try { plain = vitestStates(path.join(dir, 'plain.json')); } catch { /* none */ }
+  // plain Vitest that ran no test is no reference (a Vitest that cannot start in this install gave {} on both sides,
+  // and the cases matched vacuously: 4.0.0 with vite 7.3.8, 2026-12-05): a missing result, which the cases fail on
+  if (plain && Object.keys(plain).length === 0) plain = null;
   return { dir, status: r.status, plainStatus: p.status, det, trace, vit, plain, out: `${r.stdout}\n${r.stderr}` };
 }
 
