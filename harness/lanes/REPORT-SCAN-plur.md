@@ -406,3 +406,22 @@ The coordinator's check (01:55) follows M0's O1 finding (REPORT-M0.md "O1 unlogg
 Since there is no unlogged relation at any hold, there is no held boundary or provable cut to list for O1 'u'.
 
 **Files read:** every `rfp-*.items` and `prefp.items` under the rec directories of the saved runs: /srv/scan-c/plur (the scan of record), /srv/scan-c/plur-run1-pullfail, /srv/scan-c/plur-run2-analyzecrash, /srv/tri/plur-probe-1, /srv/tri/plur-r2 (triangle engine-1..3), /srv/tri/plur-p84 (probe on 84942cf), /srv/det/plur-1 (determinism probe). That is 131 items files, 414 `unlogged=` lines, every one `unlogged=0`. The read was with `nice -n 19`, during a gap of the unitae run.
+
+## Determinism counterfactuals
+
+The coordinator's computation (02:52) uses only the saved determinism run, /srv/det/plur-1, and ran under `nice -n 19`.
+- **Method:** classes.py's own probe_mode and combine, imported unchanged, with the item names unquoted (as outcome_unquoted.py).
+- **Rule:** classes.outcome's own. A cut that fails on the fingerprint only, by classes.py's `fp_only`, becomes provable when every differing item it names is in the removed classes. S comes from scan.largest.
+- **Status:** MEASURED from the saved run; the counterfactuals themselves are bounds under ub_fp_only.
+- **Script:** counterfactuals.py, verbatim in REPORT-SCAN-unitae.md.
+
+```
+$ python3 counterfactuals.py /srv/det/plur-1/scan /srv/det/plur-1/scan.json <b3439cb proto>
+as run: provable cuts 3, S 3, longest 8.0 s; fingerprint-only cuts 3, with service bytes 4
+1 leftover removed only (a' alone)                   provable cuts 3, S 3, longest 8.0 s
+2 leftover and mixed removed (a' + freeze on mixed)  provable cuts 4, S 3, longest 8.0 s
+3 noise and mixed removed (a freeze alone)           provable cuts 3, S 3, longest 8.0 s
+4 everything removed                                 provable cuts 4, S 3, longest 8.0 s
+```
+
+**Every counterfactual leaves plur at S 3,** the run's own S. Removing leftover and mixed, or everything, adds one provable cut (4 against 3), but S does not move.

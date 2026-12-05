@@ -962,3 +962,25 @@ The coordinator's check (01:55) follows M0's O1 finding (REPORT-M0.md "O1 unlogg
 Since there is no unlogged relation at any hold, there is no held boundary or provable cut to list for O1 'u'.
 
 **Files read:** every `rfp-*.items` and `prefp.items` under the rec directories of the saved runs: /srv/scan-c/capir (the scan of record), /srv/tri/capir-probe-1, /srv/tri/capir-r1 (triangle engine-1..3), /srv/tri/capir-p84 (probe on 84942cf), /srv/tri/e5/cc-lane\* and lcr-lane\* (the E5 lane runs), /srv/det/capir-1 (determinism probe). That is 255 items files, 2016 `unlogged=` lines, every one `unlogged=0`. The read was with `nice -n 19`, during a gap of the unitae run.
+
+## Determinism counterfactuals
+
+The coordinator's computation (02:52) uses only the saved determinism run, /srv/det/capir-1, and ran under `nice -n 19`.
+- **Method:** classes.py's own probe_mode and combine, imported unchanged, with the item names unquoted (as outcome_unquoted.py).
+- **Rule:** classes.outcome's own. A cut that fails on the fingerprint only, by classes.py's `fp_only`, becomes provable when every differing item it names is in the removed classes. S comes from scan.largest.
+- **Status:** MEASURED from the saved run; the counterfactuals themselves are bounds under ub_fp_only.
+- **Script:** counterfactuals.py, verbatim in REPORT-SCAN-unitae.md.
+
+```
+$ python3 counterfactuals.py /srv/det/capir-1/scan /srv/det/capir-1/scan.json <b3439cb proto>
+as run: provable cuts 0, S 1, longest 789.1 s; fingerprint-only cuts 35, with service bytes 5
+1 leftover removed only (a' alone)                   provable cuts 0, S 1, longest 789.1 s
+2 leftover and mixed removed (a' + freeze on mixed)  provable cuts 3, S 2, longest 455.0 s
+3 noise and mixed removed (a freeze alone)           provable cuts 0, S 1, longest 789.1 s
+4 everything removed                                 provable cuts 3, S 2, longest 455.0 s
+```
+
+**For capir, a' alone (1) changes nothing: S 1, 0 provable cuts.** The gain to S 2 (3 provable cuts) needs the mixed items too: (2), or (4).
+- A freeze alone (3) also changes nothing.
+- So the S 2 that the earlier outcome credited to "leftover or mixed" needs a' **and** a noise freeze on the mixed items.
+- Even with everything removed, S stays at 2. The other 32 fingerprint-only cuts still name an item that is in none of the four removed sets, and 5 cuts also fail on the service bytes.

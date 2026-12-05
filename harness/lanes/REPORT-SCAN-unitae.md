@@ -281,3 +281,66 @@ for label, (np_, S, longest) in classes.outcome(sys.argv[2], ic).items():
 ```
 
 The run is /srv/det/unitae-1, local to this container.
+
+## Determinism counterfactuals
+
+The coordinator's computation (02:52) uses only the saved determinism run, /srv/det/unitae-1, and ran under `nice -n 19`.
+- **Method:** classes.py's own probe_mode and combine, imported unchanged, with the item names unquoted (as outcome_unquoted.py).
+- **Rule:** classes.outcome's own. A cut that fails on the fingerprint only, by classes.py's `fp_only`, becomes provable when every differing item it names is in the removed classes. S comes from scan.largest.
+- **Status:** MEASURED from the saved run; the counterfactuals themselves are bounds under ub_fp_only.
+- **Script:** counterfactuals.py, verbatim in REPORT-SCAN-unitae.md.
+
+```
+$ python3 counterfactuals.py /srv/det/unitae-1/scan /srv/det/unitae-1/scan.json <b3439cb proto>
+as run: provable cuts 0, S 1, longest 1195.6 s; fingerprint-only cuts 158, with service bytes 112
+1 leftover removed only (a' alone)                   provable cuts 3, S 1, longest 1195.6 s
+2 leftover and mixed removed (a' + freeze on mixed)  provable cuts 158, S 54, longest 33.0 s
+3 noise and mixed removed (a freeze alone)           provable cuts 0, S 1, longest 1195.6 s
+4 everything removed                                 provable cuts 158, S 54, longest 33.0 s
+```
+
+**For unitae, a' alone (1) gives 3 provable cuts and S 1.**
+- The S 54 (158 provable cuts, longest 33.0 s) needs the mixed items too: (2), or (4).
+- A freeze alone (3) gives nothing: S 1.
+
+**With the 112 cuts that also fail on the service bytes kept as failing ("honest"):** the numbers are the same. classes.py's `fp_only` already excludes every cut whose reason names "bytes since", so none of those 112 could become provable in the first place. The 158 fingerprint-only cuts and the 112 service-bytes cuts are disjoint, and with the one cut that did not reach its reset hold they make up all 271.
+
+```
+$ python3 counterfactuals.py /srv/det/unitae-1/scan /srv/det/unitae-1/scan.json <b3439cb proto> honest
+as run: provable cuts 0, S 1, longest 1195.6 s; fingerprint-only cuts 158, with service bytes 112
+1 leftover removed only (a' alone)                   provable cuts 3, S 1, longest 1195.6 s
+2 leftover and mixed removed (a' + freeze on mixed)  provable cuts 158, S 54, longest 33.0 s
+3 noise and mixed removed (a freeze alone)           provable cuts 0, S 1, longest 1195.6 s
+4 everything removed                                 provable cuts 158, S 54, longest 33.0 s
+```
+
+counterfactuals.py (outside the repository, verbatim):
+
+```python
+# counterfactuals.py RUN SCAN_JSON PROTO [honest] : classes.py's probe_mode and combine, imported unchanged; item names
+# unquoted (as outcome_unquoted.py); then classes.outcome's own rule (a cut that fails on the fingerprint only, by its
+# fp_only, becomes provable when every differing item it names is in the removed classes; S by scan.largest) for four
+# removed sets. honest: a cut whose reason also names the service bytes stays failing (fp_only already does this).
+import json, sys
+sys.path.insert(0, sys.argv[3]); import classes, scan
+per = classes.probe_mode(sys.argv[1])
+ic = {(db, name.replace('"', '')): classes.combine(ks.values()) for (db, name), ks in per.items()}
+names = {name.rsplit(':', 1)[-1]: cl for (db, name), cl in ic.items()}
+d = json.load(open(sys.argv[2])); c = d['cuts']; honest = len(sys.argv) > 4
+def fp_only(v):
+    w = v.get('why') or ''
+    return not v.get('provable') and w.startswith('service fingerprint') and 'did not reach' not in w and 'unflushed' not in w and 'bytes since' not in w
+base = scan.largest(d['times_s'], {int(k): {'provable': bool(v.get('provable'))} for k, v in c.items()}, {}, [])
+print('as run: provable cuts %d, S %d, longest %.1f s; fingerprint-only cuts %d, with service bytes %d' % (sum(bool(v.get('provable')) for v in c.values()), base['S'], base['longest'], sum(fp_only(v) for v in c.values()), sum('bytes since' in (v.get('why') or '') for v in c.values())))
+for label, removed in (('1 leftover removed only (a\' alone)', {'leftover'}), ('2 leftover and mixed removed (a\' + freeze on mixed)', {'leftover', 'mixed'}),
+                       ('3 noise and mixed removed (a freeze alone)', {'noise', 'mixed'}), ('4 everything removed', {'noise', 'mixed', 'leftover', 'needs-count'})):
+    prov = {}
+    for k, v in c.items():
+        ok = bool(v.get('provable'))
+        if not ok and fp_only(v) and not (honest and 'bytes since' in (v.get('why') or '')):
+            diff = [x.split('.', 1)[-1] for x in v.get('differing') or []]
+            ok = bool(diff) and all(names.get(x) in removed or names.get('public.' + x) in removed for x in diff)
+        prov[int(k)] = {'provable': ok}
+    r = scan.largest(d['times_s'], prov, {}, [])
+    print('%-52s provable cuts %d, S %d, longest %.1f s' % (label, sum(p['provable'] for p in prov.values()), r['S'], r['longest']))
+```
