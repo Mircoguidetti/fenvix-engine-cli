@@ -313,8 +313,8 @@ Coordinator's order: re-run the probe on pin 84942cf (E1-E3 closed), after yourt
 | UNPROVEN files by door kind: SpiceDB / Valkey-Redis / DNS | 79 / 54 / 52 | 75 / 54 / 52 |
 
 **Per-file differences: 16 files, all on the SpiceDB (50051) or Redis (6379) door.** From `analyze_m.txt`, per-file lines compared with `scan-out/formbricks-849/cmp.py`.
-- **9 went UNPROVEN → PROVEN:** F96, F110, F117, F124, F136, F183 and F188 lost their only door, SpiceDB, and became PROVEN.
-- **5 went PROVEN → UNPROVEN:** F8, F19, F115 and F174 gained a SpiceDB door.
-- **7 stayed UNPROVEN with a different door set:** F40, F66 and F106 lost SpiceDB, and F51 and F61 gained it.
+- **7 went UNPROVEN → PROVEN:** F96, F110, F117, F124, F136, F183 and F188 lost their only door, SpiceDB, and became PROVEN.
+- **4 went PROVEN → UNPROVEN:** F8, F19, F115 and F174 gained a SpiceDB door.
+- **5 stayed UNPROVEN with a different door set:** F40, F66 and F106 lost SpiceDB, and F51 and F61 gained it.
 
 The analysis code and the assignment are the same at both pins, so these differences come from the two runs' traces, not from the engine diff. Which file's window a SpiceDB or Redis connect falls in varies from run to run. No file changed on DNS. The JOB still goes to WJ.

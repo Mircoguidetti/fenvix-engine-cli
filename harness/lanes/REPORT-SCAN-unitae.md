@@ -245,7 +245,7 @@ Coordinator's order: re-run the probe on pin 84942cf (E1-E3 closed), after yourt
 
 | | 5fc18d821 | 84942cf |
 |---|---|---|
-| proto wall (ms) | (phases total 2575449) | 2512066 |
+| proto wall (ms) | 2583650 | 2512066 |
 | lanes / verify / analysis / wj phase (ms) | 807510 / 50046 / 403875 / 1258511 | 791448 / 49831 / 392425 / 1214590 |
 | prep / pgcopy / store / index (ms) | 7628 / 1957 / 28 / 10295 | 7932 / 2048 / 25 / 13320 |
 | peak RSS analyze_m.py / decide_m.py (kB, VmHWM) | 1671444 / 1686852 | 1678772 / 1693548 |
