@@ -389,3 +389,32 @@ listening in the lane's socket table at the file's `S` hold (M0 R8-1). DNS, any 
 Must-fail fixture `fixtures/c0_fixture.sh` (Jest 30, a lane, strace, holds; MEASURED): `a` listens on 45999 and keeps
 it; `b` connects to it -> **DOOR "listening before the file started (a leftover)"**; `c` listens on port 0 and connects
 to itself -> not a door. 3 passed.
+
+## J-5 (Amendment 4): the judge e1 + b on backenly -- first record VOID (a recorder defect), re-record queued
+
+First record (`j5.sh`, plain Jest, MEASURED): serial A 3413.7 s, 4588 passed / 9 failed (the 2 tenancy-migration of
+the strace sensor included), 443 reset-hold fingerprints, 444 fresh-at-k lanes (442 reached their reset hold); statement
+log 345 MB, 421440 statements (1674 harness statements left out), 29616 distinct texts (EXPLAIN accepted 4638,
+transaction control 329, refused 24649).
+
+- `scan.py` (unchanged): **0 provable cuts of 444**; 442 fail on "service fingerprint (canon) differs; service bytes
+  since the file start differ (1 connections in the lane, N in the verification)".
+- `rl3.py` RL3b (`RL3_REFUSED=r211`, unchanged rules): judged **0 cuts**, because it takes only the fingerprint-only cuts
+  (bytes equal), and there were none: (i), (ii), (iii) all "provable cuts 0, S 1".
+
+**Why that result does not count:** M0's lane marks the proxy at every main hold, so the bytes of a reset hold are
+"since the file start"; my recorder (`m0rec.py`) marked it only at reset holds, so serial's interval for file k began
+at file k-1's reset hold and carried k-1's tail (hence "1 connection in the lane, N in the verification"). Every cut's
+bytes comparison was therefore made over the wrong interval. Fixed (the proxy is marked at the pre hold and after each
+file, `bytes-<id>.json`, as M0's). The record is re-made by `j5b.sh` after J-9.
+
+**One deliberate difference from M0's runs:** the re-record runs the job inside the engine (`detjs --det`,
+`FENVIX_JOB_SERVICES=2`: seeds on, real clocks), as the build would run it -- serial A and every fresh-at-k then draw
+the same per-test seeds, so ids generated in JavaScript stop differing between them; the server's clock and its
+generated keys still differ. M0's rekey runs used the runner without the engine.
+
+Plumbing edits to the copied judge (recorded in `m0/SOURCE`, no rule touched): rl3.py's scratch-server user/database
+from RL3_USER/RL3_DB; an over-long statement text goes to psql through stdin. Also seen in the first record: 68716
+refused executions of kind "other" (DDL on the projects' own schemas: CREATE TABLE/POLICY, ALTER TABLE, DO blocks,
+GRANT ...), which RL3b treats as reading every differing relation -- backenly creates and alters schemas in almost
+every file, so this is likely what decides the cuts once they reach rl3.
