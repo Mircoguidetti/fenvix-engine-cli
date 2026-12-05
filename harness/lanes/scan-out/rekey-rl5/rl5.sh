@@ -3,7 +3,7 @@
 # lane Postgres jsonlog (log_statement=all, log_parameter_max_length=-1, logging_collector), PGAPPNAME=fenvix-harness for every
 # harness connection, FULLDUMP of every user relation and sequence at every reset-hold copy (serial A, B, fresh-at-k).
 # CAPDUMP as RL1 (security_events at F16 F17 F36 F60 F90 F110).
-set -u; P=/srv/rl5/harness/lanes/proto; D=/srv/tri/rekey-rl5-1
+set -u; P=/srv/rl5/harness/lanes/proto; D=/srv/tri/rekey-rl5-2
 [ ! -e $D ] || { echo "$D exists: refused"; exit 3; }; mkdir -p $D
 c=$(docker ps -aq); [ -n "$c" ] && docker rm -f $c >/dev/null
 date +%s%N > $D/t0

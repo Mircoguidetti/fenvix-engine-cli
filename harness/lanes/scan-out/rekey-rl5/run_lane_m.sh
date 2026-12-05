@@ -82,10 +82,12 @@ if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project w
   python3 $H/lane_hba.py $PG/pg_hba.orig "$(cat $PG/gateway)" > $S/pg_hba.lane 2> $S/pg_hba.err && cat $S/pg_hba.lane > $D/img$PGD/pg_hba.conf || \
     { echo "lane pg_hba not decided: $(cat $S/pg_hba.err)" > $S/error; echo nodb > $S/main-exit; exit 1; }
   # RL4 (scan-b, 2026-12-05): every lane-side Postgres logs every statement as JSON (application_name, user, pid), with bind parameters
-  PGLOG="-c log_statement=all -c log_parameter_max_length=-1 -c log_destination=jsonlog -c logging_collector=on -c log_directory=log -c log_filename=pg -c log_rotation_size=0 -c log_rotation_age=0"
+  PGLOG="-c log_statement=all -c log_parameter_max_length=-1 -c log_destination=jsonlog -c logging_collector=on -c log_directory=/var/log/fenvix-pg -c log_filename=pg -c log_rotation_size=0 -c log_rotation_age=0"
   # RL5 (scan-b, 2026-12-05, R2-13): every statement a DO block, function or trigger executes is logged too, in the same jsonlog
-  # (auto_explain: nested statements, every duration, JSON plans with output columns, row counts without timing, trigger calls)
-  PGLOG="$PGLOG -c shared_preload_libraries=auto_explain -c auto_explain.log_min_duration=0 -c auto_explain.log_nested_statements=on -c auto_explain.log_format=json -c auto_explain.log_verbose=on -c auto_explain.log_analyze=on -c auto_explain.log_timing=off -c auto_explain.log_triggers=on"
+  # (auto_explain: nested statements, every duration, JSON plans without VERBOSE, row counts without timing, trigger calls)
+  PGLOG="$PGLOG -c shared_preload_libraries=auto_explain -c auto_explain.log_min_duration=0 -c auto_explain.log_nested_statements=on -c auto_explain.log_format=json -c auto_explain.log_analyze=on -c auto_explain.log_timing=off -c auto_explain.log_triggers=on"
+  # RL5 (scan-b): the log lives outside PGDATA, so pg_basebackup (every hold) does not copy it (rekey-rl5-1 filled the disk that way)
+  mkdir -p $D/img/var/log/fenvix-pg; chown $(cat $PG/owner) $D/img/var/log/fenvix-pg; chmod 700 $D/img/var/log/fenvix-pg
   chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/lib/postgresql/$(cat $PG/major 2>/dev/null)/bin PGDATA=$PGD \
     $SUEX postgres postgres -D $PGD -c listen_addresses=127.0.0.1 -p 15432 $PGLOG > $S/pg.log 2>&1 &
   PGPID=$!
@@ -160,5 +162,5 @@ if [ "$MODE" = lane ] && [ -z "${NODB:-}" ]; then   # the end of the slice: wait
   stats $S/stats-end.json; stats $S/catalog.json catalog
 fi
 [ "$MODE" != verify ] && [ "$MODE" != prelude ] && [ "$MODE" != fresh ] && kill -INT $(cat $S/hookpids) 2>/dev/null; sleep 1
-cp $D/du/log/pg.json $S/pg.json 2>/dev/null   # RL4: the lane Postgres's JSON statement log
+cp $D/iu/var/log/fenvix-pg/pg.json $S/pg.json 2>/dev/null   # RL4/RL5: the lane Postgres's JSON statement log (RL5: outside PGDATA)
 cp $C/out/* $S/ 2>/dev/null; cp $C/workers $C/main $S/ 2>/dev/null; echo "lane $n done"

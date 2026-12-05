@@ -1,7 +1,7 @@
 # rl5.py RUN PROTO PORT VARIANT : RL5 (coordinator 12:46; "Amendment after RL4", new-brain e40fcaf), RL4's analysis
 # (rl4.py, every patch on) with R2-13 and R2-14, MEASURED on RL5's run (/srv/tri/rekey-rl5-1/run), whose lane Postgres
 # logs nested statements (auto_explain: log_nested_statements, log_min_duration 0, JSON plans, row counts without timing).
-# rl5.py fixtures PORT : MF22-MF25 and MP5 on the scratch server (tables fx5_*, created and dropped by the run).
+# rl5.py fixtures PORT : MF23-MF26 and MP5 on the scratch server (tables fx5_*, created and dropped by the run).
 #
 # R2-13  a DO block is judged by the statements it executes (the auto_explain entries whose PL/pgSQL context is the
 #        block, in log order), by the existing rules. Its own catalog reads are catalog reads (I5/I6 does not apply to
@@ -515,7 +515,7 @@ def main5():
     print('(iii) provable cuts:', sorted(k for k, v in iii.items() if v))
     json.dump({'cuts': res, 'dur': dur, 'S': out}, open(HERE + '/rl5-%s.json' % VARIANT, 'w'))
 
-# ---------------------------------------------------------------- fixtures MF22-MF25, MP5 (real logs from the scratch server)
+# ---------------------------------------------------------------- fixtures MF23-MF26, MP5 (real logs from the scratch server)
 def fixtures():
     LOGD = os.environ.get('RL5_FIXLOG')   # the scratch server's jsonlog file (auto_explain on, as the lane)
     def runsql(sql):
@@ -564,22 +564,22 @@ create table fx5_r (id int primary key, v text);
         reads, why, cleared, _, _ = res
         out.append((name, ok)); print('%s: %s | READS %s | cleared %s | %s%s' % (name, 'PASS' if ok else 'FAIL', sorted(reads) or '-', sorted(cleared) or '-', must, (' | psql: ' + err[:80]) if err else ''))
         for r, w in why.items(): print('    %s: %s' % (r, w[:150]))
-    # MF22: full DELETE on t, ON DELETE trigger copies the deleted rows into u; t differs -> not PROVEN (reads t)
+    # MF23: full DELETE on t, ON DELETE trigger copies the deleted rows into u; t differs -> not PROVEN (reads t)
     subprocess.run(Q + ['-q', '-c', "insert into fx5_t values (1,'a'),(2,'b')"], capture_output=True)
     r_, e_ = judge('DELETE FROM fx5_t;', {'fx5_t'}, {'fx5_t': (['2\tb'], ['2\tc'])})
-    show('MF22', 'must: not PROVEN (reads fx5_t)', r_, e_, 'fx5_t' in r_[0])
-    # MF23: full DELETE on parent p with an FK RESTRICT from c; c holds a differing row; serial errors, the lane does not
+    show('MF23', 'must: not PROVEN (reads fx5_t)', r_, e_, 'fx5_t' in r_[0])
+    # MF24: full DELETE on parent p with an FK RESTRICT from c; c holds a differing row; serial errors, the lane does not
     subprocess.run(Q + ['-q', '-c', "delete from fx5_c; delete from fx5_p; insert into fx5_p values (1),(2)"], capture_output=True)
     r_, e_ = judge('DELETE FROM fx5_p;', {'fx5_c'}, {'fx5_c': (['7\t1'], [])})
-    show('MF23', 'must: not PROVEN', r_, e_, bool(r_[0]))
-    # MF24: a DO block whose nested EXECUTE is missing from the log (logging off for that session)
+    show('MF24', 'must: not PROVEN', r_, e_, bool(r_[0]))
+    # MF25: a DO block whose nested EXECUTE is missing from the log (logging off for that session)
     subprocess.run(Q + ['-q', '-c', "insert into fx5_r values (1,'a') on conflict do nothing"], capture_output=True)
     r_, e_ = judge("SET auto_explain.log_min_duration = -1;\nDO $x$\nBEGIN\n  EXECUTE format('DELETE FROM %s', 'fx5_r');\nEND $x$;", {'fx5_r', 'fx5_t'}, {'fx5_r': (['1\ta'], []), 'fx5_t': (['2\tb'], ['2\tc'])})
-    show('MF24', 'must: READ everything', r_, e_, r_[0] >= {'fx5_r', 'fx5_t'})
-    # MF25: a DO block that reads a differing table through EXECUTE before deleting it
+    show('MF25', 'must: READ everything', r_, e_, r_[0] >= {'fx5_r', 'fx5_t'})
+    # MF26: a DO block that reads a differing table through EXECUTE before deleting it
     subprocess.run(Q + ['-q', '-c', "insert into fx5_r values (1,'a') on conflict do nothing"], capture_output=True)
     r_, e_ = judge("DO $x$\nDECLARE n int;\nBEGIN\n  EXECUTE format('SELECT count(*) FROM %s', 'fx5_r') INTO n;\n  EXECUTE format('DELETE FROM %s', 'fx5_r');\nEND $x$;", {'fx5_r'}, {'fx5_r': (['1\ta'], [])})
-    show('MF25', 'must: not PROVEN', r_, e_, 'fx5_r' in r_[0])
+    show('MF26', 'must: not PROVEN', r_, e_, 'fx5_r' in r_[0])
     # MP5: rekey's truncateDomainTables (DO $delete$, the text from RL5's log) after a file that left differing rows in
     # the reached tables (tenants, applications)
     dsql = open(os.environ['RL5_DELSQL']).read()
