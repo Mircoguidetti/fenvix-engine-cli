@@ -12,7 +12,7 @@
 import json, os, sys
 D, api, L = sys.argv[1], sys.argv[2], int(sys.argv[3])
 OVERLAP = os.environ.get('OVERLAP', '1') != '0'
-orders = {n: open('%s/%d/order' % (D, n)).read().split('\n')[:-1] if os.path.exists('%s/%d/order' % (D, n)) else None for n in range(1, L + 1)}
+orders = {n: json.load(open('%s/%d/order' % (D, n))) if os.path.exists('%s/%d/order' % (D, n)) else None for n in range(1, L + 1)}   # newline-path fix: N/order is a JSON array
 order = orders[1]
 ok = order is not None and all(o == order for o in orders.values())
 print('orders equal across lanes: %s (%s files)' % (ok, len(order) if order else 'none'))

@@ -65,7 +65,7 @@ def doors(v):
             if fam == 'unix':
                 try: addr, port = tracefile.unix_addr(raws[id(h)]); port = str(port)
                 except (ValueError, IndexError): out.append('%s unix record not parsed' % sc); continue
-                if '\n' in addr or '\x1f' in addr: out.append('%s unix path holds a newline or unit separator' % sc); continue
+                # newline-path fix (DECISIONS ced57c4): a joined unix path holding '\n' or 0x1f is its exact bytes
             else: addr, port = h[6], h[7]
             if fam == 'fam16' and (sc == 'bind' or (len(h) > 8 and nlp.get((h[3], h[8])) == 0 and addr.isdigit() and int(addr) in (18, 22) and int(port) & 0x300 == 0x300)): continue   # M3b
             if sc == 'bind': out.append('bind %s %s:%s' % (fam, addr, port)); continue

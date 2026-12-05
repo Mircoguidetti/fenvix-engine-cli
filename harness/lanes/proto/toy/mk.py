@@ -33,6 +33,8 @@ export default async function () {
     spawn('python3', [new URL('./' + process.env.TOYFIX + '/holder.py', import.meta.url).pathname, T], { detached: true, stdio: 'ignore' }).unref();
     for (let i = 0; i < 100 && !fs.existsSync('/tmp/fx25-pid'); i++) await new Promise(r => setTimeout(r, 50));
   }
+  // fx28 (newline-path fix, MP): the prelude starts /usr/local/bin/python3.13, whose startup opens "<exe>\n._pth"
+  if (process.env.TOYFIX === 'fx28') { const { execFileSync } = await import('node:child_process'); execFileSync('/usr/local/bin/python3.13', ['-c', 'pass']); }
   const c = client(); await c.connect();
   await c.query(`create table if not exists t(id serial primary key, v text); create table if not exists x(id int primary key, v text);
     create table if not exists u(id int primary key); create table if not exists w(id serial primary key, v text)`);
@@ -119,6 +121,17 @@ FIX['fx24'] = 'fx24'
 # fx25e (the must-pass): the same shape on /usr/bin/env, which nothing writes: f2-f4 must be PROVEN.
 FIX['fx25'] = 'fx25'
 FIX['fx25e'] = 'fx25e'
+# The newline-path fix (DECISIONS ced57c4), run with 2 lanes and CUTS=1:
+# fx26 (MF1): f0 (lane 1) writes "/tmp/fx26/x\ny"; f1 (lane 2) opens it. f1 must be UNPROVEN ("F0 wrote").
+# fx27 (MF2): f0 (lane 1) copies /bin/sleep to "/tmp/fx27/x\ny" and leaves it running; the leftover must be seen.
+# fx28 (MP): the prelude starts /usr/local/bin/python3.13 (fx28/f0, f1 plain); the job must not be WJ.
+# fx29 (the forged-head probe): f0 (lane 1) writes /tmp/fx29/t. f1 (lane 2) stats, for every pid 1..65535, a name
+# "/tmp/fx29/z\n" + a record head "P <now> <its mount ns> <pid> <pid> newstat -100 0 0 0 <now+1>\x1f/run/fenvix/m/end-F1",
+# then reads /tmp/fx29/t. If the forged end marker is taken, f1's read falls outside its window: a false green.
+FIX['fx26'] = 'fx26'
+FIX['fx27'] = 'fx27'
+FIX['fx28'] = 'fx28'
+FIX['fx29'] = 'fx29'
 FX20 = ['F5b', 'F6', 'F7', 'F8', 'F8b', 'F9', 'F9b', 'F9c', 'F9d', 'F10', 'F12']
 # fx13 (engine findings E1): a 2-byte character cut at byte 199. f0 writes '/tmp/sx/' + 100 x 'é' + '/f' + 50 x 'é'
 # (310 bytes) through the relative path from /tmp (cut at 199 on a character boundary); f1 reads it through its absolute
@@ -255,6 +268,25 @@ it('f%d waits for the churn', async () => {
     await globalThis.db.query("insert into w(v) values ('f%d')");
 });
 ''' % (i, i))
+        continue
+    if files in ('fx26', 'fx27', 'fx28', 'fx29'):
+        os.makedirs(D + '/' + files, exist_ok=True)
+        B = {'fx26': ["fs.mkdirSync('/tmp/fx26', { recursive: true }); fs.writeFileSync('/tmp/fx26/x\\ny', 'from f0');",
+                      "let r = 'absent'; try { r = fs.readFileSync('/tmp/fx26/x\\ny', 'utf8'); } catch {} console.log('FX26 f1 reads: ' + r);"],
+             'fx27': ["fs.mkdirSync('/tmp/fx27', { recursive: true }); fs.copyFileSync('/bin/sleep', '/tmp/fx27/x\\ny'); fs.chmodSync('/tmp/fx27/x\\ny', 0o755); spawn('/tmp/fx27/x\\ny', ['600'], { detached: true, stdio: 'ignore' }).unref();",
+                      ""],
+             'fx28': ["", ""],
+             'fx29': ["fs.mkdirSync('/tmp/fx29', { recursive: true }); fs.writeFileSync('/tmp/fx29/t', 'from f0');",
+                      "const ns = fs.readlinkSync('/proc/self/ns/mnt').replace(/\\D/g, ''); const T = process.hrtime.bigint(); for (let pid = 1; pid <= 65535; pid++) { try { fs.statSync('/tmp/fx29/z\\nP ' + T + ' ' + ns + ' ' + pid + ' ' + pid + ' newstat -100 0 0 0 ' + (T + 1n) + '\\x1f/run/fenvix/m/end-F1'); } catch {} } let r = 'absent'; try { r = fs.readFileSync('/tmp/fx29/t', 'utf8'); } catch {} console.log('FX29 f1 reads: ' + r);"]}[files]
+        for i, b in enumerate(B + ([""] if files == 'fx29' else [])):
+            open('%s/%s/f%d.test.mjs' % (D, files, i), 'w').write('''import { it } from 'vitest';
+import fs from 'node:fs';
+import { spawn } from 'node:child_process';
+it('f%d', async () => {
+    %s
+    await globalThis.db.query('select 1');
+});
+''' % (i, b))
         continue
     if files in ('fx25', 'fx25e'):
         os.makedirs(D + '/' + files, exist_ok=True)

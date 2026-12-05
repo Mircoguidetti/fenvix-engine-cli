@@ -46,7 +46,7 @@ ulimit -l unlimited 2>/dev/null || true; ulimit -l > /lanes/ulimit-l.txt   # the
 i=0; mkdir -p /lanes/idx
 for M in $(findmnt -rn -o TARGET,FSTYPE | awk '$2 ~ /^(ext[234]|xfs|btrfs|tmpfs|squashfs|vfat|overlay)$/ {print $1}') /dev/shm; do
   case "$M" in /proc|/proc/*|/sys|/sys/*|/dev|/lanes|/lanes/*|/var/lib/docker|/var/lib/docker/*|/run/docker|/run/docker/*) continue;; esac
-  i=$((i+1)); find $M -xdev \( -type f -links +1 -fprintf /lanes/idx/hl.$i '%D %i %p\n' \) -o \( -type l -fprintf /lanes/idx/sl.$i '%p\t%l\n' \) 2>/dev/null
+  i=$((i+1)); find $M -xdev \( -type f -links +1 -fprintf /lanes/idx/hl.$i '%D %i %p\0' \) -o \( -type l -fprintf /lanes/idx/sl.$i '%p\0%l\0' \)   # newline-path fix: NUL-separated, a name may hold a newline 2>/dev/null
 done
 cat /lanes/idx/hl.* > /lanes/hl.txt; cat /lanes/idx/sl.* > /lanes/sl.txt; rm -rf /lanes/idx
 python3 -c "import json,subprocess as s; print(json.dumps({'link':json.loads(s.run(['ip','-j','link'],capture_output=True,text=True).stdout),'addr':json.loads(s.run(['ip','-j','addr'],capture_output=True,text=True).stdout)}))" > /lanes/hostif.json   # M3b: the host's interface table
@@ -147,7 +147,7 @@ if [ "$NEXT" = wj ]; then   # M6: no PSR
   touch /lanes/$P/go
   while [ ! -e /lanes/$P/at-pre ] && [ ! -e /lanes/$P/main-exit ]; do sleep 0.1; done
   # A1a: an early WJ has no assignment, so no keys.json: the keys come from the WJ lane's own serial order, as assign_m.py
-  [ -e /lanes/keys.json ] || python3 -c "import json,sys; o=open(sys.argv[1]).read().split('\n')[:-1]; json.dump({f: 'F%d' % i for i, f in enumerate(o)}, open('/lanes/keys.json', 'w'))" /lanes/$P/order
+  [ -e /lanes/keys.json ] || python3 -c "import json,sys; o=json.load(open(sys.argv[1])); json.dump({f: 'F%d' % i for i, f in enumerate(o)}, open('/lanes/keys.json', 'w'))" /lanes/$P/order
   cp /lanes/keys.json /lanes/$P/keys.json; : > /lanes/$P/assign   # WJ: no lane file, every file runs
   wait $PP
   sensor_stop

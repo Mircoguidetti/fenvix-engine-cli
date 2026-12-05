@@ -86,6 +86,10 @@
 #         keeps L4's teardown rule), or
 #         a hook-port connect while another lane has a database file, sends the job to WJ.
 import json, os, re, sys, subprocess, posixpath as pp
+import builtins as _bi
+def _enc(s): return s.replace('\\', '\\\\').replace('\n', '\\n').replace('\x1f', '\\x1f')
+def print(*a, sep=' ', end='\n', file=None, flush=False):   # newline-path fix: every printed line carries its paths
+    _bi.print(_enc(sep.join(str(x) for x in a)), end=end, file=file, flush=flush)   # encoded (\\, \\n, \\x1f), never raw
 
 def db_main(D):
     # D2 on fingerprints (fp2.sh) taken at the holds: fp-0 (job start, before the prelude), fp-pre (the hold before the
@@ -167,8 +171,9 @@ EMPTY_OK = {'newfstatat','statx','execveat','fchownat','linkat','utimensat','nam
 # job-start hard links: name -> every name of the same (device, inode)
 alias = {}
 groups = {}
-for line in open(D + '/hl.txt', errors='replace'):
-    dev, ino, name = line.rstrip('\n').split(' ', 2); groups.setdefault((dev, ino), set()).add(name)
+for rec_ in open(D + '/hl.txt', 'rb').read().split(b'\0'):   # newline-path fix: NUL-separated "dev ino path" records
+    if not rec_: continue
+    dev, ino, name = rec_.decode('utf-8', 'replace').split(' ', 2); groups.setdefault((dev, ino), set()).add(name)
 for g in groups.values():
     g = tuple(g)   # engine findings E3: a job-start group is never changed in place (56 bytes for two names, not 216)
     for n in g: alias[n] = g
@@ -176,9 +181,8 @@ del groups   # engine findings E3: the (device, inode) keys are not needed past 
 # P2: job-start symlinks (path -> target), from the same walk as the hard-link index
 SL = {}; SLMISSING = not os.path.exists(D + '/sl.txt')
 if os.path.exists(D + '/sl.txt'):
-    for line in open(D + '/sl.txt', errors='replace'):
-        if '\t' in line:
-            p, t = line.rstrip('\n').split('\t', 1); SL[p] = t
+    _sl = open(D + '/sl.txt', 'rb').read().split(b'\0')   # newline-path fix: NUL-separated path, target pairs
+    for i_ in range(0, len(_sl) - 1, 2): SL[_sl[i_].decode('utf-8', 'replace')] = _sl[i_ + 1].decode('utf-8', 'replace')
 else: print('WARNING: no sl.txt: the job-start symlink index is missing, every write is treated as crossing a symlink')
 JOBSL = set()   # symlinks made during the job: symlink syscalls and store entries of type 'l' (filled below)
 def by_base(paths):
@@ -427,7 +431,8 @@ for t, h, p in ev:
     f = window(lane)
     if kind == 'E':
         name = tracefile.raw(h, p).split(' ', 4)[4]   # lanes-auth spec Amendment 4
-        if '\n' in name or '\x1f' in name: fail[f].append('exec name holds a newline or unit separator')
+        # newline-path fix (DECISIONS ced57c4): tracefile.py joins continuation lines, so a name holding '\n' or 0x1f is
+        # its exact bytes and is judged as an ordinary name (the fail-closed is gone; _badhold and truncation stay)
         if PROCMAGIC.match(pp.normpath(name)): fail[f].append('exec under /proc/<pid> magic link: ' + name)
         if (t, h[3], 'E') in CUT: fail[f].append('exec truncated name')   # Amendment 4; E1: per field
         m_ = DEVFD.match(name)   # P-B4: fexecve's /dev/fd/N is the exec'ing process's fd N, read before the exec erases it
@@ -446,7 +451,6 @@ for t, h, p in ev:
         if fam == 'unix':   # lanes-auth spec Amendment 4: line.split(' ', 6)[6].rsplit(' ', 1): the path may hold spaces or newlines
             try: addr, port = tracefile.unix_addr(tracefile.raw(h, p))
             except (ValueError, IndexError): fail[f].append('%s unix record not parsed' % sc); continue
-            if '\n' in addr or '\x1f' in addr: fail[f].append('%s unix path holds a newline or unit separator' % sc)
         else: addr, port = h[6], int(h[7])
         if fam == 'fam16':   # M3b
             if sc == 'bind' or (sc in ('sendto', 'sendmsg') and len(h) > 8 and nl_dump(pid, h[8], h[6], h[7])): continue
@@ -523,7 +527,6 @@ for t, h, p in ev:
         if sc in ('symlink', 'symlinkat') and q == path: continue   # the target text is not a path the call looks up
         if q == '' and not (sc in EMPTY_OK and flags & 0x1000): fail[f].append('%s empty path' % sc)
         if (t, h[4], 'Q' if qi else 'P') in CUT: fail[f].append('%s truncated path' % sc)   # E1: the field's own pieces did not end it
-        if '\n' in q or '\x1f' in q: fail[f].append('%s path holds a newline or unit separator' % sc)   # lanes-auth spec Amendment 4
         full = resolve(q, pid, dfd); ra = rawabs(q, pid, dfd)
         real, crossed = walk(ra) if ra is not None else (None, [])
         for k, v in full:   # P3: /proc/<pid>/{cwd,root,fd,map_files}, before the /proc exclusion

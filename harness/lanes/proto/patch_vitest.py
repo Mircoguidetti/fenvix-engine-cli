@@ -36,7 +36,7 @@ globalThis.__fenvixHold = async (files, pool, project, run) => {
     fs.writeFileSync(C + '/out/_handed-' + key, crypto.createHash('sha256').update(JSON.stringify([Object.entries(e).sort(), project.getProvidedContext()])).digest('hex') + '\n'); };
   const st = (globalThis.__fenvixState ??= { pre: false, mine: null, keys: {} });
   if (!st.pre) {
-    fs.writeFileSync(C + '/out/order', files.join('\n') + '\n'); fs.writeFileSync(C + '/main', String(process.pid));
+    fs.writeFileSync(C + '/out/order', JSON.stringify(files));   /* newline-path fix: a JSON array, a file name may hold a newline */ fs.writeFileSync(C + '/main', String(process.pid));
     handed('pre'); hold('pre'); st.pre = true;
     st.keys = JSON.parse(rd(C + '/keys'));
     try { st.mine = new Set(rd(C + '/lane').split('\n').filter(Boolean)); } catch { st.mine = null; }

@@ -29,6 +29,12 @@
 # Writes OUT/next.txt: first line wj, psr or none; for psr the chain's keys follow.
 import io, json, os, re, runpy, sys, contextlib, posixpath as pp
 from collections import Counter
+import builtins as _bi
+def _enc(s): return s.replace('\\', '\\\\').replace('\n', '\\n').replace('\x1f', '\\x1f')
+def print(*a, sep=' ', end='\n', file=None, flush=False):   # newline-path fix: every printed line carries its paths
+    _bi.print(_enc(sep.join(str(x) for x in a)), end=end, file=file, flush=flush)   # encoded (\\, \\n, \\x1f), never raw
+def _dec(s):   # analyze_m.py's encoded reason text back to its exact characters (emit encodes it once again)
+    return re.sub(r'\\(\\|n|x1f)', lambda m: {'\\': '\\', 'n': '\n', 'x1f': '\x1f'}[m.group(1)], s)
 D, O = sys.argv[1], sys.argv[2]
 H = os.path.dirname(os.path.abspath(__file__))
 def emit(*a): print(*a, flush=True)
@@ -36,7 +42,7 @@ if os.path.exists(D + '/no-lane-db'):   # E3: the job's address could not be dec
     emit('JOB -> WJ: no lane database: %s' % open(D + '/no-lane-db').read().strip())
     open(O + '/next.txt', 'w').write('wj\n'); sys.exit(0)
 def _names_pg_hba():   # E3: a job any of whose test files names pg_hba in its source runs WJ (its tests read the auth config)
-    try: files = [x for x in open(D + '/1/order').read().split('\n') if x]
+    try: files = [x for x in json.load(open(D + '/1/order')) if x]   # newline-path fix: a JSON array
     except OSError: return []
     out = []
     for f in files:
@@ -62,7 +68,7 @@ out7 = buf.getvalue().splitlines()
 verdict = {}
 for x in out7:
     m = re.match(r'^(O?F\d+) lane (\d+) .* -> (PROVEN|UNPROVEN)(: (.*))?$', x)
-    if m: verdict[m.group(1)] = (m.group(3), m.group(5) or '')
+    if m: verdict[m.group(1)] = (m.group(3), _dec(m.group(5) or ''))
 wj7 = [t for t in g['wj'] if not re.match(r'lane \d+ runner main exit', t)]
 emit('analyze7: %d files, PROVEN %d, UNPROVEN %d; analyze7 JOB triggers kept: %d' % (
     len(ORDER), sum(v[0] == 'PROVEN' for v in verdict.values()), sum(v[0] == 'UNPROVEN' for v in verdict.values()), len(wj7)))
