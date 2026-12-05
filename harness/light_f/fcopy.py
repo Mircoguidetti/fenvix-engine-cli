@@ -107,6 +107,7 @@ def ctx_of(app, node_bin=None):
     if node_bin:
         job["node_bin"] = node_bin
     ctx = M.app_ctx(job, P, "f")   # one fixed cache path (emptied before every fresh install): a stable env
+    ctx["ienv"] = dict(ctx["env"], **GITHUB_CONSTANTS)   # the install's environment (and its key's)
     return job, P, ctx
 
 
@@ -255,7 +256,7 @@ def install_key(job, P, ctx, readset, env_names, net_pins):
     rs = readset if isinstance(readset, dict) else {r: "dir" for r in readset}
     for rel in sorted(set(declared_files(P)) | set(rs)):
         files[rel] = file_state(src, rel, rs.get(rel, "ok"))
-    env = {n: ctx["env"].get(n, "<unset>") for n in sorted(env_names)}
+    env = {n: ctx["ienv"].get(n, "<unset>") for n in sorted(env_names)}
     inp = {"cmds": job.get("install", []), "tools": tool_versions(job, ctx), "files": files, "env": env,
            "net_pins": sorted(net_pins),
            # F-1a: the copy is restored at the absolute paths it was built at; they are part of the key
@@ -613,11 +614,11 @@ def fresh_install(app, job, P, ctx, tag, trace=False):
     if trace:
         tdir = os.path.join(LF, "trace", app, "install-" + tag)
         pre_key_tools = tool_versions(job, ctx)
-        rc, wall, t = traced(job["install"], P["src"], ctx["env"], tdir, logp)
+        rc, wall, t = traced(job["install"], P["src"], ctx["ienv"], tdir, logp)
     else:
         total, rc = 0.0, 0
         for c in job["install"]:
-            rc, w = run(c, P["src"], ctx["env"], logp)
+            rc, w = run(c, P["src"], ctx["ienv"], logp)
             total += w
             if rc:
                 break
@@ -776,7 +777,7 @@ def cmd_check(app):
     m1 = jload(os.path.join(STORE, "install", lk["key"], "manifest.json"))
     m1 = {k: tuple(v) for k, v in m1.items()}
     log(f"{app}: fresh install #2 (every F-1h listed variable changed)")
-    ctx_b = dict(ctx, env=varied_env(ctx["env"], "B"))
+    ctx_b = dict(ctx, ienv=varied_env(ctx["ienv"], "B"))
     fi = fresh_install(app, job, P, ctx_b, "2")
     m2 = fi["post"]
     res["fresh2_install_s"] = fi["wall"]
@@ -824,25 +825,28 @@ def cmd_check(app):
     res["install_equal"] = {"fresh1_vs_fresh2": res["fresh1_vs_fresh2"]["n"] == 0,
                             "restored_vs_fresh2": res["restored_vs_fresh2"]["n"] == 0,
                             "restored_vs_fresh1": res["restored_vs_fresh1"]["n"] == 0}
-    # F-1h proof and the verdict
+    # F-1i (amendment 3): the install's own noise, measured in this check: install #3 with the unchanged environment.
+    # noise = the paths two same-env fresh installs (#1, #3) differ in; allowed only under HOME, never in the tree.
+    log(f"{app}: fresh install #3 (unchanged env)")
+    f3i = fresh_install(app, job, P, ctx, "3")
+    res["fresh3_install_s"] = f3i["wall"]
+    res["fresh1_vs_fresh3"] = diff_manifests(m1, f3i["post"])
+    noise = {d["path"] for d in res["fresh1_vs_fresh3"]["first"]}
     dk = lk["declared_key"]
     ipath = os.path.join(STORE, "install", "index", dk + ".json")
     idx = jload(ipath)
     key = lk["key"]
     why = []
-    proof = res["fresh1_vs_fresh2"]["n"] == 0
-    res["f1h_proof"] = {"passed": proof, "varied": sorted(set(LISTED_VARY) | {n for n in ctx["env"] if listed(n)})}
-    same_ok = proof
+    in_tree_noise = sorted(p for p in noise if not p.startswith("home:"))
+    if in_tree_noise or res["fresh1_vs_fresh3"]["n"] > len(res["fresh1_vs_fresh3"]["first"]):
+        why.append("two fresh installs differ inside the tree (%s)" % ", ".join(in_tree_noise[:5]))
+    # F-1h proof: install #2 (every listed per-run variable changed) vs the copy, within the noise
+    d2 = {d["path"] for d in res["fresh1_vs_fresh2"]["first"]}
+    proof = res["fresh1_vs_fresh2"]["n"] == len(d2) and d2 <= noise
+    res["f1h_proof"] = {"passed": proof, "varied": sorted(set(LISTED_VARY) | {n for n in ctx["ienv"] if listed(n)}),
+                        "outside_noise": sorted(d2 - noise)}
+    res["noise_paths"] = sorted(noise)
     if not proof:
-        # the listed variables stay in the key; whether the app keeps a copy is judged on a third fresh install
-        # with the unchanged environment (two fresh installs per key build, F-1 amendment 2 point 5)
-        log(f"{app}: F-1h proof failed ({res['fresh1_vs_fresh2']['n']} paths); fresh install #3 (unchanged env)")
-        f3i = fresh_install(app, job, P, ctx, "3")
-        res["fresh3_install_s"] = f3i["wall"]
-        res["fresh1_vs_fresh3"] = diff_manifests(m1, f3i["post"])
-        same_ok = res["fresh1_vs_fresh3"]["n"] == 0
-        if not same_ok:
-            why.append("two fresh installs differ (%s)" % ", ".join(d["path"] for d in res["fresh1_vs_fresh3"]["first"][:5]))
         reset_tree(job, P, ctx)
         idx["env_names_key"] = idx["env_names"]
         k2, kin2 = install_key(job, P, ctx, idx["readset"], idx["env_names_key"], idx["net_pins"])
@@ -857,12 +861,13 @@ def cmd_check(app):
         why.append("the restored copy differs from its source (%s)" % ", ".join(d["path"] for d in res["restored_vs_fresh1"]["first"][:5]))
     if idx.get("unrestorable"):
         why.append("writes outside what the copy restores (%s)" % ", ".join(idx["unrestorable"][:5]))
-    jdump(os.path.join(STORE, "install", "verdict", key + ".json"), {"full_install": bool(why), "why": "; ".join(why)})
+    jdump(os.path.join(STORE, "install", "verdict", key + ".json"), {"full_install": bool(why), "why": "; ".join(why),
+                                                                     "noise": sorted(noise)})
     res["install_verdict"] = {"key": key, "copy": not why, "why": "; ".join(why)}
     # the key on two jobs whose listed variables differ
     reset_tree(job, P, ctx)
     ka = lookup_install(job, P, ctx)
-    kb = lookup_install(job, P, dict(ctx, env=varied_env(ctx["env"], "C")))
+    kb = lookup_install(job, P, dict(ctx, ienv=varied_env(ctx["ienv"], "C")))
     res["key_two_jobs"] = {"job_a": {"key": ka["key"], "hit": ka["hit"]}, "job_b_listed_changed": {"key": kb["key"], "hit": kb["hit"]},
                            "equal": ka["key"] == kb["key"]}
     # F-2b: the db copy passes when it equals its source load and differs from a second fresh load in no more items
@@ -902,7 +907,7 @@ def cmd_run(app, k, f3=False):
     else:
         tot = 0.0
         for c in job["install"]:
-            rc, w = run(c, P["src"], ctx["env"], os.path.join(LF, "logs", app, f"copy-{k}.log"))
+            rc, w = run(c, P["src"], ctx["ienv"], os.path.join(LF, "logs", app, f"copy-{k}.log"))
             tot += w
             if rc:
                 raise RuntimeError("install failed")
@@ -1019,7 +1024,7 @@ def cmd_fixture(app, name):
     else:
         tot = 0.0
         for c in job["install"]:
-            rc, w = run(c, P["src"], ctx["env"], logp)
+            rc, w = run(c, P["src"], ctx["ienv"], logp)
             tot += w
             if rc:
                 rec["install_full_exit"] = rc
@@ -1051,12 +1056,15 @@ def cmd_fixture(app, name):
 
 # F-1h (amendment 2): per-run runner variables that leave the key only by proof (the check's second fresh install
 # runs with every one of them changed and must equal the copy)
+# (amendment 3: GITHUB_ACTION* is exactly the four GITHUB_ACTION names; GITHUB_ACTIONS is a constant, kept by value)
 LISTED_EXACT = ("GITHUB_RUN_ID", "GITHUB_RUN_NUMBER", "GITHUB_RUN_ATTEMPT", "GITHUB_JOB", "RUNNER_TRACKING_ID",
-                "GITHUB_SHA", "GITHUB_HEAD_REF", "GITHUB_BASE_REF", "INVOCATION_ID", "JOURNAL_STREAM")
-LISTED_PREFIX = ("GITHUB_ACTION", "GITHUB_REF", "GITHUB_EVENT_")
+                "GITHUB_SHA", "GITHUB_HEAD_REF", "GITHUB_BASE_REF", "INVOCATION_ID", "JOURNAL_STREAM",
+                "GITHUB_ACTION", "GITHUB_ACTION_PATH", "GITHUB_ACTION_REF", "GITHUB_ACTION_REPOSITORY")
+LISTED_PREFIX = ("GITHUB_REF", "GITHUB_EVENT_")
+# amendment 3: every install runs with the GitHub constants a GitHub job sets (the same on every job; in the key)
+GITHUB_CONSTANTS = {"GITHUB_ACTIONS": "true", "CI": "true", "RUNNER_OS": "Linux", "RUNNER_ARCH": "X64"}
 # the names the varied install sets when they are not in the environment already (the prefixes' usual members)
-LISTED_VARY = LISTED_EXACT + ("GITHUB_ACTION", "GITHUB_ACTION_PATH", "GITHUB_ACTION_REF", "GITHUB_ACTION_REPOSITORY",
-                              "GITHUB_ACTIONS", "GITHUB_REF", "GITHUB_REF_NAME", "GITHUB_REF_TYPE", "GITHUB_REF_PROTECTED",
+LISTED_VARY = LISTED_EXACT + ("GITHUB_REF", "GITHUB_REF_NAME", "GITHUB_REF_TYPE", "GITHUB_REF_PROTECTED",
                               "GITHUB_EVENT_NAME", "GITHUB_EVENT_PATH")
 
 
