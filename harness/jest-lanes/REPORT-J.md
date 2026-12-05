@@ -418,3 +418,36 @@ from RL3_USER/RL3_DB; an over-long statement text goes to psql through stdin. Al
 refused executions of kind "other" (DDL on the projects' own schemas: CREATE TABLE/POLICY, ALTER TABLE, DO blocks,
 GRANT ...), which RL3b treats as reading every differing relation -- backenly creates and alters schemas in almost
 every file, so this is likely what decides the cuts once they reach rl3.
+
+## J-9 (Amendment 5): C4 on the statement sequences, inside the engine -- 80 of 439 files pass
+
+Three serial runs of CI's command inside the engine (`j9.sh`: `detjs jest --det`, `FENVIX_JOB_SERVICES=2`, seeds on,
+real clocks; cheap holds; the proxy with `PROXY_C2S=1` recording, per pooled connection and per hold interval, the
+ordered statement texts the job sends, parameters left out -- simple Query text, and the prepared statement's text at
+every Bind). `c4.py`: a file passes when its list of per-connection sequences (connections in first-use order) is equal
+in the three runs. MEASURED:
+
+| | value |
+|---|---|
+| engine runs | 1939.9 s, 1864.4 s, 2104.5 s (other work shared the machine during run 1; not used for time) |
+| tests | runs 1 and 2: 4590 passed / 7 failed, 0 differences against the plain serial references; run 3: 4588 / 9, the 2 extra are tenancy-migration (below) |
+| files with database statements | 439 |
+| **C4 PASS** | **80** |
+| C4 FAIL | 359: 297 "another split or other statements", 60 "another number of connections", 2 "same sequences, other connection order" |
+| of the 359, by statement counts | 269 the same total number of statements split differently across the connections (the pool split C4 is for); 55 the same count on every connection with other texts (literals in the text, or another order); 35 another number of statements |
+
+Must-fail fixture `fixtures/c4_fixture.sh` (MEASURED): a file whose two queries go through one pooled connection in one
+run and two in the other FAILS ("another number of connections"); a fixed single-query file PASSES.
+
+**What C4 alone does to the bound:** the 80 passing files hold 128.1 s of the 1795.4 s of file time (medians of the 3
+plain references); the other 365 files, 1667.2 s, take the serial path. Even if every C4-passing file were proven and
+the lanes were perfectly balanced, the bound is **1.04x (2 lanes), 1.05x (3), 1.06x (4)**. J-5's judge can only take
+files out of the lanes, never add them, so **J-8 cannot exceed 1.06x whatever the re-record shows. That is below the
+1.5x stop line.**
+
+### tenancy-migration, reclassified: a timing-sensitive file, not only the strace sensor's
+
+Engine run 3 (serial, the host's network, no strace) failed the same 2 tests. So strace makes it fail every time, but
+it also fails without strace when the run is slower: 1 of 6 strace-free serial runs (3 plain, 3 engine). It is timing
+sensitive (a flake by Amendment 4's evidence rule: it fails in a serial run with nothing of the lanes involved), and it
+stays on the serial path.
