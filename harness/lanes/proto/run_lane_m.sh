@@ -55,17 +55,17 @@ RB=${RHOLD_BOUND_MS:-1000}   # the bound on the worker's wait, R to rack: DECLAR
 RQ=""                        # the queued after-parts (pids), waited for at __exit
 snapfp_hold(){ # KEY T0 BOUND_MS (0: no bound) : sets RHS to ok, tablespace, copyfail, nolow or over
   local k=$1 t0=$2 b=$3 c=/var/lib/postgresql/rsnap-$1 P=$S/rh-$1 L=$S/rsnap-$1.log; local C=$D/img$c dl=$(( $2 + $3*1000000 )) hp m
-  RHS=ok; rm -rf $C $D/ru-$k $P.psql   # RH-A2: the copy is $D/ru-<key>, the upper layer only
+  RHS=ok; rm -rf $C $P.psql
   m=$(cat $PG/major 2>/dev/null)
   if ! [ "${m:-0}" -ge 15 ] 2>/dev/null; then   # P-I4: no pg_backup_start below 15: WJ at once, no slow fallback
     RHS=nolow; echo "$k Postgres major ${m:-unknown} is below 15" >> $S/nolowlevel
     echo "reset hold: no low-level backup (Postgres major ${m:-unknown} is below 15)" | tee -a $L > $S/rfp-$k.txt; return; fi
   # P-B3, the disk gate: the store's free space must be at least twice the lane's data directory; else wait (in the bound)
-  local need=$(( 2 * $(du -sk $D/du 2>/dev/null | cut -f1) ))
+  local need=$(( 2 * $(du -sk $D/img$PGD 2>/dev/null | cut -f1) ))
   while [ "$(df -k --output=avail $D/iu | tail -1)" -lt $need ]; do
     if [ $b -gt 0 ] && [ $(date +%s%N) -ge $dl ]; then RHS=over; break; fi; sleep 0.05; done
   if [ $RHS = ok ]; then   # P-I2: the on-hold part runs under a timeout equal to the bound, as its own process group
-    rm -f $P.pg; setsid -w bash $H/rhold_hold.sh $P $D/du $D/ru-$k fenvix_r_$n $D/img$PGD & hp=$!
+    rm -f $P.pg; setsid -w bash $H/rhold_hold.sh $P $D/img$PGD $C fenvix_r_$n & hp=$!
     while [ ! -e $P.psql ] && kill -0 $hp 2>/dev/null; do
       if [ $b -gt 0 ] && [ $(date +%s%N) -ge $dl ]; then
         [ -s $P.pg ] && kill -KILL -- -$(cat $P.pg) 2>/dev/null; kill -KILL $hp 2>/dev/null; RHS=over; break; fi; sleep 0.01; done
@@ -73,24 +73,20 @@ snapfp_hold(){ # KEY T0 BOUND_MS (0: no bound) : sets RHS to ok, tablespace, cop
   fi
   if [ $RHS = over ]; then   # the session ends with psql: the backup is aborted, the slot dropped; the copy is deleted
     echo "reset hold over bound: on-hold part stopped at $(( ($(date +%s%N)-t0)/1000000 )) ms (bound $b ms)" | tee -a $L > $S/rfp-$k.txt
-    rm -rf $D/ru-$k & return; fi
+    rm -rf $C & return; fi
   if [ ! -e $P.copy ]; then   # P-I4: the slot or pg_backup_start refused (psql ended before the copy)
     RHS=nolow; m=$(grep -m1 . $P.err 2>/dev/null); [ -n "$m" ] || [ -e $P.psql ] || m="hold script ended with no psql status: $(grep -m1 . $P.sherr 2>/dev/null)"
     echo "$k ${m:-psql exit $(cat $P.psql 2>/dev/null)}" >> $S/nolowlevel
-    echo "reset hold: no low-level backup (${m:-psql exit $(cat $P.psql 2>/dev/null)})" | tee -a $L > $S/rfp-$k.txt; rm -rf $D/ru-$k & return; fi
+    echo "reset hold: no low-level backup (${m:-psql exit $(cat $P.psql 2>/dev/null)})" | tee -a $L > $S/rfp-$k.txt; rm -rf $C & return; fi
   m=$(cat $P.copy)
   if [ "$m" = tablespace ]; then RHS=tablespace; m="reset hold: tablespace, no split copy"   # P-B1
   elif [ "$m" != ok ]; then RHS=copyfail; m="reset hold: $m"                                # P-B2
   elif [ "$(cat $P.psql)" != 0 ]; then RHS=copyfail; m="reset hold: copy failed: pg_backup_stop: $(grep -m1 . $P.err)"
   elif [ "$(cut -d' ' -f1 $P.wal 2>/dev/null)" != ok ]; then RHS=copyfail; m="reset hold: copy failed: $(cat $P.wal 2>/dev/null)"
   else echo "on-hold part: $(( ($(date +%s%N)-t0)/1000000 )) ms from R; copy: $(cat $P.copy); wal: $(cat $P.wal)" >> $L; return; fi
-  echo "$m" | tee -a $L > $S/rfp-$k.txt; rm -rf $D/ru-$k & }   # no canon line: the boundary is not held (boundary.py judge, R5)
+  echo "$m" | tee -a $L > $S/rfp-$k.txt; rm -rf $C & }   # no canon line: the boundary is not held (boundary.py judge, R5)
 snapfp_after(){ # KEY : after the release: the copy recovers to the stop LSN, then svcfp, CAPDUMP and the teardown
   local k=$1 c=/var/lib/postgresql/rsnap-$1 t=$(date +%s%N) cp i; local C=$D/img$c
-  # RH-A2: the copy server's data directory is an overlay: the copied upper layer over the job-start copy ($LOWER)
-  echo "sizes: upper copy $(du -sk $D/ru-$k | cut -f1) kB, lane upper $(du -sk $D/du | cut -f1) kB, merged $(du -sk $D/img$PGD | cut -f1) kB" >> $S/rsnap-$k.log
-  mkdir -p $C $D/rw-$k/u $D/rw-$k/w; chown --reference=$D/du $C $D/rw-$k/u; chmod 700 $C $D/rw-$k/u
-  mount -t overlay rs$n-$k -o lowerdir=$D/ru-$k:$LOWER,upperdir=$D/rw-$k/u,workdir=$D/rw-$k/w $C >> $S/rsnap-$k.log 2>&1 || echo "copy overlay mount failed" >> $S/rsnap-$k.log
   touch $C/recovery.signal; chown --reference=$C/PG_VERSION $C/recovery.signal
   # finding 2: the recovery target is mandatory (the copy's WAL runs past the hold). M3: these settings change the
   # copy's "item server" hash; the judge never reads the server item (svcfp leaves it out of plain and canon,
@@ -108,7 +104,7 @@ snapfp_after(){ # KEY : after the release: the copy recovers to the stop LSN, th
       rels=$want; [ -n "$rels" ] || rels=$(PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15433 -U $DBUSER -d $db -qAtX -c "select c.oid::regclass::text from pg_class c join pg_namespace n on n.oid=c.relnamespace where c.relkind in ('r','m','p') and n.nspname not in ('pg_catalog','information_schema','pg_toast') order by 1")
       for r in $rels; do PGPASSWORD=$DBPASS psql -h 127.0.0.1 -p 15433 -U $DBUSER -d $db -qAtX -c "select t::text from $r t order by 1" > $S/.rdump-$k/$db.$r.txt 2>&1; done
     done; done
-  kill -INT $cp 2>/dev/null; wait $cp 2>/dev/null; umount $C 2>/dev/null; rm -rf $C $D/ru-$k $D/rw-$k
+  kill -INT $cp 2>/dev/null; wait $cp 2>/dev/null; rm -rf $C
   [ -e $S/.rfp-$k.items ] && mv $S/.rfp-$k.items $S/rfp-$k.items; [ -d $S/.rdump-$k ] && mv $S/.rdump-$k $S/rdump-$k
   mv $S/.rfp-$k.txt $S/rfp-$k.txt   # finding 4: written under temporary names, then renamed
   echo "after-part (copy server, svcfp, CAPDUMP, teardown): $(( ($(date +%s%N)-t)/1000000 )) ms" >> $S/rsnap-$k.log; }
