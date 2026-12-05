@@ -1,0 +1,11 @@
+[analyze_m: analyze7 + M3a (unix connect ENOENT is a lookup) + M3c (lane-persistent writes are the lane's) + M4 (one classification); per-file processes 35, lane-persistent 76, lane writes 28 paths]
+hard-link names indexed 669480; job-start symlinks 31914; symlinks made in the job 0; runner main served 232 paths
+lane 1 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner, /home/runner/.npm, /home/runner/.npm/_logs, /home/runner/.npm/_logs/2026-12-05T08_29_20_102Z-debug-0.log, /home/runner/.npm/_logs/2026-12-05T11_09_38_346Z-debug-0.log, /home/runner/toy/v4.1.12/node_modules, /home/runner/toy/v4.1.12/node_modules/.vite-temp
+lane 2 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner, /home/runner/.npm, /home/runner/.npm/_logs, /home/runner/.npm/_logs/2026-12-05T08_29_20_102Z-debug-0.log, /home/runner/.npm/_logs/2026-12-05T11_09_38_367Z-debug-0.log, /home/runner/toy/v4.1.12/node_modules, /home/runner/toy/v4.1.12/node_modules/.vite-temp
+fd carry-over F0: 1 lookups carried
+fd carry-over OF0: 1 lookups carried
+fd carry-over F1: 1 lookups carried
+JOB -> lanes (no WJ trigger)
+F0 lane 1 lookups 436 writes 2 leftover 1 -> PROVEN
+OF0 lane 2 lookups 436 writes 2 leftover 1 -> UNPROVEN: F0 wrote /tmp/fx27 (looked up as /tmp/fx27) | F0 wrote /tmp/fx27/x\ny (looked up as /tmp/fx27) | after a leaker (F0 left 830 647 x\\ny host=17921)
+F1 lane 2 lookups 400 writes 0 leftover 1 -> UNPROVEN: after a leaker (F0 left 830 647 x\\ny host=17921)
