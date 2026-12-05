@@ -1,0 +1,94 @@
+{
+ "app": "rekey-dev__rekey",
+ "commit": "1711e5e90d84a9dd0877ee7c2d67b79ae5728a14",
+ "counts": {
+  "error": 0,
+  "failed": 0,
+  "passed": 4,
+  "skipped": 0
+ },
+ "db_lookup": {
+  "hit": true,
+  "key": "063105c3698c6f98e4425a042dce94f033a8f8316cdb1a9282e4a0c5f3135a81",
+  "key_s": 0.07219104500018148,
+  "why": ""
+ },
+ "files": 1,
+ "finished": "2026-12-05T11:08:34Z",
+ "install_lookup": {
+  "declared_key": "ff4c35e7ccb02722ec7bbae4b51bf79399acefb03534db107bd1bdc9adae6b82",
+  "hit": false,
+  "key": "5f18d56e9f215cd068ab8b1e65f8e8876a0692cf4e7e9c874065a582fd5c5ab5",
+  "key_s": 0.1762265679999473,
+  "why": "F-1: two fresh installs differ (src:node_modules/.modules.yaml): full install"
+ },
+ "k": 0,
+ "machine": {
+  "boot_id": "f4e2e597-5ef5-49bc-9bb3-7362f3a6c0e6",
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "host": "vm",
+  "mem_total_kb": 16473424,
+  "nproc": 4
+ },
+ "phases": {
+  "database_load": 0.32007675500017285,
+  "db_key_s": 0.07219104500018148,
+  "db_restore_s": 0.24788570999999138,
+  "db_setup_s": 0.0,
+  "install": 11.8616535809997,
+  "install_full_s": 11.685427012999753,
+  "install_key_s": 0.1762265679999473,
+  "prepare_other_s": 14.501258799999505,
+  "svc_start_s": {
+   "postgres": 1.3712726209996617,
+   "redis": 2.1643683020001845
+  }
+ },
+ "prepare_steps": [
+  {
+   "cmd": "pnpm exec prisma generate --schema prisma/schema.prisma",
+   "exit": 0,
+   "timed_out": false,
+   "wall_s": 1.8552012739996826
+  },
+  {
+   "cmd": "pnpm exec turbo run build --filter=\"./packages/*\"",
+   "exit": 0,
+   "timed_out": false,
+   "wall_s": 7.328537472999869
+  },
+  {
+   "cmd": "pnpm run test:prepare",
+   "exit": 0,
+   "timed_out": false,
+   "wall_s": 5.317520052999953
+  }
+ ],
+ "started": "2026-12-05T11:07:48Z",
+ "test": {
+  "cmd": "/root/lm/rekey-dev__rekey/src/apps/api/node_modules/.bin/vitest run --no-file-parallelism --isolate --coverage --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0 test/access-control --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs",
+  "exit": 0,
+  "phases": {
+   "isolation": 0.0,
+   "p3": {
+    "globalsetup_teardown": 0.0,
+    "in_runner_db_setup": 2.303,
+    "rest": -2.4537238278121407,
+    "session_fixtures": null,
+    "startup_to_first_file": 4.9623798828125,
+    "total": 4.811656055000359
+   },
+   "p4": 4.470186007,
+   "p5": 1.6007034140000005
+  },
+  "runner_version": "2.1.9",
+  "test_wall_s": 10.88254547600036,
+  "timed_out": false
+ },
+ "tests": {
+  "test/access-control.test.ts::per-app access controls (IP allowlist + CORS) > allowlist excluding the caller IP \u2192 403 IP_NOT_ALLOWED, then allowed once it includes it": "passed",
+  "test/access-control.test.ts::per-app access controls (IP allowlist + CORS) > no allowlist \u2192 secret key works from any IP": "passed",
+  "test/access-control.test.ts::per-app access controls (IP allowlist + CORS) > per-app CORS: a registered origin passes preflight; unregistered ones do not": "passed",
+  "test/access-control.test.ts::per-app access controls (IP allowlist + CORS) > rejects malformed allowlist entries (validation)": "passed"
+ }
+}

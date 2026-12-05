@@ -1,0 +1,95 @@
+{
+ "app": "backenly__backenly",
+ "commit": "1711e5e90d84a9dd0877ee7c2d67b79ae5728a14",
+ "counts": {
+  "error": 0,
+  "failed": 0,
+  "passed": 4,
+  "skipped": 0
+ },
+ "db_lookup": {
+  "hit": false,
+  "key": null,
+  "key_s": 2.999500020450796e-05,
+  "why": "a setup step reads the network: full load"
+ },
+ "files": 1,
+ "finished": "2026-12-05T11:09:16Z",
+ "install_lookup": {
+  "declared_key": "ac2d201f254272f7517fea09022ecc5bb780302118a7fb47967f280a64419e9b",
+  "hit": true,
+  "key": "80f748e10097bf04e45436452751d21b2edbd6c33ce26ed80f16718b0fb4ad64",
+  "key_s": 0.25303818300017156,
+  "why": ""
+ },
+ "k": 0,
+ "machine": {
+  "boot_id": "f4e2e597-5ef5-49bc-9bb3-7362f3a6c0e6",
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "host": "vm",
+  "mem_total_kb": 16473424,
+  "nproc": 4
+ },
+ "phases": {
+  "database_load": 1.4166009200002918,
+  "db_key_s": 2.999500020450796e-05,
+  "db_setup_s": 1.4165709250000873,
+  "install": 7.728571525999996,
+  "install_key_s": 0.25303818300017156,
+  "install_restore_s": 7.4755333429998245,
+  "prepare_other_s": 10.429436419000012,
+  "svc_start_s": {
+   "postgres": 2.5793629499999042,
+   "redis": 2.1649227289999544
+  }
+ },
+ "prepare_steps": [
+  {
+   "cmd": "npx prisma generate",
+   "exit": 0,
+   "timed_out": false,
+   "wall_s": 2.5130679600001713
+  },
+  {
+   "cmd": "set -euo pipefail\nsudo mkdir -p /etc/postgresql-common/createcluster.d\necho 'create_main_cluster = false' | sudo tee /etc/postgresql-common/createcluster.d/no-main-cluster.conf\nsudo apt-get update -q\nsudo apt-get install -y -q --no-install-recommends postgresql-16-pgvector\n\"$PG_BINDIR/initdb\" --version | grep -E '\\(PostgreSQL\\) 16\\.'\n\"$PG_BINDIR/psql\" --version | grep -E '\\(PostgreSQL\\) 16\\.'\ntest -f /usr/share/postgresql/16/extension/vector.control",
+   "exit": 0,
+   "timed_out": false,
+   "wall_s": 5.862148718999833
+  },
+  {
+   "cmd": "set -euo pipefail\nimage=\"$(sed -n 's/^ARG POSTGREST_IMAGE=//p' services/pgrst-host/Dockerfile)\"\ntest -n \"$image\"\ndocker image inspect \"$image\" > /dev/null 2>&1 || docker pull -q \"$image\"\ncid=\"$(docker create \"$image\")\"\nmkdir -p \"$RUNNER_TEMP/postgrest\"\ndocker cp \"$cid:/bin/postgrest\" \"$RUNNER_TEMP/postgrest/postgrest\"\ndocker rm \"$cid\" > /dev/null\n\"$RUNNER_TEMP/postgrest/postgrest\" --version\necho \"PGRST_HOST_BINARY=$RUNNER_TEMP/postgrest/postgrest\" >> \"$GITHUB_ENV\"",
+   "exit": 0,
+   "timed_out": false,
+   "wall_s": 2.0542197400000077
+  }
+ ],
+ "started": "2026-12-05T11:08:40Z",
+ "test": {
+  "cmd": "/root/lm/backenly__backenly/src/node_modules/.bin/jest --runInBand --runTestsByPath __tests__/architecture-hardening.test.ts --reporters=default --reporters=/home/user/fenvix-engine-cli/harness/light_measure/jest_reporter.js --globalSetup=/home/user/fenvix-engine-cli/harness/light_measure/jest_global_setup.js",
+  "exit": 0,
+  "phases": {
+   "isolation": 0.0,
+   "jest_removable_lower": 0.0,
+   "jest_removable_upper": 0.0,
+   "p3": {
+    "in_runner_db_setup": 0.0,
+    "rest": null,
+    "session_fixtures": null,
+    "startup_to_first_file": null,
+    "total": 1.5966220400003186
+   },
+   "p4": 0.32699999999999996,
+   "p4_lower": 0.0,
+   "p5": 1.085
+  },
+  "runner_version": "29.7.0",
+  "test_wall_s": 3.0086220400003185,
+  "timed_out": false
+ },
+ "tests": {
+  "__tests__/architecture-hardening.test.ts::ARCHITECTURE HARDENING VALIDATION should be able to connect to database": "passed",
+  "__tests__/architecture-hardening.test.ts::ARCHITECTURE HARDENING VALIDATION should handle async operations properly": "passed",
+  "__tests__/architecture-hardening.test.ts::ARCHITECTURE HARDENING VALIDATION should have ENGINE_MODE set to integration": "passed",
+  "__tests__/architecture-hardening.test.ts::ARCHITECTURE HARDENING VALIDATION should not have dynamic import errors": "passed"
+ }
+}
