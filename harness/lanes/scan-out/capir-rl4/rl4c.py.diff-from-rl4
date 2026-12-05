@@ -1,0 +1,177 @@
+--- rl4.py	2026-12-05 13:44:07.702188616 +0000
++++ rl4c.py	2026-12-05 16:03:29.284059336 +0000
+@@ -1,3 +1,11 @@
++# rl4c.py (scan-c, capir): rl4.py per database (RL_DB: statements by the JSON log's dbname, items by their 'db:' prefix;
++# the combiner rl4comb.py takes the union per cut) and, with RL_R213=1, R2-13 (amendment after RL4): a user function or trigger
++# is judged by the statements it executed (auto_explain nested entries of the same backend between the statement's log line
++# and its own plan entry, each EXPLAINed and judged as a statement), never by its text; the foreign-key checks' internal
++# queries (SELECT 1 FROM ONLY ... FOR KEY SHARE) are left to the FK value rule; a function or trigger whose body names a
++# relation but that logged no nested statement READS everything.
++#   A statement is accounted when its own plan entry was logged: its nested list is then complete, and a function or trigger
++#   that logged nothing executed nothing; one without its own plan entry (an error, ...) READS everything.
+ # rl4.py RUN PROTO PORT [OFF] : RL4, the patched row-level read-set (e1) of rekey 1/4, MEASURED on RL4's run
+ # (/srv/tri/rekey-rl4-1/run). Postgres is the parser: EXPLAIN (GENERIC_PLAN, VERBOSE, FORMAT JSON) on the scratch server
+ # 127.0.0.1:PORT (rekey's migrated schema; nothing of the job executed there). OFF: a comma-separated list of patches
+@@ -36,7 +44,7 @@
+ _argv = sys.argv; sys.argv = ['rl3', RUN, PROTO, PORT]
+ exec(open(HERE + '/rl3.py').read().replace('\nmain()\n', '\n'))   # catalog, explain, nodes, conjuncts, bound, ukind, plnamed
+ sys.argv = _argv
+-REC = RUN + '/scan/rec'; DB = os.environ['RL_DB']   # scan-c: app from the environment
++R213 = bool(os.environ.get('RL_R213')); REC = RUN + '/scan/rec'; DB = os.environ['RL_DB']   # scan-c: app from the environment
+ def qsql(sql):
+     r = subprocess.run(Q[:-2] + ['-f', '-'], input=sql, capture_output=True, text=True); return r.stdout, r.stderr   # no ON_ERROR_STOP: one refused check must not stop the rest
+ 
+@@ -62,6 +70,14 @@
+              "select c.relname, p.prosrc from pg_trigger t join pg_class c on c.oid=t.tgrelid join pg_proc p on p.oid=t.tgfoid where not t.tgisinternal"):
+     for l in q(sql_.replace('\n', ' ')).splitlines():
+         if '|' in l: r, x = l.split('|', 1); hidden[r] += ' ' + x
++hidden_nt = collections.defaultdict(str)   # R2-13: the same without trigger bodies (those are judged by their nested statements)
++for sql_ in ("select c.relname, pg_get_expr(p.polqual, p.polrelid)||' '||coalesce(pg_get_expr(p.polwithcheck, p.polrelid),'') from pg_policy p join pg_class c on c.oid=p.polrelid",
++             "select c.relname, pg_get_ruledef(r.oid) from pg_rewrite r join pg_class c on c.oid=r.ev_class join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and r.rulename<>'_RETURN'",
++             "select c.relname, pg_get_expr(d.adbin, d.adrelid) from pg_attrdef d join pg_class c on c.oid=d.adrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname='public'",
++             "select c.relname, pg_get_constraintdef(k.oid) from pg_constraint k join pg_class c on c.oid=k.conrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and k.contype='c'",
++             "select c.relname, pg_get_constraintdef(k.oid) from pg_attribute a join pg_class c on c.oid=a.attrelid join pg_namespace n on n.oid=c.relnamespace join pg_type t on t.oid=a.atttypid join pg_constraint k on k.contypid=t.oid where n.nspname='public' and t.typtype='d'"):
++    for l in q(sql_.replace('\n', ' ')).splitlines():
++        if '|' in l: r, x = l.split('|', 1); hidden_nt[r] += ' ' + x
+ children = collections.defaultdict(set)
+ for l in q("select p.relname, c.relname from pg_inherits i join pg_class c on c.oid=i.inhrelid join pg_class p on p.oid=i.inhparent").splitlines():
+     a, b = l.split('|'); children[a].add(b)
+@@ -74,7 +90,7 @@
+ def jstatements(path):
+     out = []
+     if not os.path.exists(path): return out
+-    for l in open(path, errors='replace'):
++    for LN[0], l in enumerate(open(path, errors='replace')):
+         try: d = json.loads(l)
+         except ValueError: continue
+         m = d.get('message') or ''
+@@ -83,8 +99,44 @@
+         for pm in re.finditer(r"\$(\d+) = (NULL|'((?:[^']|'')*)')", d.get('detail') or '', re.S):
+             params[int(pm.group(1))] = None if pm.group(2) == 'NULL' else pm.group(3).replace("''", "'")
+         ns = int(datetime.datetime.strptime(d['timestamp'][:23], '%Y-%m-%d %H:%M:%S.%f').replace(tzinfo=datetime.timezone.utc).timestamp() * 1e9)
+-        out.append({'ns': ns, 'pid': d.get('pid'), 'app': d.get('application_name') or '', 'sql': m.split(': ', 1)[1], 'params': params})
++        out.append({'ns': ns, 'pid': d.get('pid'), 'app': d.get('application_name') or '', 'sql': m.split(': ', 1)[1], 'params': params, 'db': d.get('dbname'), 'line': LN[0]})
+     return out
++LN = [0]; CLOSED = set()   # statements whose own auto_explain plan entry was logged: their nested list is complete
++def nested_map(path):
++    """(pid, statement line number) -> [nested query texts] from auto_explain entries."""
++    cur, out = {}, collections.defaultdict(list)
++    for i, l in enumerate(open(path, errors='replace')):
++        try: d = json.loads(l)
++        except ValueError: continue
++        m = d.get('message') or ''; pid = d.get('pid')
++        if m.startswith('statement: ') or re.match(r'execute [^:]*: ', m): cur[pid] = (i, m.split(': ', 1)[1]); continue
++        if m.startswith('duration: ') and ' plan:' in m and pid in cur:
++            body = m.split(' plan:\n', 1)[-1]
++            q = re.match(r'Query Text: (.*?)\n(?:Query Parameters: (.*?)\n)?(?=\S[^\n]*\(cost=)', body, re.S)
++            if not q: out[(pid, cur[pid][0])].append(('?', {}, None)); continue   # not parsed: READS everything (judged below)
++            qt, qp = q.group(1), q.group(2) or ''
++            if qt.strip() == cur[pid][1].strip(): CLOSED.add((pid, cur[pid][0])); cur.pop(pid); continue   # the statement's own plan: its nested list is closed
++            params = {int(a): (None if b == 'NULL' else c.replace("''", "'")) for a, b, c in re.findall(r"\$(\d+) = (NULL|'((?:[^']|'')*)')", qp, re.S)}
++            out[(pid, cur[pid][0])].append((qt, params, textplan(body[q.end():])))
++    return out
++SCANRE = re.compile(r'^(?:->\s+)?(Seq Scan|Index Scan|Index Only Scan|Bitmap Heap Scan|Tid Scan|Tid Range Scan|Sample Scan)(?: Backward)?(?: using \S+)? on (?:"?\w+"?\.)?"?(\w+)"?')
++MODRE = re.compile(r'^(?:->\s+)?(Insert|Update|Delete|Merge) on (?:"?\w+"?\.)?"?(\w+)"?')
++FSRE = re.compile(r'^(?:->\s+)?Function Scan on (\S+)')
++def textplan(t):
++    """auto_explain's text plan -> {'Node Type': 'Result', 'Plans': [nodes]} with the node keys rl4 reads."""
++    nodes_, cur = [], None
++    for line in t.splitlines():
++        x = line.strip()
++        m = SCANRE.match(x)
++        if m: cur = {'Node Type': m.group(1), 'Relation Name': m.group(2)}; nodes_.append(cur); continue
++        m = MODRE.match(x)
++        if m: cur = {'Node Type': 'ModifyTable', 'Operation': m.group(1), 'Relation Name': m.group(2)}; nodes_.append(cur); continue
++        m = FSRE.match(x)
++        if m: cur = {'Node Type': 'Function Scan', 'Function Name': m.group(1)}; nodes_.append(cur); continue
++        if re.match(r'^(?:->\s+)?[A-Z]', x) and '(cost=' in x: cur = {'Node Type': x.split('  (')[0].lstrip('-> ').strip()}; nodes_.append(cur); continue
++        m = re.match(r'^(Index Cond|Recheck Cond|Filter): (.*)$', x)
++        if m and cur is not None: cur[m.group(1)] = (cur.get(m.group(1), '') + ' AND ' if cur.get(m.group(1)) else '') + m.group(2)
++    return {'Node Type': 'Result', 'Plans': nodes_, 'plan_text': t}
+ 
+ # ---------------------------------------------------------------- dumps
+ def dump(side, k, rel):
+@@ -93,6 +145,7 @@
+     return collections.Counter(open(p, errors='replace').read().splitlines())
+ def pkof(rel, line):
+     c = cols[rel]; v = line.split('\t')
++    if len(v) != len(c): return ('<row shape differs from the catalog>', line)   # scan-c: the whole line is its key
+     return tuple(v[c.index(x)] for x in pk.get(rel, c) if x in c)
+ 
+ # ---------------------------------------------------------------- per-cut scratch copy and Postgres checks
+@@ -141,7 +194,11 @@
+ 
+ # ---------------------------------------------------------------- main
+ def main():
+-    sA = [s for s in jstatements(REC + '/1/pg.json')]
++    sA = [s for s in jstatements(REC + '/1/pg.json') if s['db'] == DB]
++    NM = nested_map(REC + '/1/pg.json') if R213 else {}
++    RI = re.compile(r'^\s*SELECT\s+1\s+FROM\s+ONLY\b.*\bFOR\s+KEY\s+SHARE\b', re.I | re.S)
++    for s in sA: s['nested'] = [q for q in NM.get((s['pid'], s['line']), []) if not RI.match(q[0])]
++    print('R2-13: statements with nested entries %d, nested statements %d' % (sum(1 for s in sA if s['nested']), sum(len(s['nested']) for s in sA)))
+     harness = sum(1 for s in sA if s['app'] == 'fenvix-harness')
+     if 'I3' not in OFF: sA = [s for s in sA if s['app'] != 'fenvix-harness']
+     else: sA = [s for s in sA if not HARN.search(s['sql'])]   # I3 off: the text rule of RL3
+@@ -172,7 +229,8 @@
+     I2c = collections.Counter(); I7only = 0; res = {}
+     for k in fpk:
+         t = HA.get(('rarr', 'F%d' % k))
+-        diff = {x.split('.', 1)[-1].strip('"') for x in cuts[str(k)].get('differing') or []}
++        diff = {x.split('.', 1)[-1].strip('"') for x in cuts[str(k)].get('differing') or [] if x.split(':', 1)[0] == DB}
++        if not diff: continue
+         reads, why = set(), {}
+         def R(rels, w):
+             for r in rels:
+@@ -198,29 +256,48 @@
+         if 'I3' not in OFF and any(s['ns'] >= (t or 0) for s in unnamed_out): R(diff, 'I3: an unnamed statement outside a file window')
+         checks, owners, ins = [], [], []
+         i7 = set()
++        ex_later = []
+         for s in later:
++            ex_later.append(s)
++            if R213:
++                for qi, (q, qp, qplan) in enumerate(s['nested']):
++                    key = '\x00nested %s %s %d' % (s['pid'], s['line'], qi)
++                    plans[key] = qplan if qplan is not None else ('REFUSED', 'NESTED', 'nested entry not parsed')
++                    ex_later.append({'ns': s['ns'], 'pid': s['pid'], 'app': s['app'], 'sql': key, 'text': q, 'params': qp, 'db': s['db'], 'k': s['k'], 'w': write_of({'sql': q, 'params': qp}), 'trig': None, 'nested': [], 'is_nested': True})
++        for s in ex_later:
+             if reads >= diff: break
+             p = plans[s['sql']]
+             if p == 'UTIL': continue
++            if s.get('is_nested') and not isinstance(p, dict): R(diff, 'R2-13 nested entry not parsed'); continue
++            if s.get('is_nested'):
++                for n in nodes(p):
++                    if n.get('Node Type') == 'ModifyTable' and n.get('Operation') == 'Insert' and n.get('Relation Name') in diff: R([n['Relation Name']], 'R2-13 nested INSERT (values not checkable): F%s %s' % (s['k'], re.sub(r'\s+', ' ', s['text'])[:80]))
+             if not isinstance(p, dict):
+                 R(util_reads(s['sql'], diff), 'R2-11 %s: %s' % (ukind(s['sql']), s['sql'][:60])); continue
+-            sq = s['sql']; u = sq.lstrip().upper(); w8 = 'F%s %s' % (s['k'], re.sub(r'\s+', ' ', sq)[:90])
++            sq = s.get('text', s['sql']); u = sq.lstrip().upper(); w8 = 'F%s %s' % (s['k'], re.sub(r'\s+', ' ', sq)[:90])
+             if 'I56' not in OFF and (re.search(r'pg_stat|pg_\w*_size\(|reltuples|pg_class', sq, re.I) or re.match(r'(COPY\b.*\bFROM\b|DO\b|CALL\b)', u, re.S)
+                                      or (u.startswith('INSERT') and re.search(r'\bSELECT\b', u) and ' VALUES' not in u)
+                                      or (u.startswith('WITH') and re.search(r'\b(INSERT|UPDATE|DELETE)\b', u))):
+                 R(diff, 'I5/I6: ' + w8); continue
+             fired = set()
+-            if s.get('trig'):
++            if R213 and not s.get('is_nested'):
++                # functions and triggers: by their nested statements; one that names a relation but logged nothing reads everything
++                bodies = [src for f_, src in ufun.items() if re.search(r'\b%s\(' % re.escape(f_), json.dumps(p))]
++                for n in nodes(p):
++                    if n.get('Node Type') == 'ModifyTable': bodies += trig.get(n.get('Relation Name'), []) + (s.get('trig') or {}).get(n.get('Relation Name'), [])
++                # accounted when the statement's own plan entry was logged (its nested list is then complete; none = executed none)
++                if bodies and (s['pid'], s['line']) not in CLOSED and any(named(b, rels) for b in bodies): R(diff, 'R2-13 function/trigger, statement not accounted (no plan entry of its own): ' + w8)
++            if s.get('trig') and not R213:
+                 for n in nodes(p):
+                     if n.get('Node Type') == 'ModifyTable' and n.get('Relation Name') in s['trig']:
+                         for body in s['trig'][n['Relation Name']]: fired |= plnamed(body, diff)
+             R(fired, 'test trigger fired: ' + w8)
+             for f_, src in ufun.items():
+-                if re.search(r'\b%s\(' % re.escape(f_), json.dumps(p)): R(named(src, diff), 'user function %s: %s' % (f_, w8))
++                if not R213 and re.search(r'\b%s\(' % re.escape(f_), json.dumps(p)): R(named(src, diff), 'user function %s: %s' % (f_, w8))
+             touched = {n.get('Relation Name') for n in nodes(p) if n.get('Relation Name')}
+             if 'B3' not in OFF:
+                 for T in touched:
+-                    R({r for r in diff if re.search(r'\b%s\b' % re.escape(r), hidden.get(T, ''))}, 'B3 hidden (policy/rule/default/check/domain/trigger of %s): %s' % (T, w8))
++                    R({r for r in diff if re.search(r'\b%s\b' % re.escape(r), (hidden_nt if R213 else hidden).get(T, ''))}, 'B3 hidden (policy/rule/default/check/domain/trigger of %s): %s' % (T, w8))
+                     R(children.get(T, set()) & diff, 'B3 partition parent %s: %s' % (T, w8))
+             w = s['w']
+             for n in nodes(p):

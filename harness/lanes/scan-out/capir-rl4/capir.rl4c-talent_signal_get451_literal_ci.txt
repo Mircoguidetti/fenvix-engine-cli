@@ -1,0 +1,18 @@
+R2-13: statements with nested entries 290, nested statements 856
+RL4 serial A: 1299 statements (harness, by application_name: 56 left out), 176 distinct texts; by kind: {'EXPLAIN accepted': 4, 'utility: other': 667, 'transaction control': 597, 'utility: ADD CONSTRAINT': 23, 'utility: ALTER COLUMN': 1, 'utility: CREATE/DROP FUNCTION': 3, 'utility: CREATE/DROP TRIGGER': 4}
+unnamed statements outside a file window: 0
+cut  29 apps/backend/src/modules/timeActivities. diff 21 | READS 21 accounts,get451_literal_upgrade_updates,harness_source_generations,ide | writers 0, 0.0 s
+cut  30 apps/backend/src/modules/desktopPersiste diff 208 | READS 208 account_access_events,account_email_reservations,account_reconciliatio | writers 0, 0.0 s
+cut  32 apps/backend/src/modules/captureActivity diff 208 | READS 208 account_access_events,account_email_reservations,account_reconciliatio | writers 0, 0.0 s
+cut  33 apps/backend/src/modules/memoryDraftTarg diff 208 | READS 208 account_access_events,account_email_reservations,account_reconciliatio | writers 0, 0.0 s
+cut  34 apps/backend/src/modules/mcpOauthCleanup diff 208 | READS 208 account_access_events,account_email_reservations,account_reconciliatio | writers 0, 0.0 s
+cut  36 apps/backend/src/modules/people.integrat diff 208 | READS 208 account_access_events,account_email_reservations,account_reconciliatio | writers 0, 0.0 s
+cut  37 apps/backend/src/modules/accountSettings diff 208 | READS 208 account_access_events,account_email_reservations,account_reconciliatio | writers 0, 0.0 s
+cut  38 apps/backend/src/modules/conversationQue diff 208 | READS 208 account_access_events,account_email_reservations,account_reconciliatio | writers 0, 0.0 s
+cut  39 apps/backend/src/evaluation/labRegressio diff 208 | READS 208 account_access_events,account_email_reservations,account_reconciliatio | writers 0, 0.0 s
+cut  40 apps/backend/src/modules/persistentSessi diff 208 | READS 208 account_access_events,account_email_reservations,account_reconciliatio | writers 0, 0.0 s
+I2 generated keys on INSERT into differing relations: {}; I7 alone decides 0 cut(s)
+(i) e1 alone: provable cuts 0, S 1, longest 1129.8 s
+(ii) + b-seq (0 sequences-only cuts): provable cuts 0, S 1, longest 1129.8 s
+(iii) + b-rows: provable cuts 0, S 1, longest 1129.8 s
+e1-clear cuts: []

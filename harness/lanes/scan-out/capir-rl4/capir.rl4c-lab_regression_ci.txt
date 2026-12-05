@@ -1,0 +1,117 @@
+R2-13: statements with nested entries 26991, nested statements 526870
+RL4 serial A: 102218 statements (harness, by application_name: 56 left out), 2169 distinct texts; by kind: {'transaction control': 12663, 'EXPLAIN accepted': 89542, 'utility: LOCK TABLE': 1, 'utility: CREATE/DROP FUNCTION': 6, 'utility: CREATE/DROP TRIGGER': 6}
+unnamed statements outside a file window: 135
+cut   2 apps/backend/src/modules/legacyChatSessi diff 29 | READS 29 account_email_reservations,accounts,agent_session_operations,agent_ses | writers 2, 239.2 s
+cut   3 apps/backend/src/modules/legacyChatProce diff 34 | READS 34 account_email_reservations,accounts,agent_session_chat_tasks,agent_ses | writers 3, 374.7 s
+cut   5 apps/backend/src/modules/memoryContentRe diff 33 | READS 33 account_email_reservations,accounts,agent_session_chat_tasks,agent_ses | writers 4, 503.3 s
+cut   6 apps/backend/src/modules/accountIdentity diff 33 | READS 33 account_email_reservations,accounts,agent_session_chat_tasks,agent_ses | writers 5, 574.8 s
+cut   7 apps/backend/src/modules/memoryLiteralWr diff 34 | READS 34 account_email_reservations,accounts,agent_session_chat_tasks,agent_ses | writers 5, 574.8 s
+cut   9 apps/backend/src/modules/legacyChatAutho diff 41 | READS 41 account_email_reservations,accounts,agent_session_chat_tasks,agent_ses | writers 6, 643.6 s
+cut  10 apps/backend/src/modules/agentSessions.i diff 50 | READS 50 account_email_reservations,accounts,agent_session_chat_tasks,agent_ses | writers 7, 694.9 s
+cut  11 apps/backend/src/modules/persistentSessi diff 62 | READS 62 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 8, 780.1 s
+cut  12 apps/backend/src/modules/memoryReview.in diff 62 | READS 62 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 8, 780.1 s
+cut 13: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  13 apps/backend/src/modules/conversationQue diff 79 | READS 79 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 9, 842.0 s
+cut 14: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  14 apps/backend/src/modules/personSourceSyn diff 79 | READS 79 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 10, 895.3 s
+cut 15: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  15 apps/backend/src/modules/screenshotConta diff 85 | READS 85 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 11, 936.7 s
+cut 16: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  16 apps/backend/src/modules/memoryContentRe diff 89 | READS 89 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 12, 977.7 s
+cut 17: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  17 apps/backend/src/modules/mcpConversation diff 89 | READS 89 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 13, 1016.4 s
+cut 18: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  18 apps/backend/src/modules/memoryContentRe diff 89 | READS 89 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 13, 1016.4 s
+cut 19: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  19 apps/backend/src/modules/legacyChatLabLi diff 89 | READS 89 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 14, 1050.4 s
+cut 20: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  20 apps/backend/src/modules/memoryFinalCloc diff 89 | READS 89 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 15, 1083.4 s
+cut 21: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  21 apps/backend/src/modules/meetingDrafts.i diff 89 | READS 89 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 16, 1111.0 s
+cut 22: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  22 apps/backend/src/modules/legacyChatSessi diff 89 | READS 89 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 16, 1111.0 s
+cut 23: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  23 apps/backend/src/modules/mcpInteractions diff 89 | READS 89 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 17, 1137.7 s
+cut 24: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  24 apps/backend/src/modules/memoryProposalC diff 89 | READS 89 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 17, 1137.7 s
+cut 25: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  25 apps/backend/src/modules/chatMediaLifecy diff 89 | READS 89 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 18, 1162.7 s
+cut 26: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  26 apps/backend/src/modules/capirTestClient diff 90 | READS 90 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 19, 1186.5 s
+cut 27: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  27 apps/backend/src/modules/legacyChatLifec diff 90 | READS 90 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 19, 1186.5 s
+cut 29: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  29 apps/backend/src/modules/timeActivities. diff 90 | READS 90 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 20, 1209.4 s
+cut 30: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  30 apps/backend/src/modules/desktopPersiste diff 90 | READS 90 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 20, 1209.4 s
+cut 32: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  32 apps/backend/src/modules/captureActivity diff 90 | READS 90 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 20, 1209.4 s
+cut 33: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  33 apps/backend/src/modules/memoryDraftTarg diff 90 | READS 90 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 20, 1209.4 s
+cut 34: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  34 apps/backend/src/modules/mcpOauthCleanup diff 90 | READS 90 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 20, 1209.4 s
+cut 36: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  36 apps/backend/src/modules/people.integrat diff 94 | READS 94 account_email_reservations,accounts,agent_session_chat_sources,agent_s | writers 21, 1229.7 s
+cut 37: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  37 apps/backend/src/modules/accountSettings diff 94 | READS 3 audit_events_sequence_seq,harness_session_entries_ordinal_seq,lab_regr | writers 0, 0.0 s
+cut 38: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  38 apps/backend/src/modules/conversationQue diff 94 | READS 3 audit_events_sequence_seq,harness_session_entries_ordinal_seq,lab_regr | writers 0, 0.0 s
+cut 39: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  39 apps/backend/src/evaluation/labRegressio diff 94 | READS 3 audit_events_sequence_seq,harness_session_entries_ordinal_seq,lab_regr | writers 0, 0.0 s
+cut 40: scratch copy: psql:<stdin>:35: ERROR:  invalid input syntax for type json
+DETAIL:  Token ""Unicode café é 😀 quote \" slash / backslash \\ tab\tbackspace\bline" is invalid.
+CONTEXT:  JSON data, line 1: ...uote \" s
+cut  40 apps/backend/src/modules/persistentSessi diff 94 | READS 3 audit_events_sequence_seq,harness_session_entries_ordinal_seq,lab_regr | writers 0, 0.0 s
+I2 generated keys on INSERT into differing relations: {'seq': 65, 'other': 40}; I7 alone decides 0 cut(s)
+(i) e1 alone: provable cuts 0, S 1, longest 1129.8 s
+(ii) + b-seq (0 sequences-only cuts): provable cuts 0, S 1, longest 1129.8 s
+(iii) + b-rows: provable cuts 2, S 2, longest 566.4 s
+e1-clear cuts: []

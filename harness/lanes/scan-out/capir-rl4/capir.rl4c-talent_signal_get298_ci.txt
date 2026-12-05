@@ -1,0 +1,13 @@
+R2-13: statements with nested entries 381, nested statements 1857
+RL4 serial A: 1379 statements (harness, by application_name: 56 left out), 160 distinct texts; by kind: {'EXPLAIN accepted': 1148, 'transaction control': 231}
+unnamed statements outside a file window: 0
+cut  36 apps/backend/src/modules/people.integrat diff 1 | READS 1 audit_events_sequence_seq | writers 0, 0.0 s
+cut  37 apps/backend/src/modules/accountSettings diff 1 | READS 1 audit_events_sequence_seq | writers 0, 0.0 s
+cut  38 apps/backend/src/modules/conversationQue diff 1 | READS 1 audit_events_sequence_seq | writers 0, 0.0 s
+cut  39 apps/backend/src/evaluation/labRegressio diff 1 | READS 1 audit_events_sequence_seq | writers 0, 0.0 s
+cut  40 apps/backend/src/modules/persistentSessi diff 1 | READS 1 audit_events_sequence_seq | writers 0, 0.0 s
+I2 generated keys on INSERT into differing relations: {}; I7 alone decides 0 cut(s)
+(i) e1 alone: provable cuts 0, S 1, longest 1129.8 s
+(ii) + b-seq (5 sequences-only cuts): provable cuts 5, S 1, longest 1129.8 s
+(iii) + b-rows: provable cuts 5, S 1, longest 1129.8 s
+e1-clear cuts: []

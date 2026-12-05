@@ -1,0 +1,40 @@
+R2-13: statements with nested entries 1651, nested statements 6259
+RL4 serial A: 6175 statements (harness, by application_name: 56 left out), 449 distinct texts; by kind: {'EXPLAIN accepted': 5124, 'transaction control': 1044, 'utility: CREATE/DROP FUNCTION': 2, 'utility: CREATE/DROP TRIGGER': 2, 'utility: LOCK TABLE': 1, 'utility: other': 2}
+unnamed statements outside a file window: 0
+cut   5 apps/backend/src/modules/memoryContentRe diff 6 | READS 6 accounts,capir_test_provisioners,capir_test_runs,lab_test_workspace_en | writers 2, 234.9 s
+cut   6 apps/backend/src/modules/accountIdentity diff 7 | READS 7 accounts,audit_events_sequence_seq,capir_test_provisioners,capir_test_ | writers 2, 234.9 s
+cut   7 apps/backend/src/modules/memoryLiteralWr diff 7 | READS 7 accounts,audit_events_sequence_seq,capir_test_provisioners,capir_test_ | writers 2, 234.9 s
+cut   9 apps/backend/src/modules/legacyChatAutho diff 15 | READS 1 audit_events_sequence_seq | writers 0, 0.0 s
+cut  10 apps/backend/src/modules/agentSessions.i diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  11 apps/backend/src/modules/persistentSessi diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  12 apps/backend/src/modules/memoryReview.in diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  13 apps/backend/src/modules/conversationQue diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  14 apps/backend/src/modules/personSourceSyn diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  15 apps/backend/src/modules/screenshotConta diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  16 apps/backend/src/modules/memoryContentRe diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  17 apps/backend/src/modules/mcpConversation diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  18 apps/backend/src/modules/memoryContentRe diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  19 apps/backend/src/modules/legacyChatLabLi diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  20 apps/backend/src/modules/memoryFinalCloc diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  21 apps/backend/src/modules/meetingDrafts.i diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  22 apps/backend/src/modules/legacyChatSessi diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  23 apps/backend/src/modules/mcpInteractions diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  24 apps/backend/src/modules/memoryProposalC diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  25 apps/backend/src/modules/chatMediaLifecy diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  26 apps/backend/src/modules/capirTestClient diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  27 apps/backend/src/modules/legacyChatLifec diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  29 apps/backend/src/modules/timeActivities. diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  30 apps/backend/src/modules/desktopPersiste diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  32 apps/backend/src/modules/captureActivity diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  33 apps/backend/src/modules/memoryDraftTarg diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  34 apps/backend/src/modules/mcpOauthCleanup diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  36 apps/backend/src/modules/people.integrat diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  37 apps/backend/src/modules/accountSettings diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  38 apps/backend/src/modules/conversationQue diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  39 apps/backend/src/evaluation/labRegressio diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+cut  40 apps/backend/src/modules/persistentSessi diff 16 | READS 2 audit_events_sequence_seq,capir_test_ci:pg_class | writers 0, 0.0 s
+I2 generated keys on INSERT into differing relations: {'other': 2}; I7 alone decides 0 cut(s)
+(i) e1 alone: provable cuts 0, S 1, longest 1129.8 s
+(ii) + b-seq (1 sequences-only cuts): provable cuts 1, S 2, longest 700.8 s
+(iii) + b-rows: provable cuts 2, S 3, longest 510.3 s
+e1-clear cuts: []

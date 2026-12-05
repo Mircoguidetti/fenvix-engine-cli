@@ -1164,3 +1164,80 @@ as run: provable cuts 0, S 1, longest 923.4 s; fingerprint-only cuts 35, with se
 
 - **S stays 1.** All 35 fingerprint-only cuts also name a relation with no CR1 column, and 34 name a sequence.
 - Even counterfactuals.py's "everything removed" gives only S 2 (3 cuts), so the bound is not set by the clock columns.
+
+## RL4 the patched rule, measured
+
+The coordinator's RL4 order (08:02), for capir, with the round-2 patches P2-B2, B3, B4, I2, I3, I5-I7 and R2-11 (completed 08:11). R2-13 is applied too (amendment after RL4, 12:46): this run had not started its timed part when the amendment came, so it runs with nested logging.
+
+**The run:** /srv/rl4/capir-nested-1, from 13:39:11Z to 15:00:39Z UTC.
+- Command: `SERIAL2=1 FULLDUMP=1 APP=capir bash scan_app.sh 1/1`.
+- Engine: unitae's RL4 harness (b3439cb + scan-b's run_lane_m.sh and fulldump.sh; REPORT-SCAN-unitae.md, "RL4 the patched rule, measured") plus one change for R2-13: every lane-side Postgres also loads auto_explain, with `-c shared_preload_libraries=auto_explain -c auto_explain.log_min_duration=0 -c auto_explain.log_nested_statements=on` (scan-out/capir-rl4/run_lane_m.sh). Nothing else changed: no app code, no exam, no engine code in the repository.
+- Launcher: rl4n.sh, the same as unitae's rl4.sh (`fstrim` every 60 s, the 30 s dump check on the live lanes).
+- **Phases, MEASURED (ms):** prep 22213, pgcopy 8440, index 32713, prelude 78880, lanes 2051651, fresh 990786, analysis 592706; total 3805599.
+- **Dumps:** 122 (6 databases each), 1879 to 2768 ms, median 2331. None reached 30 s.
+- **Statement logs:** serial A pg.json is 1738436359 bytes, serial B 1738306133 bytes. Nested plans make them about 16 times capir's CR1 text log.
+- **Disk:** to fit this run I removed 101 unused anonymous Docker volumes left by earlier app containers (18.5 GB), deleted unitae's scratch EXPLAIN server (catpg.sh rebuilds it), and gzipped the finished runs' logs (kept).
+- **Cuts:** 40, all failing; 34 fingerprint-only. Their differing items are in all six of the job's databases.
+
+**Analysis:** rl4c.py, my copy of unitae's rl4.py, with three changes (scan-out/capir-rl4/rl4c.py.diff-from-rl4):
+1. **One pass per database.** Statements are filtered by the JSON log's `dbname`, items by their `db:` prefix. rl4comb.py takes the union per cut and computes S as rl4.py does, with the same rule that an unknown replay is not admitted.
+2. **R2-13, functions and triggers:** judged by the statements they executed, never by their text.
+   - The nested statements of a statement are the auto_explain entries of the same backend between its log line and its own plan entry.
+   - Each is judged from the plan auto_explain logged, with its `Query Parameters`. Its Query Text holds plpgsql variable names, which EXPLAIN cannot take.
+   - A nested INSERT into a differing relation READS it, because its values cannot be put on the copy.
+   - The foreign-key checks' internal queries (`SELECT 1 FROM ONLY … FOR KEY SHARE`) are left to rl4's FK value rule.
+   - A statement whose own plan entry was logged is accounted for: its nested list is complete, and a function or trigger that logged nothing executed nothing. One without its own plan entry (an error) READS everything.
+   - Policies, rules, defaults, CHECKs and domains are still judged by their text (B3).
+3. **A dumped row whose field count differs from the catalog** is keyed by its whole line. rl4.py crashed on such a row in lab_regression_ci.
+
+**Scratch server:** /srv/rl2/cp-explain, a fresh copy of capir's job-start copy holding all six databases. B2's `ds`/`df` copies are built in each database there. Passes on the same database run one at a time. My first rerun of lab_regression_ci ran two passes at once, their copies collided, and that output was discarded and rerun.
+
+**Statements, serial A** (the harness's 56 connections left out by application_name):
+
+| database | statements | nested statements (in N statements) | unnamed outside a file window | cuts judged | S (i) / (ii) / (iii), this database alone | by kind |
+|---|---|---|---|---|---|---|
+| lab_regression_ci | 102218 | 526870 (26991) | 135 | 34 | 1 / 1 / 2 | EXPLAIN accepted 89542, transaction control 12663, LOCK 1, CREATE/DROP FUNCTION 6, CREATE/DROP TRIGGER 6 |
+| talent_signal_get451_literal_ci | 1299 | 856 (290) | 0 | 10 | 1 / 1 / 1 | EXPLAIN accepted 4, transaction control 597, utility other 667, ADD CONSTRAINT 23, ALTER COLUMN 1, FUNCTION 3, TRIGGER 4 |
+| account_proof | 11025 | 2285 (836) | 0 | 30 | 1 / 1 / 2 | EXPLAIN accepted 10372, transaction control 615, utility other 38 |
+| capir_test_ci | 6175 | 6259 (1651) | 0 | 32 | 1 / 2 / 3 | EXPLAIN accepted 5124, transaction control 1044, LOCK 1, FUNCTION 2, TRIGGER 2, other 2 |
+| capri_persistent_test_ci | 3749 | 4034 (893) | 0 | 25 | 1 / 1 / 1 | EXPLAIN accepted 3083, transaction control 666 |
+| talent_signal_get298_ci | 1379 | 1857 (381) | 0 | 5 | 1 / 1 / 1 | EXPLAIN accepted 1148, transaction control 231 |
+
+- **The 135 unnamed statements in lab_regression_ci are no I3 case.** All of them fall inside the hold after F0 (between `arr F0` and `ack F0`). They are the app's own statements still running there (`WITH tick AS MATERIALIZED (SELECT clock_timestamp() …) SELECT 1 FROM sessions …` 27, `… FOR SHARE NOWAIT` locks, BEGIN/COMMIT/SET LOCAL). Every judged cut starts later, so they READ nothing at any cut.
+- **talent_signal_get451_literal_ci** is migrated by its own test. Its tables are not in the job-start copy, EXPLAIN refuses its statements, and under R2-11 they READ everything.
+
+**Result, MEASURED on /srv/rl4/capir-nested-1, every patch and R2-13 applied, the six databases together:**
+
+| | provable cuts | S | longest slice |
+|---|---|---|---|
+| (i) e1 alone | 0 | 1 | 1129.8 s |
+| (ii) + b-seq (no sequences-only cut) | 0 | 1 | 1129.8 s |
+| (iii) + b-rows (replay + slice ≤ 2 × slice) | 2 | 2 | 566.4 s |
+
+- **No cut is e1-clear.** Every differing item is READ at 4 of 34 cuts; each cut names 29 to 339 items, at most 8 of them sequences.
+- **No cut is sequences-only.** Taken alone, capir_test_ci has 1, capri_persistent_test_ci 25 and talent_signal_get298_ci 5, but other databases' rows are READ at those cuts too.
+- **b-rows is priced at 2 cuts** (5 and 6, replay 609.5 s and 681.1 s). The other 32 have an unknown replay: talent_signal_get451_literal_ci's own tables, and catalog items (pg_class, pg_proc) that have no rows to find a writer by.
+- **The most frequent first readers** (relation × cut):
+  - I5/I6 1489: `INSERT … SELECT`, data-modifying CTEs, stats reads;
+  - no clearing conjunct 271;
+  - R2-13 statements without their own plan entry 234;
+  - B3 parent side of DELETE on users 193;
+  - sequences, as rl4.py has them, are not dumped tables to the code, so they READ (104 for audit_events_sequence_seq);
+  - I7 78.
+- **A gap on the safe side:** at 25 cuts, lab_regression_ci's scratch copy of one table did not load. A `jsonb` value with `\b` escapes failed with "invalid input syntax for type json", and a Postgres check that failed counts as a match (READ). Such a gap can only clear too much, and no cut came out clear, so S is not overstated by it.
+
+**R2-13's effect, MEASURED** (the same passes without it; scan-out/capir-rl4/capir.rl4comb-nonest.txt):
+- S is unchanged.
+- The READ items differ at 1 cut of 34. At cut 36, R2-13 adds 85 READ items and removes none. A function there executes `INSERT INTO agent_session_retracted_tasks(account_id,task_id) SELECT …`, which I5/I6 reads as everything; its text had named fewer relations.
+
+**DO blocks and full-table DELETEs (R2-13, R2-14):** capir's serial A log has no DO block and no full-table DELETE (no `DELETE FROM t` without WHERE, nor `WHERE 1=1`). They decide no capir cut.
+
+**Per patch, the cuts it newly closes** (each patch switched off in turn, R2-13 on; scan-out/capir-rl4/capir.rl4comb-off-*.txt):
+- B4, B2, I2, I3, I7: 0 cuts, no READ item changes.
+- B3: 0 cuts; 141 items at 27 cuts are READ only with it on.
+- I5/I6: 0 cuts; 71 items at 1 cut are READ only with it on.
+- S stays (i) 1, (ii) 1, (iii) 2 with any one patch off.
+
+**CR1 and RL4 on capir:** the column-level answer ("CR1 column read-set" above: 92 of 92 READ, S 1) comes from the CR1 run, /srv/cr1/capir-1. That run had ended (08:36Z) before RL4's harness changes were ordered, so the row-level answer is this RL4 run's.
+
+Scripts and outputs are in harness/lanes/scan-out/capir-rl4/: rl4c.py (and its diff from unitae's rl4.py), rl4comb.py, runcap.sh, runcap2.sh, offcap.sh, rl4n.sh, the run's run_lane_m.sh, each database's pass output, the combined outputs and capir.rl4comb.json.
