@@ -27,6 +27,14 @@ All notable changes of the fenvix engine. One version for every component (`rele
   - `selfcert.generate(commonName, { notBefore, notAfter })` takes an optional validity.
 
 ### Fixed
+- Node Vitest runner: a finished test file's tasks are no longer kept alive. The runner held Vitest's task objects
+  in strong maps (`src/vitest/shell.js` `__det.ids`, `fileOf`, `testsOf`, `collected`), and through Vitest's hook maps
+  they kept each finished file's beforeAll / beforeEach closures and what they hold. In one worker the heap grew about
+  twice as fast as without detjs: rekey (444 files in a single fork) ran out of its 6144 MB heap after 228 files in
+  every engine run of its exam (2026-12-05); over its first 110 files the worker held 2051 MB, 744 MB with the fix
+  (911 MB without detjs). `ids` and `fileOf` are WeakMaps, and a file's `testsOf` / `collected` entries go once its
+  results are written. Test: `node/test/vitest-retained-files.test.js` (30 files in one worker: the heap after GC grew
+  18 MB per file, flat now, as without detjs).
 - Node: the one-lane re-run of hazard files keeps a `--det-order` selection. It dropped it with the user's order
   file name, so the re-run ran every test of the hazard files, the excluded ones too, into the merged trace
   (`repro-p041` "--det-order: exactly the listed tests" failed in lanes). Pass 2 now gets an order file of its own:

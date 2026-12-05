@@ -27,7 +27,8 @@ function writeCapture(file, det, project) {
   const dur = ['collectDuration', 'setupDuration', 'prepareDuration', 'environmentLoad'].reduce((a, k) => a + (Number(file[k]) || 0), 0) + (Number(r.duration) || 0);
   // tests that never reached the runner hooks (skipped by a failing hook, filtered) count as skipped
   const ended = new Set(CAP.tests.map((t) => t.id));
-  for (const [task, id] of det.ids) {
+  for (const [task, id0] of det.testsOf.get(fileId) || []) {
+    const id = det.ids.get(task) || id0;
     if (task.type === 'test' && !ended.has(id) && det.fileOf.get(task) === file) CAP.tests.push({ id, outcome: outcomeOf(task) === 'unknown' ? 'skipped' : outcomeOf(task), duration: 0, fingerprint: '', upto: CAP.log.length });
   }
   const capture = CAP.fileCapture({ fileId, project: project || '', label, ok, duration: dur / 1000 });
@@ -100,7 +101,12 @@ function makeRunner(Base, realm = globalThis) {
     constructor(config) {
       super(config);
       const c = controls.cfg();
-      this.__det = { active: c.active, ids: new Map(), ctx: new WeakMap(), fileOf: new Map(), testsOf: new Map(), root: process.env.DETJS_ROOT || config.root, opened: null };
+      // ids and fileOf are keyed by Vitest's task objects: weak, and testsOf / collected lose a file's entries once its
+      // results are written (onAfterRunFiles). Strong maps kept every finished file's tasks alive, and through Vitest's
+      // hook maps the closures of their beforeAll / beforeEach and what those hold (an app per file): a single fork
+      // grew about twice as fast as without detjs and ran out of heap (rekey, exam 2026-12-05: 6 GB after 228 of 444
+      // files; heap snapshots: the retained suites' path was DetRunner.__det.ids)
+      this.__det = { active: c.active, ids: new WeakMap(), ctx: new WeakMap(), fileOf: new WeakMap(), testsOf: new Map(), root: process.env.DETJS_ROOT || config.root, opened: null };
       if (c.active) {
         controls.installProcess();
         controls.installRealm(realm, { sameRealm: realm === globalThis });
@@ -265,6 +271,11 @@ function makeRunner(Base, realm = globalThis) {
           for (const f of files || []) {
             try { writeCapture(f, this.__det, this.config.name); } catch (e) { process.stderr.write(`detjs cache: capture of ${f.filepath} not written: ${e && e.stack}\n`); }
           }
+        }
+        // the files' results are written: their task lists are not needed any more
+        for (const f of files || []) {
+          this.__det.testsOf.delete(fileIdOf(f, this.__det.root));
+          if (this.__det.collected) this.__det.collected.delete(f);
         }
       }
       if (super.onAfterRunFiles) await super.onAfterRunFiles(files);
