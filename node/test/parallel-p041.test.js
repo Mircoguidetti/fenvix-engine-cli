@@ -789,6 +789,11 @@ test('Playwright Test with 2 workers (no browser needed): every worker reports p
   });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   const rows = fs.readFileSync(log, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
-  assert.deepEqual(rows.map((x) => x.parallel_index).sort(), ['0', '1']);
-  assert.ok(rows.every((x) => x.placement_controlled === false));
+  // every worker PROCESS reports once, and none claims a controlled placement. Playwright may start more than one
+  // process per parallel index (on Node 20, CI run 47515124637: 4 rows for indexes 0 and 1), so the count of rows is
+  // the count of distinct worker processes, not of indexes.
+  const show = JSON.stringify(rows);
+  assert.equal(new Set(rows.map((x) => x.pid)).size, rows.length, `one report per worker process: ${show}`);
+  assert.deepEqual([...new Set(rows.map((x) => x.parallel_index))].sort(), ['0', '1'], show);
+  assert.ok(rows.every((x) => x.placement_controlled === false), show);
 });
