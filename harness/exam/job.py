@@ -16,8 +16,11 @@ import time
 import urllib.request
 
 WORK = os.environ.get("EXAM_WORK", "/root/exam")
-# variables of this agent session that a GitHub runner does not have (tools react to them: light_measure REPORT 4)
-AGENT_VARS = re.compile(r"^(CLAUDE|ANTHROPIC_|AI_AGENT|CLAUDECODE|CODEX_|MCP_)")
+# variables of this agent session that a GitHub runner does not have (tools react to them: light_measure REPORT 4).
+# GLOBAL_AGENT_*: this container's proxy settings for the global-agent package; a GitHub runner sets none. With them,
+# onnxruntime-node's postinstall (global-agent 4.1.3) opened TLS to the proxy port and was reset, failing `npm ci`
+# (ironcurtain, scan-b 2026-12-05; coordinator decision under rule 10).
+AGENT_VARS = re.compile(r"^(CLAUDE|ANTHROPIC_|AI_AGENT|CLAUDECODE|CODEX_|MCP_|GLOBAL_AGENT_)")
 
 
 def machine() -> dict:

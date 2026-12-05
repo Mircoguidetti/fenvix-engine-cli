@@ -347,6 +347,20 @@ def test_github_checkout_env(tmp_path, monkeypatch):
     assert "GITHUB_REPOSITORY" not in plain and "git-2.53.0" not in plain["PATH"]
 
 
+def test_job_env_carries_no_global_agent_variables(tmp_path, monkeypatch):
+    # ironcurtain (scan-b, 2026-12-05): global-agent read this container's GLOBAL_AGENT_HTTPS_PROXY and broke npm ci;
+    # a GitHub runner sets no GLOBAL_AGENT_* variable, so the job gets none, whatever the session has
+    import job
+    monkeypatch.setattr(job, "WORK", str(tmp_path))
+    monkeypatch.setenv("GLOBAL_AGENT_HTTPS_PROXY", "http://127.0.0.1:9")
+    monkeypatch.setenv("GLOBAL_AGENT_NO_PROXY", "localhost")
+    monkeypatch.setenv("GLOBAL_AGENT_ENVIRONMENT_VARIABLE_NAMESPACE", "X_")
+    monkeypatch.setenv("NOT_GLOBAL_AGENT_X", "kept")
+    env = job.job_env({"sha": "c" * 40, "repo": "o/r"}, str(tmp_path / "run"), str(tmp_path / "src"))
+    assert [k for k in env if k.startswith("GLOBAL_AGENT_")] == []
+    assert env["NOT_GLOBAL_AGENT_X"] == "kept"
+
+
 def test_nonfatal_step_is_recorded_and_the_job_goes_on(tmp_path, monkeypatch):
     # codex-multi-auth's audit step (coordinator 2026-12-04): its failure is recorded, the following steps and the test
     # step run; a step without `nonfatal` still stops the job
