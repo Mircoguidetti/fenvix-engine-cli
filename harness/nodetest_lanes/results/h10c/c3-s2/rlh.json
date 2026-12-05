@@ -1,0 +1,479 @@
+[
+ {
+  "cut": 2,
+  "first": "F8",
+  "by_db": {
+   "scratch/gh_test": {
+    "differing": {
+     "auth.users": "rows",
+     "public.ci_subscriptions": "rows",
+     "public.gh_installations": "rows",
+     "public.gh_repositories": "rows",
+     "public.gh_run_results_id_seq": "sequence",
+     "public.gh_run_summaries_id_seq": "sequence",
+     "public.gh_webhook_deliveries": "rows",
+     "public.workspace_members": "rows",
+     "public.workspaces": "rows"
+    },
+    "reads": {
+     "public.gh_installations": "R2-5 no disjoint clearing conjunct",
+     "public.workspaces": "P2-B5 FK child side: the written key is among the differing rows",
+     "public.gh_repositories": "R2-5 no disjoint clearing conjunct",
+     "public.ci_subscriptions": "R2-5 no disjoint clearing conjunct",
+     "public.gh_webhook_deliveries": "R2-11 TRUNCATE",
+     "auth.users": "R2-5 no disjoint clearing conjunct",
+     "public.workspace_members": "R2-5 no disjoint clearing conjunct",
+     "public.gh_run_results_id_seq": "I6",
+     "public.gh_run_summaries_id_seq": "I6"
+    },
+    "cleared_by_R2-14": []
+   },
+   "supa/postgres": {
+    "differing": {
+     "auth.audit_log_entries": "rows",
+     "auth.identities": "rows",
+     "auth.mfa_amr_claims": "rows",
+     "auth.refresh_tokens": "rows",
+     "auth.refresh_tokens_id_seq": "sequence",
+     "auth.sessions": "rows",
+     "auth.users": "rows",
+     "public.ci_audit_reruns": "rows",
+     "public.ci_defects": "rows",
+     "public.ci_explorations": "rows",
+     "public.ci_projects": "rows",
+     "public.ci_runs": "rows",
+     "public.ci_skip_receipts": "rows",
+     "public.ci_subscriptions": "rows",
+     "public.ci_test_results": "rows",
+     "public.ci_trial_accounts": "rows",
+     "public.ci_usage_events": "rows",
+     "public.gh_install_completions": "rows",
+     "public.gh_installations": "rows",
+     "public.gh_repositories": "rows",
+     "public.gh_warmups": "rows",
+     "public.gh_warmups_id_seq": "sequence",
+     "public.workspace_invites": "rows",
+     "public.workspace_members": "rows",
+     "public.workspaces": "rows"
+    },
+    "reads": {
+     "auth.identities": "backstop: counters moved in slice 2",
+     "public.ci_test_results": "backstop: counters moved in slice 2",
+     "public.ci_audit_reruns": "backstop: counters moved in slice 2",
+     "public.workspace_members": "backstop: counters moved in slice 2",
+     "public.gh_install_completions": "backstop: counters moved in slice 2",
+     "public.ci_projects": "backstop: counters moved in slice 2",
+     "public.ci_usage_events": "backstop: counters moved in slice 2",
+     "public.gh_repositories": "backstop: counters moved in slice 2",
+     "public.workspace_invites": "backstop: counters moved in slice 2",
+     "auth.refresh_tokens": "backstop: counters moved in slice 2",
+     "public.workspaces": "backstop: counters moved in slice 2",
+     "auth.refresh_tokens_id_seq": "backstop: counters moved in slice 2",
+     "auth.audit_log_entries": "backstop: counters moved in slice 2",
+     "auth.users": "backstop: counters moved in slice 2",
+     "public.ci_skip_receipts": "backstop: counters moved in slice 2",
+     "public.gh_installations": "backstop: counters moved in slice 2",
+     "auth.mfa_amr_claims": "backstop: counters moved in slice 2",
+     "public.ci_trial_accounts": "backstop: counters moved in slice 2",
+     "public.gh_warmups_id_seq": "backstop: counters moved in slice 2",
+     "auth.sessions": "backstop: counters moved in slice 2",
+     "public.gh_warmups": "backstop: counters moved in slice 2",
+     "public.ci_explorations": "backstop: counters moved in slice 2",
+     "public.ci_subscriptions": "backstop: counters moved in slice 2",
+     "public.ci_defects": "backstop: counters moved in slice 2",
+     "public.ci_runs": "backstop: counters moved in slice 2"
+    },
+    "cleared_by_R2-14": []
+   }
+  },
+  "residual": [
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_installations",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.workspaces",
+    "rows",
+    "P2-B5 FK child side: the written key is among the differing rows"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_repositories",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.ci_subscriptions",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_webhook_deliveries",
+    "rows",
+    "R2-11 TRUNCATE"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "auth.users",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.workspace_members",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_run_results_id_seq",
+    "sequence",
+    "I6"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_run_summaries_id_seq",
+    "sequence",
+    "I6"
+   ],
+   [
+    "supa",
+    "postgres",
+    "auth.identities",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.ci_test_results",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.ci_audit_reruns",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.workspace_members",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.gh_install_completions",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.ci_projects",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.ci_usage_events",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.gh_repositories",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.workspace_invites",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "auth.refresh_tokens",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.workspaces",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "auth.refresh_tokens_id_seq",
+    "sequence",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "auth.audit_log_entries",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "auth.users",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.ci_skip_receipts",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.gh_installations",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "auth.mfa_amr_claims",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.ci_trial_accounts",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.gh_warmups_id_seq",
+    "sequence",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "auth.sessions",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.gh_warmups",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.ci_explorations",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.ci_subscriptions",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.ci_defects",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.ci_runs",
+    "rows",
+    "backstop: counters moved in slice 2"
+   ]
+  ],
+  "decided_by": "not used: b-rows writer unknown",
+  "b_rows": {
+   "writers": [
+    "F0",
+    "F1"
+   ],
+   "replay_ms": 9754.499534,
+   "slice_ms": 47962.872926,
+   "unknown_writer": [
+    "auth.users",
+    "public.ci_subscriptions",
+    "public.gh_installations",
+    "public.gh_repositories",
+    "public.gh_webhook_deliveries",
+    "public.workspace_members",
+    "public.workspaces"
+   ]
+  }
+ },
+ {
+  "cut": 3,
+  "first": "F15",
+  "by_db": {
+   "scratch/gh_test": {
+    "differing": {
+     "auth.users": "rows",
+     "public.ci_projects": "rows",
+     "public.ci_subscriptions": "rows",
+     "public.ci_trial_accounts": "rows",
+     "public.gh_installations": "rows",
+     "public.gh_repositories": "rows",
+     "public.gh_run_results_id_seq": "sequence",
+     "public.gh_run_summaries_id_seq": "sequence",
+     "public.gh_webhook_deliveries": "rows",
+     "public.workspace_members": "rows",
+     "public.workspaces": "rows"
+    },
+    "reads": {
+     "public.gh_installations": "R2-5 no disjoint clearing conjunct",
+     "public.gh_repositories": "R2-1 insert 23505",
+     "public.workspaces": "P2-B5 FK child side: value unknown",
+     "public.ci_projects": "P2-B5 FK child side: value unknown",
+     "public.ci_subscriptions": "R2-5 no disjoint clearing conjunct",
+     "public.gh_webhook_deliveries": "R2-11 TRUNCATE",
+     "public.ci_trial_accounts": "R2-11 TRUNCATE",
+     "auth.users": "R2-5 no disjoint clearing conjunct",
+     "public.workspace_members": "R2-5 no disjoint clearing conjunct",
+     "public.gh_run_results_id_seq": "I6",
+     "public.gh_run_summaries_id_seq": "I6"
+    },
+    "cleared_by_R2-14": []
+   }
+  },
+  "residual": [
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_installations",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_repositories",
+    "rows",
+    "R2-1 insert 23505"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.workspaces",
+    "rows",
+    "P2-B5 FK child side: value unknown"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.ci_projects",
+    "rows",
+    "P2-B5 FK child side: value unknown"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.ci_subscriptions",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_webhook_deliveries",
+    "rows",
+    "R2-11 TRUNCATE"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.ci_trial_accounts",
+    "rows",
+    "R2-11 TRUNCATE"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "auth.users",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.workspace_members",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_run_results_id_seq",
+    "sequence",
+    "I6"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_run_summaries_id_seq",
+    "sequence",
+    "I6"
+   ]
+  ],
+  "decided_by": "not used: b-rows writer unknown",
+  "b_rows": {
+   "writers": [],
+   "replay_ms": 0,
+   "slice_ms": 47041.080112,
+   "unknown_writer": [
+    "auth.users",
+    "public.ci_projects",
+    "public.ci_subscriptions",
+    "public.ci_trial_accounts",
+    "public.gh_installations",
+    "public.gh_repositories",
+    "public.gh_webhook_deliveries",
+    "public.workspace_members",
+    "public.workspaces"
+   ]
+  }
+ }
+]

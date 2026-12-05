@@ -1,4 +1,4 @@
-PARTIAL: card amendment 1: H-8 done (s4's 18 pass under detjs --det; P1 C 38/38), H-9 probe done (with the app clock real all 15 s2 tests pass, 3 runs, s2 82.6-86.1 s); H-10 delivered except c (definitions unreadable here); H-11 pending. Before the amendment (H-1..H-7, 3 lane jobs): 3 lane jobs on fenvix-app. Number 1, differences against serial per step: s1 0, s2 15, rls 0, s3 0, s4 18, s5 0 (the same 33 in all 3 runs); all 33 engine-caused (detjs Level 0: virtual process.pid, virtual time), the same 33 under the engine with no lanes; 0 lane-caused, 0 real. Number 2, the job against GitHub: 255 s DECLARED (H-5, the coordinator's API read) against 1359.9 s MEASURED here: 0.19x, FAR (serial here: 201.0 s, 0.148x), because every laned step went whole-job serial (WJ) under M0's rules, after lanes, verification and analysis.
+PARTIAL: card amendment 1: H-8 done (s4's 18 pass under detjs --det; P1 C 38/38), H-9 probe done (with the app clock real all 15 s2 tests pass, 3 runs, s2 82.6-86.1 s); H-10 delivered (c: every cut of s2 and s4 not used); H-13 done; H-11 pending (question to the coordinator open). Before the amendment (H-1..H-7, 3 lane jobs): 3 lane jobs on fenvix-app. Number 1, differences against serial per step: s1 0, s2 15, rls 0, s3 0, s4 18, s5 0 (the same 33 in all 3 runs); all 33 engine-caused (detjs Level 0: virtual process.pid, virtual time), the same 33 under the engine with no lanes; 0 lane-caused, 0 real. Number 2, the job against GitHub: 255 s DECLARED (H-5, the coordinator's API read) against 1359.9 s MEASURED here: 0.19x, FAR (serial here: 201.0 s, 0.148x), because every laned step went whole-job serial (WJ) under M0's rules, after lanes, verification and analysis.
 
 # Block H: node:test lanes on fenvix-app (prototype, H-7)
 
@@ -296,3 +296,37 @@ from the step-start copies of an earlier database step:
 - PROVEN files after H-10 and H-13: s2 2 of 23, s4 7 of 13. Both steps still go WJ: s2 on R9-1 (the test harness's own
   app server on an ephemeral loopback port) in 21 files, boundaries 2 and 3 (c), `filesout`; s4 on R9-1 in 6 files,
   boundaries (c), `filesout`.
+
+### H-10 c: the row-level read-set (e1) and b, per cut (delivered as a judge; every cut "not used")
+
+Built from the definitions the coordinator relayed (round 2 with its patches; `rl4.py` on `claude/scan-b` as the
+reference). `rlh.py` ports rl4.py's rules to fenvix-app's layout (two servers, several databases, schema-qualified
+names); it is a measurement and decides nothing for the job (decide_m.py does). Capture added to the lanes
+(`run_lane_n.sh`): jsonlog with every statement and auto_explain's nested statements on both lane servers,
+`application_name=fenvix-harness` on every harness connection (I3), a full dump of every user relation and sequence at
+each slice's first reset hold in the lane and its verification lane (P2-B4), the servers' counters there and at the
+lane's end (backstop), and with `FULLDUMP=1` a dump at every main hold (the writers for b-rows). Parser: EXPLAIN
+(GENERIC_PLAN, VERBOSE, FORMAT JSON) on a scratch Postgres 16 started from the step's end copy; equality in Postgres on
+scratch copies of the differing rows with the column's own type (P2-B2). A rule not ported answers READS and is named.
+
+MEASURED (capture runs from the step-start copies of an earlier database step; `results/h10c/`; c2 = without per-hold
+dumps, c3 = with them):
+
+| step, cut | differing items | decided by |
+|---|---|---|
+| s2 cut 2 (F8) | scratch gh_test: 7 relations with rows, 2 sequences; Supabase: 22 relations, 3 sequences (slice 1's api files) | NOT USED. Supabase: cleared by e1 (no statement of slices 2-3 touches it; counters unmoved in c2). gh_test: every relation READS: `resetDb`'s TRUNCATE (R2-11), `delete from auth.users where email like` and other statements with no disjoint clearing conjunct (R2-5), an FK child INSERT whose key is among the differing rows (P2-B5), an `INSERT ... SELECT` (I6, also the sequences). b-rows: writers found for part of the rows (F0, F1: replay 9.8 s against a 48.0 s slice, would fit), but the other rows have no earlier writer: see below |
+| s2 cut 3 (F15) | gh_test: 9 relations with rows, 2 sequences | NOT USED: the same reads (R2-11, R2-5, R2-1 23505, P2-B5, I6); b-rows: no row has an earlier writer |
+| s4 cut 2 (F5) | Supabase: `fenvix_deploy.schema_migrations` | NOT USED: slice 2's statements on the Supabase server cannot be placed (Postgres 15 has no GENERIC_PLAN): READS; its rows have no writer in lane 1's dumps |
+| s4 cut 3 (F7) | Supabase: 10 catalog relations (pg_authid, pg_class, pg_attribute, pg_shdepend, ...), `graphql.seq_schema_version`, `fenvix_deploy.schema_migrations` | NOT USED: catalog items differ (the deploy tests create and drop roles, schemas and databases); b cannot target a catalog item |
+
+Why the rows have no earlier writer (s2): the differing rows at a cut were written by the slice's first file itself,
+in its `before` hook (`resetDb` and its fixtures), which runs before the reset hold where the cut is taken, in both
+versions, with the database's real clock and `gen_random_uuid()` (e.g. gh_installations' row with
+`2026-12-05 14:32:33` in the verification lane, another time in the lane). They are the same writes with other values,
+not rows an earlier file left: b-rows has nothing to replay, and the cut fails to the serial path.
+e1 holds no cut of s2 or s4, b-seq applies to none (no cut's residual is only sequences), b-rows to none.
+
+Capture notes (stated, they change no verdict above): the first capture's sequence dump was broken (`pg_sequences` has
+no `is_called`; fixed: one query per sequence); with `FULLDUMP=1` the harness's own dumps at every hold move the
+servers' counters, so c3's backstop reads on Supabase are the harness's and are not used (c2 shows those relations
+cleared). Fixtures MF1-MF26 / MP1-MP5 belong to M0's build and were not run here.

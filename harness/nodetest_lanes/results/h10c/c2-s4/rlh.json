@@ -1,0 +1,159 @@
+[
+ {
+  "cut": 2,
+  "first": "F5",
+  "by_db": {
+   "supa/postgres": {
+    "differing": {
+     "fenvix_deploy.schema_migrations": "rows"
+    },
+    "reads": {
+     "fenvix_deploy.schema_migrations": "Postgres 15 / no scratch schema: the parser cannot place it"
+    },
+    "cleared_by_R2-14": []
+   }
+  },
+  "residual": [
+   [
+    "supa",
+    "postgres",
+    "fenvix_deploy.schema_migrations",
+    "rows",
+    "Postgres 15 / no scratch schema: the parser cannot place it"
+   ]
+  ],
+  "decided_by": "not used: b-rows writer unknown",
+  "b_rows": {
+   "writers": [],
+   "replay_ms": 0,
+   "slice_ms": 22032.82391,
+   "unknown_writer": [
+    "fenvix_deploy.schema_migrations"
+   ]
+  }
+ },
+ {
+  "cut": 3,
+  "first": "F7",
+  "by_db": {
+   "supa/postgres": {
+    "differing": {
+     "fenvix_deploy.schema_migrations": "rows",
+     "graphql.seq_schema_version": "not dumped",
+     "pg_catalog.pg_attrdef": "not dumped",
+     "pg_catalog.pg_attribute": "not dumped",
+     "pg_catalog.pg_authid": "not dumped",
+     "pg_catalog.pg_class": "not dumped",
+     "pg_catalog.pg_constraint": "not dumped",
+     "pg_catalog.pg_depend": "not dumped",
+     "pg_catalog.pg_index": "not dumped",
+     "pg_catalog.pg_namespace": "not dumped",
+     "pg_catalog.pg_shdepend": "not dumped",
+     "pg_catalog.pg_type": "not dumped"
+    },
+    "reads": {
+     "pg_catalog.pg_type": "not a dumped relation: doubt",
+     "graphql.seq_schema_version": "not a dumped relation: doubt",
+     "pg_catalog.pg_shdepend": "not a dumped relation: doubt",
+     "pg_catalog.pg_namespace": "not a dumped relation: doubt",
+     "pg_catalog.pg_attrdef": "not a dumped relation: doubt",
+     "pg_catalog.pg_depend": "not a dumped relation: doubt",
+     "pg_catalog.pg_authid": "not a dumped relation: doubt",
+     "pg_catalog.pg_index": "not a dumped relation: doubt",
+     "pg_catalog.pg_attribute": "not a dumped relation: doubt",
+     "pg_catalog.pg_constraint": "not a dumped relation: doubt",
+     "pg_catalog.pg_class": "not a dumped relation: doubt",
+     "fenvix_deploy.schema_migrations": "Postgres 15 / no scratch schema: the parser cannot place it"
+    },
+    "cleared_by_R2-14": []
+   }
+  },
+  "residual": [
+   [
+    "supa",
+    "postgres",
+    "pg_catalog.pg_type",
+    "not dumped",
+    "not a dumped relation: doubt"
+   ],
+   [
+    "supa",
+    "postgres",
+    "graphql.seq_schema_version",
+    "not dumped",
+    "not a dumped relation: doubt"
+   ],
+   [
+    "supa",
+    "postgres",
+    "pg_catalog.pg_shdepend",
+    "not dumped",
+    "not a dumped relation: doubt"
+   ],
+   [
+    "supa",
+    "postgres",
+    "pg_catalog.pg_namespace",
+    "not dumped",
+    "not a dumped relation: doubt"
+   ],
+   [
+    "supa",
+    "postgres",
+    "pg_catalog.pg_attrdef",
+    "not dumped",
+    "not a dumped relation: doubt"
+   ],
+   [
+    "supa",
+    "postgres",
+    "pg_catalog.pg_depend",
+    "not dumped",
+    "not a dumped relation: doubt"
+   ],
+   [
+    "supa",
+    "postgres",
+    "pg_catalog.pg_authid",
+    "not dumped",
+    "not a dumped relation: doubt"
+   ],
+   [
+    "supa",
+    "postgres",
+    "pg_catalog.pg_index",
+    "not dumped",
+    "not a dumped relation: doubt"
+   ],
+   [
+    "supa",
+    "postgres",
+    "pg_catalog.pg_attribute",
+    "not dumped",
+    "not a dumped relation: doubt"
+   ],
+   [
+    "supa",
+    "postgres",
+    "pg_catalog.pg_constraint",
+    "not dumped",
+    "not a dumped relation: doubt"
+   ],
+   [
+    "supa",
+    "postgres",
+    "pg_catalog.pg_class",
+    "not dumped",
+    "not a dumped relation: doubt"
+   ],
+   [
+    "supa",
+    "postgres",
+    "fenvix_deploy.schema_migrations",
+    "rows",
+    "Postgres 15 / no scratch schema: the parser cannot place it"
+   ]
+  ],
+  "decided_by": "not used: residual items b cannot target (graphql.seq_schema_version, pg_catalog.pg_attrdef, pg_catalog.pg_attribute, pg_catalog.pg_authid, pg_catalog.pg_class, pg_catalog.pg_constraint, pg_catalog.pg_depend, pg_catalog.pg_index, pg_catalog.p)"
+ }
+]

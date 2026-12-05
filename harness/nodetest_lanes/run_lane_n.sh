@@ -40,6 +40,7 @@ HOOKPIDS=""
 # copy of FROM/<svc>/base under /srv/nt/ld (Docker's daemon reads it), its configuration the service's own with the
 # lane's pg_hba (lane_hba.py, as run_lane_m.sh). The containers' processes are outside the job's tree.
 LD=/srv/nt/ld/$RUNID/$n; mkdir -p $LD; NET=nl-$RUNID-$n
+export PGAPPNAME=fenvix-harness   # H-10 c (I3): every harness connection is named; the job runs under env -i
 for s in $PGSVCS; do svc $s; B=$FROM/$s
   cp -a $B/base $LD/$s; rm -f $LD/$s/postmaster.pid
   python3 $P/lane_hba.py /lanes/start/$s/pg_hba.orig "$(cat /lanes/start/$s/gateway)" > $S/pg_hba-$s.lane 2> $S/pg_hba-$s.err || \
@@ -48,7 +49,12 @@ for s in $PGSVCS; do svc $s; B=$FROM/$s
   if [ "$HBA" = data ]; then cat $S/pg_hba-$s.lane > $LD/$s/pg_hba.conf
   else cp -a /lanes/start/$s/etc $LD/$s-etc; cat $S/pg_hba-$s.lane > $LD/$s-etc/postgresql/pg_hba.conf
     V="$V -v $LD/$s-etc/postgresql:/etc/postgresql -v $LD/$s-etc/postgresql-custom:/etc/postgresql-custom"; fi
-  docker run -d --name $NET-$s --network container:$NET $V $IMG $CMD -c listen_addresses=127.0.0.1 -c port=$LP > $S/cid-$s 2> $S/pg-$s.err
+  # H-10 c (RL4's capture): every statement in jsonlog (log_statement=all, parameters whole), and auto_explain for the
+  # statements a DO block, function or trigger executes (R2-13); the log directory is outside the data directory
+  mkdir -p $LD/log-$s; chown $(cat /lanes/start/$s/owner) $LD/log-$s
+  PRELOAD=auto_explain; [ "$s" = supa ] && PRELOAD="pg_stat_statements,pgaudit,plpgsql,plpgsql_check,pg_cron,pg_net,pgsodium,timescaledb,auto_explain,pg_tle,plan_filter,supabase_vault"
+  LOGARGS="-c logging_collector=on -c log_destination=jsonlog -c log_directory=/pglog -c log_filename=pg -c log_statement=all -c log_parameter_max_length=-1 -c log_rotation_size=0 -c shared_preload_libraries=$PRELOAD -c auto_explain.log_min_duration=0 -c auto_explain.log_nested_statements=on -c auto_explain.log_format=json"
+  docker run -d --name $NET-$s --network container:$NET $V -v $LD/log-$s:/pglog $IMG $CMD -c listen_addresses=127.0.0.1 -c port=$LP $LOGARGS > $S/cid-$s 2> $S/pg-$s.err
   docker inspect $NET-$s --format '{{.State.Pid}}' >> $S/cpids 2>/dev/null
 done
 for s in $PGSVCS; do svc $s
@@ -91,6 +97,20 @@ fp(){ : > $1; local s; for s in $PGSVCS; do svc $s
   FP_USER=$U FP_PASSWORD=$PW FP_DB=$MAINT FP_ITEMS=$1.$s.items python3 $P/svcfp.py $LP $S/jobstart-fn-$s.txt 2>&1 | sed -E "s/^(plain|canon|unlogged|temp) /\1 $s:/" >> $1; done; }
 mark(){ local s; for s in $PGSVCS gotrue authproxy; do python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX);s.connect(sys.argv[1]);s.sendall(b'mark\\n');print(s.recv(1<<20).decode().strip())" $S/proxy-$s.sock > $1.$s 2>&1; done
   python3 -c "import json,sys; out=[]; [out.extend(json.load(open(x))) for x in sys.argv[2:]]; json.dump(out, open(sys.argv[1], 'w'))" $1 $(for s in $PGSVCS gotrue authproxy; do echo $1.$s; done) 2>> $1.err; }
+# H-10 c (RL4's FULLDUMP): every user relation (r, m, p) of every connectable database of every Postgres service, one
+# text row per line, sorted (a row multiset), and every sequence's last_value and is_called; timed
+# H-10 c (P2-B3 backstop): every database's per-relation counters (M0's readset.py stats) at a slice's first reset hold
+# and at the lane's end, after the job's backends exited
+statsall(){ local d=$1 s db; mkdir -p $d; for s in $PGSVCS; do svc $s
+  for db in $(PGPASSWORD=$PW psql -h 127.0.0.1 -p $LP -U $U -d $MAINT -AtX -c "select datname from pg_database where datallowconn order by 1"); do
+    PGPASSWORD=$PW python3 $P/readset.py stats 127.0.0.1 $LP $U $db > "$d/$s.$db.json" 2>&1; done; done; }
+fulldump(){ local d=$1 s db r t=$(date +%s%N); mkdir -p $d; for s in $PGSVCS; do svc $s
+  for db in $(PGPASSWORD=$PW psql -h 127.0.0.1 -p $LP -U $U -d $MAINT -AtX -c "select datname from pg_database where datallowconn order by 1"); do
+    for r in $(PGPASSWORD=$PW psql -h 127.0.0.1 -p $LP -U $U -d $db -AtX -c "select quote_ident(n.nspname)||'.'||quote_ident(c.relname) from pg_class c join pg_namespace n on n.oid=c.relnamespace where c.relkind in ('r','m','p') and n.nspname not in ('pg_catalog','information_schema','pg_toast') order by 1"); do
+      PGPASSWORD=$PW psql -h 127.0.0.1 -p $LP -U $U -d $db -AtX -c "select t::text from $r t" 2>&1 | LC_ALL=C sort > "$d/$s.$db.$r.txt"; done
+    : > "$d/$s.$db.__sequences.txt"; for r in $(PGPASSWORD=$PW psql -h 127.0.0.1 -p $LP -U $U -d $db -AtX -c "select quote_ident(schemaname)||'.'||quote_ident(sequencename) from pg_sequences order by 1"); do
+      echo "$r|$(PGPASSWORD=$PW psql -h 127.0.0.1 -p $LP -U $U -d $db -AtX -c "select last_value||'|'||is_called from $r" 2>&1)" >> "$d/$s.$db.__sequences.txt"; done
+  done; done; echo $(( ($(date +%s%N)-t)/1000000 )) > $d.ms; }
 records(){ python3 $P/fdlist.py $R $S > $S/fd-$1.json 2> $S/fd-$1.err
   python3 $P/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-$1.txt
   python3 $P/snap.py $S > $S/snap-$1.json; ss -tuanpH > $S/ss-$1.txt; mark $S/bytes-$1.json; }
@@ -115,12 +135,17 @@ while :; do
   [ "$id" = __exit ] && break
   if [ "$id" = R ]; then
     ht rarr $rest
-    case " $FIRSTS " in *" $rest "*) fp $S/rfp-$rest.txt; mark $S/rbytes-$rest.json
+    case " $FIRSTS " in *" $rest "*) fp $S/rfp-$rest.txt; mark $S/rbytes-$rest.json; fulldump $S/fdump-$rest; statsall $S/stats-$rest
       python3 $P/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-R$rest.txt;; esac
     if [ "$MODE" = verify ]; then echo killed > $S/main-exit; kill -9 -1 2>/dev/null; break; fi
     ht rack $rest; echo ok > $C/rack; continue
   fi
   ht arr $id; records $id
+  # H-10 c (b-rows writers): the WJ lane is the serial run from the step start: a full dump at every main hold
+  [ "$MODE" = wj ] && fulldump $S/fdump-$id
+  # H-10 c capture runs (FULLDUMP=1, a measurement, not a timed run): every lane dumps at every main hold, so a differing
+  # row's writer is found in lane k-1's own dumps (RL4: serial A's own dumps)
+  [ "$MODE" = lane ] && [ "${FULLDUMP:-}" = 1 ] && fulldump $S/fdump-$id
   [ "$id" = pre ] && touch $S/at-pre
   ht ack $id; echo ok > $C/ack
 done
@@ -130,11 +155,13 @@ cp $C/out/* $S/ 2>/dev/null; cp $C/workers $C/main $S/ 2>/dev/null
 [ "$KIND" = unit ] && python3 -c "
 import json,sys; sys.path.insert(0,'$H'); import tests; t=tests.rls('$S/console.txt'); f=__import__('os').path.realpath('$SRC/$CWD/supabase/tests/run-local.sh')
 json.dump({'testResults':[{'name':f,'status':'failed' if 'failed' in t['supabase/tests/run-local.sh'].values() else 'passed','assertionResults':[{'fullName':k,'status':v} for k,v in t['supabase/tests/run-local.sh'].items()]}]}, open('$S/results.json','w'))"
+if [ "$MODE" = lane ]; then for i in $(seq 1 300); do k=0; for s in $PGSVCS; do svc $s; k=$((k + $(PGPASSWORD=$PW psql -h 127.0.0.1 -p $LP -U $U -d $MAINT -AtX -c "select count(*) from pg_stat_activity where backend_type='client backend' and coalesce(application_name,'')<>'fenvix-harness' and pid<>pg_backend_pid()" 2>/dev/null || echo 0))); done; [ $k = 0 ] && break; sleep 0.1; done; statsall $S/stats-end; fi
 # the end copies (lane and wj): every lane container stopped cleanly (fast shutdown), its data directory is the copy
 if [ "$MODE" != verify ]; then
   sleep 1; kill -INT $(cat $S/hookpids) 2>/dev/null
   docker stop -t 60 $NET-gotrue $(for s in $PGSVCS; do echo $NET-$s; done) > /dev/null 2>&1
   for s in $PGSVCS; do mkdir -p $S/end/$s; mv $LD/$s $S/end/$s/base; done
 fi
+for s in $PGSVCS; do cp $LD/log-$s/pg.json $S/pg-$s.json 2>/dev/null; done
 docker rm -f $NET-gotrue $(for s in $PGSVCS; do echo $NET-$s; done) > /dev/null 2>&1
 echo "lane $n done"

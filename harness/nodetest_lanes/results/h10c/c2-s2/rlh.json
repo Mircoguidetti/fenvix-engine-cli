@@ -1,0 +1,278 @@
+[
+ {
+  "cut": 2,
+  "first": "F8",
+  "by_db": {
+   "scratch/gh_test": {
+    "differing": {
+     "auth.users": "rows",
+     "public.ci_subscriptions": "rows",
+     "public.gh_installations": "rows",
+     "public.gh_repositories": "rows",
+     "public.gh_run_results_id_seq": "sequence",
+     "public.gh_run_summaries_id_seq": "sequence",
+     "public.gh_webhook_deliveries": "rows",
+     "public.workspace_members": "rows",
+     "public.workspaces": "rows"
+    },
+    "reads": {
+     "public.gh_installations": "R2-5 no disjoint clearing conjunct",
+     "public.workspaces": "P2-B5 FK child side: the written key is among the differing rows",
+     "public.gh_repositories": "R2-5 no disjoint clearing conjunct",
+     "public.ci_subscriptions": "R2-5 no disjoint clearing conjunct",
+     "public.gh_webhook_deliveries": "R2-11 TRUNCATE",
+     "auth.users": "R2-5 no disjoint clearing conjunct",
+     "public.workspace_members": "R2-5 no disjoint clearing conjunct",
+     "public.gh_run_summaries_id_seq": "I6",
+     "public.gh_run_results_id_seq": "I6"
+    },
+    "cleared_by_R2-14": []
+   },
+   "supa/postgres": {
+    "differing": {
+     "auth.audit_log_entries": "rows",
+     "auth.identities": "rows",
+     "auth.mfa_amr_claims": "rows",
+     "auth.refresh_tokens": "rows",
+     "auth.sessions": "rows",
+     "auth.users": "rows",
+     "public.ci_audit_reruns": "rows",
+     "public.ci_defects": "rows",
+     "public.ci_explorations": "rows",
+     "public.ci_projects": "rows",
+     "public.ci_runs": "rows",
+     "public.ci_skip_receipts": "rows",
+     "public.ci_subscriptions": "rows",
+     "public.ci_test_results": "rows",
+     "public.ci_trial_accounts": "rows",
+     "public.ci_usage_events": "rows",
+     "public.gh_install_completions": "rows",
+     "public.gh_installations": "rows",
+     "public.gh_repositories": "rows",
+     "public.gh_warmups": "rows",
+     "public.gh_warmups_id_seq": "not dumped",
+     "public.refresh_tokens_id_seq": "not dumped",
+     "public.workspace_invites": "rows",
+     "public.workspace_members": "rows",
+     "public.workspaces": "rows"
+    },
+    "reads": {
+     "public.gh_warmups_id_seq": "not a dumped relation: doubt",
+     "public.refresh_tokens_id_seq": "not a dumped relation: doubt"
+    },
+    "cleared_by_R2-14": []
+   }
+  },
+  "residual": [
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_installations",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.workspaces",
+    "rows",
+    "P2-B5 FK child side: the written key is among the differing rows"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_repositories",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.ci_subscriptions",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_webhook_deliveries",
+    "rows",
+    "R2-11 TRUNCATE"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "auth.users",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.workspace_members",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_run_summaries_id_seq",
+    "sequence",
+    "I6"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_run_results_id_seq",
+    "sequence",
+    "I6"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.gh_warmups_id_seq",
+    "not dumped",
+    "not a dumped relation: doubt"
+   ],
+   [
+    "supa",
+    "postgres",
+    "public.refresh_tokens_id_seq",
+    "not dumped",
+    "not a dumped relation: doubt"
+   ]
+  ],
+  "decided_by": "not used: residual items b cannot target (public.gh_warmups_id_seq, public.refresh_tokens_id_seq)"
+ },
+ {
+  "cut": 3,
+  "first": "F15",
+  "by_db": {
+   "scratch/gh_test": {
+    "differing": {
+     "auth.users": "rows",
+     "public.ci_projects": "rows",
+     "public.ci_subscriptions": "rows",
+     "public.ci_trial_accounts": "rows",
+     "public.gh_installations": "rows",
+     "public.gh_repositories": "rows",
+     "public.gh_run_results_id_seq": "sequence",
+     "public.gh_run_summaries_id_seq": "sequence",
+     "public.gh_webhook_deliveries": "rows",
+     "public.workspace_members": "rows",
+     "public.workspaces": "rows"
+    },
+    "reads": {
+     "public.gh_installations": "R2-5 no disjoint clearing conjunct",
+     "public.gh_repositories": "R2-1 insert 23505",
+     "public.workspaces": "P2-B5 FK child side: value unknown",
+     "public.ci_projects": "P2-B5 FK child side: value unknown",
+     "public.ci_subscriptions": "R2-5 no disjoint clearing conjunct",
+     "public.ci_trial_accounts": "R2-11 TRUNCATE",
+     "public.gh_webhook_deliveries": "R2-11 TRUNCATE",
+     "auth.users": "R2-5 no disjoint clearing conjunct",
+     "public.workspace_members": "R2-5 no disjoint clearing conjunct",
+     "public.gh_run_summaries_id_seq": "I6",
+     "public.gh_run_results_id_seq": "I6"
+    },
+    "cleared_by_R2-14": []
+   }
+  },
+  "residual": [
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_installations",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_repositories",
+    "rows",
+    "R2-1 insert 23505"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.workspaces",
+    "rows",
+    "P2-B5 FK child side: value unknown"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.ci_projects",
+    "rows",
+    "P2-B5 FK child side: value unknown"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.ci_subscriptions",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.ci_trial_accounts",
+    "rows",
+    "R2-11 TRUNCATE"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_webhook_deliveries",
+    "rows",
+    "R2-11 TRUNCATE"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "auth.users",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.workspace_members",
+    "rows",
+    "R2-5 no disjoint clearing conjunct"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_run_summaries_id_seq",
+    "sequence",
+    "I6"
+   ],
+   [
+    "scratch",
+    "gh_test",
+    "public.gh_run_results_id_seq",
+    "sequence",
+    "I6"
+   ]
+  ],
+  "decided_by": "not used: b-rows writer unknown",
+  "b_rows": {
+   "writers": [],
+   "replay_ms": 0,
+   "slice_ms": 47041.080112,
+   "unknown_writer": [
+    "auth.users",
+    "public.ci_projects",
+    "public.ci_subscriptions",
+    "public.ci_trial_accounts",
+    "public.gh_installations",
+    "public.gh_repositories",
+    "public.gh_webhook_deliveries",
+    "public.workspace_members",
+    "public.workspaces"
+   ]
+  }
+ }
+]

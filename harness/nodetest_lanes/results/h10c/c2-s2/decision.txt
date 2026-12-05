@@ -1,0 +1,24 @@
+analyze7: 23 files, PROVEN 2, UNPROVEN 21; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 276; lane-persistent forks: 75
+FP-1: lookups by lane-persistent processes after their pre hold: 11990 distinct; network calls: 0
+table writers: 0 files; files with a door: 21
+  FP-1 a: F0 (lane 1) wrote /root/h/src/github-app/.detjs/run-349/filesout; a lane-persistent process looked it up as /root/h/src/github-app/.detjs/run-349/filesout/364.txt
+files red in their lane: 0
+overlap runs: OF7=UNPROVEN, OF14=UNPROVEN
+boundary 2: FAILED: service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification); verification lane door before the hold: bind inet 127.0.0.1:0
+boundary 3: FAILED: service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification); verification lane door before the hold: bind inet 127.0.0.1:0
+unproven files: 21 of 23; with a network or AF_UNIX door (B4): 21
+  reason x3: overlap OF* wrote /root/h/src/github-app/.detjs/run-351/filesout
+  reason x2: door: connect loopback 127.0.0.1:43937
+  reason x1: door: connect loopback 127.0.0.1:46175
+  reason x1: door: connect loopback 127.0.0.1:42155
+  reason x1: door: connect loopback 127.0.0.1:40795
+  reason x1: door: connect loopback 127.0.0.1:34779
+  reason x1: door: connect loopback 127.0.0.1:39851
+  reason x1: door: connect loopback 127.0.0.1:35575
+  reason x1: door: connect loopback 127.0.0.1:40157
+  reason x1: door: connect loopback 127.0.0.1:35307
+  reason x1: door: connect loopback 127.0.0.1:43657
+  reason x1: door: connect loopback 127.0.0.1:44207
+JOB -> WJ: boundary of slice 2 failed: service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification); verification lane door before the hold: bind inet 127.0.0.1:0 | boundary of slice 3 failed: service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification); verification lane door before the hold: bind inet 127.0.0.1:0 | FP-1 a: F0 (lane 1) wrote /root/h/src/github-app/.detjs/run-349/filesout; a lane-persistent process looked it up as /root/h/src/github-app/.detjs/run-349/filesout/364.txt | M6: 21 files unproven (F2: door: connect loopback 127.0.0.1:46175 (R9-1: no own-endpoint exemption))
+trigger counts: {"overlap_unproven": 2, "boundaries_failed": 2, "analyze_m": 0, "prelude_teardown_red": 2, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}
