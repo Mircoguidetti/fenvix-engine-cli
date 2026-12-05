@@ -30,6 +30,8 @@ on:
       - "crates/detpy-core/src/provable.rs"
       - "node/src/provable.js"
       - "node/test/jest30-unrs-audit.test.js"
+      - "harness/jest-lanes/surface.js"
+      - "harness/jest-lanes/surfdiff.js"
       - "node/src/parallel.js"
       - "node/src/vitest/**"
       - "node/src/jest/**"
@@ -52,6 +54,25 @@ env:
   EXAM_JEST: "29"
 
 jobs:
+  # block J (J-2): Node 20's builtin surface against Node 22's, MEASURED on one runner, printed into the log (the
+  # artifact store is not reachable from every reader). node20 enters AUDITED_RUNTIMES only from this diff.
+  surface-diff:
+    name: builtin surface node 20 vs 22
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node --version && node harness/jest-lanes/surface.js > "$RUNNER_TEMP/s20.json" 2>/dev/null
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --version && node harness/jest-lanes/surface.js > "$RUNNER_TEMP/s22.json" 2>/dev/null
+      - name: diff
+        run: node harness/jest-lanes/surfdiff.js "$RUNNER_TEMP/s20.json" "$RUNNER_TEMP/s22.json"
+
   matrix:
     name: node ${{ matrix.node }}
     runs-on: ubuntu-latest

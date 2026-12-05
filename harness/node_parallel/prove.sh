@@ -19,11 +19,11 @@ cd "$d" || { echo "prove: no such directory: $d" >&2; exit 2; }
 
 echo "== $name / $runner: one lane =="
 rm -rf .detjs
-timeout 3600 fenvix node "$runner" --det --det-workers=1 --det-trace="$ser" "$@" >"$out/$name-$runner-serial.log" 2>&1
+timeout 3600 fenvix node "$runner" --det --det-epoch=fixed --det-workers=1 --det-trace="$ser" "$@" >"$out/$name-$runner-serial.log" 2>&1
 rc_ser=$?
 echo "== $name / $runner: $lanes lanes =="
 rm -rf .detjs
-timeout 3600 fenvix node "$runner" --det --det-workers="$lanes" --det-trace="$par" "$@" >"$out/$name-$runner-par.log" 2>&1
+timeout 3600 fenvix node "$runner" --det --det-epoch=fixed --det-workers="$lanes" --det-trace="$par" "$@" >"$out/$name-$runner-par.log" 2>&1
 rc_par=$?
 
 echo "serial rc=$rc_ser  parallel rc=$rc_par"
