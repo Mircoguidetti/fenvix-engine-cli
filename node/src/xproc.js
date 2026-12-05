@@ -35,8 +35,24 @@ const MARKS = [
 ];
 // detjs' own code (not its tests or their fixtures)
 const DETJS_DIRS = [__dirname, path.resolve(__dirname, '..', 'bin')].map((d) => d + path.sep);
-// the runner's own modules (not the test's code): never walked into (Vitest, Jest, mocha, ava, tap, jasmine, uvu, Playwright)
-const RUNNER = /[\\/]node_modules[\\/](?:\.pnpm[\\/][^\\/]+[\\/]node_modules[\\/])?(?:vitest|@vitest[\\/][^\\/]+|vite|vite-node|tinypool|tinyspy|jest|jest-[^\\/]+|@jest[\\/][^\\/]+|babel-jest|mocha|ava|@ava[\\/][^\\/]+|tap|@tapjs[\\/][^\\/]+|jasmine|jasmine-core|uvu|@playwright[\\/][^\\/]+|playwright|playwright-core)[\\/]/;
+// the running shell's own packages (not the test's code): the walk stops there (DX-13: per run, not a global list: under
+// Vitest, @playwright/test can launch a browser, a child of the test's own making)
+const NM = '[\\\\/]node_modules[\\\\/](?:\\.pnpm[\\\\/][^\\\\/]+[\\\\/]node_modules[\\\\/])?';
+const SHELL_PACKAGES = {
+  vitest: 'vitest|@vitest[\\\\/][^\\\\/]+|vite|vite-node|tinypool|tinyspy',
+  jest: 'jest|jest-[^\\\\/]+|@jest[\\\\/][^\\\\/]+|babel-jest',
+  mocha: 'mocha',
+  ava: 'ava|@ava[\\\\/][^\\\\/]+',
+  tap: 'tap|@tapjs[\\\\/][^\\\\/]+',
+  jasmine: 'jasmine|jasmine-core',
+  uvu: 'uvu',
+  playwright: '@playwright[\\\\/]test|playwright|playwright-core',
+};
+function runnerPattern(name) {
+  const pk = SHELL_PACKAGES[name];
+  return pk ? new RegExp(`${NM}(?:${pk})[\\\\/]`) : null;
+}
+const RUNNER = runnerPattern(process.env.DETJS_RUNNER || '');
 
 const EDGES = new Map(); // importer -> Set of imported (absolute paths, or CP)
 
@@ -62,7 +78,7 @@ function addEdge(from, to) {
 }
 
 function isRunner(p) {
-  return p !== CP && (RUNNER.test(p) || DETJS_DIRS.some((d) => p.startsWith(d)));
+  return p !== CP && ((RUNNER !== null && RUNNER.test(p)) || DETJS_DIRS.some((d) => p.startsWith(d)));
 }
 
 /**

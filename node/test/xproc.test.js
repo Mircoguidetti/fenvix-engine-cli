@@ -263,7 +263,26 @@ for (const runner of Object.keys(RUNNERS).filter((r) => SELECT.includes(r))) {
   });
 }
 
+// DX-13: the walk stops only at the packages of the shell running the file. Under Vitest, a test that starts its child
+// through @playwright/test (it can launch a browser) or through another shell's package (ava) is flagged.
 if (SELECT.includes('vitest')) {
+  describe('the runner exclusion is per run (vitest)', () => {
+    for (const [name, pkg] of [['X-pw', '@playwright/test'], ['X-cross', 'ava']]) {
+      test(`${name}: a child started through ${pkg} under Vitest is flagged`, T, () => {
+        const R = RUNNERS.vitest;
+        const body = [R.head, `import { cp } from '${pkg}';`, R.child, PROBES, R.t(`${name} X1a`, CHECKS.X1a), R.t(`${name} X2`, CHECKS.X2)].join('\n');
+        const dir = project('vitest', name.toLowerCase(), {
+          [`tests/p${R.ext}`]: body,
+          [`node_modules/${pkg}/package.json`]: JSON.stringify({ name: pkg, version: '1.0.0', main: 'index.js' }),
+          [`node_modules/${pkg}/index.js`]: "'use strict'; const cp = require('child_process'); module.exports = { cp };",
+        });
+        const r = run('vitest', dir, [`--det-cache=${path.join(dir, '.cache')}`]);
+        allPassed(r, [`${name} X1a`, `${name} X2`]);
+        assert.equal(r.flagged.length, 1, (r.flagged.why || []).join('\n'));
+      });
+    }
+  });
+
   describe('what does not change (vitest)', () => {
     test('X-proof: files without children stay IDENTICAL, serial against 4 lanes', T, () => {
       const files = {};
