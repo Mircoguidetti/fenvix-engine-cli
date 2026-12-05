@@ -1,0 +1,29 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/runner/toy/v4.1.12[39m
+
+[31mNo test files found, exiting with code 1
+[39m
+[2minclude: [22m[33mfx26/*.test.mjs[39m
+[2mexclude:  [22m[33m**/node_modules/**[2m, [22m**/.git/**[39m
+
+JSON report written to /run/fenvix/out/results.json
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Error [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: Failed to parse source for import analysis because the content contains invalid JS syntax. If you are using JSX, make sure to name the file with the .jsx or .tsx extension.[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36m/home/runner/toy/v4.1.12/global-setup.mjs[39m:17:6
+[33m  15 |    }
+  16 |    // fx28 (newline-path fix, MP): the prelude starts /usr/local/bin/python3.13, whose startup opens "<exe>
+  17 |  ._pth"
+     |        ^
+  18 |    if (process.env.TOYFIX === 'fx28') { const { execFileSync } = await import('node:child_process'); execFileSync('/us...
+  19 |    const c = client(); await c.connect();[39m
+[90m [2m❯[22m TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:[2m8811:39[22m[39m
+[90m [2m❯[22m TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:[2m8808:14[22m[39m
+[90m [2m❯[22m TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:[2m27732:10[22m[39m
+[90m [2m❯[22m EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:[2m8581:14[22m[39m
+[90m [2m❯[22m loadAndTransform node_modules/vite/dist/node/chunks/node.js:[2m19126:26[22m[39m
+
+
+
+
