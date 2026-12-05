@@ -10,13 +10,23 @@ time below is this machine's and is compared with the prototype's only side by s
 
 ## 0. Status
 
-DONE: T1-T6 and the three first probes. 38 of 38 fixtures and 4 unit tests pass (MEASURED, section 2). Both apps
-ran on this build (section 5). As the reviewer estimated, both apps' install verdicts are `full_install`:
-- backenly on P-B3: npm's audit requests and Prisma's checkpoint request;
-- rekey on P-B5 (Prisma's postinstall under the tracer) and on P-B3 (the global pnpm install and the checkpoint).
+**Code review round 1 (this delivery, section 10):**
+- `cr_f1.rs` was added unchanged. It was 0 of 7 at 35a74bc (MEASURED) and is 7 of 7 now.
+- D1-D7 are fixed as decided.
+- L4, L5, L7, L2 and L10 are written as tests. All five were red: L5 only once its test exercised the reset after
+  #1. All five are fixed in the same change.
+- L8 and L1 are done.
+- Full suite (MEASURED, run 8, `--test-threads=4`): 50 of 50 integration tests and 4 unit tests pass; fenvix-go 19
+  of 19.
+- Both apps were re-run once on d0cf818. Their verdicts are unchanged:
+  - install `full_install` on both: backenly on P-B3; rekey on P-B5 and P-B3;
+  - rekey's db is `copy` and restores in 0.49 s;
+  - backenly's db is `full_load`, now with D1 as a second reason.
+  - No D4 offense came from either app's real traffic.
 
-rekey's database copy is `copy` and restores in 0.79 s (job 2). backenly's database stays `full_load` (F-8). Seconds
-saved at job start: backenly 0, rekey 0.37 (one run each). No exemption was added.
+**First delivery (35a74bc), kept below:** T1-T6 and the first probes; 38 of 38 fixtures; app runs at 6f72006
+(section 5). Seconds saved at job start: backenly 0, rekey 0.37 then, 0.59 now (one run each). No exemption was
+added.
 
 ## 1. What was built (commits on `claude/block-f-build`)
 
@@ -137,7 +147,7 @@ No threshold or expected verdict was changed to make a fixture pass.
   nothing. A same-repository `pull_request` builds nothing either. A `push` builds, and a later pull request can use
   the copy.
 
-## 5. backenly and rekey on this build (MEASURED)
+## 5. backenly and rekey on this build (MEASURED, first delivery at 6f72006; round-1 re-runs in section 10)
 
 Command: `harness/light_f_build/run_app.sh <app> <node bin>` with the release binary at 6f72006. Raw records are in
 `harness/light_f_build/runs/<app>/` (`job1|job2|serial.status.json`, `*.walls`, `run.txt`). Every job starts as a
@@ -282,3 +292,93 @@ Machine needs (MEASURED present here):
     gives `full_install` to any job that installs its package manager that way.
 
   Both are the customer's own commands; the rule is applied as written.
+
+## 10. Code review round 1 (new-brain 4e1d89b: plan section "Code review round 1", `review-block-f-build-code-round-1.md`)
+
+All in commit d0cf818.
+
+### 10.1 The reviewer's tests
+
+`crates/fenvix-light/tests/cr_f1.rs` was copied unchanged from new-brain `fixtures/f-build-code-review/cr_f1.rs`
+(sha256 `a9a6283f...` on both, MEASURED).
+
+Command: `cargo test -p fenvix-light --test cr_f1 -- --test-threads=1`.
+- At 35a74bc: 0 passed, 7 failed (MEASURED). The output is in `harness/light_f_build/cr_f1-red-at-35a74bc.txt`.
+  The values match the reviewer's: D1 a row from job 1's tree, D2 0 rows against 1, D3 and D4 `engine=v1`, D5
+  `none`, D6 `(Some(255), None)` against `(None, Some(15))`, D7 `<absent>`.
+- At d0cf818: 7 passed (MEASURED, runs `cr-g2` and 8).
+
+| defect | fix (as decided) | where | observed after (run 8 `CR-D` lines) |
+|---|---|---|---|
+| D1 | the db key uses the install key only when that key's install verdict is `copy`. dbsetup requires the job's install `restored`, or the stored verdict for its full key `copy` | `db.rs` dbsetup and build | db `full_load` (`a setup step runs Node and the install's verdict is full_install (D1) ...`); the row equals the job's own tree |
+| D2 | any unlogged or temp relation in #1's fingerprint gives `full_load` | `db.rs` build | `full_load (unlogged or temp relations, which a copy does not hold (D2): postgres unlogged public.u)`; light rows = serial rows |
+| D3 | P-B3 rule 4: only a whole path token of 40 or more hex characters, present as a whole token in a lockfile, pins. A version never pins | `lockfile.rs` `pinned`, plus unit test cases | `network: GET http://192.0.2.2:19591/7.0.0/engine.txt ... not pinned`; backenly's 6 `binaries.prisma.sh/all_commits/605197...` URLs are still pins (MEASURED) |
+| D4 | the hook records every `net.Socket` connect (destination, each connection attempt, the peer, and the hooked request it serves, via `AsyncLocalStorage`) and every `dgram` send. Every strace connect of a Node process must match a socket serving a judged request; a raw socket or a UDP send is an offense | `hook/trace_hook.cjs`, `trace.rs` `judge_net` | `network: a raw socket of Node process ... to 192.0.2.2:19592 serves no hooked request` plus the strace match line |
+| D5 | an existing `npm_prefix` is a pre-state miss | `install.rs` `prestate` | `pre-state (B5): the npm prefix .../prefix exists`; the tree is `v2`, as serial |
+| D6 | the fallback's signal is re-raised after the record is written (`SIG_DFL` + `raise`). `run_step` reports 128 + signal | `install.rs`, `util.rs` `exit_code` | step1 `code=None signal=Some(15)` = off |
+| D7 | the light path only when argv is exactly the keyed command (`job.install` has one command, and argv is it joined or `bash -c <it>`). Otherwise it runs as given, with no copy and no build | `install.rs` `argv_is_keyed` | `full_install (the command given differs from JOB.json install (D7) ...)`; `.extra` present |
+
+Two judgement details came from running the suite and the apps, not from the review:
+- **DNS.** UDP to port 53 of a `/etc/resolv.conf` nameserver is name resolution, not network. Before D4 it was
+  hidden inside "a Node pid with a request".
+- **Port 0.** A connect to port 0 is glibc `getaddrinfo`'s address sorting (RFC 3484: a UDP connect per candidate
+  address that sends nothing). Without this, every npm toy became `full_install` on D4 lines such as
+  `reached the network at 104.16.0.34:0` (MEASURED, run cr-g1).
+
+### 10.2 The later list as tests (`crates/fenvix-light/tests/later_f1.rs`)
+
+| item | test | before the fix (MEASURED) | fix | after |
+|---|---|---|---|---|
+| L4 | `l4_no_trace_full_install` (a `strace` first on PATH that runs the command untraced) | verdict `copy` with an empty read set | `trace::run` records a parse error, or a log with no system call. Install and db builds give `full_install` / `full_load`: `no trace (L4): ...` | pass |
+| L5 | `l5_reset_error_fails_the_build` (an immutable file the install leaves once a marker exists) | red (see below) | every reset between #1, #T, #2, #3 and the final one fail the build, `reset failed between the build's installs (L5)`, and nothing is published; the same in the db build | pass |
+| L7 | `l7_failed_stop_leaves_the_directory` (a stale `postmaster.pid`) | dbsetup emptied the directory and loaded fresh | `stop` returns Err while `postmaster.pid` remains. `clear` and P-I1's fallback leave the directory, and the record is `full_load` with `the service did not stop (L7)` | pass |
+| L2 | `l2_noisy_home_file_with_run_value_fails_proof` | `f1h_proof passed` | after #2, every HOME state file is searched for the marker the changed F-1h values carry (`fenvix-f1h`); a hit fails the proof | pass |
+| L10 | `l10_loopback_and_unix_socket_full_install` (curl to 127.0.0.1 and `--unix-socket`) | both `copy` | loopback and unix connects are inputs: an offense unless the run bound them, or they are the job's own service endpoints (db setup steps only) | pass |
+
+### 10.3 Changes to tests and fixtures (rule 3), each on its own line
+
+1. **L1, fx6 (`install_verdicts.rs`).** The postinstall now takes the stub path when it is traced (`TracerPid` in
+   `/proc/self/status`), not on a 400 ms threshold. It keeps the fixture's point: the traced install takes another
+   path and never reads `gen.config`. It also adds a precondition that the untraced install read `gen.config`. Run 8
+   uses 4 threads, the setting under which the reviewer saw it fail, and it passed.
+2. **`later_f1.rs` L5, before its first commit.** My first version locked the file during the job's own install, so
+   the build failed on its first reset, a path already handled, and the test passed. The lock now starts after the
+   job's install (a marker file), so the reset after #1 is the one that fails. Red, then green.
+3. **`later_f1.rs` L10, before its first commit.** It checked its precondition after the build, which resets the
+   tree. The precondition now runs before the build. Its server is killed by a drop guard on a per-process port: a
+   leftover server from the panicked first run held the port.
+4. **`common/mod.rs` and every earlier fixture:** unchanged.
+5. **`cr_f1.rs`:** unchanged (byte-equal to new-brain's).
+
+### 10.4 L8
+
+The `POSTGRES_PASSWORD` file is written with mode 0600 and chowned to the service user before `initdb` reads it
+(`db.rs` `init`). It is covered by `service_env_like_the_image` and the apps' runs, which still pass.
+
+### 10.5 The apps again, once each, at d0cf818 (MEASURED)
+
+Command: `harness/light_f_build/run_app.sh <app> <node bin>`. The records in `harness/light_f_build/runs/` are now
+these runs.
+
+| | rekey (Node v24.22.3) | backenly (Node v20.20.2) |
+|---|---|---|
+| install verdict | **full_install**: P-B5 (#T differs from #1: Prisma's client and HOME engine cache) + P-B3, 3 offenses (`/pnpm` packument, `pnpm-9.12.0.tgz`, `checkpoint.prisma.io`); unchanged | **full_install**: P-B3, 58 offenses (npm audit: 1 POST + 55 packument GETs; 2 x `checkpoint.prisma.io`); unchanged |
+| new offenses from D4 or L10 | none | none |
+| pins (D3) | none needed (registry 967 of 976 requests) | 6, all `binaries.prisma.sh/all_commits/605197...` (a 40-hex commit in the lockfile) |
+| restored install vs #1 | 0 of 60442 paths | 0 of 105004 paths |
+| F-1h proof (with L2) | passed | passed |
+| installs #1 / #2 / #3 / #T (s) | 16.868 / 15.444 / 14.939 / 22.450 | 89.915 / 94.192 / 92.197 / 95.501 |
+| build after the job | 136.61 s | 596.81 s |
+| db verdict | **copy**: noise `rekey pg_authid` only; no Node; no unlogged relation | **full_load**: the checkpoint GET (F-2), and D1 (the setup runs Node; the install verdict is full_install). Noise `backenly_test pg_authid` |
+| job 2 install | full_install (the stored verdict), 15.17 s wall, key 0.365 s | full_install (the stored verdict), 89.94 s wall, key 0.327 s |
+| job 2 dbsetup | **restored**, `restore_hash ok`, 0.494 s wall (key 0.035 + restore and start 0.452) | full_load, 3.32 s |
+| serial: install / dbsetup (s) | 15.93 / 1.088 | 85.40 / 3.693 |
+
+Seconds saved at job start (one run each): rekey 0.59 (dbsetup 1.088 → 0.494 s wall); backenly 0. The key lookup
+adds 0.33-0.37 s on a miss.
+
+### 10.6 Not done this round, as decided
+
+- L3, L6, L9, L11 and L12 stay on the later list. L11 is also covered by the D3 fix.
+- L13-L15 were not in the plan's lists for this round.
+- The exam corpus was not touched.
