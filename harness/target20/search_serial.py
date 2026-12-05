@@ -17,7 +17,7 @@ TERMS = ['"--runInBand"', '"--no-file-parallelism"', '"--maxWorkers=1"', '"--tes
 BASE = "postgres {t} language:YAML path:.github/workflows"
 OUT = S.OUT
 HITS, DONE = os.path.join(OUT, "q9.jsonl"), os.path.join(OUT, "slices_q9.jsonl")
-Q10_TERMS = ['"npx jest"', '"npx vitest"', '"yarn jest"', '"pnpm vitest"', '"pnpm jest"', '"turbo run test"',
+Q10_TERMS = ['"node --test"', '"--test-concurrency=1"', '"npx jest"', '"npx vitest"', '"yarn jest"', '"pnpm vitest"', '"pnpm jest"', '"turbo run test"',
              '"turbo test"', '"nx affected"', '"nx run-many"', '"vitest run"', '"jest --ci"', '"test:integration"',
              '"test:e2e:api"', '"test:db"', '"prisma migrate"', '"drizzle-kit"']
 Q10_BASE = "postgres {t} language:YAML path:.github/workflows"
