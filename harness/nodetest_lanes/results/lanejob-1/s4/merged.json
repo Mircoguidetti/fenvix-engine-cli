@@ -1,0 +1,115 @@
+{
+"/root/h/src/deploy/test/api-certificate.test.mjs": {
+"test/api-certificate.test.mjs:38:3:no token, record not added in time: STOP naming the exact validation record; nothing else requested#0": "passed",
+"test/api-certificate.test.mjs:50:3:the next run, once the record exists: the same certificate (no second request), issued, its ARN returned#0": "passed",
+"test/api-certificate.test.mjs:57:3:with a Cloudflare token: the validation CNAME is written, then waited for; already issued: kept for renewals#0": "passed",
+"test/api-certificate.test.mjs:67:3:a certificate of another name is never used (the retired github.<zone> one stays out)#0": "passed",
+"test/api-certificate.test.mjs:73:3:the deploy role may not request it (fenvix-bootstrap not updated): STOP saying to update the bootstrap stack#0": "passed"
+},
+"/root/h/src/deploy/test/api-domain.test.mjs": {
+"test/api-domain.test.mjs:34:3:cdk.json domainName is api.fenvix.dev#0": "passed",
+"test/api-domain.test.mjs:38:3:no hard-coded github.fenvix.dev outside history files (and the allowed founder notes)#0": "passed",
+"test/api-domain.test.mjs:56:3:the OpenAPI server, .env.example, README and the Vercel guide use https://<domainName>/v1#0": "passed",
+"test/api-domain.test.mjs:64:3:the GitHub App's URLs in the founder's guide are on the API's host#0": "passed",
+"test/api-domain.test.mjs:70:3:the deploy workflow names no API host: the deploy steps and the stack read domainName#0": "passed",
+"test/api-domain.test.mjs:79:3:nothing else writes or expects a CNAME for the API's name: the deploy writes api.<zone> from the stack output only#0": "passed"
+},
+"/root/h/src/deploy/test/bootstrap.test.mjs": {
+"test/bootstrap.test.mjs:116:3:reads only the founder's names, masks each value before printing anything else, exports public values only#0": "passed",
+"test/bootstrap.test.mjs:137:3:no Cloudflare token: deploys with records listed by hand; no admin connection string: STOP naming the parameter#0": "passed",
+"test/bootstrap.test.mjs:148:3:a service_role key pasted into supabase-anon-key: STOP before anything is built, never printed#0": "passed",
+"test/bootstrap.test.mjs:25:3:the deploy role reads exactly these names, by exact ARN, and nothing under bootstrap/ by any other statement#0": "passed",
+"test/bootstrap.test.mjs:33:3:only the admin connection string and the Cloudflare token are secret (SecureString); the rest are public Strings#0": "passed",
+"test/bootstrap.test.mjs:40:3:reads the exact parameter, decrypted, and masks it before returning it#0": "passed",
+"test/bootstrap.test.mjs:50:3:a multi-line value (a PEM) is masked line by line#0": "passed",
+"test/bootstrap.test.mjs:58:3:missing: optional values are empty; the admin connection string stops the deploy, naming the parameter#0": "passed",
+"test/bootstrap.test.mjs:62:3:an SSM error (e.g. the role may not read it) stops, naming the parameter and the error's class only#0": "passed",
+"test/bootstrap.test.mjs:66:3:outside the workflow (SUPABASE_DB_URL in the environment): environment variables only, SSM never called#0": "passed"
+},
+"/root/h/src/deploy/test/dashboard-switch.test.mjs": {
+"test/dashboard-switch.test.mjs:35:3:dns writes the API's record only, never console.fenvix.dev (even with a certificate ARN around)#0": "passed",
+"test/dashboard-switch.test.mjs:44:3:FENVIX_DASHBOARD_ON_AWS=false is the same as unset#0": "passed",
+"test/dashboard-switch.test.mjs:50:3:dashboard-certificate does nothing (no AWS call: it would fail here without credentials)#0": "passed",
+"test/dashboard-switch.test.mjs:59:3:dns writes console.fenvix.dev \u2192 CloudFront once the certificate is issued#0": "passed",
+"test/dashboard-switch.test.mjs:67:3:dns leaves console.fenvix.dev alone while its certificate is not issued#0": "passed"
+},
+"/root/h/src/deploy/test/database.test.mjs": {
+"test/database.test.mjs:106:3:an applied migration whose file changed stops the deploy (and so does a new one numbered below an applied one)#0": "failed",
+"test/database.test.mjs:127:3:an empty database: every migration runs, in order, each recorded as applied#0": "failed",
+"test/database.test.mjs:138:3:applied by hand up to 0013 only: 0001-0013 recorded, 0014 onwards run#0": "failed",
+"test/database.test.mjs:149:3:half-applied (0017's objects without 0016's) stops, changes nothing#0": "failed",
+"test/database.test.mjs:160:3:a database that is not ours (tables in public, none of 0011's) stops, changes nothing#0": "failed",
+"test/database.test.mjs:173:3:detects the newest migration, records 0001 to it, runs nothing#0": "passed",
+"test/database.test.mjs:197:3:first deploy: a new password per role, set as a verifier, the connection string stored, never printed; later deploys keep it#0": "passed",
+"test/database.test.mjs:224:3:the real login check: the stored password logs in (SCRAM, over TCP with password authentication)#0": "passed",
+"test/database.test.mjs:45:3:the first run records 0001-0017 as already applied and runs none of them; the second run does nothing#0": "failed",
+"test/database.test.mjs:71:3:a new migration after that runs once, in a transaction, and is recorded#0": "failed",
+"test/database.test.mjs:89:3:a failing migration is rolled back whole and not recorded; the ones after it do not run#0": "failed"
+},
+"/root/h/src/deploy/test/pipeline-2.test.mjs": {
+"test/pipeline-2.test.mjs:118:3:the right CA and host: the TLS handshake succeeds (the stand-in then refuses the password: 28P01)#0": "passed",
+"test/pipeline-2.test.mjs:121:3:another CA, or a certificate for another host: refused before any password is sent#0": "passed",
+"test/pipeline-2.test.mjs:125:3:without a CA: encrypted, not verified (as before); a malformed SUPABASE_CA_CERT is refused#0": "passed",
+"test/pipeline-2.test.mjs:141:3:the stored string never logs in but is never told 'wrong password' (e.g. XX000 every time): stop, password unchanged#0": "passed",
+"test/pipeline-2.test.mjs:149:3:28P01 \u2192 a new password; but if storing it in SSM fails, the change is rolled back (the old password stays)#0": "passed",
+"test/pipeline-2.test.mjs:184:5:0013 cut before its last statement: the deploy stops, nothing recorded#0": "failed",
+"test/pipeline-2.test.mjs:184:5:0014 cut before its last statement: the deploy stops, nothing recorded#0": "failed",
+"test/pipeline-2.test.mjs:184:5:0015 cut before its last statement: the deploy stops, nothing recorded#0": "failed",
+"test/pipeline-2.test.mjs:184:5:0018 cut before its last statement: the deploy stops, nothing recorded#0": "failed",
+"test/pipeline-2.test.mjs:184:5:0019 cut before its last statement: the deploy stops, nothing recorded#0": "failed",
+"test/pipeline-2.test.mjs:184:5:0020 cut before its last statement: the deploy stops, nothing recorded#0": "failed",
+"test/pipeline-2.test.mjs:184:5:0021 cut before its last statement: the deploy stops, nothing recorded#0": "failed",
+"test/pipeline-2.test.mjs:195:3:every file applied by hand (0011 and 0012's last effects removed on purpose by 0014): recorded as found, nothing run#0": "failed",
+"test/pipeline-2.test.mjs:27:3:accepts the anon JWT of the same project and a publishable key#0": "passed",
+"test/pipeline-2.test.mjs:31:3:refuses a key of another project, a secret key, a service_role JWT, garbage: naming the variable, never the value#0": "passed",
+"test/pipeline-2.test.mjs:43:3:preflight stops on a key of another project (exit 1), without printing it#0": "passed",
+"test/pipeline-2.test.mjs:54:3:only a run that deploys (push or dispatch on main) joins the deploy group; nothing cancels it#0": "passed",
+"test/pipeline-2.test.mjs:60:3:the Cloudflare token is in no step's environment: the steps that call Cloudflare read it from SSM themselves#0": "passed",
+"test/pipeline-2.test.mjs:76:3:the dashboard is console.fenvix.dev everywhere (app.fenvix.dev nowhere)#0": "passed"
+},
+"/root/h/src/deploy/test/recover.test.mjs": {
+"test/recover.test.mjs:100:3:a stack in any state but ROLLBACK_COMPLETE is never deleted (CDK or a person handles it)#0": "passed",
+"test/recover.test.mjs:108:3:the bucket is kept while a stack holds it (even one that is not healthy)#0": "passed",
+"test/recover.test.mjs:116:3:a left-over bucket with files is never deleted: the step stops and says what to do#0": "passed",
+"test/recover.test.mjs:123:3:a bucket of that name this account does not own: stops, deletes nothing#0": "passed",
+"test/recover.test.mjs:129:3:a stack deletion that fails stops the deploy with what to do#0": "passed",
+"test/recover.test.mjs:140:3:deploy.yml runs recover-failed-creates after the certificate and before cdk deploy#0": "passed",
+"test/recover.test.mjs:147:3:the deployer may delete only the two fenvix stacks and the dashboard bucket (nothing more)#0": "passed",
+"test/recover.test.mjs:68:3:the first deploy's state: dashboard in ROLLBACK_COMPLETE, its empty bucket retained \u2192 both deleted, by stack id; the app stack untouched#0": "passed",
+"test/recover.test.mjs:77:3:the second deploy's state: github-app in ROLLBACK_COMPLETE (78 resources rolled back), no dashboard stack or bucket \u2192 only the app stack is deleted#0": "passed",
+"test/recover.test.mjs:85:3:ROLLBACK_COMPLETE and S3 never created the bucket \u2192 the stack is deleted, nothing else#0": "passed",
+"test/recover.test.mjs:92:3:nothing failed (no stack yet, or both deployed) \u2192 nothing is deleted#0": "passed"
+},
+"/root/h/src/deploy/test/review-r024.test.mjs": {
+"test/review-r024.test.mjs:55:3:keeps the stored connection string when the pooler fails once (and the running services keep logging in)#0": "passed",
+"test/review-r024.test.mjs:75:3:accepts the anon key#0": "passed",
+"test/review-r024.test.mjs:80:5:refuses a secret API key, without printing it#0": "passed",
+"test/review-r024.test.mjs:80:5:refuses a service_role JWT, without printing it#0": "passed",
+"test/review-r024.test.mjs:95:3:0017 stopped before its row level security: not recorded as applied#0": "failed"
+},
+"/root/h/src/deploy/test/review-r024b.test.mjs": {
+"test/review-r024b.test.mjs:28:3:is not recorded as applied#0": "failed",
+"test/review-r024b.test.mjs:61:3:SSM and the role's password never disagree, and the step does not say 'nothing changed' when SSM changed#0": "passed"
+},
+"/root/h/src/deploy/test/secrets.test.mjs": {
+"test/secrets.test.mjs:10:3:formats: 64 hex characters (256 bits); role passwords 43 URL-safe characters; fresh each time#0": "passed",
+"test/secrets.test.mjs:19:3:first run: every secret is created as a SecureString, without Overwrite, and no value is printed#0": "passed",
+"test/secrets.test.mjs:42:3:later runs keep every existing secret: never read, never overwritten#0": "passed",
+"test/secrets.test.mjs:55:3:a parallel run that created the secret first wins (ParameterAlreadyExists is fine)#0": "passed",
+"test/secrets.test.mjs:63:3:the cache key pair: RSA 3072, the public half as base64 DER#0": "passed"
+},
+"/root/h/src/deploy/test/units.test.mjs": {
+"test/units.test.mjs:110:3:creates, keeps, updates; replaces A/AAAA at that exact name only; DNS only; never another name#0": "passed",
+"test/units.test.mjs:129:3:a TXT/MX (or any non-address record) at the name stops with what to remove; nothing is changed#0": "passed",
+"test/units.test.mjs:136:3:removeCnameTo: removes the retired name only while it is a CNAME to API Gateway#0": "passed",
+"test/units.test.mjs:150:3:waitForCname: true once public DNS shows the target (case and trailing dot ignored), false when time is up#0": "passed",
+"test/units.test.mjs:158:3:a refused token says which permissions it needs#0": "passed",
+"test/units.test.mjs:15:3:the session pooler string: project, host, password (URL-decoded), the Supabase URL#0": "passed",
+"test/units.test.mjs:23:3:refuses what cannot work, saying what to do (and never echoing the password)#0": "passed",
+"test/units.test.mjs:37:3:role strings: <role>.<ref> on the pooler, session 5432 for the App, transaction 6543 for the API, TLS required#0": "passed",
+"test/units.test.mjs:54:3:none set: not configured, nothing stored#0": "passed",
+"test/units.test.mjs:61:3:secrets given as environment variables (a local run): they go to SSM once (compared, never printed)#0": "passed",
+"test/units.test.mjs:77:3:the workflow's way: secrets typed into SSM in the console, read back only to check their shape (masked first)#0": "passed",
+"test/units.test.mjs:83:3:half configured stops the deploy, naming what is missing; a malformed secret is refused without echo#0": "passed"
+}
+}

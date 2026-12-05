@@ -1,0 +1,26 @@
+analyze7: 13 files, PROVEN 2, UNPROVEN 11; analyze7 JOB triggers kept: 2
+  analyze7 trigger: teardown of lane 2 (R10-2): OF6 (lane 3) wrote /root/h/src/deploy/.detjs/run-307/envout, looked up as /root/h/src/deploy/.detjs/run-307
+  analyze7 trigger: teardown of lane 3 (R10-2): OF4 (lane 2) wrote /root/h/src/deploy/.detjs/run-307/envout, looked up as /root/h/src/deploy/.detjs/run-307
+FP-1: processes of the job tree born in a file window (per-file): 326; lane-persistent forks: 75
+FP-1: lookups by lane-persistent processes after their pre hold: 5996 distinct; network calls: 0
+table writers: 0 files; files with a door: 7
+  FP-1 a: F0 (lane 1) wrote /root/h/src/deploy/.detjs/run-306/envout; a lane-persistent process looked it up as /root/h/src/deploy/.detjs/run-306
+files red in their lane: 5
+overlap runs: OF4=UNPROVEN, OF6=PROVEN
+boundary 2: FAILED: service fingerprint (canon) differs
+boundary 3: FAILED: service fingerprint (canon) differs; verification lane door before the hold: connect inet 127.0.0.1:54322
+unproven files: 11 of 13; with a network or AF_UNIX door (B4): 7
+  reason x8: F* wrote /root/h/src/deploy/.detjs/run-307/envout
+  reason x8: F* wrote /root/h/src/deploy/.detjs/run-307/envout/557.txt
+  reason x8: F* wrote /root/h/src/deploy/.detjs/run-307/lanes
+  reason x8: F* wrote /root/h/src/deploy/.detjs/run-307/parts/ceb296e6108a8fee.jsonl
+  reason x6: door: sendto netlink 20 769
+  reason x6: overlap OF* wrote /root/h/src/deploy/.detjs/run-307/envout
+  reason x5: door: connect database port 127.0.0.1:54329, port 54329 is inside the ephemeral range
+  reason x4: F* wrote /root/h/src/deploy/.detjs/run-307/envout/362.txt
+  reason x4: F* wrote /root/h/src/deploy/.detjs/run-307/lanes/8304a2d0d84814e2.done
+  reason x4: F* wrote /root/h/src/deploy/.detjs/run-307/lanes/8304a2d0d84814e2.json
+  reason x4: F* wrote /root/h/src/deploy/.detjs/run-307/lanes/ceb296e6108a8fee.start
+  reason x4: F* wrote /root/h/src/deploy/.detjs/run-307/parts
+JOB -> WJ: teardown of lane 2 (R10-2): OF6 (lane 3) wrote /root/h/src/deploy/.detjs/run-307/envout, looked up as /root/h/src/deploy/.detjs/run-307 | teardown of lane 3 (R10-2): OF4 (lane 2) wrote /root/h/src/deploy/.detjs/run-307/envout, looked up as /root/h/src/deploy/.detjs/run-307 | boundary of slice 2 failed: service fingerprint (canon) differs | boundary of slice 3 failed: service fingerprint (canon) differs; verification lane door before the hold: connect inet 127.0.0.1:54322 | FP-1 a: F0 (lane 1) wrote /root/h/src/deploy/.detjs/run-306/envout; a lane-persistent process looked it up as /root/h/src/deploy/.detjs/run-306 | M6: 11 files unproven (F1: fail-closed: openat under /proc/<pid> magic link: /proc/511/fd | fail-closed: openat under /proc/<pid> magic link: /proc/512/fd | fail-closed: readlink under /proc/<pid> magic link: /proc/511/fd/0 | f)
+trigger counts: {"overlap_unproven": 1, "boundaries_failed": 2, "analyze_m": 2, "prelude_teardown_red": 2, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}

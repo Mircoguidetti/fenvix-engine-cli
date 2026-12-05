@@ -79,15 +79,20 @@ FIRSTS=$(python3 -c "import json; print(' '.join(s['first'] for s in json.load(o
 [ "$MODE" = verify ] && FIRSTS=$(python3 -c "import json,sys; k=json.load(open('/lanes/keys.json')); print(k[open(sys.argv[1]).read().split()[0]])" $S/assign)
 fp(){ : > $1; local s; for s in $PGSVCS; do svc $s
   FP_USER=$U FP_PASSWORD=$PW FP_DB=$MAINT FP_ITEMS=$1.$s.items python3 $P/svcfp.py $LP $S/jobstart-fn-$s.txt 2>&1 | sed -E "s/^(plain|canon|unlogged|temp) /\1 $s:/" >> $1; done; }
-mark(){ local s o=""; for s in $PGSVCS; do o="$o$(python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX);s.connect(sys.argv[1]);s.sendall(b'mark\n');print(s.recv(1<<20).decode().strip())" $S/proxy-$s.sock 2>&1) "; done
-  python3 -c "import json,sys; out=[]; [out.extend(json.loads(x)) for x in sys.argv[1:] if x.strip()]; print(json.dumps(out))" $o > $1 2>&1; }
+mark(){ local s; for s in $PGSVCS; do python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX);s.connect(sys.argv[1]);s.sendall(b'mark\\n');print(s.recv(1<<20).decode().strip())" $S/proxy-$s.sock > $1.$s 2>&1; done
+  python3 -c "import json,sys; out=[]; [out.extend(json.load(open(x))) for x in sys.argv[2:]]; json.dump(out, open(sys.argv[1], 'w'))" $1 $(for s in $PGSVCS; do echo $1.$s; done) 2>> $1.err; }
 records(){ python3 $P/fdlist.py $R $S > $S/fd-$1.json 2> $S/fd-$1.err
   python3 $P/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-$1.txt
   python3 $P/snap.py $S > $S/snap-$1.json; ss -tuanpH > $S/ss-$1.txt; mark $S/bytes-$1.json; }
 # --- the job's command: the lane's files, one detjs node:test driver; the hold hook after detjs' preload
 if [ "$KIND" = unit ]; then
-  ( echo pre > $C/hold; read a < $C/ack; chroot $R setpriv --reuid=0 --regid=0 --init-groups env -i $JOBENV PATH=$(cat /lanes/binpath):/opt/node22/bin:/usr/bin:/bin sh -c "cd $SRC/$CWD && exec $UNITCMD" > $S/console.txt 2>&1
-    echo $? > $S/main-exit; echo $(cat $C/keys | python3 -c "import json,sys; print(list(json.load(sys.stdin).values())[0])") > $C/hold; read a < $C/ack; echo __exit > $C/hold ) &
+  # the unit's window: its start and end markers are stat'ed by the job's own shell (the analysis reads the job's tree);
+  # what the engine hands the unit (FP-1 c) is the same at the pre hold and at the unit's start
+  UK=$(python3 -c "import json,sys; print(list(json.load(open(sys.argv[1])).values())[0])" $C/keys)
+  echo "$JOBENV $UNITCMD" | sha256sum | cut -d' ' -f1 | tee $C/out/_handed-pre > $C/out/_handed-$UK
+  ( echo pre > $C/hold; read a < $C/ack; chroot $R setpriv --reuid=0 --regid=0 --init-groups env -i $JOBENV PATH=$(cat /lanes/binpath):/opt/node22/bin:/usr/bin:/bin \
+      sh -c "stat /run/fenvix/m/start-$UK >/dev/null 2>&1; cd $SRC/$CWD && $UNITCMD; e=\$?; stat /run/fenvix/m/end-$UK >/dev/null 2>&1; exit \$e" > $S/console.txt 2>&1
+    echo $? > $S/main-exit; echo $UK > $C/hold; read a < $C/ack; echo __exit > $C/hold ) &
 else
   ( chroot $R setpriv --reuid=0 --regid=0 --init-groups env -i $JOBENV PATH=$(cat /lanes/binpath):/opt/node22/bin:/usr/bin:/bin NODE_OPTIONS="--require $H/hold.cjs" \
       sh -c "cd $SRC/$CWD && exec $(testcmd /run/fenvix/out/results.jsonl) $(tr '\n' ' ' < $S/assign)" > $S/console.txt 2>&1
@@ -111,7 +116,7 @@ while [ ! -e $S/main-exit ]; do sleep 0.1; done
 cp $C/out/* $S/ 2>/dev/null; cp $C/workers $C/main $S/ 2>/dev/null
 [ "$KIND" != unit ] && [ -e $S/results.jsonl ] && python3 $H/tests.py vitest $S/results.jsonl $SRC/$CWD $S/results.json
 [ "$KIND" = unit ] && python3 -c "
-import json,sys; sys.path.insert(0,'$H'); import tests; t=tests.rls('$S/console.txt'); f='$SRC/$CWD/supabase/tests/run-local.sh'
+import json,sys; sys.path.insert(0,'$H'); import tests; t=tests.rls('$S/console.txt'); f=__import__('os').path.realpath('$SRC/$CWD/supabase/tests/run-local.sh')
 json.dump({'testResults':[{'name':f,'status':'failed' if 'failed' in t['supabase/tests/run-local.sh'].values() else 'passed','assertionResults':[{'fullName':k,'status':v} for k,v in t['supabase/tests/run-local.sh'].items()]}]}, open('$S/results.json','w'))"
 # the end copies (lane and wj): every lane container stopped cleanly (fast shutdown), its data directory is the copy
 if [ "$MODE" != verify ]; then

@@ -4,8 +4,10 @@
 # machine); steps 2, 3, 4 and test:rls get lanes (H-1, H-2: run_n.sh). The other commands run as written. Each laned
 # step starts from the previous laned step's end copies (the first from the services right after the database step).
 # OUT/times.txt: ms per command, as serial.sh writes it; OUT/<step>/: the step's lane run (merged.json, decision...).
-H=$(cd $(dirname $0) && pwd); . $H/app.env; . $H/services.sh
 O=$1; L=${2:-3}; mkdir -p $O; : > $O/times.txt
+# the harness runs from a frozen copy taken now (bash reads a script as it runs: an edit during a run corrupts it)
+if [ -z "${FROZEN:-}" ]; then rm -rf $O/harness; cp -a $(cd $(dirname $0) && pwd) $O/harness; rm -rf $O/harness/results; FROZEN=1 exec bash $O/harness/run_job.sh "$@"; fi
+H=$(cd $(dirname $0) && pwd); . $H/app.env; H=$(cd $(dirname $0) && pwd); . $H/services.sh
 now(){ date +%s%N; }
 binpath(){ local d=$1 p=""; while [ "$d" != / ]; do [ -d $d/node_modules/.bin ] && p="$p:$d/node_modules/.bin"; d=$(dirname $d); done; echo ${p#:}; }
 other(){ local t=$(now); (cd $SRC/$2 && env -i $JOBENV PATH=$(binpath $SRC/$2):/opt/node22/bin:/usr/bin:/bin bash -c "$3") > $O/$1.log 2>&1; local e=$?

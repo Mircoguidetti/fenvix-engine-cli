@@ -1,0 +1,24 @@
+analyze7: 23 files, PROVEN 0, UNPROVEN 23; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 401; lane-persistent forks: 75
+FP-1: lookups by lane-persistent processes after their pre hold: 12015 distinct; network calls: 0
+table writers: 0 files; files with a door: 23
+  FP-1 a: F0 (lane 1) wrote /root/h/src/github-app/.detjs/run-305/envout; a lane-persistent process looked it up as /root/h/src/github-app/.detjs/run-305/envout/633.txt
+files red in their lane: 3
+overlap runs: OF7=UNPROVEN, OF14=UNPROVEN
+boundary 2: FAILED: service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification); verification lane door before the hold: bind inet 127.0.0.1:0
+boundary 3: FAILED: service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification); verification lane door before the hold: bind inet 127.0.0.1:0
+unproven files: 23 of 23; with a network or AF_UNIX door (B4): 23
+  reason x20: door: connect database port 127.0.0.1:54329, port 54329 is inside the ephemeral range
+  reason x7: overlap OF* wrote /root/h/src/github-app/.detjs/run-304/envout
+  reason x6: overlap OF* wrote /root/h/src/github-app/.detjs/run-307/envout
+  reason x2: door: connect database port 127.0.0.1:54322, port 54322 is inside the ephemeral range
+  reason x2: door: connect job-start port 54320
+  reason x1: door: connect loopback 127.0.0.1:35935
+  reason x1: door: connect loopback 127.0.0.1:46781
+  reason x1: door: connect loopback 127.0.0.1:41915
+  reason x1: door: connect loopback 127.0.0.1:33181
+  reason x1: door: connect loopback 127.0.0.1:33065
+  reason x1: door: connect loopback 127.0.0.1:35051
+  reason x1: door: connect loopback 127.0.0.1:36139
+JOB -> WJ: boundary of slice 2 failed: service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification); verification lane door before the hold: bind inet 127.0.0.1:0 | boundary of slice 3 failed: service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification); verification lane door before the hold: bind inet 127.0.0.1:0 | FP-1 a: F0 (lane 1) wrote /root/h/src/github-app/.detjs/run-305/envout; a lane-persistent process looked it up as /root/h/src/github-app/.detjs/run-305/envout/633.txt | M6: 23 files unproven (F0: door: connect database port 127.0.0.1:54322, port 54322 is inside the ephemeral range (R10, round 7 MINOR 2) (R9-2) | door: connect job-start port 54320)
+trigger counts: {"overlap_unproven": 2, "boundaries_failed": 2, "analyze_m": 0, "prelude_teardown_red": 2, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}

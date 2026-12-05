@@ -1,0 +1,31 @@
+analyze7: 18 files, PROVEN 5, UNPROVEN 13; analyze7 JOB triggers kept: 6
+  analyze7 trigger: sensor lost events: Lost 25443 events
+  analyze7 trigger: module write: /tmp, /tmp/fenvix-warm-H21XeL, /tmp/fenvix-warm-H21XeL/.fenvix
+  analyze7 trigger: between files fail-closed: openat under /proc/<pid> magic link: /proc/1098/fd
+  analyze7 trigger: teardown of lane 1 (R10-2): OF4 (lane 2) wrote /root/.npm, looked up as /root
+  analyze7 trigger: teardown of lane 2 (R10-2): F0 (lane 1) wrote /root/.npm, looked up as /root
+  analyze7 trigger: teardown of lane 3 (R10-2): F0 (lane 1) wrote /root/.npm, looked up as /root
+FP-1: processes of the job tree born in a file window (per-file): 1748; lane-persistent forks: 879
+FP-1: lookups by lane-persistent processes after their pre hold: 11797 distinct; network calls: 3083
+table writers: 0 files; files with a door: 12
+  FP-1 a: F0 (lane 1) wrote /root/.npm; a lane-persistent process looked it up as /root
+  FP-1 b: a lane-persistent network call after the pre hold (sendto fam16 20:769 (pid 29520, OF9 window, lane 3); 3083 in all)
+files red in their lane: 0
+overlap runs: OF4=UNPROVEN, OF9=UNPROVEN
+boundary 2: HELD
+boundary 3: HELD
+unproven files: 13 of 18; with a network or AF_UNIX door (B4): 12
+  reason x22: F* wrote /root/.npm
+  reason x12: door: sendto netlink 20 769
+  reason x12: F* wrote /root/.npm/_logs
+  reason x12: F* wrote /root/.npm/_logs/2026-12-05T10_50_27_908Z-debug-0.log
+  reason x12: F* wrote /root/.npm/_logs/2026-12-05T10_50_28_008Z-debug-0.log
+  reason x12: F* wrote /root/.npm/_logs/2026-12-05T11_25_58_624Z-debug-0.log
+  reason x12: F* wrote /root/.npm/_logs/2026-12-05T11_42_53_921Z-debug-0.log
+  reason x12: F* wrote /root/.npm/_logs/2026-12-05T11_49_54_176Z-debug-0.log
+  reason x12: F* wrote /tmp/node-compile-cache/v22.23.5-x64-9de703df-0
+  reason x8: F* wrote /root/.npm/_logs/2026-12-05T11_50_49_480Z-debug-0.log
+  reason x8: F* wrote /root/.npm/_logs/2026-12-05T11_50_50_787Z-debug-0.log
+  reason x7: F* wrote /tmp/fenvix-cache-ms0oBx
+JOB -> WJ: sensor lost events: Lost 25443 events | module write: /tmp, /tmp/fenvix-warm-H21XeL, /tmp/fenvix-warm-H21XeL/.fenvix | between files fail-closed: openat under /proc/<pid> magic link: /proc/1098/fd | teardown of lane 1 (R10-2): OF4 (lane 2) wrote /root/.npm, looked up as /root | teardown of lane 2 (R10-2): F0 (lane 1) wrote /root/.npm, looked up as /root | teardown of lane 3 (R10-2): F0 (lane 1) wrote /root/.npm, looked up as /root | FP-1 a: F0 (lane 1) wrote /root/.npm; a lane-persistent process looked it up as /root | FP-1 b: a lane-persistent network call after the pre hold (sendto fam16 20:769 (pid 29520, OF9 window, lane 3); 3083 in all) | M6: 13 files unproven (F0: door: sendto netlink 20 769 (M3b: not a GETLINK/GETADDR dump) | fail-closed: openat under /proc/<pid> magic link: /proc/1005/fd | fail-closed: openat under /proc/<pid> magic link: /proc/1017/fd | fail)
+trigger counts: {"overlap_unproven": 2, "boundaries_failed": 0, "analyze_m": 6, "prelude_teardown_red": 0, "FP-1a": 1, "FP-1b": 1, "FP-1c": 0, "FP-2": 0, "B4": 1}
