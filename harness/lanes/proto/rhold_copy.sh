@@ -57,6 +57,7 @@ for d in sys.argv[1:]:
 fi
 if [ "$OP" = wal ]; then
   [ "$(cat $P.copy 2>/dev/null)" = ok ] || { echo "skipped: copy not ok" > $P.wal; exit 0; }
+  rm -f $DST/backup_label $DST/tablespace_map   # RH-A2: the upper layer may hold whiteouts for them (the job-start copy's backup_label, renamed at the lane server's start)
   out=$(python3 - $P.stop $DST/backup_label $P.stoplsn <<'PY' 2>&1
 import re, sys
 lsn, wf, hx = open(sys.argv[1]).read().strip().split('|')
