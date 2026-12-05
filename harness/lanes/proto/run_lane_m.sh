@@ -51,7 +51,7 @@ ht(){ HT=$(date +%s%N); echo "$1 $2 $HT" >> $S/holdtimes; }
 # fingerprint at a reset hold is still taken from a copy of its database (no read in the lane's server: the read-set
 # counters stay still), but only the copy is made on the hold (snapfp_hold); the copy server, svcfp, CAPDUMP and the
 # teardown run after the release (snapfp_after), one at a time per lane.
-RB=${RHOLD_BOUND_MS:-1000}   # the bound on the worker's wait, R to rack: DECLARED (rule 10) from capir's MEASURED sensitivity (fails from 7000 ms, passes at 6000 ms); not a measured safe length
+RB=${RHOLD_BOUND_MS:-3000}   # the bound on the worker's wait, R to rack. RH-A3 (reset-hold amendment 1, rule 10): twice the largest on-hold time MEASURED across the scanned apps (capir 1567 ms under RH-A2: 3134 ms), capped at 3000 ms; 2.3x below the smallest known sensitivity (capir: fails from a 7000 ms hold). DECLARED; the exam's count of engine-caused reds checks it
 RQ=""                        # the queued after-parts (pids), waited for at __exit
 snapfp_hold(){ # KEY T0 BOUND_MS (0: no bound) : sets RHS to ok, tablespace, copyfail, nolow or over
   local k=$1 t0=$2 b=$3 c=/var/lib/postgresql/rsnap-$1 P=$S/rh-$1 L=$S/rsnap-$1.log; local C=$D/img$c dl=$(( $2 + $3*1000000 )) hp m
