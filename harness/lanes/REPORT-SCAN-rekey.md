@@ -383,3 +383,31 @@ The coordinator's order (I4, 03:54 and 04:12): a second plain rekey 1/4 `SERIAL2
   - Each PATCH locks the open case (`lockOpenCase`, `SELECT … FOR UPDATE`), and only a PATCH that changes the case writes an event (`changeCaseIn` → `recordSupportEvent(tx, 'end_user.support_updated', …)`; test line 181: "a PATCH that changes nothing writes nothing").
   - So the event count is the number of value changes in the order the 8 PATCHes take the lock, between 1 and 8.
   - A virtual clock or seeded random values would not fix it. It is scheduling noise, and it stays noise.
+
+## Bound with scheduling noise (scan-b, 2026-12-05)
+
+The coordinator's order (05:03): one recompute on saved data only, for both rekey 1/4 determinism runs: det-1 (`/srv/tri/rekey-det-1`, "Determinism probe") and det-2 (`/srv/tri/rekey-det-2`, "Cross-run noise"). No new run.
+
+**Method:** `scan-out/rekey-det/bound.py`, output `bound.txt`.
+- It uses classes.py's `probe_mode` and `combine` (imported unchanged) for each run's own item classes, and classes.outcome's per-cut test (`fp_only` verbatim). Under `ub_fp_only`, a fingerprint-only cut is provable when every item it names (scan.json `differing`) is removable; then `scan.largest`.
+- **Counterfactual 1:** every classed item is removable. Leftover and mixed stand in for b (writer replay within one run); noise stands in for the DB-clock and JS-Date columns at the upper bound of a column read-set. **Except `security_events` at every cut k ≥ 17:** scheduling noise from `support-cases.test.ts:335` ("Cross-run noise").
+- **Counterfactual 2:** as 1, and also kept failing: every item whose serial A/B difference is not resolved to a clock or random column.
+  - **Resolved, from the CAPDUMP rows** ("Noise sources", noise.json): security_events, signing_keys, tenant_mcp_refresh_tokens, tenant_oauth_auth_codes, tenant_oauth_clients. All their differing columns are db clock, app cuid, derived ids, crypto random or JS Date, apart from security_events' one A-only row, which is the F16 scheduling noise.
+  - **Not resolved** (no dump of their differing rows; the same 26 in both runs): api_keys, application_grants, application_roles, applications, billing_credentials, billing_events, coupon_amounts, coupons, email_logs, end_users, organization_roles, plan_entitlements, plan_prices, plans, refresh_tokens, subscriptions, support_capabilities, tenant_email_verification_tokens, tenant_invitations, tenant_memberships, tenant_refresh_tokens, tenant_users, tenants, usage_meters, webauthn_challenges, webhook_endpoints.
+  - pg_class (leftover) is removed by b in both counterfactuals.
+
+**Result, MEASURED** (110 cuts per run):
+
+| Run | Counterfactual | Provable cuts | S | Longest slice (s) | Provable cuts |
+|---|---|---|---|---|---|
+| det-1 | 1 | 8 | 2 | 419.5 | 2, 3, 4, 8, 9, 10, 14, 15 |
+| det-1 | 2 | 8 | 2 | 419.5 | same |
+| det-2 | 1 | 9 | 2 | 404.0 | 2, 3, 4, 8, 9, 10, 14, 15, and **106** |
+| det-2 | 2 | 9 | 2 | 404.0 | same |
+| det-1 / det-2, for comparison | everything removed, no scheduling noise ("Determinism counterfactuals") | 57 | 10 | 89.5 | – |
+
+- **security_events closes every fingerprint-only cut from F17 on.** It is named by 108 of the 110 cuts in each run, 92 of them at k ≥ 17. So all the counterfactual's provable cuts lie in F2…F15: 8 cuts, S 2 (down from S 10).
+- **Counterfactual 2 changes nothing.** The 26 unresolved items are named only at cuts that fail anyway: either on "service bytes since the file start" (1, 5, 6, 7, 11, 12, 13 and 16 among k ≤ 16; not fingerprint-only, so outside `ub_fp_only`), or at k ≥ 17. The fingerprint-only cuts at k ≤ 16 name only pg_class and the 5 resolved relations.
+- **det-2's cut 106 is not from the counterfactual.** scan.json holds it already: "held by the read-set rule", because the slice that starts at F106 (`test/operator-oauth-rekey-provider.test.ts`) reads or writes none of its differing relations. In det-1 the same cut fails on the read-set ("relation public.security_events differs and slice 2 read or wro…"), so it holds in one run of two. Without it det-2 is the same as det-1 (8 cuts, S 2).
+
+**The last file whose cut can still be provable once F16 has run:** in `ub_fp_only`, none after F16 (`support-cases.test.ts`). The last provable cut is the one at F15 (`test/operator-mcp-write-tier-escalation.test.ts`); cut 16 fails on service bytes, and every cut from F17 names security_events. Past F16, only the read-set rule can still hold a cut, as F106 (`operator-oauth-rekey-provider.test.ts`) did in det-2 but not in det-1.
