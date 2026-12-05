@@ -1893,3 +1893,42 @@ Two incidents during the runs, neither of which affects a result above:
 | 4.1.12, guard 26432 | 11/11 PASS | 7/7 PASS |
 
 No check failed and nothing was rerun. **3bf0318 is the pin candidate.** proto/ is unchanged since 3bf0318.
+
+## classes.py quoting (determinism outcome review, finding 6)
+
+**The fix** (`proto/classes.py`, `unquote()`):
+- `outcome()` now unquotes each fingerprint item name before matching it against scan.json's `differing` names. Each
+  double-quoted identifier part is unquoted, with `""` read as `"`:
+  - `"Congregation_id_seq"` becomes `Congregation_id_seq`;
+  - `public."Event"` becomes `public.Event`.
+- A name with no quote is unchanged, and an unterminated quote is kept as written.
+- No proof code changes. probe_mode, combine and the classes themselves are untouched.
+
+**The fixture** is `scan/classes/quoting-fixture.sh`, with its output in `quoting-fixture.txt`, MEASURED:
+- **Input:** unitae's saved determinism items, from claude/scan-c a6450f31c, `harness/lanes/scan/unitae/det-1`. That is
+  scan.json plus 812 `rec/*/rfp-*.items`.
+- **One file added by the fixture:** the saved set has no `rec/keys.json`. probe_mode reads only its length, so the
+  fixture writes it from scan.json's own `file_names` (272 files).
+
+```
+== classes.py at 3bf0318 (the pin)
+ub_fp_only with noise removed: provable cuts 0, S 1, longest 1195.6 s
+ub_fp_only with leftover or mixed removed: provable cuts 0, S 1, longest 1195.6 s
+== classes.py at the fix
+ub_fp_only with noise removed: provable cuts 0, S 1, longest 1195.6 s
+ub_fp_only with leftover or mixed removed: provable cuts 158, S 54, longest 33.0 s
+== item classes (the same at both: the fix changes only the matching)
+identical item lines: 130
+     84 leftover
+     26 mixed
+     20 noise
+```
+
+**What it shows:**
+- At the pin the two counterfactuals tie at S 1. That is the bug: none of the 69 quoted items named by the
+  fingerprint-only cuts finds a class.
+- At the fix, "leftover or mixed removed" gives 158 provable cuts and S 54.
+- These numbers equal scan-c's hand-unquoted computation (REPORT-SCAN-unitae.md, 43ee2181b: S 54, and the classes
+  84 / 26 / 20).
+- plur's and capir's saved items are not on this machine, so the fix was not re-run on them. scan-c's unquoted
+  computation reports them unchanged.
