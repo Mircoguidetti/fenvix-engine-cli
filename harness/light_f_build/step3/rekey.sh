@@ -26,10 +26,10 @@ run)
   tag=$2; light=$3; shift 3
   out=$HERE/runs/$tag; rm -rf $out; mkdir -p $out
   # the job's database service and its setup steps, fresh for every run
-  runuser -u postgres -- $PG/pg_ctl -D $PGDATA -m immediate -w stop >/dev/null 2>&1; rm -rf $PGDATA; mkdir -p $PGDATA; chown postgres: $PGDATA; chmod 700 $PGDATA
+  /usr/sbin/runuser -u postgres -- $PG/pg_ctl -D $PGDATA -m immediate -w stop >/dev/null 2>&1; rm -rf $PGDATA; mkdir -p $PGDATA; chown postgres: $PGDATA; chmod 700 $PGDATA
   echo rekey > /tmp/s3pw && chmod 644 /tmp/s3pw
-  runuser -u postgres -- $PG/initdb -D $PGDATA -U rekey --pwfile=/tmp/s3pw -A trust >/dev/null || exit 1
-  runuser -u postgres -- $PG/pg_ctl -D $PGDATA -o "-p 5432 -k /tmp -c listen_addresses=127.0.0.1" -w -l $out/pg.log start >/dev/null || exit 1
+  /usr/sbin/runuser -u postgres -- $PG/initdb -D $PGDATA -U rekey --pwfile=/tmp/s3pw -A trust >/dev/null || exit 1
+  /usr/sbin/runuser -u postgres -- $PG/pg_ctl -D $PGDATA -o "-p 5432 -k /tmp -c listen_addresses=127.0.0.1" -w -l /tmp/s3-rekey-pg.log start >/dev/null || exit 1
   PGPASSWORD=rekey $PG/psql -qX -h localhost -U rekey -d postgres -c "CREATE DATABASE rekey" -c "CREATE DATABASE rekey_test" >/dev/null
   PGPASSWORD=rekey $PG/psql -qX -h localhost -U rekey -d rekey -c "ALTER SYSTEM SET fsync = off" -c "ALTER SYSTEM SET synchronous_commit = off" -c "ALTER SYSTEM SET full_page_writes = off" -c "SELECT pg_reload_conf()" >/dev/null
   cd $SRC/apps/api && rm -rf .detjs
@@ -40,7 +40,7 @@ run)
     node $REPO/node/bin/detjs.js vitest run --det "$@" --reporter=default --reporter=$HERE/phase4_reporter.mjs > $out/stdout.txt 2> $out/stderr.txt
   echo "exit $? wall_s $(echo "$(date +%s.%N) - $t0" | bc)" > $out/exit.txt
   cp .detjs/trace.jsonl $out/trace.jsonl 2>/dev/null
-  runuser -u postgres -- $PG/pg_ctl -D $PGDATA -m fast -w stop >/dev/null 2>&1
+  /usr/sbin/runuser -u postgres -- $PG/pg_ctl -D $PGDATA -m fast -w stop >/dev/null 2>&1
   cat $out/exit.txt
   ;;
 esac

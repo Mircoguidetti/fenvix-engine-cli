@@ -457,3 +457,130 @@ key lookup adds 0.36-0.43 s on a miss.
 The review's L-a to L-g stay later, as decided: ICMP and raw sockets on port 0; L10's port-only match; `socketPath`
 and `lookup` in `urlOf`; the L2 marker form; the D7 argv words; yarn v1 sha1 tokens; the 200000-entry hook cap.
 Round 1's L3, L6, L9, L11, L12 and L13-L15 are unchanged. The exam corpus was not touched.
+
+## 12. Speed step 3 (new-brain 79e883f: work order `specs/20261205-block-f-step3.md`; plan sections "Speed step 3 build plan" and "Speed step 3: patch after reviewer round 1")
+
+Same branch, on top of ecf2ea95b. The code is Node, in `node/src/vitest/`; nothing in Rust changed.
+
+| commit | what |
+|---|---|
+| 9294861 | tests first: `node/test/light-step3.test.js` (S3-F1..S3-F15, S3-MP1); the prototype's two hooks copied unchanged as a test reference (`node/test/fixtures/step3-proto/`) |
+| 471ea2e | the build: `step3.js` (main side), `step3-worker.js` (hidden worker preload), hooks in `cli.js` and `shell.js`; two test changes (12.3) |
+| (this) | the rekey runs and this section |
+
+### 12.1 What was built (plan items 1-8, as patched)
+
+- **The switch (item 1).** Step 3 is asked for only when `FENVIX_LIGHT` holds `step3`. When it is not asked for,
+  nothing of step 3 runs: no preload, no channel, no record key. S3-MP1 checks this against `claude/release-1`
+  itself (12.2).
+  Asked for, it is still off, with the reason in the trace header's `light_step3`, when:
+  - Vitest is not 2.1.x;
+  - the run is collect-only;
+  - no project runs the forks pool (threads, vmThreads, vmForks, browser and typecheck projects are refused one by
+    one).
+- **The main side (items 2, 3; D-S3-1, D-S3-3; P-S3-B1).** Per project, it wraps `vitenode.fetchResult` and
+  records every `(mode, id)` key. A worker's batch request (`{v, project, since, file}`) first revalidates every
+  entry of that project through that project's own server.
+  - The held answer is `{id}`, exactly what Vitest's forks rpc answers (cacheFs is on for forks), or
+    `{externalize}`.
+  - Anything else becomes a tombstone with a new sequence number: a throw, a rejection, or neither form. There is
+    no catch-all.
+- **The flag (item 4, P-S3-B2).** It is armed from install. Any call of a project server's
+  `moduleGraph.invalidateModule` writes the flag file synchronously, before the original runs. It records the
+  module, the file in progress (the project's last batch file) and the project. After that, no revalidation runs,
+  every batch is answered "off", and every worker checks the flag before every local answer.
+- **The worker (items 5, 6, 7; D-S3-4, D-S3-5; P-S3-I1, P-S3-I2).** It is a `--require` preload, put first among
+  the worker's preloads. It is hidden from `process.execArgv` by the shell's existing `hideOwnExecArgv`, because it
+  lives in the shell's directory. It is never loaded through `NODE_OPTIONS`.
+  - At load, before any control installs, it keeps the real `net.Socket` and its `connect`, `fs.existsSync` and
+    `fs.writeFileSync`. Then it reads its channel from `DETJS_S3` and deletes that variable from `process.env`.
+  - The batch runs in `DetRunner.onBeforeCollect`, before `__open`, as one length-prefixed JSON exchange on a unix
+    socket inside a fresh 0700 directory.
+  - `state.rpc` is replaced by a forwarding Proxy. Its `fetch(id, mode)` answers from a held entry (a fresh object)
+    and forwards everything else. Vitest's own worker step then reads the `{id}` file, as without step 3.
+  - Any transport failure turns step 3 off for that worker for the rest of the run and drops its entries: a socket
+    error, a status other than 200, a parse error, or a sequence number that goes backwards.
+- **The record (item 8).** It is `light_step3` in the trace header: on/off and the reason, batches, batches answered
+  "off", bytes, the revalidation's milliseconds, revalidated entries and tombstones, the flag (module, file,
+  project), per-project entries, and the workers' counters (local and rpc answers, failures, why a worker went off).
+
+### 12.2 Fixtures: command and observed result
+
+Command: `node --test --test-concurrency=1 test/light-step3.test.js` (in `node/`).
+- Before the build: 10 of 16 red (`harness/light_f_build/step3/red-engine-before-build.txt`). The 6 green ones assert
+  results only, which a step 3 that does not exist cannot change.
+- After the build: 16 of 16 (`suite-engine-run1.txt`, with one `# OBSERVED` line per run pair).
+- Against the prototype's hooks (`S3_ARM=prototype`, `red-prototype-arm.txt`): red on S3-F2, F3, F4, F5, F6, F12, F13
+  and F14, as the plan and the review measured. F6 is red because the prototype loads through `NODE_OPTIONS`, so its
+  hook reaches a test's child process.
+
+| fixture | results with step 3 on | on vs off | the step-3 record (on) |
+|---|---|---|---|
+| S3-F1 (fix13) | a.test.ts passed; b.test.ts passed | equal | batches 1, local 0, rpc 8, tombstones 0, flag on `mod.ts` in `a.test.ts` |
+| S3-F2 (p2) | a.test.ts passed; b.test.ts passed | equal | batches 2, local 0, rpc 6, tombstones 0, flag on `mod.ts` in `b.test.ts` |
+| S3-F3 (p3c) | a.test.ts passed; b.test.ts (file) failed | equal | batches 1, local 0, rpc 6, tombstones 0, flag on `gone.ts` in `a.test.ts` |
+| S3-F4 (p3b) | a.test.ts passed; b.test.ts passed | equal | batches 1, local 0, rpc 6, tombstones 0, flag on `gone.ts` in `a.test.ts` |
+| S3-F4 (p3) | a.test.ts passed; b.test.ts passed | equal | batches 1, local 0, rpc 6, tombstones 0, flag on `gone.ts` in `a.test.ts` |
+| S3-F5 (p4c) | p2.test.ts passed; p1.test.ts passed | equal | batches 2, local 0, rpc 4, tombstones 0, no flag |
+| S3-F5 (p4) | p1.test.ts passed; p2.test.ts passed | equal | batches 2, local 0, rpc 4, tombstones 0, no flag |
+| S3-F5 (p4b) | p1.test.ts passed; p2.test.ts passed | equal | batches 2, local 0, rpc 6, tombstones 0, no flag |
+| S3-F7 | f1.test.ts passed; f2.test.ts passed; f3.test.ts passed | equal | batches 1, local 0, rpc 9, tombstones 0, no flag, failures ['socket: ENOENT'] |
+| S3-F8 | a.test.ts passed; b.test.ts failed | equal | batches 2, local 1, rpc 3, tombstones 0, no flag |
+| S3-F10 (vitest 3.2.4) | f1.test.ts passed; f2.test.ts passed | equal | off: `vitest 3.2.4 is not in the step-3 list (2.1.x)` |
+| S3-F10 (vmForks) | f1.test.ts passed; f2.test.ts passed | equal | off: `no project can run step 3: (root): pool vmForks (step 3 runs on the forks pool only)` |
+| S3-F15 (r1-threads) | f1.test.ts passed; f2.test.ts passed | equal | off: `no project can run step 3: (root): pool threads (step 3 runs on the forks pool only)` |
+| S3-F11 (r1-cachefs) | f1.test.ts passed; f2.test.ts passed; f3.test.ts passed | equal | batches 3, local 4, rpc 5, tombstones 0, no flag |
+| S3-F12 (r3-tmpclean) | a.test.ts passed; b.test.ts failed | equal | batches 2, local 0, rpc 0, tombstones 0, no flag |
+| S3-F13 (r2-pretransform) | a.test.ts passed; b.test.ts passed | equal | batches 1, local 0, rpc 8, tombstones 0, flag on `mod.ts` in `a.test.ts` |
+| S3-F14 (r2b-falsegreen) | a.test.ts passed; b.test.ts failed | equal | batches 1, local 0, rpc 8, tombstones 0, flag on `mod.ts` in `a.test.ts` |
+| S3-F6 | the child's `execArgv` and `NODE_OPTIONS`, the worker's `execArgv` and its environment keys | equal (both files) | step 3 on, as asserted |
+| S3-F9 | b sees the same value on and off | equal | step 3 on |
+| S3-MP1 | `FENVIX_LIGHT=step1`: no `light_step3` key, the trace body equal to the switch unset, no `step3` in the output | - | - |
+
+**S3-MP1, checked against `claude/release-1` itself (MEASURED).** One toy project (two files) was run with
+`FENVIX_LIGHT=step1` by release-1's `detjs` (a 028dfbf worktree) and by this branch's.
+- The trace body is byte-equal, and the header holds the same meta keys.
+- stdout and stderr differ only in the per-file milliseconds, a pid, and the "test-file time" estimate line.
+
+**The engine's whole Node suite** (`DETJS_TEST_RUNNERS=vitest node --test --test-concurrency=1 test/*.test.js`): 1048
+passed, 4 failed, 4 skipped of 1056. All 4 failures fail identically on 028dfbf (a worktree, the same commands):
+- a missing Python `detpy` module;
+- `--det-order` (vitest);
+- `bun: Level 0 controls`;
+- `node-test: adversarial`.
+
+No new failure.
+
+### 12.3 Changes to tests (rule 3), each on its own line
+
+1. **`pair()` (all engine-arm fixtures), after the first build run.** It now asserts that step 3 really ran (on, and
+   at least one batch) unless the fixture expects a refusal. The first build run passed S3-F5 with step 3 never
+   running: `batches: 0`, because Vitest 2.1's forks pool reads `execArgv` from the root configuration only. The code
+   fix is in 471ea2e.
+2. **S3-F5.** It also asserts that both projects' workers loaded the preload (`workers.count >= 2`).
+3. **Before the first commit (no committed test changed):**
+   - S3-F8 looks for the code frame on stderr, where Vitest prints it;
+   - every fixture carries a path-sorting sequencer, which plain Vitest needs in the prototype arm (the engine sorts
+     files itself).
+4. **`cr_f1`, `cr_f2` and every earlier fixture:** untouched.
+
+### 12.4 P-S3-I1 and P-S3-I2, and rekey `apps/api` (MEASURED on this build machine; not exam numbers)
+
+REKEY_SECTION
+
+### 12.5 Where this build differs from the plan, verified, reused, could not check
+
+- **The root project's name.** Vitest 2.1.9 serializes the root project's `name` as `undefined` and maps it to `''`
+  itself (`TestProject.getName: config.name || ""`). The worker and the main side apply that same rule; any other
+  non-string name turns the worker off. The patch's MINOR says the root's `''` is a readable name.
+- **The root configuration's `poolOptions.forks.execArgv`.** The preload also goes there, because Vitest 2.1's forks
+  pool reads only that one, for every project. A worker of a project without a main side is answered "off".
+- **`getSourceMap(id, force)`.** Vitest's own rpc calls `invalidateModule` on a forced source-map read. With the flag
+  armed from install, that turns step 3 off for the rest of the run, as decided; the record names the module.
+- **S3-F7's failure is made by removing the socket file.** The test cannot reach the main side to close it, since
+  the path is hidden from test code.
+- **S3-F12's counters.** That test empties the temporary directory, which holds step 3's own directory too. Its
+  record therefore lacks the workers' counters, and the results are still equal.
+- **Reused:** the shell's preload hiding (G-2164), `addPreload`, `DetRunner.onBeforeCollect`, the trace header's meta.
+- **Could not check:** Vitest 3, 4 and 5 (refused, by design); the threads pool (refused); the exam (the exam
+  session's job).
