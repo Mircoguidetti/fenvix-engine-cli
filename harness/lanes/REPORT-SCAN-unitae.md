@@ -833,3 +833,514 @@ print('fingerprint-only cuts:', dict(bd), '| cuts where some CR1 relation is NEV
 ```
 
 </details>
+
+## RL2 row-level read-set
+
+The coordinator's RL2 order (07:33 UTC), following scan-b's RL1 ("RL1 row-level read-set" in REPORT-SCAN-rekey.md, same classifier rules).
+- **No new run.** Everything here is read from /srv/cr1/unitae-1, the CR1 run above: serial A's statement log (rec/1/pg.log), holdtimes, the CAPDUMP rows at F2, F3, F4 and F6 (A in rec/1, B in rec/2), the run's scan.json and classes.probe_mode.
+- **Parameters:** Postgres 17 logs each `execute` with a `DETAIL:  Parameters: $1 = '…'` line (log_parameter_max_length defaults to -1, unlimited). 134784 executes were logged, each with its parameters. Nothing was added to the run for this.
+- **Script:** rl2.py, verbatim below.
+
+**1. Owner columns.**
+- **Found in the catalog** of the throwaway server started from the engine's job-start copy (/srv/un/pg). I searched every column for `congregation`, `tenant`, `owner` and `org`:
+  - `congregationId` is on 69 of 79 tables;
+  - the other hits (`speakerCongregationId`, `congregationName`, `organigram*`, `showInOrganigram`) are one table each and are not tenant keys.
+- **The root is `Congregation`.** Its own `id` is the owner (rl2.py's ROOT), so the owner column is on 70 of 79 tables.
+- **Row-level security (noted, not used):**
+  - The four CR1 tables (and Item) have FORCE ROW LEVEL SECURITY, with policy `tenant_isolation`: `"congregationId" = current_setting('app.congregation_id')`, or every row when the setting is empty. The log has 2565 `SET LOCAL app.congregation_id` statements.
+  - The tests connect both as `unitae`, a superuser that bypasses every policy (DB_URL), and as `unitae_app`, which does not bypass (DB_RUNTIME_URL; proto/unitae/testenv.sh:8).
+  - The log prefix `%m_[%p]_` has no user (`%u`), so no statement can be credited to the policy. **In doubt it READS, so RLS clears nothing here.**
+  - A `%u` in the prefix would let a later run credit `unitae_app` statements made under a set `app.congregation_id`.
+
+**2. The differing rows, A against B by primary key** (MEASURED on /srv/cr1/unitae-1):
+- At F2, F3 and F4 no dumped relation differs; every dump file is byte-identical between A and B.
+- At F6:
+
+| hold | relation | PK | owner column | rows A / B | differing rows (by PK) | their owners | files that bound those owners up to the hold |
+|---|---|---|---|---|---|---|---|
+| F6 | Congregation | id | id | 2 / 2 | 1 (e.g. 182) | 182: 1 rows | 182: F6 |
+| F6 | Event | id | congregationId | 17 / 17 | 8 (e.g. 621, 622, 623) | 182: 8 rows | 182: F6 |
+| F6 | ItemRoom | id | congregationId | 136 / 136 | 136 (e.g. 1957, 1958, 1959) | 182: 136 rows | 182: F6 |
+| F6 | ScheduleRoom | id | congregationId | 16 / 16 | 16 (e.g. 487, 488, 489) | 182: 16 rows | 182: F6 |
+| F6 | ScheduleTemplateRoom | id | congregationId | 6 / 6 | 3 (e.g. 169, 170, 171) | 182: 3 rows | 182: F6 |
+| F6 | UserAccount | id | congregationId | 8 / 8 | 8 (e.g. 272, 273, 274) | 182: 8 rows | 182: F6 |
+
+- **Yes, they are the owners of the file that wrote them.**
+  - Every differing row at F6 belongs to congregation 182.
+  - Congregation 182 is the one row of `Congregation` that differs (its slug carries the `randomUUID()` of "Noise sources").
+  - The only file whose statements ever bind 182 is F6, `app/tests/reference/board-programme.reference.integration.test.ts`. It binds it before its reset hold, when its setup builds the reference congregation, and after it, in its tests. No later file binds 182.
+  - The other rows at F6 (Event 9, ScheduleTemplateRoom 3) are equal on both sides.
+
+**3. Later statements on those tables** (serial A; files F6 after its reset hold through F271). The classifier follows RL1:
+- **CLEARED** only by the statement's first WHERE (at depth 0) with no OR, no JOIN and no subquery, holding an equality, `IN` or `= ANY` on the table's owner column, with every bound value outside the writers' owners.
+- **Prisma's RETURNING after an INSERT** reads the written row only. Its owner is the inserted `congregationId`, or a new `Congregation` id from the sequence. An UPDATE or DELETE is judged by its WHERE.
+- **A plain `INSERT … VALUES`** with no RETURNING is counted apart.
+- **Everything else READS:**
+  - no WHERE, OR, JOIN, subquery or CTE, or no owner equality (for example Prisma's `WHERE "id" = $1` or `"itemId" IN ($1)`);
+  - an unresolved value, `INSERT … SELECT`, `ON CONFLICT DO UPDATE`;
+  - DDL (an `ALTER TABLE … REFERENCES` checks rows; a `CREATE FUNCTION` whose body names the table reads none, but counts in doubt);
+  - a call to a function whose body names the table;
+  - a write to a table whose trigger body names it.
+- Against F6's owner {182}:
+
+| relation (writer F6, owner 182) | files with a statement after the cut | INSERT … VALUES (apart) | CLEARED | READS | files that READ | first READS files | main READS reasons (statements) |
+|---|---|---|---|---|---|---|---|
+| Congregation | 260 | 0 | 1460 | 10 | 7 | F6, F77, F166, F226, F229, F230 | JOIN 3; no WHERE 3; DDL or utility 3; WHERE owner equality (a writer owner bound) 1 |
+| Event | 158 | 82 | 6690 | 13365 | 151 | F6, F7, F8, F9, F11, F12 | through a trigger on Item 5630; JOIN 2191; through a trigger on Schedule 1776; no owner equality in the WHERE 1195 |
+| ItemRoom | 108 | 130 | 273 | 7936 | 108 | F6, F7, F8, F9, F11, F12 | through a trigger on Item 5601; no owner equality in the WHERE 1520; JOIN 450; subquery or CTE 182 |
+| ScheduleRoom | 105 | 1 | 196 | 7157 | 105 | F6, F7, F8, F9, F11, F12 | through a trigger on Item 5630; no owner equality in the WHERE 1405; JOIN 42; subquery or CTE 40 |
+| ScheduleTemplateRoom | 67 | 0 | 331 | 1203 | 67 | F7, F8, F9, F11, F12, F13 | no owner equality in the WHERE 1078; subquery or CTE 84; JOIN 11; through function merge_template_part_copies 11 |
+| UserAccount | 164 | 0 | 1323 | 766 | 92 | F6, F7, F8, F9, F11, F12 | JOIN 553; no owner equality in the WHERE 210; DDL or utility 2; WHERE owner equality (a writer owner bound) 1 |
+
+- **Owner-filtered statements always clear F6's rows.** Only F6 binds 182, so the reads come from statements with no owner filter.
+- Some of those are real reads of every congregation's rows:
+  - F7 `import-meeting-rooms.server.integration.test.ts` runs `SELECT "public"."Event"."id", … FROM "public"."Event" WHERE 1=1 OFFSET $1` and `SELECT … FROM "public"."UserAccount" WHERE 1=1 OFFSET $1`.
+  - F166 runs `INSERT INTO "Role" (…) SELECT … FROM "Congregation" …` (a migration's backfill).
+- Most of the rest are reads by key that the rule cannot clear:
+  - `WHERE "ItemRoom"."itemId" IN ($1)` and `WHERE ("ScheduleRoom"."scheduleId" = $1 AND "ScheduleRoom"."name" = $2 AND 1=1)`.
+  - The Item trigger's `… FROM "ItemRoom" WHERE "itemId" = NEW."id"`. ItemRoom and ScheduleRoom are read through the trigger on every Item write.
+- **`Congregation` is the exception:** after F6 only 7 files READ it, and all but F6 are migration tests under app/database/migrations/:
+  - F6 itself, after its reset hold: `WHERE "Congregation"."id" = $1` with 182;
+  - F77 event-audiences: a migration with joins;
+  - F166 replace-auto-roles-with-admin-role and F229 move-part-eligibility-off-presets: backfills, `INSERT … SELECT … FROM "Congregation"` with no WHERE;
+  - F226 add-absences and F230 recurrence-rules: `ALTER TABLE … ADD CONSTRAINT … REFERENCES "Congregation"("id")`;
+  - F253 add-service-committee-roles: a backfill `INSERT … SELECT` with a join.
+
+**4. The counterfactual S** (rl2.py; S by scan.largest, as counterfactuals.py computes it). Every cut in this run is judged, not only F6.
+- **owners(k):** every owner value bound in a statement (a column list, an equality, IN or ANY on an owner column, or `SET LOCAL app.congregation_id`) by the files before k, and by file k before its reset hold.
+  - This is a superset of the owners of the rows written before cut k. At F6 the dump's owners {182} are inside it.
+  - owners(F7) holds 181 values. Congregation ids are serial, so a later file's own congregation is a new value.
+- **READ at cut k:** a relation is READ at k when a statement of file k after its reset hold, or of a later file, READS it, or binds an owner in owners(k).
+- **(a):** a fingerprint-only cut becomes provable when every item it names is a relation of class noise at that cut that is not READ there; nothing else changes.
+- **(b):** the same with mixed relations allowed, and every leftover item (the `*_id_seq` sequences included) accepted, as the stand-in for the writer replay.
+- **(b-inferred):** as (b), but a statement that reaches a table only through a trigger takes the owner values of the statement that fired it. INFERRED: the trigger body's own WHERE is not resolved.
+
+```
+as run      provable cuts 0, S 1, longest 1366.1 s
+a           provable cuts 0, S 1, longest 1366.1 s
+b           provable cuts 89, S 4, longest 508.1 s
+b-inferred  provable cuts 89, S 4, longest 508.1 s
+  a: cuts kept failing by: {'an item of class leftover': 158}
+  b: cuts kept failing by: {'a noise relation READ from the cut on': 69}
+  b-inferred: cuts kept failing by: {'a noise relation READ from the cut on': 69}
+for comparison, counterfactuals.py on the same run:
+as run: provable cuts 0, S 1, longest 1366.1 s; fingerprint-only cuts 158, with service bytes 112
+2 leftover and mixed removed (a' + freeze on mixed)  provable cuts 158, S 49, longest 41.7 s
+4 everything removed                                 provable cuts 158, S 49, longest 41.7 s
+```
+
+- **(a) S 1.**
+  - Every one of the 158 fingerprint-only cuts names a leftover sequence, so accepting noise rows frees none.
+  - Even ignoring that, noise relations are not what fails: counterfactuals.py's "noise and mixed removed" is also S 1.
+- **(b) S 4, longest 508.1 s, with 89 of 158 cuts provable.** For comparison, removing every item is S 49.
+  - The other 69 cuts each hold a noise or mixed relation that a later file READS.
+  - Relations doing the holding (rl2block.py, cuts; a cut counts each relation that holds it): EventTemplate 69, Event 66, EventKindField 64, Member 64, Schedule 64, ScheduleRoom 62, Congregation 59, EventFieldValue 17.
+  - Only 3 cuts are held by one relation alone (EventTemplate).
+  - The first reader's reasons (relation × cut): through a trigger on Event 175, no owner equality 82, JOIN 73, through a trigger on Item 49, DDL 29, through a trigger on Schedule 23, no WHERE 15, subquery 15.
+- **(b-inferred) S 4.** Crediting triggers with their firing row's owner frees no further cut.
+- **So, MEASURED on this run: row-level reading moves unitae's bound from S 1 to S 4, but only once the leftover sequences are removed.**
+  - Before F258, almost every noise relation has a later reader that the rule cannot clear: Prisma reads by key, and the triggers on Item, Event and Schedule.
+  - pg_namespace is named as noise by the scan but no statement in the log names it, so it never READS.
+
+Scripts, outside the repository: rl2.py and rl2block.py, verbatim below.
+
+<details><summary>rl2.py</summary>
+
+```python
+# rl2.py APP RUN OUTPREFIX PROTO : probe RL2, the row-level read-set (coordinator's RL2 order; rules of scan-b's RL1,
+# REPORT-SCAN-rekey.md "RL1 row-level read-set"). RUN: a SERIAL2 scan_app.sh run on eng-cr1 (every lane-side Postgres
+# logs every statement with %m_[%p]_; parameters come in the DETAIL line that follows an execute).
+#  1. owner columns: APP's tenant column (unitae congregationId, capir: see OWN), found in the catalog;
+#  2. at every dumped hold, the rows of every dumped relation, serial A against serial B, by primary key: the differing
+#     keys, their owners, and the files that touched those owners before the hold;
+#  3. every statement of serial A mapped to its file (windows from holdtimes; statements inside holds are the engine's),
+#     each statement on a table classified once:
+#       apart   : a plain INSERT ... VALUES with no RETURNING (reads no row);
+#       owner V : CLEARED at a cut when every value in V lies outside the writers' owners there:
+#                 - a WHERE (the statement's first, at depth 0) with no OR, no subquery and no JOIN, holding an equality,
+#                   IN or = ANY on the table's owner column; V = the bound values;
+#                 - an INSERT ... VALUES ... RETURNING (Prisma): reads the written row only; V = the inserted owners;
+#       READS   : anything else, with its reason (no WHERE, OR, subquery or JOIN, no owner filter, a value not
+#                 resolved, INSERT ... SELECT or ON CONFLICT, DDL, through a trigger on another table, through a view or
+#                 function); in doubt, READS.
+#  4. owners(k): every owner value bound, set (SET LOCAL app.congregation_id) or written in files before k and in file k
+#     before its reset hold: a superset of the owners of the rows written before cut k (checked against the dumps).
+#     Relation T is READ at cut k when a statement of file k after its reset hold, or of a later file, READS T, or is
+#     owner-filtered with a value in owners(k).
+#  5. counterfactual S (scan.largest, as counterfactuals.py): a fingerprint-only cut k becomes provable when every item it
+#     names is accepted: (a) a relation of class noise at k that is not READ at k; (b) the same with mixed allowed, and
+#     every leftover item (sequences included) accepted.
+import bisect, collections, datetime, glob, json, os, re, subprocess, sys
+APP, RUN, OUTP, PROTO = sys.argv[1:5]
+sys.path.insert(0, PROTO); import classes, scan
+CFG = {'unitae': dict(port='55431', user='unitae', pw='unitae', dbs=['unitae_test'], own=['congregationId'], setown=r"app\.congregation_id"),
+       'capir': dict(port='55432', user='postgres', pw='lab-ci-only', dbs=['lab_regression_ci', 'capir_test_ci'], own=None, setown=None)}[APP]
+if os.environ.get('OWN'): CFG['own'] = os.environ['OWN'].split(',')
+if os.environ.get('SETOWN'): CFG['setown'] = os.environ['SETOWN']
+def q(db, sql):
+    r = subprocess.run(['psql', '-h', '127.0.0.1', '-p', CFG['port'], '-U', CFG['user'], '-d', db, '-AtX', '-F', '\t', '-c', sql],
+                       capture_output=True, text=True, env={**os.environ, 'PGPASSWORD': CFG['pw']})
+    if r.returncode: raise SystemExit('catalog: ' + r.stderr)
+    return [x.split('\t') for x in r.stdout.splitlines()]
+OWN = CFG['own']
+# --- catalog: column order, primary keys, owner column per table, triggers, views, functions
+attord, pk, owncol, trig, views, funcs = {}, {}, {}, collections.defaultdict(list), [], []
+for db in CFG['dbs']:
+    for t, c in q(db, "select c.relname, a.attname from pg_attribute a join pg_class c on c.oid=a.attrelid join pg_namespace s on s.oid=c.relnamespace where a.attnum>0 and not a.attisdropped and s.nspname not in ('pg_catalog','information_schema') and c.relkind in ('r','p') order by c.relname, a.attnum"):
+        attord.setdefault((db, t), []).append(c)
+    for t, c in q(db, "select c.relname, a.attname from pg_index i join pg_class c on c.oid=i.indrelid join pg_namespace s on s.oid=c.relnamespace join pg_attribute a on a.attrelid=c.oid and a.attnum = any(i.indkey) where i.indisprimary and s.nspname not in ('pg_catalog','information_schema') order by c.relname, array_position(i.indkey::int2[], a.attnum)"):
+        pk.setdefault((db, t), []).append(c)
+    for t, b in q(db, "select c.relname, replace(replace(p.prosrc, E'\\n', ' '), E'\\t', ' ') from pg_trigger g join pg_class c on c.oid=g.tgrelid join pg_proc p on p.oid=g.tgfoid where not g.tgisinternal"):
+        trig[t].append(b)
+    views += [(n, d) for n, d in q(db, "select viewname, definition from pg_views where schemaname not in ('pg_catalog','information_schema') union all select matviewname, definition from pg_matviews")]
+    funcs += [(n, b) for n, b in q(db, "select p.proname, replace(replace(p.prosrc, E'\\n', ' '), E'\\t', ' ') from pg_proc p join pg_namespace s on s.oid=p.pronamespace join pg_language l on l.oid=p.prolang where s.nspname not in ('pg_catalog','information_schema') and l.lanname in ('sql','plpgsql')")]
+ROOT = {'unitae': {'Congregation': 'id'}}.get(APP, {})
+if os.environ.get('ROOT'): ROOT = dict(x.split(':') for x in os.environ['ROOT'].split(','))
+for (db, t), cs in attord.items():
+    o = [c for c in OWN if c in cs]
+    if o: owncol[t] = o[0]
+    if t in ROOT: owncol[t] = ROOT[t]
+def nre(name):
+    e = re.escape(name)
+    return re.compile(r'(?<![\w$"])(?:"%s"%s)(?![\w$"])' % (e, ('|' + e) if name == name.lower() else ''), re.I if name == name.lower() else 0)
+# --- serial A's statements with their parameters, mapped to files
+A = RUN + '/scan/rec/1'
+ho = [(l.split()[0], l.split()[1], int(l.split()[2])) for l in open(A + '/holdtimes')]
+order = [k for t, k, _ in ho if t == 'arr' and k != 'pre']; pos = {k: i for i, k in enumerate(order)}
+win = {}; prev_ack = None; r_ = {}
+for t, k, ns in ho:
+    if t == 'ack': prev_ack = ns
+    elif t == 'rarr': r_[k] = [ns]
+    elif t == 'rack': r_[k].append(ns)
+    elif t == 'arr' and k != 'pre': win[k] = (prev_ack, ns, tuple(r_.get(k, [])))
+LP = re.compile(r'^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}) (\w+)_\[(\d+)\]_(\w+):\s+(.*)$')
+PV = re.compile(r"\$(\d+) = (NULL|'(?:[^']|'')*')")
+recs = []; cur = None
+def flush():
+    if cur is None: return
+    ns, pid, lvl, msg = cur
+    if lvl == 'LOG':
+        m = re.match(r'(?:statement|execute [^:]*):\s+(.*)$', msg, re.S)
+        if m: recs.append([ns, pid, m.group(1), {}])
+    elif lvl == 'DETAIL' and msg.startswith('Parameters:') and recs and recs[-1][1] == pid:
+        recs[-1][3] = {int(n): (None if v == 'NULL' else v[1:-1].replace("''", "'")) for n, v in PV.findall(msg)}
+for l in open(A + '/pg.log', errors='replace'):
+    m = LP.match(l.rstrip('\n'))
+    if m:
+        flush(); ts, tz, pid, lvl, msg = m.groups()
+        if tz not in ('UTC', 'GMT'): raise SystemExit('log time zone ' + tz)
+        dt = datetime.datetime.strptime(ts, '%Y-%m-%d %H:%M:%S.%f').replace(tzinfo=datetime.timezone.utc)
+        cur = [int(dt.timestamp() * 1000) * 1000000, pid, lvl, msg]
+    elif cur is not None: cur[3] += ' ' + l.strip()
+flush()
+keys = sorted(win, key=lambda k: win[k][1]); starts = [(win[k][0] or 0) for k in keys]
+stm = []; dropped = collections.Counter()   # (file, post_reset, text, params)
+for ns, pid, text, par in recs:
+    i = bisect.bisect_right(starts, ns) - 1
+    if i < 0: dropped['before the first file'] += 1; continue
+    k = keys[i]; a, b, rr = win[k]
+    if ns > b + 1000000: dropped['in a hold (engine)'] += 1; continue
+    if rr and rr[0] + 1000000 < ns < rr[1] - 1000000: dropped['in a reset hold (engine)'] += 1; continue
+    stm.append((k, bool(rr) and ns >= rr[1] - 1000000, text, par))
+print('statements', len(recs), 'mapped', len(stm), dict(dropped), file=sys.stderr)
+# --- owner values touched per (file, post-reset)
+def val(tok, par):
+    tok = tok.strip()
+    if re.fullmatch(r'\$\d+', tok): return par.get(int(tok[1:]), KeyError)
+    m = re.fullmatch(r"'((?:[^']|'')*)'(?:::\w+)?", tok)
+    if m: return m.group(1).replace("''", "'")
+    if re.fullmatch(r'-?\d+', tok): return tok
+    return KeyError
+def split_top(s):   # top-level comma split
+    out, d, b = [], 0, ''
+    for ch in s:
+        if ch == '(': d += 1
+        elif ch == ')': d -= 1
+        if ch == ',' and d == 0: out.append(b); b = ''
+        else: b += ch
+    out.append(b); return out
+def paren(s, i):   # s[i] == '(' -> index after the matching ')'
+    d = 0
+    for j in range(i, len(s)):
+        if s[j] == '(': d += 1
+        elif s[j] == ')':
+            d -= 1
+            if d == 0: return j + 1
+    return len(s)
+OWNRE = {}
+def ownpred(t, c):   # "t"."c" = X | IN (...) | = ANY(X)
+    q_ = r'(?:(?:"?public"?\.)?"?%s"?\.)?"%s"' % (re.escape(t), re.escape(c)) if c != c.lower() else r'(?:(?:"?public"?\.)?"?%s"?\.)?"?%s"?' % (re.escape(t), re.escape(c))
+    return re.compile(r'(?<![\w$"])' + q_ + r'(?![\w$"])\s*(=\s*any\s*\(\s*([^()]*?)\s*\)|=\s*(\$\d+|\'(?:[^\']|\'\')*\'(?:::\w+)?|-?\d+)|in\s*\(([^()]*)\))', re.I)
+def owner_values(par, text):   # every value bound to any owner column, anywhere in the statement
+    vs = set()
+    for c in OWN + [ROOT[t] + '\x00' + t for t in ROOT]:
+        if '\x00' in c:
+            c, rt = c.split('\x00')
+            if not re.search(r'(?:insert\s+into|update|delete\s+from|from)\s+(?:"?\w+"?\.)?"?%s"?(?![\w$"])' % re.escape(rt), text, re.I): continue
+        for m in re.finditer(r'"%s"\s*(?:=|in\b|=\s*any\b)' % re.escape(c), text, re.I):
+            rest = text[m.end():].lstrip(' (')
+            tok = re.match(r"\$\d+|'(?:[^']|'')*'|-?\d+", rest)
+            if tok:
+                v = val(tok.group(0), par)
+                if v is not KeyError and v is not None: vs |= set(arr(v))
+        m = re.match(r'\s*insert\s+into\s+(?:"?\w+"?\.)?"?(\w+)"?\s*\(([^)]*)\)\s*values\s*', text, re.I)
+        if m:
+            cl = [x.strip().strip('"') for x in m.group(2).split(',')]
+            if c in cl:
+                i = cl.index(c); rest = text[m.end():]
+                while rest.startswith('('):
+                    e = paren(rest, 0); tup = split_top(rest[1:e - 1])
+                    if i < len(tup):
+                        v = val(tup[i], par)
+                        if v is not KeyError and v is not None: vs.add(v)
+                    rest = rest[e:].lstrip(' ,')
+    if CFG['setown']:
+        m = re.match(r"\s*set\s+(?:local\s+)?%s\s*(?:=|to)\s*'([^']*)'" % CFG['setown'], text, re.I)
+        if m and m.group(1): vs.add(m.group(1))
+        m = re.search(r"set_config\(\s*'%s'\s*,\s*(\$\d+|'[^']*')" % CFG['setown'], text, re.I)
+        if m:
+            v = val(m.group(1), par)
+            if v not in (KeyError, None, ''): vs.add(v)
+    return vs
+def arr(v):   # a Postgres array literal {a,b} or a scalar
+    v = str(v)
+    if v.startswith('{') and v.endswith('}'): return [x.strip('"') for x in v[1:-1].split(',') if x]
+    return [v]
+touched = collections.defaultdict(set)   # (file, post) -> owner values
+for k, post, text, par in stm: touched[(k, post)] |= owner_values(par, text)
+def owners_at(K):
+    s = set()
+    for k in order[:pos[K]]: s |= touched[(k, False)] | touched[(k, True)]
+    return s | touched[(K, False)]
+# --- classification of one statement for table t
+def topwhere(s):
+    d = 0; low = s.lower()
+    for m in re.finditer(r'[()]|\bwhere\b', low):
+        if m.group(0) == '(': d += 1
+        elif m.group(0) == ')': d -= 1
+        elif d == 0:
+            rest = s[m.end():]; d2 = 0
+            for m2 in re.finditer(r'[()]|\b(order\s+by|group\s+by|limit|offset|returning|for\s+update|for\s+share)\b', rest, re.I):
+                if m2.group(0) == '(': d2 += 1
+                elif m2.group(0) == ')': d2 -= 1
+                elif d2 == 0: return rest[:m2.start()]
+            return rest
+    return None
+def classify(t, text, par):
+    s = re.sub(r'\s+', ' ', text).strip(); low = s.lower(); c = owncol.get(t)
+    if re.match(r'(alter|create|drop|truncate|comment|grant|revoke|lock|vacuum|analyze|copy)\b', low): return ('READS', 'DDL or utility')
+    m = re.match(r'insert\s+into\s+(?:"?\w+"?\.)?"?%s"?\s*\(' % re.escape(t), s, re.I)
+    if m:
+        rest = s[paren(s, m.end() - 1):].lstrip()
+        if not re.match(r'values\b', rest, re.I): return ('READS', 'INSERT ... SELECT')
+        if re.search(r'\bon\s+conflict\b', rest, re.I) and re.search(r'\bdo\s+update\b', rest, re.I): return ('READS', 'INSERT ... ON CONFLICT DO UPDATE')
+        if re.search(r'\(\s*select\b', rest, re.I): return ('READS', 'subquery in VALUES')
+        if not re.search(r'\breturning\b', rest, re.I): return ('apart', 'INSERT ... VALUES')
+        if not c: return ('READS', 'INSERT ... RETURNING on a table with no owner column')
+        vs = owner_values(par, s)
+        cl = [x.strip().strip('"') for x in s[m.end():paren(s, m.end() - 1) - 1].split(',')]
+        if t in ROOT and c not in cl: return ('owner', frozenset(), 'INSERT ... RETURNING of a new owner row (its key comes from the sequence)')
+        if c not in cl or not vs: return ('READS', 'INSERT ... RETURNING, owner not bound')
+        return ('owner', frozenset(vs), 'INSERT ... RETURNING (the written row)')
+    if re.search(r'\bjoin\b', low): return ('READS', 'JOIN')
+    if re.search(r'\(\s*select\b', low) or re.search(r'\bwith\b.*\bas\s*\(', low): return ('READS', 'subquery or CTE')
+    w = topwhere(s)
+    if w is None: return ('READS', 'no WHERE')
+    if re.search(r'\bor\b', w, re.I): return ('READS', 'OR in the WHERE')
+    if not c: return ('READS', 'no owner column on the table')
+    vs, bad = set(), False
+    for m in ownpred(t, c).finditer(w):
+        toks = [m.group(2)] if m.group(2) is not None else [m.group(3)] if m.group(3) is not None else split_top(m.group(4))
+        for tok in toks:
+            v = val(tok, par)
+            if v is KeyError or v is None: bad = True
+            else: vs |= set(arr(v))
+    if bad: return ('READS', 'owner value not resolved')
+    if not vs: return ('READS', 'no owner equality in the WHERE')
+    return ('owner', frozenset(vs), 'WHERE owner equality')
+# tables named by a statement, and tables reached through triggers, views and functions
+ALLT = {t for (db, t) in attord}
+VT = {n: {t for t in ALLT if nre(t).search(d_)} for n, d_ in views}
+FT = collections.defaultdict(set)
+for n, b_ in funcs: FT[n] |= {t for t in ALLT if nre(t).search(b_)}
+TT = {w: {t for t in ALLT if t != w and any(nre(t).search(b_) for b_ in bs)} for w, bs in trig.items()}
+VRE = re.compile(r'(?<![\w$"])"?(%s)"?(?![\w$"])' % '|'.join(map(re.escape, VT))) if VT else None
+FRE = re.compile(r'(?<![\w$"])"?(%s)"?\s*\(' % '|'.join(map(re.escape, FT))) if FT else None
+WRE = re.compile(r'\s*(?:with\b.*?\)\s*)?(?:insert\s+into|update|delete\s+from)\s+(?:"?\w+"?\.)?"?(\w+)"?', re.I | re.S)
+def via(text):
+    out = {}
+    if VRE:
+        for n in set(VRE.findall(text)):
+            for t in VT[n]: out.setdefault(t, 'through view ' + n)
+    if FRE:
+        for n in set(FRE.findall(text)):
+            for t in FT[n]: out.setdefault(t, 'through function ' + n)
+    m = WRE.match(text)
+    if m and m.group(1) in TT:
+        for t in TT[m.group(1)]: out.setdefault(t, 'through a trigger on ' + m.group(1))
+    return out
+# --- noise items from the run's own classes and scan.json
+per = classes.probe_mode(RUN + '/scan')
+cls = {name.replace('"', ''): ks for (db, name), ks in per.items()}
+d = json.load(open(RUN + '/scan.json')); cuts = d['cuts']
+rels = set()
+for k, v in cuts.items():
+    for x in v.get('differing') or []:
+        n = x.split('.', 1)[-1]
+        if cls.get(n, {}).get(int(k)) in ('noise', 'mixed') and not n.endswith('_seq'): rels.add(n)
+print('noise or mixed relations named by the scan', len(rels), file=sys.stderr)
+NRE = {t: nre(t) for t in rels}
+# classify every statement once per relation
+cl = collections.defaultdict(list)   # t -> [(file, post, kind, V, reason, text)]
+for k, post, text, par in stm:
+    named = [t for t in rels if NRE[t].search(text)]
+    vv = via(text)
+    for t in named:
+        r = classify(t, text, par)
+        cl[t].append((k, post, r[0], r[1] if r[0] == 'owner' else None, r[-1], text))
+    for t, why in vv.items():
+        if t in rels and t not in named:
+            fv = None
+            if why.startswith('through a trigger on '):
+                w = why[len('through a trigger on '):]; r = classify(w, text, par)
+                if r[0] == 'owner': fv = r[1]
+                elif r[0] == 'apart':
+                    vs = owner_values(par, text); fv = frozenset(vs) if vs else None
+            cl[t].append((k, post, 'READS', fv, why, text))
+# READ at cut K: a statement of K after its reset hold, or of a later file, READS t or binds an owner in owners(K)
+def read_at(t, K, ow, inferred=False):
+    for k, post, kind, V, why, text in cl[t]:
+        if pos[k] < pos[K] or (k == K and not post) or kind == 'apart': continue
+        if kind == 'READS' and inferred and V is not None and why.startswith('through a trigger on '):
+            if V & ow: return (k, why + ' (firing row of a writer owner)', text)
+            continue
+        if kind == 'READS' or (V & ow): return (k, why, text)
+    return None
+OW = {K: owners_at(K) for K in order}
+first_read = {t: {K: read_at(t, K, OW[K]) for K in order} for t in rels}
+first_read_i = {t: {K: read_at(t, K, OW[K], True) for K in order} for t in rels}
+# --- 2. differing rows at the dumped holds, by primary key
+def rec(t):
+    t = t[1:-1]; out = []; i = 0; n = len(t)
+    while i <= n:
+        if i < n and t[i] == '"':
+            i += 1; v = []
+            while i < n:
+                if t[i] == '"' and i + 1 < n and t[i+1] == '"': v.append('"'); i += 2
+                elif t[i] == '\\' and i + 1 < n: v.append(t[i+1]); i += 2
+                elif t[i] == '"': i += 1; break
+                else: v.append(t[i]); i += 1
+            out.append(''.join(v)); i += 1
+        else:
+            j = t.find(',', i); j = n if j < 0 else j
+            out.append(t[i:j] if j > i else None); i = j + 1
+    return out
+dumped = sorted((x.split('rdump-')[1] for x in glob.glob(A + '/rdump-*')), key=lambda k: pos[k])
+rows_out = []
+for K in dumped:
+    for fa in sorted(glob.glob(A + '/rdump-%s/*.txt' % K)):
+        base = os.path.basename(fa); fb = RUN + '/scan/rec/2/rdump-%s/%s' % (K, base)
+        if not os.path.exists(fb) or open(fa).read() == open(fb).read(): continue
+        db, rel = base[:-4].split('.', 1); t = rel.replace('"', '').split('.')[-1]
+        ao = attord.get((db, t)); pkc = pk.get((db, t))
+        def load(f):
+            out = {}
+            for l in open(f):
+                r = rec(l.rstrip('\n'))
+                if not ao or len(r) != len(ao): out[('row', l)] = None; continue
+                key = tuple(r[ao.index(c)] for c in pkc) if pkc else tuple(r)
+                out[key] = r
+            return out
+        ra, rb = load(fa), load(fb)
+        diff = sorted(x for x in ra.keys() | rb.keys() if ra.get(x) != rb.get(x))
+        oc = owncol.get(t) or (pkc[0] if pkc and t.lower() in ('congregation', 'tenants', 'tenant') else None)
+        def own(x):
+            r = ra.get(x) or rb.get(x)
+            return r[ao.index(oc)] if r and oc and ao and oc in ao else None
+        ows = collections.Counter(own(x) for x in diff)
+        writers = {o: [k for k in order[:pos[K] + 1] if o in touched[(k, False)] | (touched[(k, True)] if k != K else set())] for o in ows if o}
+        rows_out.append(dict(hold=K, db=db, rel=t, pk=pkc, owncol=oc, rows_a=len(ra), rows_b=len(rb), differing=len(diff), keys=[list(x) for x in diff[:6]],
+                             owners=dict(ows), writers=writers, in_owners=all(o in OW[K] | touched[(K, True)] for o in ows if o)))
+# --- RL1's table 2: per relation differing at a dumped hold, its later statements against the dump's owners
+wview = []
+for r in rows_out:
+    t, K = r['rel'], r['hold']; ow = {o for o in r['owners'] if o}
+    if t not in cl: wview.append(dict(hold=K, rel=t, statements=0)); continue
+    c = collections.Counter(); rf = collections.Counter(); rwhy = collections.Counter(); files = set()
+    for k, post, kind, V, why, text in cl[t]:
+        if pos[k] < pos[K] or (k == K and not post): continue
+        files.add(k)
+        if kind == 'apart': c['apart'] += 1
+        elif kind == 'owner' and not (V & ow): c['CLEARED'] += 1; rwhy['CLEARED: ' + why] += 1
+        else: c['READS'] += 1; rf[k] += 1; rwhy['READS: ' + why + (' (a writer owner bound)' if kind == 'owner' else '')] += 1
+    wview.append(dict(hold=K, rel=t, owners=sorted(ow), files_with_statement=len(files), counts=dict(c), reasons=dict(rwhy.most_common()),
+                      reading_files=len(rf), first_reading=sorted(rf, key=lambda x: pos[x])[:8]))
+# --- 5. counterfactual S
+def fp_only(v):
+    w = v.get('why') or ''
+    return not v.get('provable') and w.startswith('service fingerprint') and 'did not reach' not in w and 'unflushed' not in w and 'bytes since' not in w
+base = scan.largest(d['times_s'], {int(k): {'provable': bool(v.get('provable'))} for k, v in cuts.items()}, {}, [])
+res = {'as run': (sum(bool(v.get('provable')) for v in cuts.values()), base['S'], base['longest'])}
+why = collections.defaultdict(collections.Counter)
+for mode in ('a', 'b', 'b-inferred'):
+    prov = {}
+    for k, v in cuts.items():
+        k = int(k); ok = bool(v.get('provable'))
+        if not ok and fp_only(v):
+            ok = True; K = 'F%d' % k
+            for x in v.get('differing') or []:
+                n = x.split('.', 1)[-1]; c_ = cls.get(n, {}).get(k)
+                if mode != 'a' and c_ == 'leftover': continue
+                if c_ not in (('noise',) if mode == 'a' else ('noise', 'mixed')) or n not in rels:
+                    ok = False; why[mode]['an item of class %s' % c_] += 1; break
+                if (first_read_i if mode == 'b-inferred' else first_read)[n][K]:
+                    ok = False; why[mode]['a noise relation READ from the cut on'] += 1; break
+        prov[k] = {'provable': ok}
+    r = scan.largest(d['times_s'], prov, {}, [])
+    res[mode] = (sum(p['provable'] for p in prov.values()), r['S'], r['longest'])
+# --- outputs
+summ = {}
+for t in sorted(rels):
+    c = collections.Counter((x[2], x[4]) for x in cl[t])
+    nr = [K for K in order if first_read[t][K] is None]; nri = [K for K in order if first_read_i[t][K] is None]
+    summ[t] = dict(owncol=owncol.get(t), statements=len(cl[t]), kinds={'%s: %s' % k: n for k, n in c.most_common()},
+                   unread_cuts=len(nr), first_unread=nr[0] if nr else None, unread_cuts_inferred=len(nri), first_unread_inferred=nri[0] if nri else None,
+                   first_reader_at={K: (first_read[t][K][0], first_read[t][K][1], re.sub(r'\s+', ' ', first_read[t][K][2])[:200]) if first_read[t][K] else None for K in order})
+json.dump(dict(app=APP, run=RUN, owners=OWN, owncol_tables=len(owncol), tables=len({t for (db, t) in attord}), statements=len(recs), mapped=len(stm), dropped=dropped,
+               rows=rows_out, wview=wview, rels=summ, cf={k: list(v) for k, v in res.items()}, cf_why={m: dict(c) for m, c in why.items()}), open(OUTP + '.json', 'w'), indent=1, default=list)
+print('owner column(s)', OWN, 'on', len(owncol), 'of', len({t for (db, t) in attord}), 'tables')
+for r in rows_out: print('rows', r['hold'], r['rel'], 'A %d B %d differing %d owners %s writers %s in owners(k) %s' % (r['rows_a'], r['rows_b'], r['differing'], r['owners'], r['writers'], r['in_owners']))
+for w in wview: print('wview', w)
+for t, s in summ.items(): print('rel', t, s['owncol'], s['statements'], 'unread cuts', s['unread_cuts'], 'first unread', s['first_unread'], s['kinds'])
+for k, v in res.items(): print('cf', k, 'provable cuts %d, S %d, longest %.1f s' % v)
+for m, c in why.items(): print('cf why', m, dict(c))
+```
+
+</details>
+
+<details><summary>rl2block.py</summary>
+
+```python
+# rl2block.py RUN RL2_JSON PROTO : in reading (b), the noise or mixed relations that keep a cut failing (each cut counts
+# every such relation, not only the first) and the reason of their first reader.
+import json, collections, sys
+sys.path.insert(0, sys.argv[3]); import classes
+d = json.load(open(sys.argv[2])); cuts = json.load(open(sys.argv[1] + '/scan.json'))['cuts']
+per = classes.probe_mode(sys.argv[1] + '/scan'); cls = {n.replace('"', ''): ks for (db, n), ks in per.items()}
+blk = collections.Counter(); why = collections.Counter(); only = collections.Counter()
+for k, v in cuts.items():
+    k = int(k); w = v.get('why') or ''
+    if v.get('provable') or not w.startswith('service fingerprint') or any(x in w for x in ('bytes since', 'did not reach', 'unflushed')): continue
+    bl = []
+    for x in v.get('differing') or []:
+        n = x.split('.', 1)[-1]; c = cls.get(n, {}).get(k)
+        if c == 'leftover': continue
+        fr = d['rels'].get(n, {}).get('first_reader_at', {}).get('F%d' % k) if n in d['rels'] else ('', 'class %s' % c, '')
+        if fr: bl.append(n); blk[n] += 1; why[fr[1]] += 1
+    if len(bl) == 1: only[bl[0]] += 1
+print('blocking relations (cuts):', blk.most_common(12))
+print('cuts held by one relation alone:', only.most_common(8))
+print('first-reader reasons (relation x cut):', why.most_common(10))
+```
+
+</details>
