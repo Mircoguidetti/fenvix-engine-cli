@@ -1,0 +1,1373 @@
+{
+"mode": "B",
+"route": "search",
+"entries": [
+{
+"repo": "tuneer-ai/AgentgresSQL",
+"sha": "895f9fba4bd3341995e5467998c59f568f2960ce",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"test \\(pglite\\)",
+"proxy"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Atuneer-ai%2FAgentgresSQL+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 16,
+"n_paths": 16,
+"test_paths": [
+"test/embeddings.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atuneer-ai%2FAgentgresSQL+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 72,
+"n_paths": 72,
+"test_paths": [
+"test/anthropic-tool-choice.test.ts",
+"test/live.test.ts",
+"test/recovery.test.ts",
+"test/adapters.test.ts",
+"test/conversations.test.ts",
+"test/model-timeouts.test.ts",
+"test/capabilities.test.ts",
+"proxy/tests/proxy.rs",
+"test/sql-export.test.ts",
+"test/tool-hardening.test.ts",
+"test/native-sql-gen.test.ts",
+"test/studio.test.ts",
+"test/bedrock.test.ts",
+"test/model-choice.test.ts",
+"test/grants-attacks-4.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atuneer-ai%2FAgentgresSQL+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 4,
+"n_paths": 4,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atuneer-ai%2FAgentgresSQL+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atuneer-ai%2FAgentgresSQL+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atuneer-ai%2FAgentgresSQL+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atuneer-ai%2FAgentgresSQL+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "test/embeddings.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/embeddings.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/anthropic-tool-choice.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/anthropic-tool-choice.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/live.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/live.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/recovery.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/recovery.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/adapters.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/adapters.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/conversations.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/conversations.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/model-timeouts.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/model-timeouts.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/capabilities.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/capabilities.test.ts"
+},
+{
+"term": "anthropic",
+"path": "proxy/tests/proxy.rs",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/proxy/tests/proxy.rs"
+},
+{
+"term": "anthropic",
+"path": "test/sql-export.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/sql-export.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/tool-hardening.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/tool-hardening.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/native-sql-gen.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/native-sql-gen.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/studio.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/studio.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/bedrock.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/bedrock.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/model-choice.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/model-choice.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/grants-attacks-4.test.ts",
+"url": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/test/grants-attacks-4.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T15:18:25Z"
+}
+},
+{
+"repo": "Zhivex/zhivex-ai-sdk",
+"sha": "9fc11319f98c8acd17e84cf956bb990660140d85",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"Workflow\\ state\\ /\\ Postgres\\ certification"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AZhivex%2Fzhivex-ai-sdk+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 324,
+"n_paths": 324,
+"test_paths": [
+"packages/openai/tests/openai.integration.test.ts",
+"packages/openai/tests/openai-image-generation.test.ts",
+"packages/openai/tests/openai.test.ts",
+"packages/openai/tests/decision.test.ts",
+"packages/openai/tests/gpt-6-cyber.test.ts",
+"packages/openai/tests/live-webrtc.test.ts",
+"packages/openai/tests/gpt6-sol-luna.test.ts",
+"packages/azure-openai/tests/audit-fixes.test.ts",
+"packages/openai/tests/custom-voice-session.test.ts",
+"packages/azure-openai/tests/chat-completions-stream.test.ts",
+"packages/openai/tests/computer-use-safety.test.ts",
+"scripts/ci/scan-secrets.test.ts",
+"packages/vertex/tests/chat.test.ts",
+"packages/core/tests/catalog.test.ts",
+"scripts/ci/provider-registry.test.ts",
+"packages/core/tests/decisions.test.ts",
+"scripts/ci/provider-smoke-report.test.ts",
+"packages/core/tests/decision-media.test.ts",
+"packages/gateway/tests/efficiency.test.ts",
+"packages/core/tests/provider-parity.test.ts",
+"scripts/release/internal-core-ranges.test.ts",
+"packages/react/tests/reducer.test.ts",
+"packages/core/tests/workflow.test.ts",
+"packages/openrouter/tests/provider-http-regressions.test.ts",
+"packages/gateway/tests/gateway-reliability.test.ts",
+"packages/bedrock/tests/stream-audit-regressions.test.ts",
+"packages/sdk/tests/cli.test.ts",
+"packages/core/tests/mcp-stdio.test.ts",
+"packages/openrouter/tests/model-profiles.test.ts",
+"packages/core/tests/mcp.test.ts",
+"packages/react/tests/compat.test.ts",
+"packages/vertex/tests/vertex-resources.test.ts",
+"packages/core/tests/agent.test.ts",
+"packages/core/tests/vertex-integration-profile.test.ts",
+"packages/core/tests/tool-validation-recovery.test.ts",
+"packages/trace-viewer/tests/fixtures/sample/ledger.json",
+"packages/core/tests/fixtures/provider-conformance/permanent-failure.json",
+"packages/core/tests/fixtures/api-type-snapshots/core.json",
+"packages/core/tests/openai-compatible.test.ts",
+"packages/bedrock/tests/openai-runtime-mantle.test.ts",
+"packages/openai/tests/ptc-accounting.test.ts",
+"packages/openai/tests/model-profiles.test.ts",
+"scripts/ci/model-refresh.test.ts",
+"packages/sdk/tests/live-agent.test.ts",
+"packages/core/tests/image-input.test.ts",
+"packages/gateway/tests/decisions.test.ts",
+"packages/sdk/tests/catalog-context.test.ts",
+"packages/core/tests/model-resolver.test.ts",
+"packages/sdk/tests/september-models.test.ts",
+"scripts/release/collect-release-tags.test.ts",
+"packages/openrouter/tests/openrouter.test.ts",
+"scripts/release/sync-release-consumers.test.ts",
+"packages/gateway/tests/tool-call-failure.test.ts",
+"packages/core/tests/provider-consumption.test.ts",
+"packages/sdk/tests/provider-audit-pricing.test.ts",
+"packages/core/tests/tool-execution-outcome.test.ts",
+"packages/core/tests/ai-sdk-loop-parity.test.ts",
+"packages/core/tests/image-input.integration.test.ts",
+"packages/core/tests/provider-tool-call-error.test.ts",
+"packages/core/tests/provider-tool-call-usage.test.ts",
+"packages/gateway/tests/gateway.test.ts",
+"packages/gateway/tests/consumption-settlement.test.ts",
+"packages/gateway/tests/multi-provider-history.test.ts",
+"packages/sdk/tests/harness-compaction-contract.test.ts",
+"scripts/ci/agent-realtime-certification-config.test.ts",
+"packages/sdk/tests/catalog.test.ts",
+"packages/sdk/tests/september-models.integration.test.ts",
+"packages/gateway/tests/gateway-audit-regressions.test.ts",
+"packages/openrouter/tests/stream-audit-regressions.test.ts",
+"packages/core/tests/integration-registry.ts",
+"packages/sdk/tests/provider-reliability-regressions.test.ts",
+"packages/core/tests/agent-realtime-live.integration.test.ts",
+"packages/core/tests/runner.test.ts",
+"packages/openrouter/tests/provider-mapping-boundaries.test.ts",
+"packages/core/tests/decision-release-contract.test.ts",
+"packages/core/tests/agent-control-plane.test.ts",
+"packages/bedrock/tests/bedrock.test.ts",
+"packages/core/tests/model-cost.test.ts",
+"packages/core/tests/vertex-integration-profile.ts",
+"packages/trace-viewer/tests/trace-viewer.test.ts",
+"packages/core/tests/core.test.ts",
+"packages/core/tests/observability.test.ts",
+"packages/openai/tests/chat-completions-contract.test.ts",
+"packages/openai/tests/terminal-usage-regression.test.ts",
+"packages/openai/tests/ptc-cancellation-integration.test.ts",
+"packages/openai/tests/responses-compaction-regressions.test.ts",
+"packages/core/tests/governed-egress.test.ts",
+"packages/core/tests/workflow-postgres.integration.test.ts",
+"packages/core/tests/agent-compaction-regressions.test.ts",
+"packages/core/tests/workflow-observability.test.ts",
+"packages/core/tests/codex-security-regressions.test.ts",
+"packages/sdk/tests/sdk.test.ts",
+"packages/core/tests/api-stability.test.ts",
+"packages/openai/tests/fixtures/openai-voice-session-types/openai-voice-session-types.ts",
+"packages/openai/tests/fixtures/openai-voice-session-types/tsconfig.json",
+"packages/core/tests/fixtures/decision-contract.ts",
+"packages/core/tests/fixtures/provider-adapter-types/provider-adapter-types.ts",
+"packages/trace-viewer/tests/fixtures/sample/spans.jsonl",
+"packages/trace-viewer/tests/fixtures/sample/golden.json",
+"packages/core/tests/fixtures/api-type-snapshots/sdk.json"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AZhivex%2Fzhivex-ai-sdk+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AZhivex%2Fzhivex-ai-sdk+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3AZhivex%2Fzhivex-ai-sdk+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3AZhivex%2Fzhivex-ai-sdk+openai&per_page=100&page=4"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 136,
+"n_paths": 136,
+"test_paths": [
+"packages/vertex/tests/anthropic.test.ts",
+"packages/anthropic/tests/anthropic.integration.test.ts",
+"packages/anthropic/tests/anthropic.test.ts",
+"packages/anthropic/tests/opus55.test.ts",
+"packages/anthropic/tests/haiku55.test.ts",
+"packages/anthropic/tests/fable52.test.ts",
+"packages/anthropic/tests/sonnet55.test.ts",
+"packages/anthropic/tests/compaction.test.ts",
+"packages/anthropic/tests/managed-agents.test.ts",
+"packages/anthropic/tests/message-threads.test.ts",
+"packages/anthropic/tests/sonnet55.integration.test.ts",
+"packages/anthropic/tests/api-version-20261021.test.ts",
+"packages/anthropic/tests/sdk-v1-wire-contract.test.ts",
+"scripts/ci/model-refresh.test.ts",
+"packages/core/tests/image-input.test.ts",
+"packages/core/tests/support-tier.test.ts",
+"packages/sdk/tests/november-models.test.ts",
+"packages/core/tests/provider-parity.test.ts",
+"packages/sdk/tests/september-models.test.ts",
+"packages/gateway/tests/tool-history.test.ts",
+"packages/bedrock/tests/converse-audit.test.ts",
+"packages/gateway/tests/tool-call-failure.test.ts",
+"packages/bedrock/tests/runtime-client-wire.test.ts",
+"packages/core/tests/image-input.integration.test.ts",
+"packages/vertex/tests/token-counting.test.ts",
+"packages/sdk/tests/september-models.integration.test.ts",
+"packages/openai/tests/ptc-accounting.test.ts",
+"packages/gateway/tests/gateway.test.ts",
+"packages/core/tests/integration-registry.ts",
+"packages/sdk/tests/provider-reliability-regressions.test.ts",
+"scripts/release/internal-core-ranges.test.ts",
+"packages/sdk/tests/catalog.test.ts",
+"scripts/ci/provider-smoke-report.test.ts",
+"packages/sdk/tests/cli.test.ts",
+"packages/vertex/tests/vertex.integration.test.ts",
+"packages/bedrock/tests/bedrock.test.ts",
+"packages/sdk/tests/vertex-chat.test.ts",
+"packages/vertex/tests/vertex-resources.test.ts",
+"packages/core/tests/core.test.ts",
+"packages/vertex/tests/chat.test.ts",
+"packages/gateway/tests/efficiency.test.ts",
+"packages/core/tests/catalog.test.ts",
+"packages/core/tests/model-resolver.test.ts",
+"packages/sdk/tests/core-export-contract.test.ts",
+"packages/sdk/tests/sdk.test.ts",
+"packages/core/tests/fixtures/api-type-snapshots/sdk.json"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AZhivex%2Fzhivex-ai-sdk+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AZhivex%2Fzhivex-ai-sdk+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AZhivex%2Fzhivex-ai-sdk+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 74,
+"n_paths": 74,
+"test_paths": [
+"scripts/release/npm-provenance.test.ts",
+"packages/react/tests/compat.test.ts",
+"packages/react/tests/compat-browser.test.ts",
+"packages/core/tests/catalog.test.ts",
+"packages/sdk/tests/catalog.test.ts",
+"packages/react/tests/fixtures/ai-sdk-ui-v7/zhivex-stream.json",
+"packages/core/tests/fixtures/provider-conformance/success.json",
+"packages/core/tests/fixtures/provider-conformance/permanent-failure.json",
+"packages/core/tests/fixtures/provider-conformance/transient-failure.json",
+"packages/core/tests/fixtures/provider-conformance/missing-credentials.json"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AZhivex%2Fzhivex-ai-sdk+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AZhivex%2Fzhivex-ai-sdk+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 5,
+"n_paths": 5,
+"test_paths": [
+"packages/react/tests/ai-sdk-text-stream-ping.test.ts",
+"packages/react/tests/compat-browser.test.ts",
+"packages/react/tests/compat.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AZhivex%2Fzhivex-ai-sdk+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/openai/tests/openai.integration.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/openai.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/openai-image-generation.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/openai-image-generation.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/openai.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/openai.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/decision.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/decision.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/gpt-6-cyber.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/gpt-6-cyber.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/live-webrtc.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/live-webrtc.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/gpt6-sol-luna.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/gpt6-sol-luna.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/azure-openai/tests/audit-fixes.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/azure-openai/tests/audit-fixes.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/custom-voice-session.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/custom-voice-session.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/azure-openai/tests/chat-completions-stream.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/azure-openai/tests/chat-completions-stream.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/computer-use-safety.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/computer-use-safety.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/ci/scan-secrets.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/scripts/ci/scan-secrets.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/vertex/tests/chat.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/vertex/tests/chat.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/catalog.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/ci/provider-registry.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/scripts/ci/provider-registry.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/decisions.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/decisions.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/ci/provider-smoke-report.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/scripts/ci/provider-smoke-report.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/decision-media.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/decision-media.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/gateway/tests/efficiency.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/gateway/tests/efficiency.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/provider-parity.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/provider-parity.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/release/internal-core-ranges.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/scripts/release/internal-core-ranges.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/react/tests/reducer.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/react/tests/reducer.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/workflow.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/workflow.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openrouter/tests/provider-http-regressions.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openrouter/tests/provider-http-regressions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/gateway/tests/gateway-reliability.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/gateway/tests/gateway-reliability.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/bedrock/tests/stream-audit-regressions.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/bedrock/tests/stream-audit-regressions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sdk/tests/cli.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/cli.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/mcp-stdio.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/mcp-stdio.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openrouter/tests/model-profiles.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openrouter/tests/model-profiles.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/mcp.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/mcp.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/react/tests/compat.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/react/tests/compat.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/vertex/tests/vertex-resources.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/vertex/tests/vertex-resources.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/agent.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/agent.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/vertex-integration-profile.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/vertex-integration-profile.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/tool-validation-recovery.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/tool-validation-recovery.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/trace-viewer/tests/fixtures/sample/ledger.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/trace-viewer/tests/fixtures/sample/ledger.json"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/fixtures/provider-conformance/permanent-failure.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/provider-conformance/permanent-failure.json"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/fixtures/api-type-snapshots/core.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/api-type-snapshots/core.json"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/openai-compatible.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/openai-compatible.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/bedrock/tests/openai-runtime-mantle.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/bedrock/tests/openai-runtime-mantle.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/ptc-accounting.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/ptc-accounting.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/model-profiles.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/model-profiles.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/ci/model-refresh.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/scripts/ci/model-refresh.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sdk/tests/live-agent.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/live-agent.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/image-input.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/image-input.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/gateway/tests/decisions.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/gateway/tests/decisions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sdk/tests/catalog-context.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/catalog-context.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/model-resolver.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/model-resolver.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sdk/tests/september-models.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/september-models.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/release/collect-release-tags.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/scripts/release/collect-release-tags.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openrouter/tests/openrouter.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openrouter/tests/openrouter.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/release/sync-release-consumers.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/scripts/release/sync-release-consumers.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/gateway/tests/tool-call-failure.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/gateway/tests/tool-call-failure.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/provider-consumption.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/provider-consumption.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sdk/tests/provider-audit-pricing.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/provider-audit-pricing.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/tool-execution-outcome.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/tool-execution-outcome.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/ai-sdk-loop-parity.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/ai-sdk-loop-parity.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/image-input.integration.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/image-input.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/provider-tool-call-error.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/provider-tool-call-error.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/provider-tool-call-usage.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/provider-tool-call-usage.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/gateway/tests/gateway.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/gateway/tests/gateway.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/gateway/tests/consumption-settlement.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/gateway/tests/consumption-settlement.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/gateway/tests/multi-provider-history.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/gateway/tests/multi-provider-history.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sdk/tests/harness-compaction-contract.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/harness-compaction-contract.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/ci/agent-realtime-certification-config.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/scripts/ci/agent-realtime-certification-config.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sdk/tests/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/catalog.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sdk/tests/september-models.integration.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/september-models.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/gateway/tests/gateway-audit-regressions.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/gateway/tests/gateway-audit-regressions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openrouter/tests/stream-audit-regressions.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openrouter/tests/stream-audit-regressions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/integration-registry.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/integration-registry.ts"
+},
+{
+"term": "openai",
+"path": "packages/sdk/tests/provider-reliability-regressions.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/provider-reliability-regressions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/agent-realtime-live.integration.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/agent-realtime-live.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/runner.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/runner.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openrouter/tests/provider-mapping-boundaries.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openrouter/tests/provider-mapping-boundaries.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/decision-release-contract.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/decision-release-contract.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/agent-control-plane.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/agent-control-plane.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/bedrock/tests/bedrock.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/bedrock/tests/bedrock.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/model-cost.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/model-cost.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/vertex-integration-profile.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/vertex-integration-profile.ts"
+},
+{
+"term": "openai",
+"path": "packages/trace-viewer/tests/trace-viewer.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/trace-viewer/tests/trace-viewer.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/core.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/core.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/observability.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/observability.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/chat-completions-contract.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/chat-completions-contract.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/terminal-usage-regression.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/terminal-usage-regression.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/ptc-cancellation-integration.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/ptc-cancellation-integration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/responses-compaction-regressions.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/responses-compaction-regressions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/governed-egress.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/governed-egress.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/workflow-postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/workflow-postgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/agent-compaction-regressions.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/agent-compaction-regressions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/workflow-observability.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/workflow-observability.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/codex-security-regressions.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/codex-security-regressions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sdk/tests/sdk.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/sdk.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/api-stability.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/api-stability.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/fixtures/openai-voice-session-types/openai-voice-session-types.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/fixtures/openai-voice-session-types/openai-voice-session-types.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/fixtures/openai-voice-session-types/tsconfig.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/fixtures/openai-voice-session-types/tsconfig.json"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/fixtures/decision-contract.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/decision-contract.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/fixtures/provider-adapter-types/provider-adapter-types.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/provider-adapter-types/provider-adapter-types.ts"
+},
+{
+"term": "openai",
+"path": "packages/trace-viewer/tests/fixtures/sample/spans.jsonl",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/trace-viewer/tests/fixtures/sample/spans.jsonl"
+},
+{
+"term": "openai",
+"path": "packages/trace-viewer/tests/fixtures/sample/golden.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/trace-viewer/tests/fixtures/sample/golden.json"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/fixtures/api-type-snapshots/sdk.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/api-type-snapshots/sdk.json"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/fixtures/provider-conformance/success.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/provider-conformance/success.json"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/fixtures/agent-context-types/tsconfig.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/agent-context-types/tsconfig.json"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/fixtures/provider-adapter-types/tsconfig.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/provider-adapter-types/tsconfig.json"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/fixtures/provider-conformance/transient-failure.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/provider-conformance/transient-failure.json"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/fixtures/provider-conformance/missing-credentials.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/provider-conformance/missing-credentials.json"
+},
+{
+"term": "openai",
+"path": "packages/azure-openai/tests/azure-openai.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/azure-openai/tests/azure-openai.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/live.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/live.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/agents.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/agents.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/responses-tool-receipts.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/responses-tool-receipts.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/gpt56.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/gpt56.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/vertex/tests/responses.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/vertex/tests/responses.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/support-tier.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/support-tier.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/react/tests/realtime-privacy.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/react/tests/realtime-privacy.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/provider-conformance.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/provider-conformance.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sdk/tests/model-profile-coherence.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/model-profile-coherence.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/agent-state.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/agent-state.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sdk/tests/provider-tool-call-usage.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/provider-tool-call-usage.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/gateway/tests/tool-history.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/gateway/tests/tool-history.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/release/check-release-readiness.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/scripts/release/check-release-readiness.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/tests/agent-evaluation.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/agent-evaluation.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sdk/tests/core-export-contract.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/core-export-contract.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/openai/tests/fixtures/live-webrtc-contract.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/fixtures/live-webrtc-contract.json"
+},
+{
+"term": "anthropic",
+"path": "packages/vertex/tests/anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/vertex/tests/anthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/anthropic/tests/anthropic.integration.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/anthropic/tests/anthropic.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/anthropic/tests/anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/anthropic/tests/anthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/anthropic/tests/opus55.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/anthropic/tests/opus55.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/anthropic/tests/haiku55.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/anthropic/tests/haiku55.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/anthropic/tests/fable52.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/anthropic/tests/fable52.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/anthropic/tests/sonnet55.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/anthropic/tests/sonnet55.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/anthropic/tests/compaction.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/anthropic/tests/compaction.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/anthropic/tests/managed-agents.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/anthropic/tests/managed-agents.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/anthropic/tests/message-threads.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/anthropic/tests/message-threads.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/anthropic/tests/sonnet55.integration.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/anthropic/tests/sonnet55.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/anthropic/tests/api-version-20261021.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/anthropic/tests/api-version-20261021.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/anthropic/tests/sdk-v1-wire-contract.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/anthropic/tests/sdk-v1-wire-contract.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/ci/model-refresh.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/scripts/ci/model-refresh.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/tests/image-input.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/image-input.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/tests/support-tier.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/support-tier.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/sdk/tests/november-models.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/november-models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/tests/provider-parity.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/provider-parity.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/sdk/tests/september-models.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/september-models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/gateway/tests/tool-history.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/gateway/tests/tool-history.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/bedrock/tests/converse-audit.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/bedrock/tests/converse-audit.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/gateway/tests/tool-call-failure.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/gateway/tests/tool-call-failure.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/bedrock/tests/runtime-client-wire.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/bedrock/tests/runtime-client-wire.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/tests/image-input.integration.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/image-input.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/vertex/tests/token-counting.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/vertex/tests/token-counting.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/sdk/tests/september-models.integration.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/september-models.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/openai/tests/ptc-accounting.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/openai/tests/ptc-accounting.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/gateway/tests/gateway.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/gateway/tests/gateway.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/tests/integration-registry.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/integration-registry.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/sdk/tests/provider-reliability-regressions.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/provider-reliability-regressions.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/release/internal-core-ranges.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/scripts/release/internal-core-ranges.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/sdk/tests/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/catalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/ci/provider-smoke-report.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/scripts/ci/provider-smoke-report.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/sdk/tests/cli.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/cli.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/vertex/tests/vertex.integration.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/vertex/tests/vertex.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/bedrock/tests/bedrock.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/bedrock/tests/bedrock.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/sdk/tests/vertex-chat.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/vertex-chat.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/vertex/tests/vertex-resources.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/vertex/tests/vertex-resources.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/tests/core.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/core.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/vertex/tests/chat.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/vertex/tests/chat.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/gateway/tests/efficiency.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/gateway/tests/efficiency.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/tests/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/catalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/tests/model-resolver.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/model-resolver.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/sdk/tests/core-export-contract.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/core-export-contract.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/sdk/tests/sdk.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/sdk.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/tests/fixtures/api-type-snapshots/sdk.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/api-type-snapshots/sdk.json"
+},
+{
+"term": "ai-sdk",
+"path": "scripts/release/npm-provenance.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/scripts/release/npm-provenance.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/react/tests/compat.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/react/tests/compat.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/react/tests/compat-browser.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/react/tests/compat-browser.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/core/tests/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/catalog.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/sdk/tests/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/sdk/tests/catalog.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/react/tests/fixtures/ai-sdk-ui-v7/zhivex-stream.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/react/tests/fixtures/ai-sdk-ui-v7/zhivex-stream.json"
+},
+{
+"term": "ai-sdk",
+"path": "packages/core/tests/fixtures/provider-conformance/success.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/provider-conformance/success.json"
+},
+{
+"term": "ai-sdk",
+"path": "packages/core/tests/fixtures/provider-conformance/permanent-failure.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/provider-conformance/permanent-failure.json"
+},
+{
+"term": "ai-sdk",
+"path": "packages/core/tests/fixtures/provider-conformance/transient-failure.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/provider-conformance/transient-failure.json"
+},
+{
+"term": "ai-sdk",
+"path": "packages/core/tests/fixtures/provider-conformance/missing-credentials.json",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/core/tests/fixtures/provider-conformance/missing-credentials.json"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "packages/react/tests/ai-sdk-text-stream-ping.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/react/tests/ai-sdk-text-stream-ping.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "packages/react/tests/compat-browser.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/react/tests/compat-browser.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "packages/react/tests/compat.test.ts",
+"url": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/packages/react/tests/compat.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-05T15:19:36Z"
+}
+}
+]
+}
