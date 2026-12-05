@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-tests \\(6\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pureartisan/prisma-prefixed-ids/57a3fcc137b7057fd46139931c1287839e3a4e26/.github/workflows/ci.yml#L115 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pureartisan/prisma-prefixed-ids/57a3fcc137b7057fd46139931c1287839e3a4e26/.github/workflows/ci.yml#L161 step: npm run test:postgres",
+     "https://raw.githubusercontent.com/pureartisan/prisma-prefixed-ids/57a3fcc137b7057fd46139931c1287839e3a4e26/package.json#L37 test:postgres: npm run db:setup:postgres && jest --testPathPatterns=integration.postgres"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:postgres",
+   "library": null,
+   "app_test": "test target: `npm run test:postgres` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:testpassword@localhost:5432/testdb"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:testpassword@localhost:5432/testdb"
+   },
+   "regex": "postgres\\-tests \\(6\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "prisma-version": 6
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/pureartisan/prisma-prefixed-ids/57a3fcc137b7057fd46139931c1287839e3a4e26/package.json#L37",
+  "https://raw.githubusercontent.com/pureartisan/prisma-prefixed-ids/57a3fcc137b7057fd46139931c1287839e3a4e26/jest.config.cjs",
+  "config without a serial key"
+ ]
+}

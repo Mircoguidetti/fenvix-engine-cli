@@ -1,0 +1,18 @@
+{
+ "repo": "verifywise-ai/verifywise",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-tests",
+   "name": "Playwright E2E Tests (shard ${{ matrix.shard }}/${{ matrix.total }})",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 5 jobs",
+   "evidence": "https://raw.githubusercontent.com/verifywise-ai/verifywise/2d0b63e7c6182fd87e527ad4cdd1121cab8abad8/.github/workflows/e2e-tests.yml",
+   "regex": "Playwright\\ E2E\\ Tests\\ \\(shard\\ .*?/.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 5
+  }
+ ]
+}

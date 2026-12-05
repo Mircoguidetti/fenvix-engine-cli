@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/everybody-eats-nz/volunteer-portal/d921eeeb9d80c6f07a0f93cc6243beedefb37387/.github/workflows/ci.yml#L45 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/everybody-eats-nz/volunteer-portal/d921eeeb9d80c6f07a0f93cc6243beedefb37387/.github/workflows/ci.yml#L106 step: npm run test:run",
+     "https://raw.githubusercontent.com/everybody-eats-nz/volunteer-portal/d921eeeb9d80c6f07a0f93cc6243beedefb37387/web/package.json#L15 test:run: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:run",
+   "library": null,
+   "app_test": "test target: `npm run test:run` in web",
+   "step_env": {},
+   "env": {},
+   "regex": "lint",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/everybody-eats-nz/volunteer-portal/d921eeeb9d80c6f07a0f93cc6243beedefb37387/web/package.json#L15",
+  "https://raw.githubusercontent.com/everybody-eats-nz/volunteer-portal/d921eeeb9d80c6f07a0f93cc6243beedefb37387/web/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

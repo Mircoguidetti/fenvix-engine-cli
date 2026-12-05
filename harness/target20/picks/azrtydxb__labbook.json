@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/azrtydxb/labbook/160ab139be2599b1545a877dea98754556188c15/.github/workflows/ci.yml#L60 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/azrtydxb/labbook/160ab139be2599b1545a877dea98754556188c15/.github/workflows/ci.yml#L76 step: npm run test:integration",
+     "https://raw.githubusercontent.com/azrtydxb/labbook/160ab139be2599b1545a877dea98754556188c15/package.json#L18 test:integration: vitest run test/api.test.ts test/baselines.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:ci@postgres:5432/postgres"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/azrtydxb/labbook/160ab139be2599b1545a877dea98754556188c15/vitest.config.ts#L8",
+  "https://raw.githubusercontent.com/azrtydxb/labbook/160ab139be2599b1545a877dea98754556188c15/vitest.config.ts#L8",
+  ""
+ ]
+}

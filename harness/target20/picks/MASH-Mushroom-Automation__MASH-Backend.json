@@ -1,0 +1,72 @@
+{
+ "workflow_file": "api-testing.yml",
+ "workflow_path": ".github/workflows/api-testing.yml",
+ "test_workflow_file": ".github/workflows/api-testing.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ Automated\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-tests",
+   "name": "API Automated Tests",
+   "postgres": "https://raw.githubusercontent.com/MASH-Mushroom-Automation/MASH-Backend/6c1ca6a33e2e86e49caf390e74b7893efe7cf7ab/.github/workflows/api-testing.yml#L20 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MASH-Mushroom-Automation/MASH-Backend/6c1ca6a33e2e86e49caf390e74b7893efe7cf7ab/.github/workflows/api-testing.yml#L87 step: npm run test:unit",
+     "https://raw.githubusercontent.com/MASH-Mushroom-Automation/MASH-Backend/6c1ca6a33e2e86e49caf390e74b7893efe7cf7ab/package.json#L23 test:unit: jest --testPathPattern=\\.spec\\.ts$"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:unit",
+   "library": null,
+   "app_test": "test target: `npm run test:unit` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://testuser:testpassword@localhost:5432/mash_test?schema=public",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "API\\ Automated\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ],
+  [
+   "coverage-report.yml",
+   ".github/workflows/coverage-report.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/MASH-Mushroom-Automation/MASH-Backend/6c1ca6a33e2e86e49caf390e74b7893efe7cf7ab/package.json#L23",
+  "https://raw.githubusercontent.com/MASH-Mushroom-Automation/MASH-Backend/6c1ca6a33e2e86e49caf390e74b7893efe7cf7ab/package.json",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migrations,\\ banco\\ e\\ autentica\u00e7\u00e3o\\ \\(PostgreSQL\\ 16\\ \\+\\ Keycloak\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "banco",
+   "name": "Migrations, banco e autentica\u00e7\u00e3o (PostgreSQL 16 + Keycloak)",
+   "postgres": "https://raw.githubusercontent.com/nett-tecnologia/NETT-Licita-Intelligence/e42c908f9cbfaebdbd94dbf41ffbb5e01b29b03f/.github/workflows/ci.yml#L76 services.postgres.image postgres:16.10-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nett-tecnologia/NETT-Licita-Intelligence/e42c908f9cbfaebdbd94dbf41ffbb5e01b29b03f/.github/workflows/ci.yml#L104 step: npm run test:db",
+     "https://raw.githubusercontent.com/nett-tecnologia/NETT-Licita-Intelligence/e42c908f9cbfaebdbd94dbf41ffbb5e01b29b03f/package.json#L18 test:db: tsx --test src/server/db/db.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:db",
+   "library": null,
+   "app_test": "test target: `npm run test:db` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL_SUPERUSER": "postgres://postgres:postgres_ci@localhost:5432/postgres",
+    "DB_NAME": "nett_licita_ci",
+    "DB_APP_PASSWORD": "app_ci",
+    "DB_MIGRATOR_PASSWORD": "migrator_ci",
+    "DATABASE_URL_MIGRATOR": "postgres://nett_migrator:migrator_ci@localhost:5432/nett_licita_ci",
+    "DATABASE_URL_TEST": "postgres://nett_app:app_ci@localhost:5432/nett_licita_ci",
+    "KEYCLOAK_TEST": "1"
+   },
+   "regex": "Migrations,\\ banco\\ e\\ autentica\u00e7\u00e3o\\ \\(PostgreSQL\\ 16\\ \\+\\ Keycloak\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/nett-tecnologia/NETT-Licita-Intelligence/e42c908f9cbfaebdbd94dbf41ffbb5e01b29b03f/package.json#L18",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "workflow_file": "test-web.yml",
+ "workflow_path": ".github/workflows/test-web.yml",
+ "test_workflow_file": ".github/workflows/test-web.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "web\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/usesend/useSend/adc05bfca2b8ce46f5d2c472642bd1e893e03550/.github/workflows/test-web.yml#L45 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/usesend/useSend/adc05bfca2b8ce46f5d2c472642bd1e893e03550/.github/workflows/test-web.yml#L103 step: pnpm --filter=web test:unit",
+     "https://raw.githubusercontent.com/usesend/useSend/adc05bfca2b8ce46f5d2c472642bd1e893e03550/apps/web/package.json#L14 test:unit: vitest run -c vitest.unit.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter=web test:unit",
+   "library": null,
+   "app_test": "test target: `pnpm --filter=web test:unit` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "NEXTAUTH_URL": "http://localhost:3000",
+    "NEXTAUTH_SECRET": "test-secret",
+    "DATABASE_URL": "postgresql://usesend:password@127.0.0.1:5432/usesend_test",
+    "REDIS_URL": "redis://127.0.0.1:6379/15",
+    "AWS_ACCESS_KEY_ID": "test-access-key",
+    "AWS_SECRET_ACCESS_KEY": "test-secret-key",
+    "AWS_DEFAULT_REGION": "us-east-1",
+    "NEXT_PUBLIC_IS_CLOUD": "true",
+    "API_RATE_LIMIT": "2",
+    "AUTH_EMAIL_RATE_LIMIT": "5",
+    "RUN_INTEGRATION": "true",
+    "SKIP_ENV_VALIDATION": "true"
+   },
+   "regex": "web\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/usesend/useSend/adc05bfca2b8ce46f5d2c472642bd1e893e03550/apps/web/package.json#L14",
+  "https://raw.githubusercontent.com/usesend/useSend/adc05bfca2b8ce46f5d2c472642bd1e893e03550/apps/web/vitest.unit.config.ts",
+  "config without a serial key"
+ ]
+}

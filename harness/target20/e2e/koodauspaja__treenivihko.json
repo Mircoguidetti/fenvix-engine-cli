@@ -1,0 +1,18 @@
+{
+ "repo": "koodauspaja/treenivihko",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Build and end-to-end",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: WORKERS",
+   "evidence": "https://raw.githubusercontent.com/koodauspaja/treenivihko/71e6297a904c97fd0b4481a1ec12e0dc4ab5fa0c/playwright.config.ts",
+   "regex": "Build\\ and\\ end\\-to\\-end( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

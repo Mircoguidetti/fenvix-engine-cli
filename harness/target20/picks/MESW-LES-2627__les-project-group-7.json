@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration Tests (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-7/80c5ce9b963645ef749235dc85f46080bec36d0b/.github/workflows/ci.yml#L70 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-7/80c5ce9b963645ef749235dc85f46080bec36d0b/.github/workflows/ci.yml#L109 step: npm run test:integration",
+     "https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-7/80c5ce9b963645ef749235dc85f46080bec36d0b/package.json#L16 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/tripbook_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/tripbook_test"
+   },
+   "regex": "Integration\\ Tests\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-7/80c5ce9b963645ef749235dc85f46080bec36d0b/package.json#L16",
+  "https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-7/80c5ce9b963645ef749235dc85f46080bec36d0b/vitest.integration.config.ts",
+  "config without a serial key"
+ ]
+}

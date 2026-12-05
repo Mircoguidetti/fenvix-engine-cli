@@ -1,0 +1,71 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "\ud83d\udd17\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "\ud83d\udd17 Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/jardimdesoftware/qualeider/c99a271c85af26a5fbb829f1bd7a65e032a7a7ae/.github/workflows/backend-ci.yml#L233 services.postgres.image postgres:15-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jardimdesoftware/qualeider/c99a271c85af26a5fbb829f1bd7a65e032a7a7ae/.github/workflows/backend-ci.yml#L271 step: npm run test:integration -- --ci --passWithNoTests",
+     "https://raw.githubusercontent.com/jardimdesoftware/qualeider/c99a271c85af26a5fbb829f1bd7a65e032a7a7ae/backend/package.json#L23 test:integration: jest --config jest.integration.config.ts --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration -- --ci --passWithNoTests",
+   "library": null,
+   "app_test": "test target: `npm run test:integration -- --ci --passWithNoTests` in backend",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/qualeider_test",
+    "NODE_ENV": "test",
+    "JWT_SECRET": "test-secret-key-for-ci",
+    "JWT_EXPIRATION": "24h"
+   },
+   "env": {
+    "HUSKY": "0",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/qualeider_test",
+    "NODE_ENV": "test",
+    "JWT_SECRET": "test-secret-key-for-ci",
+    "JWT_EXPIRATION": "24h"
+   },
+   "regex": "\ud83d\udd17\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/jardimdesoftware/qualeider/c99a271c85af26a5fbb829f1bd7a65e032a7a7ae/backend/package.json#L23",
+  "",
+  ""
+ ]
+}

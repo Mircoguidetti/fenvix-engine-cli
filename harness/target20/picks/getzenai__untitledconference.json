@@ -1,0 +1,59 @@
+{
+ "workflow_file": "lint_and_test.yaml",
+ "workflow_path": ".github/workflows/lint_and_test.yaml",
+ "test_workflow_file": ".github/workflows/lint_and_test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/getzenai/untitledconference/b76e97646a3c0422397461f16a6a801330d2baa4/.github/workflows/lint_and_test.yaml#L154 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/getzenai/untitledconference/b76e97646a3c0422397461f16a6a801330d2baa4/.github/workflows/lint_and_test.yaml#L251 step: npm run test:integration",
+     "https://raw.githubusercontent.com/getzenai/untitledconference/b76e97646a3c0422397461f16a6a801330d2baa4/package.json#L24 test:integration: node scripts/test/with-isolated-db.mjs -- vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/getzenai/untitledconference/b76e97646a3c0422397461f16a6a801330d2baa4/vite.config.ts#L36",
+  "https://raw.githubusercontent.com/getzenai/untitledconference/b76e97646a3c0422397461f16a6a801330d2baa4/vite.config.ts#L36",
+  ""
+ ]
+}

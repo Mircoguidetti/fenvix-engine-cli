@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ Typecheck\\ \\&\\ Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Lint, Typecheck & Build",
+   "postgres": "https://raw.githubusercontent.com/FMAT-Restaurant/Floor-Module/87ffdea63d6e30b0e0aeb10f784a8bb94165b2cc/.github/workflows/ci.yml#L30 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FMAT-Restaurant/Floor-Module/87ffdea63d6e30b0e0aeb10f784a8bb94165b2cc/.github/workflows/ci.yml#L74 step: pnpm run test:cov",
+     "https://raw.githubusercontent.com/FMAT-Restaurant/Floor-Module/87ffdea63d6e30b0e0aeb10f784a8bb94165b2cc/package.json#L15 test:cov: turbo run test:cov",
+     "https://raw.githubusercontent.com/FMAT-Restaurant/Floor-Module/87ffdea63d6e30b0e0aeb10f784a8bb94165b2cc/apps/api/package.json#L17 test:cov: jest --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test:cov",
+   "library": null,
+   "app_test": "test target: `pnpm run test:cov` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/floor_module_db?schema=public",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}"
+   },
+   "regex": "Lint,\\ Typecheck\\ \\&\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/FMAT-Restaurant/Floor-Module/87ffdea63d6e30b0e0aeb10f784a8bb94165b2cc/apps/api/package.json#L17",
+  "https://raw.githubusercontent.com/FMAT-Restaurant/Floor-Module/87ffdea63d6e30b0e0aeb10f784a8bb94165b2cc/apps/api/jest.config.js",
+  "config without a serial key"
+ ]
+}

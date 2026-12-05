@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "calidad"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "calidad",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PINGESO-CIVIL/BookingMicroservice/239120f685e642284137774215beae93ce1acc1d/.github/workflows/ci.yml#L61 compose step: docker compose up (postgres image in docker-compose.yaml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PINGESO-CIVIL/BookingMicroservice/239120f685e642284137774215beae93ce1acc1d/.github/workflows/ci.yml#L56 step: TZ=UTC pnpm --dir apps/web exec vitest run tests/contracts.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "TZ=UTC pnpm --dir apps/web exec vitest run tests/contracts.test.ts",
+   "library": null,
+   "app_test": "test target: `TZ=UTC pnpm --dir apps/web exec vitest run tests/contracts.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "API_ENV": "dev",
+    "FRONTEND_URL": "http://127.0.0.1:5190",
+    "BOOKING_DB_PASSWORD": "ci-ephemeral-postgres-password",
+    "BOOKING_PLAYWRIGHT_URL": "http://127.0.0.1:5190",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha || github.event.before }}"
+   },
+   "regex": "calidad",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/PINGESO-CIVIL/BookingMicroservice/239120f685e642284137774215beae93ce1acc1d/.github/workflows/ci.yml#L56",
+  "",
+  ""
+ ]
+}

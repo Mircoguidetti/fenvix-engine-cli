@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests \\(20\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "release",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/Fotetsa/hullbay/5eadf74beeda8a1e7c72294c44c17e0ea163d133/.github/workflows/ci.yml#L43 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Fotetsa/hullbay/5eadf74beeda8a1e7c72294c44c17e0ea163d133/.github/workflows/ci.yml#L84 step: npm run test --workspace @hullbay/api",
+     "https://raw.githubusercontent.com/Fotetsa/hullbay/5eadf74beeda8a1e7c72294c44c17e0ea163d133/packages/api/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test --workspace @hullbay/api",
+   "library": null,
+   "app_test": "test target: `npm run test --workspace @hullbay/api` in .",
+   "step_env": {
+    "NODE_ENV": "test",
+    "BACKUP_DB_INTEGRATION": "1",
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/test_db",
+    "JWT_SECRET": "test-secret-for-ci-only"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/test_db",
+    "NODE_ENV": "test",
+    "BACKUP_DB_INTEGRATION": "1",
+    "JWT_SECRET": "test-secret-for-ci-only"
+   },
+   "regex": "Tests \\(20\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 20
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Fotetsa/hullbay/5eadf74beeda8a1e7c72294c44c17e0ea163d133/packages/api/vitest.config.ts#L14",
+  "https://raw.githubusercontent.com/Fotetsa/hullbay/5eadf74beeda8a1e7c72294c44c17e0ea163d133/packages/api/vitest.config.ts#L14",
+  ""
+ ]
+}

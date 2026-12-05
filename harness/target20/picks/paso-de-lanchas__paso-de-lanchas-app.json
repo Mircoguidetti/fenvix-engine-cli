@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ tipos,\\ pruebas\\ y\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Lint, tipos, pruebas y build",
+   "postgres": "https://raw.githubusercontent.com/paso-de-lanchas/paso-de-lanchas-app/96c928e4c2571c2e0e3c1f93050878e7cb2fab0e/.github/workflows/ci.yml#L26 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/paso-de-lanchas/paso-de-lanchas-app/96c928e4c2571c2e0e3c1f93050878e7cb2fab0e/.github/workflows/ci.yml#L69 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/paso-de-lanchas/paso-de-lanchas-app/96c928e4c2571c2e0e3c1f93050878e7cb2fab0e/package.json#L17 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://paso:paso_ci@localhost:5432/paso_lanchas_ci?schema=public",
+    "DATABASE_URL_TEST": "postgresql://paso:paso_ci@localhost:5432/paso_lanchas_ci?schema=public",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "QR_SIGNING_SECRET": "ci-clave-solo-para-pruebas-0123456789abcdef"
+   },
+   "regex": "Lint,\\ tipos,\\ pruebas\\ y\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/paso-de-lanchas/paso-de-lanchas-app/96c928e4c2571c2e0e3c1f93050878e7cb2fab0e/package.json#L17",
+  "https://raw.githubusercontent.com/paso-de-lanchas/paso-de-lanchas-app/96c928e4c2571c2e0e3c1f93050878e7cb2fab0e/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "database-validation.yml",
+ "workflow_path": ".github/workflows/database-validation.yml",
+ "test_workflow_file": ".github/workflows/database-validation.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migrate\\ from\\ zero\\ and\\ verify\\ isolation"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrate-and-isolate",
+   "name": "Migrate from zero and verify isolation",
+   "postgres": "https://raw.githubusercontent.com/freeflowmortgage/FreeFlow/bc013721440275560574d2029846b413f066e34c/.github/workflows/database-validation.yml#L28 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/freeflowmortgage/FreeFlow/bc013721440275560574d2029846b413f066e34c/.github/workflows/database-validation.yml#L99 step: pnpm --dir apps/underwriter-portal exec tsx --test src/server/database/*.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --dir apps/underwriter-portal exec tsx --test src/server/database/*.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --dir apps/underwriter-portal exec tsx --test src/server/database/*.integration.test.ts` in .",
+   "step_env": {
+    "DATABASE_URL": "${{ env.APP_DATABASE_URL }}"
+   },
+   "env": {
+    "ADMIN_DATABASE_URL": "postgresql://postgres:postgres-validation-only@localhost:5432/freeflow_validation",
+    "MIGRATOR_DATABASE_URL": "postgresql://freeflow_migrator_ci:migrator-validation-only@localhost:5432/freeflow_validation",
+    "APP_DATABASE_URL": "postgresql://freeflow_app_ci:app-validation-only@localhost:5432/freeflow_validation",
+    "WORKER_DATABASE_URL": "postgresql://freeflow_worker_ci:worker-validation-only@localhost:5432/freeflow_validation",
+    "DATABASE_URL": "${{ env.WORKER_DATABASE_URL }}"
+   },
+   "regex": "Migrate\\ from\\ zero\\ and\\ verify\\ isolation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/freeflowmortgage/FreeFlow/bc013721440275560574d2029846b413f066e34c/.github/workflows/database-validation.yml#L99",
+  "",
+  ""
+ ]
+}

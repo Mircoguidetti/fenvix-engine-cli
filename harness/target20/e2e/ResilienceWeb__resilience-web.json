@@ -1,0 +1,18 @@
+{
+ "repo": "ResilienceWeb/resilience-web",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "test",
+   "name": "Playwright",
+   "file": ".github/workflows/playwright.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/ResilienceWeb/resilience-web/db7d4d510ab3cba9d487aa0039dcb058cb1ef319/playwright.config.ts",
+   "regex": "Playwright( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

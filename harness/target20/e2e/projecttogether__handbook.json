@@ -1,0 +1,18 @@
+{
+ "repo": "projecttogether/handbook",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end with Keycloak",
+   "file": ".github/workflows/ci.yaml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/projecttogether/handbook/dedee5edc714d30455fadd0f78d3e69c4be2ae73/.github/workflows/ci.yaml",
+   "regex": "End\\-to\\-end\\ with\\ Keycloak( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

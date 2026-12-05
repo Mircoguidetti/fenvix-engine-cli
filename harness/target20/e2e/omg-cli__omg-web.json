@@ -1,0 +1,18 @@
+{
+ "repo": "omg-cli/omg-web",
+ "jobs": [
+  {
+   "job_id": "e2e-anonymous",
+   "name": "e2e-anonymous",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/omg-cli/omg-web/24c7100bcdd27a00d6060d83cb818da629a50c2d/.github/workflows/ci.yml",
+   "regex": "e2e\\-anonymous( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

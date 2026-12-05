@@ -1,0 +1,63 @@
+{
+ "workflow_file": "web-checks.yml",
+ "workflow_path": ".github/workflows/web-checks.yml",
+ "test_workflow_file": ".github/workflows/web-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "web"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "feature/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/katteni-kaihatu/tonarium-prototype/c3a2c5d4da55986ff5b8db1e56174fff9ad7b410/.github/workflows/web-checks.yml#L22 services.postgres.image postgres:17.10-alpine3.23",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/katteni-kaihatu/tonarium-prototype/c3a2c5d4da55986ff5b8db1e56174fff9ad7b410/.github/workflows/web-checks.yml#L55 step: npm run test:changelog",
+     "https://raw.githubusercontent.com/katteni-kaihatu/tonarium-prototype/c3a2c5d4da55986ff5b8db1e56174fff9ad7b410/package.json#L55 test:changelog: node --test scripts/check-changelog.test.mjs scripts/changelog.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:changelog",
+   "library": null,
+   "app_test": "test target: `npm run test:changelog` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://tonarium:tonarium@localhost:5432/tonarium",
+    "CHANGELOG_BASE": "${{ github.event.pull_request.base.sha || format('{0}^', github.sha) }}",
+    "CHANGELOG_MODE": "${{ github.event_name == 'pull_request' && (github.base_ref == 'develop' || startsWith(github.base_ref, 'feature/')) && github.head_ref != 'main' && 'develop' || 'main' }}",
+    "PR_BASE_SHA": "${{ github.event.pull_request.base.sha }}"
+   },
+   "regex": "web",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/katteni-kaihatu/tonarium-prototype/c3a2c5d4da55986ff5b8db1e56174fff9ad7b410/package.json#L55",
+  "",
+  ""
+ ]
+}

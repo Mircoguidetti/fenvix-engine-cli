@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-and\\-build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-and-build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DEPI-ecom/ecom-catalog/74ab9942793adaa52eaf1f2b354b63617c0d8ab2/.github/workflows/ci.yml#L17 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DEPI-ecom/ecom-catalog/74ab9942793adaa52eaf1f2b354b63617c0d8ab2/.github/workflows/ci.yml#L46 step: npm run test:coverage -- --coverage.reporter=text --coverage.reporter=lcov",
+     "https://raw.githubusercontent.com/DEPI-ecom/ecom-catalog/74ab9942793adaa52eaf1f2b354b63617c0d8ab2/package.json#L14 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage -- --coverage.reporter=text --coverage.reporter=lcov",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage -- --coverage.reporter=text --coverage.reporter=lcov` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://marketly:marketly_ci_password@localhost:5432/catalog_db",
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}"
+   },
+   "regex": "test\\-and\\-build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/DEPI-ecom/ecom-catalog/74ab9942793adaa52eaf1f2b354b63617c0d8ab2/package.json#L14",
+  "https://raw.githubusercontent.com/DEPI-ecom/ecom-catalog/74ab9942793adaa52eaf1f2b354b63617c0d8ab2/vitest.config.js",
+  "config without a serial key"
+ ]
+}

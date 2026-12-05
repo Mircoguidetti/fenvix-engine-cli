@@ -1,0 +1,77 @@
+{
+ "workflow_file": "frontend.yml",
+ "workflow_path": ".github/workflows/frontend.yml",
+ "test_workflow_file": ".github/workflows/frontend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "frontend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "frontend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Atomx-Solutions/rrit/95ea543b8c99dca30d7f14de95c1f228d2076183/.github/workflows/frontend.yml#L14 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Atomx-Solutions/rrit/95ea543b8c99dca30d7f14de95c1f228d2076183/.github/workflows/frontend.yml#L88 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Atomx-Solutions/rrit/95ea543b8c99dca30d7f14de95c1f228d2076183/package.json#L28 test:integration: npm run test:integration --workspace apps/web",
+     "https://raw.githubusercontent.com/Atomx-Solutions/rrit/95ea543b8c99dca30d7f14de95c1f228d2076183/apps/web/package.json#L26 test:integration: vitest run tests/integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Atomx-Solutions/rrit/95ea543b8c99dca30d7f14de95c1f228d2076183/.github/workflows/frontend.yml#L134 step `Start production server`: nohup node apps/web/.output/server/index.mjs > apps/web/production-server.log 2>&1 &",
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "${{ secrets.SUPABASE_DATABASE_URL }}",
+    "APP_URL": "http://127.0.0.1:3000",
+    "HOST": "127.0.0.1",
+    "PORT": "3000",
+    "AUTH_REQUIRE_EMAIL_VERIFICATION": "false",
+    "TRIAL_HASH_KEY": "ci-only-trial-hash-key-at-least-thirty-two-characters",
+    "META_TOKEN_KEY": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+    "MEDIA_SIGNING_KEY": "ci-only-media-signing-key-at-least-thirty-two-characters",
+    "PUBLISHING_ENABLED": "false",
+    "SUPABASE_URL": "${{ secrets.SUPABASE_URL }}",
+    "SUPABASE_KEY": "${{ secrets.SUPABASE_KEY }}",
+    "NUXT_PUBLIC_SUPABASE_URL": "${{ secrets.SUPABASE_URL }}",
+    "NUXT_PUBLIC_SUPABASE_KEY": "${{ secrets.SUPABASE_KEY }}",
+    "SUPABASE_SERVICE_ROLE_KEY": "${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}",
+    "SUPABASE_DATABASE_URL": "${{ secrets.SUPABASE_DATABASE_URL }}",
+    "MEDIA_BUCKET": "assets",
+    "MAINTENANCE_ENABLED": "false",
+    "TEST_BASE_URL": "http://127.0.0.1:3000"
+   },
+   "regex": "frontend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Atomx-Solutions/rrit/95ea543b8c99dca30d7f14de95c1f228d2076183/apps/web/vitest.config.ts#L16",
+  "https://raw.githubusercontent.com/Atomx-Solutions/rrit/95ea543b8c99dca30d7f14de95c1f228d2076183/apps/web/vitest.config.ts#L16",
+  ""
+ ]
+}

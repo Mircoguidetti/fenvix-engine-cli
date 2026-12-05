@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/UseKuriko/kuriko/c2ad2c5707e79d7492aabab85fa6622e572519a5/.github/workflows/ci.yml#L59 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UseKuriko/kuriko/c2ad2c5707e79d7492aabab85fa6622e572519a5/.github/workflows/ci.yml#L61 step: npm run test:integration",
+     "https://raw.githubusercontent.com/UseKuriko/kuriko/c2ad2c5707e79d7492aabab85fa6622e572519a5/package.json#L26 test:integration: node --test --test-concurrency=1 \"test/integration/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/UseKuriko/kuriko/c2ad2c5707e79d7492aabab85fa6622e572519a5/package.json#L26",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/make-my-event/makemyevent/15db1e15dfb500985cdf8597f85934b2a601d22a/.github/workflows/ci.yml#L22 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/make-my-event/makemyevent/15db1e15dfb500985cdf8597f85934b2a601d22a/.github/workflows/ci.yml#L178 step: pnpm -r --if-present test",
+     "https://raw.githubusercontent.com/make-my-event/makemyevent/15db1e15dfb500985cdf8597f85934b2a601d22a/package.json#L24 test: turbo run test",
+     "https://raw.githubusercontent.com/make-my-event/makemyevent/15db1e15dfb500985cdf8597f85934b2a601d22a/apps/web/package.json#L12 test: node --test \"src/**/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm -r --if-present test",
+   "library": null,
+   "app_test": "test target: `pnpm -r --if-present test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_REDIS_URL": "redis://localhost:6379",
+    "DATABASE_URL": "postgresql://app_login:${{ secrets.CI_POSTGRES_PASSWORD }}@localhost:5432/makemyevent_ci",
+    "DIRECT_URL": "postgresql://postgres:${{ secrets.CI_POSTGRES_PASSWORD }}@localhost:5432/makemyevent_ci",
+    "RUN_DB_TESTS": "1",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+    "SUPABASE_URL": "https://example.supabase.co",
+    "SUPABASE_SECRET_KEY": "sb_secret_placeholder_for_ci",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://example.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_placeholder_for_ci",
+    "RESEND_API_KEY": "test-resend-api-key",
+    "EMAIL_FROM": "test@example.com",
+    "GITLEAKS_VERSION": "8.30.1",
+    "GITLEAKS_SHA256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+    "BASE": "${{ github.event.pull_request.base.sha || github.event.before }}",
+    "HEAD": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "LOGIN_PASSWORD": "${{ secrets.CI_POSTGRES_PASSWORD }}"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/make-my-event/makemyevent/15db1e15dfb500985cdf8597f85934b2a601d22a/apps/web/package.json#L12",
+  "",
+  ""
+ ]
+}

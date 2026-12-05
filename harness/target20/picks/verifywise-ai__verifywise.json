@@ -1,0 +1,78 @@
+{
+ "workflow_file": "backend-checks.yml",
+ "workflow_path": ".github/workflows/backend-checks.yml",
+ "test_workflow_file": ".github/workflows/backend-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tenant\\ Isolation\\ Integration\\ Tests\\ \\(isolation\\-matrix.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tenant-isolation-tests",
+   "name": "Tenant Isolation Integration Tests (${{ matrix.suite }}${{ matrix.rls == 'on' && ', RLS enforced' || '' }})",
+   "postgres": "https://raw.githubusercontent.com/verifywise-ai/verifywise/2d0b63e7c6182fd87e527ad4cdd1121cab8abad8/.github/workflows/backend-checks.yml#L212 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/verifywise-ai/verifywise/2d0b63e7c6182fd87e527ad4cdd1121cab8abad8/.github/workflows/backend-checks.yml#L309 step: npm run test:smoke",
+     "https://raw.githubusercontent.com/verifywise-ai/verifywise/2d0b63e7c6182fd87e527ad4cdd1121cab8abad8/Servers/package.json#L8 test:smoke: jest --config jest.config.js --globalSetup=\"<rootDir>/tests/integration/globalSetup.js\" --testPathPatterns=deadline-summary --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:smoke",
+   "library": null,
+   "app_test": "test target: `npm run test:smoke` in Servers",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_NAME": "verifywise_test",
+    "NODE_ENV": "test",
+    "SUPERADMIN_EMAIL": "super@local.dev",
+    "SUPERADMIN_PASSWORD": "Super123!",
+    "JWT_SECRET": "test-jwt-secret-key-for-testing-only",
+    "REFRESH_TOKEN_SECRET": "test-refresh-secret-key-for-testing-only",
+    "ENCRYPTION_KEY": "default-key-change-this-in-production-32chars!!",
+    "DB_APP_PASSWORD": "test-app-role-password-for-ci",
+    "RLS_ENFORCEMENT_ENABLED": "${{ matrix.rls == 'on' && 'true' || '' }}",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Tenant\\ Isolation\\ Integration\\ Tests\\ \\(isolation\\-matrix.*?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "suite": "isolation-matrix",
+     "rls": false
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/verifywise-ai/verifywise/2d0b63e7c6182fd87e527ad4cdd1121cab8abad8/Servers/package.json#L8",
+  "",
+  ""
+ ]
+}

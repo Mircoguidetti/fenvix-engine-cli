@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/spare-cycles/graven/0092c805d708bd25582042bde0429f3312c72b36/.github/workflows/ci.yml#L21 compose step: docker compose up (postgres image in compose.yaml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/spare-cycles/graven/0092c805d708bd25582042bde0429f3312c72b36/.github/workflows/ci.yml#L22 step: bun run test:integration",
+     "https://raw.githubusercontent.com/spare-cycles/graven/0092c805d708bd25582042bde0429f3312c72b36/package.json#L14 test:integration: bunx --bun vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:integration",
+   "library": null,
+   "app_test": "test target: `bun run test:integration` in .",
+   "step_env": {
+    "GRAVEN_POSTGRES_URL": "postgres://graven:graven@localhost:55433/graven",
+    "GRAVEN_MYSQL_URL": "mysql://root:graven@localhost:53306/graven"
+   },
+   "env": {
+    "GRAVEN_POSTGRES_URL": "postgres://graven:graven@localhost:55433/graven",
+    "GRAVEN_MYSQL_URL": "mysql://root:graven@localhost:53306/graven"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/spare-cycles/graven/0092c805d708bd25582042bde0429f3312c72b36/vitest.config.ts#L37",
+  "https://raw.githubusercontent.com/spare-cycles/graven/0092c805d708bd25582042bde0429f3312c72b36/vitest.config.ts#L37",
+  ""
+ ]
+}

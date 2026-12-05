@@ -1,0 +1,18 @@
+{
+ "repo": "CivicTechWR/accessible-housing-portal",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/CivicTechWR/accessible-housing-portal/5cf02d25545894ec17c353dc4c728b249630f878/playwright.config.ts",
+   "regex": "Playwright\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

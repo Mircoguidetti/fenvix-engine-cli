@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/School-of-Company/Expo-Form-Server/a1b3da56abfc20c97dff1dece4bd0f0122773fcc/.github/workflows/ci.yml#L74 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/School-of-Company/Expo-Form-Server/a1b3da56abfc20c97dff1dece4bd0f0122773fcc/.github/workflows/ci.yml#L102 step: pnpm run test:integration",
+     "https://raw.githubusercontent.com/School-of-Company/Expo-Form-Server/a1b3da56abfc20c97dff1dece4bd0f0122773fcc/package.json#L24 test:integration: vitest run --config ./vitest.config.integration.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm run test:integration` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/School-of-Company/Expo-Form-Server/a1b3da56abfc20c97dff1dece4bd0f0122773fcc/package.json#L24",
+  "https://raw.githubusercontent.com/School-of-Company/Expo-Form-Server/a1b3da56abfc20c97dff1dece4bd0f0122773fcc/./vitest.config.integration.ts",
+  "config without a serial key"
+ ]
+}

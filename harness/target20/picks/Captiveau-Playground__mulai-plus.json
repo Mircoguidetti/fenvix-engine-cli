@@ -1,0 +1,100 @@
+{
+ "workflow_file": "production.yml",
+ "workflow_path": ".github/workflows/production.yml",
+ "test_workflow_file": ".github/workflows/production.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Captiveau-Playground/mulai-plus/35491da23a95c9a995bc8ba40c611edcd0a2d1d5/.github/workflows/production.yml#L72 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Captiveau-Playground/mulai-plus/35491da23a95c9a995bc8ba40c611edcd0a2d1d5/.github/workflows/production.yml#L125 step: bun run test:unit",
+     "https://raw.githubusercontent.com/Captiveau-Playground/mulai-plus/35491da23a95c9a995bc8ba40c611edcd0a2d1d5/packages/api/package.json#L16 test:unit: vitest run --exclude 'src/__tests__/integration/**'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:unit",
+   "library": null,
+   "app_test": "test target: `bun run test:unit` in packages/api",
+   "step_env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://test:test@localhost:5433/mulai_plus_test",
+    "BETTER_AUTH_SECRET": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "CORS_ORIGIN": "http://localhost:3000",
+    "GOOGLE_CLIENT_ID": "test",
+    "GOOGLE_CLIENT_SECRET": "test",
+    "R2_ACCOUNT_ID": "test",
+    "R2_ACCESS_KEY_ID": "test",
+    "R2_SECRET_ACCESS_KEY": "test",
+    "R2_BUCKET_NAME": "test",
+    "R2_PUBLIC_URL": "http://test.com",
+    "PAYMENT_API_URL": "http://test.com",
+    "PAYMENT_API_KEY": "test",
+    "UNOSEND_API_KEY": "test",
+    "UNOSEND_FROM_EMAIL": "test@test.com",
+    "RESEND_API_KEY": "re_test",
+    "RESEND_FROM_EMAIL": "test@test.com",
+    "APP_URL": "http://localhost:3000",
+    "ESIGN_SECRET": "test-secret-key-for-unit-testing"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5433/mulai_plus_test",
+    "BETTER_AUTH_SECRET": "${{ secrets.BETTER_AUTH_SECRET }}",
+    "CORS_ORIGIN": "http://localhost:3000",
+    "GOOGLE_CLIENT_ID": "test",
+    "GOOGLE_CLIENT_SECRET": "test",
+    "R2_ACCOUNT_ID": "test",
+    "R2_ACCESS_KEY_ID": "test",
+    "R2_SECRET_ACCESS_KEY": "test",
+    "R2_BUCKET_NAME": "test",
+    "R2_PUBLIC_URL": "http://test.com",
+    "AI_SERVICE_URL": "",
+    "NODE_ENV": "test",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "PAYMENT_API_URL": "http://test.com",
+    "PAYMENT_API_KEY": "test",
+    "UNOSEND_API_KEY": "test",
+    "UNOSEND_FROM_EMAIL": "test@test.com",
+    "RESEND_API_KEY": "re_test",
+    "RESEND_FROM_EMAIL": "test@test.com",
+    "APP_URL": "http://localhost:3000",
+    "ESIGN_SECRET": "test-secret-key-for-unit-testing"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "staging.yml",
+   ".github/workflows/staging.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Captiveau-Playground/mulai-plus/35491da23a95c9a995bc8ba40c611edcd0a2d1d5/packages/api/package.json#L16",
+  "https://raw.githubusercontent.com/Captiveau-Playground/mulai-plus/35491da23a95c9a995bc8ba40c611edcd0a2d1d5/packages/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

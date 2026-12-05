@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SorobanLard/SLBackend/c706d841d912a92dabff874bb3cc0c7eea89b0f6/.github/workflows/ci.yml#L15 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SorobanLard/SLBackend/c706d841d912a92dabff874bb3cc0c7eea89b0f6/.github/workflows/ci.yml#L84 step: npm run test",
+     "https://raw.githubusercontent.com/SorobanLard/SLBackend/c706d841d912a92dabff874bb3cc0c7eea89b0f6/package.json#L20 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/slbackend_test",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "JWT_SECRET": "test-secret",
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/slbackend_test",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "JWT_SECRET": "test-secret",
+    "NODE_ENV": "test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/SorobanLard/SLBackend/c706d841d912a92dabff874bb3cc0c7eea89b0f6/package.json#L20",
+  "https://raw.githubusercontent.com/SorobanLard/SLBackend/c706d841d912a92dabff874bb3cc0c7eea89b0f6/package.json",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Quality\\ Gates"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality-gates",
+   "name": "Quality Gates",
+   "postgres": "https://raw.githubusercontent.com/laparo-coding/hemera/06569d5fdfd4b4967fbb103bf2baa1274ebeacf7/.github/workflows/deploy.yml#L36 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/laparo-coding/hemera/06569d5fdfd4b4967fbb103bf2baa1274ebeacf7/.github/workflows/deploy.yml#L131 step: npm run test:unit:coverage",
+     "https://raw.githubusercontent.com/laparo-coding/hemera/06569d5fdfd4b4967fbb103bf2baa1274ebeacf7/package.json#L34 test:unit:coverage: vitest run tests/unit --environment jsdom --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:unit:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:unit:coverage` in .",
+   "step_env": {
+    "CI": "true"
+   },
+   "env": {
+    "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": "${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}",
+    "CLERK_SECRET_KEY": "${{ secrets.CLERK_SECRET_KEY }}",
+    "STRIPE_SECRET_KEY": "${{ secrets.STRIPE_SECRET_KEY }}",
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/hemera_test",
+    "NEXT_PUBLIC_CLERK_SIGN_IN_URL": "/sign-in",
+    "NEXT_PUBLIC_CLERK_SIGN_UP_URL": "/sign-up",
+    "NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL": "/dashboard",
+    "NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL": "/dashboard",
+    "PGPASSWORD": "postgres",
+    "PGUSER": "postgres",
+    "PGDATABASE": "hemera_test",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "CI": "true",
+    "BUILD_TIME": "${{ env.BUILD_TIME }}"
+   },
+   "regex": "Quality\\ Gates",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/laparo-coding/hemera/06569d5fdfd4b4967fbb103bf2baa1274ebeacf7/vitest.config.ts#L55",
+  "https://raw.githubusercontent.com/laparo-coding/hemera/06569d5fdfd4b4967fbb103bf2baa1274ebeacf7/vitest.config.ts#L55",
+  ""
+ ]
+}

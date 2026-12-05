@@ -1,0 +1,61 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "app"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "app",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/neanderhq/roster/024e135c721030388de0d808cfb7a19e8939f5b2/.github/workflows/check.yml#L30 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/neanderhq/roster/024e135c721030388de0d808cfb7a19e8939f5b2/.github/workflows/check.yml#L59 step: pnpm test:db",
+     "https://raw.githubusercontent.com/neanderhq/roster/024e135c721030388de0d808cfb7a19e8939f5b2/package.json#L17 test:db: vitest run --project db"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:db",
+   "library": null,
+   "app_test": "test target: `pnpm test:db` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://roster_app:postgres@127.0.0.1:5432/roster",
+    "MIGRATION_DATABASE_URL": "postgresql://roster_owner:postgres@127.0.0.1:5432/roster",
+    "TEST_DATABASE_URL": "postgresql://roster_owner:postgres@127.0.0.1:5432/roster"
+   },
+   "regex": "app",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/neanderhq/roster/024e135c721030388de0d808cfb7a19e8939f5b2/vitest.config.ts#L33",
+  "https://raw.githubusercontent.com/neanderhq/roster/024e135c721030388de0d808cfb7a19e8939f5b2/vitest.config.ts#L33",
+  ""
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cnr-isti-vclab/OCRA/a5eb6cfc15e3abc95e3cc2e64ff470988c054100/.github/workflows/test.yml#L31 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cnr-isti-vclab/OCRA/a5eb6cfc15e3abc95e3cc2e64ff470988c054100/.github/workflows/test.yml#L112 step: npm run test:integration",
+     "https://raw.githubusercontent.com/cnr-isti-vclab/OCRA/a5eb6cfc15e3abc95e3cc2e64ff470988c054100/backend/package.json#L22 test:integration: vitest run src/test/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in backend",
+   "step_env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}",
+    "DATABASE_URL_TEST": "${{ env.TEST_DATABASE_URL }}",
+    "MONGO_URL": "mongodb://127.0.0.1:27017/?replicaSet=rs0",
+    "MONGO_AUDIT_DB": "ocra_audit_test",
+    "MONGO_CONTENT_DB": "ocra_content_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://ocra_user:ocra_pass@localhost:5432/ocra_test?schema=public",
+    "POSTGRES_ADMIN_PASSWORD": "postgres",
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}",
+    "DATABASE_URL_TEST": "${{ env.TEST_DATABASE_URL }}",
+    "NODE_ENV": "test",
+    "MONGO_URL": "mongodb://127.0.0.1:27017/?replicaSet=rs0",
+    "MONGO_AUDIT_DB": "ocra_audit_test",
+    "MONGO_CONTENT_DB": "ocra_content_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/cnr-isti-vclab/OCRA/a5eb6cfc15e3abc95e3cc2e64ff470988c054100/backend/vitest.config.ts#L20",
+  "https://raw.githubusercontent.com/cnr-isti-vclab/OCRA/a5eb6cfc15e3abc95e3cc2e64ff470988c054100/backend/vitest.config.ts#L20",
+  ""
+ ]
+}

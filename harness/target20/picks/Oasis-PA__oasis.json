@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "\ud83e\uddea\\ Testes\\ de\\ Integra\u00e7\u00e3o"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "\ud83e\uddea Testes de Integra\u00e7\u00e3o",
+   "postgres": "https://raw.githubusercontent.com/Oasis-PA/oasis/4e8cef5e3f1167d4babda0b2a0f914bed300c858/.github/workflows/ci.yml#L76 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Oasis-PA/oasis/4e8cef5e3f1167d4babda0b2a0f914bed300c858/.github/workflows/ci.yml#L107 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Oasis-PA/oasis/4e8cef5e3f1167d4babda0b2a0f914bed300c858/package.json#L12 test:integration: cross-env NODE_OPTIONS=\"--experimental-vm-modules\" jest --config jest.integration.config.cjs --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/oasis_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/oasis_test"
+   },
+   "regex": "\ud83e\uddea\\ Testes\\ de\\ Integra\u00e7\u00e3o",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Oasis-PA/oasis/4e8cef5e3f1167d4babda0b2a0f914bed300c858/package.json#L12",
+  "",
+  ""
+ ]
+}

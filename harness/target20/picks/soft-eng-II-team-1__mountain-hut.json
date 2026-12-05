@@ -1,0 +1,61 @@
+{
+ "workflow_file": "sonar.yml",
+ "workflow_path": ".github/workflows/sonar.yml",
+ "test_workflow_file": ".github/workflows/sonar.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "SonarQube\\ Analysis"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sonarqube",
+   "name": "SonarQube Analysis",
+   "postgres": "https://raw.githubusercontent.com/soft-eng-II-team-1/mountain-hut/f08b32f368ae43869309c065f20f0f89329c10c7/.github/workflows/sonar.yml#L16 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/soft-eng-II-team-1/mountain-hut/f08b32f368ae43869309c065f20f0f89329c10c7/.github/workflows/sonar.yml#L60 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/soft-eng-II-team-1/mountain-hut/f08b32f368ae43869309c065f20f0f89329c10c7/backend/package.json#L12 test:coverage: cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://MountainHutUser@localhost:5432/MountainHut?schema=public",
+    "SESSION_SECRET": "ci-test-secret",
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}"
+   },
+   "regex": "SonarQube\\ Analysis",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/soft-eng-II-team-1/mountain-hut/f08b32f368ae43869309c065f20f0f89329c10c7/backend/package.json#L12",
+  "",
+  ""
+ ]
+}

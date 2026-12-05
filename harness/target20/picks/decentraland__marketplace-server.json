@@ -1,0 +1,52 @@
+{
+ "workflow_file": "node.yml",
+ "workflow_path": ".github/workflows/node.yml",
+ "test_workflow_file": ".github/workflows/node.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "install"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "install",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/decentraland/marketplace-server/3610bc8ec2de294678673c12800a61b7db9f7304/.github/workflows/node.yml#L11 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/decentraland/marketplace-server/3610bc8ec2de294678673c12800a61b7db9f7304/.github/workflows/node.yml#L42 step: npm run test",
+     "https://raw.githubusercontent.com/decentraland/marketplace-server/3610bc8ec2de294678673c12800a61b7db9f7304/package.json#L15 test: jest --forceExit --detectOpenHandles --coverage --verbose -c jest.config.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "install",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/decentraland/marketplace-server/3610bc8ec2de294678673c12800a61b7db9f7304/package.json#L15",
+  "https://raw.githubusercontent.com/decentraland/marketplace-server/3610bc8ec2de294678673c12800a61b7db9f7304/jest.config.json",
+  "config without a serial key"
+ ]
+}

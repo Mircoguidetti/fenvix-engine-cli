@@ -1,0 +1,43 @@
+{
+ "repo": "Y-resonance/yresonance",
+ "jobs": [
+  {
+   "job_id": "browser-full-stack",
+   "name": "E2E, full stack",
+   "file": ".github/workflows/check.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "blacksmith-4vcpu-ubuntu-2404",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/Y-resonance/yresonance/b87440a98ef466b5644b69677b9a39c308ee82a4/playwright.config.ts",
+   "regex": "E2E,\\ full\\ stack( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "browser-clerk",
+   "name": "E2E, Clerk sign-in",
+   "file": ".github/workflows/check.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "blacksmith-4vcpu-ubuntu-2404",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/Y-resonance/yresonance/b87440a98ef466b5644b69677b9a39c308ee82a4/playwright.config.ts",
+   "regex": "E2E,\\ Clerk\\ sign\\-in( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "smoke",
+   "name": "smoke",
+   "file": ".github/workflows/preview.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "blacksmith-4vcpu-ubuntu-2404",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/Y-resonance/yresonance/b87440a98ef466b5644b69677b9a39c308ee82a4/playwright.config.ts",
+   "regex": "smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

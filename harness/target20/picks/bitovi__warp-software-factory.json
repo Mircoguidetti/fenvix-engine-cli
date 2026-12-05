@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bitovi/warp-software-factory/b22d978d6d466128647bf0d808a859686b2238ed/.github/workflows/ci.yml#L41 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bitovi/warp-software-factory/b22d978d6d466128647bf0d808a859686b2238ed/.github/workflows/ci.yml#L44 step: npm run test:integration",
+     "https://raw.githubusercontent.com/bitovi/warp-software-factory/b22d978d6d466128647bf0d808a859686b2238ed/package.json#L22 test:integration: nx test-integration api",
+     "https://raw.githubusercontent.com/bitovi/warp-software-factory/b22d978d6d466128647bf0d808a859686b2238ed/apps/api/project.json#L67 nx api:test-integration: {\"executor\": \"nx:run-commands\", \"cache\": false, \"options\": {\"command\": \"node --require ts-node/register --require tsconfig-paths/register --test --test-concurre"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "NX_DAEMON": "false",
+    "NX_TUI": "false"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/bitovi/warp-software-factory/b22d978d6d466128647bf0d808a859686b2238ed/apps/api/project.json#L67",
+  "",
+  ""
+ ]
+}

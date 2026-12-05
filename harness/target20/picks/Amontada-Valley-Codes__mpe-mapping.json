@@ -1,0 +1,59 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / api\\ \\(Nest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": "api (Nest)",
+   "postgres": "https://raw.githubusercontent.com/Amontada-Valley-Codes/mpe-mapping/7e96d84c4fbbd601988d801ed99801563208dfaf/.github/workflows/ci.yml#L51 services.postgres.image postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Amontada-Valley-Codes/mpe-mapping/7e96d84c4fbbd601988d801ed99801563208dfaf/.github/workflows/ci.yml#L77 step: npm test",
+     "https://raw.githubusercontent.com/Amontada-Valley-Codes/mpe-mapping/7e96d84c4fbbd601988d801ed99801563208dfaf/backend/package.json#L17 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/ci",
+    "DIRECT_URL": "postgresql://ci:ci@localhost:5432/ci",
+    "MPE_MAPPING_API_URL": "http://localhost:8000",
+    "OPEN_CNPJ_API_URL": "https://api.exemplo.com",
+    "REDIS_TEST_URL": "redis://localhost:6379",
+    "DATABASE_TEST_URL": "postgresql://ci:ci@localhost:5432/ci"
+   },
+   "regex": "ci / api\\ \\(Nest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Amontada-Valley-Codes/mpe-mapping/7e96d84c4fbbd601988d801ed99801563208dfaf/backend/package.json#L17",
+  "https://raw.githubusercontent.com/Amontada-Valley-Codes/mpe-mapping/7e96d84c4fbbd601988d801ed99801563208dfaf/backend/package.json",
+  "config without a serial key"
+ ]
+}

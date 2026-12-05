@@ -1,0 +1,18 @@
+{
+ "repo": "genesis-ai-dev/langquest-next",
+ "jobs": [
+  {
+   "job_id": "web-smoke",
+   "name": "web-smoke",
+   "file": ".github/workflows/guardrails.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/genesis-ai-dev/langquest-next/e98222e1933fc9657451c7afdf0a1afa67b7ddc3/.github/workflows/guardrails.yml",
+   "regex": "web\\-smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

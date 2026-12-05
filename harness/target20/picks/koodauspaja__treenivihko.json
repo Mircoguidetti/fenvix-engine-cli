@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests",
+   "postgres": "https://raw.githubusercontent.com/koodauspaja/treenivihko/71e6297a904c97fd0b4481a1ec12e0dc4ab5fa0c/.github/workflows/ci.yml#L75 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/koodauspaja/treenivihko/71e6297a904c97fd0b4481a1ec12e0dc4ab5fa0c/.github/workflows/ci.yml#L110 step: npm run test:integration",
+     "https://raw.githubusercontent.com/koodauspaja/treenivihko/71e6297a904c97fd0b4481a1ec12e0dc4ab5fa0c/package.json#L21 test:integration: vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:${{ secrets.CI_POSTGRES_PASSWORD }}@localhost:5432/treenivihko_test",
+    "ACTOR": "${{ github.actor }}",
+    "OWNER": "${{ vars.OWNER_USERNAME }}",
+    "COLLABORATOR": "${{ vars.COLLABORATOR_USERNAME }}"
+   },
+   "regex": "Integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/koodauspaja/treenivihko/71e6297a904c97fd0b4481a1ec12e0dc4ab5fa0c/vitest.config.ts#L43",
+  "https://raw.githubusercontent.com/koodauspaja/treenivihko/71e6297a904c97fd0b4481a1ec12e0dc4ab5fa0c/vitest.config.ts#L43",
+  ""
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Type\\ Check,\\ Lint\\ \\&\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "Type Check, Lint & Test",
+   "postgres": "https://raw.githubusercontent.com/KSDRILL-SA/Xkimi-Xa-Mali/5a48d9d7d3b889322bb53180e22fcd84dc13f3f1/.github/workflows/ci.yml#L16 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KSDRILL-SA/Xkimi-Xa-Mali/5a48d9d7d3b889322bb53180e22fcd84dc13f3f1/.github/workflows/ci.yml#L109 step: npm run test",
+     "https://raw.githubusercontent.com/KSDRILL-SA/Xkimi-Xa-Mali/5a48d9d7d3b889322bb53180e22fcd84dc13f3f1/package.json#L17 test: turbo run test",
+     "https://raw.githubusercontent.com/KSDRILL-SA/Xkimi-Xa-Mali/5a48d9d7d3b889322bb53180e22fcd84dc13f3f1/apps/admin/package.json#L11 test: vitest run --config vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in .",
+   "step_env": {},
+   "env": {
+    "DEPLOY_ENV": "ci",
+    "DATABASE_URL": "postgresql://xxm:xxm_test@localhost:5432/xxm_test",
+    "DIRECT_DATABASE_URL": "postgresql://xxm:xxm_test@localhost:5432/xxm_test",
+    "AUTH_SECRET": "test_secret_32_chars_minimum_here_x",
+    "NEXTAUTH_SECRET": "test_secret_32_chars_minimum_here",
+    "NEXTAUTH_URL": "http://localhost:3002",
+    "WEB_INTERNAL_URL": "http://localhost:3000",
+    "ADMIN_API_SECRET": "test_admin_api_secret_32_chars_min",
+    "ENCRYPTION_KEY": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "NETCASH_SERVICE_KEY": "test",
+    "NETCASH_WEBHOOK_SECRET": "test",
+    "NETCASH_API_URL": "https://ws.netcash.co.za/NSWSSX/NetcashTest.asmx",
+    "BULKSMS_USERNAME": "test",
+    "BULKSMS_PASSWORD": "test",
+    "RESEND_API_KEY": "test",
+    "RESEND_FROM_EMAIL": "test@test.com",
+    "INNGEST_EVENT_KEY": "test",
+    "INNGEST_SIGNING_KEY": "test",
+    "UPSTASH_REDIS_REST_URL": "${{ secrets.UPSTASH_REDIS_REST_URL_TEST || 'https://redis.example.invalid' }}",
+    "UPSTASH_REDIS_REST_TOKEN": "${{ secrets.UPSTASH_REDIS_REST_TOKEN_TEST || 'ci-placeholder-token' }}",
+    "BLOB_READ_WRITE_TOKEN": "test",
+    "WHATSAPP_GROUP_LINK": "https://chat.whatsapp.com/test",
+    "NEXT_PUBLIC_WEB_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_SITE_URL": "http://localhost:3001",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_ADMIN_URL": "http://localhost:3002",
+    "NEXT_PUBLIC_WHATSAPP_GROUP_LINK": "https://chat.whatsapp.com/test",
+    "NEXT_PUBLIC_ADMIN_WHATSAPP_NUMBER": "27000000000",
+    "NEXT_PUBLIC_SUPPORT_EMAIL": "support@example.invalid"
+   },
+   "regex": "Type\\ Check,\\ Lint\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/KSDRILL-SA/Xkimi-Xa-Mali/5a48d9d7d3b889322bb53180e22fcd84dc13f3f1/apps/admin/package.json#L11",
+  "https://raw.githubusercontent.com/KSDRILL-SA/Xkimi-Xa-Mali/5a48d9d7d3b889322bb53180e22fcd84dc13f3f1/apps/admin/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Strict\\ persistence\\ against\\ Postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "Strict persistence against Postgres",
+   "postgres": "https://raw.githubusercontent.com/Semi-Professional-Organization/pet-shelter/5712c537ecdd8c6684daea7729e90d4a9cf26bd8/.github/workflows/ci.yml#L117 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Semi-Professional-Organization/pet-shelter/5712c537ecdd8c6684daea7729e90d4a9cf26bd8/.github/workflows/ci.yml#L133 step: npm run test:db",
+     "https://raw.githubusercontent.com/Semi-Professional-Organization/pet-shelter/5712c537ecdd8c6684daea7729e90d4a9cf26bd8/package.json#L28 test:db: cross-env DATABASE_URL=\"postgresql://postgres:postgrespassword@localhost:5432/pet_shelter?schema=public\" vitest run --project integration-db"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:db",
+   "library": null,
+   "app_test": "test target: `npm run test:db` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgrespassword@localhost:5432/pet_shelter?schema=public"
+   },
+   "regex": "Strict\\ persistence\\ against\\ Postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Semi-Professional-Organization/pet-shelter/5712c537ecdd8c6684daea7729e90d4a9cf26bd8/vitest.config.mts#L144",
+  "https://raw.githubusercontent.com/Semi-Professional-Organization/pet-shelter/5712c537ecdd8c6684daea7729e90d4a9cf26bd8/vitest.config.mts#L144",
+  ""
+ ]
+}

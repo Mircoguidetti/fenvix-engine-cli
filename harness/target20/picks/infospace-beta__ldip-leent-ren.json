@@ -1,0 +1,69 @@
+{
+ "workflow_file": "release-checks.yml",
+ "workflow_path": ".github/workflows/release-checks.yml",
+ "test_workflow_file": ".github/workflows/release-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/infospace-beta/ldip-leent-ren/05aef1b7ff00aa6db3e9f899e8e991f235e30172/.github/workflows/release-checks.yml#L10 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/infospace-beta/ldip-leent-ren/05aef1b7ff00aa6db3e9f899e8e991f235e30172/.github/workflows/release-checks.yml#L44 step: node --test tests/*.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/*.test.cjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/*.test.cjs` in frontend",
+   "step_env": {},
+   "env": {
+    "DJANGO_SECRET_KEY": "ci-only-key-never-use-in-production-0000000000000000000000000000",
+    "DB_NAME": "postgres",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "ci-only-password",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_SCHEMA": "public",
+    "SUPABASE_AUTH_ENABLED": "false",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://ci-placeholder.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "ci-public-placeholder",
+    "NEXT_PUBLIC_API_URL": "http://localhost:8000/api",
+    "NEXT_PUBLIC_SITE_URL": "https://ci.smartnest.test"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/infospace-beta/ldip-leent-ren/05aef1b7ff00aa6db3e9f899e8e991f235e30172/.github/workflows/release-checks.yml#L44",
+  "",
+  ""
+ ]
+}

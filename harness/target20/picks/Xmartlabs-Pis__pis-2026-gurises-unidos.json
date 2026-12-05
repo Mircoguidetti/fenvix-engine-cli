@@ -1,0 +1,62 @@
+{
+ "workflow_file": "integration.yml",
+ "workflow_path": ".github/workflows/integration.yml",
+ "test_workflow_file": ".github/workflows/integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "development",
+    "staging",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration",
+   "postgres": "https://raw.githubusercontent.com/Xmartlabs-Pis/pis-2026-gurises-unidos/538d40730f9f37c4762e03664dea13aae96e966b/.github/workflows/integration.yml#L13 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Xmartlabs-Pis/pis-2026-gurises-unidos/538d40730f9f37c4762e03664dea13aae96e966b/.github/workflows/integration.yml#L37 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Xmartlabs-Pis/pis-2026-gurises-unidos/538d40730f9f37c4762e03664dea13aae96e966b/package.json#L15 test:integration: vitest run --config vitest.integration.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "E2E_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/app_e2e",
+    "SEED_USER_PASSWORD": "integration-seed-password",
+    "AUTH_SECRET": "integration-auth-secret"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Xmartlabs-Pis/pis-2026-gurises-unidos/538d40730f9f37c4762e03664dea13aae96e966b/vitest.integration.config.mts#L14",
+  "https://raw.githubusercontent.com/Xmartlabs-Pis/pis-2026-gurises-unidos/538d40730f9f37c4762e03664dea13aae96e966b/vitest.integration.config.mts#L14",
+  ""
+ ]
+}

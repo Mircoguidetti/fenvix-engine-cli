@@ -1,0 +1,18 @@
+{
+ "repo": "FKMTime/FKMTime",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "test_e2e",
+   "name": "E2E (Playwright)",
+   "file": ".github/workflows/test-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/FKMTime/FKMTime/cd8b77d803f5d859de628ad459efd82c435fea65/.github/workflows/test-e2e.yml",
+   "regex": "E2E\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

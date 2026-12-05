@@ -1,0 +1,57 @@
+{
+ "workflow_file": "nexora-hr-payroll-ci.yml",
+ "workflow_path": ".github/workflows/nexora-hr-payroll-ci.yml",
+ "test_workflow_file": ".github/workflows/nexora-hr-payroll-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/xyric-solutions/ERP_Nexora/5cd4005a362bb2cb728e8ff417c44667395a2e7c/.github/workflows/nexora-hr-payroll-ci.yml#L18 services.postgres.image postgres:18.7-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/xyric-solutions/ERP_Nexora/5cd4005a362bb2cb728e8ff417c44667395a2e7c/.github/workflows/nexora-hr-payroll-ci.yml#L70 step: npm run test:unit",
+     "https://raw.githubusercontent.com/xyric-solutions/ERP_Nexora/5cd4005a362bb2cb728e8ff417c44667395a2e7c/package.json#L31 test:unit: vitest run --config vitest.unit.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:unit",
+   "library": null,
+   "app_test": "test target: `npm run test:unit` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/xyric-solutions/ERP_Nexora/5cd4005a362bb2cb728e8ff417c44667395a2e7c/package.json#L31",
+  "https://raw.githubusercontent.com/xyric-solutions/ERP_Nexora/5cd4005a362bb2cb728e8ff417c44667395a2e7c/vitest.unit.config.ts",
+  "config without a serial key"
+ ]
+}

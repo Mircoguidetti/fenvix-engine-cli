@@ -1,0 +1,56 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "verify",
+ "test_job_names": [
+  "Validate\\ tagged\\ commit / verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PrintBench/printbench/5cbe011c5d777bdd47c5bd9cb6df7fa85988bfe6/.github/workflows/ci.yml#L78 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PrintBench/printbench/5cbe011c5d777bdd47c5bd9cb6df7fa85988bfe6/.github/workflows/ci.yml#L105 step: npm run test:release",
+     "https://raw.githubusercontent.com/PrintBench/printbench/5cbe011c5d777bdd47c5bd9cb6df7fa85988bfe6/package.json#L71 test:release: node --test scripts/release-metadata.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:release",
+   "library": null,
+   "app_test": "test target: `npm run test:release` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://printbench:printbench@localhost:5433/printbench",
+    "GH_TOKEN": "${{ github.token }}",
+    "PR_NUMBER": "${{ github.event.pull_request.number }}"
+   },
+   "regex": "Validate\\ tagged\\ commit / verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/PrintBench/printbench/5cbe011c5d777bdd47c5bd9cb6df7fa85988bfe6/package.json#L71",
+  "",
+  ""
+ ]
+}

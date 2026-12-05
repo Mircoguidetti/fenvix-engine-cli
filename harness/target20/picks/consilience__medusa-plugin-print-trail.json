@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/consilience/medusa-plugin-print-trail/76b88e29d77883e934843e4af5b791c168ba6d9c/.github/workflows/ci.yml#L21 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/consilience/medusa-plugin-print-trail/76b88e29d77883e934843e4af5b791c168ba6d9c/.github/workflows/ci.yml#L64 step: npm run test:unit",
+     "https://raw.githubusercontent.com/consilience/medusa-plugin-print-trail/76b88e29d77883e934843e4af5b791c168ba6d9c/package.json#L70 test:unit: TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:unit",
+   "library": null,
+   "app_test": "test target: `npm run test:unit` in .",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "REDIS_URL": "redis://localhost:6379",
+    "PT_DENY_TERMS": "${{ secrets.PT_DENY_TERMS }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/consilience/medusa-plugin-print-trail/76b88e29d77883e934843e4af5b791c168ba6d9c/package.json#L70",
+  "",
+  ""
+ ]
+}

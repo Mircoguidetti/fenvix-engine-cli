@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/omg-cli/omg-web/24c7100bcdd27a00d6060d83cb818da629a50c2d/.github/workflows/ci.yml#L54 services.postgres.image postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/omg-cli/omg-web/24c7100bcdd27a00d6060d83cb818da629a50c2d/.github/workflows/ci.yml#L85 step: npm run test:postgres",
+     "https://raw.githubusercontent.com/omg-cli/omg-web/24c7100bcdd27a00d6060d83cb818da629a50c2d/package.json#L34 test:postgres: node --test --test-timeout=60000 tools/postgres/worker.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:postgres",
+   "library": null,
+   "app_test": "test target: `npm run test:postgres` in .",
+   "step_env": {
+    "OMG_TEST_POSTGRES_PORT": "${{ job.services.postgres.ports[5432] }}"
+   },
+   "env": {
+    "EXPECTED_SOURCE": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "OMG_TEST_POSTGRES_PORT": "${{ job.services.postgres.ports[5432] }}"
+   },
+   "regex": "postgres\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/omg-cli/omg-web/24c7100bcdd27a00d6060d83cb818da629a50c2d/package.json#L34",
+  "",
+  ""
+ ]
+}

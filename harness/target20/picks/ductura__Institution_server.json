@@ -1,0 +1,82 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ i\\ pgTAP\\ \\(.+?/.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "PostgreSQL i pgTAP (${{ matrix.shard }}/${{ strategy.job-total }})",
+   "postgres": "https://raw.githubusercontent.com/ductura/Institution_server/96ebaa60761c7883625cb57fbf5de3e3da737e50/.github/workflows/ci.yml#L316 step: pg_ctl",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ductura/Institution_server/96ebaa60761c7883625cb57fbf5de3e3da737e50/.github/workflows/ci.yml#L459 step: pnpm exec vitest run --project database --shard=\"$SHARD\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/ductura/Institution_server/96ebaa60761c7883625cb57fbf5de3e3da737e50/.github/workflows/ci.yml#L441 step `Lokalni S3 (RustFS 1.0.0, nativno)`: nohup \"$RUNNER_TEMP/rustfs/rustfs\" server --address 127.0.0.1:9100 \"$RUNNER_TEMP/rustfs-data\" \\",
+   "cmd": "pnpm exec vitest run --project database --shard=\"$SHARD\"",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --project database --shard=\"$SHARD\"` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://ductus:ductus-local-only@127.0.0.1:54329/ductura",
+    "LOGS_DATABASE_URL": "postgres://ductus:ductus-logs-local-only@127.0.0.1:54330/ductus_logs",
+    "SHARD": "${{ matrix.shard }}/${{ strategy.job-total }}"
+   },
+   "env": {
+    "PGBIN": "/usr/lib/postgresql/17/bin",
+    "PGPORT": "54329",
+    "PGUSER": "ductus",
+    "PGDATABASE": "ductus_legal",
+    "DUCTUS_NATIVE_PGPORT": "5498",
+    "PGDG_KEY_FINGERPRINT": "B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8",
+    "MAIN_PASSWORD": "ductus-local-only",
+    "DATABASE_URL": "postgres://ductus:ductus-local-only@127.0.0.1:54329/ductura",
+    "LEGAL_DATABASE_URL": "postgres://ductus:ductus-local-only@127.0.0.1:54329/ductus_legal",
+    "LOGS_PASSWORD": "ductus-logs-local-only",
+    "LOGS_DATABASE_URL": "postgres://ductus:ductus-logs-local-only@127.0.0.1:54330/ductus_logs",
+    "RUSTFS_URL": "https://github.com/rustfs/rustfs/releases/download/1.0.0/rustfs-linux-x86_64-gnu-v1.0.0.zip",
+    "RUSTFS_SHA256": "2d5059501745682664c3d345b22274b66079c952fbec7e1ce66980ef4515cd42",
+    "SHARD": "${{ matrix.shard }}/${{ strategy.job-total }}"
+   },
+   "regex": "PostgreSQL\\ i\\ pgTAP\\ \\(.+?/.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "verapdf.yml",
+   ".github/workflows/verapdf.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "sharding (shard), serial per shard: vitest config https://raw.githubusercontent.com/ductura/Institution_server/96ebaa60761c7883625cb57fbf5de3e3da737e50/vitest.config.ts#L63",
+  "https://raw.githubusercontent.com/ductura/Institution_server/96ebaa60761c7883625cb57fbf5de3e3da737e50/vitest.config.ts#L63",
+  "W2-8: shards each run one serial process"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "workflow_file": "integration-tests.yml",
+ "workflow_path": ".github/workflows/integration-tests.yml",
+ "test_workflow_file": ".github/workflows/integration-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/rosettadb/dbt-studio/932bbfb61e552d8a95252f12109accedfa6f83b9/.github/workflows/integration-tests.yml#L15 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rosettadb/dbt-studio/932bbfb61e552d8a95252f12109accedfa6f83b9/.github/workflows/integration-tests.yml#L47 step: npm run test:integration",
+     "https://raw.githubusercontent.com/rosettadb/dbt-studio/932bbfb61e552d8a95252f12109accedfa6f83b9/package.json#L49 test:integration: cross-env NODE_ENV=test jest --config jest.integration.config.js --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {
+    "NODE_ENV": "test",
+    "ELECTRON_DISABLE_GPU": "1",
+    "CI": "True",
+    "TEST_POSTGRES_HOST": "localhost",
+    "TEST_POSTGRES_PORT": "5432",
+    "TEST_POSTGRES_DB": "testdb",
+    "TEST_POSTGRES_USER": "test",
+    "TEST_POSTGRES_PASSWORD": "testpass"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "ELECTRON_DISABLE_GPU": "1",
+    "CI": "True",
+    "TEST_POSTGRES_HOST": "localhost",
+    "TEST_POSTGRES_PORT": "5432",
+    "TEST_POSTGRES_DB": "testdb",
+    "TEST_POSTGRES_USER": "test",
+    "TEST_POSTGRES_PASSWORD": "testpass"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/rosettadb/dbt-studio/932bbfb61e552d8a95252f12109accedfa6f83b9/package.json#L49",
+  "",
+  ""
+ ]
+}

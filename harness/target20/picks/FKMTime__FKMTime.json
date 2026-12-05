@@ -1,0 +1,59 @@
+{
+ "workflow_file": "test-backend.yml",
+ "workflow_path": ".github/workflows/test-backend.yml",
+ "test_workflow_file": ".github/workflows/test-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend \\(24\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test_backend",
+   "name": "Backend",
+   "postgres": "https://raw.githubusercontent.com/FKMTime/FKMTime/cd8b77d803f5d859de628ad459efd82c435fea65/.github/workflows/test-backend.yml#L16 services.postgres.image postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FKMTime/FKMTime/cd8b77d803f5d859de628ad459efd82c435fea65/.github/workflows/test-backend.yml#L92 step: npm run test:scripts",
+     "https://raw.githubusercontent.com/FKMTime/FKMTime/cd8b77d803f5d859de628ad459efd82c435fea65/backend/package.json#L24 test:scripts: node --test scripts/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:scripts",
+   "library": null,
+   "app_test": "test target: `npm run test:scripts` in backend",
+   "step_env": {},
+   "env": {},
+   "regex": "Backend \\(24\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "24.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/FKMTime/FKMTime/cd8b77d803f5d859de628ad459efd82c435fea65/backend/package.json#L24",
+  "",
+  ""
+ ]
+}

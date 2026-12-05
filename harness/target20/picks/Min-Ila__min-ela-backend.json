@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Min-Ila/min-ela-backend/78f765a170dae701da45e3674945add4b482e65a/.github/workflows/ci.yml#L17 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Min-Ila/min-ela-backend/78f765a170dae701da45e3674945add4b482e65a/.github/workflows/ci.yml#L43 step: npm test",
+     "https://raw.githubusercontent.com/Min-Ila/min-ela-backend/78f765a170dae701da45e3674945add4b482e65a/package.json#L20 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "OTP_TEST_REDIS_URL": "redis://127.0.0.1:16379/15",
+    "POSTGRES_TEST_PORT": "15432",
+    "POSTGRES_TEST_PASSWORD": "local-test-only",
+    "STAFF_TEST_REDIS_PORT": "16379",
+    "STAFF_TEST_ADAPTER_DEPENDENCIES": "1"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Min-Ila/min-ela-backend/78f765a170dae701da45e3674945add4b482e65a/package.json#L20",
+  "https://raw.githubusercontent.com/Min-Ila/min-ela-backend/78f765a170dae701da45e3674945add4b482e65a/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

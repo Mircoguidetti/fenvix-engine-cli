@@ -1,0 +1,59 @@
+{
+ "workflow_file": "build-and-test.yml",
+ "workflow_path": ".github/workflows/build-and-test.yml",
+ "test_workflow_file": ".github/workflows/build-and-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Check\\ backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check-backend",
+   "name": "Check backend",
+   "postgres": "https://raw.githubusercontent.com/kasakame/kasakame/a494a8b955fa42cf7f0ad7c27ddcfc7a5f8b5378/.github/workflows/build-and-test.yml#L585 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kasakame/kasakame/a494a8b955fa42cf7f0ad7c27ddcfc7a5f8b5378/.github/workflows/build-and-test.yml#L345 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/kasakame/kasakame/a494a8b955fa42cf7f0ad7c27ddcfc7a5f8b5378/projects/backend/package.json#L20 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage` in projects/backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/kasakame"
+   },
+   "regex": "Check\\ backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/kasakame/kasakame/a494a8b955fa42cf7f0ad7c27ddcfc7a5f8b5378/projects/backend/vitest.config.ts#L8",
+  "https://raw.githubusercontent.com/kasakame/kasakame/a494a8b955fa42cf7f0ad7c27ddcfc7a5f8b5378/projects/backend/vitest.config.ts#L8",
+  ""
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "deploy-dev.yml",
+ "workflow_path": ".github/workflows/deploy-dev.yml",
+ "test_workflow_file": ".github/workflows/deploy-dev.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ and\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Unit and integration tests",
+   "postgres": "https://raw.githubusercontent.com/VTKLeuven/vtk-website-new/4566aadf9d5b2909c805a6a2fd9879c4e4a43b2b/.github/workflows/deploy-dev.yml#L117 services.postgres.image postgres:16@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VTKLeuven/vtk-website-new/4566aadf9d5b2909c805a6a2fd9879c4e4a43b2b/.github/workflows/deploy-dev.yml#L150 step: npm run test --workspace=@vtk/web",
+     "https://raw.githubusercontent.com/VTKLeuven/vtk-website-new/4566aadf9d5b2909c805a6a2fd9879c4e4a43b2b/apps/web/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test --workspace=@vtk/web",
+   "library": null,
+   "app_test": "test target: `npm run test --workspace=@vtk/web` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Unit\\ and\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/VTKLeuven/vtk-website-new/4566aadf9d5b2909c805a6a2fd9879c4e4a43b2b/apps/web/package.json#L11",
+  "https://raw.githubusercontent.com/VTKLeuven/vtk-website-new/4566aadf9d5b2909c805a6a2fd9879c4e4a43b2b/apps/web/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

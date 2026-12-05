@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "ci",
+   "postgres": "https://raw.githubusercontent.com/FundamenteleInginerieiSoftware/campus-hub/c9becbf67e48eb3ea7389397f1fead3ac87841c8/.github/workflows/ci.yml#L28 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FundamenteleInginerieiSoftware/campus-hub/c9becbf67e48eb3ea7389397f1fead3ac87841c8/.github/workflows/ci.yml#L91 step: npm test",
+     "https://raw.githubusercontent.com/FundamenteleInginerieiSoftware/campus-hub/c9becbf67e48eb3ea7389397f1fead3ac87841c8/frontend/package.json#L10 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in frontend",
+   "step_env": {},
+   "env": {
+    "SPRING_DATASOURCE_URL": "jdbc:postgresql://localhost:5432/campus_test",
+    "SPRING_DATASOURCE_USERNAME": "campus",
+    "SPRING_DATASOURCE_PASSWORD": "campus"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/FundamenteleInginerieiSoftware/campus-hub/c9becbf67e48eb3ea7389397f1fead3ac87841c8/frontend/package.json#L10",
+  "",
+  ""
+ ]
+}

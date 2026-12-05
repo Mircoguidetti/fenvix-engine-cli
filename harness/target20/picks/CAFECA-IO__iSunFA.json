@@ -1,0 +1,61 @@
+{
+ "workflow_file": "test.yaml",
+ "workflow_path": ".github/workflows/test.yaml",
+ "test_workflow_file": ".github/workflows/test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-unit\\-tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-unit-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CAFECA-IO/iSunFA/2eed06f55d0da7f59c59a038413f0f461a536d2c/.github/workflows/test.yaml#L30 services.postgres.image postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CAFECA-IO/iSunFA/2eed06f55d0da7f59c59a038413f0f461a536d2c/.github/workflows/test.yaml#L64 step: npm run test",
+     "https://raw.githubusercontent.com/CAFECA-IO/iSunFA/2eed06f55d0da7f59c59a038413f0f461a536d2c/package.json#L10 test: npm run lint && jest --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@postgres:5432/postgres"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@postgres:5432/postgres"
+   },
+   "regex": "backend\\-unit\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/CAFECA-IO/iSunFA/2eed06f55d0da7f59c59a038413f0f461a536d2c/package.json#L10",
+  "https://raw.githubusercontent.com/CAFECA-IO/iSunFA/2eed06f55d0da7f59c59a038413f0f461a536d2c/package.json",
+  "config without a serial key"
+ ]
+}

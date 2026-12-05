@@ -1,0 +1,65 @@
+{
+ "workflow_file": "guardrails.yml",
+ "workflow_path": ".github/workflows/guardrails.yml",
+ "test_workflow_file": ".github/workflows/guardrails.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/genesis-ai-dev/langquest-next/e98222e1933fc9657451c7afdf0a1afa67b7ddc3/.github/workflows/guardrails.yml#L121 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/genesis-ai-dev/langquest-next/e98222e1933fc9657451c7afdf0a1afa67b7ddc3/.github/workflows/guardrails.yml#L257 step: npm run test:integration",
+     "https://raw.githubusercontent.com/genesis-ai-dev/langquest-next/e98222e1933fc9657451c7afdf0a1afa67b7ddc3/package.json#L30 test:integration: node scripts/with-local-keys.mjs vitest run packages/sync/test/integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "JOBS": "${{ inputs.job-images == 'true' && 'jobs' || '' }}",
+    "DOCKERHUB_USERNAME": "${{ inputs.dockerhub-username }}",
+    "DOCKERHUB_TOKEN": "${{ inputs.dockerhub-token }}",
+    "EXPO_TOKEN": "${{ secrets.EXPO_TOKEN }}"
+   },
+   "regex": "server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/genesis-ai-dev/langquest-next/e98222e1933fc9657451c7afdf0a1afa67b7ddc3/package.json#L30",
+  "https://raw.githubusercontent.com/genesis-ai-dev/langquest-next/e98222e1933fc9657451c7afdf0a1afa67b7ddc3/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

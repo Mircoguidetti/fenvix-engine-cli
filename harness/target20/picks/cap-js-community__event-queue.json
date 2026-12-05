@@ -1,0 +1,69 @@
+{
+ "workflow_file": "main-ci.yml",
+ "workflow_path": ".github/workflows/main-ci.yml",
+ "test_workflow_file": ".github/workflows/main-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\ test\\ \\-\\ node\\.js\\ 22"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": "postgres test - node.js ${{ matrix.node-version }}",
+   "postgres": "https://raw.githubusercontent.com/cap-js-community/event-queue/4869354f8ed740bbfe0411eec77a0503ad547da0/.github/workflows/main-ci.yml#L55 services.postgres.image postgres:18",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cap-js-community/event-queue/4869354f8ed740bbfe0411eec77a0503ad547da0/.github/workflows/main-ci.yml#L35 step: npm run voter:test:integration",
+     "https://raw.githubusercontent.com/cap-js-community/event-queue/4869354f8ed740bbfe0411eec77a0503ad547da0/package.json#L27 voter:test:integration: jest --selectProjects integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run voter:test:integration",
+   "library": null,
+   "app_test": "test target: `npm run voter:test:integration` in .",
+   "step_env": {
+    "POSTGRES_SCHEMAS": "${{ steps.deploySchema.outputs.schemas }}"
+   },
+   "env": {
+    "CDS_ENV": "postgres",
+    "CDS_REQUIRES_DB_CREDENTIALS_HOST": "localhost",
+    "CDS_REQUIRES_DB_CREDENTIALS_PORT": "5432",
+    "CDS_REQUIRES_DB_CREDENTIALS_USER": "postgres",
+    "CDS_REQUIRES_DB_CREDENTIALS_PASSWORD": "postgres",
+    "CDS_REQUIRES_DB_CREDENTIALS_DATABASE": "eventqueue",
+    "POSTGRES_SCHEMAS": "${{ steps.deploySchema.outputs.schemas }}"
+   },
+   "regex": "postgres\\ test\\ \\-\\ node\\.js\\ 22",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "main-pr.yml",
+   ".github/workflows/main-pr.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/cap-js-community/event-queue/4869354f8ed740bbfe0411eec77a0503ad547da0/package.json#L27",
+  "https://raw.githubusercontent.com/cap-js-community/event-queue/4869354f8ed740bbfe0411eec77a0503ad547da0/jest.config.js",
+  "config without a serial key"
+ ]
+}

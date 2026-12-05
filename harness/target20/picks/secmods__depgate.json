@@ -1,0 +1,77 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/secmods/depgate/3cd5a66501740a63ab6667ead100c9127b9974c5/.github/workflows/ci.yml#L52 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/secmods/depgate/3cd5a66501740a63ab6667ead100c9127b9974c5/.github/workflows/ci.yml#L97 step: npm run test:integration --workspace=@depgate/backend",
+     "https://raw.githubusercontent.com/secmods/depgate/3cd5a66501740a63ab6667ead100c9127b9974c5/packages/backend/package.json#L13 test:integration: RUN_INTEGRATION=1 vitest run --run --maxWorkers=1 src/**/*.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration --workspace=@depgate/backend",
+   "library": null,
+   "app_test": "test target: `npm run test:integration --workspace=@depgate/backend` in .",
+   "step_env": {
+    "RUN_INTEGRATION": "1",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "depgate",
+    "DB_PASSWORD": "depgate",
+    "DB_NAME": "depgate",
+    "DB_SSL": "false",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "env": {
+    "RUN_INTEGRATION": "1",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "depgate",
+    "DB_PASSWORD": "depgate",
+    "DB_NAME": "depgate",
+    "DB_SSL": "false",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/secmods/depgate/3cd5a66501740a63ab6667ead100c9127b9974c5/packages/backend/package.json#L13",
+  "",
+  ""
+ ]
+}

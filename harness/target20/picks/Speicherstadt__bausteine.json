@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pruefen"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pruefen",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Speicherstadt/bausteine/a5cfae6d6bf53d5dee5a4b17cda540064a7d121a/.github/workflows/ci.yml#L17 services.postgres.image postgres:19",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Speicherstadt/bausteine/a5cfae6d6bf53d5dee5a4b17cda540064a7d121a/.github/workflows/ci.yml#L36 step: bun run test",
+     "https://raw.githubusercontent.com/Speicherstadt/bausteine/a5cfae6d6bf53d5dee5a4b17cda540064a7d121a/package.json#L14 test: bun --bun vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test",
+   "library": null,
+   "app_test": "test target: `bun run test` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://test:test@localhost:5432/test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://test:test@localhost:5432/test"
+   },
+   "regex": "pruefen",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Speicherstadt/bausteine/a5cfae6d6bf53d5dee5a4b17cda540064a7d121a/package.json#L14",
+  "https://raw.githubusercontent.com/Speicherstadt/bausteine/a5cfae6d6bf53d5dee5a4b17cda540064a7d121a/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "workflow_file": "unit-tests.yml",
+ "workflow_path": ".github/workflows/unit-tests.yml",
+ "test_workflow_file": ".github/workflows/unit-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ and\\ import\\ tests",
+  "HTTP\\ contract\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": "Unit and import tests",
+   "postgres": "https://raw.githubusercontent.com/modernize-utah/clocked-in/3380505816fce596cf246de245fbfe920140694f/.github/workflows/unit-tests.yml#L15 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/modernize-utah/clocked-in/3380505816fce596cf246de245fbfe920140694f/.github/workflows/unit-tests.yml#L44 step: npm run test:unit",
+     "https://raw.githubusercontent.com/modernize-utah/clocked-in/3380505816fce596cf246de245fbfe920140694f/package.json#L22 test:unit: node --import tsx --test tests/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:unit",
+   "library": null,
+   "app_test": "test target: `npm run test:unit` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://migration_test:migration_test@127.0.0.1:5432/migration_test?schema=public",
+    "MIGRATION_TEST_DATABASE_URL": "postgresql://migration_test:migration_test@127.0.0.1:5432/migration_test"
+   },
+   "regex": "Unit\\ and\\ import\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "http",
+   "name": "HTTP contract tests",
+   "postgres": "https://raw.githubusercontent.com/modernize-utah/clocked-in/3380505816fce596cf246de245fbfe920140694f/.github/workflows/unit-tests.yml#L15 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/modernize-utah/clocked-in/3380505816fce596cf246de245fbfe920140694f/.github/workflows/unit-tests.yml#L113 step: npm run test:http",
+     "https://raw.githubusercontent.com/modernize-utah/clocked-in/3380505816fce596cf246de245fbfe920140694f/package.json#L23 test:http: node --test --test-concurrency=1 tests/http/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/modernize-utah/clocked-in/3380505816fce596cf246de245fbfe920140694f/.github/workflows/unit-tests.yml#L102 step `Start mail and Linear sinks and the app`: node tests/http/mail-sink.mjs > mail-sink.log 2>&1 &",
+   "cmd": "npm run test:http",
+   "library": null,
+   "app_test": "test target: `npm run test:http` in .",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "local",
+    "DATABASE_PROVIDER": "postgresql",
+    "DATABASE_URL": "postgresql://clocked_in:clocked_in@127.0.0.1:5432/clocked_in?schema=public",
+    "DATABASE_POOL_MAX": "1",
+    "JWT_SIGNING_KEY": "ci-only-clocked-in-jwt-signing-key-0123456789",
+    "JWT_ISSUER": "clocked-in",
+    "JWT_AUDIENCE": "clocked-in",
+    "API_KEY_PEPPER": "ci-only-api-key-pepper-0123456789",
+    "RESEND_API_KEY": "ci",
+    "EMAIL_FROM": "VolunTime CI <noreply@voluntime.app>",
+    "RESEND_API_URL": "http://127.0.0.1:5399/emails",
+    "LINEAR_API_URL": "http://127.0.0.1:5400",
+    "LINEAR_API_KEY": "ci",
+    "LINEAR_TEAM_KEY": "VolunTime",
+    "LINEAR_WEBHOOK_SECRET": "ci-only-linear-webhook-secret",
+    "CRON_SECRET": "ci-only-cron-secret",
+    "APP_URL": "http://localhost:3025",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "HTTP\\ contract\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/modernize-utah/clocked-in/3380505816fce596cf246de245fbfe920140694f/package.json#L22",
+  "",
+  ""
+ ]
+}

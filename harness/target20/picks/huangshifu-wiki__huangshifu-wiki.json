@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/huangshifu-wiki/huangshifu-wiki/9d841f5cab25b45bdd48c15f5b33d9d1d7f72db0/.github/workflows/ci.yml#L73 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/huangshifu-wiki/huangshifu-wiki/9d841f5cab25b45bdd48c15f5b33d9d1d7f72db0/.github/workflows/ci.yml#L108 step: npm run test:integration",
+     "https://raw.githubusercontent.com/huangshifu-wiki/huangshifu-wiki/9d841f5cab25b45bdd48c15f5b33d9d1d7f72db0/package.json#L40 test:integration: NODE_ENV=test INTEGRATION_TEST_FAST_BCRYPT=1 DOTENV_CONFIG_QUIET=true vitest run --config vitest.integration.config.ts --reporter=dot --silent=passed-only"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/huangshifu_wiki_test"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/huangshifu-wiki/huangshifu-wiki/9d841f5cab25b45bdd48c15f5b33d9d1d7f72db0/vitest.integration.config.ts#L33",
+  "https://raw.githubusercontent.com/huangshifu-wiki/huangshifu-wiki/9d841f5cab25b45bdd48c15f5b33d9d1d7f72db0/vitest.integration.config.ts#L33",
+  ""
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/redskyuae/emr/29c47dd6e07c4fcf13bca47b9f63ac8ba79c4834/.github/workflows/ci.yml#L16 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/redskyuae/emr/29c47dd6e07c4fcf13bca47b9f63ac8ba79c4834/.github/workflows/ci.yml#L43 step: bun run test:unit",
+     "https://raw.githubusercontent.com/redskyuae/emr/29c47dd6e07c4fcf13bca47b9f63ac8ba79c4834/package.json#L20 test:unit: vitest run --project unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:unit",
+   "library": null,
+   "app_test": "test target: `bun run test:unit` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/emr_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/emr_test",
+    "BETTER_AUTH_SECRET": "test-secret-for-ci-only-minimum-32-chars",
+    "BETTER_AUTH_URL": "http://localhost:3000"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/redskyuae/emr/29c47dd6e07c4fcf13bca47b9f63ac8ba79c4834/vitest.config.ts#L31",
+  "https://raw.githubusercontent.com/redskyuae/emr/29c47dd6e07c4fcf13bca47b9f63ac8ba79c4834/vitest.config.ts#L31",
+  ""
+ ]
+}

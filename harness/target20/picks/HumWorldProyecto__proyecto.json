@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/HumWorldProyecto/proyecto/56a9dd583487d653ba095d18d18764ca0e824f91/.github/workflows/ci.yml#L21 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HumWorldProyecto/proyecto/56a9dd583487d653ba095d18d18764ca0e824f91/.github/workflows/ci.yml#L59 step: npm run test:reporter",
+     "https://raw.githubusercontent.com/HumWorldProyecto/proyecto/56a9dd583487d653ba095d18d18764ca0e824f91/backend/package.json#L14 test:reporter: node --test test/reporting/junit-reporter.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:reporter",
+   "library": null,
+   "app_test": "test target: `npm run test:reporter` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://humworld:humworld@localhost:5432/humworld?schema=public"
+   },
+   "regex": "backend\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/HumWorldProyecto/proyecto/56a9dd583487d653ba095d18d18764ca0e824f91/backend/package.json#L14",
+  "",
+  ""
+ ]
+}

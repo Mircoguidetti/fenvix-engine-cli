@@ -1,0 +1,42 @@
+{
+ "repo": "airisorg/tofu-oss-langfuse",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e-tests",
+   "file": ".github/workflows/pipeline.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "blacksmith-4vcpu-ubuntu-2404",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/airisorg/tofu-oss-langfuse/7beaba5751caf21eae73eeaa9c764682bca7b395/.github/workflows/pipeline.yml",
+   "regex": "e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-server-tests",
+   "name": "e2e-server-tests",
+   "file": ".github/workflows/pipeline.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "blacksmith-8vcpu-ubuntu-2404",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/airisorg/tofu-oss-langfuse/7beaba5751caf21eae73eeaa9c764682bca7b395/.github/workflows/pipeline.yml",
+   "regex": "e2e\\-server\\-tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "test-ai-gateway-e2e",
+   "name": "test-ai-gateway-e2e",
+   "file": ".github/workflows/pipeline.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "blacksmith-16vcpu-ubuntu-2404",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/airisorg/tofu-oss-langfuse/7beaba5751caf21eae73eeaa9c764682bca7b395/.github/workflows/pipeline.yml",
+   "regex": "test\\-ai\\-gateway\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

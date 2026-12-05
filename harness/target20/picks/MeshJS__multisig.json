@@ -1,0 +1,65 @@
+{
+ "workflow_file": "trpc-integration-tests.yml",
+ "workflow_path": ".github/workflows/trpc-integration-tests.yml",
+ "test_workflow_file": ".github/workflows/trpc-integration-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "trpc\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "preprod"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "trpc-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MeshJS/multisig/5a7524c2ef4e24bb63ae299f73ff02c5eb912ef3/.github/workflows/trpc-integration-tests.yml#L20 services.postgres.image postgres:14-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MeshJS/multisig/5a7524c2ef4e24bb63ae299f73ff02c5eb912ef3/.github/workflows/trpc-integration-tests.yml#L62 step: npm run test:trpc",
+     "https://raw.githubusercontent.com/MeshJS/multisig/5a7524c2ef4e24bb63ae299f73ff02c5eb912ef3/package.json#L31 test:trpc: jest -c jest.trpc.config.mjs --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:trpc",
+   "library": null,
+   "app_test": "test target: `npm run test:trpc` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "SKIP_ENV_VALIDATION": "true",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/multisig_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/multisig_test"
+   },
+   "regex": "trpc\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/MeshJS/multisig/5a7524c2ef4e24bb63ae299f73ff02c5eb912ef3/package.json#L31",
+  "",
+  ""
+ ]
+}

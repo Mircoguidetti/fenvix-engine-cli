@@ -1,0 +1,55 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/integration-tests.yml",
+ "caller_job": "integration-tests",
+ "test_job_names": [
+  "integration\\-tests / integration\\-tests \\(14\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/runtipi/runtipi/e1ca0d72c14b61261104ae5c937cd443eb27c909/.github/workflows/integration-tests.yml#L20 services.postgres.image postgres:${{ matrix.postgres }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/runtipi/runtipi/e1ca0d72c14b61261104ae5c937cd443eb27c909/.github/workflows/integration-tests.yml#L49 step: bun run test:integration",
+     "https://raw.githubusercontent.com/runtipi/runtipi/e1ca0d72c14b61261104ae5c937cd443eb27c909/package.json#L20 test:integration: turbo run test:integration",
+     "https://raw.githubusercontent.com/runtipi/runtipi/e1ca0d72c14b61261104ae5c937cd443eb27c909/packages/backend/package.json#L13 test:integration: vitest --watch=false --config ./vitest.integration.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:integration",
+   "library": null,
+   "app_test": "test target: `bun run test:integration` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "integration\\-tests / integration\\-tests \\(14\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres": 14
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/runtipi/runtipi/e1ca0d72c14b61261104ae5c937cd443eb27c909/packages/backend/package.json#L13",
+  "https://raw.githubusercontent.com/runtipi/runtipi/e1ca0d72c14b61261104ae5c937cd443eb27c909/packages/backend/vitest.integration.config.mts",
+  "config without a serial key"
+ ]
+}

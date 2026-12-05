@@ -1,0 +1,60 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/biota-geom/backend-biota-geom/19fdbcbed259fd1fefa89785df0e61fecf3e3383/.github/workflows/quality.yml#L105 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/biota-geom/backend-biota-geom/19fdbcbed259fd1fefa89785df0e61fecf3e3383/.github/workflows/quality.yml#L142 step: npm run test:integration",
+     "https://raw.githubusercontent.com/biota-geom/backend-biota-geom/19fdbcbed259fd1fefa89785df0e61fecf3e3383/package.json#L38 test:integration: jest --config ./test/jest-integration.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://biota:biota@localhost:5432/biota_geom?schema=public"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/biota-geom/backend-biota-geom/19fdbcbed259fd1fefa89785df0e61fecf3e3383/package.json#L38",
+  "https://raw.githubusercontent.com/biota-geom/backend-biota-geom/19fdbcbed259fd1fefa89785df0e61fecf3e3383/./test/jest-integration.json",
+  "config without a serial key"
+ ]
+}

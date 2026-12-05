@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mongrel-intelligence/cascade/082897b6d9445c77e16f7ed7950228bf57d8ca36/.github/workflows/ci.yml#L86 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mongrel-intelligence/cascade/082897b6d9445c77e16f7ed7950228bf57d8ca36/.github/workflows/ci.yml#L125 step: npm run test:integration:coverage",
+     "https://raw.githubusercontent.com/mongrel-intelligence/cascade/082897b6d9445c77e16f7ed7950228bf57d8ca36/package.json#L20 test:integration:coverage: vitest run --project integration --coverage --coverage.thresholds.lines=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0 --coverage.threshol"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:integration:coverage` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://cascade_test:cascade_test@localhost:5433/cascade_test",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://cascade_test:cascade_test@localhost:5433/cascade_test",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/mongrel-intelligence/cascade/082897b6d9445c77e16f7ed7950228bf57d8ca36/vitest.config.ts#L184",
+  "https://raw.githubusercontent.com/mongrel-intelligence/cascade/082897b6d9445c77e16f7ed7950228bf57d8ca36/vitest.config.ts#L184",
+  ""
+ ]
+}

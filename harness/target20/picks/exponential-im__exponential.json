@@ -1,0 +1,64 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/exponential-im/exponential/41b6cb78f7defc52c9ab949612bd18edfd292710/.github/workflows/test.yml#L90 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/exponential-im/exponential/41b6cb78f7defc52c9ab949612bd18edfd292710/.github/workflows/test.yml#L141 step: npm run test:integration",
+     "https://raw.githubusercontent.com/exponential-im/exponential/41b6cb78f7defc52c9ab949612bd18edfd292710/package.json#L27 test:integration: vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5433/exponential_test",
+    "DATABASE_URL_TEST": "postgresql://test:test@localhost:5433/exponential_test",
+    "SKIP_ENV_VALIDATION": "True",
+    "AUTH_SECRET": "test-secret-for-ci",
+    "CI": "True",
+    "NODE_ENV": "test"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/exponential-im/exponential/41b6cb78f7defc52c9ab949612bd18edfd292710/vitest.config.ts#L48",
+  "https://raw.githubusercontent.com/exponential-im/exponential/41b6cb78f7defc52c9ab949612bd18edfd292710/vitest.config.ts#L48",
+  ""
+ ]
+}

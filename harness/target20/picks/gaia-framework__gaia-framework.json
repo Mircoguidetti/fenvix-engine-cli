@@ -1,0 +1,93 @@
+{
+ "workflow_file": "fork-pr.yml",
+ "workflow_path": ".github/workflows/fork-pr.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": "build-and-test",
+ "test_job_names": [
+  "Fork\\ build\\ and\\ tests / build"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gaia-framework/gaia-framework/ee7aac4b64d86bd562b0ff7a59c2a73c4d6616ae/.github/workflows/main.yml#L284 step: docker run --detach --name gaia-postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gaia-framework/gaia-framework/ee7aac4b64d86bd562b0ff7a59c2a73c4d6616ae/.github/workflows/main.yml#L334 step: yarn workspace @gaia-framework/example-tools test",
+     "https://raw.githubusercontent.com/gaia-framework/gaia-framework/ee7aac4b64d86bd562b0ff7a59c2a73c4d6616ae/examples/tool-package/package.json#L22 test: yarn build && tsc -p tsconfig.test.json && node --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn workspace @gaia-framework/example-tools test",
+   "library": null,
+   "app_test": "test target: `yarn workspace @gaia-framework/example-tools test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_OPTIONS": "--max-old-space-size=6144",
+    "GAIA_TEST_REDIS_URL": "redis://127.0.0.1:6379",
+    "GAIA_TEST_SUBAGENT_DISTRIBUTED": "true",
+    "GAIA_TEST_REDIS_CLUSTER_URL": "redis://127.0.0.1:16391",
+    "GAIA_RUN_DURABLE_API_ACCEPTANCE": "true",
+    "GAIA_RUN_DURABLE_API_QUEUE": "bullmq",
+    "TSX_TSCONFIG_PATH": "packages/backend-core/tsconfig.json",
+    "GAIA_RUN_DURABLE_STATE_ACCEPTANCE": "true",
+    "POSTGRES_PASSWORD": "${{ env.GAIA_POSTGRES_TEST_PASSWORD }}",
+    "POSTGRES_DATABASE_URL": "127.0.0.1",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DATABASE_NAME": "gaia_test",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_DATABASE_SSL_ENABLED": "false",
+    "POSTGRES_INTEGRATION_DATABASE_URL": "postgresql://postgres:${{ env.GAIA_POSTGRES_TEST_PASSWORD }}@127.0.0.1:5432/gaia_test",
+    "GAIA_RUN_POSTGRES_AUTH_TOKEN_TESTS": "true",
+    "GAIA_RUN_POSTGRES_BOT_AUTH_TESTS": "true",
+    "GAIA_RUN_POSTGRES_BOT_DELIVERY_TESTS": "true",
+    "GAIA_RUN_POSTGRES_CODE_REVIEW_TESTS": "true",
+    "GAIA_RUN_POSTGRES_EMAIL_RESERVATION_TESTS": "true",
+    "GAIA_RUN_POSTGRES_EXTERNAL_INTEGRATION_TESTS": "true",
+    "GAIA_RUN_POSTGRES_GOOGLE_INTEGRATION_TESTS": "true",
+    "GAIA_RUN_POSTGRES_INSTRUCTION_TESTS": "true",
+    "GAIA_RUN_POSTGRES_MEDIA_TESTS": "true",
+    "GAIA_RUN_POSTGRES_MICROSOFT_TENANT_TESTS": "true",
+    "GAIA_RUN_POSTGRES_MIGRATION_TESTS": "true",
+    "GAIA_RUN_POSTGRES_MQTT_TESTS": "true",
+    "GAIA_RUN_POSTGRES_MULTI_INSTANCE_TESTS": "true",
+    "GAIA_RUN_POSTGRES_OWNER_BOOTSTRAP_TESTS": "true",
+    "GAIA_RUN_POSTGRES_REALTIME_MEDIA_TESTS": "true",
+    "GAIA_RUN_POSTGRES_RECALL_TESTS": "true",
+    "GAIA_WEB_POSTGRES": "true",
+    "GAIA_RUN_MACHINE_INGRESS_SECURITY_ACCEPTANCE": "true",
+    "GAIA_RUN_MACHINE_AUTHORITY_ACCEPTANCE": "true",
+    "GAIA_RUN_MACHINE_OPERATION_ROUTING": "true"
+   },
+   "regex": "Fork\\ build\\ and\\ tests / build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/gaia-framework/gaia-framework/ee7aac4b64d86bd562b0ff7a59c2a73c4d6616ae/examples/tool-package/package.json#L22",
+  "",
+  ""
+ ]
+}

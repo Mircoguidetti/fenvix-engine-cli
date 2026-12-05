@@ -1,0 +1,65 @@
+{
+ "workflow_file": "core-ci.yml",
+ "workflow_path": ".github/workflows/core-ci.yml",
+ "test_workflow_file": ".github/workflows/core-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ integration\\ and\\ isolation"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": "PostgreSQL integration and isolation",
+   "postgres": "https://raw.githubusercontent.com/komandapinamar/komanda/3ed3338235b8bcfb54678f11eee141be11c92b80/.github/workflows/core-ci.yml#L54 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/komandapinamar/komanda/3ed3338235b8bcfb54678f11eee141be11c92b80/.github/workflows/core-ci.yml#L87 step: npm run test:database-compatibility",
+     "https://raw.githubusercontent.com/komandapinamar/komanda/3ed3338235b8bcfb54678f11eee141be11c92b80/src/package.json#L22 test:database-compatibility: vitest run --project database-compatibility"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:database-compatibility",
+   "library": null,
+   "app_test": "test target: `npm run test:database-compatibility` in src",
+   "step_env": {},
+   "env": {
+    "KOMANDA_ENV": "test",
+    "KOMANDA_TEST_MODE": "1",
+    "DATABASE_DIRECT_URL": "postgresql://postgres:postgres@127.0.0.1:5432/komanda_test",
+    "DATABASE_URL": "postgresql://komanda_test_runtime:runtime-test-only@127.0.0.1:5432/komanda_test",
+    "DATABASE_RUNTIME_TEST_USER": "komanda_test_runtime",
+    "DATABASE_RUNTIME_TEST_PASSWORD": "runtime-test-only",
+    "DATABASE_TEST_INTEGRATION": "1"
+   },
+   "regex": "PostgreSQL\\ integration\\ and\\ isolation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/komandapinamar/komanda/3ed3338235b8bcfb54678f11eee141be11c92b80/src/package.json#L22",
+  "https://raw.githubusercontent.com/komandapinamar/komanda/3ed3338235b8bcfb54678f11eee141be11c92b80/src/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

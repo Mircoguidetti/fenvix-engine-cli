@@ -1,0 +1,96 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(pglite\\)",
+  "proxy"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/.github/workflows/ci.yml#L27 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/.github/workflows/ci.yml#L43 step: npm test",
+     "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/package.json#L8 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "AGENTSQL_TEST_PG": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "test \\(pglite\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "db": "pglite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "proxy",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/.github/workflows/ci.yml#L27 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/.github/workflows/ci.yml#L109 step: npx vitest run test/native-sql.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run test/native-sql.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run test/native-sql.test.ts` in .",
+   "step_env": {
+    "AGENTSQL_TEST_PG": "postgres://postgres:postgres@localhost:5432/postgres",
+    "AGENTSQL_PROXY_BIN": "${{ github.workspace }}/proxy/target/debug/agentsql-proxy"
+   },
+   "env": {
+    "AGENTSQL_TEST_PG_ADDR": "localhost:5432",
+    "AGENTSQL_TEST_PG_PASSWORD": "postgres",
+    "AGENTSQL_TEST_PG": "postgres://postgres:postgres@localhost:5432/postgres",
+    "AGENTSQL_PROXY_BIN": "${{ github.workspace }}/proxy/target/debug/agentsql-proxy"
+   },
+   "regex": "proxy",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/vitest.config.ts#L2",
+  "https://raw.githubusercontent.com/tuneer-ai/AgentgresSQL/895f9fba4bd3341995e5467998c59f568f2960ce/vitest.config.ts#L2",
+  ""
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrations",
+   "name": "PostgreSQL migrations",
+   "postgres": "https://raw.githubusercontent.com/SEP490-FoodPrint/be/34ac41afef7269729bb8b042f779779d941986d5/.github/workflows/ci.yml#L88 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SEP490-FoodPrint/be/34ac41afef7269729bb8b042f779779d941986d5/.github/workflows/ci.yml#L131 step: npm run test:migrations",
+     "https://raw.githubusercontent.com/SEP490-FoodPrint/be/34ac41afef7269729bb8b042f779779d941986d5/package.json#L38 test:migrations: tsx --test tests/migrations.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:migrations",
+   "library": null,
+   "app_test": "test target: `npm run test:migrations` in .",
+   "step_env": {},
+   "env": {
+    "CI": "true",
+    "HUSKY": "0",
+    "NODE_ENV": "test",
+    "NPM_CONFIG_ENGINE_STRICT": "true",
+    "DATABASE_URL": "postgresql://foodprint_test:foodprint_test_only@127.0.0.1:5432/foodprint_migration_test?schema=foodprint",
+    "JWT_SECRET": "foodprint-ci-test-only-secret-not-for-runtime",
+    "BUSINESS_CODE_KEY": "0f1e2d3c4b5a69788796a5b4c3d2e1f00112233445566778899aabbccddeeff0",
+    "MIGRATION_TEST_DATABASE_URL": "postgresql://foodprint_test:foodprint_test_only@127.0.0.1:5432/foodprint_migration_test?schema=foodprint",
+    "REDIS_URL": "redis://127.0.0.1:6379/0",
+    "PRISMA_HIDE_UPDATE_MESSAGE": "true"
+   },
+   "regex": "PostgreSQL\\ migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/SEP490-FoodPrint/be/34ac41afef7269729bb8b042f779779d941986d5/package.json#L38",
+  "",
+  ""
+ ]
+}

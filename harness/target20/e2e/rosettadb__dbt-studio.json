@@ -1,0 +1,30 @@
+{
+ "repo": "rosettadb/dbt-studio",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e-tests",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/rosettadb/dbt-studio/932bbfb61e552d8a95252f12109accedfa6f83b9/playwright.config.ts",
+   "regex": "e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-tests-summary",
+   "name": "e2e-tests-summary",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/rosettadb/dbt-studio/932bbfb61e552d8a95252f12109accedfa6f83b9/.github/workflows/e2e-tests.yml",
+   "regex": "e2e\\-tests\\-summary( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "workflow_file": "unit-tests.yml",
+ "workflow_path": ".github/workflows/unit-tests.yml",
+ "test_workflow_file": ".github/workflows/unit-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Midwest-Diesel/inventory-desktop/d354e33bbe7feba38d97658edda185a17f6c80b7/.github/workflows/unit-tests.yml#L32 compose step: docker compose -p inventory-tests -f docker-compose.test.yml up (postgres image in docker-compose.test.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Midwest-Diesel/inventory-desktop/d354e33bbe7feba38d97658edda185a17f6c80b7/.github/workflows/unit-tests.yml#L35 step: npm run test:unit",
+     "https://raw.githubusercontent.com/Midwest-Diesel/inventory-desktop/d354e33bbe7feba38d97658edda185a17f6c80b7/package.json#L24 test:unit: vitest run --project unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:unit",
+   "library": null,
+   "app_test": "test target: `npm run test:unit` in .",
+   "step_env": {},
+   "env": {
+    "DB_CONNECTION_STRING": "postgresql://postgres:postgres@localhost:54329/inventory_testing"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Midwest-Diesel/inventory-desktop/d354e33bbe7feba38d97658edda185a17f6c80b7/package.json#L24",
+  "https://raw.githubusercontent.com/Midwest-Diesel/inventory-desktop/d354e33bbe7feba38d97658edda185a17f6c80b7/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

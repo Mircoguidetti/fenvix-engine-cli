@@ -1,0 +1,59 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Worker\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Worker integration tests",
+   "postgres": "https://raw.githubusercontent.com/Y-resonance/yresonance/b87440a98ef466b5644b69677b9a39c308ee82a4/.github/workflows/check.yml#L47 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Y-resonance/yresonance/b87440a98ef466b5644b69677b9a39c308ee82a4/.github/workflows/check.yml#L70 step: bun run test:integration",
+     "https://raw.githubusercontent.com/Y-resonance/yresonance/b87440a98ef466b5644b69677b9a39c308ee82a4/package.json#L70 test:integration: bun run prepare:preview-example && vitest --run --config vitest.postgres.config.ts && vitest --run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:integration",
+   "library": null,
+   "app_test": "test target: `bun run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE": "postgres://yresonance:yresonance@localhost:5432/yresonance_test"
+   },
+   "regex": "Worker\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Y-resonance/yresonance/b87440a98ef466b5644b69677b9a39c308ee82a4/package.json#L70",
+  "https://raw.githubusercontent.com/Y-resonance/yresonance/b87440a98ef466b5644b69677b9a39c308ee82a4/vitest.postgres.config.ts",
+  "config without a serial key"
+ ]
+}

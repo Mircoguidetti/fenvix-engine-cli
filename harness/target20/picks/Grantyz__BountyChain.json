@@ -1,0 +1,80 @@
+{
+ "workflow_file": "backend-integration.yml",
+ "workflow_path": ".github/workflows/backend-integration.yml",
+ "test_workflow_file": ".github/workflows/backend-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/Grantyz/BountyChain/ce56944c5a7fcf3c5f6eb5d93a1cfc19252164c9/.github/workflows/backend-integration.yml#L30 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Grantyz/BountyChain/ce56944c5a7fcf3c5f6eb5d93a1cfc19252164c9/.github/workflows/backend-integration.yml#L95 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Grantyz/BountyChain/ce56944c5a7fcf3c5f6eb5d93a1cfc19252164c9/BackEnd/package.json#L29 test:integration: jest --clearCache && jest --config ./test/jest-integration.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in BackEnd",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "password",
+    "DB_DATABASE": "bountychain_test_integration",
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/bountychain_test_integration",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_ENV": "test",
+    "JWT_SECRET": "test-jwt-secret",
+    "JWT_PRIVATE_KEY": "dummy",
+    "JWT_PUBLIC_KEY": "dummy",
+    "STELLAR_MOCK_CURRENT_LEDGER": "60000000",
+    "SOROBAN_SECRET_KEY": "SAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "STELLAR_NETWORK": "testnet",
+    "HORIZON_URL": "https://horizon-testnet.stellar.org",
+    "SOROBAN_RPC_URL": "https://soroban-testnet.stellar.org",
+    "SENDGRID_API_KEY": "",
+    "EMAIL_FROM_ADDRESS": "test@bountychain.com",
+    "EMAIL_FROM_NAME": "BountyChain Test",
+    "APP_URL": "http://localhost:3000"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Grantyz/BountyChain/ce56944c5a7fcf3c5f6eb5d93a1cfc19252164c9/BackEnd/package.json#L29",
+  "https://raw.githubusercontent.com/Grantyz/BountyChain/ce56944c5a7fcf3c5f6eb5d93a1cfc19252164c9/BackEnd/package.json",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit\\ \\+\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "unit + integration tests",
+   "postgres": "https://raw.githubusercontent.com/privacykey/mantis/67a70dd2f7e47eebe989f8aa8b5d3061fcd1e122/.github/workflows/ci.yml#L49 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/privacykey/mantis/67a70dd2f7e47eebe989f8aa8b5d3061fcd1e122/.github/workflows/ci.yml#L83 step: pnpm run test:all",
+     "https://raw.githubusercontent.com/privacykey/mantis/67a70dd2f7e47eebe989f8aa8b5d3061fcd1e122/package.json#L21 test:all: pnpm test && pnpm --filter @mantis/cli test && pnpm --filter @mantis/edge test && pnpm --filter @mantis/iot-helper test",
+     "https://raw.githubusercontent.com/privacykey/mantis/67a70dd2f7e47eebe989f8aa8b5d3061fcd1e122/cli/package.json#L19 test: node scripts/gen-version.mjs && vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test:all",
+   "library": null,
+   "app_test": "test target: `pnpm run test:all` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://mantis:mantis@localhost:5432/mantis_test",
+    "PUBLIC_BASE_URL": "http://localhost:3000",
+    "MANTIS_API_KEY_PEPPER": "ci-only-pepper-not-secret",
+    "MANTIS_TIER2_USE_EXISTING_DB": "1"
+   },
+   "regex": "unit\\ \\+\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/privacykey/mantis/67a70dd2f7e47eebe989f8aa8b5d3061fcd1e122/cli/package.json#L19",
+  "https://raw.githubusercontent.com/privacykey/mantis/67a70dd2f7e47eebe989f8aa8b5d3061fcd1e122/cli/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

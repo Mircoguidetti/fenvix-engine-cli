@@ -1,0 +1,65 @@
+{
+ "workflow_file": "trading-replica-vpc-candidate.yml",
+ "workflow_path": ".github/workflows/trading-replica-vpc-candidate.yml",
+ "test_workflow_file": ".github/workflows/trading-replica-vpc-candidate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MketyDigital/Trading/488392535dc991f0e7a0dc10af45b50f133f3da2/.github/workflows/trading-replica-vpc-candidate.yml#L26 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MketyDigital/Trading/488392535dc991f0e7a0dc10af45b50f133f3da2/.github/workflows/trading-replica-vpc-candidate.yml#L47 step: node --test .github/scripts/trading_replica_vpc_role.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test .github/scripts/trading_replica_vpc_role.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test .github/scripts/trading_replica_vpc_role.test.mjs` in .",
+   "step_env": {
+    "TRADING_REPLICA_TEST_URL": "postgresql://trading_ci:trading_ci_only@127.0.0.1:5432/trading_ci"
+   },
+   "env": {
+    "TRADING_REPLICA_TEST_URL": "postgresql://trading_ci:trading_ci_only@127.0.0.1:5432/trading_ci"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "per-account-risk-sizing-release.yml",
+   ".github/workflows/trading-v1-ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/MketyDigital/Trading/488392535dc991f0e7a0dc10af45b50f133f3da2/.github/workflows/trading-replica-vpc-candidate.yml#L47",
+  "",
+  ""
+ ]
+}

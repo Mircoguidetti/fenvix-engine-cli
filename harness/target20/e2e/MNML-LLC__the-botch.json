@@ -1,0 +1,18 @@
+{
+ "repo": "MNML-LLC/the-botch",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "the-botch/playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/MNML-LLC/the-botch/c21e6aa6fa8cfea3aa55c1782c04266e05f5964b/the-botch/playwright.config.ts",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

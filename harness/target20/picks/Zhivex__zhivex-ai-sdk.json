@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Workflow\\ state\\ /\\ Postgres\\ certification"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "workflow-postgres",
+   "name": "Workflow state / Postgres certification",
+   "postgres": "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/.github/workflows/ci.yml#L304 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/.github/workflows/ci.yml#L335 step: bun run test:integration:workflows-postgres",
+     "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/package.json#L33 test:integration:workflows-postgres: ZHIVEX_WORKFLOW_POSTGRES_CERTIFICATION=1 vitest run --config vitest.integration.config.ts packages/core/tests/workflow-postgres.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:integration:workflows-postgres",
+   "library": null,
+   "app_test": "test target: `bun run test:integration:workflows-postgres` in .",
+   "step_env": {},
+   "env": {
+    "ZHIVEX_POSTGRES_INTEGRATION_URL": "postgres://zhivex_ci:zhivex_ci_password@127.0.0.1:5432/zhivex_workflow_ci"
+   },
+   "regex": "Workflow\\ state\\ /\\ Postgres\\ certification",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/vitest.integration.config.ts#L16",
+  "https://raw.githubusercontent.com/Zhivex/zhivex-ai-sdk/9fc11319f98c8acd17e84cf956bb990660140d85/vitest.integration.config.ts#L16",
+  ""
+ ]
+}

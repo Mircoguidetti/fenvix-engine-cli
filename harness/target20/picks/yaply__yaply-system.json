@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/yaply/yaply-system/66f531eb831e6c701ee9cabcb9d1d77537a9278e/.github/workflows/ci.yml#L15 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/yaply/yaply-system/66f531eb831e6c701ee9cabcb9d1d77537a9278e/.github/workflows/ci.yml#L36 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/yaply/yaply-system/66f531eb831e6c701ee9cabcb9d1d77537a9278e/backend/package.json#L11 test:coverage: node --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test tests/*.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://yaply:test-only@localhost:5432/yaply_test",
+    "YAPLY_TEST_DATABASE": "1"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/yaply/yaply-system/66f531eb831e6c701ee9cabcb9d1d77537a9278e/backend/package.json#L11",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "zynsys/cityops",
+ "jobs": [
+  {
+   "job_id": "e2e_test",
+   "name": "E2E tests",
+   "file": ".github/workflows/app-cicd.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/zynsys/cityops/fa75ec772498f18c2d73794cc857b59a5cf673c3/.github/workflows/app-cicd.yml",
+   "regex": "E2E\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

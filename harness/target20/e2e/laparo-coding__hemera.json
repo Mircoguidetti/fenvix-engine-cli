@@ -1,0 +1,31 @@
+{
+ "repo": "laparo-coding/hemera",
+ "jobs": [
+  {
+   "job_id": "e2e-production",
+   "name": "E2E Tests (Production)",
+   "file": ".github/workflows/deploy.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 4 : 3",
+   "evidence": "https://raw.githubusercontent.com/laparo-coding/hemera/06569d5fdfd4b4967fbb103bf2baa1274ebeacf7/playwright.config.ts",
+   "regex": "E2E\\ Tests\\ \\(Production\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 4 : 3",
+   "evidence": "https://raw.githubusercontent.com/laparo-coding/hemera/06569d5fdfd4b4967fbb103bf2baa1274ebeacf7/playwright.config.ts",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI\\ checks / test\\ \\(integration\\)",
+  "CI\\ checks / test\\ \\(hackathon\\ HTTP\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": "test (integration)",
+   "postgres": "https://raw.githubusercontent.com/TevaLabs/Xelma-Backend/814d9df154e5476bed348ca694c50c2fad48d87c/.github/workflows/ci.yml#L161 services.postgres.image public.ecr.aws/docker/library/postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TevaLabs/Xelma-Backend/814d9df154e5476bed348ca694c50c2fad48d87c/.github/workflows/ci.yml#L193 step: npm run test:integration",
+     "https://raw.githubusercontent.com/TevaLabs/Xelma-Backend/814d9df154e5476bed348ca694c50c2fad48d87c/package.json#L20 test:integration: jest --selectProjects integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/xelma_ci",
+    "RUN_DB_TESTS": "true"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/xelma_ci",
+    "JWT_SECRET": "ci-test-secret",
+    "RUN_DB_TESTS": "true"
+   },
+   "regex": "CI\\ checks / test\\ \\(integration\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-hackathon-http",
+   "name": "test (hackathon HTTP)",
+   "postgres": "https://raw.githubusercontent.com/TevaLabs/Xelma-Backend/814d9df154e5476bed348ca694c50c2fad48d87c/.github/workflows/ci.yml#L161 services.postgres.image public.ecr.aws/docker/library/postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TevaLabs/Xelma-Backend/814d9df154e5476bed348ca694c50c2fad48d87c/.github/workflows/ci.yml#L241 step: npm run test:hackathon:http",
+     "https://raw.githubusercontent.com/TevaLabs/Xelma-Backend/814d9df154e5476bed348ca694c50c2fad48d87c/package.json#L25 test:hackathon:http: jest --selectProjects integration --testPathPattern=hackathon\\.http\\.spec\\.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:hackathon:http",
+   "library": null,
+   "app_test": "test target: `npm run test:hackathon:http` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/xelma_ci",
+    "RUN_DB_TESTS": "true"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/xelma_ci",
+    "JWT_SECRET": "ci-test-secret",
+    "RUN_DB_TESTS": "true"
+   },
+   "regex": "CI\\ checks / test\\ \\(hackathon\\ HTTP\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/TevaLabs/Xelma-Backend/814d9df154e5476bed348ca694c50c2fad48d87c/package.json#L20",
+  "https://raw.githubusercontent.com/TevaLabs/Xelma-Backend/814d9df154e5476bed348ca694c50c2fad48d87c/jest.config.ts",
+  "config without a serial key"
+ ]
+}

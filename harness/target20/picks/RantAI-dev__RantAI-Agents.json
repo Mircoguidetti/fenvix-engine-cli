@@ -1,0 +1,67 @@
+{
+ "workflow_file": "pre-release.yml",
+ "workflow_path": ".github/workflows/pre-release.yml",
+ "test_workflow_file": ".github/workflows/pre-release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate\\ and\\ Publish\\ Edge\\ Image"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pre-release",
+   "name": "Validate and Publish Edge Image",
+   "postgres": "https://raw.githubusercontent.com/RantAI-dev/RantAI-Agents/014b733331340b5ad6c4c54dc50e5da68e37e851/.github/workflows/pre-release.yml#L24 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RantAI-dev/RantAI-Agents/014b733331340b5ad6c4c54dc50e5da68e37e851/.github/workflows/pre-release.yml#L80 step: bun run test:unit",
+     "https://raw.githubusercontent.com/RantAI-dev/RantAI-Agents/014b733331340b5ad6c4c54dc50e5da68e37e851/package.json#L18 test:unit: vitest run tests/unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:unit",
+   "library": null,
+   "app_test": "test target: `bun run test:unit` in .",
+   "step_env": {},
+   "env": {
+    "IMAGE_NAME": "ghcr.io/${{ github.repository }}",
+    "DATABASE_URL": "postgresql://rantai:rantai_secret@localhost:5432/rantai_test",
+    "TEST_DATABASE_URL": "postgresql://rantai:rantai_secret@localhost:5432/rantai_test",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "REQUIRED_RANTAICLAW_CHECKS": "Verify Artifact Set"
+   },
+   "regex": "Validate\\ and\\ Publish\\ Edge\\ Image",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ],
+  [
+   "test.yml",
+   ".github/workflows/test.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/RantAI-dev/RantAI-Agents/014b733331340b5ad6c4c54dc50e5da68e37e851/vitest.config.ts#L20",
+  "https://raw.githubusercontent.com/RantAI-dev/RantAI-Agents/014b733331340b5ad6c4c54dc50e5da68e37e851/vitest.config.ts#L20",
+  ""
+ ]
+}

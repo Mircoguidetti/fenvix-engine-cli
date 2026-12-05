@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-postgres \\(22\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/finos/git-proxy/f0ed32eefc40b402199b5f9e2ccdb060435ad41e/.github/workflows/ci.yml#L99 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/finos/git-proxy/f0ed32eefc40b402199b5f9e2ccdb060435ad41e/.github/workflows/ci.yml#L136 step: npm run test:integration:postgres -- --coverage --coverage.reporter=lcovonly --coverage.reportsDirectory=coverage/postgres",
+     "https://raw.githubusercontent.com/finos/git-proxy/f0ed32eefc40b402199b5f9e2ccdb060435ad41e/package.json#L79 test:integration:postgres: cross-env NODE_ENV=test vitest --run --config test/vitest.integration.postgres.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration:postgres -- --coverage --coverage.reporter=lcovonly --coverage.reportsDirectory=coverage/postgres",
+   "library": null,
+   "app_test": "test target: `npm run test:integration:postgres -- --coverage --coverage.reporter=lcovonly --coverage.reportsDirectory=coverage/postgres` in .",
+   "step_env": {
+    "RUN_POSTGRES_TESTS": "true",
+    "GIT_PROXY_POSTGRES_CONNECTION_STRING": "postgresql://postgres:postgres@localhost:5432/git_proxy_test"
+   },
+   "env": {
+    "RUN_POSTGRES_TESTS": "true",
+    "GIT_PROXY_POSTGRES_CONNECTION_STRING": "postgresql://postgres:postgres@localhost:5432/git_proxy_test"
+   },
+   "regex": "integration\\-postgres \\(22\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "22.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/finos/git-proxy/f0ed32eefc40b402199b5f9e2ccdb060435ad41e/test/vitest.integration.postgres.config.ts#L34",
+  "https://raw.githubusercontent.com/finos/git-proxy/f0ed32eefc40b402199b5f9e2ccdb060435ad41e/test/vitest.integration.postgres.config.ts#L34",
+  ""
+ ]
+}

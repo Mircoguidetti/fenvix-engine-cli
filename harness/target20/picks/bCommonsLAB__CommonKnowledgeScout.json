@@ -1,0 +1,57 @@
+{
+ "workflow_file": "checks.yml",
+ "workflow_path": ".github/workflows/checks.yml",
+ "test_workflow_file": ".github/workflows/checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Check\\ PR\\ \\-\\ Datenbank\\ \\(PGlite\\ \\+\\ PostgreSQL\\ 18\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-rauchtest",
+   "name": "Check PR - Datenbank (PGlite + PostgreSQL 18)",
+   "postgres": "https://raw.githubusercontent.com/bCommonsLAB/CommonKnowledgeScout/d3bf01630a3c68b8ecb52f51111b697ed054934b/.github/workflows/checks.yml#L51 services.postgres.image pgvector/pgvector:0.8.7-pg18-bookworm",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bCommonsLAB/CommonKnowledgeScout/d3bf01630a3c68b8ecb52f51111b697ed054934b/.github/workflows/checks.yml#L76 step: pnpm exec vitest run tests/unit/db"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run tests/unit/db",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run tests/unit/db` in .",
+   "step_env": {
+    "KS_TEST_POSTGRES_URL": "postgres://postgres:rauchtest@localhost:5432/rauchtest"
+   },
+   "env": {
+    "KS_TEST_POSTGRES_URL": "postgres://postgres:rauchtest@localhost:5432/rauchtest"
+   },
+   "regex": "Check\\ PR\\ \\-\\ Datenbank\\ \\(PGlite\\ \\+\\ PostgreSQL\\ 18\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/bCommonsLAB/CommonKnowledgeScout/d3bf01630a3c68b8ecb52f51111b697ed054934b/.github/workflows/checks.yml#L76",
+  "https://raw.githubusercontent.com/bCommonsLAB/CommonKnowledgeScout/d3bf01630a3c68b8ecb52f51111b697ed054934b/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

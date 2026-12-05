@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/UBCSailbot/sailbotportal/88d2aa18843e89d8bf89026b86fbaffa1018f0e1/.github/workflows/ci.yml#L55 step: supabase start",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UBCSailbot/sailbotportal/88d2aa18843e89d8bf89026b86fbaffa1018f0e1/.github/workflows/ci.yml#L106 step: npm run test:integration",
+     "https://raw.githubusercontent.com/UBCSailbot/sailbotportal/88d2aa18843e89d8bf89026b86fbaffa1018f0e1/package.json#L13 test:integration: jest --testMatch \"**/*.integration.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/UBCSailbot/sailbotportal/88d2aa18843e89d8bf89026b86fbaffa1018f0e1/package.json#L13",
+  "https://raw.githubusercontent.com/UBCSailbot/sailbotportal/88d2aa18843e89d8bf89026b86fbaffa1018f0e1/jest.config.js",
+  "config without a serial key"
+ ]
+}

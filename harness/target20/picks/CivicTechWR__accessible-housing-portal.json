@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/CivicTechWR/accessible-housing-portal/5cf02d25545894ec17c353dc4c728b249630f878/.github/workflows/ci.yml#L60 services.postgres.image postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CivicTechWR/accessible-housing-portal/5cf02d25545894ec17c353dc4c728b249630f878/.github/workflows/ci.yml#L79 step: npm run test",
+     "https://raw.githubusercontent.com/CivicTechWR/accessible-housing-portal/5cf02d25545894ec17c353dc4c728b249630f878/package.json#L29 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/housing_test"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/CivicTechWR/accessible-housing-portal/5cf02d25545894ec17c353dc4c728b249630f878/package.json#L29",
+  "https://raw.githubusercontent.com/CivicTechWR/accessible-housing-portal/5cf02d25545894ec17c353dc4c728b249630f878/jest.config.js",
+  "config without a serial key"
+ ]
+}

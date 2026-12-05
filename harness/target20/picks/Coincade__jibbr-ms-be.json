@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ /\\ Supertest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": "Integration / Supertest",
+   "postgres": "https://raw.githubusercontent.com/Coincade/jibbr-ms-be/3bf5b34402723368b69c882b41528a3f8e419559/.github/workflows/ci.yml#L76 services.postgres.image postgres:15-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Coincade/jibbr-ms-be/3bf5b34402723368b69c882b41528a3f8e419559/.github/workflows/ci.yml#L122 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Coincade/jibbr-ms-be/3bf5b34402723368b69c882b41528a3f8e419559/package.json#L24 test:integration: turbo run test:e2e --filter='./services/*'",
+     "https://raw.githubusercontent.com/Coincade/jibbr-ms-be/3bf5b34402723368b69c882b41528a3f8e419559/services/auth-service/package.json#L16 test:e2e: jest --runInBand --testPathPattern=\\.e2e\\.test\\.ts$"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://jibbr:jibbr_password@localhost:5432/jibbr_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_ENV": "test",
+    "JWT_SECRET": "test-secret"
+   },
+   "regex": "Integration\\ /\\ Supertest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Coincade/jibbr-ms-be/3bf5b34402723368b69c882b41528a3f8e419559/services/auth-service/package.json#L16",
+  "",
+  ""
+ ]
+}

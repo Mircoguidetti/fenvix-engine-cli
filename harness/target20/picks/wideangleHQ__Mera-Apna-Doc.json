@@ -1,0 +1,63 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/wideangleHQ/Mera-Apna-Doc/0a149041f47d8b7b2e0dbd09572d1f6fb7f0f43d/.github/workflows/backend-ci.yml#L27 services.postgres.image postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wideangleHQ/Mera-Apna-Doc/0a149041f47d8b7b2e0dbd09572d1f6fb7f0f43d/.github/workflows/backend-ci.yml#L71 step: npm test -- --ci",
+     "https://raw.githubusercontent.com/wideangleHQ/Mera-Apna-Doc/0a149041f47d8b7b2e0dbd09572d1f6fb7f0f43d/server/package.json#L17 test: jest --config jest.config.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --ci",
+   "library": null,
+   "app_test": "test target: `npm test -- --ci` in server",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://mad:ci_only_password@localhost:5432/meraapnadoc_test?schema=public",
+    "DATABASE_URL": "postgresql://mad:ci_only_password@localhost:5432/meraapnadoc_test?schema=public",
+    "JWT_ACCESS_SECRET": "ci-only-jwt-secret-not-used-anywhere-else-000000",
+    "FIELD_ENCRYPTION_KEY": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "TZ": "Asia/Kolkata"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/wideangleHQ/Mera-Apna-Doc/0a149041f47d8b7b2e0dbd09572d1f6fb7f0f43d/server/package.json#L17",
+  "https://raw.githubusercontent.com/wideangleHQ/Mera-Apna-Doc/0a149041f47d8b7b2e0dbd09572d1f6fb7f0f43d/server/jest.config.js",
+  "config without a serial key"
+ ]
+}
