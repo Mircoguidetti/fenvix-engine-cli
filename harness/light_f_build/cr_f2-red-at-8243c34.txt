@@ -1,0 +1,226 @@
+warning: field `writers` is never read
+   --> crates/detpy-core/src/node_session.rs:334:5
+    |
+333 | struct Ctx<'a> {
+    |        --- field in this struct
+334 |     writers: &'a Writers,
+    |     ^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `detpy-core` (lib) generated 1 warning
+   Compiling fenvix-light v0.1.0 (/home/user/fenvix-engine-cli/crates/fenvix-light)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.51s
+     Running tests/cr_f2.rs (target/debug/deps/cr_f2-51f86ab3c91477fd)
+
+running 4 tests
+test cr2_1_db_key_trusts_install_key_after_prestate_miss ... OBSERVED cr2_1_db_key_trusts_install_key_after_prestate_miss | install=full_install (no index entry for the declared key (a lockfile, package.json, rc file, patch, command or tool changed, or no build yet)) | dbsetup=full_load (no db index entry for the setup steps and the service (no build yet, or they changed)) | build.install=copy () f1h=passed | build.db=copy () noise=[]
+OBSERVED cr2_1_db_key_trusts_install_key_after_prestate_miss | install=full_install (pre-state (B5): the npm prefix /tmp/fxl-cr2a-7lHuSl/prefix exists) | dbsetup=restored () | build.install=<missing> (<missing>) f1h=<missing> | build.db=<missing> (<missing>) noise=<missing>
+CR2-1 job2.install=full_install (pre-state (B5): the npm prefix /tmp/fxl-cr2a-7lHuSl/prefix exists) job2.dbsetup=restored () row=none tree=v2
+
+thread 'cr2_1_db_key_trusts_install_key_after_prestate_miss' (365) panicked at crates/fenvix-light/tests/cr_f2.rs:124:5:
+assertion `left == right` failed: the job's database must equal serial (the row comes from this job's own install): {
+  "build": null,
+  "dbsetup": {
+    "declared_key": "a9372d78bff9d10ced76e1a6a7d22b449c35dabdc033dc463c0a1612ab3e245c",
+    "exit": 0,
+    "key": "1e191db41f5a1ece4faa36b93a73d73ab9204ca1426377a810ca5276c1911eee",
+    "reason": "",
+    "restore_hash": "ok",
+    "result": "restored",
+    "seconds": {
+      "key": 0.21,
+      "restore": 0.398,
+      "total": 0.609
+    },
+    "summary": "database reused"
+  },
+  "install": {
+    "declared_key": "f49f15cf654a7ffc0e14945161d14ec943bdafeed99fe5d28e3d72e1e283ee50",
+    "exit": 0,
+    "full_key": "3ee223a57a2aa541a381ecafa97c5d0db3fe0f4d7228e61c5fa653b67bd49ad0",
+    "needs_build": false,
+    "reason": "pre-state (B5): the npm prefix /tmp/fxl-cr2a-7lHuSl/prefix exists",
+    "restore_hash": "n/a",
+    "result": "full_install",
+    "seconds": {
+      "install": 0.255,
+      "key": 0.346,
+      "prestate": 0.0,
+      "total": 0.602
+    },
+    "sha": "745a1f939039e95ea34a0c074c172b4d6adf1c32",
+    "summary": "full install: pre-state (B5): the npm prefix /tmp/fxl-cr2a-7lHuSl/prefix exists"
+  },
+  "light": "step1",
+  "summary": "full install: pre-state (B5): the npm prefix /tmp/fxl-cr2a-7lHuSl/prefix exists; database reused"
+}
+  left: "none"
+ right: "v2"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:434:23
+   3: core::panicking::assert_failed::<alloc::string::String, &str>
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:394:5
+   4: cr_f2::cr2_1_db_key_trusts_install_key_after_prestate_miss
+             at ./tests/cr_f2.rs:124:5
+   5: cr_f2::cr2_1_db_key_trusts_install_key_after_prestate_miss::{closure#0}
+             at ./tests/cr_f2.rs:80:57
+   6: <cr_f2::cr2_1_db_key_trusts_install_key_after_prestate_miss::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+   7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+test cr2_2_raw_socket_inside_a_hooked_request_callback ... OBSERVED cr2_2_raw_socket_inside_a_hooked_request_callback | install=full_install (no index entry for the declared key (a lockfile, package.json, rc file, patch, command or tool changed, or no build yet)) | dbsetup=<missing> (<missing>) | build.install=copy () f1h=passed | build.db=<missing> (<missing>) noise=<missing>
+OBSERVED cr2_2_raw_socket_inside_a_hooked_request_callback | install=restored () | dbsetup=<missing> (<missing>) | build.install=<missing> (<missing>) f1h=<missing> | build.db=<missing> (<missing>) noise=<missing>
+CR2-2 build.install=copy () job2=restored tree="engine=v1\n"
+
+thread 'cr2_2_raw_socket_inside_a_hooked_request_callback' (995) panicked at crates/fenvix-light/tests/cr_f2.rs:160:5:
+assertion `left == right` failed: serial fetches the current answer: {
+  "build": null,
+  "dbsetup": null,
+  "install": {
+    "declared_key": "91d936fe7e276d84606479b217fb9fa4e4c4caec6e8445c09eafc4cba03e1df1",
+    "exit": 0,
+    "full_key": "7e6dcea50354a0b7950636d231a869c930041cf1b7b9b5d4d5cd5038caf13dc8",
+    "reason": "",
+    "restore_hash": "ok",
+    "result": "restored",
+    "seconds": {
+      "key": 0.359,
+      "prestate": 0.0,
+      "restore": 0.003,
+      "total": 0.364
+    },
+    "sha": "feddd50bda4336f01ff6f6aa5a6225dc63a7e5ce",
+    "summary": "preparation reused"
+  },
+  "light": "step1",
+  "summary": "preparation reused"
+}
+  left: "engine=v1\n"
+ right: "engine=v2\n"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:434:23
+   3: core::panicking::assert_failed::<alloc::string::String, &str>
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:394:5
+   4: cr_f2::cr2_2_raw_socket_inside_a_hooked_request_callback
+             at ./tests/cr_f2.rs:160:5
+   5: cr_f2::cr2_2_raw_socket_inside_a_hooked_request_callback::{closure#0}
+             at ./tests/cr_f2.rs:135:55
+   6: <cr_f2::cr2_2_raw_socket_inside_a_hooked_request_callback::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+   7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+test cr2_3_dns_answer_written_into_the_tree ... OBSERVED cr2_3_dns_answer_written_into_the_tree | install=full_install (no index entry for the declared key (a lockfile, package.json, rc file, patch, command or tool changed, or no build yet)) | dbsetup=<missing> (<missing>) | build.install=copy () f1h=passed | build.db=<missing> (<missing>) noise=<missing>
+OBSERVED cr2_3_dns_answer_written_into_the_tree | install=restored () | dbsetup=<missing> (<missing>) | build.install=<missing> (<missing>) f1h=<missing> | build.db=<missing> (<missing>) noise=<missing>
+CR2-3 build.install=copy () job2=restored tree="cfg=v1"
+
+thread 'cr2_3_dns_answer_written_into_the_tree' (1258) panicked at crates/fenvix-light/tests/cr_f2.rs:228:5:
+assertion `left == right` failed: serial resolves the current record: {
+  "build": null,
+  "dbsetup": null,
+  "install": {
+    "declared_key": "b85eb02e2fc2a278bf7bdc81a7e56709e85318438984e8d4358140cbbd295b36",
+    "exit": 0,
+    "full_key": "b516badbcee522588f4f36baf359e21b970b3b3745ca1394e8d599d3b563a417",
+    "reason": "",
+    "restore_hash": "ok",
+    "result": "restored",
+    "seconds": {
+      "key": 0.361,
+      "prestate": 0.0,
+      "restore": 0.003,
+      "total": 0.366
+    },
+    "sha": "f093be728f87a6d3f58bf1950cce5d5d1d4cb087",
+    "summary": "preparation reused"
+  },
+  "light": "step1",
+  "summary": "preparation reused"
+}
+  left: "cfg=v1"
+ right: "cfg=v2"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:434:23
+   3: core::panicking::assert_failed::<alloc::string::String, &str>
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:394:5
+   4: cr_f2::cr2_3_dns_answer_written_into_the_tree
+             at ./tests/cr_f2.rs:228:5
+   5: cr_f2::cr2_3_dns_answer_written_into_the_tree::{closure#0}
+             at ./tests/cr_f2.rs:174:44
+   6: <cr_f2::cr2_3_dns_answer_written_into_the_tree::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+   7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+test cr2_4_stale_postmaster_pid_fails_dbsetup ... OBSERVED cr2_4_stale_postmaster_pid_fails_dbsetup | install=<missing> (<missing>) | dbsetup=full_load (no db index entry for the setup steps and the service (no build yet, or they changed); the full load failed: the service did not stop (L7), its directory is left as it is: pg_ctl: could not send stop signal (PID: 1531): No such process) | build.install=<missing> (<missing>) f1h=<missing> | build.db=<missing> (<missing>) noise=<missing>
+CR2-4 dbsetup exit=Some(1) result=full_load (no db index entry for the setup steps and the service (no build yet, or they changed); the full load failed: the service did not stop (L7), its directory is left as it is: pg_ctl: could not send stop signal (PID: 1531): No such process) seed_tables=psql: error: connection to server at "127.0.0.1", port 55595 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+
+thread 'cr2_4_stale_postmaster_pid_fails_dbsetup' (1490) panicked at crates/fenvix-light/tests/cr_f2.rs:272:5:
+a fresh service and the setup steps, as the plain job's fresh service container: {
+  "build": null,
+  "dbsetup": {
+    "declared_key": "2431580a36e7df7a7301cf27d1b0239a413d8d83d0cc2eef99cd3cfa2763e339",
+    "exit": 1,
+    "reason": "no db index entry for the setup steps and the service (no build yet, or they changed); the full load failed: the service did not stop (L7), its directory is left as it is: pg_ctl: could not send stop signal (PID: 1531): No such process",
+    "restore_hash": "n/a",
+    "result": "full_load",
+    "seconds": {
+      "key": 0.0,
+      "load": 0.009,
+      "total": 0.011
+    },
+    "summary": "full load: no db index entry for the setup steps and the service (no build yet, or they changed); the full load failed: the service did not stop (L7), its directory is left as it is: pg_ctl: could not send stop signal (PID: 1531): No such process"
+  },
+  "install": null,
+  "light": "step1",
+  "summary": "full load: no db index entry for the setup steps and the service (no build yet, or they changed); the full load failed: the service did not stop (L7), its directory is left as it is: pg_ctl: could not send stop signal (PID: 1531): No such process"
+}
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:80:14
+   2: cr_f2::cr2_4_stale_postmaster_pid_fails_dbsetup
+             at ./tests/cr_f2.rs:272:5
+   3: cr_f2::cr2_4_stale_postmaster_pid_fails_dbsetup::{closure#0}
+             at ./tests/cr_f2.rs:238:46
+   4: <cr_f2::cr2_4_stale_postmaster_pid_fails_dbsetup::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+   5: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+
+failures:
+
+failures:
+    cr2_1_db_key_trusts_install_key_after_prestate_miss
+    cr2_2_raw_socket_inside_a_hooked_request_callback
+    cr2_3_dns_answer_written_into_the_tree
+    cr2_4_stale_postmaster_pid_fails_dbsetup
+
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.49s
+
+error: test failed, to rerun pass `-p fenvix-light --test cr_f2`

@@ -4,8 +4,11 @@
 //   {"env": NAME}            a process.env name the process read (get / has / a value read through enumeration)
 //   {"enum": true}           the process enumerated process.env outside a child-process spawn
 //   {"net": METHOD, "url": U} an outgoing HTTP(S) request (http/https request/get, global fetch)
-//   {"sock": N, "dest": D, "req": U|null}      a net.Socket connect (TCP, TLS, unix); req = the hooked request it
-//                                               serves (AsyncLocalStorage of the request call), null = a raw socket
+//   {"sock": N, "dest": D, "req": null}        a net.Socket connect (TCP, TLS, unix)
+//   {"sock": N, "req": U}                       socket N is request U's own socket (code review round 2, R2-2: the
+//                                               request's `socket` event, or undici's sendHeaders for fetch; the
+//                                               raw socket under a TLS socket with it). No async context is used.
+//   {"lookup": HOST} / {"dnsq": METHOD}         dns.lookup, and dns.resolve*/Resolver queries (R2-3)
 //   {"sock": N, "attempt": "ip:port"} / {"sock": N, "peer": "ip:port"}   its connection attempts and its peer
 //   {"dgram": D}                                a UDP send (code review round 1, D4: every socket is judged)
 // A spawn copies process.env to the child: that copy is not a read by this process (the child is traced itself
@@ -39,8 +42,6 @@ if (DIR) {
     },
   });
   try { process.env = proxy; } catch (e) { rec('noproxy', { noproxy: String(e) }); }
-  const { AsyncLocalStorage } = require('async_hooks');
-  const als = new AsyncLocalStorage();
   let nrec = 0;
   const put = (obj) => {
     if (nrec++ > 200000) return;
@@ -66,7 +67,9 @@ if (DIR) {
       m[fn] = function (...a) {
         const u = urlOf(a);
         rec('n:' + u, { net: (a[0] && a[0].method) || (a[1] && a[1].method) || 'GET', url: u, mod });
-        return als.run({ url: u }, () => orig.apply(this, a));
+        const r = orig.apply(this, a);
+        try { r.once('socket', (sk) => claim(sk, u)); } catch (e) { /* never fail the step */ }
+        return r;
       };
     }
   }
@@ -75,28 +78,59 @@ if (DIR) {
     globalThis.fetch = function (input, init) {
       const u = typeof input === 'string' ? input : (input && input.url) || String(input);
       rec('n:' + u, { net: (init && init.method) || 'GET', url: u, mod: 'fetch' });
-      return als.run({ url: u }, () => of.call(this, input, init));
+      return of.call(this, input, init);
     };
   }
+  // a request's own socket, and the raw socket under it when it is TLS over another socket (a proxy tunnel)
+  const claim = (sk, u) => {
+    for (let x = sk, i = 0; x && i < 4; x = x._parent, i++) {
+      if (x.__fxSock) put({ sock: x.__fxSock, req: u });
+      else { try { Object.defineProperty(x, '__fxClaim', { value: u, writable: true }); } catch (e) { /* ignore */ } }
+    }
+  };
+  try {
+    require('diagnostics_channel').subscribe('undici:client:sendHeaders', (m) => {
+      try { claim(m.socket, `${m.request.origin}${m.request.path}`); } catch (e) { /* ignore */ }
+    });
+  } catch (e) { /* ignore */ }
   const net = require('net');
   const oconnect = net.Socket.prototype.connect;
   let sockN = 0;
   net.Socket.prototype.connect = function (...a) {
     try {
-      const ctx = als.getStore();
-      const req = ctx ? ctx.url : null;
+      const req = null;
       let o = Array.isArray(a[0]) ? a[0][0] : a[0];
       let dest;
       if (o && typeof o === 'object') dest = o.path ? 'unix:' + o.path : `${o.host || 'localhost'}:${o.port}`;
       else if (typeof o === 'string' && isNaN(Number(o))) dest = 'unix:' + o;
       else dest = `${typeof a[1] === 'string' ? a[1] : 'localhost'}:${o}`;
       const id = `${process.pid}.${++sockN}`;
+      try { Object.defineProperty(this, '__fxSock', { value: id, writable: true }); } catch (e) { /* ignore */ }
       put({ sock: id, dest, req });
+      if (this.__fxClaim) put({ sock: id, req: this.__fxClaim });
       this.on('connectionAttempt', (ip, port) => put({ sock: id, attempt: `${ip}:${port}`, req }));
       this.once('connect', () => put({ sock: id, peer: `${this.remoteAddress}:${this.remotePort}`, req }));
     } catch (e) { /* never fail the step */ }
     return oconnect.apply(this, a);
   };
+  const dns = require('dns');
+  const wrapQ = (obj, label) => {
+    if (!obj) return;
+    for (const k of Object.getOwnPropertyNames(obj)) {
+      if (!/^(resolve|reverse)/.test(k) || typeof obj[k] !== 'function') continue;
+      const o = obj[k];
+      obj[k] = function (...a) { put({ dnsq: `${label}.${k}`, name: typeof a[0] === 'string' ? a[0] : '' }); return o.apply(this, a); };
+    }
+  };
+  wrapQ(dns, 'dns');
+  wrapQ(dns.promises, 'dns.promises');
+  wrapQ(dns.Resolver && dns.Resolver.prototype, 'Resolver');
+  wrapQ(dns.promises && dns.promises.Resolver && dns.promises.Resolver.prototype, 'promises.Resolver');
+  for (const [obj, label] of [[dns, 'dns'], [dns.promises, 'dns.promises']]) {
+    if (!obj || typeof obj.lookup !== 'function') continue;
+    const ol = obj.lookup;
+    obj.lookup = function (h, ...a) { put({ lookup: String(h) }); return ol.call(this, h, ...a); };
+  }
   const dgram = require('dgram');
   const osend = dgram.Socket.prototype.send;
   dgram.Socket.prototype.send = function (...a) {

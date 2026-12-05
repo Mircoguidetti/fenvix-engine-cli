@@ -23,6 +23,10 @@ pub struct HookRec {
     pub socks: BTreeMap<String, BTreeMap<String, Sock>>,
     /// pid -> UDP send destinations
     pub dgram: BTreeMap<String, Vec<String>>,
+    /// pid -> names passed to dns.lookup (R2-3)
+    pub lookups: BTreeMap<String, BTreeSet<String>>,
+    /// pid -> dns.resolve* / Resolver queries (R2-3)
+    pub dnsq: BTreeMap<String, Vec<String>>,
 }
 
 #[derive(Default, Debug, Clone)]
@@ -128,6 +132,15 @@ fn read_hook(dir: &Path) -> HookRec {
                 }
                 continue;
             }
+            if let Some(h0) = v.get("lookup").and_then(|x| x.as_str()) {
+                h.lookups.entry(pid.clone()).or_default().insert(h0.to_ascii_lowercase());
+                continue;
+            }
+            if let Some(q) = v.get("dnsq").and_then(|x| x.as_str()) {
+                let n = v.get("name").and_then(|x| x.as_str()).unwrap_or("");
+                h.dnsq.entry(pid.clone()).or_default().push(format!("{q}({n})"));
+                continue;
+            }
             if let Some(d) = v.get("dgram").and_then(|x| x.as_str()) {
                 h.dgram.entry(pid.clone()).or_default().push(d.to_string());
                 continue;
@@ -218,18 +231,19 @@ pub struct Net {
     pub requests: usize,
 }
 
+/// The host of a normalized URL.
+fn host_of(u: &str) -> Option<String> {
+    let rest = u.split_once("://")?.1;
+    let hp = rest.split('/').next()?;
+    let h = if let Some(x) = hp.strip_prefix('[') { x.split(']').next()? } else { hp.rsplit_once(':').map(|(h, _)| h).unwrap_or(hp) };
+    Some(h.to_ascii_lowercase())
+}
+
 /// `ip:port` with an IPv4-mapped IPv6 prefix removed.
 fn norm_addr(a: &str) -> String {
     a.strip_prefix("::ffff:").unwrap_or(a).to_string()
 }
 
-fn nameservers() -> BTreeSet<String> {
-    std::fs::read_to_string("/etc/resolv.conf")
-        .unwrap_or_default()
-        .lines()
-        .filter_map(|l| l.strip_prefix("nameserver").map(|x| x.trim().to_string()))
-        .collect()
-}
 
 /// P-B3, mechanical, with code review round 1 (D4, L10):
 /// 1. network is every Node-hook request, every hooked socket, and every strace connect/sendto: to a non-loopback
@@ -249,7 +263,19 @@ pub fn judge_net(t: &Traced, env: &Env, locks: &Locks, local_ok: &[String]) -> N
         }
     };
     let px = proxies(env);
-    let ns = nameservers();
+    // R2-3: the Node processes whose port-53 traffic is name resolution for their judged requests only
+    let mut dns_ok: BTreeSet<String> = BTreeSet::new();
+    for pid in t.hook.env.keys() {
+        let hosts: BTreeSet<String> = t.hook.net.get(pid).into_iter().flatten().filter_map(|(_, u, m)| host_of(&normalize(u, m))).collect();
+        let queries = t.hook.dnsq.get(pid).map(|v| !v.is_empty()).unwrap_or(false);
+        let all_judged = t.hook.lookups.get(pid).map(|l| l.iter().all(|h| hosts.contains(h))).unwrap_or(true);
+        if !queries && all_judged {
+            dns_ok.insert(pid.clone());
+        }
+    }
+    for (pid, qs) in &t.hook.dnsq {
+        off.push(format!("network: DNS queries of Node process {pid}: {} (R2-3)", qs.iter().take(3).cloned().collect::<Vec<_>>().join(", ")));
+    }
     let node: BTreeSet<String> = t.hook.env.keys().cloned().collect();
     let allowed_local = |ep: &str| local_ok.iter().any(|x| x == ep);
     // Node: the addresses of its sockets that serve a request
@@ -286,8 +312,10 @@ pub fn judge_net(t: &Traced, env: &Env, locks: &Locks, local_ok: &[String]) -> N
         let (ep, local) = match a {
             Addr::Inet(ip, port) => {
                 let ip = norm_addr(ip);
-                if *port == 53 && ns.contains(&ip) {
-                    continue; // name resolution
+                // R2-3: port 53 is name resolution only for a Node process with no dns.resolve*/Resolver query whose
+                // every looked-up name is the host of one of its judged requests; anything else falls to the rules
+                if *port == 53 && node.contains(&proc_) && dns_ok.contains(&proc_) {
+                    continue;
                 }
                 if *port == 0 {
                     continue; // getaddrinfo's address sorting (RFC 3484): a UDP connect that sends nothing

@@ -47,19 +47,25 @@ fn l5_reset_error_fails_the_build() {
     assert!(std::fs::read_dir(&copies).map(|d| d.count()).unwrap_or(0) == 0, "nothing published");
 }
 
-/// L7: `pg_ctl stop` fails (a stale `postmaster.pid` naming a process that does not exist). dbsetup must not touch
-/// the data directory, and the result is `full_load` with the reason.
+/// L7 (extended in code review round 2, R2-4): `pg_ctl stop` fails while a server really runs in the directory. A
+/// real cluster is started on the job's data directory and its postmaster is stopped with SIGSTOP, so `pg_ctl stop`
+/// times out (60 s) and the server stays alive. dbsetup must not touch the directory, and the result is `full_load`
+/// with the reason. (A stale `postmaster.pid`, whose pid is dead, is R2-4's `cr2_4`: it is removed and dbsetup goes on.)
 /// protects: P-I1 ("never writes into a running server's directory" rests on the stop).
 /// fails_when: the directory is emptied or written after the failed stop.
-/// no_claim: a server that ignores the stop signal goes through the same check (pg_ctl's own timeout), not run here.
+/// no_claim: pg_ctl's 60 s stop timeout is part of the test's run time.
 #[test]
 fn l7_failed_stop_leaves_the_directory() {
     let port = 55593;
     let t = Toy::npm("l7", &[("package.json", &pkg("l7", "")), ("seed.sql", "CREATE TABLE seed(v text);\n")]);
     let data = t.root.join("pgdata");
     std::fs::create_dir_all(&data).unwrap();
-    std::fs::write(data.join("postmaster.pid"), "999999\n/x\n").unwrap();
+    let env = t.base_env();
+    let d = data.display();
+    ok(&sh(&format!("chown postgres: {d} && chmod 700 {d} && /usr/sbin/runuser -u postgres -- {PGBIN}/initdb -D {d} -A trust -U postgres >/dev/null && /usr/sbin/runuser -u postgres -- {PGBIN}/pg_ctl -D {d} -o '-p {port} -k /tmp -c listen_addresses=127.0.0.1' -w -l /tmp/fxl-l7-{port}.log start >/dev/null"), &t.root, &env), "a live cluster");
     std::fs::write(data.join("marker"), "kept").unwrap();
+    let pid: i32 = std::fs::read_to_string(data.join("postmaster.pid")).unwrap().lines().next().unwrap().trim().parse().unwrap();
+    unsafe { libc::kill(pid, libc::SIGSTOP) };
     let x = json!({
         "service": { "kind": "postgres", "bin": PGBIN, "port": port, "data": data.display().to_string(), "os_user": "postgres", "user": "postgres", "env": {} },
         "setup": [{ "run": "psql -qX -h 127.0.0.1 -p 55593 -U postgres -f seed.sql" }],
@@ -67,11 +73,16 @@ fn l7_failed_stop_leaves_the_directory() {
     let j = t.job_with(&[], x);
     let o = j.run("dbsetup", &[]);
     let st = j.status();
+    let marker = std::fs::read_to_string(data.join("marker")).unwrap_or_default();
+    let pidfile = data.join("postmaster.pid").exists();
+    let version = data.join("PG_VERSION").exists();
+    unsafe { libc::kill(pid, libc::SIGCONT) };
+    let _ = sh(&format!("/usr/sbin/runuser -u postgres -- {PGBIN}/pg_ctl -D {d} -m immediate -w stop"), &t.root, &env);
     assert!(!o.status.success(), "the setup cannot run");
     assert_eq!(s(&st, "/dbsetup/result"), "full_load", "{st:#}");
     assert!(s(&st, "/dbsetup/reason").contains("did not stop"), "{st:#}");
-    assert_eq!(std::fs::read_to_string(data.join("marker")).unwrap_or_default(), "kept", "the directory is not touched");
-    assert!(data.join("postmaster.pid").exists());
+    assert_eq!(marker, "kept", "the directory is not touched");
+    assert!(pidfile && version, "the cluster is left as it is");
 }
 
 /// L2: a HOME state file that is noisy (#1 vs #3) and also holds a per-run value. The F-1h proof must fail, so the

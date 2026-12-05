@@ -45,10 +45,34 @@ pub fn stop(svc: &Service) -> Result<(), String> {
     if pid.exists() {
         let r = run_quiet(as_user(svc, "pg_ctl", &["-D".into(), svc.data.clone(), "-m".into(), "fast".into(), "-w".into(), "-t".into(), "60".into(), "stop".into()]));
         if pid.exists() {
-            return Err(format!("the service did not stop (L7), its directory is left as it is: {}", r.err().unwrap_or_default().trim()));
+            // R2-4: refuse only when a server really runs there: the pid is alive and is a postgres process of this
+            // data directory. A dead (or reused) pid is a stale file: remove it and go on.
+            let n: Option<i32> = std::fs::read_to_string(&pid).ok().and_then(|t| t.lines().next().and_then(|l| l.trim().parse().ok()));
+            if let Some(n) = n.filter(|n| *n > 0) {
+                if server_of(n, &svc.data) {
+                    return Err(format!("the service did not stop (L7), its directory is left as it is: {}", r.err().unwrap_or_default().trim()));
+                }
+            }
+            std::fs::remove_file(&pid).map_err(|e| format!("remove the stale postmaster.pid: {e}"))?;
         }
     }
     Ok(())
+}
+
+/// Process `pid` is alive and is a postgres server whose working directory is `data` (postgres runs in its data
+/// directory).
+fn server_of(pid: i32, data: &str) -> bool {
+    let alive = unsafe { libc::kill(pid, 0) } == 0 || std::io::Error::last_os_error().raw_os_error() == Some(libc::EPERM);
+    if !alive {
+        return false;
+    }
+    let cmd = std::fs::read(format!("/proc/{pid}/cmdline")).unwrap_or_default();
+    let first = cmd.split(|c| *c == 0).next().unwrap_or(&[]);
+    let name = String::from_utf8_lossy(first);
+    let is_pg = name.ends_with("postgres") || name.ends_with("postmaster") || String::from_utf8_lossy(&cmd).starts_with("postgres");
+    let cwd = std::fs::read_link(format!("/proc/{pid}/cwd")).ok();
+    let want = std::fs::canonicalize(data).ok();
+    is_pg && cwd.is_some() && cwd == want
 }
 
 /// An empty data directory owned by the service user (a mount point is kept and emptied).
@@ -111,7 +135,10 @@ pub fn start(svc: &Service) -> Result<(), String> {
 
 /// A fresh service with the setup steps (today's job, and every full load).
 fn fresh_load(job: &Job, svc: &Service, env: &Env, log: Option<&Path>) -> (i32, String) {
-    if let Err(e) = init(svc).and_then(|_| start(svc)).and_then(|_| image_db(svc)) {
+    if let Err(e) = init(svc) {
+        return (1, e); // nothing of ours runs: never stop again here (L7: the directory may hold a live server)
+    }
+    if let Err(e) = start(svc).and_then(|_| image_db(svc)) {
         let _ = stop(svc);
         return (1, e);
     }
@@ -293,14 +320,13 @@ pub fn cmd_dbsetup(job: &Job) -> i32 {
         Some(spec) => {
             let irec = job.read_rec("install.json");
             let ik = irec.as_ref().and_then(|r| r["full_key"].as_str().filter(|s| !s.is_empty()).map(String::from));
-            let trusted = |k: &str| {
-                irec.as_ref().map(|r| r["result"] == "restored").unwrap_or(false)
-                    || store::verdict(&store::copy_dir(&st, "install", k)).map(|v| v["verdict"] == "copy").unwrap_or(false)
-            };
+            // R2-1: the install key stands for this job's tree only when this job's install restored that copy (a stored
+            // `copy` verdict is not enough: after a B5 pre-state miss the tree came from another pre-state)
+            let trusted = |_k: &str| irec.as_ref().map(|r| r["result"] == "restored").unwrap_or(false);
             if spec.uses_node && ik.is_none() {
                 reason = "a setup step runs Node and the install has no full key (a declared-key miss): full load".into();
             } else if spec.uses_node && !trusted(ik.as_deref().unwrap_or("")) {
-                reason = "a setup step runs Node and the install's tree is not a copy (its verdict is not copy, D1): full load".into();
+                reason = "a setup step runs Node and this job's install did not restore a copy (D1, R2-1): full load".into();
             } else {
                 let (fk, _) = full(job, &svc, &dk, &spec, &env, ik.as_deref());
                 rec["key"] = json!(fk);
