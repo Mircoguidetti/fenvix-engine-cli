@@ -1,4 +1,4 @@
-PARTIAL: card amendment 1: H-8 done (s4's 18 pass under detjs --det; P1 C 38/38), H-9 probe done (with the app clock real all 15 s2 tests pass, 3 runs, s2 82.6-86.1 s); H-10 delivered (c: every cut of s2 and s4 not used); H-13 done; H-14 bound computed: no L reaches 85 s on the whole job (88.2 s floor), L = 3 / 8 on the span from the database step; span to confirm before H-11. Before the amendment (H-1..H-7, 3 lane jobs): 3 lane jobs on fenvix-app. Number 1, differences against serial per step: s1 0, s2 15, rls 0, s3 0, s4 18, s5 0 (the same 33 in all 3 runs); all 33 engine-caused (detjs Level 0: virtual process.pid, virtual time), the same 33 under the engine with no lanes; 0 lane-caused, 0 real. Number 2, the job against GitHub: 255 s DECLARED (H-5, the coordinator's API read) against 1359.9 s MEASURED here: 0.19x, FAR (serial here: 201.0 s, 0.148x), because every laned step went whole-job serial (WJ) under M0's rules, after lanes, verification and analysis.
+DONE: block H stops at the H-12 stop line on fenvix-app (card amendment 4, H-17: H-11 not built; the block goes to the founder). H-14: the whole job cannot reach 85 s (1/3 of 255 s DECLARED) even at zero overhead (floor 88.2 s ESTIMATED); and since H-10 c holds no cut of s2 or s4, those steps run on the serial path (77.0 + 36.6 = 113.6 s MEASURED), above 85 s on either span. Delivered and kept: H-8 (pid fix, s4 18/18), H-9 probe, H-10 a-h, H-13, H-14, filesout (H-16). Not done: H-11, H-16 E6. Earlier (H-1..H-7, 3 lane jobs): every laned step WJ, 33 engine-caused differences (now 0 with H-8, H-9/H-13), lane job 1359.9 s against 201.0 s serial.
 
 # Block H: node:test lanes on fenvix-app (prototype, H-7)
 
@@ -374,3 +374,12 @@ Floor (every laned step at its longest file): 54.2 s on our span, 88.2 s on the 
 - The bound leans low: plain `node --test` durations (the engine adds ~10 % on s2: 85-92 s against 77 s), no lane
   setup, no sensor, no verification, no analysis; the database step here has its images cached (GitHub's took 42-44 s).
   For comparison, the lane walls MEASURED under the sensor (section 2) were s2 ~44 s at L = 3 against 26.6 s here.
+
+### H-17 (card amendment 4): outcome
+
+The H-12 stop line is reached on fenvix-app and H-11 is not built. H-12 names the whole job. The span does not change
+the outcome: H-10 c holds no cut of s2 or s4, so both run on the serial path, 77.0 + 36.6 = 113.6 s (MEASURED, plain
+serial medians), above 85 s on either span. The block goes to the founder as a decision. Everything delivered stays:
+H-8 (`node/src/facts.js`), the H-9 probe, H-10 a-h (`analyze_m.py`, `run_lane_n.sh`, `run_n.sh`, `proxy.py`,
+`gen_sensor2.py`/`sensor2.bt`, `rlh.py`), H-13, H-14 (`h14.py`), `filesout` in H-10 b's names (H-16). Not done: H-11,
+H-16's own-endpoint exemption E6 and its fixtures, the 3 lane jobs after H-11.
