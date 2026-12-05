@@ -144,7 +144,8 @@ FIX['fx30'] = 'fx30'
 FIX['fx31'] = 'fx31'
 # CL-A2 (cross-lane rule, amendment after yourtal's re-probe), run with 2 lanes, CUTS=1:
 # fx32 (CL-F1, CL-F2): the prelude makes /tmp/cl1, cl2, cl3, each with a.json. f0 (lane 1), through a dirfd of each
-# (fx32/dirops.py): unlinkat(cl1, "a.json"); renameat(cl2, "a.json", cl2, "b.json"); openat(cl3, "c.json", O_CREAT).
+# (fx32/dirops.py, each dirfd closed after its call, so the fd carry-over adds nothing to later windows):
+# unlinkat(cl1, "a.json"); renameat(cl2, "a.json", cl2, "b.json"); openat(cl3, "c.json", O_CREAT).
 # f1, f2, f3 (lane 2) list cl1, cl2, cl3. Each must be UNPROVEN, charged with F0's write in that directory.
 # fx33 (CL-F3): f0 opens a dirfd of /tmp/cl4, renames /tmp/cl4 to /tmp/cl4b, then unlinkat(dirfd, "a.json"): the write
 # must be charged as any (f1, lane 2, looks up only /usr/bin/env).
@@ -294,16 +295,17 @@ it('f%d waits for the churn', async () => {
     if files in ('fx32', 'fx33', 'fx34'):
         os.makedirs('%s/%s' % (D, files), exist_ok=True)
         py = {'fx32': '''import os
-f = os.open('/tmp/cl1', os.O_RDONLY | os.O_DIRECTORY); os.unlink('a.json', dir_fd=f)
-f = os.open('/tmp/cl2', os.O_RDONLY | os.O_DIRECTORY); os.rename('a.json', 'b.json', src_dir_fd=f, dst_dir_fd=f)
-f = os.open('/tmp/cl3', os.O_RDONLY | os.O_DIRECTORY); os.close(os.open('c.json', os.O_CREAT | os.O_WRONLY, 0o644, dir_fd=f))
+f = os.open('/tmp/cl1', os.O_RDONLY | os.O_DIRECTORY); os.unlink('a.json', dir_fd=f); os.close(f)
+f = os.open('/tmp/cl2', os.O_RDONLY | os.O_DIRECTORY); os.rename('a.json', 'b.json', src_dir_fd=f, dst_dir_fd=f); os.close(f)
+f = os.open('/tmp/cl3', os.O_RDONLY | os.O_DIRECTORY); os.close(os.open('c.json', os.O_CREAT | os.O_WRONLY, 0o644, dir_fd=f)); os.close(f)
 ''', 'fx33': '''import os
-f = os.open('/tmp/cl4', os.O_RDONLY | os.O_DIRECTORY); os.rename('/tmp/cl4', '/tmp/cl4b'); os.unlink('a.json', dir_fd=f)
+f = os.open('/tmp/cl4', os.O_RDONLY | os.O_DIRECTORY); os.rename('/tmp/cl4', '/tmp/cl4b'); os.unlink('a.json', dir_fd=f); os.close(f)
 ''', 'fx34': '''import os, tempfile
 d = tempfile.mkdtemp(prefix='yt-', dir='/tmp')
 for n in ('ftr-web.secret', 'ftr-api.secret', 'ftr-db.secret'): open(os.path.join(d, n), 'w').write('x')
 f = os.open(d, os.O_RDONLY | os.O_DIRECTORY)
 for n in ('ftr-web.secret', 'ftr-api.secret', 'ftr-db.secret'): os.unlink(n, dir_fd=f)
+os.close(f)
 '''}[files]
         open('%s/%s/dirops.py' % (D, files), 'w').write(py)
         lane2 = {'fx32': ["console.log('CL f1 lists cl1: ' + fs.readdirSync('/tmp/cl1').join(','));",
