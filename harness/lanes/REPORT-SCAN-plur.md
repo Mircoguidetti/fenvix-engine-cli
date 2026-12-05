@@ -440,3 +440,195 @@ The coordinator's read (02:54) asks which code names plur's schemas and with wha
 - **What a freeze would need:**
   - a seeded `Math.random()`, which Node can freeze;
   - a fixed `process.pid` per worker. That is not a clock or random value, so the existing detjs freeze does not cover it.
+
+## Serial arm, 35 files
+
+Order (coordinator, 23:09): the 35 files of `--project core-pglite --project cli-spawn` as one `vitest run`, under
+proto_m.sh on 84942cf (`git archive 84942cf harness/lanes/proto` + claude/scan-c's app folders, scratch copy
+eng-84942cf). Machine for every number here: this cloud container, 4 CPUs (Intel Xeon @ 2.30GHz), 16087 MiB, kernel
+6.18.44 (machine.json in each run folder). Driver: scratch `sa.sh` = `PLURARGS="--project core-pglite --project
+cli-spawn"`, then `tri84.sh plur serial /srv/sa/serial-{1,2,3}`, `tri84.sh plur engine /srv/sa/lanes2 2`,
+`tri84.sh plur engine /srv/sa/lanes3 3`. files.sh on every run: `35 1072` (35 files run, of plur's 1072).
+
+### The BGE model, before the run
+
+job.sh (plur app folder, f8d9cc96) fetches, in its untimed part after the 20 steps, the 4 pinned files of
+Xenova/bge-small-en-v1.5 rev ea104dacec62c0de699686887e3f920caeb4f3e3 into the checkout's transformers cache, and logs
+to `model.txt`. **Done in every run, and incomplete in every run:** config.json, tokenizer.json, tokenizer_config.json
+fetched (sha256 in model.txt); **onnx/model.onnx NOT FETCHED**: curl 403, the egress proxy refuses its host
+`us.aws.cdn.hf.co` (connect_rejected). Per the standing rules I did not ask for or work around a network change.
+Effect, shown below: the proxy door is still in the result (9 files and the overlap OF16 in LANES=2, the same 9 files in LANES=3), and one test is red.
+
+### Serial reference (3 runs, serial.sh wall_ms, this container)
+
+| run | wall_ms | tests | passed | failed | skipped |
+|---|---|---|---|---|---|
+| serial-1 | 239537 | 353 | 346 | 1 | 6 |
+| serial-2 | 237370 | 353 | 346 | 1 | 6 |
+| serial-3 | 244793 | 353 | 346 | 1 | 6 |
+
+The red, the same in all 3: `core/test/pglite-scope-pushdown.test.ts` › "Plur recall legs — vector-leg grant
+threading (#775) › recallHybrid passes scope + visibilityGrants into searchVector": `expected "searchVector" to be
+called at least once`. Cause, from plur's source: the test mocks `embed()` but not `semanticModelState()`
+(core/src/embeddings.ts:166), which asks the embedder's `modelPresent()` = `modelPresence(modelId, weightsFile)`
+(core/src/embedders/transformers-base.ts:453), i.e. whether the onnx weights are on disk; they are not (above), so
+recallHybrid returns `keywordOnly(..., 'embedding_model_missing')` (core/src/plur/recall.ts, recallHybrid) before the
+adapter is hit. The sibling recallSemantic test passes. A container red (model.onnx refused), not a plur red and not a
+lane red: the engine's lanes and WJ give the same red (below). The 6 skipped: 1 in pglite-recall-wiring, 5 in
+pglite-vector-scope-dilution, in all 3 runs.
+
+### LANES=2 (/srv/sa/lanes2)
+
+Decision **WJ**. analyze7: 36 files (35 + overlap OF16), **PROVEN 11, UNPROVEN 25**; JOB triggers kept 2 (module write
+/tmp; teardown of lane 2 R10-2: F2 wrote /tmp, looked up as /tmp/<random>); boundary 2 FAILED (service fingerprint
+(canon) differs; service bytes since the file start differ); FP-1 a (F0 wrote /tmp/plur-cli-test-home-*, a
+lane-persistent process looked it up as any); B4 (16 files with a door). Overlap OF16 UNPROVEN. Lane reds: lane 1 the
+serial red above (F14), lane 2 none; WJ 346 passed, 1 failed (the same), 6 skipped. Assignment: lane 1 F0..F16, lane 2
+F17..F34 with OF16 first. Wall 3417049 ms; phases (ms): prep 276, pgcopy 1704, store 32, index 16967, lanes 243485,
+verify 49942, **analysis 2811657**, wj 287615. Store peak 2631284 kB. The door port 36659 was the container's egress
+proxy before the container restart (below); in LANES=3 the same files connect to 39105, the proxy after the restart.
+
+| key | lane | file | verdict | cause (from analyze_m.txt, by kind, with counts) |
+|---|---|---|---|---|
+| F0 | 1 | cli/test/hook-learn-check.test.ts | PROVEN |  |
+| F1 | 1 | cli/test/save-deadline-outbox.test.ts | UNPROVEN | door loopback (R9-1) ×3 |
+| F2 | 1 | cli/test/hook-outbox-flush.test.ts | UNPROVEN | door loopback (R9-1) ×2 |
+| F3 | 1 | cli/test/outbox-needs-action.test.ts | UNPROVEN | door loopback (R9-1) ×1 |
+| F4 | 1 | cli/test/hook-session-guard.test.ts | PROVEN |  |
+| F5 | 1 | cli/test/tensions-lifecycle.test.ts | UNPROVEN | door loopback (R9-1) ×1 |
+| F6 | 1 | cli/test/import.test.ts | PROVEN |  |
+| F7 | 1 | cli/test/readonly-commands.test.ts | UNPROVEN | door loopback (R9-1) ×1 |
+| F8 | 1 | cli/test/rescope.test.ts | PROVEN |  |
+| F9 | 1 | cli/test/list.test.ts | PROVEN |  |
+| F10 | 1 | cli/test/recall.test.ts | PROVEN |  |
+| F11 | 1 | cli/test/timeline.test.ts | PROVEN |  |
+| F12 | 1 | cli/test/sync.test.ts | PROVEN |  |
+| F13 | 1 | core/test/postgres-bm25-pushdown.test.ts | PROVEN |  |
+| F14 | 1 | core/test/pglite-scope-pushdown.test.ts | PROVEN |  |
+| F15 | 1 | core/test/postgres-adapter.test.ts | PROVEN |  |
+| F16 | 1 | core/test/pglite-adapter.test.ts | UNPROVEN | door 36659 (job-start) ×1 |
+| OF16 | 2 | core/test/pglite-adapter.test.ts | UNPROVEN | door 36659 (job-start) ×1; read a path written by lane 1 file ×53801; symlink ×4 |
+| F17 | 2 | core/test/postgres-auto-embed.test.ts | UNPROVEN | read a path written by lane 1 file ×53801; symlink ×4 |
+| F18 | 2 | core/test/embedding-staleness-812.test.ts | UNPROVEN | read a path written by lane 1 file ×53801; symlink ×4 |
+| F19 | 2 | core/test/pglite-precision.test.ts | UNPROVEN | read a path written by lane 1 file ×53801; symlink ×4 |
+| F20 | 2 | core/test/postgres-recall-parity.test.ts | UNPROVEN | door 36659 (job-start) ×1; read a path written by lane 1 file ×53801; symlink ×4 |
+| F21 | 2 | core/test/postgres-recall-quality.test.ts | UNPROVEN | door 36659 (job-start) ×1; read a path written by lane 1 file ×53801; symlink ×4 |
+| F22 | 2 | core/test/pglite-backend-selection.test.ts | UNPROVEN | read a path written by lane 1 file ×53801; symlink ×4 |
+| F23 | 2 | core/test/pglite-vector-scope-dilution.test.ts | UNPROVEN | door 36659 (job-start) ×1; read a path written by lane 1 file ×53801; symlink ×4 |
+| F24 | 2 | core/test/postgres-recall-pushdown.test.ts | UNPROVEN | door 36659 (job-start) ×1; read a path written by lane 1 file ×53801; symlink ×4 |
+| F25 | 2 | core/test/packs-url.test.ts | UNPROVEN | door loopback (R9-1) ×1; read a path written by lane 1 file ×53801; symlink ×4 |
+| F26 | 2 | core/test/postgres-multi-writer.test.ts | UNPROVEN | door 36659 (job-start) ×1; read a path written by lane 1 file ×53801; symlink ×4 |
+| F27 | 2 | core/test/pglite-embeddings-export.test.ts | UNPROVEN | read a path written by lane 1 file ×53801; symlink ×4 |
+| F28 | 2 | core/test/postgres-cold-start.test.ts | UNPROVEN | read a path written by lane 1 file ×53801; symlink ×4 |
+| F29 | 2 | core/test/postgres-primary-store.test.ts | UNPROVEN | door 36659 (job-start) ×1; read a path written by lane 1 file ×53801; symlink ×4 |
+| F30 | 2 | core/test/pglite-recall-wiring.test.ts | UNPROVEN | door 36659 (job-start) ×1; read a path written by lane 1 file ×53801; symlink ×4 |
+| F31 | 2 | core/test/postgres-close.test.ts | UNPROVEN | read a path written by lane 1 file ×53801; symlink ×4 |
+| F32 | 2 | core/test/sync-index-error.test.ts | UNPROVEN | door 36659 (job-start) ×1; read a path written by lane 1 file ×53801; symlink ×4 |
+| F33 | 2 | core/test/postgres-inject-store-candidates-1913.test.ts | UNPROVEN | read a path written by lane 1 file ×53801; symlink ×4 |
+| F34 | 2 | core/test/pglite-duplicate-ids.test.ts | UNPROVEN | read a path written by lane 1 file ×53801; symlink ×4 |
+
+### LANES=3 (/srv/sa/lanes3c)
+
+Run three times: `lanes3` was cut by a container restart (about 04:38 UTC) after its decision, before the merge;
+its decision line agrees with lanes3c's (37 files, PROVEN 6, UNPROVEN 31). `lanes3b` died at the sensor start
+(`tracepoint not found: syscalls:sys_enter_access`: tracefs not mounted after the restart; I had not run the proto's
+prereqs.sh, which says "run as root after every container start"); after prereqs.sh (tracefs 722 events, io_uring off,
+bpftrace v0.20.2, docker 29.9.3), `lanes3c` ran to the end. The numbers are lanes3c's.
+
+Decision **WJ**. analyze7: 37 files (35 + OF10 + OF22), **PROVEN 6, UNPROVEN 31**; JOB triggers kept 3 (module write
+/tmp; teardown of lane 2 and of lane 3, R10-2: F2 wrote /tmp); boundary 2 HELD; boundary 3 FAILED (service fingerprint
+(canon) differs; verification lane door before the hold: connect 127.0.0.1:39105); FP-1 a; B4 (15 files with a door).
+analyze7's overlap line says OF10=PROVEN, OF22=PROVEN; analyze_m's per-file lines (the table) give both UNPROVEN, for
+the cross-lane reads. Lane reds: lane 2 the serial red (F14); WJ 346/1/6. Assignment: lane 1 F0..F10, lane 2 F11..F22
+with OF10, lane 3 F23..F34 with OF22. Wall 3083737 ms; phases (ms): prep 340, pgcopy 1908, store 84, index 3084, lanes
+287383, verify 115104, **analysis 2308928**, wj 360991.
+
+| key | lane | file | verdict | cause |
+|---|---|---|---|---|
+| F0 | 1 | cli/test/hook-learn-check.test.ts | PROVEN |  |
+| F1 | 1 | cli/test/save-deadline-outbox.test.ts | UNPROVEN | door loopback (R9-1) ×3 |
+| F2 | 1 | cli/test/hook-outbox-flush.test.ts | UNPROVEN | door loopback (R9-1) ×2 |
+| F3 | 1 | cli/test/outbox-needs-action.test.ts | UNPROVEN | door loopback (R9-1) ×1 |
+| F4 | 1 | cli/test/hook-session-guard.test.ts | PROVEN |  |
+| F5 | 1 | cli/test/tensions-lifecycle.test.ts | UNPROVEN | door loopback (R9-1) ×1 |
+| F6 | 1 | cli/test/import.test.ts | PROVEN |  |
+| F7 | 1 | cli/test/readonly-commands.test.ts | UNPROVEN | door loopback (R9-1) ×1 |
+| F8 | 1 | cli/test/rescope.test.ts | PROVEN |  |
+| F9 | 1 | cli/test/list.test.ts | PROVEN |  |
+| F10 | 1 | cli/test/recall.test.ts | PROVEN |  |
+| OF10 | 2 | cli/test/recall.test.ts | UNPROVEN | read a path written by lane 1 file ×2699; symlink ×3 |
+| F11 | 2 | cli/test/timeline.test.ts | UNPROVEN | read a path written by lane 1 file ×2699; symlink ×3 |
+| F12 | 2 | cli/test/sync.test.ts | UNPROVEN | read a path written by lane 1 file ×2699; symlink ×3 |
+| F13 | 2 | core/test/postgres-bm25-pushdown.test.ts | UNPROVEN | read a path written by lane 1 file ×2699; symlink ×3 |
+| F14 | 2 | core/test/pglite-scope-pushdown.test.ts | UNPROVEN | read a path written by lane 1 file ×2699; symlink ×3 |
+| F15 | 2 | core/test/postgres-adapter.test.ts | UNPROVEN | read a path written by lane 1 file ×2699; symlink ×3 |
+| F16 | 2 | core/test/pglite-adapter.test.ts | UNPROVEN | door: connect job-start port 39105 ×1; read a path written by lane 1 file ×2699; symlink ×3 |
+| F17 | 2 | core/test/postgres-auto-embed.test.ts | UNPROVEN | read a path written by lane 1 file ×2699; symlink ×3 |
+| F18 | 2 | core/test/embedding-staleness-812.test.ts | UNPROVEN | read a path written by lane 1 file ×2699; symlink ×3 |
+| F19 | 2 | core/test/pglite-precision.test.ts | UNPROVEN | read a path written by lane 1 file ×2699; symlink ×3 |
+| F20 | 2 | core/test/postgres-recall-parity.test.ts | UNPROVEN | door: connect job-start port 39105 ×1; read a path written by lane 1 file ×2699; symlink ×3 |
+| F21 | 2 | core/test/postgres-recall-quality.test.ts | UNPROVEN | door: connect job-start port 39105 ×1; read a path written by lane 1 file ×2699; symlink ×3 |
+| F22 | 2 | core/test/pglite-backend-selection.test.ts | UNPROVEN | read a path written by lane 1 file ×2699; symlink ×3 |
+| OF22 | 3 | core/test/pglite-backend-selection.test.ts | UNPROVEN | read a path written by lane 1 file ×53875; read a path written by lane 2 file ×17873; symlink ×4 |
+| F23 | 3 | core/test/pglite-vector-scope-dilution.test.ts | UNPROVEN | door: connect job-start port 39105 ×1; read a path written by lane 1 file ×53875; read a path written by lane 2 file ×17873; symlink ×4 |
+| F24 | 3 | core/test/postgres-recall-pushdown.test.ts | UNPROVEN | door: connect job-start port 39105 ×1; read a path written by lane 1 file ×53875; read a path written by lane 2 file ×17873; symlink ×4 |
+| F25 | 3 | core/test/packs-url.test.ts | UNPROVEN | door loopback (R9-1) ×1; read a path written by lane 1 file ×53875; read a path written by lane 2 file ×17873; symlink ×4 |
+| F26 | 3 | core/test/postgres-multi-writer.test.ts | UNPROVEN | door: connect job-start port 39105 ×1; read a path written by lane 1 file ×53875; read a path written by lane 2 file ×17873; symlink ×4 |
+| F27 | 3 | core/test/pglite-embeddings-export.test.ts | UNPROVEN | read a path written by lane 1 file ×53875; read a path written by lane 2 file ×17873; symlink ×4 |
+| F28 | 3 | core/test/postgres-cold-start.test.ts | UNPROVEN | read a path written by lane 1 file ×53875; read a path written by lane 2 file ×17873; symlink ×4 |
+| F29 | 3 | core/test/postgres-primary-store.test.ts | UNPROVEN | door: connect job-start port 39105 ×1; read a path written by lane 1 file ×53875; read a path written by lane 2 file ×17873; symlink ×4 |
+| F30 | 3 | core/test/pglite-recall-wiring.test.ts | UNPROVEN | door: connect job-start port 39105 ×1; read a path written by lane 1 file ×53875; read a path written by lane 2 file ×17873; symlink ×4 |
+| F31 | 3 | core/test/postgres-close.test.ts | UNPROVEN | read a path written by lane 1 file ×53875; read a path written by lane 2 file ×17873; symlink ×4 |
+| F32 | 3 | core/test/sync-index-error.test.ts | UNPROVEN | door: connect job-start port 39105 ×1; read a path written by lane 1 file ×53875; read a path written by lane 2 file ×17873; symlink ×4 |
+| F33 | 3 | core/test/postgres-inject-store-candidates-1913.test.ts | UNPROVEN | read a path written by lane 1 file ×53875; read a path written by lane 2 file ×17873; symlink ×4 |
+| F34 | 3 | core/test/pglite-duplicate-ids.test.ts | UNPROVEN | read a path written by lane 1 file ×53875; read a path written by lane 2 file ×17873; symlink ×4 |
+
+### Causes, read across both
+
+- **cli-spawn, 5 files** (save-deadline-outbox, hook-outbox-flush, outbox-needs-action, tensions-lifecycle,
+  readonly-commands) and core packs-url: `door: connect loopback 127.0.0.1:<port> (R9-1: no own-endpoint exemption)`,
+  in both runs: they connect to a server on loopback (R9-1 gives no exemption for a file's own endpoint).
+- **9 core files connect to the egress proxy** (job-start port 36659, then 39105): pglite-adapter, postgres-recall-parity,
+  postgres-recall-quality, pglite-vector-scope-dilution, postgres-recall-pushdown, postgres-multi-writer,
+  postgres-primary-store, pglite-recall-wiring, sync-index-error (and OF16). The model was meant to remove this door;
+  with model.onnx refused, it stays. Not shown whether these connections are the model download: the sensor records the
+  connect, not the URL.
+- **Every file of lane 2 and lane 3 is UNPROVEN** for reading paths that earlier lanes' files wrote under /tmp
+  ("looked up as any" or "as /tmp": a directory listing or a lookup of /tmp itself) and for symlinks made in /tmp; the
+  same three causes give the WJ at job level (module write /tmp; R10-2 teardown; FP-1 a). Even with no door, lanes 2..N
+  are not provable while files list /tmp.
+- **Analysis cost**: 2811657 ms (LANES=2) and 2308928 ms (LANES=3) against a serial run of 237370..244793 ms.
+
+### Second gap: one executeTests call or several (shown from the engine's logs)
+
+The patch (patch_vitest4.py at 84942cf) has no per-call log; adding one is an engine change, so none was added. What the
+existing logs show: `out/order` is written only by the first call (`if (!st.pre)`), from that call's tasks' files;
+`holdtimes` records every hold (pre, `R <key>` reset, `<key>` after the file); `results.json` is Vitest's own.
+Checker: scratch `gap2.py OUT` (each lane record: order, holds, results).
+
+```
+LANES=2
+lane 1: order 35 files (cli 13, core 22); pre holds 1; file holds 17 distinct 17; reset holds 17; 'undefined' holds 0; held in the order's sequence True; results files 17, held 17, not held [], outside the order []
+lane 2: order 35 files (cli 13, core 22); pre holds 1; file holds 19 distinct 19; reset holds 19; 'undefined' holds 0; held in the order's sequence True; results files 19, held 19, not held [], outside the order []
+lane v2: order 35 files (cli 13, core 22); pre holds 1; file holds 0 distinct 0; reset holds 1; 'undefined' holds 0; held in the order's sequence True; no results.json
+lane wj: order 35 files (cli 13, core 22); pre holds 1; file holds 35 distinct 35; reset holds 35; 'undefined' holds 0; held in the order's sequence True; results files 35, held 35, not held [], outside the order []
+LANES=3
+lane 1: order 35 files (cli 13, core 22); pre holds 1; file holds 11 distinct 11; reset holds 11; 'undefined' holds 0; held in the order's sequence True; results files 11, held 11, not held [], outside the order []
+lane 2: order 35 files (cli 13, core 22); pre holds 1; file holds 13 distinct 13; reset holds 13; 'undefined' holds 0; held in the order's sequence True; results files 13, held 13, not held [], outside the order []
+lane 3: order 35 files (cli 13, core 22); pre holds 1; file holds 13 distinct 13; reset holds 13; 'undefined' holds 0; held in the order's sequence True; results files 13, held 13, not held [], outside the order []
+lane v2: order 35 files (cli 13, core 22); pre holds 1; file holds 0 distinct 0; reset holds 1; 'undefined' holds 0; held in the order's sequence True; no results.json
+lane v3: order 35 files (cli 13, core 22); pre holds 1; file holds 0 distinct 0; reset holds 1; 'undefined' holds 0; held in the order's sequence True; no results.json
+lane wj: order 35 files (cli 13, core 22); pre holds 1; file holds 35 distinct 35; reset holds 35; 'undefined' holds 0; held in the order's sequence True; results files 35, held 35, not held [], outside the order []
+```
+
+So, in all 7 lane records with results across the two runs: the first (written) call carried **all 35 files of both
+projects** (order: cli 13, core 22, one list, the same in every lane); **one** pre hold per lane; every assigned file
+held exactly once, with a reset hold, in the order's sequence; **no hold with key "undefined"**; every file in results
+held (start and end) and **none outside the order**. A second call carrying files would show a second set of holds or
+results files beyond the order's; there are none. No path where a file ran without a hold or outside the order was
+seen. Scope: these two runs, Vitest 4.1.1 (patch.log), the two projects together.
+
+### Files
+
+- /srv/sa/serial-{1,2,3}, /srv/sa/lanes2, /srv/sa/lanes3c (lanes3, lanes3b: the cut runs); /srv/sa.log.
+- Scratch: sa.sh, sa3b.sh, tri84.sh, sum84.py, kinds84.py, perfile.py, gap2.py.
