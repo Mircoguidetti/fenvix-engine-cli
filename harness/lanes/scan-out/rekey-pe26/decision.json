@@ -1,0 +1,571 @@
+{
+ "counts": {
+  "overlap_unproven": 0,
+  "boundaries_failed": 1,
+  "analyze_m": 3,
+  "prelude_teardown_red": 1,
+  "FP-1a": 0,
+  "FP-1b": 1,
+  "FP-1c": 0,
+  "FP-2": 0,
+  "B4": 1
+ },
+ "wj": [
+  "prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53",
+  "teardown door: connect job-start port 6379",
+  "teardown of lane 1 (R10-2): connect inet 127.0.0.1:6379",
+  "boundary of slice 2 failed: lane 2 did not reach the reset hold of F30",
+  "FP-1 b: a lane-persistent network call after the pre hold (connect inet 127.0.0.1:5432 (pid 5172, OF29 window, lane 2); 1406 in all)",
+  "M6: 45 files unproven (F3: door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53)"
+ ],
+ "unproven": [
+  "F3",
+  "F8",
+  "F9",
+  "F10",
+  "F11",
+  "F12",
+  "F13",
+  "F14",
+  "F15",
+  "F16",
+  "F17",
+  "F18",
+  "F19",
+  "F20",
+  "F21",
+  "F22",
+  "F23",
+  "F25",
+  "F26",
+  "F27",
+  "F28",
+  "F29",
+  "F39",
+  "F44",
+  "F45",
+  "F67",
+  "F69",
+  "F76",
+  "F77",
+  "F78",
+  "F79",
+  "F81",
+  "F83",
+  "F85",
+  "F86",
+  "F87",
+  "F88",
+  "F90",
+  "F91",
+  "F92",
+  "F94",
+  "F96",
+  "F98",
+  "F99",
+  "F101"
+ ],
+ "verdict": {
+  "F0": [
+   "PROVEN",
+   ""
+  ],
+  "F1": [
+   "PROVEN",
+   ""
+  ],
+  "F2": [
+   "PROVEN",
+   ""
+  ],
+  "F3": [
+   "UNPROVEN",
+   "door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53"
+  ],
+  "F4": [
+   "PROVEN",
+   ""
+  ],
+  "F5": [
+   "PROVEN",
+   ""
+  ],
+  "F6": [
+   "PROVEN",
+   ""
+  ],
+  "F7": [
+   "PROVEN",
+   ""
+  ],
+  "F8": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:34765 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:35957 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:36647 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:42715 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:42953 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:43631 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:44671 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:45501 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:46573 (R9-1: no own-endpoint exemption)"
+  ],
+  "F9": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F10": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F11": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F12": [
+   "UNPROVEN",
+   "door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53 | door: connect job-start port 6379"
+  ],
+  "F13": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F14": [
+   "UNPROVEN",
+   "door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53 | door: connect job-start port 6379"
+  ],
+  "F15": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F16": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F17": [
+   "UNPROVEN",
+   "door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53 | door: connect job-start port 6379"
+  ],
+  "F18": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F19": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F20": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F21": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F22": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F23": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F24": [
+   "PROVEN",
+   ""
+  ],
+  "F25": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F26": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F27": [
+   "UNPROVEN",
+   "door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53 | door: connect job-start port 6379"
+  ],
+  "F28": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F29": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "OF29": [
+   "PROVEN",
+   ""
+  ],
+  "F30": [
+   "PROVEN",
+   ""
+  ],
+  "F31": [
+   "PROVEN",
+   ""
+  ],
+  "F32": [
+   "PROVEN",
+   ""
+  ],
+  "F33": [
+   "PROVEN",
+   ""
+  ],
+  "F34": [
+   "PROVEN",
+   ""
+  ],
+  "F35": [
+   "PROVEN",
+   ""
+  ],
+  "F36": [
+   "PROVEN",
+   ""
+  ],
+  "F37": [
+   "PROVEN",
+   ""
+  ],
+  "F38": [
+   "PROVEN",
+   ""
+  ],
+  "F39": [
+   "UNPROVEN",
+   "door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53"
+  ],
+  "F40": [
+   "PROVEN",
+   ""
+  ],
+  "F41": [
+   "PROVEN",
+   ""
+  ],
+  "F42": [
+   "PROVEN",
+   ""
+  ],
+  "F43": [
+   "PROVEN",
+   ""
+  ],
+  "F44": [
+   "UNPROVEN",
+   "door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53"
+  ],
+  "F45": [
+   "UNPROVEN",
+   "door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53"
+  ],
+  "F46": [
+   "PROVEN",
+   ""
+  ],
+  "F47": [
+   "PROVEN",
+   ""
+  ],
+  "F48": [
+   "PROVEN",
+   ""
+  ],
+  "F49": [
+   "PROVEN",
+   ""
+  ],
+  "F50": [
+   "PROVEN",
+   ""
+  ],
+  "F51": [
+   "PROVEN",
+   ""
+  ],
+  "F52": [
+   "PROVEN",
+   ""
+  ],
+  "F53": [
+   "PROVEN",
+   ""
+  ],
+  "F54": [
+   "PROVEN",
+   ""
+  ],
+  "F55": [
+   "PROVEN",
+   ""
+  ],
+  "F56": [
+   "PROVEN",
+   ""
+  ],
+  "F57": [
+   "PROVEN",
+   ""
+  ],
+  "F58": [
+   "PROVEN",
+   ""
+  ],
+  "F59": [
+   "PROVEN",
+   ""
+  ],
+  "F60": [
+   "PROVEN",
+   ""
+  ],
+  "F61": [
+   "PROVEN",
+   ""
+  ],
+  "F62": [
+   "PROVEN",
+   ""
+  ],
+  "F63": [
+   "PROVEN",
+   ""
+  ],
+  "F64": [
+   "PROVEN",
+   ""
+  ],
+  "F65": [
+   "PROVEN",
+   ""
+  ],
+  "F66": [
+   "PROVEN",
+   ""
+  ],
+  "F67": [
+   "UNPROVEN",
+   "door: connect job-start port 6379"
+  ],
+  "F68": [
+   "PROVEN",
+   ""
+  ],
+  "F69": [
+   "UNPROVEN",
+   "door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53"
+  ],
+  "F70": [
+   "PROVEN",
+   ""
+  ],
+  "F71": [
+   "PROVEN",
+   ""
+  ],
+  "F72": [
+   "PROVEN",
+   ""
+  ],
+  "F73": [
+   "PROVEN",
+   ""
+  ],
+  "F74": [
+   "PROVEN",
+   ""
+  ],
+  "F75": [
+   "PROVEN",
+   ""
+  ],
+  "F76": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F77": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F78": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F79": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F80": [
+   "PROVEN",
+   ""
+  ],
+  "F81": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F82": [
+   "PROVEN",
+   ""
+  ],
+  "F83": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F84": [
+   "PROVEN",
+   ""
+  ],
+  "F85": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F86": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F87": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F88": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F89": [
+   "PROVEN",
+   ""
+  ],
+  "F90": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F91": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F92": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F93": [
+   "PROVEN",
+   ""
+  ],
+  "F94": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F95": [
+   "PROVEN",
+   ""
+  ],
+  "F96": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F97": [
+   "PROVEN",
+   ""
+  ],
+  "F98": [
+   "UNPROVEN",
+   "door: connect loopback 127.0.0.1:37203 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:40895 (R9-1: no own-endpoint exemption) | door: connect loopback 127.0.0.1:45951 (R9-1: no own-endpoint exemption)"
+  ],
+  "F99": [
+   "UNPROVEN",
+   "door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F100": [
+   "PROVEN",
+   ""
+  ],
+  "F101": [
+   "UNPROVEN",
+   "door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53 | door: connect job-start port 6379 | door: connect loopback 127.0.0.1:38007 (R9-1: no own-endpoint exemption)"
+  ],
+  "F102": [
+   "PROVEN",
+   ""
+  ],
+  "F103": [
+   "PROVEN",
+   ""
+  ],
+  "F104": [
+   "PROVEN",
+   ""
+  ],
+  "F105": [
+   "PROVEN",
+   ""
+  ],
+  "F106": [
+   "PROVEN",
+   ""
+  ],
+  "F107": [
+   "PROVEN",
+   ""
+  ],
+  "F108": [
+   "PROVEN",
+   ""
+  ],
+  "F109": [
+   "PROVEN",
+   ""
+  ],
+  "F110": [
+   "PROVEN",
+   ""
+  ]
+ },
+ "netdoor": [
+  "F3",
+  "F8",
+  "F9",
+  "F10",
+  "F11",
+  "F12",
+  "F13",
+  "F14",
+  "F15",
+  "F16",
+  "F17",
+  "F18",
+  "F19",
+  "F20",
+  "F21",
+  "F22",
+  "F23",
+  "F25",
+  "F26",
+  "F27",
+  "F28",
+  "F29",
+  "F39",
+  "F44",
+  "F45",
+  "F67",
+  "F69",
+  "F76",
+  "F77",
+  "F78",
+  "F79",
+  "F81",
+  "F83",
+  "F85",
+  "F86",
+  "F87",
+  "F88",
+  "F90",
+  "F91",
+  "F92",
+  "F94",
+  "F96",
+  "F98",
+  "F99",
+  "F101"
+ ],
+ "red": [
+  "F8",
+  "F67",
+  "F69",
+  "F76"
+ ]
+}

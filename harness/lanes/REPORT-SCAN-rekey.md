@@ -930,3 +930,130 @@ Why, by relation-reads:
 - `untracked-ctrig/` (the first analysis, constraint triggers untracked).
 
 Harness copies are in `scan-out/rekey-rl5/`. The runs are `/srv/tri/rekey-rl5-1` (failed, trace) and `/srv/tri/rekey-rl5-2`.
+
+## Reset-hold fix's exam: rekey 1/4 on M0's pin e26129991 (scan-b, 2026-12-05)
+
+The coordinator's order (18:45): run rekey 1/4 (2 lanes) on M0's pin e261299 as the reset-hold fix's exam (seed F7, `main-eng-review-reset-hold-20261205.md`). The engine is extracted from e261299 and not changed. Every number is MEASURED on this container (4 CPU, 16087 MiB), unless it says otherwise.
+
+**Run.** `/srv/pe26/probe.sh` (saved as `scan-out/rekey-pe26/probe.sh`) into `/srv/tri/rekey-pe26-1`. Started 18:49 UTC, done 19:10. Nothing else ran on the machine.
+1. `docker rm -f` of every container.
+2. `rekey/setup.sh 7e6f856` (rekey at the same commit as every earlier rekey run here).
+3. The configured serial once (`SHARD=1/4 rekey/serial.sh`, as in `scan_app.sh`), for the serial wall.
+4. `SHARD=1/4 APP=rekey proto_m.sh OUT 2`.
+- **Restart:** the container restarted (boot about 18:46) just before the run. dockerd was down; I started it as before, and the images were kept.
+
+**Assignment** (`assign.txt`):
+- "contiguous slices, linear partition on the job-start Vitest results cache (111 of 111 files have a duration)";
+- lane 1: F0..F29 (30 files); lane 2: OF29 + F30..F110 (81 files).
+- M0's runs at 84942cf and on the fix split F0..F54 / OF54 + F55..F110 "on equal weights" (no cache). This checkout has a results cache from the earlier runs here. **So the lane walls below are not the same split as M0's.**
+
+**Wait per reset hold** (`rack − rarr`, from `holdtimes`; bound 3000 ms, RH-A3). The 2-lane job holds 3 reset holds: the first file of each lane, and WJ's F0.
+
+| Run (engine, machine) | Lane 1 F0 | Lane 2 overlap | WJ F0 | p50 | max | Over 3000 ms |
+|---|---|---|---|---|---|---|
+| **e26129991, this container** | **335.5 ms** | 2.0 ms (OF29) | 92.3 ms | **92.3 ms** | **335.5 ms** | **0** |
+| 84942cf, M0's machine (`scan/rhold/fix/f7-pin84942cf-rekey1`) | 4686.2 ms | 2.2 ms (OF54) | 128.4 ms | 128.4 ms | 4686.2 ms | 1 |
+
+Earlier rekey 1/4 runs on this container (scan runs, `SERIAL2=1`, 109 reset holds per lane):
+
+| Run | Engine | p50 | max | Over 3000 ms | Note |
+|---|---|---|---|---|---|
+| rekey-det-1 | b3439cb | 3315 / 3338 ms | 6624 / 6654 ms | 97 / 103 | |
+| rekey-rl1-1 | b3439cb | 3274 / 3293 ms | 3992 / 4037 ms | 102 / 95 | |
+| rekey-rl4-1 | b3439cb | 3796 / 3780 ms | 4695 / 4524 ms | 107 / 108 | includes FULLDUMP |
+| rekey-rl5-2 | b3439cb | 3881 / 3848 ms | 5103 / 5131 ms | 109 / 109 | includes FULLDUMP |
+
+Pairs are serial A / serial B. Those holds ran the whole copy-and-fingerprint on the hold; with the fix, it runs after the release.
+
+- No "reset hold over bound" reason in this run's decision.
+- **The overlap hold (2.0 ms) and WJ's F0 hold (92.3 ms) have not changed much.** The only hold that moved is lane 1's F0: from 4686 to 336 ms.
+
+**Walls** (ms):
+
+| | e26129991, this container | 84942cf, M0's machine |
+|---|---|---|
+| serial wall (rekey's configured serial, `serial.sh`) | 254751 | (not in M0's record) |
+| lane wall: the lanes phase | 285489 | 435318 |
+| lane wall: Vitest per lane | 232.88 s / 231.06 s | |
+| job wall: proto wall, WJ included (verdict WJ) | 927700 | 1064504 |
+| job wall / serial wall | **364.2 %** | |
+| lanes phase / serial wall | **112.1 %** | |
+| WJ phase | 362586 | 485330 |
+
+Phases (e26129991):
+
+| prep | pgcopy | store | index | lanes | verify | analysis | wj | total |
+|---|---|---|---|---|---|---|---|---|
+| 6009 | 2019 | 363 | **124256** | 285489 | 59212 | 80633 | 362586 | 927700 |
+
+- The index phase took 124 s here, against 4.5 s in M0's record. It is the first run after the container restart, so its caches were cold. I did not change or repeat it.
+- Earlier serial walls on this container, same rekey commit:
+
+  | Run | Serial wall |
+  |---|---|
+  | rekey-rl1-1 | 264176 ms |
+  | rekey-rl4-1 | 255226 ms |
+  | rekey-rl5-2 | 294576 ms |
+
+  Each had the same one red, `ssrf-guard.test.ts` "returns at least one address for a public host": DNS for example.com does not resolve here.
+
+**next.txt: `wj`.** merged.json comes from WJ: "merged: 111 files, 1036 tests, from {'wj': 111}". WJ: 110 files passed, 1 failed (`ssrf-guard`, the same DNS red as the serial).
+
+**Every JOB -> WJ reason** (decision.txt):
+1. prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53
+2. teardown door: connect job-start port 6379
+3. teardown of lane 1 (R10-2): connect inet 127.0.0.1:6379
+4. boundary of slice 2 failed: lane 2 did not reach the reset hold of F30
+5. FP-1 b: a lane-persistent network call after the pre hold (connect inet 127.0.0.1:5432 (pid 5172, OF29 window, lane 2); 1406 in all)
+6. M6: 45 files unproven (F3: door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53)
+
+Trigger counts:
+
+```
+{"overlap_unproven": 0, "boundaries_failed": 1, "analyze_m": 3, "prelude_teardown_red": 0, "FP-1a": 0, "FP-1b": 1, "FP-1c": 0, "FP-2": 0, "B4": 1}
+```
+
+- **The same reasons as M0's 84942cf and fix runs** (`scan/rhold/fix/f7-pin84942cf-rekey1`, `fix/f1-id-rekey1`, `a1/rekey1`). The one difference: those runs also had a lane-2 teardown connect to a loopback port, which this run does not.
+- Reason 4 is the overlap design: lane 2's reset hold is at its overlap file (OF29), and slice 2 starts at F30. M0's runs read "did not reach the reset hold of F55" with OF54. It is not a reset-hold wait.
+
+**PROVEN and UNPROVEN per lane** (decision.json):
+
+| | PROVEN | UNPROVEN | UNPROVEN reasons (files) |
+|---|---|---|---|
+| lane 1 (F0..F29) | 8 | 22 | Valkey 6379: 21; loopback (R9-1): 9; DNS 8.8.4.4/8.8.8.8:53: 5 |
+| lane 2 (F30..F110) | 58 | 23 | loopback (R9-1): 20; Valkey 6379: 18; DNS: 5 |
+| all 111 | 66 | 45 | every UNPROVEN file has a network door (B4: 45) |
+| overlap OF29 | PROVEN | | |
+
+M0's runs: 70-73 unproven of 111, with the F0..F54 split.
+
+**Lane-red files: 4, all UNPROVEN. No lane-red file is PROVEN.**
+
+| File | Path | Verdict and reasons |
+|---|---|---|
+| F8 | `webhook-endpoint-isolation.test.ts` | UNPROVEN: Valkey 6379, loopback |
+| F67 | `analytics-cache.test.ts` | UNPROVEN: Valkey 6379 |
+| F69 | `ssrf-guard.test.ts` | UNPROVEN: DNS |
+| F76 | `redis-stalled.test.ts` | UNPROVEN: Valkey 6379, loopback |
+
+- Lane 1: 7 tests failed, in 1 file. Lane 2: 7 failed and 5 skipped, in 3 files.
+- In WJ, F8, F67 and F76 pass. F69 is red in WJ and in the serial too (DNS).
+
+**Sensor:**
+
+| Trace | Records | Lost lines | Ends with "Z end" |
+|---|---|---|---|
+| trace.out | 2220494 | 0 | yes |
+| trace-v2.out | 92017 | 0 | yes |
+| trace-wj.out | 985239 | 0 | yes |
+
+- trace.out and trace-v2.out exited with wait-status 0.
+- Truncated paths: 0.
+
+**Saved outputs** (`scan-out/rekey-pe26/`):
+- probe.sh, setup-steps.txt, serial.log, proto.txt;
+- phases.txt, assign.txt, merge.txt;
+- decision.txt, decision.json, boundary.txt, next.txt, analyze_m.txt.gz;
+- holdtimes-{1,2,wj}, main-exit-*, sensor-stop.txt.
+
+The run is at `/srv/tri/rekey-pe26-1`, and its traces are kept.
