@@ -381,6 +381,63 @@ def test_keep_runner_args(extra, kept):
     assert _load_wrapper()._keep_runner_args(extra) == kept
 
 
+@pytest.mark.parametrize("extra,kept", [
+    (["--reporter=json", "--outputFile.json=/job/results.json"], ["--reporter=json", "--outputFile.json=/R/results.json"]),
+    (["--outputFile", "/job/r.xml", "--reporter=junit"], ["--outputFile", "/R/r.xml", "--reporter=junit"]),
+    (["--json", "--outputFile=/job/jest.json"], ["--json", "--outputFile=/R/jest.json"]),
+    (["--test-reporter=tap", "--test-reporter-destination=/job/tap.txt"],
+     ["--test-reporter=tap", "--test-reporter-destination=/R/tap.txt"]),
+    (["--test-reporter-destination", "/job/a.txt", "--config", "c.ts"],
+     ["--test-reporter-destination", "/R/a.txt", "--config", "c.ts"]),
+])
+def test_rerun_report_files_go_to_the_rerun_directory(extra, kept, tmp_path):
+    """scan-b PZ1 (2026-12-05): a single-test re-run passed the job's --outputFile.json again and the job's results.json
+    ended as the last re-run's (1 file, 8 tests of 1036). A re-run's report files go to its own directory."""
+    r = tmp_path / "R"
+    got = _load_wrapper()._keep_runner_args(extra, r)
+    assert got == [x.replace("/R/", f"{r}/") for x in kept]
+
+
+REPORT_ARGS = {
+    "vitest": lambda p: ["--reporter=default", "--reporter=json", f"--outputFile.json={p}"],
+    "jest": lambda p: ["--json", f"--outputFile={p}"],
+    "node-test": lambda p: ["--test-reporter=tap", f"--test-reporter-destination={p}"],
+}
+
+
+def _report_tests(runner: str, p: Path) -> int:
+    t = p.read_text()
+    if runner in ("vitest", "jest"):
+        return json.loads(t)["numTotalTests"]
+    return len(re.findall(r"^\s*(?:not )?ok \d+ - ", t, re.M))
+
+
+def test_a_rerun_does_not_overwrite_the_jobs_report_file(project, detjs, tmp_path):
+    """must fail on the old wrapper: a job that writes its runner report to a file and has a failing test that is
+    re-run alone keeps the main run's report in that file (every test of the run), not the re-run's (one test)."""
+    runner, proj = project
+    if runner not in REPORT_ARGS:
+        pytest.skip("mocha: its reporters write files through --reporter-options (not handled)")
+    rep = tmp_path / f"report-{runner}.out"
+    code, s, md, log = job(tmp_path, proj, "rep", detjs, "--", *REPORT_ARGS[runner](str(rep)),
+                           env={"FENVIX_FIXTURE_FAIL": "1"})
+    assert code == 1, log
+    assert [r["nodeid"] for r in s["reruns"]] == [IDS[runner]["fail"]], s.get("reruns")
+    n_main = len(s["outcomes"])
+    assert n_main >= 3, s["outcomes"]
+    assert rep.exists(), log
+    reruns = list((tmp_path / "rep").glob("rerun-0/*"))
+    assert reruns and _report_tests(runner, reruns[0]) == 1, (reruns, log[-2000:])
+    if runner == "node-test":
+        # detjs node-test's main run leaves only part of the run in a --test-reporter-destination file even without a
+        # re-run, and which part varies (the files' processes write it in turn; plain `node --test` writes all 5
+        # tests here): a finding of its own, reported, not this fix. The claim here is the redirection: the re-run's
+        # report is the file in rerun-0 (above), not the job's
+        assert len(reruns) == 1, reruns
+    else:
+        assert _report_tests(runner, rep) == n_main, (runner, rep.read_text()[:2000])
+
+
 @pytest.fixture(scope="module")
 def hazard_project(tmp_path_factory):
     """tests/fixtures/runner-node/vitest-hazard, copied and installed: two files writing one temp path."""

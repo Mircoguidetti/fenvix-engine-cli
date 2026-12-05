@@ -27,6 +27,13 @@ All notable changes of the fenvix engine. One version for every component (`rele
   - `selfcert.generate(commonName, { notBefore, notAfter })` takes an optional validity.
 
 ### Fixed
+- fenvix-run node: a single-test re-run ("once more, alone") no longer overwrites the job's own runner report file.
+  It passed the job's `--outputFile.json=<path>` again, so the job's `results.json` ended as the last re-run's (scan-b
+  PZ1: 1 file and 8 tests of 1036). A re-run keeps its report options but writes to `<out>/rerun-<i>/` (vitest
+  `--outputFile[.<reporter>]`, jest `--outputFile`, node:test `--test-reporter-destination`); the job's file keeps the
+  main run's report, as `outcomes.json` keeps the main run's outcomes. Not handled: mocha's `--reporter-options`.
+  Tests: `tests/test_runner_node.py` (`test_rerun_report_files_go_to_the_rerun_directory`,
+  `test_a_rerun_does_not_overwrite_the_jobs_report_file`).
 - Node cache capture: a test that opens a FIFO, socket or device for reading no longer hangs. The capture keyed the
   read by hashing the file first (`native.fileDigest`), which opened the FIFO and took the writer's data, so the
   test's own `openSync` waited forever (scan-b PZ1 on rekey's lane harness, 2026-12-05: both lanes hung at the first

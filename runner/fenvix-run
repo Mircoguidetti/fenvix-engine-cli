@@ -938,15 +938,42 @@ def single_test_args(runner: str, nodeid: str) -> list[str]:
     return [f, "--grep", "^" + _regex_escape(full) + "$"]
 
 
-def _keep_runner_args(extra: list[str]) -> list[str]:
+# Runner options that name a file the runner writes its report to: vitest `--outputFile` / `--outputFile.<reporter>`,
+# jest `--outputFile`, node:test `--test-reporter-destination`. The job's step may read that file after the run (an
+# upload, a gate), so a single-test re-run must not write it (scan-b PZ1, 2026-12-05: rekey's results.json ended as the
+# last re-run's, 1 file and 8 tests of 1036): a re-run's report goes to its own directory under the wrapper's --out.
+# The job's file keeps the main run's report, as outcomes.json (--det-outcomes of the main run) keeps the main run's
+# outcomes; the re-runs' own outcomes are outcomes-rerun-<i>.json and the summary's `reruns`.
+_OUTPUT_FILE_OPTS = ("--outputFile", "--test-reporter-destination")
+
+
+def _is_output_opt(name: str) -> bool:
+    return name in _OUTPUT_FILE_OPTS or name.startswith("--outputFile.")
+
+
+def _keep_runner_args(extra: list[str], redirect: Path | None = None) -> list[str]:
     """Runner arguments of the whole-suite run that also apply to a single-test re-run: options only (positional
-    arguments select files, the re-run selects its own). Vitest's subcommand is set by single_test_args."""
-    out, skip_next = [], False
+    arguments select files, the re-run selects its own). Vitest's subcommand is set by single_test_args. A report file
+    option keeps its option and gets a path in ``redirect`` (same base name) instead of the job's file."""
+    def moved(v: str) -> str:
+        if redirect is None:
+            return v
+        redirect.mkdir(parents=True, exist_ok=True)
+        return str(redirect / (Path(v).name or "report"))
+    out, skip_next, redirect_next = [], False, False
     for x in split_wrapper_owned(extra)[0]:
         if skip_next:
-            out.append(x)
-            skip_next = False
+            out.append(moved(x) if redirect_next else x)
+            skip_next = redirect_next = False
         elif x.startswith("-"):
+            name, eq, val = x.partition("=")
+            if _is_output_opt(name):
+                if eq:
+                    out.append(f"{name}={moved(val)}")
+                else:
+                    out.append(x)
+                    skip_next = redirect_next = True
+                continue
             out.append(x)
             if "=" not in x and x in ("--config", "-c", "--project", "--root", "--require", "-r", "--import"):
                 skip_next = True
@@ -1079,18 +1106,19 @@ def cmd_node(a: argparse.Namespace, extra: list[str]) -> int:
     flaky, real, reruns = [], list(failed), []
     if failed and not a.no_rerun:
         real = []
-        keep = _keep_runner_args(extra)
+        shown = _keep_runner_args(extra)
         for i, nid in enumerate(failed[: a.max_reruns]):
             again_p = out / f"outcomes-rerun-{i}.json"
             again_p.unlink(missing_ok=True)
             one = single_test_args(runner, nid)
+            keep = _keep_runner_args(extra, out / f"rerun-{i}")
             run_detjs(detjs, runner, ["--det", *ep, f"--det-outcomes={again_p}",
                                       f"--det-trace={out / f'trace-rerun-{i}.jsonl'}", *keep, *one], project, env)
             try:
                 o2 = json.loads(again_p.read_text()).get("outcomes", {}).get(nid)
             except (OSError, ValueError):
                 o2 = None
-            cmd = " ".join(shlex.quote(x) for x in ["detjs", runner, "--det", *ep, *keep, *one])
+            cmd = " ".join(shlex.quote(x) for x in ["detjs", runner, "--det", *ep, *shown, *one])
             reruns.append({"nodeid": nid, "command": cmd, "outcome": o2})
             (flaky if o2 == "passed" else real).append((nid, cmd))
         real = [n for n, _ in real] + failed[a.max_reruns:]
