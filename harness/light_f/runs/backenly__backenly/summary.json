@@ -1,0 +1,261 @@
+{
+ "app": "backenly__backenly",
+ "n_runs": 3,
+ "install": {
+  "lm_median": 101.01125004800087,
+  "copy_median": 9.426191149999795,
+  "removed_vs_lm": 91.58505889800108,
+  "fresh_this_boot_median": 68.13144474650016,
+  "removed_vs_this_boot": 58.70525359650037,
+  "restore_s": [
+   16.01252306399965,
+   2.1983431989992823,
+   9.172573293000823
+  ],
+  "key_s": [
+   0.2534979089996341,
+   0.26560204999987036,
+   0.25361785699897155
+  ],
+  "full_s": [
+   null,
+   null,
+   null
+  ],
+  "paths": [
+   "copy",
+   "copy",
+   "copy"
+  ]
+ },
+ "prepare_nondb": {
+  "lm_median": 8.259125100999881,
+  "copy_median": 5.412844634999601,
+  "removed_vs_lm": 2.8462804660002803,
+  "runs": [
+   5.414409493000676,
+   5.412844634999601,
+   5.412327599000491
+  ]
+ },
+ "database_load": {
+  "lm_median": 2.82726410199939,
+  "copy_median": 1.967908783999519,
+  "removed_vs_lm": 0.8593553179998707,
+  "fresh_this_boot": 2.0678141999997024,
+  "restore_s": [
+   null,
+   null,
+   null
+  ],
+  "key_s": [
+   3.039900002477225e-05,
+   3.578300038498128e-05,
+   3.5076000131084584e-05
+  ],
+  "full_s": [
+   1.9678783849994943,
+   1.9687538990001485,
+   1.7682932349998737
+  ],
+  "paths": [
+   "a setup step reads the network: full load",
+   "a setup step reads the network: full load",
+   "a setup step reads the network: full load"
+  ],
+  "svc_start_s": [
+   {
+    "postgres": 2.657898218999435,
+    "redis": 2.1644431970007645
+   },
+   {
+    "postgres": 2.6306906909994723,
+    "redis": 2.1645671239994044
+   },
+   {
+    "postgres": 2.617708574000062,
+    "redis": 2.2148636460005946
+   }
+  ]
+ },
+ "prepare_total": {
+  "lm_median": 11.086389202999271,
+  "copy_median": 7.38075341899912
+ },
+ "test_wall": {
+  "lm_median": 1680.2125721520006,
+  "runs": [
+   1275.3460846990001,
+   1284.3519966330005,
+   1257.761004078
+  ]
+ },
+ "machine": {
+  "boot_id": "f4e2e597-5ef5-49bc-9bb3-7362f3a6c0e6",
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "host": "vm",
+  "mem_total_kb": 16473424,
+  "nproc": 4
+ },
+ "commits": [
+  "0ab4f5721580e36fcc756bb0718efabccbca9cff",
+  "5cda8f7520f9680920dc3b322d307e924fe78243"
+ ],
+ "lm_boot": "7b29fc4f-8883-4c5a-b0f8-6264a0b52072",
+ "lm_commit": "1a4cb070f6c2aa618ad142620353a3f157b9bf6b",
+ "tests_vs_lm_serial": [
+  {
+   "k": 1,
+   "counts": {
+    "error": 1,
+    "failed": 94,
+    "passed": 4114,
+    "skipped": 3
+   },
+   "differ": 0,
+   "missing": 0,
+   "extra": 0,
+   "first_diff": [],
+   "lm_flaky_among_diff": 0
+  },
+  {
+   "k": 2,
+   "counts": {
+    "error": 1,
+    "failed": 105,
+    "passed": 4103,
+    "skipped": 3
+   },
+   "differ": 11,
+   "missing": 0,
+   "extra": 0,
+   "first_diff": [
+    [
+     "tests/integration/rate-limit-shared-store.spec.ts::startup refuses a topology it cannot enforce accepts a store that actually answers and can be written to",
+     "passed",
+     "failed",
+     [
+      "passed",
+      "failed",
+      "passed"
+     ]
+    ],
+    [
+     "tests/integration/rate-limit-shared-store.spec.ts::the shared store, across independent instances FAILS CLOSED when the store cannot be reached, rather than falling back",
+     "passed",
+     "failed",
+     [
+      "passed",
+      "failed",
+      "passed"
+     ]
+    ],
+    [
+     "tests/integration/rate-limit-shared-store.spec.ts::the shared store, across independent instances answers 503 for a store outage and 429 for a real limit",
+     "passed",
+     "failed",
+     [
+      "passed",
+      "failed",
+      "passed"
+     ]
+    ],
+    [
+     "tests/integration/rate-limit-shared-store.spec.ts::the shared store, across independent instances counts every attempt when both instances race, losing none and inventing none",
+     "passed",
+     "failed",
+     [
+      "passed",
+      "failed",
+      "passed"
+     ]
+    ],
+    [
+     "tests/integration/rate-limit-shared-store.spec.ts::the shared store, across independent instances expires the window rather than locking a key out for ever",
+     "passed",
+     "failed",
+     [
+      "passed",
+      "failed",
+      "passed"
+     ]
+    ],
+    [
+     "tests/integration/rate-limit-shared-store.spec.ts::the shared store, across independent instances keys projects apart, so one tenant under attack cannot lock out another",
+     "passed",
+     "failed",
+     [
+      "passed",
+      "failed",
+      "passed"
+     ]
+    ],
+    [
+     "tests/integration/rate-limit-shared-store.spec.ts::the shared store, across independent instances never creates a counter by refunding one that does not exist",
+     "passed",
+     "failed",
+     [
+      "passed",
+      "failed",
+      "passed"
+     ]
+    ],
+    [
+     "tests/integration/rate-limit-shared-store.spec.ts::the shared store, across independent instances recovers on its own when the store comes back, with no restart",
+     "passed",
+     "failed",
+     [
+      "passed",
+      "failed",
+      "passed"
+     ]
+    ],
+    [
+     "tests/integration/rate-limit-shared-store.spec.ts::the shared store, across independent instances refunds one unit of the shared count from either instance, keeping the window",
+     "passed",
+     "failed",
+     [
+      "passed",
+      "failed",
+      "passed"
+     ]
+    ],
+    [
+     "tests/integration/rate-limit-shared-store.spec.ts::the shared store, across independent instances reports a reset time that belongs to the window the count came from",
+     "passed",
+     "failed",
+     [
+      "passed",
+      "failed",
+      "passed"
+     ]
+    ],
+    [
+     "tests/integration/rate-limit-shared-store.spec.ts::the shared store, across independent instances spends ONE budget across two instances, and leaves a different key untouched",
+     "passed",
+     "failed",
+     [
+      "passed",
+      "failed",
+      "passed"
+     ]
+    ]
+   ],
+   "lm_flaky_among_diff": 11
+  },
+  {
+   "k": 3,
+   "counts": {
+    "error": 1,
+    "failed": 94,
+    "passed": 4114,
+    "skipped": 3
+   },
+   "differ": 0,
+   "missing": 0,
+   "extra": 0,
+   "first_diff": [],
+   "lm_flaky_among_diff": 0
+  }
+ ]
+}
