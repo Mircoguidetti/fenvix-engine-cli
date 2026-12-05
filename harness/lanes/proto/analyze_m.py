@@ -308,7 +308,8 @@ def nextfile(lane, f):   # R10-1: the file whose window comes next in this lane,
     if f == 'gap': return LANES[lane][LANES[lane].index(last[lane]) + 1]
     if f == 'pre' and prehold[lane]: return LANES[lane][0]
     return None
-def resolve(path, pid, dfd):
+MOVED, ANYMOVE = {}, [-1]   # CL-A2: path -> the last time it was renamed (either name) or unlinked; [the last time a name that resolved to no path was]
+def resolve(path, pid, dfd, t=None):
     if path.startswith('/'):
         n = pp.normpath(path); out = {('p', n)}
         if '/../' in path + '/':   # a path ending in '..' leaves no suffix: it may name any file (conservative)
@@ -316,6 +317,26 @@ def resolve(path, pid, dfd):
         return out
     c = cwd.get(pid)
     if dfd == -100 and c: return resolve(pp.join(c, path), pid, -100)
+    if t is not None and dfd >= 0 and path and '..' not in path.split('/'):   # CL-A2: a name relative to a dirfd
+        e = fd_get(pid, dfd)
+        if e is UNK: return {('any', '')}
+        topen = e[2] if len(e) > 2 else -1
+        if ANYMOVE[0] > topen: return {('any', '')}   # a rename or unlink whose name resolved to no path, since the open
+        out = set()
+        for k_, d_ in e[0]:
+            if k_ == 'p':
+                a_ = d_
+                while True:   # the directory, or any of its ancestors, renamed or unlinked since the dirfd's open: any
+                    if MOVED.get(a_, -1) > topen: return {('any', '')}
+                    if a_ in ('/', ''): break
+                    a_ = pp.dirname(a_)
+                out.add(('p', pp.normpath(pp.join(d_, path))))
+            elif k_ == 's':
+                s_ = path
+                while s_.startswith('./'): s_ = s_[2:]
+                out.add(('s', s_ or path))
+            else: return {('any', '')}
+        if out: return out   # an fd with no lookup (an engine path) keeps today's suffix below
     s = path
     while s.startswith('../') or s.startswith('./'): s = s.split('/', 1)[1]
     return {('any', '')} if s in ('', '.', '..') else {('s', s)}
@@ -350,8 +371,8 @@ def fd_touch(tg, n, t0, t1):   # I3: an operation on (tg, n) that overlaps an ea
 def fd_get(tg, n):
     if not FDON or tg in FDUNK: return UNK
     return FDMAP.get(tg, {}).get(n, UNK)
-def fd_set(tg, n, e, t0, t1):
-    FDMAP.setdefault(tg, {})[n] = e; fd_touch(tg, n, t0, t1)
+def fd_set(tg, n, e, t0, t1):   # CL-A2: an entry is (lookups, close-on-exec, open time)
+    FDMAP.setdefault(tg, {})[n] = e if len(e) > 2 else e + (t0,); fd_touch(tg, n, t0, t1)
 def fd_lookup(tg, n, t0, t1):
     fd_touch(tg, n, t0, t1); e = fd_get(tg, n)
     return {('any', '')} if e is UNK else set(e[0])
@@ -360,21 +381,21 @@ def fd_op(h):
     m = FDMAP.setdefault(tg, {})
     def copy(src, dst, cx):
         e = m.get(src, UNK) if tg not in FDUNK else UNK
-        m[dst] = UNK if e is UNK else (e[0], cx); fd_touch(tg, src, t0, t1); fd_touch(tg, dst, t0, t1)
+        m[dst] = UNK if e is UNK else (e[0], cx) + tuple(e[2:]); fd_touch(tg, src, t0, t1); fd_touch(tg, dst, t0, t1)
         if e is UNK: UNKT[tg] = max(UNKT.get(tg, -1), t0)
     if op == 'close': m.pop(a0, None); fd_touch(tg, a0, t0, t1)
     elif op == 'close_range':
         for n in [x for x in m if a0 <= x <= a1]:
-            if a2 & 4: m[n] = m[n] if m[n] is UNK else (m[n][0], True)   # CLOSE_RANGE_CLOEXEC
+            if a2 & 4: m[n] = m[n] if m[n] is UNK else (m[n][0], True) + tuple(m[n][2:])   # CLOSE_RANGE_CLOEXEC
             else: m.pop(n, None)
     elif op == 'dup' and ret >= 0: copy(a0, ret, False)
     elif op == 'dup2' and ret >= 0: copy(a0, a1, False)
     elif op == 'dup3' and ret >= 0: copy(a0, a1, bool(a2 & O_CLOEXEC))
     elif op == 'fcntl' and ret >= 0:
         if a1 in (0, 1030): copy(a0, ret, a1 == 1030)   # F_DUPFD, F_DUPFD_CLOEXEC
-        elif a1 == 2 and m.get(a0, UNK) is not UNK: m[a0] = (m[a0][0], bool(a2 & 1)); fd_touch(tg, a0, t0, t1)   # F_SETFD
+        elif a1 == 2 and m.get(a0, UNK) is not UNK: m[a0] = (m[a0][0], bool(a2 & 1)) + tuple(m[a0][2:]); fd_touch(tg, a0, t0, t1)   # F_SETFD
     elif op == 'ioctl' and ret >= 0 and m.get(a0, UNK) is not UNK:
-        m[a0] = (m[a0][0], a1 == 0x5451); fd_touch(tg, a0, t0, t1)   # FIOCLEX / FIONCLEX
+        m[a0] = (m[a0][0], a1 == 0x5451) + tuple(m[a0][2:]); fd_touch(tg, a0, t0, t1)   # FIOCLEX / FIONCLEX
 def fd_exec(tg):   # P-B3: an entry survives exec only when its close-on-exec bit is known to be clear
     m = FDMAP.get(tg, {})
     for n in [x for x, e in m.items() if e is UNK or e[1] is not False]: del m[n]
@@ -527,7 +548,11 @@ for t, h, p in ev:
         if sc in ('symlink', 'symlinkat') and q == path: continue   # the target text is not a path the call looks up
         if q == '' and not (sc in EMPTY_OK and flags & 0x1000): fail[f].append('%s empty path' % sc)
         if (t, h[4], 'Q' if qi else 'P') in CUT: fail[f].append('%s truncated path' % sc)   # E1: the field's own pieces did not end it
-        full = resolve(q, pid, dfd); ra = rawabs(q, pid, dfd)
+        full = resolve(q, pid, dfd, t if qi == 0 else None); ra = rawabs(q, pid, dfd)   # CL-A2: the second path's dirfd is not recorded: today's suffix
+        if ret == 0 and sc in ('rename', 'renameat', 'renameat2', 'unlink', 'unlinkat', 'rmdir'):   # CL-A2: moves, for dirfds opened before
+            for k_, v_ in full:
+                if k_ == 'p': MOVED[v_] = max(MOVED.get(v_, -1), t)
+                else: ANYMOVE[0] = max(ANYMOVE[0], t)
         real, crossed = walk(ra) if ra is not None else (None, [])
         for k, v in full:   # P3: /proc/<pid>/{cwd,root,fd,map_files}, before the /proc exclusion
             if (k == 'p' and PROCMAGIC.match(v)) or (k == 's' and PROCMAGIC_SUFFIX.match(v)) or (real and PROCMAGIC.match(real)):
