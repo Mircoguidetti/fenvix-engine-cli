@@ -1,0 +1,26 @@
+analyze7: 112 files, PROVEN 42, UNPROVEN 70; analyze7 JOB triggers kept: 3
+  analyze7 trigger: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53
+  analyze7 trigger: teardown door: connect job-start port 6379
+  analyze7 trigger: teardown of lane 1 (R10-2): connect inet 127.0.0.1:6379
+FP-1: processes of the job tree born in a file window (per-file): 50; lane-persistent forks: 261
+FP-1: lookups by lane-persistent processes after their pre hold: 10508 distinct; network calls: 1479
+table writers: 0 files; files with a door: 70
+  FP-1 b: a lane-persistent network call after the pre hold (connect inet 127.0.0.1:5432 (pid 19878, OF54 window, lane 2); 1479 in all)
+files red in their lane: 4
+overlap runs: OF54=PROVEN
+boundary 2: FAILED: lane 2 did not reach the reset hold of F55
+unproven files: 70 of 112; with a network or AF_UNIX door (B4): 70
+  reason x67: door: connect job-start port 6379
+  reason x19: door: connect loopback 127.0.0.1:36463
+  reason x10: door: connect 8.8.4.4:53
+  reason x10: door: connect 8.8.8.8:53
+  reason x1: door: connect loopback 127.0.0.1:32901
+  reason x1: door: connect loopback 127.0.0.1:34437
+  reason x1: door: connect loopback 127.0.0.1:34557
+  reason x1: door: connect loopback 127.0.0.1:37565
+  reason x1: door: connect loopback 127.0.0.1:39937
+  reason x1: door: connect loopback 127.0.0.1:40557
+  reason x1: door: connect loopback 127.0.0.1:42315
+  reason x1: door: connect loopback 127.0.0.1:42509
+JOB -> WJ: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53 | teardown door: connect job-start port 6379 | teardown of lane 1 (R10-2): connect inet 127.0.0.1:6379 | boundary of slice 2 failed: lane 2 did not reach the reset hold of F55 | FP-1 b: a lane-persistent network call after the pre hold (connect inet 127.0.0.1:5432 (pid 19878, OF54 window, lane 2); 1479 in all) | M6: 70 files unproven (F3: door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53)
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 1, "analyze_m": 3, "prelude_teardown_red": 1, "FP-1a": 0, "FP-1b": 1, "FP-1c": 0, "FP-2": 0, "B4": 1}
