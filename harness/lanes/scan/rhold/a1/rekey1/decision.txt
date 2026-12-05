@@ -1,0 +1,27 @@
+analyze7: 112 files, PROVEN 39, UNPROVEN 73; analyze7 JOB triggers kept: 4
+  analyze7 trigger: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53
+  analyze7 trigger: teardown door: connect job-start port 6379
+  analyze7 trigger: teardown of lane 1 (R10-2): connect inet 127.0.0.1:6379
+  analyze7 trigger: teardown of lane 2 (R10-2): connect inet 127.0.0.1:32933
+FP-1: processes of the job tree born in a file window (per-file): 51; lane-persistent forks: 262
+FP-1: lookups by lane-persistent processes after their pre hold: 10508 distinct; network calls: 1489
+table writers: 0 files; files with a door: 73
+  FP-1 b: a lane-persistent network call after the pre hold (connect inet 127.0.0.1:5432 (pid 31981, OF54 window, lane 2); 1489 in all)
+files red in their lane: 4
+overlap runs: OF54=PROVEN
+boundary 2: FAILED: lane 2 did not reach the reset hold of F55
+unproven files: 73 of 112; with a network or AF_UNIX door (B4): 73
+  reason x70: door: connect job-start port 6379
+  reason x23: door: connect loopback 127.0.0.1:32933
+  reason x10: door: connect 8.8.4.4:53
+  reason x10: door: connect 8.8.8.8:53
+  reason x1: door: connect loopback 127.0.0.1:32819
+  reason x1: door: connect loopback 127.0.0.1:35569
+  reason x1: door: connect loopback 127.0.0.1:35749
+  reason x1: door: connect loopback 127.0.0.1:36373
+  reason x1: door: connect loopback 127.0.0.1:40011
+  reason x1: door: connect loopback 127.0.0.1:41403
+  reason x1: door: connect loopback 127.0.0.1:43349
+  reason x1: door: connect loopback 127.0.0.1:46063
+JOB -> WJ: prelude door: connect 8.8.4.4:53; connect 8.8.8.8:53 | teardown door: connect job-start port 6379 | teardown of lane 1 (R10-2): connect inet 127.0.0.1:6379 | teardown of lane 2 (R10-2): connect inet 127.0.0.1:32933 | boundary of slice 2 failed: lane 2 did not reach the reset hold of F55 | FP-1 b: a lane-persistent network call after the pre hold (connect inet 127.0.0.1:5432 (pid 31981, OF54 window, lane 2); 1489 in all) | M6: 73 files unproven (F3: door: connect 8.8.4.4:53 | door: connect 8.8.8.8:53)
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 1, "analyze_m": 4, "prelude_teardown_red": 1, "FP-1a": 0, "FP-1b": 1, "FP-1c": 0, "FP-2": 0, "B4": 1}
