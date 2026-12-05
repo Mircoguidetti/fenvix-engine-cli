@@ -122,3 +122,34 @@ Spec `harness/exam/suites/lerna-lite.json`:
 3. HOME and RUNNER_TEMP/TMPDIR get GitHub-like short paths, and HOME is not empty.
 
 Fixes 1 and 3 concern every suite run as `test_user`, not only ironcurtain. The queue stops here for ironcurtain until the coordinator decides; no engine run was made.
+
+## ironcurtain, re-qualify on 2140fe86 (2026-12-05 04:12-04:19 UTC)
+
+**Harness:** claude/exam-machine 2140fe862 in `/srv/exam-sb` ("exam: the job sees what a GitHub runner gives it …"; 2140fe86 is included). **Engine:** d551a00c, as above. **Machine:** boot 2a361110.
+- **HOME:** `/home/runner`, recreated empty per run by `job.fresh_runner_home()`. This machine's own `/home/runner` holds the scan apps' checkouts and caches (rekey, yourtal, unitae, formbricks; 6.4 GB). It was moved aside to `/home/runner.scan-b` for the run, so that the harness's `rmtree` would not delete it, and was put back afterwards.
+- **The test step** went through the spec's launcher: `serial.launcher: npm`, i.e. `npm exec -c 'node_modules/.bin/vitest run --no-file-parallelism …'` (job.log line 254).
+
+**Not examined: qualify FAIL at the test step.**
+- **Serial run 1:** test exit 1; 7676 passed, **27 failed**, 144 skipped; wall 356.1 s (MEASURED, `/root/exam/sb/ironcurtain-engine/runs/serial-1/job.log`).
+- The 7 earlier reds are gone: the mux, git-remote and socket-path tests pass, and so do the 3 tests that spawn `mcp-server-filesystem` by name. 27 new reds came instead.
+- **No engine run and no serial runs 2-3 were made** (the queue examines a suite only if serial run 1 passes). So there are no 3 serial walls to give; only serial run 1's 356.1 s.
+- The previous attempt is kept in `ironcurtain-engine-q3`.
+
+| File | Reds | First failure line |
+|---|---|---|
+| `test/integration.test.ts` | 9 | `MCP server "filesystem" not connected` |
+| `test/help-integration.test.ts` | 6 | `expected 'Available tool servers:\n\nCall help.…' to contain 'filesystem'` |
+| `test/sandbox-tool-errors.integration.test.ts` | 6 | `expected 'filesystem is not defined' to contain 'tool_does_not_exist'` |
+| `test/docker-code-mode.integration.test.ts` | 4 | `expected 'Available tool servers:\n\nCall help.…' to contain 'filesystem'` |
+| `test/workflow-policy-cycling.integration.test.ts` | 2 | `expected undefined to be 'allow' // Object.is equality` |
+
+**Cause, MEASURED: the launcher form `npm exec -c` leaks into the app's own `npx`.**
+- These tests start the filesystem MCP server as the app configures it: `npx -y @modelcontextprotocol/server-filesystem <dir>` (`src/config/mcp-servers.json`).
+- Each such start fails: `WARNING: Skipping MCP server "filesystem": failed to connect (npx -y @modelcontextprotocol/server-filesystem /tmp/ironcurtain-wf-policy-test-27375/ws): MCP error -32000: Connection closed Server stderr: … npm error code EUSAGE … npm exec -c '<cmd> [args...]'` (6 times in job.log).
+- **npm 11.21.3's own code** (`lib/node_modules/npm`, Node 24.23.0's):
+  - `-c` sets the config `call` (definitions.js: `short: 'c'`, no `envExport: false`).
+  - `@npmcli/config/lib/set-envs.js` exports every non-default CLI config to child processes as `npm_config_<key>`, so `npm_config_call` reaches the test processes.
+  - A nested `npx -y <pkg>` then has a `call` and positional args, and `lib/commands/exec.js:77` (`if (call && args.length) throw this.usageError()`) refuses with EUSAGE.
+- **On GitHub** the step is `npm test` → `scripts/test.sh` → `exec npx vitest run "$@"`: a positional `npm exec` with no `-c`, so the app's nested `npx` works there.
+- **Candidate fix (routed, not made):** the npm launcher runs the command positionally (`npm exec -- <bin> <args>`, as `npx` does) instead of `npm exec -c '<cmd>'`.
+- **Not reproduced live:** this session's permission check refused the direct reproduction. The exact refusal: "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]", for a command that ran `npm exec -c` with a nested `npx -y cowsay@1.6.0`, downloading an outside package. Not worked around. The cause above rests on the job log and npm's source.
