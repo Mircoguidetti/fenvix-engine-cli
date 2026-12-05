@@ -1,0 +1,29 @@
+on-hold part: 468 ms from R; copy: ok; wal: ok 1 segments 000000010000000100000025..000000010000000100000025
+2026-12-05 06:12:14.551 UTC [1678] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-05 06:12:14.551 UTC [1678] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-05 06:12:14.553 UTC [1678] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-05 06:12:14.557 UTC [1690] LOG:  database system was interrupted; last known up at 2026-12-05 06:12:06 UTC
+2026-12-05 06:12:14.557 UTC [1691] FATAL:  the database system is starting up
+2026-12-05 06:12:14.659 UTC [1694] FATAL:  the database system is starting up
+2026-12-05 06:12:14.743 UTC [1697] FATAL:  the database system is starting up
+2026-12-05 06:12:14.825 UTC [1700] FATAL:  the database system is starting up
+2026-12-05 06:12:14.908 UTC [1703] FATAL:  the database system is starting up
+2026-12-05 06:12:14.998 UTC [1706] FATAL:  the database system is starting up
+2026-12-05 06:12:15.085 UTC [1709] FATAL:  the database system is starting up
+2026-12-05 06:12:15.174 UTC [1712] FATAL:  the database system is starting up
+2026-12-05 06:12:15.279 UTC [1715] FATAL:  the database system is starting up
+2026-12-05 06:12:15.376 UTC [1718] FATAL:  the database system is starting up
+2026-12-05 06:12:15.463 UTC [1721] FATAL:  the database system is starting up
+2026-12-05 06:12:15.540 UTC [1724] FATAL:  the database system is starting up
+2026-12-05 06:12:15.627 UTC [1727] FATAL:  the database system is starting up
+2026-12-05 06:12:15.677 UTC [1690] LOG:  starting backup recovery with redo LSN 1/25000028, checkpoint LSN 1/25000060, on timeline ID 1
+2026-12-05 06:12:15.677 UTC [1690] LOG:  invalid checkpoint record
+2026-12-05 06:12:15.677 UTC [1690] FATAL:  could not locate required checkpoint record
+2026-12-05 06:12:15.677 UTC [1690] HINT:  If you are restoring from a backup, touch "/var/lib/postgresql/rsnap-F3/recovery.signal" and add required recovery options.
+	If you are not restoring from a backup, try removing the file "/var/lib/postgresql/rsnap-F3/backup_label".
+	Be careful: removing "/var/lib/postgresql/rsnap-F3/backup_label" will result in a corrupt cluster if restoring from a backup.
+2026-12-05 06:12:15.679 UTC [1678] LOG:  startup process (PID 1690) exited with exit code 1
+2026-12-05 06:12:15.679 UTC [1678] LOG:  terminating any other active server processes
+2026-12-05 06:12:15.679 UTC [1678] LOG:  shutting down due to startup process failure
+2026-12-05 06:12:15.681 UTC [1678] LOG:  database system is shut down
+after-part (copy server, svcfp, CAPDUMP, teardown): 2407 ms

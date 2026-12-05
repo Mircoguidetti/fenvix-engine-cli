@@ -1,0 +1,44 @@
+on-hold part: 504 ms from R; copy: ok; wal: ok 1 segments 00000001000000010000001F..00000001000000010000001F
+2026-12-05 06:12:05.018 UTC [890] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-05 06:12:05.018 UTC [890] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-05 06:12:05.022 UTC [890] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-05 06:12:05.026 UTC [906] FATAL:  the database system is starting up
+2026-12-05 06:12:05.026 UTC [905] LOG:  database system was interrupted; last known up at 2026-12-05 06:12:03 UTC
+2026-12-05 06:12:05.111 UTC [914] FATAL:  the database system is starting up
+2026-12-05 06:12:05.195 UTC [922] FATAL:  the database system is starting up
+2026-12-05 06:12:05.276 UTC [929] FATAL:  the database system is starting up
+2026-12-05 06:12:05.354 UTC [935] FATAL:  the database system is starting up
+2026-12-05 06:12:05.439 UTC [946] FATAL:  the database system is starting up
+2026-12-05 06:12:05.527 UTC [950] FATAL:  the database system is starting up
+2026-12-05 06:12:05.618 UTC [958] FATAL:  the database system is starting up
+2026-12-05 06:12:05.699 UTC [983] FATAL:  the database system is starting up
+2026-12-05 06:12:05.778 UTC [998] FATAL:  the database system is starting up
+2026-12-05 06:12:05.857 UTC [1022] FATAL:  the database system is starting up
+2026-12-05 06:12:05.936 UTC [1042] FATAL:  the database system is starting up
+2026-12-05 06:12:06.015 UTC [1058] FATAL:  the database system is starting up
+2026-12-05 06:12:06.099 UTC [1104] FATAL:  the database system is starting up
+2026-12-05 06:12:06.179 UTC [1132] FATAL:  the database system is starting up
+2026-12-05 06:12:06.264 UTC [1151] FATAL:  the database system is starting up
+2026-12-05 06:12:06.351 UTC [1159] FATAL:  the database system is starting up
+2026-12-05 06:12:06.431 UTC [1166] FATAL:  the database system is starting up
+2026-12-05 06:12:06.509 UTC [1175] FATAL:  the database system is starting up
+2026-12-05 06:12:06.591 UTC [1181] FATAL:  the database system is starting up
+2026-12-05 06:12:06.666 UTC [905] LOG:  starting backup recovery with redo LSN 1/1F000028, checkpoint LSN 1/1F000060, on timeline ID 1
+2026-12-05 06:12:06.669 UTC [905] LOG:  redo starts at 1/1F000028
+2026-12-05 06:12:06.670 UTC [905] LOG:  completed backup recovery with redo LSN 1/1F000028 and end LSN 1/1F000100
+2026-12-05 06:12:06.670 UTC [905] LOG:  consistent recovery state reached at 1/1F000100
+2026-12-05 06:12:06.672 UTC [905] LOG:  unexpected pageaddr 1/1E000000 in WAL segment 000000010000000100000022, LSN 1/22000000, offset 0
+2026-12-05 06:12:06.672 UTC [905] LOG:  redo done at 1/21000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-05 06:12:06.676 UTC [1192] FATAL:  the database system is not accepting connections
+2026-12-05 06:12:06.676 UTC [1192] DETAIL:  Hot standby mode is disabled.
+2026-12-05 06:12:06.681 UTC [903] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-05 06:12:06.701 UTC [903] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.004 s, sync=0.008 s, total=0.021 s; sync files=13, longest=0.002 s, average=0.001 s; distance=49152 kB, estimate=49152 kB; lsn=1/22000028, redo lsn=1/22000028
+2026-12-05 06:12:06.704 UTC [890] LOG:  database system is ready to accept connections
+2026-12-05 06:12:08.355 UTC [890] LOG:  received fast shutdown request
+2026-12-05 06:12:08.356 UTC [890] LOG:  aborting any active transactions
+2026-12-05 06:12:08.358 UTC [890] LOG:  background worker "logical replication launcher" (PID 1196) exited with exit code 1
+2026-12-05 06:12:08.359 UTC [903] LOG:  shutting down
+2026-12-05 06:12:08.360 UTC [903] LOG:  checkpoint starting: shutdown immediate
+2026-12-05 06:12:08.372 UTC [903] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.003 s, total=0.013 s; sync files=4, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=44236 kB; lsn=1/220000A0, redo lsn=1/220000A0
+2026-12-05 06:12:08.376 UTC [890] LOG:  database system is shut down
+after-part (copy server, svcfp, CAPDUMP, teardown): 4479 ms
