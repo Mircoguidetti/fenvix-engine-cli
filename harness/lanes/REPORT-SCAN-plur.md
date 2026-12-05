@@ -394,3 +394,15 @@ echo DET END
 ```
 
 The run is /srv/det/plur-1 (log /srv/det.log), local to this container.
+
+## O1 check
+
+The coordinator's check (01:55) follows M0's O1 finding (REPORT-M0.md "O1 unlogged", m0-lanes 3b91e86b7): fp2.sh hashes only permanent relations.
+
+**Unlogged ('u'): no, MEASURED.** At every saved reset hold of plur, no job database holds a relation with relpersistence 'u'.
+
+**Temp ('t'): not measured.** fp2.sh's `unlogged=<n>` counts `relpersistence='u'` only (fp2.sh:31), and CAPDUMP dumps only permanent user relations. So the saved data cannot show a temp relation. A search of the app's own source finds no `CREATE TEMP`/`TEMPORARY`/`UNLOGGED TABLE` or `ON COMMIT`. That search is static, not measured: it covers .ts, .sql, .mjs and .js files outside node_modules and dist, in /home/runner/plur.
+
+Since there is no unlogged relation at any hold, there is no held boundary or provable cut to list for O1 'u'.
+
+**Files read:** every `rfp-*.items` and `prefp.items` under the rec directories of the saved runs: /srv/scan-c/plur (the scan of record), /srv/scan-c/plur-run1-pullfail, /srv/scan-c/plur-run2-analyzecrash, /srv/tri/plur-probe-1, /srv/tri/plur-r2 (triangle engine-1..3), /srv/tri/plur-p84 (probe on 84942cf), /srv/det/plur-1 (determinism probe). That is 131 items files, 414 `unlogged=` lines, every one `unlogged=0`. The read was with `nice -n 19`, during a gap of the unitae run.

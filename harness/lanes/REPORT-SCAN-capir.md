@@ -950,3 +950,15 @@ ub_fp_only with leftover or mixed removed: provable cuts 3, S 2, longest 455.0 s
 ```
 
 The run is /srv/det/capir-1, local to this container.
+
+## O1 check
+
+The coordinator's check (01:55) follows M0's O1 finding (REPORT-M0.md "O1 unlogged", m0-lanes 3b91e86b7): fp2.sh hashes only permanent relations.
+
+**Unlogged ('u'): no, MEASURED.** At every saved reset hold of capir, no job database holds a relation with relpersistence 'u'.
+
+**Temp ('t'): not measured.** fp2.sh's `unlogged=<n>` counts `relpersistence='u'` only (fp2.sh:31), and CAPDUMP dumps only permanent user relations. So the saved data cannot show a temp relation. A search of the app's own source finds no `CREATE TEMP`/`TEMPORARY`/`UNLOGGED TABLE` or `ON COMMIT`. That search is static, not measured: it covers .ts, .sql, .mjs and .js files outside node_modules and dist, in /home/runner/capir.
+
+Since there is no unlogged relation at any hold, there is no held boundary or provable cut to list for O1 'u'.
+
+**Files read:** every `rfp-*.items` and `prefp.items` under the rec directories of the saved runs: /srv/scan-c/capir (the scan of record), /srv/tri/capir-probe-1, /srv/tri/capir-r1 (triangle engine-1..3), /srv/tri/capir-p84 (probe on 84942cf), /srv/tri/e5/cc-lane\* and lcr-lane\* (the E5 lane runs), /srv/det/capir-1 (determinism probe). That is 255 items files, 2016 `unlogged=` lines, every one `unlogged=0`. The read was with `nice -n 19`, during a gap of the unitae run.
