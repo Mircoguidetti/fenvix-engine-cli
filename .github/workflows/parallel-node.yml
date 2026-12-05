@@ -77,11 +77,11 @@ jobs:
       - name: diff
         run: node harness/jest-lanes/surfdiff.js "$RUNNER_TEMP/s20.json" "$RUNNER_TEMP/s22.json"
 
-  # block J (Amendment 3 of the J card): node20 is NOT in AUDITED_RUNTIMES until parallel-p041 passes on Node 20. This
-  # job measures that with a CANDIDATE build: node20 is added to the table inside this job only (never committed),
-  # and the parallel tests run on Node 20. Its result decides whether node20 enters the table.
-  node20-candidate:
-    name: node 20 candidate (node20 added in this job only)
+  # block J (Amendment 3 of the J card): Node 20. node20 entered AUDITED_RUNTIMES once this job passed with node20
+  # added to the table inside the job (run 47518597992); it now runs on the committed table, and the table must say
+  # node20. The vitest leg runs Vitest 3.2.7: Vitest 5.1 declares no Node 20 support.
+  node20:
+    name: node 20
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -92,11 +92,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: candidate table (this job only)
-        run: |
-          sed -i 's/"cpython3.14", "node22"/"cpython3.14", "node20", "node22"/' crates/detpy-core/src/provable.rs
-          grep -n 'pub const AUDITED_RUNTIMES' crates/detpy-core/src/provable.rs
-          grep -q '"node20", "node22"' crates/detpy-core/src/provable.rs
+      - name: the committed table audits node20
+        run: grep -A1 'pub const AUDITED_RUNTIMES' crates/detpy-core/src/provable.rs | grep -q '"node20"'
       - name: build and install the engine
         run: |
           pip install maturin

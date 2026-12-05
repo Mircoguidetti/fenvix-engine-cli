@@ -154,6 +154,23 @@ Read from the CI log of run 47512033857 (MEASURED), in the order Amendment 3 set
 CI for this: job `node20-candidate` in parallel-node.yml builds the engine with `node20` added to the table in that
 job only (never committed) and runs, on Node 20, the lazy-global test, the J-1 test, and parallel-p041 per runner.
 
+### Node 20: all of parallel-p041 passes on Node 20 -- node20 audited (Amendment 3 closed)
+
+CI run 47518597992 (head 36e6df1d, MEASURED), job "node 20 candidate" (node20 added to the table inside the job only):
+lazy-global test 2/2, runtime-env-read 1/1, J-1 test 2/2, parallel-p041 Jest leg all pass, Vitest leg (3.2.7) all
+pass; Nodes 22, 24, 26 green. The fixes, each with a test that is red before and green after:
+
+| Node 20 failure | cause | fix |
+|---|---|---|
+| Jest: cache, cross-worker, worker id, carried state, workerThreads | `CARRIED STATE globalThis.TextDecoder`: Node 20 defines it lazily (`defineLazyProperties`) | `sameShared`: accessor -> data is unchanged only when the old getter returns exactly the new value (`lazy-global-carry.test.js`) |
+| Jest: fingerprints serial vs lanes, `test.concurrent` | `env.get NODE_V8_COVERAGE` / `FORCE_COLOR` recorded in whichever test first compiled a module or formatted an error (Node 20 reads them in its internals) | a read whose reader is Node's own code (`node:`/`internal/` frame) is noted outside the test (header list, counted by the verifier for every test) (`runtime-env-read.test.js`) |
+| Vitest P1 shared path / fixed port | not a missed hazard: the hazard WAS reported and re-run; Vitest 5.1's own reporter errors on Node 20 (exit 2). Vitest 5.1 declares `node: ^22.12 \|\| ^24 \|\| >=26` | the Node 20 leg runs Vitest 3.2.7 (supports Node 20) |
+| Playwright placement (both legs) | `register.js` runs twice in a Playwright worker on Node 20, the two loads sharing neither `globalThis` nor the env view | one report per process through an atomic per-pid marker file |
+
+**`node20` is in `AUDITED_RUNTIMES`** (unit test `node20_is_audited_and_its_only_callables_are_default_denied`; the CI
+job "node 20" now runs on the committed table and checks that it says node20). Local Node 22 regressions after the
+fixes: controls 16/16, p1-a-env-outside 8/8, parallel-p041 38/38, cache-p041 36/36.
+
 ## J-3: does backenly load `@prisma/client`'s native engine? Yes. Audit: not clearable
 
 backenly at `bb01014dc65d394f0e73de285a431893350142f7` (default-branch HEAD, 2026-12-05): `@prisma/client` 5.22.0

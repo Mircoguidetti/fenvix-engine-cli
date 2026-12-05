@@ -71,11 +71,14 @@ pub const SENSOR_CONTRACT: u32 = 1;
 /// table answers `Pure` (`crypto.Cipher`/`Decipher` prototypes, `fs.Stats#isFile`, `stream.Readable#asIndexedPairs`),
 /// or `crypto.createCipher`/`createDecipher`, which answer `Unaccounted` (default-deny). The 279 names only Node 22
 /// has are absent in 20 and add no channel. The diff is in harness/jest-lanes/REPORT-J.md.
-/// BUT `node20` is NOT listed: with it listed, node/test/parallel-p041.test.js on Node 20 (CI run 47512033857) failed
-/// 8 subtests that pass on 22/24/26 -- Jest timers fingerprints differ between serial and lanes, and a cross-worker
-/// write to a shared path was not detected (so the engine's capture misses something on Node 20). A missed capture is
-/// a false-green path, so the surface argument alone does not admit it until those are understood and fixed.
-pub const AUDITED_RUNTIMES: &[&str] = &["cpython3.12", "cpython3.13", "cpython3.14", "node22", "node24", "node26"];
+/// It was listed, then taken out (8 Node-20-only subtests of node/test/parallel-p041.test.js failed, CI run
+/// 47512033857), and listed again only once that suite passed on Node 20 in CI (run 47518597992, job "node 20
+/// candidate"), after three fixes: a lazily defined global materializing is not carried state (node/src/parallel.js
+/// sameShared), Node's own environment reads are not a test's event (node/src/controls.js runtimeReader), and a
+/// Playwright worker reports its placement once (node/src/register.js); Vitest on Node 20 is tested on 3.2.7, as 5.1
+/// declares no Node 20 support.
+pub const AUDITED_RUNTIMES: &[&str] =
+    &["cpython3.12", "cpython3.13", "cpython3.14", "node20", "node22", "node24", "node26"];
 
 /// What the engine can say about one callable.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -1866,9 +1869,8 @@ mod tests {
     }
 
     #[test]
-    fn node20_is_not_audited_yet_and_its_only_callables_are_default_denied() {
-        // the surface diff passes, the engine's own tests on Node 20 do not (see AUDITED_RUNTIMES)
-        assert!(!AUDITED_RUNTIMES.contains(&"node20"));
+    fn node20_is_audited_and_its_only_callables_are_default_denied() {
+        assert!(AUDITED_RUNTIMES.contains(&"node20"));
         assert!(!AUDITED_RUNTIMES.contains(&"node18"));
         // the callables only Node 20 has (MEASURED surface diff, J-2)
         assert_eq!(account_node("crypto", "createCipher"), Accounting::Unaccounted);
