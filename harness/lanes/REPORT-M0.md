@@ -2125,3 +2125,96 @@ MEASURED, from /srv/nl at 1e76c87 (the files are `scan/newline/nf1/checks/check-
 
 No check failed and nothing was rerun. 1e76c87 carries the pin's stages, the newline-path fix and NF-1. It does not
 carry RH-A2, which was reverted until NF-1 was verified and is re-applied next.
+
+## Reset hold, amendment 1 (RH-A1, RH-A2, RH-A3) and NF-2
+
+The orders are new-brain 2e37584 (`main-eng-review-reset-hold-20261205.md`, "Amendment 1") and 1e77453
+(`main-eng-review-newline-framing-20261205.md`, amendment 1). Every result below is MEASURED in this container. The runs
+are in `scan/rhold/a1/` (`runs.txt`); variants are scratch copies in `/srv/rhs` (`mkvar.sh`).
+
+### The commits
+
+| commit | change |
+|---|---|
+| 00b34ef | RH-A2 re-applied |
+| 9f5bfb2 | F11 instrumentation and fx30 |
+| 4d8491a | NF-2 |
+| a8afded | the `backup_label` whiteout |
+| 78e92f0 | `backup_label`'s owner |
+| e261299 | RH-A3, the bound |
+
+RH-A2 had been reverted (4aee7fb) so that NF-1 would be verified alone.
+
+**RH-A2.** On the hold, inside the same `pg_backup_start`/`pg_backup_stop` bracket, the copy takes only the lane data
+directory's overlay upper layer `$D/du` into `$D/ru-<key>`:
+- what is kept: whiteouts and opaque directories, by `cp -a`;
+- unchanged: the same skip list and cp stderr rule;
+- every skip-list directory is created and marked opaque (`trusted.overlay.opaque=y`). The job-start copy's WAL
+  segments and slots therefore stay hidden; F4 checks it;
+- the tablespace check and the WAL part read the merged view.
+
+The copy server runs on an overlay: `lowerdir=$D/ru-<key>:<job-start copy>`, with its own upper layer, and is torn down
+after svcfp.
+
+**Two faults of mine, found by the first runs** (the runs they voided are removed):
+- **ENXIO on `backup_label`.** The job-start copy is a pg_basebackup, so it has a `backup_label`. The lane server
+  renames it at start, so the upper layer holds a whiteout for it. Writing the new `backup_label` into the copy then
+  failed with ENXIO at every hold. The fix removes `backup_label` and `tablespace_map` first.
+- **A root-owned `backup_label`.** It took its owner from the copy's `PG_VERSION`, which rekey's upper layer does not
+  hold. The copy server then could not read it. The owner now comes from the merged view, and the chown fails closed.
+
+**RH-A1.** The bound stays a net: a long hold goes WJ.
+
+**RH-A3.** It applied, because capir is still over 1000 ms after RH-A2 (below). The bound is twice the largest on-hold
+time measured across the scanned apps:
+- capir 1567 ms under RH-A2 (1676 ms before);
+- rekey 389 ms;
+- toy at most 614 ms.
+
+2 × 1567 = 3134, capped at **3000 ms** (`RB=${RHOLD_BOUND_MS:-3000}`, DECLARED).
+
+### Fixtures
+
+| fixture | must | MEASURED | |
+|---|---|---|---|
+| F1 identity, toy fx1 scan | plain and canon equal the full copy's | equal at all 4 holds | pass |
+| F1 identity, rekey 1/4, 2 lanes | as above | equal at the paying hold (lane 1 F0) | pass |
+| F3 fx22 | as today | slice 2 held, canon equal, f1 reads 1 row in lane 2 (the overlap OF0 writes it), as at 3bf0318 and 84942cf | pass |
+| F4 nowal | as today | every copy server: "could not locate required checkpoint record"; both boundaries not held. The job-start WAL did not leak through the opaque `pg_wal` | pass |
+| F10 fx24 scan (churn) | canon on the upper-only copy | 7 of 7 copies ok, vanished files (`cannot stat .../du/base/...`) accepted, canon at every hold | pass |
+| F2 (b) latewal | must fail | F0's copy holds `(1,"from f0")`, written after the hold; F1-F3: copy servers fail (checkpoint record) | fails, as required |
+| F11 fx30: a job-start table dropped and checkpointed in f0's first beforeEach (a whiteout in the lane's upper layer) | the file absent in the copy server's view | `F11 base/38941/42601 absent in the copy` (and in the lane), at both paying holds | pass |
+| F11 must-fail: the copy drops every whiteout (variant `nowhiteout`) | the file shows | `F11 base/38942/42601 present in the copy` (absent in the lane) | fails, as required |
+| F5 at the new bound + 500 ms (3500 ms injected) | WJ | on-hold part stopped at 3010-3015 ms, released at 3080-3098 ms, WJ "reset hold over bound" in lanes 1-3 | pass |
+
+**F11's canon.** In fx30, slice 2's canon differs between lane and verification in both the base run and the
+nowhiteout run (catalog rows, e.g. `pg_attrdef`). So "if the whiteout is dropped, the canon differs" is not shown by
+this fixture. The view check shows what the whiteout does.
+
+### What the hold copies, and how long it takes (MEASURED)
+
+| | upper copy | lane upper | merged | on-hold part before RH-A2 | with RH-A2 | worker wait with RH-A2 |
+|---|---|---|---|---|---|---|
+| toy fx30 (2 lanes) | 55.5 MB | 71.9 MB | 72.0 MB | 459-614 ms | 552, 580 ms | |
+| rekey 1/4, 2 lanes | 47.9 MB | 64.3 MB | 78.1 MB | 527 ms | **389 ms** | 451 ms |
+| capir, capirTestClient alone, LANES=1, no bound | 155.5 MB | 171.9 MB | 172.0 MB | 1676 ms | **1567 ms** | 1631 ms |
+| capir, LANES=1, at the new 3000 ms bound | 155.5 MB | | 171.9 MB | | 1519 ms | 1594 ms, no overbound, 15/15 |
+
+**Why RH-A2 saves little on capir and the toy:** the lane's upper layer already holds almost all of the merged data
+directory (capir 171.9 of 172.0 MB). The lane server rewrites nearly every relation file before the first hold, and
+overlay copies a file up whole. On rekey it halves what is copied (47.9 of 78.1 MB) and the on-hold part falls by 26%.
+
+### NF-2: svcfp's names
+
+`svcfp.py` fails closed (`svcfp fail-closed: <why>`, exit 3) on:
+- a database name, or any relation's schema or name in any database, that holds a byte from 0x01 to 0x1f or 0x7f;
+- fp2.sh output holding such a byte inside a line.
+
+fp2.sh's output is now split on `\n` only. `splitlines()` also splits on U+0085 and U+2028, which a name may hold.
+decide_m.py turns the line into a named WJ reason.
+
+| fixture | must | MEASURED (e261299) |
+|---|---|---|
+| MF3 fx31: f0's first beforeEach runs `CREATE TABLE "a<newline>item app public.t 0" (x int)` | WJ | WJ: "lane 1 rfp-F0.txt: svcfp fail-closed: a relation name in toy_test holds a control byte: 'public.a\nitem app public.t 0'". Lane 2's F1 and v2's F1 refuse too; slice 2's boundary fails |
+
+### Toy and port checks on e261299 (RH-A2, RH-A3, NF-1, NF-2)
