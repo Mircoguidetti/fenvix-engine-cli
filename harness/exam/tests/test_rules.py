@@ -569,3 +569,50 @@ def test_npm_launcher_exports_no_call_config_and_a_nested_npm_exec_works(tmp_pat
         out = (tmp_path / f"log-{name}.txt").read_text()
         assert code == 0, (name, out)
         assert "outer call=unset" in out and "nested-tool-ran call=unset" in out, (name, out)
+
+
+def _limit_job(tmp_path, monkeypatch, workflow):
+    import subprocess
+    import job
+    monkeypatch.setattr(job, "WORK", str(tmp_path))
+    monkeypatch.setattr(job, "mirror", lambda spec: str(tmp_path / "m.git"))
+    monkeypatch.setattr(job, "ensure_images", lambda spec, log: False)
+    monkeypatch.setattr(job, "start_services", lambda spec, log: False)
+    monkeypatch.setattr(job, "stop_services", lambda spec: None)
+    src = tmp_path / "w"
+    (src / ".github" / "workflows").mkdir(parents=True)
+    (src / ".github" / "workflows" / "ci.yml").write_text(workflow)
+    subprocess.run(["git", "init", "-q", str(src)], check=True)
+    subprocess.run(["git", "-C", str(src), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(src), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "c"], check=True)
+    subprocess.run(["git", "clone", "-q", "--bare", str(src), str(tmp_path / "m.git")], check=True)
+    sha = subprocess.run(["git", "-C", str(src), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    return job, {"sha": sha, "repo": "o/r", "workflow": ".github/workflows/ci.yml", "job": "test (the one job)", "test_step": "pnpm test"}
+
+
+def test_p_cr2_the_workflow_limit_kills_the_test_step_at_its_minute(tmp_path, monkeypatch):
+    # P-CR2 (new-brain main-eng-review-detjs-cold-run-limit-20261206, CR-1): the exam's limit is the job's own
+    # timeout-minutes, not a harness constant: 1 minute against a 2-minute sleep ends 124 at about 60 s
+    job, spec = _limit_job(tmp_path, monkeypatch, "jobs:\n  test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 1\n    steps:\n      - run: pnpm test\n")
+    rec = job.run_job(spec, str(tmp_path / "run"), "sleep 120")
+    assert rec["limit_s"] == 60.0, rec
+    assert rec["limit_source"].startswith(".github/workflows/ci.yml:4: the test job's timeout-minutes: 1"), rec
+    assert rec["test_exit"] == 124, rec
+    assert 55 <= rec["phases"]["test"] <= 80, rec
+
+
+def test_p_cr2_a_step_limit_wins_and_no_limit_is_githubs_360_minutes(tmp_path, monkeypatch):
+    job, spec = _limit_job(tmp_path, monkeypatch, "jobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: pnpm test\n")
+    rec = job.run_job(spec, str(tmp_path / "run"), "true")
+    assert rec["limit_s"] == 360 * 60.0, rec
+    assert "sets no timeout-minutes: GitHub's default 360 min" in rec["limit_source"], rec
+    assert "test step at line 5" in rec["limit_source"], rec
+    w = "jobs:\n  test:\n    timeout-minutes: 30\n    steps:\n      - run: pnpm test\n        timeout-minutes: 7\n"
+    (tmp_path / "c").mkdir()
+    (tmp_path / "c" / ".github" / "workflows").mkdir(parents=True)
+    (tmp_path / "c" / ".github" / "workflows" / "ci.yml").write_text(w)
+    assert job.job_limit(spec, str(tmp_path / "c"))[0] == 7 * 60.0
+    # a limit that cannot be read (no such job, an expression) is the default, and says so
+    assert job.job_limit({**spec, "job": "other"}, str(tmp_path / "c"))[1].startswith("limit not read, default 360 min")
+    (tmp_path / "c" / ".github" / "workflows" / "ci.yml").write_text(w.replace("7", "${{ inputs.t }}"))
+    assert job.job_limit(spec, str(tmp_path / "c")) [0] == 360 * 60.0

@@ -171,6 +171,10 @@ def run_one(spec: dict, binp: str, out: str, tag: str, n: int, light: bool, *, t
     if code:
         rec["failed_at"] = "checkout"
         return finish(rec, log, sub, rd)
+    # CR-1: the customer's job limit (job.job_limit), the same in every arm, recorded
+    limit, rec["limit_source"] = job.job_limit(spec, p["src"])
+    rec["limit_s"] = limit
+    log.write(f"[light-exam] job limit {limit:.0f} s: {rec['limit_source']}\n")
     env = light_env(spec, p, n, light)
     json.dump(job_json(spec, p, rec_dir, env["HOME"]), open(jj, "w"), indent=1)
     shutil.copy(jj, prev)
@@ -184,7 +188,7 @@ def run_one(spec: dict, binp: str, out: str, tag: str, n: int, light: bool, *, t
                        ("db_load", f"{shlex.quote(binp)} dbsetup --job {shlex.quote(jj)}")):
         if phase == "db_load" and not pg_service(spec):
             continue
-        c, dt = job.sh(cmd, p["src"], env, log, 5400)
+        c, dt = job.sh(cmd, p["src"], env, log, limit)
         rec["phases"][phase] = dt
         rec["exits"][phase] = c
         if c:
@@ -194,7 +198,7 @@ def run_one(spec: dict, binp: str, out: str, tag: str, n: int, light: bool, *, t
     for s in map(job._step, spec.get("prepare", [])):
         if s.get("db"):
             continue
-        c, dt = job.sh(s["run"], os.path.join(p["src"], s.get("cwd", "")), env, log, 5400)
+        c, dt = job.sh(s["run"], os.path.join(p["src"], s.get("cwd", "")), env, log, limit)
         total += dt
         if c and s.get("nonfatal"):
             rec.setdefault("nonfatal_failed", []).append({"run": s["run"], "exit": c})
@@ -217,7 +221,7 @@ def run_one(spec: dict, binp: str, out: str, tag: str, n: int, light: bool, *, t
     os.makedirs(os.path.dirname(report), exist_ok=True)
     if user:
         shutil.chown(os.path.dirname(report), user, user)
-    c, dt = job.sh(job.launch(spec, full), os.path.join(p["src"], spec.get("workdir", "")), env, log, 5400, user)
+    c, dt = job.sh(job.launch(spec, full), os.path.join(p["src"], spec.get("workdir", "")), env, log, limit, user)
     rec["phases"]["test"] = dt
     rec["test_exit"] = c
     return finish(rec, log, sub, rd, binp, jj, env, build=light)

@@ -361,7 +361,56 @@ def hand_to_test_user(spec: dict, run_dir: str, env: dict, log) -> str | None:
     return user
 
 
-def run_job(spec: dict, run_dir: str, test_cmd: str, *, keep_checkout: bool = False, timeout: float = 5400) -> dict:
+GITHUB_DEFAULT_MINUTES = 360  # GitHub's limit for a job that sets no timeout-minutes
+
+
+def job_limit(spec: dict, checkout: str) -> tuple[float, str]:
+    """CR-1 (new-brain main-eng-review-detjs-cold-run-limit-20261206): the exam's limit is the customer's job limit,
+    read from the app's workflow at the pinned commit: the test step's ``timeout-minutes``, else the test job's, else
+    GitHub's default of 360 minutes. Returns (seconds, source). The job is the first word of ``spec["job"]`` (or
+    ``spec["job_id"]``); the test step is the job's step whose ``run`` is ``spec["test_step"]`` (default: the suite's
+    serial command). A limit that cannot be read (no workflow, a matrix or reusable workflow, an expression) is the
+    default, and the source says so: that lengthens a run, it never turns a red green."""
+    wf = spec.get("workflow")
+    default = (GITHUB_DEFAULT_MINUTES * 60.0, f"limit not read, default {GITHUB_DEFAULT_MINUTES} min")
+    if not wf:
+        return default[0], f"{default[1]} (no workflow in the suite)"
+    path = os.path.join(checkout, wf)
+    try:
+        import yaml
+        with open(path) as f:
+            doc = yaml.safe_load(f)
+        text = open(path).read().split("\n")
+    except Exception as e:  # noqa: BLE001
+        return default[0], f"{default[1]} ({wf}: {type(e).__name__})"
+    job_id = spec.get("job_id") or str(spec.get("job", "")).split()[0] if (spec.get("job_id") or spec.get("job")) else None
+    jobs = (doc or {}).get("jobs") or {}
+    j = jobs.get(job_id) if job_id else None
+    if not isinstance(j, dict):
+        return default[0], f"{default[1]} ({wf}: job {job_id!r} not found)"
+    want = str(spec.get("test_step") or spec.get("serial") or "").strip()
+    step = next((st for st in j.get("steps") or [] if isinstance(st, dict) and str(st.get("run", "")).strip() == want), None)
+
+    def line_of(pattern, start=0):
+        for i in range(start, len(text)):
+            if pattern(text[i]):
+                return i + 1
+        return None
+    job_line = line_of(lambda l: l.rstrip() == f"  {job_id}:" or l.strip() == f"{job_id}:")
+    for where, obj in (("step", step), ("job", j)):
+        if obj is None or "timeout-minutes" not in obj:
+            continue
+        v = obj["timeout-minutes"]
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0:
+            ln = line_of(lambda l: "timeout-minutes" in l, job_line or 0)
+            return float(v) * 60.0, f"{wf}:{ln}: the test {where}'s timeout-minutes: {v}"
+        return default[0], f"{default[1]} ({wf}: the test {where}'s timeout-minutes is {v!r}, not a number)"
+    step_line = line_of(lambda l: l.strip().startswith("- run:") and l.strip()[len("- run:"):].strip() == want, job_line or 0) if want else None
+    return default[0], (f"{wf}:{job_line}: job {job_id!r}" + (f" (test step at line {step_line})" if step_line else "")
+                        + f" sets no timeout-minutes: GitHub's default {GITHUB_DEFAULT_MINUTES} min")
+
+
+def run_job(spec: dict, run_dir: str, test_cmd: str, *, keep_checkout: bool = False, timeout: float | None = None) -> dict:
     """Clean checkout, services, install, prepare, test. ``test_cmd`` is final (placeholders already filled), run in
     the suite's workdir. Returns phases (s, MEASURED wall), exit codes and paths."""
     if os.path.exists(run_dir):
@@ -397,6 +446,13 @@ def run_job(spec: dict, run_dir: str, test_cmd: str, *, keep_checkout: bool = Fa
     if code:
         rec["failed_at"] = "checkout"
         return _end(rec, log)
+    # CR-1: the customer's job limit, the same in both arms (an explicit `timeout` is a test's)
+    if timeout is None:
+        timeout, rec["limit_source"] = job_limit(spec, checkout)
+    else:
+        rec["limit_source"] = "given by the caller"
+    rec["limit_s"] = timeout
+    log.write(f"[exam] job limit {timeout:.0f} s: {rec['limit_source']}\n")
     t0 = time.monotonic()
     env = job_env(spec, run_dir, checkout)
     code = start_services(spec, log)
