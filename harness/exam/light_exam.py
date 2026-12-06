@@ -188,7 +188,7 @@ def run_one(spec: dict, binp: str, out: str, tag: str, n: int, light: bool, *, t
                        ("db_load", f"{shlex.quote(binp)} dbsetup --job {shlex.quote(jj)}")):
         if phase == "db_load" and not pg_service(spec):
             continue
-        c, dt = job.sh(cmd, p["src"], env, log, limit)
+        c, dt = job.sh(cmd, p["src"], env, log, limit, info=rec)
         rec["phases"][phase] = dt
         rec["exits"][phase] = c
         if c:
@@ -198,7 +198,7 @@ def run_one(spec: dict, binp: str, out: str, tag: str, n: int, light: bool, *, t
     for s in map(job._step, spec.get("prepare", [])):
         if s.get("db"):
             continue
-        c, dt = job.sh(s["run"], os.path.join(p["src"], s.get("cwd", "")), env, log, limit)
+        c, dt = job.sh(s["run"], os.path.join(p["src"], s.get("cwd", "")), env, log, limit, info=rec)
         total += dt
         if c and s.get("nonfatal"):
             rec.setdefault("nonfatal_failed", []).append({"run": s["run"], "exit": c})
@@ -221,7 +221,7 @@ def run_one(spec: dict, binp: str, out: str, tag: str, n: int, light: bool, *, t
     os.makedirs(os.path.dirname(report), exist_ok=True)
     if user:
         shutil.chown(os.path.dirname(report), user, user)
-    c, dt = job.sh(job.launch(spec, full), os.path.join(p["src"], spec.get("workdir", "")), env, log, limit, user)
+    c, dt = job.sh(job.launch(spec, full), os.path.join(p["src"], spec.get("workdir", "")), env, log, limit, user, info=rec)
     rec["phases"]["test"] = dt
     rec["test_exit"] = c
     return finish(rec, log, sub, rd, binp, jj, env, build=light)

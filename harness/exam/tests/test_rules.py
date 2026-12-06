@@ -616,3 +616,28 @@ def test_p_cr2_a_step_limit_wins_and_no_limit_is_githubs_360_minutes(tmp_path, m
     assert job.job_limit({**spec, "job": "other"}, str(tmp_path / "c"))[1].startswith("limit not read, default 360 min")
     (tmp_path / "c" / ".github" / "workflows" / "ci.yml").write_text(w.replace("7", "${{ inputs.t }}"))
     assert job.job_limit(spec, str(tmp_path / "c")) [0] == 360 * 60.0
+
+
+def test_cr5_a_timed_out_step_leaves_no_process_of_its_group(tmp_path, monkeypatch):
+    # CR-5 (new-brain main-eng-review-detjs-cold-run-limit-20261206): plur run 2's cut engine-1 went on as an orphan
+    # after the 124 and wrote its summary into the log. A step's child that ignores SIGTERM and outlives its shell, with a
+    # 1-minute limit: after the 124 no process of the step's group is alive, and record.json says the group was killed
+    import time
+    job, spec = _limit_job(tmp_path, monkeypatch, "jobs:\n  test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 1\n    steps:\n      - run: pnpm test\n")
+    pidf = tmp_path / "child.pid"
+    cmd = f"( trap '' TERM; echo $BASHPID > {pidf}; exec sleep 300 ) & sleep 300"
+    rec = job.run_job(spec, str(tmp_path / "run"), cmd)
+    assert rec["test_exit"] == 124, rec
+    pid = int(pidf.read_text())
+    time.sleep(1)
+    alive = True
+    try:
+        os.kill(pid, 0)
+        st = open(f"/proc/{pid}/stat").read().split(") ")[1].split()[0]
+        alive = st != "Z"
+    except (ProcessLookupError, FileNotFoundError):
+        alive = False
+    if alive:
+        os.kill(pid, 9)
+    assert not alive, f"the step's child {pid} outlived the 124"
+    assert rec.get("killed_group") is True, rec

@@ -48,21 +48,63 @@ def machine() -> dict:
     return {"cpus": os.cpu_count(), "cpu_model": model, "memory": mem, "kernel": platform.release(), "boot_id": boot}
 
 
-def sh(cmd: str, cwd: str, env: dict, log, timeout: float | None = None, user: str | None = None) -> tuple[int, float]:
+GROUP_GRACE_S = 10  # CR-5: SIGTERM to a timed-out step's group, then SIGKILL after this many seconds
+
+
+def _group_alive(pgid: int) -> bool:
+    try:
+        os.killpg(pgid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+
+
+def _kill_group(pgid: int, log) -> None:
+    """CR-5: the whole process group of a timed-out step: SIGTERM, up to GROUP_GRACE_S for it to go, then SIGKILL."""
+    import signal
+    for sig, wait in ((signal.SIGTERM, GROUP_GRACE_S), (signal.SIGKILL, 5)):
+        try:
+            os.killpg(pgid, sig)
+        except ProcessLookupError:
+            return
+        end = time.monotonic() + wait
+        while time.monotonic() < end and _group_alive(pgid):
+            time.sleep(0.2)
+        if not _group_alive(pgid):
+            log.write(f"[exam] the step's process group {pgid} is gone after {sig.name}\n")
+            return
+    log.write(f"[exam] the step's process group {pgid} still has a process after SIGKILL\n")
+
+
+def sh(cmd: str, cwd: str, env: dict, log, timeout: float | None = None, user: str | None = None,
+       info: dict | None = None) -> tuple[int, float]:
     """Run ``cmd`` with bash -e -o pipefail (as a GitHub run step), output appended to the log file object. With
-    ``user``, as that user (``runuser -m``: the job's environment is kept)."""
+    ``user``, as that user (``runuser -m``: the job's environment is kept). CR-5: the step runs in a session (process
+    group) of its own; on timeout the whole group is stopped (SIGTERM, then SIGKILL), as the runner stops a job, and
+    ``info["killed_group"]`` is set. Before, only bash was killed and the step's children went on as orphans."""
     log.write(f"\n$ ({cwd}){' [as ' + user + ']' if user else ''} {cmd}\n")
     log.flush()
     argv = ["bash", "-eo", "pipefail", "-c", cmd]
     if user:
         argv = ["runuser", "-m", "-u", user, "--", *argv]
     t0 = time.monotonic()
+    p = subprocess.Popen(argv, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     try:
-        p = subprocess.run(argv, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=timeout)
-        code = p.returncode
+        code = p.wait(timeout=timeout)
+        # a step whose shell ended may leave children in its group (a daemon it started): left as GitHub leaves
+        # them until the job ends; only a timed-out step is stopped here
     except subprocess.TimeoutExpired:
         code = 124
         log.write(f"[exam] timeout after {timeout} s\n")
+        _kill_group(p.pid, log)
+        try:
+            p.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            pass
+        if info is not None:
+            info["killed_group"] = True
     dt = time.monotonic() - t0
     log.write(f"[exam] exit {code} in {dt:.2f} s\n")
     log.flush()
@@ -465,7 +507,7 @@ def run_job(spec: dict, run_dir: str, test_cmd: str, *, keep_checkout: bool = Fa
         for s in spec.get(key, []):
             s = _step(s)
             cwd = os.path.join(checkout, s.get("cwd", ""))
-            c, dt = sh(s["run"], cwd, env, log, timeout)
+            c, dt = sh(s["run"], cwd, env, log, timeout, info=rec)
             total += dt
             rec["steps"].append({"phase": phase, "run": s["run"], "cwd": s.get("cwd", ""), "exit": c, "s": dt})
             if c and s.get("nonfatal"):
@@ -480,7 +522,7 @@ def run_job(spec: dict, run_dir: str, test_cmd: str, *, keep_checkout: bool = Fa
                 return _end(rec, log, spec)
         rec["phases"][phase] = total
     user = hand_to_test_user(spec, run_dir, env, log)
-    code, dt = sh(launch(spec, test_cmd), os.path.join(checkout, spec.get("workdir", "")), env, log, timeout, user)
+    code, dt = sh(launch(spec, test_cmd), os.path.join(checkout, spec.get("workdir", "")), env, log, timeout, user, info=rec)
     rec["phases"]["test"] = dt
     rec["test_exit"] = code
     return _end(rec, log, spec, keep_checkout)
