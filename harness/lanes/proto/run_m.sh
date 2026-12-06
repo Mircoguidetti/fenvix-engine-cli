@@ -140,7 +140,8 @@ fi
 [ -n "${E1SP:-}" ] && { kill -INT $E1SP 2>/dev/null; wait $E1SP 2>/dev/null; }   # E1: the scratch server, after the boundaries and the scan
 # --- analysis and decision
 mkdir -p $O/rec; cp -a /lanes/io_uring.txt /lanes/serial2.txt /lanes/buffer.txt /lanes/sensor-stop.txt /lanes/strlen.txt /lanes/pieces.txt /lanes/framing.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/plan.json /lanes/slices.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
-for n in $LANESET $(cd /lanes && ls -d v[0-9]* p f[0-9]* 2>/dev/null); do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/; done
+for n in $LANESET $(cd /lanes && ls -d v[0-9]* p f[0-9]* 2>/dev/null); do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts|pg.json)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/
+  [ -e /lanes/$n/pg.json ] && stat -c %s /lanes/$n/pg.json > $O/rec/$n/pg.json.size; done   # E1: the lane's jsonlog is not kept (0.02-0.65 GB a lane on rekey 1/4), its size is
 python3 $H/analyze_m.py /lanes > $O/analyze_m.txt 2>&1
 rm -f $O/next.txt $O/decision.json   # no stale decision from an earlier run in this OUT (triangle review, Amendment 3)
 python3 $H/decide_m.py /lanes $O > $O/decision.txt 2>&1

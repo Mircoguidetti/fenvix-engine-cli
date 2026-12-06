@@ -1,2 +1,4 @@
 periodic fstrim of /lanes (every 60 s, /srv/trim.sh) from 07:14 to the end of the queue
 the disk allowance ran out again during the analysis rec copy (lane pg.json logs, 5.9 GB in 16 lanes): rec stops at f85b, analyze_m.txt/decision.txt/merge.txt empty; e1cuts.json, scan-e1.txt, scan.json complete. The lane pg.json files were deleted after their sizes went to bigfiles.txt; the serial lane's is kept outside git (/srv/e1keep)
+06:5x: candidates (quadratic dump reads) stopped after 36 min with 8 assignments; rerun with the cached scan_e1.py (nsenter into the run, run_m.sh paused)
+rerun: rc=0, 2 s, 13 candidates (brows-assign/); run_m.sh resumed with SIGCONT
