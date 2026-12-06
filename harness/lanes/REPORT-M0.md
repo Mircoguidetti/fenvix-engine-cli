@@ -2652,3 +2652,60 @@ lane-time cost is UNKNOWN until the next toy, port and app runs, which carry it.
 - the after run and this report: this commit.
 
 Next, as ordered: e1 with RH-E5 (6847bce), now rebased in content on the pin, with its toy and port checks.
+
+## e1 (steps 1-3) and RH-E5, on the pin's line (6847bce, 1a12433, ffab8da)
+
+Work order: new-brain `specs/20261205-e1-readset.md`; RH-E5 is from new-brain eeb8491. Python in proto, as the
+coordinator confirmed.
+
+**e1 tests** (`proto/fixtures/e1/e1test.py PROTO fx/...`: 33 fixtures, 46 cases with variants), MEASURED:
+
+| rule | must-fail (41) | must-pass (MP1-MP5) | false greens |
+|---|---|---|---|
+| relation-level, before e1 (`baseline-relation-level.txt`) | 41 fail their cut | 0 of 5 cleared | 0 |
+| e1 (`readset_e1.py`) | 41 fail their cut, each for its own rule | 5 of 5 cleared | 0 |
+
+**Two differences from the plan, for the coordinator:**
+- **MP5 and R2-14's FK line.** Read literally, R2-14's FK line fails MP5: scan-b's rl5 fixture run did too
+  (`MP5: FAIL | READS ['applications']`). MP5 holds here because the line is not applied while the same backend has
+  set `session_replication_role = replica`; rekey's `DO $delete$` sets it, and no FK check fires in that mode.
+  `E1_STRICT_R214=1` restores the literal line, and MP5 then fails.
+- **User functions.** A user function called by a top-level statement READS everything (R2-4). It is not judged by its
+  nested statements, as R2-13 allows: this is stricter.
+
+**Limits:**
+- e1 judges a cut over one job database; more than one is doubt, so capir's six databases go to the serial path.
+- psycopg2 is used when installed, else psql (slower).
+
+**RH-E5, MEASURED** (`proto/fixtures/rhe5`):
+- **Root cause.** The coordinator's FIFO + SIGKILL fixture does not leave a stale entry (the exit tracepoint fires
+  with -512). A thread's execve does: de_thread gives it the leader's pid, its exit fires under that pid, and the
+  entry under its own tid is left behind.
+- **live.sh**, the de_thread version plus tid reuse through ns_last_pid: before the fix, a P record in the host
+  namespace with an empty path, dfd -100 and flags 0 (capir's shape). After the fix: `X ... execve 4026531832 ...
+  newfstatat`, and no host-namespace record.
+- **test_x.py:** an X record in a window makes the file UNPROVEN, and one in the prelude sends the job WJ; the control
+  stays PROVEN.
+
+**Toy and port checks on 1a12433** (`scan/e1/checks`), MEASURED: 11/11 and 7/7 on Vitest 4.1.12, 5.0.5 and 5.1.2, and
+on guard 26432.
+
+**CR-M0-14 door, lane-time cost, MEASURED.** Toy fx6 with 3 lanes, 3 alternating pairs; the trees are identical but
+for the door's probe (`scan/e1/door/cost.txt`):
+- lanes phase with the door: 67426, 69509, 69288 ms (mean 68741);
+- without it: 67854, 68057, 69715 ms (mean 68542);
+- difference +199 ms (+0.3%), inside the run-to-run spread.
+
+**e1 in a real lane** (toy fx6 with `E1=1`, `scan/e1/fx6-e1b`):
+- slice 2 is held by e1;
+- slice 3 fails I1 through e1 ("reads items carried from the cut(s) 2 ... no conjunct excludes every differing row");
+- the decision is the same as the relation-level rule's (`fx6-noe1`).
+
+The first E1 run found the verification lanes dumped nothing. That failed closed (serial path); ffab8da fixes it.
+
+**Not done yet:**
+- step 4 (b-rows with P2-B1);
+- the rekey 1/4 measure;
+- the "E1 unset = cmp-identical to the pin" check (the toy checks above ran with E1 unset).
+
+The next commits carry them.
