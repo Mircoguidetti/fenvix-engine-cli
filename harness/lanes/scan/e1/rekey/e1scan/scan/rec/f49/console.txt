@@ -1,0 +1,48 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/tenant-payment-read.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/tenant-payment-read.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/tenant-payment-read.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/tenant-payment-read.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 6738[2mms[22m[39m
+   [33m[2m✓[22m[39m reading one payment as an operator[2m > [22mreturns the payment with every field of the list row, its provider and whether it can be refunded [33m976[2mms[22m[39m
+   [33m[2m✓[22m[39m reading one payment as an operator[2m > [22mfollows a refund: partly refunded is still refundable, fully refunded is not [33m415[2mms[22m[39m
+   [33m[2m✓[22m[39m reading one payment as an operator[2m > [22msays payment_not_succeeded where the refund route refuses, and the provider is never asked ({ status: 'PENDING' }) [33m320[2mms[22m[39m
+   [33m[2m✓[22m[39m reading one payment as an operator[2m > [22msays already_refunded where the refund route refuses, and the provider is never asked ({ status: 'REFUNDED', refundedAmount: +0 }) [33m338[2mms[22m[39m
+   [33m[2m✓[22m[39m reading one payment as an operator[2m > [22msays provider_unknown where the refund route refuses, and the provider is never asked ({ provider: null }) [33m307[2mms[22m[39m
+   [33m[2m✓[22m[39m reading one payment as an operator[2m > [22mreads the provider off the subscription or the unapplied case when the payment names none [33m312[2mms[22m[39m
+   [33m[2m✓[22m[39m reading one payment as an operator[2m > [22manswers 404 for an unknown id and for a payment of another Application, and 403 without billing:read [33m478[2mms[22m[39m
+   [33m[2m✓[22m[39m reading one payment as an operator[2m > [22mlists a page of payments in the same number of queries for one payment as for many [33m1188[2mms[22m[39m
+[90mstderr[2m | test/webhook-price-id.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/webhook-price-id.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/webhook-price-id.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

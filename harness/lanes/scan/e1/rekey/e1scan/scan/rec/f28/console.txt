@@ -1,0 +1,51 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/trial-lifecycle-events.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/trial-lifecycle-events.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/trial-lifecycle-events.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/trial-lifecycle-events.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 8103[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_started[2m > [22ma granted trial announces itself once, with its end date [33m1545[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_started[2m > [22ma grant whose trial_started cannot be written starts no trial [33m570[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_started[2m > [22ma provider status mirror that moves a subscription into TRIALING announces it [33m393[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_started from hosted checkout[2m > [22ma checkout that completes on a trial announces it [33m628[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_will_end[2m > [22mfires once when the trial end comes within 3 days, and not for later trials [33m548[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_will_end[2m > [22mfires once however many of 8 sweeps run at the same time [33m459[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_will_end[2m > [22ma sweep acting on a stale read of an already-claimed trial announces nothing [33m480[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_will_end[2m > [22ma re-dated trial is announced again for its new end [33m532[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_will_end[2m > [22ma trial that ended or converted is not announced [33m578[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_will_end[2m > [22ma claim that fails at COMMIT leaves no trial_will_end behind [33m456[2mms[22m[39m
+   [33m[2m✓[22m[39m Trial lifecycle webhooks[2m > [22msubscription.trial_will_end[2m > [22man announcement that cannot be written is retried by the next sweep [33m453[2mms[22m[39m
+[90mstderr[2m | test/self-subscription-view.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/self-subscription-view.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/self-subscription-view.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

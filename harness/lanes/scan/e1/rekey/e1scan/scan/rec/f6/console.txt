@@ -1,0 +1,51 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/auth-me-include.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-me-include.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-me-include.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/auth-me-include.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 8736[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mwithout include[2m > [22mreturns exactly the previous keys, and `include=` / `include=,` return the same bytes [33m1141[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mhasPassword[2m > [22msays whether the user has a password on both routes, and never sends the hash [33m322[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mentitlements[2m > [22mequals GET /billing/entitlements/for-user and GET /billing/entitlements, every kind [33m350[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22msubscription[2m > [22mequals GET /billing/subscription, providerCapabilities included [33m311[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22man org-billed application[2m > [22mresolves entitlements and subscription for the active organization, as the org routes do [33m546[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22man org-billed application[2m > [22min a USER-billed application an org session still reads the personal subscription [33m393[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22man org-billed application[2m > [22morganization is null without an active organization, and after membership lapses [33m321[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mdevice[2m > [22mnever returns another end-user's or another Application's device [33m351[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mdevice[2m > [22ma BLOCKED or RELEASED device ends the session: 401 with or without include, as before [33m403[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22msession checks run first[2m > [22ma token older than sessionsInvalidBefore: 401 USER_TOKEN_INVALID [33m327[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mthe published contract[2m > [22mdeclares the parameter and every included property, and a full response validates against it [33m946[2mms[22m[39m
+[90mstderr[2m | test/checkout-stripe-embedded.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-stripe-embedded.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-stripe-embedded.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

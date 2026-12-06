@@ -1,0 +1,47 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/billing-log-read.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-log-read.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-log-read.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/billing-log-read.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 5259[2mms[22m[39m
+   [33m[2m✓[22m[39m billing log read side[2m > [22mpaging[2m > [22mwalks the whole log newest first on the cursor, and an event written mid-walk neither repeats nor displaces an entry [33m1097[2mms[22m[39m
+   [33m[2m✓[22m[39m billing log read side[2m > [22mpaging[2m > [22mends a log that fills its last page exactly with a null cursor [33m303[2mms[22m[39m
+   [33m[2m✓[22m[39m billing log read side[2m > [22mfilters[2m > [22mnarrows by type, tier, end user, subscription, payment, currency and time [33m354[2mms[22m[39m
+   [33m[2m✓[22m[39m billing log read side[2m > [22mwho may read it[2m > [22mdoes not let an operator of one workspace read another workspace's log, by id or by filter [33m393[2mms[22m[39m
+   [33m[2m✓[22m[39m billing log read side[2m > [22mwho may read it[2m > [22mfollows per-application grants and the billing:read scope [33m321[2mms[22m[39m
+   [33m[2m✓[22m[39m billing log read side[2m > [22mprice fallbacks counted[2m > [22mgroups the fallbacks of a period by plan, currency and country, most frequent first, for one Application only [33m453[2mms[22m[39m
+   [33m[2m✓[22m[39m billing log read side[2m > [22mthe operator MCP tool and the data export[2m > [22mrecent_billing_events reads the same entries under billing:read, pages on the cursor, and is closed to another workspace [33m459[2mms[22m[39m
+[90mstderr[2m | test/trial-lifecycle-events.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/trial-lifecycle-events.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/trial-lifecycle-events.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

@@ -1,0 +1,49 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/self-subscription-view.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/self-subscription-view.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/self-subscription-view.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/self-subscription-view.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 7671[2mms[22m[39m
+   [33m[2m✓[22m[39m the end-user view of their own subscriptions[2m > [22mno raw metadata on any end-user subscription response[2m > [22mGET /billing/subscription [33m1347[2mms[22m[39m
+   [33m[2m✓[22m[39m the end-user view of their own subscriptions[2m > [22mno raw metadata on any end-user subscription response[2m > [22mGET /auth/me and /users/me with include=subscription [33m570[2mms[22m[39m
+   [33m[2m✓[22m[39m the end-user view of their own subscriptions[2m > [22mno raw metadata on any end-user subscription response[2m > [22mPOST /billing/subscription/cancel [33m467[2mms[22m[39m
+   [33m[2m✓[22m[39m the end-user view of their own subscriptions[2m > [22mno raw metadata on any end-user subscription response[2m > [22mGET /billing/subscriptions [33m367[2mms[22m[39m
+   [33m[2m✓[22m[39m the end-user view of their own subscriptions[2m > [22ma buyer holding two live subscriptions[2m > [22mlists both, and the singular read picks the newest paid one [33m604[2mms[22m[39m
+   [33m[2m✓[22m[39m the end-user view of their own subscriptions[2m > [22ma buyer holding two live subscriptions[2m > [22mbreaks a createdAt tie by id, so the answer never flips between reads [33m496[2mms[22m[39m
+   [33m[2m✓[22m[39m the end-user view of their own subscriptions[2m > [22ma buyer holding two live subscriptions[2m > [22mcan cancel the one it names, leaving the other live [33m368[2mms[22m[39m
+   [33m[2m✓[22m[39m the end-user view of their own subscriptions[2m > [22ma buyer holding two live subscriptions[2m > [22mranks a priced default plan as paid, not as the free fallback [33m376[2mms[22m[39m
+   [33m[2m✓[22m[39m the end-user view of their own subscriptions[2m > [22ma buyer holding two live subscriptions[2m > [22man organization subscription[2m > [22ma MEMBER who is not OWNER or ADMIN gets 403 [33m376[2mms[22m[39m
+[90mstderr[2m | test/workspace-bound-operator-invite.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/workspace-bound-operator-invite.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/workspace-bound-operator-invite.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

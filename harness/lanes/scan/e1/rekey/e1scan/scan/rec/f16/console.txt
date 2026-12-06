@@ -1,0 +1,46 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/operator-mcp-write-tier-escalation.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-write-tier-escalation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-write-tier-escalation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/operator-mcp-write-tier-escalation.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 4816[2mms[22m[39m
+   [33m[2m✓[22m[39m operator MCP write tier cannot reach admin tier[2m > [22mevery write tool has a ruling, and the admin tier is exactly the ruled set [33m696[2mms[22m[39m
+   [33m[2m✓[22m[39m operator MCP write tier cannot reach admin tier[2m > [22ma PAT with applications:write, and a write-only OAuth token, cannot reach OWNER or admin power by any write tool [33m1240[2mms[22m[39m
+   [33m[2m✓[22m[39m operator MCP write tier cannot reach admin tier[2m > [22ma default organization role above MEMBER tier is not handed out by omitting the role [33m396[2mms[22m[39m
+   [33m[2m✓[22m[39m operator MCP write tier cannot reach admin tier[2m > [22mwrite tier still does MEMBER-level work with every capped tool [33m502[2mms[22m[39m
+   [33m[2m✓[22m[39m operator MCP write tier cannot reach admin tier[2m > [22man admin-tier token is allowed what write tier is refused [33m362[2mms[22m[39m
+   [33m[2m✓[22m[39m operator MCP write tier cannot reach admin tier[2m > [22ma PAT with applications:write is not accepted by the REST routes that manage members, auth config or webhooks [33m373[2mms[22m[39m
+[90mstderr[2m | test/support-cases.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/support-cases.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/support-cases.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

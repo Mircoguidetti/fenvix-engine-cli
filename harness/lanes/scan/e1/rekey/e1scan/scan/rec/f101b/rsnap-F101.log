@@ -1,0 +1,28 @@
+on-hold part: 503 ms from R; copy: ok; wal: ok 1 segments 000000010000000000000096..000000010000000000000096
+sizes: upper copy 33736 kB, lane upper 67260 kB, merged 98592 kB
+2026-12-06 07:09:00.020 UTC [4690] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-06 07:09:00.020 UTC [4690] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-06 07:09:00.020 UTC [4690] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-06 07:09:00.025 UTC [4703] FATAL:  the database system is starting up
+2026-12-06 07:09:00.029 UTC [4702] LOG:  database system was interrupted; last known up at 2026-12-06 07:08:59 UTC
+2026-12-06 07:09:00.029 UTC [4702] LOG:  creating missing WAL directory "pg_wal/archive_status"
+2026-12-06 07:09:00.031 UTC [4702] LOG:  starting point-in-time recovery to WAL location (LSN) "0/96000100"
+2026-12-06 07:09:00.031 UTC [4702] LOG:  starting backup recovery with redo LSN 0/96000028, checkpoint LSN 0/96000060, on timeline ID 1
+2026-12-06 07:09:00.039 UTC [4702] LOG:  redo starts at 0/96000028
+2026-12-06 07:09:00.040 UTC [4702] LOG:  completed backup recovery with redo LSN 0/96000028 and end LSN 0/96000100
+2026-12-06 07:09:00.040 UTC [4702] LOG:  consistent recovery state reached at 0/96000100
+2026-12-06 07:09:00.040 UTC [4702] LOG:  recovery stopping after WAL location (LSN) "0/96000100"
+2026-12-06 07:09:00.040 UTC [4702] LOG:  redo done at 0/96000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-06 07:09:00.046 UTC [4702] LOG:  selected new timeline ID: 2
+2026-12-06 07:09:00.057 UTC [4702] LOG:  archive recovery complete
+2026-12-06 07:09:00.062 UTC [4700] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-06 07:09:00.105 UTC [4700] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.001 s, total=0.044 s; sync files=0, longest=0.000 s, average=0.000 s; distance=16384 kB, estimate=16384 kB; lsn=0/97000028, redo lsn=0/97000028
+2026-12-06 07:09:00.113 UTC [4690] LOG:  database system is ready to accept connections
+2026-12-06 07:09:04.541 UTC [4690] LOG:  received fast shutdown request
+2026-12-06 07:09:04.541 UTC [4690] LOG:  aborting any active transactions
+2026-12-06 07:09:04.545 UTC [4690] LOG:  background worker "logical replication launcher" (PID 4714) exited with exit code 1
+2026-12-06 07:09:04.545 UTC [4700] LOG:  shutting down
+2026-12-06 07:09:04.545 UTC [4700] LOG:  checkpoint starting: shutdown immediate
+2026-12-06 07:09:04.546 UTC [4700] LOG:  checkpoint complete: wrote 104 buffers (0.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.002 s; sync files=0, longest=0.000 s, average=0.000 s; distance=1 kB, estimate=14745 kB; lsn=0/970004F0, redo lsn=0/970004F0
+2026-12-06 07:09:04.553 UTC [4690] LOG:  database system is shut down
+after-part (copy server, svcfp, CAPDUMP, teardown): 5170 ms

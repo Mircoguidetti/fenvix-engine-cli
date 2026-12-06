@@ -1,0 +1,61 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/auth-email-recipient-cap.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 13663[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/forgot-password from a browser key[2m > [22mthe sixth request in an hour sends nothing, and known and unknown addresses answer alike throughout [33m1268[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/forgot-password from a browser key[2m > [22ma secret key is told: 429 AUTH_EMAIL_RECIPIENT_CAPPED with Retry-After [33m381[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/forgot-password from a browser key[2m > [22mwith the counter unreachable, known and unknown addresses both get the same 503 [33m672[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/magic-link/request from a browser key[2m > [22mthe sixth request in an hour sends nothing, and known and unknown addresses answer alike throughout [33m530[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/magic-link/request from a browser key[2m > [22ma secret key is told: 429 AUTH_EMAIL_RECIPIENT_CAPPED with Retry-After [33m354[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/magic-link/request from a browser key[2m > [22mwith the counter unreachable, known and unknown addresses both get the same 503 [33m373[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/resend-verification from a browser key[2m > [22mthe sixth request in an hour sends nothing, and known and unknown addresses answer alike throughout [33m465[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/resend-verification from a browser key[2m > [22ma secret key is told: 429 AUTH_EMAIL_RECIPIENT_CAPPED with Retry-After [33m371[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22m/auth/resend-verification from a browser key[2m > [22mwith the counter unreachable, known and unknown addresses both get the same 503 [33m352[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mrequests that send nothing[2m > [22m/auth/forgot-password for an address with no account does not use up the allowance of mail to it [33m464[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mrequests that send nothing[2m > [22m/auth/resend-verification for an address with no account does not use up the allowance of mail to it [33m444[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mrequests that send nothing[2m > [22ma verified address asked for a verification mail it will never get keeps its allowance [33m441[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mrequests that send nothing[2m > [22ma secret key meets the 429 after the same number of requests whether or not the address has an account [33m415[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mrequests that send nothing[2m > [22man operator address with no account is not capped by reset requests that mailed nothing [33m780[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mten callers on ten addresses share the one allowance [33m453[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mthe three routes draw on one allowance, not five each [33m387[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22ma sign-up over the cap still creates the account, with no mail [33m807[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mrecords one security event per recipient per hour, naming a hash and never the address [33m397[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22msecurity notices are not counted: a password change still mails the address over the cap [33m360[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22mthe signed-in resend is capped too, and says so [33m328[2mms[22m[39m
+   [33m[2m✓[22m[39m Per-recipient cap on auth email[2m > [22moperator mail[2m > [22m/tenant/auth/magic-link/request: the sixth mail to the address mints nothing and answers like an unknown address [33m313[2mms[22m[39m
+[90mstderr[2m | test/custom-email-topics-and-recipients.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/custom-email-topics-and-recipients.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/custom-email-topics-and-recipients.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

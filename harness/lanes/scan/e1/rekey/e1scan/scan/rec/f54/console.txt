@@ -1,0 +1,48 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/billing-config-unavailable-currency.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-config-unavailable-currency.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-config-unavailable-currency.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/billing-config-unavailable-currency.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 5781[2mms[22m[39m
+   [33m[2m✓[22m[39m the Application default for a currency that cannot be charged[2m > [22mthe setting[2m > [22mreads `fallback` on an Application that never set it, and what was set afterwards [33m1218[2mms[22m[39m
+   [33m[2m✓[22m[39m the Application default for a currency that cannot be charged[2m > [22mthe setting[2m > [22mreads `fallback` on an Application stored before the setting existed, from every route that returns the config [33m401[2mms[22m[39m
+   [33m[2m✓[22m[39m the Application default for a currency that cannot be charged[2m > [22mthe setting[2m > [22mlogs a change with the value before and after and the operator who made it, and nothing for the same value again [33m407[2mms[22m[39m
+   [33m[2m✓[22m[39m the Application default for a currency that cannot be charged[2m > [22mwith the default set to refuse, and a named currency nobody can charge[2m > [22mrefuses a checkout that names no rule of its own, and the fix it gives works [33m612[2mms[22m[39m
+   [33m[2m✓[22m[39m the Application default for a currency that cannot be charged[2m > [22mwith the default set to refuse, and a named currency nobody can charge[2m > [22mrefuses the coupon quote for that checkout, and quotes the default price when the request asks to fall back [33m458[2mms[22m[39m
+   [33m[2m✓[22m[39m the Application default for a currency that cannot be charged[2m > [22mwith the default set to refuse, and a named currency nobody can charge[2m > [22mpreviews the refusal, says which rule it applied, and applies the request rule when one is sent [33m497[2mms[22m[39m
+   [33m[2m✓[22m[39m the Application default for a currency that cannot be charged[2m > [22mwith the default set to refuse, and a named currency nobody can charge[2m > [22mstill falls back for a buyer whose country selected the price: the default is about a currency the server names [33m446[2mms[22m[39m
+   [33m[2m✓[22m[39m the Application default for a currency that cannot be charged[2m > [22mwith the default left at fallback[2m > [22mcharges the default price for a named currency nobody can charge, and refuses when the request asks to [33m364[2mms[22m[39m
+[90mstderr[2m | test/auth.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

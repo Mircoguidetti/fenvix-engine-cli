@@ -1,0 +1,46 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/checkout-double-completion.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-double-completion.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-double-completion.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/checkout-double-completion.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 5290[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription row that has two completable checkout sessions[2m > [22mnames the processor that actually completed, not the last one a checkout was opened at [33m1232[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription row that has two completable checkout sessions[2m > [22mrefuses a second completion from the other processor instead of overwriting the id [33m529[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription row that has two completable checkout sessions[2m > [22mtwo completions arriving AT ONCE still leave one winner and record the loser (#437) [33m419[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription row that has two completable checkout sessions[2m > [22mrecords the orphan once however many times its completion is re-delivered [33m547[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription row that has two completable checkout sessions[2m > [22mlets a genuine resubscribe write a new provider subscription id [33m516[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription row that has two completable checkout sessions[2m > [22mkeeps a resubscribe live when the old subscription's deletion arrives late [33m501[2mms[22m[39m
+[90mstderr[2m | test/onboarding-skip.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/onboarding-skip.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/onboarding-skip.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

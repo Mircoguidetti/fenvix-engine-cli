@@ -1,0 +1,54 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/admin-tenant-members.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/admin-tenant-members.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/admin-tenant-members.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/admin-tenant-members.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 3290[2mms[22m[39m
+   [33m[2m✓[22m[39m admin: add an operator to a workspace[2m > [22mthe operator can actually open the workspace afterwards [33m760[2mms[22m[39m
+   [33m[2m✓[22m[39m admin: add an operator to a workspace[2m > [22mrecords a security event when a membership is actually created [33m862[2mms[22m[39m
+[90mstderr[2m | test/provider-currency-validation.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/provider-currency-validation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/provider-currency-validation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+{"level":30,"time":1796536895309,"pid":354,"hostname":"vm","reqId":"9f4fd3b5-a019-4be4-82f0-27426a98508d","req":{"method":"POST","url":"/api/v1/tenant/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796536895382,"pid":354,"hostname":"vm","reqId":"9f4fd3b5-a019-4be4-82f0-27426a98508d","res":{"statusCode":201},"responseTime":71.26715700000022,"msg":"request completed"}
+{"level":30,"time":1796536895384,"pid":354,"hostname":"vm","reqId":"b37b6f3c-3cdc-49d0-ace1-ba43fc94ee3c","req":{"method":"POST","url":"/api/v1/tenant/applications/","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796536895433,"pid":354,"hostname":"vm","reqId":"b37b6f3c-3cdc-49d0-ace1-ba43fc94ee3c","res":{"statusCode":201},"responseTime":49.05503899999985,"msg":"request completed"}
+{"level":30,"time":1796536895434,"pid":354,"hostname":"vm","reqId":"e388a68f-e111-46ae-8ad1-5f6303506264","req":{"method":"POST","url":"/api/v1/tenant/applications/cmxbfokab000d7d9ugvfgsakm/api-keys","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796536895450,"pid":354,"hostname":"vm","reqId":"e388a68f-e111-46ae-8ad1-5f6303506264","res":{"statusCode":201},"responseTime":16.502513999999792,"msg":"request completed"}
+{"level":30,"time":1796536895483,"pid":354,"hostname":"vm","reqId":"b8f489a0-f1f5-4231-85d9-8a5d4ba1358a","req":{"method":"POST","url":"/api/v1/tenant/applications/cmxbfokab000d7d9ugvfgsakm/plans","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796536895575,"pid":354,"hostname":"vm","reqId":"b8f489a0-f1f5-4231-85d9-8a5d4ba1358a","res":{"statusCode":201},"responseTime":91.39112099999966,"msg":"request completed"}
+{"level":30,"time":1796536895577,"pid":354,"hostname":"vm","reqId":"d35db743-9f2c-4e9b-aa79-9fda888ab3b5","req":{"method":"PUT","url":"/api/v1/tenant/applications/cmxbfokab000d7d9ugvfgsakm/plans/pro/prices/INR","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796536895614,"pid":354,"hostname":"vm","reqId":"d35db743-9f2c-4e9b-aa79-9fda888ab3b5","res":{"statusCode":200},"responseTime":37.50839999999971,"msg":"request completed"}
+{"level":30,"time":1796536895617,"pid":354,"hostname":"vm","reqId":"3ade4337-d5cd-4ce5-b069-c8353bc7743e","req":{"method":"POST","url":"/api/v1/auth/sign-up","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796536895677,"pid":354,"hostname":"vm","reqId":"3ade4337-d5cd-4ce5-b069-c8353bc7743e","res":{"statusCode":201},"responseTime":59.83488800000032,"msg":"request completed"}

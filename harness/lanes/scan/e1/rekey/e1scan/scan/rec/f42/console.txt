@@ -1,0 +1,35 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/checkout-preview-agreement.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-preview-agreement.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-preview-agreement.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/checkout-preview-agreement.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 7507[2mms[22m[39m
+   [33m[2m✓[22m[39m previews agree with the checkout they predict[2m > [22mGET /billing/providers?planSlug=[2m > [22mroutes a buyer in India to the provider that charges the local price, as an unnamed checkout does [33m1405[2mms[22m[39m
+   [33m[2m✓[22m[39m previews agree with the checkout they predict[2m > [22mGET /billing/providers?planSlug=[2m > [22mleaves out a provider that could only charge a local price this buyer is not offered [33m329[2mms[22m[39m
+   [33m[2m✓[22m[39m previews agree with the checkout they predict[2m > [22mPOST /billing/coupons/validate[2m > [22mquotes at the price the named provider can charge, as the checkout that names it does [33m559[2mms[22m[39m
+   [33m[2m✓[22m[39m previews agree with the checkout they predict[2m > [22mPOST /billing/coupons/validate[2m > [22mrefuses a provider the checkout would refuse, with the same code [33m454[2mms[22m[39m
+   [33m[2m✓[22m[39m previews agree with the checkout they predict[2m > [22mPOST /billing/coupons/validate[2m > [22mfor an Application that bills per organization[2m > [22mquotes in the currency the organization already pays in, as its checkout charges [33m959[2mms[22m[39m
+   [33m[2m✓[22m[39m previews agree with the checkout they predict[2m > [22mPOST /billing/coupons/validate[2m > [22mfor an Application that bills per organization[2m > [22mrefuses an organization the caller may not buy for, and a missing one, exactly as checkout does [33m562[2mms[22m[39m
+   [33m[2m✓[22m[39m previews agree with the checkout they predict[2m > [22mPOST /billing/coupons/validate[2m > [22mrefuses an organization on an Application that bills per user, as checkout does [33m559[2mms[22m[39m
+   [33m[2m✓[22m[39m previews agree with the checkout they predict[2m > [22mthe visitor country hint an SDK forwards from the operator's server[2m > [22mroutes but never selects the local price while `localPrices` is `trusted` [33m518[2mms[22m[39m
+   [33m[2m✓[22m[39m previews agree with the checkout they predict[2m > [22mthe visitor country hint an SDK forwards from the operator's server[2m > [22mselects the local price once the Application sets `localPrices` to `any` [33m622[2mms[22m[39m

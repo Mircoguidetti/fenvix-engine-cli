@@ -1,0 +1,57 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/checkout-provider-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-provider-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-provider-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/checkout-provider-binding.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 11437[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mrefuses an upgrade routed to a different processor, which is the case that bills twice [33m1284[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mpins to the bound processor when no provider was asked for, rather than letting the router drift [33m384[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mroutes a pinned buyer to the bound processor while an unbound one follows the geo router [33m511[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mrefuses when the row the checkout would WRITE is bound elsewhere, even when the subject differs [33m352[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mrefuses to move an entitling row onto a different billing subject, even when the processor agrees [33m338[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mstill lets a PENDING row change subject, which is the part #431 has to close [33m310[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mlets the same subject re-open a checkout on a plan it already holds [33m325[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not let a past one-off purchase bind the buyer to its processor [33m324[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mstops binding on a PENDING checkout once its sessions can no longer be completed [33m309[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not re-arm an abandoned checkout when something unrelated writes to its row (#438) [33m348[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mmeasures the window from the checkout, not from a later write to the row [33m345[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mstill binds on a checkout a minute from expiry, so the database prefilter drops nothing payable [33m348[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not offer "cancel it" as the way out when the credentials are deleted rather than disabled [33m325[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not say a trialist "already pays" [33m304[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mstill says "already pays" when the binder is a real subscription [33m337[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not claim an unfinished checkout cannot be cancelled when the credentials are deleted [33m473[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not bind on a subscription whose scheduled cancellation has already passed [33m358[2mms[22m[39m
+[90mstderr[2m | test/self-read-surface.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/self-read-surface.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/self-read-surface.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

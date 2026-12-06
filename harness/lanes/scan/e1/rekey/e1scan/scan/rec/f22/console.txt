@@ -1,0 +1,46 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/revocation-reaches-derived-tokens.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/revocation-reaches-derived-tokens.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/revocation-reaches-derived-tokens.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/revocation-reaches-derived-tokens.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 8833[2mms[22m[39m
+   [33m[2m✓[22m[39m revocation reaches every token derived from a session[2m > [22mimpersonation[2m > [22mclear-active-organization refuses an impersonation token and mints nothing [33m859[2mms[22m[39m
+   [33m[2m✓[22m[39m revocation reaches every token derived from a session[2m > [22mimpersonation[2m > [22mswitch refuses an impersonation token for an org the user really belongs to [33m316[2mms[22m[39m
+   [33m[2m✓[22m[39m revocation reaches every token derived from a session[2m > [22moperator MCP OAuth[2m > [22msign-out everywhere revokes the MCP refresh token and refuses the issued access token [33m1366[2mms[22m[39m
+   [33m[2m✓[22m[39m revocation reaches every token derived from a session[2m > [22moperator MCP OAuth[2m > [22ma password reset does the same [33m1300[2mms[22m[39m
+   [33m[2m✓[22m[39m revocation reaches every token derived from a session[2m > [22moperator MCP OAuth[2m > [22ma single-session revoke leaves MCP working [33m1301[2mms[22m[39m
+   [33m[2m✓[22m[39m revocation reaches every token derived from a session[2m > [22mend-user MCP[2m > [22man access token issued before sign-out everywhere is refused [33m1429[2mms[22m[39m
+[90mstderr[2m | test/plan-provider-atomicity.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/plan-provider-atomicity.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/plan-provider-atomicity.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

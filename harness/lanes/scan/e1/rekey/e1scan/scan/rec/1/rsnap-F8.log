@@ -1,0 +1,27 @@
+on-hold part: 463 ms from R; copy: ok; wal: ok 1 segments 0000000100000000000000A3..0000000100000000000000A3
+sizes: upper copy 48768 kB, lane upper 114384 kB, merged 128700 kB
+2026-12-06 05:35:44.939 UTC [3999] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-06 05:35:44.939 UTC [3999] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-06 05:35:44.940 UTC [3999] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-06 05:35:44.947 UTC [4012] LOG:  database system was interrupted; last known up at 2026-12-06 05:35:44 UTC
+2026-12-06 05:35:44.948 UTC [4012] LOG:  creating missing WAL directory "pg_wal/archive_status"
+2026-12-06 05:35:44.949 UTC [4012] LOG:  starting point-in-time recovery to WAL location (LSN) "0/A3000100"
+2026-12-06 05:35:44.949 UTC [4012] LOG:  starting backup recovery with redo LSN 0/A3000028, checkpoint LSN 0/A3000060, on timeline ID 1
+2026-12-06 05:35:44.956 UTC [4012] LOG:  redo starts at 0/A3000028
+2026-12-06 05:35:44.957 UTC [4012] LOG:  completed backup recovery with redo LSN 0/A3000028 and end LSN 0/A3000100
+2026-12-06 05:35:44.957 UTC [4012] LOG:  consistent recovery state reached at 0/A3000100
+2026-12-06 05:35:44.957 UTC [4012] LOG:  recovery stopping after WAL location (LSN) "0/A3000100"
+2026-12-06 05:35:44.957 UTC [4012] LOG:  redo done at 0/A3000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-06 05:35:44.964 UTC [4012] LOG:  selected new timeline ID: 2
+2026-12-06 05:35:44.971 UTC [4012] LOG:  archive recovery complete
+2026-12-06 05:35:44.975 UTC [4010] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-06 05:35:45.008 UTC [4010] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.001 s, total=0.033 s; sync files=0, longest=0.000 s, average=0.000 s; distance=16384 kB, estimate=16384 kB; lsn=0/A4000028, redo lsn=0/A4000028
+2026-12-06 05:35:45.012 UTC [3999] LOG:  database system is ready to accept connections
+2026-12-06 05:35:49.271 UTC [3999] LOG:  received fast shutdown request
+2026-12-06 05:35:49.271 UTC [3999] LOG:  aborting any active transactions
+2026-12-06 05:35:49.274 UTC [3999] LOG:  background worker "logical replication launcher" (PID 4022) exited with exit code 1
+2026-12-06 05:35:49.274 UTC [4010] LOG:  shutting down
+2026-12-06 05:35:49.274 UTC [4010] LOG:  checkpoint starting: shutdown immediate
+2026-12-06 05:35:49.276 UTC [4010] LOG:  checkpoint complete: wrote 71 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.002 s; sync files=0, longest=0.000 s, average=0.000 s; distance=2 kB, estimate=14745 kB; lsn=0/A4000A78, redo lsn=0/A4000A78
+2026-12-06 05:35:49.283 UTC [3999] LOG:  database system is shut down
+after-part (copy server, svcfp, CAPDUMP, teardown): 4755 ms

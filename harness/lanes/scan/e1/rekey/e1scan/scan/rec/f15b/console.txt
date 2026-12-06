@@ -1,0 +1,372 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/checkout-provider-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-provider-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-provider-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/checkout-provider-binding.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 11371[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mrefuses an upgrade routed to a different processor, which is the case that bills twice [33m1129[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mpins to the bound processor when no provider was asked for, rather than letting the router drift [33m422[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mroutes a pinned buyer to the bound processor while an unbound one follows the geo router [33m505[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mrefuses when the row the checkout would WRITE is bound elsewhere, even when the subject differs [33m316[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mrefuses to move an entitling row onto a different billing subject, even when the processor agrees [33m357[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mstill lets a PENDING row change subject, which is the part #431 has to close [33m329[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mlets the same subject re-open a checkout on a plan it already holds [33m389[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not let a past one-off purchase bind the buyer to its processor [33m359[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mbinds on a TRIALING subscription too [33m349[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mbinds on a PAST_DUE subscription too [33m372[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mlets a buyer change processor on a checkout they have not finished, which is one row either way [33m360[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not re-arm an abandoned checkout when something unrelated writes to its row (#438) [33m389[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mmeasures the window from the checkout, not from a later write to the row [33m312[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mstill binds on a checkout a minute from expiry, so the database prefilter drops nothing payable [33m312[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not tell a buyer who has never paid to cancel a subscription [33m308[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not say a trialist "already pays" [33m341[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not tell an unfinished checkout to cancel a subscription on the OTHER refusal either [33m372[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not claim an unfinished checkout cannot be cancelled when the credentials are deleted [33m412[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not bind on a subscription whose scheduled cancellation has already passed [33m313[2mms[22m[39m
+   [33m[2m✓[22m[39m a subscription binds its buyer to one payment provider[2m > [22mdoes not block a one-off purchase, which creates no second billing relationship [33m410[2mms[22m[39m
+[90mstderr[2m | test/self-read-surface.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/self-read-surface.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/self-read-surface.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/self-read-surface.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 10886[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /users/me/licenses[2m > [22mlists the caller's own licences, newest first, without key material or operator notes [33m857[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /users/me/licenses[2m > [22min an org-billed Application, adds the active organization's pooled licences for a member [33m481[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /users/me/licenses[2m > [22m?organizationId= adds that organization's pool for a member, and is 403 for anyone else [33m444[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /users/me/licenses[2m > [22minclude=licenses equals the dedicated route on /auth/me and /users/me [33m555[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /users/me/licenses[2m > [22mgates: billing off is 403 BILLING_DISABLED, and a secret key needs billing:read [33m399[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /billing/plans checkout readiness[2m > [22mcosts one extra query per page, however many plans are on it [33m963[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /billing/plans checkout readiness[2m > [22mthe published schema declares checkout.ready, and a real response validates against it [33m742[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mauth:read reads your own account; auth:write is still needed to change it[2m > [22mevery GET answers an auth:read key; every other method refuses it and admits auth:write [33m1839[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /billing/entitlements/features/:key[2m > [22manswers each key with the value GET /billing/entitlements holds for it [33m711[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /billing/entitlements/features/:key[2m > [22mresolves the subject include=entitlements resolves, in both kinds of Application [33m476[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /billing/entitlements/features/:key[2m > [22mgates: secret key only on for-user, billing:read, a real end-user, a bounded key [33m300[2mms[22m[39m
+   [33m[2m✓[22m[39m the signed-in user's read surface[2m > [22mGET /billing/entitlements/features/:key[2m > [22mthe published schema matches the wire, for every value type [33m534[2mms[22m[39m
+[90mstderr[2m | test/mcp-org-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/mcp-org-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/mcp-org-binding.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/mcp-org-binding.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 8444[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22masks which account to act for, offering only organizations the user can act for in this Application [33m838[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22mbinds the chosen organization into the code, the access token and every refresh [33m435[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22mthe consent token pins what the sign-in step checked[2m > [22mrefuses an eu_access, mcp_access or id_token presented as the consent token [33m1211[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22mrefuses to redeem a bound code once the user has left the organization [33m305[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22mrefuses userinfo too once the binding lapses [33m307[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22min an org-billed Application every billing tool answers for the bound organization [33m543[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22min a user-billed Application the billing tools stay personal; get_profile still names the organization [33m497[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22ma MEMBER-tier user reads the organization, as the HTTP billing reads allow any member to [33m325[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22mleaving the organization stops the access token and fails the refresh, leaving the chain intact [33m381[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22msession handoff[2m > [22mbinds only an explicit organization_id; omitted or null is personal even with an active organization [33m412[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP organization binding[2m > [22msession handoff[2m > [22mrefuses an organization the user is not in, one from another Application, and a non-MCP grant [33m416[2mms[22m[39m
+[90mstderr[2m | test/unverified-operator-claim.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/unverified-operator-claim.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/unverified-operator-claim.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/unverified-operator-claim.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 7179[2mms[22m[39m
+   [33m[2m✓[22m[39m Claiming an unverified operator account[2m > [22ma magic-link sign-in ends every credential set before the mailbox was proven [33m615[2mms[22m[39m
+   [33m[2m✓[22m[39m Claiming an unverified operator account[2m > [22mwhat the first registrant planted in the workspace: their keys and endpoints go, other members are named to the owner [33m566[2mms[22m[39m
+   [33m[2m✓[22m[39m Claiming an unverified operator account[2m > [22ma reset that claims the account says so by mail when it removed more than the password, and stays quiet when it did not [33m505[2mms[22m[39m
+   [33m[2m✓[22m[39m Claiming an unverified operator account[2m > [22man unconfirmed operator that already has a second factor[2m > [22mwithout two-factor, each remedy in the fix does what it says [33m316[2mms[22m[39m
+   [33m[2m✓[22m[39m Claiming an unverified operator account[2m > [22m8 sign-in links opened at once produce one claim [33m380[2mms[22m[39m
+[90mstderr[2m | test/operator-email-confirmation.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-email-confirmation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-email-confirmation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/operator-email-confirmation.test.ts [2m([22m[2m41 tests[22m[2m)[22m[33m 9893[2mms[22m[39m
+   [33m[2m✓[22m[39m Operator email confirmation[2m > [22mthe confirmation link[2m > [22msign-up mails one, pointing at the panel, with the same warning as the end-user verification mail [33m409[2mms[22m[39m
+   [33m[2m✓[22m[39m Operator email confirmation[2m > [22mthe confirmation link[2m > [22mconfirms the address and changes nothing else: password, session, access tokens and MCP grants stay [33m336[2mms[22m[39m
+   [33m[2m✓[22m[39m Operator email confirmation[2m > [22mthe confirmation link[2m > [22mrefuses a link that belongs to another account, without spending it: 403 EMAIL_VERIFICATION_WRONG_ACCOUNT [33m322[2mms[22m[39m
+[90mstderr[2m | test/auth-me-include.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-me-include.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-me-include.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/auth-me-include.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 8307[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mwithout include[2m > [22mreturns exactly the previous keys, and `include=` / `include=,` return the same bytes [33m675[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mhasPassword[2m > [22msays whether the user has a password on both routes, and never sends the hash [33m319[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mentitlements[2m > [22mequals GET /billing/entitlements/for-user and GET /billing/entitlements, every kind [33m456[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22msubscription[2m > [22mequals GET /billing/subscription, providerCapabilities included [33m352[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22man org-billed application[2m > [22mresolves entitlements and subscription for the active organization, as the org routes do [33m517[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22man org-billed application[2m > [22min a USER-billed application an org session still reads the personal subscription [33m407[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22man org-billed application[2m > [22morganization is null without an active organization, and after membership lapses [33m322[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mdevice[2m > [22mreturns the token's device in the end-user shape, and null for an unbound session [33m311[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mdevice[2m > [22mnever returns another end-user's or another Application's device [33m390[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mdevice[2m > [22ma BLOCKED or RELEASED device ends the session: 401 with or without include, as before [33m539[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22msession checks run first[2m > [22man ended operator impersonation: 401 IMPERSONATION_SESSION_ENDED on /auth/me too [33m306[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mbilling gates[2m > [22mbilling turned off: 403 BILLING_DISABLED for entitlements or subscription, device still works [33m333[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /auth/me and /users/me ?include=[2m > [22mthe published contract[2m > [22mdeclares the parameter and every included property, and a full response validates against it [33m1010[2mms[22m[39m
+[90mstderr[2m | test/checkout-stripe-embedded.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-stripe-embedded.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-stripe-embedded.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/checkout-stripe-embedded.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 14141[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mthe page view[2m > [22msends the publishable key and the session client secret, never the secret key [33m678[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mthe price fallback on the page[2m > [22mtells the page when the default price is charged because the one selected cannot be [33m447[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mmoves a paid session to confirming and activates nothing [33m418[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22maccepts an order whose Stripe total matches what the session recorded, and refuses one that does not [33m540[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mdoes not confirm a session the row stopped naming while Stripe was being asked [33m386[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mcompletes only from the webhook [33m451[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses another session id, counts it and records a security event [33m387[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses a paid session Stripe knows that is not this checkout’s, counts it and records a security event [33m356[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses another Application, counts it and records a security event [33m304[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses another buyer, counts it and records a security event [33m307[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses another plan, counts it and records a security event [33m312[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses a expired / unpaid session without counting it [33m376[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses a open / no_payment_required session without counting it [33m337[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses a expired / no_payment_required session without counting it [33m373[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mstops after too many refusals, even for the genuine session [33m371[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses a session started in test mode once the credentials are live [33m312[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma second checkout while the first is settling[2m > [22mrefuses a new checkout for the plan while the earlier Stripe session is complete and unpaid [33m357[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma second checkout while the first is settling[2m > [22mrefuses when the Stripe provider cannot be loaded although its credentials exist [33m325[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma second checkout while the first is settling[2m > [22mdoes not ask Stripe once its credentials were removed [33m331[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma second checkout while the first is settling[2m > [22mrefuses rather than guesses when Stripe cannot be asked [33m320[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma bank debit that fails after the checkout completed[2m > [22mcloses the confirming session, releases its trial slot, and lets the buyer start again [33m515[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma bank debit that fails after the checkout completed[2m > [22mcancels the Stripe subscription the failed session created, at once [33m345[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma bank debit that fails after the checkout completed[2m > [22mnever cancels a subscription the local row activated under [33m502[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma bank debit that fails after the checkout completed[2m > [22manswers 500 when the cancellation fails, and the retried delivery cancels and completes [33m419[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mthe hosted fallback[2m > [22mexpires the elements session, opens one hosted session for it, and reuses it [33m307[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mthe hosted fallback[2m > [22masks Stripe for the hosted URL again on a later click, so a Checkout custom domain keeps working [33m389[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mthe hosted fallback[2m > [22mmoves the coupon reservation to the hosted session [33m380[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mthe hosted fallback[2m > [22mlets the hosted session confirm and complete the same checkout [33m449[2mms[22m[39m
+[90mstderr[2m | test/app-lifecycle.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/app-lifecycle.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/app-lifecycle.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/app-lifecycle.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 7428[2mms[22m[39m
+   [33m[2m✓[22m[39m Application lifecycle[2m > [22mpromote[2m > [22mmoves DEVELOPMENT to PRODUCTION and records who and when [33m443[2mms[22m[39m
+   [33m[2m✓[22m[39m Application lifecycle[2m > [22mpromote[2m > [22mconcurrent promotions cannot both win the last slot [33m414[2mms[22m[39m
+[90mstderr[2m | test/email-send-control.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/email-send-control.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/email-send-control.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/email-send-control.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 6359[2mms[22m[39m
+   [33m[2m✓[22m[39m email send control[2m > [22mthe master switch suppresses a send, and records it as suppressed [33m400[2mms[22m[39m
+   [33m[2m✓[22m[39m email send control[2m > [22memail off and password sign-in on, fired together, never both land [33m1065[2mms[22m[39m
+   [33m[2m✓[22m[39m email send control[2m > [22mthe per-event switch takes the same lock: password_reset off and password sign-in on never both land [33m853[2mms[22m[39m
+[90mstderr[2m | test/operator-mcp-write.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-write.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-write.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/operator-mcp-write.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 4403[2mms[22m[39m
+   [33m[2m✓[22m[39m Operator MCP write tools[2m > [22ma read-only PAT does not see the write tools and is refused if it calls one [33m329[2mms[22m[39m
+   [33m[2m✓[22m[39m Operator MCP write tools[2m > [22man agent can build a plan that actually grants something, and read it back [33m324[2mms[22m[39m
+   [33m[2m✓[22m[39m Operator MCP write tools[2m > [22man admin-tier token held by an OWNER can create + configure an application [33m350[2mms[22m[39m
+   [33m[2m✓[22m[39m Operator MCP write tools[2m > [22mcannot update another workspace's webhook endpoint by passing your own appId [33m304[2mms[22m[39m
+   [33m[2m✓[22m[39m Operator MCP write tools[2m > [22mthe READ tools that live in this file are grant-scoped, like their REST twins[2m > [22mthreads the grant through the REAL auth path, not just direct dispatch [33m306[2mms[22m[39m
+   [33m[2m✓[22m[39m Operator MCP write tools[2m > [22mregister_plan_with_provider leaves the same audit trail as every other write tool[2m > [22mrecords ip, userAgent and via: operator_mcp [33m303[2mms[22m[39m
+[90mstderr[2m | test/stripe-webhook.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/stripe-webhook.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/stripe-webhook.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/stripe-webhook.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 6199[2mms[22m[39m
+   [33m[2m✓[22m[39m POST /api/v1/billing/webhook/stripe/:slug[2m > [22mrejects requests with no stripe-signature header [33m507[2mms[22m[39m
+   [33m[2m✓[22m[39m POST /api/v1/billing/webhook/stripe/:slug[2m > [22mrejects requests with a forged signature [33m349[2mms[22m[39m
+   [33m[2m✓[22m[39m POST /api/v1/billing/webhook/stripe/:slug[2m > [22mprocesses an event once, marks duplicate replays as already-seen [33m310[2mms[22m[39m
+   [33m[2m✓[22m[39m POST /api/v1/billing/webhook/stripe/:slug[2m > [22mcheckout.session.completed: PENDING subscription → ACTIVE; persists providerSubId [33m495[2mms[22m[39m
+   [33m[2m✓[22m[39m POST /api/v1/billing/webhook/stripe/:slug[2m > [22minvoice.paid: inserts a SUCCEEDED Payment, ensures Subscription is ACTIVE [33m334[2mms[22m[39m
+   [33m[2m✓[22m[39m POST /api/v1/billing/webhook/stripe/:slug[2m > [22minvoice.paid: re-provisions entitlements on renewal — recurring CREDIT plan refills credits each period [33m520[2mms[22m[39m
+   [33m[2m✓[22m[39m POST /api/v1/billing/webhook/stripe/:slug[2m > [22mfirst period is granted ONCE even if subscription.updated lands before the first invoice.paid (no double-grant) [33m532[2mms[22m[39m
+   [33m[2m✓[22m[39m POST /api/v1/billing/webhook/stripe/:slug[2m > [22minvoice.paid: re-provisions a TIMED license — extends expiry on renewal, idempotent within a period (#73) [33m452[2mms[22m[39m
+[90mstderr[2m | test/end-user-ban.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/end-user-ban.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/end-user-ban.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/end-user-ban.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 8795[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user ban[2m > [22mrecords reason and operator, ends every session, and refuses sign-in [33m812[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user ban[2m > [22manswers a wrong password on a banned account exactly like any wrong password [33m320[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user ban[2m > [22ma second ban keeps the original record; unban is idempotent and lets them back in [33m331[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user ban[2m > [22mrefuses an erased user with 410 and erasure scrubs the reason from row and history [33m367[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user ban[2m > [22ma ban keeps a pending email change in reach of the export and a later erasure [33m507[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user ban[2m > [22mkeeps the ban reason out of the DSAR export and reports when the ban was placed [33m367[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user ban[2m > [22mannounces user.banned and user.unbanned without the reason [33m307[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user ban[2m > [22mcounts an erased end-user as not banned in the list [33m377[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user ban[2m > [22mevery door checks the ban itself, not only the revocations[2m > [22mMFA: a challenge issued before the ban cannot be completed [33m306[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user ban[2m > [22mevery door checks the ban itself, not only the revocations[2m > [22mOIDC/MCP: a grant token newer than the stamp is invalid [33m352[2mms[22m[39m
+   [33m[2m✓[22m[39m end-user ban[2m > [22mracing sign-ins and refreshes: every session minted around the ban is refused on use [33m449[2mms[22m[39m
+[90mstderr[2m | test/support-cases-surfaces.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/support-cases-surfaces.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/support-cases-surfaces.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/support-cases-surfaces.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 7555[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases and the rest of the system[2m > [22ma ban closes the open case in the same transaction, and a banned user cannot get one [33m743[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases and the rest of the system[2m > [22merasure closes the open case, nulls the reason on every case, and an erased user cannot get one [33m640[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases and the rest of the system[2m > [22mreleasing the only device of a DEVICES case closes it [33m556[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases and the rest of the system[2m > [22mreleasing one of two devices shrinks the case, and that device stays out when it comes back [33m704[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases and the rest of the system[2m > [22mblocking a device takes it out of the case, and unblocking and signing in again do not put it back [33m687[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases and the rest of the system[2m > [22ma hard delete closes the open case, removes the reason from every case and frees its capabilities [33m400[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases and the rest of the system[2m > [22mrole gate: a viewer reads but cannot write, an app admin can, another workspace gets 404 [33m578[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases and the rest of the system[2m > [22mcatalogue: create, duplicate, invalid names, and delete only when no open case uses it [33m340[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases and the rest of the system[2m > [22mthe export lists support cases, and the reason is in no export, webhook or security event [33m726[2mms[22m[39m
+   [33m[2m✓[22m[39m support cases and the rest of the system[2m > [22moperator MCP: list_support_cases and close_support_case are scoped, and close closes [33m582[2mms[22m[39m
+[90mstderr[2m | test/billing-outbound-events.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-outbound-events.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/billing-outbound-events.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/billing-outbound-events.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 5632[2mms[22m[39m
+   [33m[2m✓[22m[39m Outbound billing webhook events[2m > [22mstripe handler[2m > [22mcheckout.session.completed emits subscription.activated once — replays do not re-emit [33m991[2mms[22m[39m
+   [33m[2m✓[22m[39m Outbound billing webhook events[2m > [22mstripe handler[2m > [22minvoice.paid emits payment.succeeded once per payment row [33m590[2mms[22m[39m
+   [33m[2m✓[22m[39m Outbound billing webhook events[2m > [22mstripe handler[2m > [22mcustomer.subscription.deleted emits subscription.canceled on the actual transition only [33m522[2mms[22m[39m
+   [33m[2m✓[22m[39m Outbound billing webhook events[2m > [22mpaypal handler[2m > [22mBILLING.SUBSCRIPTION.ACTIVATED emits subscription.activated once — replay is silent [33m589[2mms[22m[39m
+   [33m[2m✓[22m[39m Outbound billing webhook events[2m > [22mpaypal handler[2m > [22mPAYMENT.SALE.COMPLETED emits payment.succeeded once per sale id [33m560[2mms[22m[39m
+[90mstderr[2m | test/operator-mcp-write-tier-escalation.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-write-tier-escalation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/operator-mcp-write-tier-escalation.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

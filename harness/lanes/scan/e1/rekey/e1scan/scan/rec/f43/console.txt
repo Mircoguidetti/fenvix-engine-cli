@@ -1,0 +1,14 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+ [32m✓[39m test/pick-provider.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 3107[2mms[22m[39m
+   [33m[2m✓[22m[39m pickProvider (billing geo router)[2m > [22mrefuses when the Application has no credentials at all [33m981[2mms[22m[39m
+   [33m[2m✓[22m[39m pickProvider (billing geo router)[2m > [22man explicit preference wins over the geo table [33m553[2mms[22m[39m

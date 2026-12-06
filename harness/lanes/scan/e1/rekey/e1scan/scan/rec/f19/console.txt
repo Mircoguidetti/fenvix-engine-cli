@@ -1,0 +1,46 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/oidc-provider.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/oidc-provider.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/oidc-provider.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/oidc-provider.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 6587[2mms[22m[39m
+   [33m[2m✓[22m[39m OIDC provider[2m > [22mopenid-configuration 404s unless oidcEnabled (MCP alone is not enough) [33m921[2mms[22m[39m
+   [33m[2m✓[22m[39m OIDC provider[2m > [22missues an ID Token with correct standard claims, signed RS256 by the JWKS key [33m341[2mms[22m[39m
+   [33m[2m✓[22m[39m OIDC provider[2m > [22msub is stable across grants and differs per application for the same email [33m540[2mms[22m[39m
+   [33m[2m✓[22m[39m OIDC provider[2m > [22mgates identity claims in the ID Token on the granted scopes [33m350[2mms[22m[39m
+   [33m[2m✓[22m[39m OIDC provider[2m > [22mdoes not leak profile claims to an email-only grant, or vice versa [33m367[2mms[22m[39m
+   [33m[2m✓[22m[39m OIDC provider[2m > [22mrejects an access token issued by a DIFFERENT application (no cross-app claims) [33m376[2mms[22m[39m
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/auth-email-recipient-cap.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

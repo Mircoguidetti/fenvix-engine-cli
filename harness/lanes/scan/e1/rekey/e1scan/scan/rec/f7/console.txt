@@ -1,0 +1,68 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/checkout-stripe-embedded.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-stripe-embedded.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/checkout-stripe-embedded.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/checkout-stripe-embedded.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 14345[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mthe page view[2m > [22msends the publishable key and the session client secret, never the secret key [33m1186[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mthe price fallback on the page[2m > [22mtells the page when the default price is charged because the one selected cannot be [33m432[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mmoves a paid session to confirming and activates nothing [33m437[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22maccepts an order whose Stripe total matches what the session recorded, and refuses one that does not [33m518[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mdoes not confirm a session the row stopped naming while Stripe was being asked [33m408[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mcompletes only from the webhook [33m492[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses another session id, counts it and records a security event [33m425[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses a paid session Stripe knows that is not this checkout’s, counts it and records a security event [33m360[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses a session Stripe does not know, counts it and records a security event [33m385[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses another Application, counts it and records a security event [33m312[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses another buyer, counts it and records a security event [33m331[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses another plan, counts it and records a security event [33m326[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses a foreign client_reference_id, counts it and records a security event [33m358[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses a open / unpaid session without counting it [33m314[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses a expired / unpaid session without counting it [33m309[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses a open / no_payment_required session without counting it [33m347[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mstops after too many refusals, even for the genuine session [33m309[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mconfirmation[2m > [22mrefuses a session started in test mode once the credentials are live [33m348[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma second checkout while the first is settling[2m > [22mrefuses a new checkout for the plan while the earlier Stripe session is complete and unpaid [33m307[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma second checkout while the first is settling[2m > [22mdoes not ask Stripe once its credentials were removed [33m370[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma second checkout while the first is settling[2m > [22mrefuses rather than guesses when Stripe cannot be asked [33m353[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma bank debit that fails after the checkout completed[2m > [22mcloses the confirming session, releases its trial slot, and lets the buyer start again [33m457[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma bank debit that fails after the checkout completed[2m > [22mnever cancels a subscription the local row activated under [33m389[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22ma bank debit that fails after the checkout completed[2m > [22manswers 500 when the cancellation fails, and the retried delivery cancels and completes [33m317[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mthe hosted fallback[2m > [22mexpires the elements session, opens one hosted session for it, and reuses it [33m338[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mthe hosted fallback[2m > [22masks Stripe for the hosted URL again on a later click, so a Checkout custom domain keeps working [33m351[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mthe hosted fallback[2m > [22mmoves the coupon reservation to the hosted session [33m334[2mms[22m[39m
+   [33m[2m✓[22m[39m Stripe on the checkout page[2m > [22mthe hosted fallback[2m > [22mlets the hosted session confirm and complete the same checkout [33m386[2mms[22m[39m
+[90mstderr[2m | test/app-lifecycle.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/app-lifecycle.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/app-lifecycle.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+

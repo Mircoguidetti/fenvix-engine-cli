@@ -1,0 +1,51 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/rekey/apps/api[39m
+
+[test] applying migrations to postgresql://rekey:***@localhost:5432/rekey_test?schema=public
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "rekey_test", schema "public" at "localhost:5432"
+
+165 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+[90mstderr[2m | test/custom-email-topics-and-recipients.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/custom-email-topics-and-recipients.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/custom-email-topics-and-recipients.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+ [32m✓[39m test/custom-email-topics-and-recipients.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 7920[2mms[22m[39m
+   [33m[2m✓[22m[39m custom email topics and recipients[2m > [22mtopics[2m > [22mleaving a topic stops only that topic; other notification and critical mail keep arriving [33m1125[2mms[22m[39m
+   [33m[2m✓[22m[39m custom email topics and recipients[2m > [22mtopics[2m > [22mthe second button leaves every notification email, critical mail still arrives [33m373[2mms[22m[39m
+   [33m[2m✓[22m[39m custom email topics and recipients[2m > [22mtopics[2m > [22mthe topic is the version published, so retagging the draft changes nothing until publish [33m311[2mms[22m[39m
+   [33m[2m✓[22m[39m custom email topics and recipients[2m > [22memail preferences[2m > [22mlists every published notification topic and agrees with the one-click link [33m317[2mms[22m[39m
+   [33m[2m✓[22m[39m custom email topics and recipients[2m > [22memail preferences[2m > [22mPATCH unsubscribes and resubscribes a topic; the change reaches sends [33m410[2mms[22m[39m
+   [33m[2m✓[22m[39m custom email topics and recipients[2m > [22memail preferences[2m > [22mresubscribing a topic never lifts "stop all" or an operator suppression [33m406[2mms[22m[39m
+   [33m[2m✓[22m[39m custom email topics and recipients[2m > [22memail preferences[2m > [22mrefuses an unknown topic, a default key on PATCH, and a user of another application [33m515[2mms[22m[39m
+   [33m[2m✓[22m[39m custom email topics and recipients[2m > [22memail.unsubscribed webhook[2m > [22mfires once per change with the topic, the end user, and no topic when they left everything [33m328[2mms[22m[39m
+   [33m[2m✓[22m[39m custom email topics and recipients[2m > [22merasure[2m > [22mdeletes the topic opt-outs of an erased end user [33m344[2mms[22m[39m
+   [33m[2m✓[22m[39m custom email topics and recipients[2m > [22msending by end-user id[2m > [22mrefuses unknown, erased, banned and unverified users with their codes and sends nothing [33m495[2mms[22m[39m
+   [33m[2m✓[22m[39m custom email topics and recipients[2m > [22mreading a send back[2m > [22mby id and by idempotency key, only within the application and with email:send [33m416[2mms[22m[39m
+[90mstderr[2m | test/revocation-reaches-derived-tokens.test.ts
+[22m[39mRecursive reference detected at #/properties/fields/items/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/fields/items/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/profile/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/revocation-reaches-derived-tokens.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
+[90mstderr[2m | test/revocation-reaches-derived-tokens.test.ts
+[22m[39mRecursive reference detected at #/properties/metadata/additionalProperties/anyOf/4/items! Defaulting to any
+Recursive reference detected at #/properties/metadata/additionalProperties/anyOf/5/additionalProperties! Defaulting to any
+
