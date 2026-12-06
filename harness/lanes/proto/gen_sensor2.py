@@ -140,6 +140,11 @@ out.append('tracepoint:syscalls:sys_enter_ioctl /%s && args.cmd == 0x40182103/ {
 # CR-M0-P3: a 32-bit (ia32) image makes int 0x80 system calls, which the syscall tracepoints do not report. At exec the
 # new mm's task_size is 0xffffe000 for an ELF32 image (TASK_SIZE of a TIF_ADDR32 task): "D ... exec-elf32" (job WJ).
 out.append('tracepoint:sched:sched_process_exec /%s && curtask->mm->task_size <= 0xffffffff/ { printf("D %%llu %%u %%d %%d exec-elf32\\n", nsecs, %s, pid, tid); }' % (NS, F))
+# CR-M0-14 (code review round 2): a 64-bit image can make ia32 system calls with int 0x80 (MEASURED: the reviewer's i80 opens
+# and reads a file that way, and no syscalls:* record shows it). raw_syscalls:sys_enter does fire for them, with the
+# task's TS_COMPAT bit (thread_info.status & 2) set (MEASURED on this kernel): "D ... compat-syscall", once per thread
+# (job WJ, as P3's exec-elf32). kprobes and fentry are not available here (no kprobe_events, no kfunc).
+out.append('tracepoint:raw_syscalls:sys_enter /(curtask->thread_info.status & 2) && %s && !@c32[tid]/ { @c32[tid] = 1; printf("D %%llu %%u %%d %%d compat-syscall\\n", nsecs, %s, pid, tid); }' % (NS, F))
 # Engine findings E2 (patch 6): the sensor's last line is "Z end", printed by END after every map is cleared (bpftrace
 # prints the maps left at exit, after END); tracefile.read requires it as the last line, else the record is not whole.
 maps = sorted(set(re.findall(r'@([a-z0-9_]+)\[', '\n'.join(out))))

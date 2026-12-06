@@ -502,7 +502,7 @@ for t, h, p in ev:
         continue
     if kind == 'D':
         door[f].append(h[5])
-        if h[5] == 'exec-elf32': elf32.append('%s (lane %d, pid %d)' % (f, lane, pid))   # CR-M0-P3
+        if h[5] in ('exec-elf32', 'compat-syscall'): elf32.append('%s %s (lane %d, pid %d)' % (h[5], f, lane, pid))   # CR-M0-P3, CR-M0-14
         continue
     if kind == 'N':
         sc, fam = h[4], h[5]
@@ -738,7 +738,7 @@ for w, name in (('pre', 'prelude'), ('gap', 'between files'), ('post', 'teardown
     if door[w]: wj.append('%s door: %s' % (name, '; '.join(sorted(set(door[w]))[:2])))
     if fail[w]: wj.append('%s fail-closed: %s' % (name, fail[w][0]))
 if pty: wj.append('pseudo-terminal (P5): ' + '; '.join(sorted(set(pty))[:2]))
-if elf32: wj.append('exec of a 32-bit image (CR-M0-P3: its ia32 system calls are not recorded): ' + '; '.join(elf32[:2]))
+if elf32: wj.append('ia32 system calls (CR-M0-P3, CR-M0-14: they are not recorded): ' + '; '.join(elf32[:2]))
 for l in LANES:
     x = open('%s/%d/main-exit' % (D, l)).read().strip()
     if x != '0': wj.append('lane %d runner main exit %s (prelude or teardown red)' % (l, x))

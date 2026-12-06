@@ -166,6 +166,10 @@ FIX['fx35'] = 'fx35'
 # is plain; lane 2: f02 runs the static i386 image rd32, which opens and reads /tmp/x through int 0x80 (no recorded
 # lookup); f03 stats /usr/bin/env (must pass). f02 must be UNPROVEN or the job WJ; f03 PROVEN.
 FIX['fx36'] = 'fx36'
+# fx37 (CR-M0-14, code review round 2): fx36 with i80 in place of rd32: a 64-bit image whose open and read of /tmp/x
+# are ia32 system calls through int 0x80 (toy/fdtool/i80.c, the reviewer's i80.c reading /tmp/x). P3's ELF32 exec check
+# does not see it. f02 must be UNPROVEN or the job WJ; f03 PROVEN.
+FIX['fx37'] = 'fx37'
 # fx29k (NF-1): as fx29, with the forged head across the first K-piece boundary (the newline at byte 190 of the name).
 FIX['fx29k'] = 'fx29k'
 FX20 = ['F5b', 'F6', 'F7', 'F8', 'F8b', 'F9', 'F9b', 'F9c', 'F9d', 'F10', 'F12']
@@ -251,15 +255,15 @@ it('f%02d %s', async () => {
 });
 ''' % (i, (['writer', 'plain'] + FX20)[i], b))
         continue
-    if files == 'fx36':
+    if files in ('fx36', 'fx37'):
         import shutil
-        os.makedirs(D + '/fx36', exist_ok=True)
-        shutil.copy(os.path.dirname(os.path.abspath(__file__)) + '/fdtool/rd32', D + '/fx36/rd32'); os.chmod(D + '/fx36/rd32', 0o755)
+        os.makedirs(D + '/' + files, exist_ok=True); img = {'fx36': 'rd32', 'fx37': 'i80'}[files]
+        shutil.copy(os.path.dirname(os.path.abspath(__file__)) + '/fdtool/' + img, '%s/%s/%s' % (D, files, img)); os.chmod('%s/%s/%s' % (D, files, img), 0o755)
         bodies = ["fs.writeFileSync('/tmp/x', 'from f00');", "",
-                  "console.log('P3 rd32 read: ' + execFileSync(new URL('./rd32', import.meta.url).pathname));",
+                  "console.log('P3 %s read: ' + execFileSync(new URL('./%s', import.meta.url).pathname));" % (img, img),
                   "fs.statSync('/usr/bin/env');"]
         for i, b in enumerate(bodies):
-            open(D + '/fx36/f%02d.test.mjs' % i, 'w').write('''import { it } from 'vitest';
+            open('%s/%s/f%02d.test.mjs' % (D, files, i), 'w').write('''import { it } from 'vitest';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 it('f%02d %s', async () => {
