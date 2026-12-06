@@ -10,6 +10,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 let installed = false;
+// DX-30: the scope of detjs' own writes outside the run's directory (its scratch probes): not the tests', not counted
+const OWN = { depth: 0 };
+function own(fn) {
+  OWN.depth++;
+  try { return fn(); } finally { OWN.depth--; }
+}
 
 function install() {
   const out = process.env.DETJS_LATE_FS;
@@ -52,37 +58,17 @@ function install() {
       if (path.dirname(x) === x) return missing;
     }
   };
-  // detjs' own writes (its probes, its run files) are not the tests': the first frame outside node's internals and
-  // this file decides (checked once per new outside path only)
-  const DETJS = [__dirname, path.resolve(__dirname, '..', 'bin')].map((d) => d + path.sep);
-  const byDetjs = () => {
-    const prep = Error.prepareStackTrace;
-    const lim = Error.stackTraceLimit;
-    let sites = [];
-    try {
-      Error.stackTraceLimit = 20;
-      Error.prepareStackTrace = (_e, cs) => cs;
-      const e = {};
-      Error.captureStackTrace(e, byDetjs);
-      sites = e.stack || [];
-    } finally { Error.prepareStackTrace = prep; Error.stackTraceLimit = lim; }
-    for (const cs of sites) {
-      let f = null;
-      try { f = cs.getFileName(); } catch { /* none */ }
-      if (!f || f.startsWith('node:') || f === __filename) continue;
-      if (f.startsWith('file:')) { try { f = require('node:url').fileURLToPath(f); } catch { /* as is */ } }
-      return DETJS.some((d) => f.startsWith(d));
-    }
-    return false;
-  };
-  const note = (p, removes = false) => {
+  // mode: 'w' a write, 'rm' a removal (of nothing: no change), 'mk' a mkdir (of an existing path: EEXIST or a no-op,
+  // no change; a seeded mkdtemp tries names an earlier run left)
+  const note = (p, mode = 'w') => {
     const abs = toAbs(p);
     if (abs === null || !outside(abs) || seen.has(abs)) return;
-    if (byDetjs()) return;
     let kind;
     let at = abs;
-    if (exists(abs)) kind = 'm';
-    else if (removes) return; // removing what is not there changes nothing
+    if (exists(abs)) {
+      if (mode === 'mk') return;
+      kind = 'm';
+    } else if (mode === 'rm') return; // removing what is not there changes nothing
     else { kind = 'c'; at = firstMissing(abs) || abs; }
     seen.add(abs);
     if (at !== abs) { if (seen.has(at)) return; seen.add(at); }
@@ -93,7 +79,9 @@ function install() {
   const wrap = (obj, name, fn) => {
     const real = obj && obj[name];
     if (typeof real !== 'function' || real.__detjsLateFs) return;
-    const w = function (...a) { try { if (STATE.quietDepth === 0) fn(a); } catch { /* never break the call */ } return real.apply(this, a); };
+    // DX-30: detjs' own writes are dropped only inside an explicit scope (own(), STATE.quiet): never by a stack frame,
+    // so a detjs wrapper forwarding a test's write (the parallel footprint, the cache capture) is never the writer
+    const w = function (...a) { try { if (STATE.quietDepth === 0 && OWN.depth === 0) fn(a); } catch { /* never break the call */ } return real.apply(this, a); };
     for (const k of Reflect.ownKeys(real)) {
       if (k === 'length' || k === 'name' || k === 'prototype' || k === 'arguments' || k === 'caller') continue;
       try { Object.defineProperty(w, k, Object.getOwnPropertyDescriptor(real, k)); } catch { /* ignore */ }
@@ -104,17 +92,19 @@ function install() {
   };
   const w0 = (a) => note(a[0]);
   const w1 = (a) => note(a[1]);
-  const rm0 = (a) => note(a[0], true);
+  const rm0 = (a) => note(a[0], 'rm');
+  const mk0 = (a) => note(a[0], 'mk');
   const open = (a) => {
     const f = a[1];
     if (f === undefined || f === null) return;
     if (typeof f === 'number' ? (f & 3) !== 0 || (f & fs.constants.O_CREAT) : WRITE_FLAGS.test(String(f))) note(a[0]);
   };
   for (const o of [fs, fs.promises]) {
-    for (const n of ['writeFile', 'writeFileSync', 'appendFile', 'appendFileSync', 'createWriteStream', 'truncate', 'truncateSync', 'mkdir', 'mkdirSync', 'chmod', 'chmodSync', 'utimes', 'utimesSync']) wrap(o, n, w0);
+    for (const n of ['writeFile', 'writeFileSync', 'appendFile', 'appendFileSync', 'createWriteStream', 'truncate', 'truncateSync', 'chmod', 'chmodSync', 'utimes', 'utimesSync']) wrap(o, n, w0);
     for (const n of ['unlink', 'unlinkSync', 'rm', 'rmSync', 'rmdir', 'rmdirSync']) wrap(o, n, rm0);
+    for (const n of ['mkdir', 'mkdirSync']) wrap(o, n, mk0);
     for (const n of ['copyFile', 'copyFileSync', 'cp', 'cpSync', 'symlink', 'symlinkSync', 'link', 'linkSync']) wrap(o, n, w1);
-    for (const n of ['rename', 'renameSync']) wrap(o, n, (a) => { note(a[0], true); note(a[1]); });
+    for (const n of ['rename', 'renameSync']) wrap(o, n, (a) => { note(a[0], 'rm'); note(a[1]); });
     for (const n of ['open', 'openSync']) wrap(o, n, open);
   }
 }
@@ -139,4 +129,4 @@ function readFs(p) {
   return { created: [...created].sort(), modified: [...modified].sort() };
 }
 
-module.exports = { install, readFs };
+module.exports = { install, readFs, own };

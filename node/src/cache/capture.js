@@ -1325,21 +1325,25 @@ function probePromisesTypedReaddir(realReaddir) {
   if (promisesTyped.probed) return;
   promisesTyped.probed = true;
   let root;
+  // detjs' own scratch writes (DX-30: not a test's write outside the run's directory, src/late-fs.js)
+  const own = require('../late-fs').own;
   try {
-    fs.mkdirSync(probeParent(), { recursive: true });
-    root = fs.mkdtempSync(path.join(probeParent(), 'rd-'));
-    fs.mkdirSync(path.join(root, 'tree'));
-    fs.mkdirSync(path.join(root, 'other'));
-    fs.writeFileSync(path.join(root, 'other', 'x'), '');
-    fs.symlinkSync(path.join(root, 'other'), path.join(root, 'tree', 'link'), 'dir');
+    own(() => fs.mkdirSync(probeParent(), { recursive: true }));
+    root = own(() => fs.mkdtempSync(path.join(probeParent(), 'rd-')));
+    own(() => {
+      fs.mkdirSync(path.join(root, 'tree'));
+      fs.mkdirSync(path.join(root, 'other'));
+      fs.writeFileSync(path.join(root, 'other', 'x'), '');
+      fs.symlinkSync(path.join(root, 'other'), path.join(root, 'tree', 'link'), 'dir');
+    });
   } catch {
-    if (root) try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* ignore */ }
+    if (root) try { own(() => fs.rmSync(root, { recursive: true, force: true })); } catch { /* ignore */ }
     return;
   }
   Promise.resolve()
     .then(() => realReaddir(path.join(root, 'tree'), { recursive: true, withFileTypes: true }))
     .then((ents) => { promisesTyped.follows = ents.some((e) => e.name === 'x'); }, () => {})
-    .finally(() => { try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* ignore */ } });
+    .finally(() => { try { own(() => fs.rmSync(root, { recursive: true, force: true })); } catch { /* ignore */ } });
 }
 
 /** An access check: existence (`s:`), or permission bits too when a mode other than F_OK is asked. */

@@ -261,26 +261,48 @@ test('v-fg: a flagged file\'s tests are never stable between serial and 4 lanes'
   for (const t of v.tests) if (flagged.has(t.nodeid)) assert.notEqual(t.status, 'stable', JSON.stringify(t));
 });
 
-// ---- the check of 6c8ab43e (new-brain fixtures/dx-check-6c8ab43e, DX-28) ----
-test('x-out: a path pass 1 created outside the run\'s directory is removed before pass 2: equal to plain (DX-28)', T, () => {
-  const out = path.join(TMP, 'x-out-outside');
-  const gen = () => fs.rmSync(out, { recursive: true, force: true });
-  const { dets } = equalToPlain('x-out', { gen });
-  assert.match(dets[0].out, /late switch: pass 2 taken/, dets[0].out.slice(-3000));
-  gen();
-});
-
-test('x-out-mod: pass 1 modified a path outside the run\'s directory: no pass 2, the path named, late tests NOT PROVEN (DX-28)', T, () => {
-  const dir = copy('x-out-mod');
-  const log = path.join(TMP, 'x-out-mod-outside.log');
-  fs.writeFileSync(log, 'before\n');
-  const tr = path.join(dir, 't.jsonl');
-  const r = spawnSync(process.execPath, [BIN, 'vitest', 'run', '--det', `--det-trace=${tr}`], { cwd: dir, encoding: 'utf8', env: env(), timeout: 300000 });
-  const out = `${r.stdout}\n${r.stderr}`;
-  fs.rmSync(log, { force: true });
-  assert.doesNotMatch(out, /pass 2 taken/, out.slice(-3000));
-  assert.match(out, /no pass 2: pass 1 modified or deleted 1 path\(s\) outside the run's directory that existed before it: .*x-out-mod-outside\.log/, out.slice(-3000));
-  assert.equal(r.status, 1, out.slice(-3000));
-  const head = JSON.parse(fs.readFileSync(tr, 'utf8').split('\n')[0]);
-  assert.equal(head.meta.status.not_proven, 1, JSON.stringify(head.meta.status));
-});
+// ---- the checks of 6c8ab43e and 5b78658a (new-brain fixtures/dx-check-*, DX-28, DX-30) ----
+// Writes outside the run's directory, at 1, 2 and 4 lanes (DX-30: the footprint wrapper of a parallel run is never
+// taken as the writer). Each run starts from a fresh copy and a fresh outside state (`<copy>-outside[...]`), and
+// asserts plain's exit and the expected pass-2 line.
+const OUTSIDE = {
+  // created outside (a directory under an existing one): removed before pass 2, equal to plain
+  'x-out': { setup: (o) => { fs.mkdirSync(o, { recursive: true }); }, plain: 0, det: 0, pass2: true },
+  // created outside by the late file itself, then by a non-late one: removed before pass 2, equal to plain
+  'x-fg-late': { setup: (o) => { fs.mkdirSync(o, { recursive: true }); }, plain: 0, det: 0, pass2: true },
+  'x-fg-nonlate': { setup: (o) => { fs.mkdirSync(o, { recursive: true }); }, plain: 0, det: 0, pass2: true },
+  // a pre-existing file outside appended to: no pass 2, the path named, the late file's test NOT PROVEN, exit 1
+  'x-mod': { setup: (o) => { fs.mkdirSync(o, { recursive: true }); fs.writeFileSync(path.join(o, 'existing.log'), 'before\n'); }, plain: 0, det: 1, pass2: false, named: /existing\.log/ },
+  'x-out-mod': { setup: (o) => { fs.writeFileSync(`${o}.log`, 'before\n'); }, plain: 0, det: 1, pass2: false, named: /x-out-mod-outside\.log/ },
+};
+for (const [name, x] of Object.entries(OUTSIDE)) {
+  test(`${name}: writes outside the run's directory, at 1, 2 and 4 lanes (DX-28, DX-30)`, T, () => {
+    const fresh = () => {
+      const dir = copy(name);
+      const o = `${dir}-outside`;
+      fs.rmSync(o, { recursive: true, force: true });
+      fs.rmSync(`${o}.log`, { force: true });
+      x.setup(o);
+      return dir;
+    };
+    const plain = run('vitest', fresh(), []);
+    assert.equal(plain.status, x.plain, `plain\n${plain.out.slice(-2000)}`);
+    for (const w of ['1', '2', '4']) {
+      const dir = fresh();
+      const tr = path.join(dir, 't.jsonl');
+      const r = spawnSync(process.execPath, [BIN, 'vitest', 'run', '--det', `--det-workers=${w}`, `--det-trace=${tr}`], { cwd: dir, encoding: 'utf8', env: env(), timeout: 300000 });
+      const out = `${r.stdout}\n${r.stderr}`;
+      const info = `${w} lane(s)\n${out.slice(-3000)}`;
+      assert.equal(r.status, x.det, info);
+      if (x.pass2) {
+        assert.match(out, /late switch: pass 2 taken/, info);
+      } else {
+        assert.doesNotMatch(out, /pass 2 taken/, info);
+        assert.match(out, /no pass 2: pass 1 modified or deleted 1 path\(s\) outside the run's directory that existed before it/, info);
+        assert.match(out, x.named, info);
+        const head = JSON.parse(fs.readFileSync(tr, 'utf8').split('\n')[0]);
+        assert.equal(head.meta.status.not_proven, 1, `${JSON.stringify(head.meta.status)}\n${info}`);
+      }
+    }
+  });
+}
