@@ -1,0 +1,14 @@
+      cut 2 public.c                     READS    full DELETE on public.p reads the rows that reference it (R2-14)
+      A          serial PASS lane PASS used lane       
+      B_reset    serial FAIL lane PASS used serial path
+pass  mf29replica:B_reset          must fail: cut 2 not held
+      cut 2 public.c                     READS    full DELETE on public.p reads the rows that reference it (R2-14)
+      A          serial PASS lane PASS used lane       
+      B_local    serial FAIL lane PASS used serial path
+pass  mf29replica:B_local          must fail: cut 2 not held
+      cut 2 public.applications          READS    full DELETE on public.tenants reads the rows that reference it (R2-14)
+      cut 2 public.tenants               CLEARED  full DELETE: no row of it remains on either side (R2-14)
+      A          serial PASS lane PASS used lane       
+      B          serial PASS lane PASS used serial path
+FAIL  mp5cleanup                   cut [2] not held: public.applications: full DELETE on public.tenants reads the rows that reference it (R2-14); public.applications not cleared
+e1 tests: 2 of 3 pass
