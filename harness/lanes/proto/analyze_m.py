@@ -646,6 +646,41 @@ def fdtarget(link, R, S):
     if link.startswith(S + '/'): return set(), None   # the lane's engine directory (e.g. the runner's console), outside its tree
     if kernel_object(link): return set(), None   # a host device L4 allows (e.g. the job's stdin, /dev/null), /proc or /sys
     return None, 'outside the lane tree: ' + link[:80]
+# CL-A3 (the amendment after rekey's identity runs, rule 10): a socket carried across files charges its door. At each
+# hold fdlist.py records each socket fd's peer (by inode). For every file k of a lane, a socket fd held at the hold before
+# k by a lane job process (one in k's T0 or start snapshot, or the listed ancestor of one born after the hold) is judged
+# as a connect to its peer in k's window: a non-loopback peer, a loopback job-start port, or any other loopback port but
+# the lane database's (R9-2's shape: the hook's port, held at that hold only by processes outside the job) is k's door.
+# Not doors: a listener, a socket accepted on a lane listener, an unconnected socket, a netlink socket, a unix socket
+# whose peer a lane process holds. A socket whose peer cannot be read (in no table, another namespace, no peer) is `any`.
+LOOP4 = re.compile(r'^(127\.|::1$|::ffff:127\.)')
+def lanedb(l, hid, port):
+    try: lines = open('%s/%d/ss-%s.txt' % (D, l, hid)).read().split('\n')
+    except OSError: return False
+    on = [x for x in lines if len(x.split()) >= 5 and x.split()[0] == 'tcp' and x.split()[1] == 'LISTEN' and x.split()[4].rpartition(':')[2] == str(port)]
+    return bool(on) and all(re.findall(r'pid=(\d+)', x) and not {int(m) for m in re.findall(r'pid=(\d+)', x)} & JOBPIDS for x in on)
+def sockdoor(ino, dl, l, hid):
+    """(door or None, reason for `any` or None) for a socket fd held at hold hid of lane l"""
+    e = (dl.get('socks') or {}).get(ino)
+    if e is None: return None, 'socket:[%s] in no socket table at the hold (peer not read)' % ino
+    pr = e.get('proto')
+    if pr == 'netlink': return None, None
+    if pr == 'unix':
+        if e.get('state') == 'LISTEN': return None, None
+        peer = e.get('peer')
+        if peer in (None, '0', '*'):
+            return (None, None) if e.get('state') == 'UNCONN' else (None, 'unix socket:[%s] %s with no peer read' % (ino, e.get('state')))
+        held = any(v == 'socket:[%s]' % peer for m in dl['procs'].values() for v in m.values())
+        return (None, None) if held else ('unix socket:[%s] whose peer socket:[%s] no lane process holds' % (ino, peer), None)
+    if e.get('state') == '0A': return None, None   # a TCP listener
+    ra, rp = e['remote']; la, lp = e['local']
+    if rp == 0: return None, None   # unconnected (UDP, or TCP never connected)
+    lis = {v['local'][1] for v in dl['socks'].values() if v.get('proto', '').startswith('tcp') and v.get('state') == '0A'}
+    if pr.startswith('tcp') and lp in lis: return None, None   # accepted on a lane listener: the client's own socket is judged
+    if not LOOP4.match(ra): return '%s peer %s:%d' % (pr, ra, rp), None
+    if rp in JOBPORTS and rp not in DBPORTS: return '%s peer job-start port %d' % (pr, rp), None
+    if rp in DBPORTS and lanedb(l, hid, rp): return None, None
+    return '%s peer loopback %s:%d (not the lane database)' % (pr, ra, rp), None
 for l, fs in LANES.items():
     for i, k in enumerate(fs):
         hid = 'pre' if i == 0 else fs[i - 1]; got = set(); why = []
@@ -657,7 +692,7 @@ for l, fs in LANES.items():
         try: dl = json.load(open('%s/%d/fd-%s.json' % (D, l, hid)))
         except (OSError, ValueError): dl = None
         if dl is None: CARRY[k] = ({('any', '')}, ['no fd list at hold %s' % hid]); continue
-        Rr, Sr = dl['root'], dl['lanedir']; procs = {int(x): v for x, v in dl['procs'].items()}
+        Rr, Sr = dl['root'], dl['lanedir']; procs = {int(x): v for x, v in dl['procs'].items()}; sp = set()
         for u in dl.get('unread', []):
             if u in JOBPIDS: why.append('fd list of %d unreadable' % u)
         def links(tg, fds, kn, un, tabunk, ut):
@@ -675,7 +710,14 @@ for l, fs in LANES.items():
                 a = PARENT.get(tg); seen_ = set()
                 while a is not None and a not in procs and a not in seen_: seen_.add(a); a = PARENT.get(a)
                 if a is None or a not in procs: why.append('%d born after the hold, no listed ancestor' % tg); continue
-                aa = st.get(a, (None, None, None, -1)); links(a, procs[a], set(), aa[2], aa[1] is None, aa[3])
+                aa = st.get(a, (None, None, None, -1)); links(a, procs[a], set(), aa[2], aa[1] is None, aa[3]); sp.add(a)
+        for tg in sp | ((set(st) | set(s0 or {})) & set(procs)):   # CL-A3: the sockets held at the hold
+            if tg not in JOBPIDS: continue
+            for n, link in sorted(procs[tg].items()):
+                if not (link or '').startswith('socket:['): continue
+                d_, w_ = sockdoor(link[8:-1], dl, l, hid)
+                if d_: door[k].append('carried socket fd %s of %d: %s (CL-A3)' % (n, tg, d_))
+                if w_: why.append('fd %s of %d: %s (CL-A3)' % (n, tg, w_))
         if why: got.add(('any', ''))
         CARRY[k] = (got, why)
 for k, (got, why) in CARRY.items():
