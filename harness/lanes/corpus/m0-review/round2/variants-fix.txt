@@ -1,0 +1,30 @@
+devfd_via_dev_dirfd          want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 3 writes 0 leftover 0 -> UNPROVEN: F0 wrote /work/out/a.json (looked up as any)
+    JOB -> lanes (no WJ trigger)
+devfd_dslash                 want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 3 writes 0 leftover 0 -> UNPROVEN: F0 wrote /work/out/a.json (looked up as /work/out/a.json)
+    JOB -> lanes (no WJ trigger)
+devfd_cwd_dev                want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 4 writes 0 leftover 0 -> UNPROVEN: F0 wrote /work/out/a.json (looked up as /work/out/a.json)
+    JOB -> lanes (no WJ trigger)
+devfd_overlap                want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 4 writes 0 leftover 0 -> UNPROVEN: F0 wrote /work/out/sub/a.json (looked up as any)
+    JOB -> lanes (no WJ trigger)
+dirfd_overlap_read_control   want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 3 writes 0 leftover 0 -> UNPROVEN: F0 wrote /work/out/sub/a.json (looked up as any)
+    JOB -> lanes (no WJ trigger)
+devfd_nooverlap_control      want F1 PROVEN   got PROVEN   pass
+    F1 lane 2 lookups 4 writes 0 leftover 0 -> PROVEN
+    JOB -> lanes (no WJ trigger)
+procself_dirfd               want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat under /proc/<pid> magic link: fd/7/out/a.json
+    JOB -> lanes (no WJ trigger)
+dslash_plain                 want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 1 writes 0 leftover 0 -> UNPROVEN: F0 wrote /tmp/x (looked up as /tmp/x)
+    JOB -> lanes (no WJ trigger)
+devfd_dotdot_symlink         want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 3 writes 0 leftover 0 -> UNPROVEN: F0 wrote /else/out/a.json (looked up as any)
+    JOB -> lanes (no WJ trigger)
+dirfd_dotdot_symlink_control want F1 UNPROVEN got UNPROVEN pass
+    F1 lane 2 lookups 2 writes 0 leftover 0 -> UNPROVEN: F0 wrote /else/out/a.json (looked up as any)
+    JOB -> lanes (no WJ trigger)

@@ -312,19 +312,36 @@ def nextfile(lane, f):   # R10-1: the file whose window comes next in this lane,
     return None
 MOVED, ANYMOVE = {}, [-1]   # CL-A2: path -> the last time it was renamed (either name) or unlinked; [the last time a name that resolved to no path was]
 DEVFD_ABS = re.compile(r'^/dev/(fd/(\d+)|stdin|stdout|stderr)(/.*)?$')
+DEVFD_ANY = re.compile(r'^/dev/(fd|stdin|stdout|stderr)(/|$)')
+DEVFD_REL = re.compile(r'(^|/)(fd|stdin|stdout|stderr)(/|$)')
+
+
+def nodots(path):
+    """slashes collapsed and '.' components dropped; '..' kept (it is resolved by the kernel after symlinks)"""
+    lead = path.startswith('/')
+    parts = [x for x in path.split('/') if x not in ('', '.')]
+    return ('/' if lead else '') + '/'.join(parts)
+
+
 def resolve(path, pid, dfd, t=None, te=None):
-    if path.startswith('/dev/'):   # CR-M0-2 (D2): /dev/fd/N, /dev/stdin|stdout|stderr name an fd: resolved through the fd map, plus the literal path
-        m_ = DEVFD_ABS.match(pp.normpath(path))
-        if m_:
-            e_ = fd_get(pid, int(m_.group(2)) if m_.group(2) else {'stdin': 0, 'stdout': 1, 'stderr': 2}[m_.group(1)])
-            return {('any', '')} if e_ is UNK else {(k_, (v_ + (m_.group(3) or '')) if k_ != 'any' else '') for k_, v_ in e_[0]} | {('p', pp.normpath(path))}
+    if path.startswith('/'): path = nodots(path) or '/'   # CR-M0-12 (R2-4): "//dev/fd/7" is "/dev/fd/7" to the kernel
+    if DEVFD_ANY.match(path):   # CR-M0-2 (D2): /dev/fd/N, /dev/stdin|stdout|stderr name an fd: resolved through the fd map, plus the literal path
+        m_ = DEVFD_ABS.match(path)
+        if not m_: return {('any', '')}   # /dev/fd itself, or a name the fd map cannot place
+        rest = m_.group(3) or ''
+        if '..' in rest.split('/'): return {('any', '')}   # CR-M0-12 (R2-1): a '..' after the fd's directory (a symlink below it moves it)
+        n_ = int(m_.group(2)) if m_.group(2) else {'stdin': 0, 'stdout': 1, 'stderr': 2}[m_.group(1)]
+        if t is not None: fd_touch(pid, n_, t, te if te is not None else t)   # CR-M0-12 (R2-2): I3's overlap rule, as for a dirfd
+        e_ = fd_get(pid, n_)
+        return {('any', '')} if e_ is UNK else {(k_, (v_ + rest) if k_ != 'any' else '') for k_, v_ in e_[0]} | {('p', pp.normpath(path))}
+    if path.startswith('/') and DEVFD_ANY.match(pp.normpath(path)): return {('any', '')}   # CR-M0-12: a '..' that lands in /dev/fd
     if path.startswith('/'):
         n = pp.normpath(path); out = {('p', n)}
         if '/../' in path + '/':   # a path ending in '..' leaves no suffix: it may name any file (conservative)
             sfx = (path + '/').rsplit('../', 1)[1].rstrip('/'); out.add(('s', sfx) if sfx else ('any', ''))
         return out
     c = cwd.get(pid)
-    if dfd == -100 and c: return resolve(pp.join(c, path), pid, -100)
+    if dfd == -100 and c: return resolve(pp.join(c, path), pid, -100, t, te)   # CR-M0-12 (R2-2): t/te passed through
     if '..' in path.split('/') and (dfd >= 0 or not c): return {('any', '')}   # CR-M0-7 (D7): a '..' component with a dirfd, or with an unknown cwd
     if t is not None and dfd >= 0 and path:   # CL-A2: a name relative to a dirfd
         fd_touch(pid, dfd, t, te if te is not None else t); e = fd_get(pid, dfd)   # CR-M0-4 (D4): I3's overlap rule applied to the dirfd
@@ -339,8 +356,11 @@ def resolve(path, pid, dfd, t=None, te=None):
                     if MOVED.get(a_, -1) > topen: return {('any', '')}
                     if a_ in ('/', ''): break
                     a_ = pp.dirname(a_)
-                out.add(('p', pp.normpath(pp.join(d_, path))))
+                j_ = pp.normpath(pp.join(d_, path))
+                if DEVFD_ANY.match(nodots(pp.join(d_, path))) or DEVFD_ANY.match(j_): return {('any', '')}   # CR-M0-12 (R2-3): the join names an fd
+                out.add(('p', j_))
             elif k_ == 's':
+                if DEVFD_REL.search(path): return {('any', '')}   # CR-M0-12: under an unknown directory, fd/N may be /dev/fd/N
                 s_ = path
                 while s_.startswith('./'): s_ = s_[2:]
                 out.add(('s', s_ or path))

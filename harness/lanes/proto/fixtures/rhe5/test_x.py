@@ -8,7 +8,7 @@
 import os, re, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'corpus', 'm0-review'))
 from mklanes import Trace, build, NS
-PROTO = os.path.abspath(sys.argv[1]); OUT = os.path.join('/srv/rhe5-x', os.path.basename(os.path.dirname(os.path.dirname(os.path.dirname(PROTO)))))
+PROTO = os.path.abspath(sys.argv[1]); OUT = os.path.join(sys.argv[2] if len(sys.argv) > 2 else __import__('tempfile').mkdtemp(), os.path.basename(os.path.dirname(os.path.dirname(os.path.dirname(PROTO)))))
 WR = 0o1 | 0o100 | 0o1000
 
 
