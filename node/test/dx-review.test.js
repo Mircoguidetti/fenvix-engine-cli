@@ -130,7 +130,6 @@ test('late-red: a late switch plus a red teardown: pass 2 is taken whole and the
 
 test('late-p2: a file that switches late in pass 2 only: no pass 3, its tests NOT PROVEN, exit 1 (DX-21, DX-26)', T, () => {
   const dir = copy('late-p2');
-  fs.rmSync(`${dir}.second-ran`, { force: true });
   const tr = path.join(dir, 't.jsonl');
   const r = spawnSync(process.execPath, [BIN, 'vitest', 'run', '--det', `--det-trace=${tr}`], { cwd: dir, encoding: 'utf8', env: env(), timeout: 300000 });
   const out = `${r.stdout}\n${r.stderr}`;
@@ -155,17 +154,16 @@ for (const name of ['p1-first', 'p14-exists']) {
 }
 
 test('DX-22 guard: a test outside the late files red in pass 1 keeps the run red', T, () => {
-  // the restore is defeated (the test writes outside the job's tree): pass 2 sees pass 1's file, the guard holds
-  const mark = path.join(require('node:os').tmpdir(), `dx22-guard-${process.pid}`);
-  fs.rmSync(mark, { force: true });
+  // the restore is defeated (the marker is in node_modules, which neither the restore nor DX-28 puts back): pass 2
+  // sees pass 1's marker and passes; the guard holds the red
   const gen = (d) => fs.writeFileSync(path.join(d, 'tests', 'first.test.mjs'), [
-    "import { test, expect } from 'vitest'; import fs from 'node:fs';",
-    `test('red once: the marker outside the tree', () => { const had = fs.existsSync(${JSON.stringify(mark)}); fs.writeFileSync(${JSON.stringify(mark)}, '1'); expect(had).toBe(true); });`,
+    "import { test, expect } from 'vitest'; import fs from 'node:fs'; import path from 'node:path';",
+    "const MARK = path.join(import.meta.dirname, '..', 'node_modules', '.guard-ran');",
+    "test('red once: the marker in node_modules', () => { const had = fs.existsSync(MARK); fs.mkdirSync(path.dirname(MARK), { recursive: true }); fs.writeFileSync(MARK, '1'); expect(had).toBe(true); });",
   ].join('\n'));
   const dir = copy('p1-first');
   gen(dir);
   const r = run('vitest', dir, ['--det']);
-  fs.rmSync(mark, { force: true });
   assert.match(r.out, /pass 2 taken/, r.out.slice(-3000));
   assert.match(r.out, /outside the late files failed in pass 1, under unmixed controls; their red holds/, r.out.slice(-3000));
   assert.equal(r.status, 1, r.out.slice(-3000));
@@ -261,4 +259,28 @@ test('v-fg: a flagged file\'s tests are never stable between serial and 4 lanes'
     .filter((t) => (t.events || []).some((e) => e.o === 'uncontrolled.level0' && /child process file/.test(String(e.v)))).map((t) => t.nodeid));
   assert.ok(flagged.size > 0, 'some file is flagged');
   for (const t of v.tests) if (flagged.has(t.nodeid)) assert.notEqual(t.status, 'stable', JSON.stringify(t));
+});
+
+// ---- the check of 6c8ab43e (new-brain fixtures/dx-check-6c8ab43e, DX-28) ----
+test('x-out: a path pass 1 created outside the run\'s directory is removed before pass 2: equal to plain (DX-28)', T, () => {
+  const out = path.join(TMP, 'x-out-outside');
+  const gen = () => fs.rmSync(out, { recursive: true, force: true });
+  const { dets } = equalToPlain('x-out', { gen });
+  assert.match(dets[0].out, /late switch: pass 2 taken/, dets[0].out.slice(-3000));
+  gen();
+});
+
+test('x-out-mod: pass 1 modified a path outside the run\'s directory: no pass 2, the path named, late tests NOT PROVEN (DX-28)', T, () => {
+  const dir = copy('x-out-mod');
+  const log = path.join(TMP, 'x-out-mod-outside.log');
+  fs.writeFileSync(log, 'before\n');
+  const tr = path.join(dir, 't.jsonl');
+  const r = spawnSync(process.execPath, [BIN, 'vitest', 'run', '--det', `--det-trace=${tr}`], { cwd: dir, encoding: 'utf8', env: env(), timeout: 300000 });
+  const out = `${r.stdout}\n${r.stderr}`;
+  fs.rmSync(log, { force: true });
+  assert.doesNotMatch(out, /pass 2 taken/, out.slice(-3000));
+  assert.match(out, /no pass 2: pass 1 modified or deleted 1 path\(s\) outside the run's directory that existed before it: .*x-out-mod-outside\.log/, out.slice(-3000));
+  assert.equal(r.status, 1, out.slice(-3000));
+  const head = JSON.parse(fs.readFileSync(tr, 'utf8').split('\n')[0]);
+  assert.equal(head.meta.status.not_proven, 1, JSON.stringify(head.meta.status));
 });

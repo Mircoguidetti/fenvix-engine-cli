@@ -429,6 +429,8 @@ function install() {
     Object.defineProperty(g, '__detjsXproc', { value: true });
     try { process.getBuiltinModule = g; } catch { /* read-only */ }
   }
+  // DX-28: pass 1 of a late-switch run records its writes outside the run's directory (src/late-fs.js)
+  try { require('./late-fs').install(); } catch { /* the wrapper then finds none */ }
   const M = require('node:module');
   const realLoad = M._load;
   if (typeof realLoad === 'function' && !realLoad.__detjsXproc) {

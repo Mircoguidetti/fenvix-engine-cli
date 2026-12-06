@@ -251,6 +251,24 @@ function absFileOf(root, nodeid) {
   return path.resolve(root, fileOf(String(nodeid)));
 }
 
+/** The runner report files named by the arguments (absolute): the runner's own writes, rewritten by every pass. */
+function reportPaths(argv, root) {
+  const out = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = String(argv[i]);
+    const m = /^--(?:outputFile(?:\.[\w-]+)?|test-reporter-destination|reporter-options?)(?:=(.*))?$/.exec(a);
+    if (!m) continue;
+    let v = m[1] !== undefined ? m[1] : argv[i + 1];
+    if (v === undefined) continue;
+    v = String(v);
+    for (const part of v.split(',')) {
+      const x = part.includes('=') ? part.slice(part.indexOf('=') + 1) : part;
+      if (x && x !== 'stdout' && x !== 'stderr') out.push(path.resolve(root, x));
+    }
+  }
+  return out;
+}
+
 // ---- the passes ------------------------------------------------------------------------------------------------------
 let current = null; // the running pass's child process
 const FORWARD = ['SIGTERM', 'SIGINT'];
@@ -306,7 +324,8 @@ async function main(cmd, argv) {
     const late1 = path.join(work, 'pass1.jsonl');
     const real1 = path.join(work, 'real1.json');
     fs.writeFileSync(real1, JSON.stringify(known));
-    const env1 = { ...process.env, DETJS_LATE_PASS: '1', DETJS_LATE_FILE: late1, DETJS_XPROC_REAL_FILE: real1 };
+    const fs1 = path.join(work, 'pass1-fs.jsonl');
+    const env1 = { ...process.env, DETJS_LATE_PASS: '1', DETJS_LATE_FILE: late1, DETJS_XPROC_REAL_FILE: real1, DETJS_LATE_FS: fs1, DETJS_LATE_ROOT: root };
     delete env1.DETJS_LATE_INFO_FILE;
     const tb = stamp(tracePath);
     const ob = outcomesPath ? stamp(outcomesPath) : null;
@@ -338,7 +357,27 @@ async function main(cmd, argv) {
       trace1 = keep(tracePath, tb);
       outcomes1 = keep(outcomesPath, ob);
       for (const k of [trace1, outcomes1, tracePath, outcomesPath]) if (k) snap.skip.push(k);
+    }
+    // DX-28: outside the run's directory, what pass 1 created goes; what it modified or deleted cannot be put back,
+    // and then there is no pass 2 (decided before the restore: pass 1 is then the run, with its outputs)
+    let created = [];
+    if (!service && !restoreWhy) {
+      const own = [cachePath && path.dirname(cachePath), tracePath, outcomesPath, trace1, outcomes1, ...reportPaths(argv, root)].filter(Boolean);
+      const mine = (p) => own.some((o) => p === o || p.startsWith(o + path.sep)) || p.split(path.sep).includes('.detjs');
+      const got = require('./late-fs').readFs(fs1);
+      const changed = got.modified.filter((p) => !mine(p));
+      created = got.created.filter((p) => !mine(p));
+      if (changed.length) {
+        restoreWhy = `pass 1 modified or deleted ${changed.length} path(s) outside the run's directory that existed before it: ${changed.slice(0, 5).join(', ')}${changed.length > 5 ? ` (+${changed.length - 5})` : ''}`;
+      }
+    }
+    if (!service && !restoreWhy) {
       try { restore(snap); } catch (e) { restoreWhy = `the job's tree could not be restored (${e && (e.code || e.message)})`; }
+    }
+    if (!service && !restoreWhy) {
+      for (const p of created.sort((a, b) => b.length - a.length)) {
+        try { fs.rmSync(p, { recursive: true, force: true }); } catch (e) { restoreWhy = `a path pass 1 created outside the run's directory could not be removed: ${p} (${e && (e.code || e.message)})`; break; }
+      }
     }
     if (service || restoreWhy) {
       // pass 1 is the run: its trace and outcomes go back to the user's names
@@ -366,7 +405,7 @@ async function main(cmd, argv) {
     const infoPath = path.join(work, 'info.json');
     fs.writeFileSync(real2, JSON.stringify(all));
     fs.writeFileSync(infoPath, JSON.stringify(info));
-    const env2 = { ...process.env, DETJS_LATE_PASS: '2', DETJS_LATE_FILE: late2, DETJS_XPROC_REAL_FILE: real2, DETJS_LATE_INFO_FILE: infoPath };
+    const env2 = { ...process.env, DETJS_LATE_FS: '', DETJS_LATE_PASS: '2', DETJS_LATE_FILE: late2, DETJS_XPROC_REAL_FILE: real2, DETJS_LATE_INFO_FILE: infoPath };
     const p2 = await runPass(cmd, argv, root, env2);
     if (p2.error) return passFailed('pass 2', p2);
     if (p2.signal) return { signal: p2.signal };

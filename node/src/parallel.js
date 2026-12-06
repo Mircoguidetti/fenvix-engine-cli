@@ -1096,6 +1096,6 @@ function collect(root, dir, keysIn, plan, { shared, planned, write = true } = {}
 }
 
 module.exports = {
-  PLACEMENT_VARS, workerCount, defaultWorkers, resolveWorkers, makePlan, readReplay, writeRunPlan, enter, leave, markDone, isFinished, installFootprint, skipDirs, footprintSkip,
+  PLACEMENT_VARS, workerCount, defaultWorkers, resolveWorkers, makePlan, readReplay, writeRunPlan, enter, leave, markDone, isFinished, installFootprint, skipDirs, footprintSkip, footprintSkipCandidates,
   carriedBefore, carriedAfter, collect, loadState, statePath, hazards, declaredNotShared,
 };

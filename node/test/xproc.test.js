@@ -249,8 +249,9 @@ for (const runner of Object.keys(RUNNERS).filter((r) => SELECT.includes(r))) {
     }
 
     test('X-dyn: child_process imported in a test body; real from its first child (C), and for the next tests', T, () => {
-      // in a body: a dynamic import (ES modules), a require (CommonJS files: Jest runs no import() without VM modules)
-      const dyn = R.esm ? "const cp = await import('node:child_process');" : "const cp = require('node:child_process');";
+      // in a body: a dynamic import (ES modules), a require (CommonJS files: Jest runs no import() without VM modules).
+      // DX-27: the require is not a literal: a literal one is decided before load by the static scan (DX-24, below)
+      const dyn = R.esm ? "const cp = await import('node:child_process');" : "const cp = require(['node:child', 'process'].join('_'));";
       const body = [R.head, R.child, PROBES,
         R.t('X-dyn spawn then clock', `${dyn} cp.spawnSync(process.execPath, ['-e', '1']); ${CHECKS.X2}`),
         R.t('X-dyn next test pid', `${dyn} ${CHECKS.X1a}`)].join('\n');
@@ -260,6 +261,21 @@ for (const runner of Object.keys(RUNNERS).filter((r) => SELECT.includes(r))) {
       assert.equal(r.flagged.length, 1, (r.flagged.why || []).join('\n'));
       assert.match(r.flagged.why.join('\n'), /second line C/);
     });
+
+    if (!R.esm) {
+      test('X-dyn-literal: a literal require of child_process in a test body is decided before load by the scan (DX-24, DX-27)', T, () => {
+        const dyn = "const cp = require('node:child_process');";
+        const body = [R.head, R.child, PROBES,
+          R.t('X-dyn-literal spawn then clock', `${dyn} cp.spawnSync(process.execPath, ['-e', '1']); ${CHECKS.X2}`),
+          R.t('X-dyn-literal next test pid', `${dyn} ${CHECKS.X1a}`)].join('\n');
+        const dir = project(runner, 'xdynlit', { [`tests/dyn${R.ext}`]: body });
+        const r = run(runner, dir, [`--det-cache=${path.join(dir, '.cache')}`]);
+        allPassed(r, ['X-dyn-literal spawn then clock', 'X-dyn-literal next test pid']);
+        assert.equal(r.flagged.length, 1, (r.flagged.why || []).join('\n'));
+        assert.match(r.flagged.why.join('\n'), /statically imported/);
+        assert.doesNotMatch(r.out, /late switch/, r.out.slice(-2000));
+      });
+    }
   });
 }
 
