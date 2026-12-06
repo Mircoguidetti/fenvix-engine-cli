@@ -121,17 +121,19 @@ if [ -n "${SCAN:-}" ]; then
     VFROM=$LFROM unshare -m -p -f -n --propagation private bash $H/run_lane_m.sh f$k$sfx fresh > /lanes/lf$k$sfx.log 2>&1 &
     local pp=$!; while [ ! -s $F/ns ] && kill -0 $pp 2>/dev/null; do sleep 0.1; done; touch $F/go; wait $pp
     for d in $F/root $F/pg/img; do umount -R $d 2>/dev/null; done; rm -rf $F/u $F/w $F/pg $F/root; }
+  nrun(){ jobs -rp | grep -vxc "${E1SP:-none}"; }   # the running fresh lanes (E1's scratch server is a job of this shell too)
+  fwait(){ for p in $(jobs -rp); do [ "$p" = "${E1SP:-}" ] || wait $p; done; }
   NF=$(python3 -c "import json; print(len(json.load(open('/lanes/keys.json'))))")
   for k in $(seq 1 $((NF-1))); do
-    fresh $k & while [ $(jobs -rp | wc -l) -ge ${SCANPAR:-3} ]; do sleep 0.5; done
-  done; wait
+    fresh $k & while [ $(nrun) -ge ${SCANPAR:-3} ]; do sleep 0.5; done
+  done; fwait
   phase fresh
   if [ -n "${E1:-}" ] && [ -n "${E1_SCRATCH:-}" ]; then   # E1: e1 on every cut, then b-rows' replay lanes and the cut again
     python3 $H/scan_e1.py /lanes $O pass1 > $O/scan-e1.txt 2>&1; phase e1-pass1
     python3 $H/scan_e1.py /lanes $O candidates >> $O/scan-e1.txt 2>&1
     for f in $O/brows-assign/*; do [ -e "$f" ] || continue
-      fresh $(basename $f) b & while [ $(jobs -rp | wc -l) -ge ${SCANPAR:-3} ]; do sleep 0.5; done
-    done; wait; phase brows
+      fresh $(basename $f) b & while [ $(nrun) -ge ${SCANPAR:-3} ]; do sleep 0.5; done
+    done; fwait; phase brows
     python3 $H/scan_e1.py /lanes $O pass2 >> $O/scan-e1.txt 2>&1; phase e1-pass2
   fi
 fi
