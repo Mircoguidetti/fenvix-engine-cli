@@ -1,0 +1,27 @@
+== fx9update (patched rule, FIX_UPDATE): slices [['A'], ['C_upd', 'C_onc']]
+  lane 1: counters moved: public.members2
+  lane 2: counters moved: public.members2
+-- pass 1
+  cut 2 (pass 1): D_2 = public.members2 (2 lane-version, 0 start-version rows)
+    public.members2        READS   slice 2: key-setting UPDATE of ['email'] on a relation with differing rows (reviewer fix) | update members2 set email = 'dan@x.io' where id = 302;
+        CLEARED slice 2: the INSERT ran on both copies without a key error (P2-B2) | insert into members2 (id, email) values (302, 'carol@x.io');
+        CLEARED slice 2: id in ['302'] matches no differing row (Postgres, both copies) | update members2 set email = 'dan@x.io' where id = 302;
+        READS   slice 2: key-setting UPDATE of ['email'] on a relation with differing rows (reviewer fix) | update members2 set email = 'dan@x.io' where id = 302;
+        CLEARED slice 2: id in ['302'] matches no differing row (Postgres, both copies) | select case when count(*) = 0 then 'RESULT C_upd PASS' else 'RESULT C_upd FAIL' end from members2 wh
+        READS   slice 2: the INSERT on a copy: SQLSTATE 23505 (P2-B2) | insert into members2 (id, email) values (303, 'BOB@x.io') on conflict do nothing;
+        CLEARED slice 2: id in ['303'] matches no differing row (Postgres, both copies) | select case when count(*) = 1 then 'RESULT C_onc PASS' else 'RESULT C_onc FAIL' end from members2 wh
+    => residual rows -> not held (b-rows not exercised here): serial path
+-- final: every cut judged again on the final pass (P2-B1); lanes re-run in pass 2: -
+  cut 2 (final): D_2 = public.members2 (2 lane-version, 0 start-version rows)
+    public.members2        READS   slice 2: key-setting UPDATE of ['email'] on a relation with differing rows (reviewer fix) | update members2 set email = 'dan@x.io' where id = 302;
+        CLEARED slice 2: the INSERT ran on both copies without a key error (P2-B2) | insert into members2 (id, email) values (302, 'carol@x.io');
+        CLEARED slice 2: id in ['302'] matches no differing row (Postgres, both copies) | update members2 set email = 'dan@x.io' where id = 302;
+        READS   slice 2: key-setting UPDATE of ['email'] on a relation with differing rows (reviewer fix) | update members2 set email = 'dan@x.io' where id = 302;
+        CLEARED slice 2: id in ['302'] matches no differing row (Postgres, both copies) | select case when count(*) = 0 then 'RESULT C_upd PASS' else 'RESULT C_upd FAIL' end from members2 wh
+        READS   slice 2: the INSERT on a copy: SQLSTATE 23505 (P2-B2) | insert into members2 (id, email) values (303, 'BOB@x.io') on conflict do nothing;
+        CLEARED slice 2: id in ['303'] matches no differing row (Postgres, both copies) | select case when count(*) = 1 then 'RESULT C_onc PASS' else 'RESULT C_onc FAIL' end from members2 wh
+    => residual rows -> not held (b-rows not exercised here): serial path
+-- outcome per file: the lane result is used only when every cut up to its slice holds
+  A         serial PASS  lane PASS  used: lane        
+  C_upd     serial FAIL  lane PASS  used: serial path 
+  C_onc     serial FAIL  lane PASS  used: serial path 

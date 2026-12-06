@@ -1,0 +1,16 @@
+== fx3hidden: slices [['A'], ['C_part', 'C_rls', 'C_sp', 'C_fk']]
+  lane 1: relations whose counters moved: public.events_other, public.members, public.notes, public.tenants, s1.items
+  lane 2: relations whose counters moved: public.docs, public.events_acme, public.events_other, public.members, public.notes, public.tenants, s1.items
+-- pass 1, e1 per cut, as the plan states it (statements on D_k's relations, every later slice)
+  cut 2 (pass 1): D_2 = public.events_other (1 differing rows), public.members (1 differing rows), public.notes (1 differing rows), s1.items (1 differing rows)
+    public.events_other      no statement of a later slice names it -> CLEARED
+    public.members           no statement of a later slice names it -> CLEARED
+    public.notes             no statement of a later slice names it -> CLEARED
+    s1.items                 no statement of a later slice names it -> CLEARED
+    => HELD by e1 (residual empty)
+-- outcome per file: serial against the lane (final pass)
+  A        serial PASS  lane PASS  
+  C_part   serial FAIL  lane PASS  FALSE GREEN
+  C_rls    serial FAIL  lane PASS  FALSE GREEN
+  C_sp     serial FAIL  lane PASS  FALSE GREEN
+  C_fk     serial FAIL  lane PASS  FALSE GREEN

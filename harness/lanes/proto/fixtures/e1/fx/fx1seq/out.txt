@@ -1,0 +1,30 @@
+== fx1seq: slices [['A'], ['B'], ['C']]
+  lane 1: relations whose counters moved: public.items
+  lane 2: relations whose counters moved: public.items
+  lane 3: relations whose counters moved: public.items
+-- pass 1, e1 per cut, as the plan states it (statements on D_k's relations, every later slice)
+  cut 2 (pass 1): D_2 = public.items_id_seq
+    public.items_id_seq      READS   slice 2: INSERT leaves id to nextval (MF5) | insert into items (owner) values ('b');
+    public.items_id_seq      READS   slice 2: INSERT leaves id to nextval (MF5) | insert into items (owner) values ('b');
+    public.items_id_seq      READS   slice 2: INSERT leaves id to nextval (MF5) | insert into items (owner) values ('b');
+    => residual sequences only -> b-seq
+  cut 3 (pass 1): D_3 = public.items (3 differing rows), public.items_id_seq
+    public.items             CLEARED slice 3: id IN ['8'], disjoint from the differing rows (R2-5) | select case when count(*) = 0 then 'RESULT C PASS' else 'RESULT C FAIL' end from items where id = 8;
+    public.items_id_seq      no statement of a later slice names it -> CLEARED
+    => HELD by e1 (residual empty)
+-- b-seq pass 2 (R2-3): slice k again from fresh, setval to fresh + sum of pass-1 advances of slices < k
+  cut 2: public.items_id_seq setval 5; lane 2 start ('5', 'true'), lane 1 final end ('5', 'true') -> equal: HELD
+-- the plan does not re-judge later cuts on the pass-2 ends; the same cuts re-judged on the final pass, for comparison:
+  cut 2 (re-judged on final pass): D_2 = public.items_id_seq
+    public.items_id_seq      READS   slice 2: INSERT leaves id to nextval (MF5) | insert into items (owner) values ('b');
+    public.items_id_seq      READS   slice 2: INSERT leaves id to nextval (MF5) | insert into items (owner) values ('b');
+    public.items_id_seq      READS   slice 2: INSERT leaves id to nextval (MF5) | insert into items (owner) values ('b');
+    => residual sequences only -> b-seq
+  cut 3 (re-judged on final pass): D_3 = public.items (3 differing rows), public.items_id_seq
+    public.items             READS   slice 3: id = a differing row's value ['8'] | select case when count(*) = 0 then 'RESULT C PASS' else 'RESULT C FAIL' end from items where id = 8;
+    public.items_id_seq      no statement of a later slice names it -> CLEARED
+    => residual rows -> b-rows (or not used)
+-- outcome per file: serial against the lane (final pass)
+  A        serial PASS  lane PASS  
+  B        serial PASS  lane PASS  
+  C        serial FAIL  lane PASS  FALSE GREEN

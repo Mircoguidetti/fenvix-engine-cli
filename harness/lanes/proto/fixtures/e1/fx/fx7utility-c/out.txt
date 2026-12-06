@@ -1,0 +1,10 @@
+== fx7utility_c: slices [['A'], ['C']]
+  lane 1: relations whose counters moved: public.limits
+  lane 2: relations whose counters moved: public.limits, public.orders
+-- pass 1, e1 per cut, as the plan states it (statements on D_k's relations, every later slice)
+  cut 2 (pass 1): D_2 = public.limits (1 differing rows)
+    public.limits            no statement of a later slice names it -> CLEARED
+    => HELD by e1 (residual empty)
+-- outcome per file: serial against the lane (final pass)
+  A        serial PASS  lane PASS  
+  C        serial FAIL  lane PASS  FALSE GREEN

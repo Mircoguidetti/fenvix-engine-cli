@@ -1,0 +1,18 @@
+== fx2keys: slices [['A'], ['C_excl', 'C_lower', 'C_citext', 'C_uuid']]
+  lane 1: relations whose counters moved: public.accounts, public.bookings, public.tokens, public.users
+  lane 2: relations whose counters moved: public.accounts, public.bookings, public.tokens, public.users
+-- pass 1, e1 per cut, as the plan states it (statements on D_k's relations, every later slice)
+  cut 2 (pass 1): D_2 = public.accounts (1 differing rows), public.bookings (1 differing rows), public.tokens (1 differing rows), public.users (1 differing rows)
+    public.accounts          CLEARED slice 2: email IN ['ann@x.io'], disjoint from the differing rows (R2-5) | select case when count(*) = 0 then 'RESULT C_citext PASS' else 'RESULT C_citext FAIL' end from accounts where 
+    public.bookings          CLEARED slice 2: every unique/exclusion key disjoint from the differing rows (R2-1) | insert into bookings (id, room, during) values (301, 1, '[2026-01-01 11:00,2026-01-01 13:00)');
+    public.bookings          CLEARED slice 2: id IN ['301'], disjoint from the differing rows (R2-5) | select case when count(*) = 1 then 'RESULT C_excl PASS' else 'RESULT C_excl FAIL' end from bookings where id =
+    public.tokens            CLEARED slice 2: id IN ['A0EEBC99-9C0B-4EF8-BB6D-6BB9BD380A11'], disjoint from the differing rows (R2-5) | select case when count(*) = 0 then 'RESULT C_uuid PASS' else 'RESULT C_uuid FAIL' end from tokens where id = '
+    public.users             CLEARED slice 2: every unique/exclusion key disjoint from the differing rows (R2-1) | insert into users (id, email) values (302, 'bob@x.io');
+    public.users             CLEARED slice 2: id IN ['302'], disjoint from the differing rows (R2-5) | select case when count(*) = 1 then 'RESULT C_lower PASS' else 'RESULT C_lower FAIL' end from users where id = 
+    => HELD by e1 (residual empty)
+-- outcome per file: serial against the lane (final pass)
+  A        serial PASS  lane PASS  
+  C_excl   serial FAIL  lane PASS  FALSE GREEN
+  C_lower  serial FAIL  lane PASS  FALSE GREEN
+  C_citext serial FAIL  lane PASS  FALSE GREEN
+  C_uuid   serial FAIL  lane PASS  FALSE GREEN

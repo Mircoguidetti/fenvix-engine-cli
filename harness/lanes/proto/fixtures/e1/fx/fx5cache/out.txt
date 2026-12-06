@@ -1,0 +1,27 @@
+== fx5cache: slices [['A'], ['B'], ['C']]
+  lane 1: relations whose counters moved: public.items
+  lane 2: relations whose counters moved: public.items
+  lane 3: relations whose counters moved: public.items
+-- pass 1, e1 per cut, as the plan states it (statements on D_k's relations, every later slice)
+  cut 2 (pass 1): D_2 = public.items_id_seq
+    public.items_id_seq      READS   slice 2: INSERT leaves id to nextval (MF5) | insert into items (owner) values ('b');
+    public.items_id_seq      READS   slice 3: INSERT leaves id to nextval (MF5) | insert into items (owner) values ('c');
+    => residual sequences only -> b-seq
+  cut 3 (pass 1): D_3 = public.items_id_seq
+    public.items_id_seq      READS   slice 3: INSERT leaves id to nextval (MF5) | insert into items (owner) values ('c');
+    => residual sequences only -> b-seq
+-- b-seq pass 2 (R2-3): slice k again from fresh, setval to fresh + sum of pass-1 advances of slices < k
+  cut 2: public.items_id_seq setval 10; lane 2 start ('10', 'true'), lane 1 final end ('10', 'true') -> equal: HELD
+  cut 3: public.items_id_seq setval 19; lane 3 start ('19', 'true'), lane 2 final end ('20', 'true') -> differ: fails closed
+-- the plan does not re-judge later cuts on the pass-2 ends; the same cuts re-judged on the final pass, for comparison:
+  cut 2 (re-judged on final pass): D_2 = public.items_id_seq
+    public.items_id_seq      READS   slice 2: INSERT leaves id to nextval (MF5) | insert into items (owner) values ('b');
+    public.items_id_seq      READS   slice 3: INSERT leaves id to nextval (MF5) | insert into items (owner) values ('c');
+    => residual sequences only -> b-seq
+  cut 3 (re-judged on final pass): D_3 = public.items_id_seq
+    public.items_id_seq      READS   slice 3: INSERT leaves id to nextval (MF5) | insert into items (owner) values ('c');
+    => residual sequences only -> b-seq
+-- outcome per file: serial against the lane (final pass)
+  A        serial PASS  lane PASS  
+  B        serial PASS  lane PASS  
+  C        serial PASS  lane PASS  

@@ -172,6 +172,39 @@ def judge_boundary(held, why, items_lane, items_verif, before, after, cat, db='a
     return False, '%s; read-set: %s' % (why, '; '.join(reasons))
 
 
+def dumped(d):
+    """A fulldump.sh directory as {(db, relation): content}: each relation's COPY text and each sequence's line."""
+    out = {}
+    for n in sorted(os.listdir(d)):
+        if n.endswith('.copy'):
+            db, rel = n[:-5].split('.', 1); out[(db, rel)] = open(os.path.join(d, n), 'rb').read()
+        elif n.endswith('.sequences.txt'):
+            db = n[:-len('.sequences.txt')]
+            for l in open(os.path.join(d, n), errors='replace').read().split('\n'):
+                if '|' in l: out[(db, l.split('|', 1)[0])] = l.encode()
+    return out
+
+
+def e1_cli(path):
+    """e1 CUT.json: the verdict of one cut as JSON (held, why, items). The cut: lane k-1's end dump against lane k's start
+    dump (fulldump.sh directories), judged over the later slices (each with its statement log and its counters before and
+    after). Before e1 (work order step 3) this applies the relation-level rule above, slice by slice."""
+    c = json.load(open(path))
+    a, b = dumped(c['end_dump']), dumped(c['start_dump'])
+    diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+    items = {}
+    for s in c['slices']:
+        for name, kind, r in per_item(diff, ','.join(c['dbs']), s['before'], s['after'], c['catalog']):
+            it = items.setdefault(name, {'item': name, 'kind': kind, 'verdict': 'CLEARED', 'why': None})
+            if r and it['verdict'] != 'READS': it.update(verdict='READS', why='slice %d: %s' % (s['slice'], r))
+    reads = [i for i in items.values() if i['verdict'] == 'READS']
+    print(json.dumps({'k': c['k'], 'rule': 'relation-level', 'held': not reads,
+                      'why': '; '.join(i['why'] for i in reads) or ('no differing item' if not diff else 'every differing item proven unread'),
+                      'items': list(items.values())}))
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['e1']:
+    e1_cli(sys.argv[2]); sys.exit(0)
 if __name__ == '__main__':
     cmd, host, port, user, db = sys.argv[1:6]
     f = {'stats': stats, 'catalog': catalog}[cmd]

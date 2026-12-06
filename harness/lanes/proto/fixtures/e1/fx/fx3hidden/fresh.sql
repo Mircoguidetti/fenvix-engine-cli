@@ -1,0 +1,16 @@
+do $$ begin create role app_user login; exception when duplicate_object then null; end $$;
+create table events (id int, tenant text not null) partition by list (tenant);
+create table events_acme partition of events for values in ('acme');
+create table events_other partition of events default;
+create table members (usr text not null, tenant text not null, primary key (usr, tenant));
+create table docs (id int primary key, tenant text not null, body text);
+insert into docs values (1, 'acme', 'q3 plan');
+alter table docs enable row level security;
+create policy docs_member on docs using (tenant in (select m.tenant from members m where m.usr = current_setting('app.uid', true)));
+grant select on docs, members to app_user;
+create schema s1;
+create table s1.items (id int primary key, owner text);
+create table public.items (id int primary key, owner text);
+create table tenants (id text primary key);
+insert into tenants values ('shared');
+create table notes (id int primary key, tenant_id text not null references tenants(id));

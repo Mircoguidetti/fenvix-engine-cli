@@ -1,0 +1,10 @@
+== fx4order: slices [['A'], ['C']]
+  lane 1: relations whose counters moved: public.plans
+  lane 2: relations whose counters moved: public.plans
+-- pass 1, e1 per cut, as the plan states it (statements on D_k's relations, every later slice)
+  cut 2 (pass 1): D_2 = public.plans (0 differing rows, order only)
+    public.plans             CLEARED slice 2: no differing row in public.plans | select case when name = 'basic' then 'RESULT C PASS' else 'RESULT C FAIL' end from plans where tenant = 'share
+    => HELD by e1 (residual empty)
+-- outcome per file: serial against the lane (final pass)
+  A        serial PASS  lane PASS  
+  C        serial FAIL  lane PASS  FALSE GREEN

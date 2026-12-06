@@ -1,0 +1,14 @@
+== fx8lock (patched rule): slices [['A'], ['C']]
+  lane 1: counters moved: public.ledger
+  lane 2: counters moved: public.ledger
+-- pass 1
+  cut 2 (pass 1): D_2 = public.ledger (1 lane-version, 0 start-version rows)
+    public.ledger          CLEARED (2 statement verdicts, e.g. the INSERT ran on both copies without a key error (P2-B2))
+    => HELD by e1 (residual empty)
+-- final: every cut judged again on the final pass (P2-B1); lanes re-run in pass 2: -
+  cut 2 (final): D_2 = public.ledger (1 lane-version, 0 start-version rows)
+    public.ledger          CLEARED (2 statement verdicts, e.g. the INSERT ran on both copies without a key error (P2-B2))
+    => HELD by e1 (residual empty)
+-- outcome per file: the lane result is used only when every cut up to its slice holds
+  A         serial PASS  lane PASS  used: lane        
+  C         serial PASS  lane PASS  used: lane        

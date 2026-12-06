@@ -1,0 +1,12 @@
+== fx8lock: slices [['A'], ['C']]
+  lane 1: relations whose counters moved: public.ledger
+  lane 2: relations whose counters moved: public.ledger
+-- pass 1, e1 per cut, as the plan states it (statements on D_k's relations, every later slice)
+  cut 2 (pass 1): D_2 = public.ledger (1 differing rows)
+    public.ledger            READS   slice 2: reference outside a resolved scope (doubt) | lock table ledger in share row exclusive mode;
+    public.ledger            CLEARED slice 2: every unique/exclusion key disjoint from the differing rows (R2-1) | insert into ledger (id, owner) values (3, 'c');
+    public.ledger            CLEARED slice 2: owner IN ['c'], disjoint from the differing rows (R2-5) | select case when count(*) = 1 then 'RESULT C PASS' else 'RESULT C FAIL' end from ledger where owner = 'c';
+    => residual rows -> b-rows (or not used)
+-- outcome per file: serial against the lane (final pass)
+  A        serial PASS  lane PASS  
+  C        serial PASS  lane PASS  

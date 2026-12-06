@@ -1,0 +1,24 @@
+== fx1seq (patched rule): slices [['A'], ['B'], ['C']]
+  lane 1: counters moved: public.items
+  lane 2: counters moved: public.items
+  lane 3: counters moved: public.items
+-- pass 1
+  cut 2 (pass 1): D_2 = public.items_id_seq
+    public.items_id_seq    READS   slice 2: INSERT leaves id to nextval (MF5) | insert into items (owner) values ('b');
+    => residual sequences only -> b-seq
+  cut 3 (pass 1): D_3 = public.items (3 lane-version, 0 start-version rows), public.items_id_seq
+    public.items           CLEARED (1 statement verdicts, e.g. id in ['8'] matches no differing row (Postgres, both copies))
+    public.items_id_seq    READS   slice 3: default of touched public.items names it (P2-B3) | (catalog)
+    => residual sequences only -> b-seq
+  cut 2: b-seq pass 2, public.items_id_seq placed at 5 values consumed (I1)
+  cut 3: b-seq pass 2, public.items_id_seq placed at 8 values consumed (I1)
+-- final: every cut judged again on the final pass (P2-B1); lanes re-run in pass 2: [2, 3]
+  cut 2 (final): D_2 = empty
+    => held by the fingerprint
+  cut 3 (final): D_3 = public.items (3 lane-version, 0 start-version rows)
+    public.items           READS   slice 3: no conjunct excludes every differing row (P2-B2) | select case when count(*) = 0 then 'RESULT C PASS' else 'RESULT C FAIL' end from items where id = 8;
+    => residual rows -> not held (b-rows not exercised here): serial path
+-- outcome per file: the lane result is used only when every cut up to its slice holds
+  A         serial PASS  lane PASS  used: lane        
+  B         serial PASS  lane PASS  used: lane        
+  C         serial FAIL  lane PASS  used: serial path 

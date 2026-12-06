@@ -1,0 +1,23 @@
+== fx3hidden (patched rule): slices [['A'], ['C_part', 'C_rls', 'C_sp', 'C_fk']]
+  lane 1: counters moved: public.events_other, public.members, public.notes, public.tenants, s1.items
+  lane 2: counters moved: public.docs, public.events_acme, public.events_other, public.members, public.notes, public.tenants, s1.items
+-- pass 1
+  cut 2 (pass 1): D_2 = public.events_other (1 lane-version, 0 start-version rows), public.members (1 lane-version, 0 start-version rows), public.notes (1 lane-version, 0 start-version rows), s1.items (1 lane-version, 0 start-version rows)
+    public.events_other    READS   slice 2: no conjunct excludes every differing row (P2-B2) | select case when count(*) = 0 then 'RESULT C_part PASS' else 'RESULT C_part FAIL' end from events;
+    public.members         READS   slice 2: policy of touched public.docs names it (P2-B3) | (catalog)
+    public.notes           READS   slice 2: DELETE on parent public.tenants: 1 differing child row(s) carry the key (P2-B5) | delete from tenants where id = 'shared';
+    s1.items               READS   slice 2: no conjunct excludes every differing row (P2-B2) | select case when count(*) = 0 then 'RESULT C_sp PASS' else 'RESULT C_sp FAIL' end from items;
+    => residual rows -> not held (b-rows not exercised here): serial path
+-- final: every cut judged again on the final pass (P2-B1); lanes re-run in pass 2: -
+  cut 2 (final): D_2 = public.events_other (1 lane-version, 0 start-version rows), public.members (1 lane-version, 0 start-version rows), public.notes (1 lane-version, 0 start-version rows), s1.items (1 lane-version, 0 start-version rows)
+    public.events_other    READS   slice 2: no conjunct excludes every differing row (P2-B2) | select case when count(*) = 0 then 'RESULT C_part PASS' else 'RESULT C_part FAIL' end from events;
+    public.members         READS   slice 2: policy of touched public.docs names it (P2-B3) | (catalog)
+    public.notes           READS   slice 2: DELETE on parent public.tenants: 1 differing child row(s) carry the key (P2-B5) | delete from tenants where id = 'shared';
+    s1.items               READS   slice 2: no conjunct excludes every differing row (P2-B2) | select case when count(*) = 0 then 'RESULT C_sp PASS' else 'RESULT C_sp FAIL' end from items;
+    => residual rows -> not held (b-rows not exercised here): serial path
+-- outcome per file: the lane result is used only when every cut up to its slice holds
+  A         serial PASS  lane PASS  used: lane        
+  C_part    serial FAIL  lane PASS  used: serial path 
+  C_rls     serial FAIL  lane PASS  used: serial path 
+  C_sp      serial FAIL  lane PASS  used: serial path 
+  C_fk      serial FAIL  lane PASS  used: serial path 

@@ -26,6 +26,11 @@ set -u
 n=$1; MODE=$2; S=/lanes/$n; R=$S/root; H=$(cd $(dirname $0) && pwd)
 . $H/${APP:-rekey}/testenv.sh; . $H/${APP:-rekey}/app.sh   # APIDIR from the caller wins (a probe fixture project for P4)
 export FP_USER=$DBUSER FP_PASSWORD=$DBPASS FP_DB=$DBMAINT READSET_DB=$DBNAME
+# E1 (the e1 switch, new-brain specs/20261205-e1-readset.md work 2): the lane logs and dumps e1 judges from. Unset: nothing
+# below changes. Taken from scan-b's RL4/RL5 runner (8f5ac037f, 39eca7c0b): every harness connection is named (I3), the
+# lane Postgres logs every statement and every nested statement as JSON outside PGDATA (I4, R2-12, R2-13), and every reset
+# hold's copy is dumped in full (P2-B4: fulldump.sh, fdump-<key>).
+[ -n "${E1:-}" ] && export PGAPPNAME=fenvix-harness
 PG=${PGSRC:-/srv/s0/pg}
 SUEX=$(cat $PG/suexec 2>/dev/null || echo su-exec); PGD=$(cat $PG/pgdata 2>/dev/null || echo /var/lib/postgresql/data)   # from pgcopy.sh: the image's own
 sh $H/mklane.sh $n
@@ -101,6 +106,8 @@ snapfp_after(){ # KEY : after the release: the copy recovers to the stop LSN, th
   chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/lib/postgresql/$(cat $PG/major 2>/dev/null)/bin $SUEX postgres postgres -D $c -c listen_addresses=127.0.0.1 -p 15433 -c unix_socket_directories=/tmp -c hot_standby=off >> $S/rsnap-$k.log 2>&1 & cp=$!
   for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15433 && break; kill -0 $cp 2>/dev/null || break; sleep 0.05; done
   FP_ITEMS=$S/.rfp-$k.items python3 $H/svcfp.py 15433 $S/jobstart-fn.txt > $S/.rfp-$k.txt 2>&1
+  # E1 (P2-B4): every user relation and sequence of the copy, in full (fulldump.sh, scan-b RL4), both sides of every cut
+  [ -n "${E1:-}" ] && DBNAME=$DBNAME DBUSER=$DBUSER DBPASS=$DBPASS bash $H/fulldump.sh $k $S/.fdump-$k 15433
   # CAPDUMP (cap probe harness, patch P3): "KEY[:rel,rel...] ..." names holds; at a named hold the copy's relations
   # (the listed ones, else every user relation of the job's databases) are dumped, one sorted text row per line, to
   # rdump-KEY/<db>.<relation>.txt, before the copy goes. Unset: nothing is dumped.
@@ -112,6 +119,7 @@ snapfp_after(){ # KEY : after the release: the copy recovers to the stop LSN, th
     done; done
   kill -INT $cp 2>/dev/null; wait $cp 2>/dev/null; umount $C 2>/dev/null; rm -rf $C $D/ru-$k $D/rw-$k
   [ -e $S/.rfp-$k.items ] && mv $S/.rfp-$k.items $S/rfp-$k.items; [ -d $S/.rdump-$k ] && mv $S/.rdump-$k $S/rdump-$k
+  [ -d $S/.fdump-$k ] && mv $S/.fdump-$k $S/fdump-$k && mv $S/.fdump-$k.ms $S/fdump-$k.ms   # E1
   mv $S/.rfp-$k.txt $S/rfp-$k.txt   # finding 4: written under temporary names, then renamed
   echo "after-part (copy server, svcfp, CAPDUMP, teardown): $(( ($(date +%s%N)-t)/1000000 )) ms" >> $S/rsnap-$k.log; }
 mark(){ { [ "$MODE" = wj ] || [ -n "${NODB:-}" ]; } && return 0; python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX);s.connect(sys.argv[1]);s.sendall(b'mark\n');print(s.recv(1<<20).decode().strip())" $S/proxy.sock > $1 2>&1; }
@@ -131,6 +139,11 @@ if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project w
   python3 $H/lane_hba.py $PG/pg_hba.orig "$(cat $PG/gateway)" > $S/pg_hba.lane 2> $S/pg_hba.err && cat $S/pg_hba.lane > $D/img$PGD/pg_hba.conf || \
     { echo "lane pg_hba not decided: $(cat $S/pg_hba.err)" > $S/error; echo nodb > $S/main-exit; exit 1; }
   PGLOG=""; [ "$MODE" = lane ] && [ -n "${C1:-}" ] && [ -z "${SCAN:-}" ] && PGLOG="-c log_statement=all -c log_line_prefix=%m_[%p]_"   # Probe Q: the query that read a differing relation
+  if [ -n "${E1:-}" ]; then   # E1: scan-b RL4 + RL5 settings, the log outside PGDATA (39eca7c0b: the copies never carry it)
+    PGLOG="-c log_statement=all -c log_parameter_max_length=-1 -c log_destination=jsonlog -c logging_collector=on -c log_directory=/var/log/fenvix-pg -c log_filename=pg -c log_rotation_size=0 -c log_rotation_age=0"
+    PGLOG="$PGLOG -c shared_preload_libraries=auto_explain -c auto_explain.log_min_duration=0 -c auto_explain.log_nested_statements=on -c auto_explain.log_format=json -c auto_explain.log_analyze=on -c auto_explain.log_timing=off -c auto_explain.log_triggers=on"
+    mkdir -p $D/img/var/log/fenvix-pg; chown $(cat $PG/owner) $D/img/var/log/fenvix-pg; chmod 700 $D/img/var/log/fenvix-pg
+  fi
   chroot $D/img /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/lib/postgresql/$(cat $PG/major 2>/dev/null)/bin PGDATA=$PGD \
     $SUEX postgres postgres -D $PGD -c listen_addresses=127.0.0.1 -p 15432 $PGLOG > $S/pg.log 2>&1 &
   PGPID=$!
@@ -216,4 +229,5 @@ if [ "$MODE" = lane ] && [ -z "${NODB:-}" ]; then   # the end of the slice: wait
   stats $S/stats-end.json; stats $S/catalog.json catalog
 fi
 [ "$MODE" != verify ] && [ "$MODE" != prelude ] && [ "$MODE" != fresh ] && kill -INT $(head -1 $S/hookpids) 2>/dev/null; sleep 1   # RH-E2: line 1 is the database and proxy; the after-parts have ended (finding 4)
+[ -n "${E1:-}" ] && [ -d $S/pg/img/var/log/fenvix-pg ] && cp $S/pg/img/var/log/fenvix-pg/pg.json $S/pg.json 2>/dev/null   # E1: the lane's statement log
 cp $C/out/* $S/ 2>/dev/null; cp $C/workers $C/main $S/ 2>/dev/null; echo "lane $n done"

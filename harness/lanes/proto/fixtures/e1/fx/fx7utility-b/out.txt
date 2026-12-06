@@ -1,0 +1,12 @@
+== fx7utility_b: slices [['A'], ['C']]
+  lane 1: relations whose counters moved: public.users2
+  lane 2: relations whose counters moved: public.users2
+-- pass 1, e1 per cut, as the plan states it (statements on D_k's relations, every later slice)
+  cut 2 (pass 1): D_2 = public.users2 (2 differing rows)
+    public.users2            CLEARED slice 2: every unique/exclusion key disjoint from the differing rows (R2-1) | insert into users2 (id, email) values (3, 'own@x.io');
+    public.users2            CLEARED slice 2: every unique/exclusion key disjoint from the differing rows (R2-1) | insert into users2 (id, email) values (4, 'own@x.io');
+    public.users2            CLEARED slice 2: id IN ['4'], disjoint from the differing rows (R2-5) | select case when count(*) = 0 then 'RESULT C PASS' else 'RESULT C FAIL' end from users2 where id = 4;
+    => HELD by e1 (residual empty)
+-- outcome per file: serial against the lane (final pass)
+  A        serial PASS  lane PASS  
+  C        serial FAIL  lane PASS  FALSE GREEN

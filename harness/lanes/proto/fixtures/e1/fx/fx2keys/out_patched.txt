@@ -1,0 +1,23 @@
+== fx2keys (patched rule): slices [['A'], ['C_excl', 'C_lower', 'C_citext', 'C_uuid']]
+  lane 1: counters moved: public.accounts, public.bookings, public.tokens, public.users
+  lane 2: counters moved: public.accounts, public.bookings, public.tokens, public.users
+-- pass 1
+  cut 2 (pass 1): D_2 = public.accounts (1 lane-version, 0 start-version rows), public.bookings (1 lane-version, 0 start-version rows), public.tokens (1 lane-version, 0 start-version rows), public.users (1 lane-version, 0 start-version rows)
+    public.accounts        READS   slice 2: no conjunct excludes every differing row (P2-B2) | select case when count(*) = 0 then 'RESULT C_citext PASS' else 'RESULT C_citext FAIL' end from accou
+    public.bookings        READS   slice 2: the INSERT on a copy: SQLSTATE 23P01 (P2-B2) | insert into bookings (id, room, during) values (301, 1, '[2026-01-01 11:00,2026-01-01 13:00)');
+    public.tokens          READS   slice 2: no conjunct excludes every differing row (P2-B2) | select case when count(*) = 0 then 'RESULT C_uuid PASS' else 'RESULT C_uuid FAIL' end from tokens wh
+    public.users           READS   slice 2: the INSERT on a copy: SQLSTATE 23505 (P2-B2) | insert into users (id, email) values (302, 'bob@x.io');
+    => residual rows -> not held (b-rows not exercised here): serial path
+-- final: every cut judged again on the final pass (P2-B1); lanes re-run in pass 2: -
+  cut 2 (final): D_2 = public.accounts (1 lane-version, 0 start-version rows), public.bookings (1 lane-version, 0 start-version rows), public.tokens (1 lane-version, 0 start-version rows), public.users (1 lane-version, 0 start-version rows)
+    public.accounts        READS   slice 2: no conjunct excludes every differing row (P2-B2) | select case when count(*) = 0 then 'RESULT C_citext PASS' else 'RESULT C_citext FAIL' end from accou
+    public.bookings        READS   slice 2: the INSERT on a copy: SQLSTATE 23P01 (P2-B2) | insert into bookings (id, room, during) values (301, 1, '[2026-01-01 11:00,2026-01-01 13:00)');
+    public.tokens          READS   slice 2: no conjunct excludes every differing row (P2-B2) | select case when count(*) = 0 then 'RESULT C_uuid PASS' else 'RESULT C_uuid FAIL' end from tokens wh
+    public.users           READS   slice 2: the INSERT on a copy: SQLSTATE 23505 (P2-B2) | insert into users (id, email) values (302, 'bob@x.io');
+    => residual rows -> not held (b-rows not exercised here): serial path
+-- outcome per file: the lane result is used only when every cut up to its slice holds
+  A         serial PASS  lane PASS  used: lane        
+  C_excl    serial FAIL  lane PASS  used: serial path 
+  C_lower   serial FAIL  lane PASS  used: serial path 
+  C_citext  serial FAIL  lane PASS  used: serial path 
+  C_uuid    serial FAIL  lane PASS  used: serial path 

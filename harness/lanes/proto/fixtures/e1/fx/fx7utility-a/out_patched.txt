@@ -1,0 +1,14 @@
+== fx7utility_a (patched rule): slices [['A'], ['C']]
+  lane 1: counters moved: public.kids
+  lane 2: counters moved: public.kids, public.parents
+-- pass 1
+  cut 2 (pass 1): D_2 = public.kids (1 lane-version, 0 start-version rows)
+    public.kids            READS   slice 2: ADD CONSTRAINT reads every row (R2-11) | alter table kids add constraint kids_parent_fk foreign key (parent_id) references parents (id);
+    => residual rows -> not held (b-rows not exercised here): serial path
+-- final: every cut judged again on the final pass (P2-B1); lanes re-run in pass 2: -
+  cut 2 (final): D_2 = public.kids (1 lane-version, 0 start-version rows)
+    public.kids            READS   slice 2: ADD CONSTRAINT reads every row (R2-11) | alter table kids add constraint kids_parent_fk foreign key (parent_id) references parents (id);
+    => residual rows -> not held (b-rows not exercised here): serial path
+-- outcome per file: the lane result is used only when every cut up to its slice holds
+  A         serial PASS  lane PASS  used: lane        
+  C         serial FAIL  lane PASS  used: serial path 

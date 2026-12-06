@@ -1,0 +1,14 @@
+== fx4order (patched rule): slices [['A'], ['C']]
+  lane 1: counters moved: public.plans
+  lane 2: counters moved: public.plans
+-- pass 1
+  cut 2 (pass 1): D_2 = public.plans (0 lane-version, 0 start-version rows, order only)
+    public.plans           READS   slice 2: order-only difference (P2-B4) | select case when name = 'basic' then 'RESULT C PASS' else 'RESULT C FAIL' end from plans where tenan
+    => residual rows -> not held (b-rows not exercised here): serial path
+-- final: every cut judged again on the final pass (P2-B1); lanes re-run in pass 2: -
+  cut 2 (final): D_2 = public.plans (0 lane-version, 0 start-version rows, order only)
+    public.plans           READS   slice 2: order-only difference (P2-B4) | select case when name = 'basic' then 'RESULT C PASS' else 'RESULT C FAIL' end from plans where tenan
+    => residual rows -> not held (b-rows not exercised here): serial path
+-- outcome per file: the lane result is used only when every cut up to its slice holds
+  A         serial PASS  lane PASS  used: lane        
+  C         serial FAIL  lane PASS  used: serial path 

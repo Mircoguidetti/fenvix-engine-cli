@@ -1,0 +1,15 @@
+== fx9update: slices [['A'], ['C_upd', 'C_onc']]
+  lane 1: relations whose counters moved: public.members2
+  lane 2: relations whose counters moved: public.members2
+-- pass 1, e1 per cut, as the plan states it (statements on D_k's relations, every later slice)
+  cut 2 (pass 1): D_2 = public.members2 (2 differing rows)
+    public.members2          CLEARED slice 2: every unique/exclusion key disjoint from the differing rows (R2-1) | insert into members2 (id, email) values (302, 'carol@x.io');
+    public.members2          CLEARED slice 2: id IN ['302'], disjoint from the differing rows (R2-5) | update members2 set email = 'dan@x.io' where id = 302;
+    public.members2          CLEARED slice 2: id IN ['302'], disjoint from the differing rows (R2-5) | select case when count(*) = 0 then 'RESULT C_upd PASS' else 'RESULT C_upd FAIL' end from members2 where id = 3
+    public.members2          CLEARED slice 2: every unique/exclusion key disjoint from the differing rows (R2-1) | insert into members2 (id, email) values (303, 'BOB@x.io') on conflict do nothing;
+    public.members2          CLEARED slice 2: id IN ['303'], disjoint from the differing rows (R2-5) | select case when count(*) = 1 then 'RESULT C_onc PASS' else 'RESULT C_onc FAIL' end from members2 where id = 3
+    => HELD by e1 (residual empty)
+-- outcome per file: serial against the lane (final pass)
+  A        serial PASS  lane PASS  
+  C_upd    serial FAIL  lane PASS  FALSE GREEN
+  C_onc    serial FAIL  lane PASS  FALSE GREEN

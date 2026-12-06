@@ -1,0 +1,14 @@
+== fx7utility_c (patched rule): slices [['A'], ['C']]
+  lane 1: counters moved: public.limits
+  lane 2: counters moved: public.limits, public.orders
+-- pass 1
+  cut 2 (pass 1): D_2 = public.limits (1 lane-version, 0 start-version rows)
+    public.limits          READS   slice 2: test-installed trigger chk_cap names it (R2-11) | insert into orders (id, total) values (1, 50);
+    => residual rows -> not held (b-rows not exercised here): serial path
+-- final: every cut judged again on the final pass (P2-B1); lanes re-run in pass 2: -
+  cut 2 (final): D_2 = public.limits (1 lane-version, 0 start-version rows)
+    public.limits          READS   slice 2: test-installed trigger chk_cap names it (R2-11) | insert into orders (id, total) values (1, 50);
+    => residual rows -> not held (b-rows not exercised here): serial path
+-- outcome per file: the lane result is used only when every cut up to its slice holds
+  A         serial PASS  lane PASS  used: lane        
+  C         serial FAIL  lane PASS  used: serial path 

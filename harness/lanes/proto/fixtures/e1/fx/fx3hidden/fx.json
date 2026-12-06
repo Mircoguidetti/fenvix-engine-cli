@@ -1,0 +1,3 @@
+{"order": ["A", "C_part", "C_rls", "C_sp", "C_fk"], "slices": [["A"], ["C_part", "C_rls", "C_sp", "C_fk"]],
+ "role": {"C_rls": "app_user"}, "pgoptions": {"C_sp": "-c search_path=s1"},
+ "about": "Reads of a differing relation that no logged statement names: a partition through its parent (C_part), an RLS policy subquery (C_rls, as a non-owner role), an unqualified name resolved by a search_path set at connect time (C_sp), the FK check of a parent DELETE (C_fk)."}

@@ -1,0 +1,2 @@
+{"order": ["A", "C_excl", "C_lower", "C_citext", "C_uuid"], "slices": [["A"], ["C_excl", "C_lower", "C_citext", "C_uuid"]],
+ "about": "A leaves one booking, one user, one account, one token. C_excl books an overlapping slot and asserts success; C_lower registers the same email in another case (unique index on lower(email), not a constraint) and asserts success; C_citext asserts no account has email ann@x.io; C_uuid asserts the token in upper case does not exist."}

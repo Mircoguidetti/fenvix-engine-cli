@@ -1,0 +1,11 @@
+== fx7utility_a: slices [['A'], ['C']]
+  lane 1: relations whose counters moved: public.kids
+  lane 2: relations whose counters moved: public.kids, public.parents
+-- pass 1, e1 per cut, as the plan states it (statements on D_k's relations, every later slice)
+  cut 2 (pass 1): D_2 = public.kids (1 differing rows)
+    public.kids              CLEARED slice 2: every unique/exclusion key disjoint from the differing rows (R2-1) | insert into kids (id, parent_id) values (2, 77);
+    public.kids              CLEARED slice 2: id IN ['2'], disjoint from the differing rows (R2-5) | select case when count(*) = 0 then 'RESULT C PASS' else 'RESULT C FAIL' end from kids where id = 2;
+    => HELD by e1 (residual empty)
+-- outcome per file: serial against the lane (final pass)
+  A        serial PASS  lane PASS  
+  C        serial FAIL  lane PASS  FALSE GREEN
