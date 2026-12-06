@@ -54,6 +54,21 @@ function runnerPattern(name) {
 }
 const RUNNER = runnerPattern(process.env.DETJS_RUNNER || '');
 
+/**
+ * detjs' own file reads and resolutions (the static scan, the late lists): quiet, and the cache capture is told to look
+ * away (as src/parallel.js ownEnv), so they are never inputs of the running test (a tsconfig alias the scan cannot
+ * resolve made the file uncacheable: runner-tap/ava "loader: tsx with tsconfig paths")
+ */
+function unseen(fn) {
+  let cap = null;
+  try {
+    const capFile = require.resolve('./cache/capture');
+    cap = require.cache[capFile] ? require.cache[capFile].exports.CAPTURE : null;
+  } catch { cap = null; }
+  if (cap) cap.busy++;
+  try { return STATE.quiet(fn); } finally { if (cap) cap.busy--; }
+}
+
 const EDGES = new Map(); // importer -> Set of imported (absolute paths, or CP)
 // DX-18: the modules known to reach child_process through the recorded edges (grows only: edges are never removed),
 // and the reverse edges that carry a new member up to its importers
@@ -69,7 +84,7 @@ function pre() {
     // DX-23: by file (an environment string over 128 KiB starts no process: E2BIG)
     try {
       const f = process.env.DETJS_XPROC_REAL_FILE;
-      if (f) PRE = STATE.quiet(() => JSON.parse(require('node:fs').readFileSync(f, 'utf8'))) || {};
+      if (f) PRE = unseen(() => JSON.parse(require('node:fs').readFileSync(f, 'utf8'))) || {};
     } catch { PRE = {}; }
     if (typeof PRE !== 'object' || Array.isArray(PRE)) PRE = {};
   }
@@ -111,10 +126,15 @@ function addEdge(from, to) {
     }
   }
   // DX-18: an edge to child_process recorded while the open file loads (decided neither from its graph nor from an
-  // earlier pass): the file turns real now; what its load read before is mixed, so the switch is late (DX-15)
+  // earlier pass), when the file's own graph reaches it (walked as DX-2 walks it: the shell's own packages stop it --
+  // tap's process-on-spawn, loaded by tap while every file loads, is not the file's): the file turns real now; what
+  // its load read before is mixed, so the switch is late (DX-15)
   if (!STATE.fileRealDecided && STATE.fileAbs && (t === CP || REACH.has(t)) && !isRunner(f)) {
-    STATE.fileRealDecided = true;
-    makeReal(`child_process reached while the file loads: ${short(f)} -> ${t === CP ? 'child_process' : short(t)}`);
+    const p = pathToChild([STATE.fileAbs]);
+    if (p) {
+      STATE.fileRealDecided = true;
+      makeReal(`child_process reached while the file loads: ${p.map(short).join(' -> ')}`);
+    }
   }
 }
 
@@ -180,7 +200,7 @@ function recordLate(why, key = STATE.fileAbs) {
   const out = process.env.DETJS_LATE_FILE;
   if (!out || !key) return;
   const line = `${JSON.stringify({ file: key, why })}\n`;
-  STATE.quiet(() => { try { require('node:fs').appendFileSync(out, line); } catch { /* the wrapper reads what it got */ } });
+  unseen(() => { try { require('node:fs').appendFileSync(out, line); } catch { /* the wrapper reads what it got */ } });
 }
 
 /** A file an earlier pass found late: real from its open (DX-15). Returns whether it was. */
@@ -195,7 +215,7 @@ function preDecided(absFile) {
   }
   // DX-24: a file whose static imports (read from disk, before any of its code runs) reach child_process is real
   // from its open: such a switch is never late
-  const p = STATE.quiet(() => staticPath(absFile));
+  const p = unseen(() => staticPath(absFile));
   if (p) {
     STATE.fileRealDecided = true;
     makeReal(`child_process statically imported: ${p.map(short).join(' -> ')}`, true);
@@ -548,4 +568,4 @@ function hookJestRequire(P, name) {
   P[name] = w;
 }
 
-module.exports = { install, decide, decideOpen, startReal, childStarted, staticPath, ROOT, fileOpened, fileClosed, testFile, leaveFile, childFromTest, hookJestRuntime, pathToChild, addEdge, MARKS, CP };
+module.exports = { unseen, install, decide, decideOpen, startReal, childStarted, staticPath, ROOT, fileOpened, fileClosed, testFile, leaveFile, childFromTest, hookJestRuntime, pathToChild, addEdge, MARKS, CP };

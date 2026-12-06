@@ -73,7 +73,7 @@ function install() {
     seen.add(abs);
     if (at !== abs) { if (seen.has(at)) return; seen.add(at); }
     const line = `${JSON.stringify({ p: at, k: kind })}\n`;
-    STATE.quiet(() => { try { realAppend(out, line); } catch { /* the wrapper reads what it got */ } });
+    require('./xproc').unseen(() => { try { realAppend(out, line); } catch { /* the wrapper reads what it got */ } });
   };
   const WRITE_FLAGS = /[wa+]/;
   const wrap = (obj, name, fn) => {
