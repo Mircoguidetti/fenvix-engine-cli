@@ -2761,3 +2761,66 @@ Nested-logging time per hold, ESTIMATED: per-file time is 783.3 s here against 7
 - Per-file verdicts are not cmp-identical: 57 vs 55 PROVEN of 112, with 10 lane-2 files flipping in both directions. Every flip is the same door (`connect job-start port 6379` plus a loopback port).
 - Pre-e1 runs of the same tree vary in the same way: 43, 41, 43, 46 PROVEN of 111 (`findings/e1-rekey1`, `e2-buf-*`).
 - On the toy, E1 unset was identical (fx6, fx1: earlier section).
+
+
+## CL-A3, CL-A4, CL-F5 to CL-F8, the R2-22 fixture (4a051e3, e9990f8, f048d80)
+
+Order: new-brain main 830b216, `main-eng-review-cross-lane-rule-20261205.md` ("Amendment after rekey 1/4's E1-unset
+identity runs", "CL-A3 corrected after M0's socket-table read"). All results MEASURED; outputs under `scan/cla3`.
+
+**CL-F8 (reading only; idA, idB at bb1c69b; `scan/e1/rekey/clf8.txt`): no.**
+- Against WJ and against the configured serial, 18 tests differ in both runs, in three files:
+  - F8 webhook-endpoint-isolation: 7 failed;
+  - F67 analytics-cache: 6 failed;
+  - F76 redis-stalled: 5 skipped.
+- All three files are UNPROVEN in idA, in idB and on the pin.
+- ssrf-guard does not differ in these runs. (The 29 came from the e1 scan's serial lane, which has no per-file verdicts.)
+
+**CL-F5 and CL-F6 (toy fx39, fx40, tests first in 4a051e3; `$ APP=toy TOYV=4.1.12 TOYFIX=fx39 NOWJ=1 C1=1 CUTS=2 ARM=perfile bash proto_m.sh OUT 2`).**
+- **Setup.** The per-file arm needs one fresh worker per file (`--isolate`), so the socket is kept by a helper process
+  started in the prelude (`toy/fdtool/kv.py`): f02 makes it connect, and f03 asks it to read over the kept socket.
+
+| fixture | pin 1a12433 | CL-A3 (e9990f8) | CL-A3 + CL-A4 (f048d80) |
+|---|---|---|---|
+| CL-F5, fx39 F3 | PROVEN (f03 failed in lane 2: false green) | UNPROVEN: carried socket, tcp peer 127.0.0.1:26990 | UNPROVEN: CL-A3 and CL-A4 |
+| CL-F6, fx40 F3 | PROVEN | PROVEN | PROVEN |
+
+- Both fixtures send the job WJ on every tree. The helper polls its trigger file into lane 1's teardown (R10-2). This
+  is a fixture artifact; the file verdicts are what is tested.
+- fx39 F1 is also charged under CL-A3: f00's closing socket is still open at hold F0 (fail closed).
+
+**The CL-A3 fix (e9990f8).**
+- `fdlist.py` records each socket fd's peer at every hold: inet from `/proc/<pid>/net/{tcp,tcp6,udp,udp6}`, unix from
+  `ss -xanH` (`/proc/net/unix` has no peer), netlink as kernel.
+- `analyze_m.py` judges each socket held at the hold before file k by a lane job process as a connect in k's window:
+  - **door:** a non-loopback peer, a loopback job-start port, or any other loopback port but the lane database (R9-2's
+    shape);
+  - **nothing:** a listener, a socket accepted on a lane listener, an unconnected socket, netlink, a unix peer that a
+    lane process holds;
+  - **`any`:** an unread peer.
+
+**The CL-A4 fix (f048d80).**
+- Every connect that adds a door (and an R9-2 failure on the database port) taints its lane from that attempt.
+- From then on, every file whose window has not ended is charged.
+
+**CL-F7 (rekey 1/4 twice, E1 unset, tree f048d80; `clf7-a`, `clf7-b`): passes.**
+- Per-file verdicts are identical: 112 of 112 UNPROVEN in both runs (`clf7-compare.txt`).
+- Same job decision (WJ) and same boundary verdict in both.
+- **Why it passes:** the first door attempt in each lane is the prelude's DNS connect (8.8.8.8:53), so CL-A4 taints
+  every file of both lanes before any 6379 attempt.
+- **Consequence:** an app whose prelude makes any door connect gets no PROVEN file.
+
+**Toy and port checks on f048d80 (`scan/cla3/checks`):**
+- 11/11 and 7/7 on Vitest 4.1.12, 5.0.5 and 5.1.2;
+- guard 26432: GUARD_PENDING.
+
+**R2-22 fixture (MF29, in the tree since step 3; `scan/e1/r222`).**
+- MF29 has two variants: replica mode is set and then ended (RESET to origin, or a transaction-local `set_config`),
+  then a full DELETE of a referenced table runs. In both the FK line must apply and the cut must fail.
+- Default: MF29 B_reset and B_local fail their cut as they must; MP5 holds. 3 of 3 pass.
+- With `E1_STRICT_R214=1`: MP5 fails (the literal FK line), as reported before.
+- `$ python3 fixtures/e1/e1test.py . fx/mf29replica fx/mp5*`
+
+**Not as planned:**
+- A first CL-F7 run on e9990f8 (CL-A3 only) was stopped when CL-A4 arrived, before it gave a result. Its output was
+  removed.
