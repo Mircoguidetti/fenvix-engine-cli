@@ -1,0 +1,116 @@
+2026-12-06 09:06:37.221 UTC [288] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-06 09:06:37.221 UTC [288] LOG:  listening on IPv4 address "127.0.0.1", port 15432
+2026-12-06 09:06:37.221 UTC [288] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.15432"
+2026-12-06 09:06:37.225 UTC [367] LOG:  database system was interrupted; last known up at 2026-12-06 09:06:13 UTC
+2026-12-06 09:06:37.225 UTC [367] LOG:  starting backup recovery with redo LSN 0/9F000028, checkpoint LSN 0/9F000060, on timeline ID 1
+2026-12-06 09:06:37.234 UTC [367] LOG:  redo starts at 0/9F000028
+2026-12-06 09:06:37.234 UTC [367] LOG:  completed backup recovery with redo LSN 0/9F000028 and end LSN 0/9F000100
+2026-12-06 09:06:37.234 UTC [367] LOG:  consistent recovery state reached at 0/9F000100
+2026-12-06 09:06:37.234 UTC [367] LOG:  redo done at 0/9F000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-06 09:06:37.246 UTC [365] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-06 09:06:37.283 UTC [369] FATAL:  the database system is not yet accepting connections
+2026-12-06 09:06:37.283 UTC [369] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-06 09:06:37.320 UTC [365] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.030 s, sync=0.001 s, total=0.074 s; sync files=0, longest=0.000 s, average=0.000 s; distance=16384 kB, estimate=16384 kB; lsn=0/A0000028, redo lsn=0/A0000028
+2026-12-06 09:06:37.323 UTC [288] LOG:  database system is ready to accept connections
+2026-12-06 09:07:04.963 UTC [365] LOG:  checkpoint starting: immediate force wait
+2026-12-06 09:07:04.969 UTC [365] LOG:  checkpoint complete: wrote 466 buffers (2.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.001 s, total=0.007 s; sync files=0, longest=0.000 s, average=0.000 s; distance=16384 kB, estimate=16384 kB; lsn=0/A1000060, redo lsn=0/A1000028
+2026-12-06 09:08:00.165 UTC [1145] LOG:  skipping analyze of "tenant_users" --- lock not available
+2026-12-06 09:08:00.178 UTC [1145] LOG:  skipping analyze of "organization_roles" --- lock not available
+2026-12-06 09:08:00.184 UTC [1145] LOG:  skipping analyze of "billing_events" --- lock not available
+2026-12-06 09:08:01.560 UTC [1141] ERROR:  duplicate key value violates unique constraint "webhook_events_application_id_provider_provider_event_id_key"
+2026-12-06 09:08:01.560 UTC [1141] DETAIL:  Key (application_id, provider, provider_event_id)=(cmxbmcbet05pj7dehb7q0po4w, stripe, evt_failed_debit_retry) already exists.
+2026-12-06 09:08:01.560 UTC [1141] STATEMENT:  INSERT INTO "public"."webhook_events" ("id","application_id","provider","provider_event_id","event_type","payload","received_at","mode") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING "public"."webhook_events"."id", "public"."webhook_events"."application_id", "public"."webhook_events"."provider", "public"."webhook_events"."provider_event_id", "public"."webhook_events"."event_type", "public"."webhook_events"."payload", "public"."webhook_events"."received_at", "public"."webhook_events"."processed_at", "public"."webhook_events"."processing_error", "public"."webhook_events"."mode"
+2026-12-06 09:09:48.083 UTC [1274] ERROR:  duplicate key value violates unique constraint "webhook_events_application_id_provider_provider_event_id_key"
+2026-12-06 09:09:48.083 UTC [1274] DETAIL:  Key (application_id, provider, provider_event_id)=(cmxbmelne07xv7dehol53tcoo, stripe, evt_idempo_1) already exists.
+2026-12-06 09:09:48.083 UTC [1274] STATEMENT:  INSERT INTO "public"."webhook_events" ("id","application_id","provider","provider_event_id","event_type","payload","received_at","mode") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING "public"."webhook_events"."id", "public"."webhook_events"."application_id", "public"."webhook_events"."provider", "public"."webhook_events"."provider_event_id", "public"."webhook_events"."event_type", "public"."webhook_events"."payload", "public"."webhook_events"."received_at", "public"."webhook_events"."processed_at", "public"."webhook_events"."processing_error", "public"."webhook_events"."mode"
+2026-12-06 09:10:03.432 UTC [1329] ERROR:  duplicate key value violates unique constraint "support_capabilities_application_id_name_key"
+2026-12-06 09:10:03.432 UTC [1329] DETAIL:  Key (application_id, name)=(cmxbmexks09d57deh0oh3kmnd, diagnostics.debug) already exists.
+2026-12-06 09:10:03.432 UTC [1329] STATEMENT:  INSERT INTO "public"."support_capabilities" ("id","application_id","name","created_at","updated_at") VALUES ($1,$2,$3,$4,$5) RETURNING "public"."support_capabilities"."id", "public"."support_capabilities"."application_id", "public"."support_capabilities"."name", "public"."support_capabilities"."description", "public"."support_capabilities"."created_at", "public"."support_capabilities"."updated_at"
+2026-12-06 09:10:06.860 UTC [1356] ERROR:  duplicate key value violates unique constraint "webhook_events_application_id_provider_provider_event_id_key"
+2026-12-06 09:10:06.860 UTC [1356] DETAIL:  Key (application_id, provider, provider_event_id)=(cmxbmf04709h37dehce9gz46l, stripe, evt_obe_act_1) already exists.
+2026-12-06 09:10:06.860 UTC [1356] STATEMENT:  INSERT INTO "public"."webhook_events" ("id","application_id","provider","provider_event_id","event_type","payload","received_at","mode") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING "public"."webhook_events"."id", "public"."webhook_events"."application_id", "public"."webhook_events"."provider", "public"."webhook_events"."provider_event_id", "public"."webhook_events"."event_type", "public"."webhook_events"."payload", "public"."webhook_events"."received_at", "public"."webhook_events"."processed_at", "public"."webhook_events"."processing_error", "public"."webhook_events"."mode"
+2026-12-06 09:10:20.199 UTC [1398] ERROR:  duplicate key value violates unique constraint "support_cases_end_user_open_key"
+2026-12-06 09:10:20.199 UTC [1398] DETAIL:  Key (application_id, end_user_id)=(cmxbmfahy0aib7dehser9y6hk, cmxbmfajg0ait7deh0evqv5bk) already exists.
+2026-12-06 09:10:20.199 UTC [1398] STATEMENT:  INSERT INTO "public"."support_cases" ("id","application_id","tenant_id","end_user_id","status","capabilities","scope","device_ids","opened_at","updated_at") VALUES ($1,$2,$3,$4,CAST($5::text AS "public"."SupportCaseStatus"),$6,CAST($7::text AS "public"."SupportCaseScope"),$8,$9,$10) RETURNING "public"."support_cases"."id", "public"."support_cases"."application_id", "public"."support_cases"."tenant_id", "public"."support_cases"."end_user_id", "public"."support_cases"."status"::text, "public"."support_cases"."capabilities", "public"."support_cases"."scope"::text, "public"."support_cases"."device_ids", "public"."support_cases"."reason", "public"."support_cases"."opened_by", "public"."support_cases"."opened_at", "public"."support_cases"."updated_at", "public"."support_cases"."closed_by", "public"."support_cases"."closed_at", "public"."support_cases"."closed_cause"
+2026-12-06 09:10:36.127 UTC [1459] ERROR:  insert or update on table "email_logs" violates foreign key constraint "email_logs_application_id_fkey"
+2026-12-06 09:10:36.127 UTC [1459] DETAIL:  Key (application_id)=(cmxbmfmlo0by67deh8swrg6mg) is not present in table "applications".
+2026-12-06 09:10:36.127 UTC [1459] STATEMENT:  INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+2026-12-06 09:10:38.585 UTC [1460] ERROR:  deadlock detected
+2026-12-06 09:10:38.585 UTC [1460] DETAIL:  Process 1460 waits for ShareLock on transaction 518667; blocked by process 1457.
+	Process 1457 waits for ShareLock on transaction 518668; blocked by process 1460.
+	Process 1460: INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+	Process 1457: 
+	DO $delete$
+	DECLARE
+	  reached regclass;
+	  owned regclass;
+	BEGIN
+	  IF NOT (SELECT rolsuper FROM pg_roles WHERE rolname = current_user) OR EXISTS (
+	    SELECT 1 FROM pg_stat_activity
+	    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'
+	  ) THEN
+	    TRUNCATE TABLE "application_activity_days", "application_population_snapshots", "idempotency_keys", "api_request_logs", "email_logs", "email_templates", "custom_email_template_versions", "custom_email_templates", "contact_submissions", "contact_list_members", "contact_list_consent_versions", "contacts", "contact_lists", "webhook_events", "coupon_redemptions", "coupons", "organization_free_tier_claims", "usage_records", "usage_meters", "license_activations", "licenses", "devices", "dunning_cases", "unapplied_payments", "checkout_sessions", "payments", "subscriptions", "plans", "mfa_credentials", "oauth_identities", "password_reset_tokens", "refresh_tokens", "webauthn_credentials", "magic_link_tokens", "impersonation_audits", "suppor
+2026-12-06 09:10:38.585 UTC [1460] HINT:  See server log for query details.
+2026-12-06 09:10:38.585 UTC [1460] CONTEXT:  while locking tuple (0,4) in relation "tenants"
+	SQL statement "SELECT 1 FROM ONLY "public"."tenants" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+2026-12-06 09:10:38.585 UTC [1460] STATEMENT:  INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+2026-12-06 09:10:40.603 UTC [1459] ERROR:  deadlock detected
+2026-12-06 09:10:40.603 UTC [1459] DETAIL:  Process 1459 waits for ShareLock on transaction 518751; blocked by process 1457.
+	Process 1457 waits for ShareLock on transaction 518752; blocked by process 1459.
+	Process 1459: INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+	Process 1457: 
+	DO $delete$
+	DECLARE
+	  reached regclass;
+	  owned regclass;
+	BEGIN
+	  IF NOT (SELECT rolsuper FROM pg_roles WHERE rolname = current_user) OR EXISTS (
+	    SELECT 1 FROM pg_stat_activity
+	    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'
+	  ) THEN
+	    TRUNCATE TABLE "application_activity_days", "application_population_snapshots", "idempotency_keys", "api_request_logs", "email_logs", "email_templates", "custom_email_template_versions", "custom_email_templates", "contact_submissions", "contact_list_members", "contact_list_consent_versions", "contacts", "contact_lists", "webhook_events", "coupon_redemptions", "coupons", "organization_free_tier_claims", "usage_records", "usage_meters", "license_activations", "licenses", "devices", "dunning_cases", "unapplied_payments", "checkout_sessions", "payments", "subscriptions", "plans", "mfa_credentials", "oauth_identities", "password_reset_tokens", "refresh_tokens", "webauthn_credentials", "magic_link_tokens", "impersonation_audits", "suppor
+2026-12-06 09:10:40.603 UTC [1459] HINT:  See server log for query details.
+2026-12-06 09:10:40.603 UTC [1459] CONTEXT:  while locking tuple (0,8) in relation "tenants"
+	SQL statement "SELECT 1 FROM ONLY "public"."tenants" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+2026-12-06 09:10:40.603 UTC [1459] STATEMENT:  INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+2026-12-06 09:10:46.263 UTC [1458] ERROR:  deadlock detected
+2026-12-06 09:10:46.263 UTC [1458] DETAIL:  Process 1458 waits for ShareLock on transaction 519052; blocked by process 1460.
+	Process 1460 waits for ShareLock on transaction 519053; blocked by process 1458.
+	Process 1458: INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+	Process 1460: 
+	DO $delete$
+	DECLARE
+	  reached regclass;
+	  owned regclass;
+	BEGIN
+	  IF NOT (SELECT rolsuper FROM pg_roles WHERE rolname = current_user) OR EXISTS (
+	    SELECT 1 FROM pg_stat_activity
+	    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'
+	  ) THEN
+	    TRUNCATE TABLE "application_activity_days", "application_population_snapshots", "idempotency_keys", "api_request_logs", "email_logs", "email_templates", "custom_email_template_versions", "custom_email_templates", "contact_submissions", "contact_list_members", "contact_list_consent_versions", "contacts", "contact_lists", "webhook_events", "coupon_redemptions", "coupons", "organization_free_tier_claims", "usage_records", "usage_meters", "license_activations", "licenses", "devices", "dunning_cases", "unapplied_payments", "checkout_sessions", "payments", "subscriptions", "plans", "mfa_credentials", "oauth_identities", "password_reset_tokens", "refresh_tokens", "webauthn_credentials", "magic_link_tokens", "impersonation_audits", "suppor
+2026-12-06 09:10:46.263 UTC [1458] HINT:  See server log for query details.
+2026-12-06 09:10:46.263 UTC [1458] CONTEXT:  while locking tuple (0,21) in relation "tenants"
+	SQL statement "SELECT 1 FROM ONLY "public"."tenants" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+2026-12-06 09:10:46.263 UTC [1458] STATEMENT:  INSERT INTO "public"."email_logs" ("id","tenant_id","application_id","to_address","subject","event_key","via","status","message_id","error","custom_template_key","custom_template_version","created_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING "public"."email_logs"."id", "public"."email_logs"."tenant_id", "public"."email_logs"."application_id", "public"."email_logs"."to_address", "public"."email_logs"."subject", "public"."email_logs"."event_key", "public"."email_logs"."via", "public"."email_logs"."status", "public"."email_logs"."message_id", "public"."email_logs"."error", "public"."email_logs"."idempotency_key", "public"."email_logs"."idempotency_fingerprint", "public"."email_logs"."custom_template_key", "public"."email_logs"."custom_template_version", "public"."email_logs"."send_at", "public"."email_logs"."scheduled_request", "public"."email_logs"."created_at"
+2026-12-06 09:11:06.477 UTC [1509] ERROR:  duplicate key value violates unique constraint "plans_application_id_slug_key"
+2026-12-06 09:11:06.477 UTC [1509] DETAIL:  Key (application_id, slug)=(cmxbmga6l0e4i7dehy0vkcg78, brokenplan) already exists.
+2026-12-06 09:11:06.477 UTC [1509] STATEMENT:  INSERT INTO "public"."plans" ("id","application_id","slug","name","kind","interval","active","trial_days","metadata","registration_status","is_free","local_prices","created_at","updated_at") VALUES ($1,$2,$3,$4,CAST($5::text AS "public"."PlanKind"),CAST($6::text AS "public"."PlanInterval"),$7,$8,$9,CAST($10::text AS "public"."PlanRegistrationStatus"),$11,CAST($12::text AS "public"."PlanLocalPrices"),$13,$14) RETURNING "public"."plans"."id", "public"."plans"."application_id", "public"."plans"."slug", "public"."plans"."name", "public"."plans"."kind"::text, "public"."plans"."interval"::text, "public"."plans"."active", "public"."plans"."trial_days", "public"."plans"."license_kind"::text, "public"."plans"."license_seats_allowed", "public"."plans"."license_duration_days", "public"."plans"."meter_slug", "public"."plans"."credits_amount", "public"."plans"."metadata", "public"."plans"."registration_status"::text, "public"."plans"."registration_error", "public"."plans"."default_price_id", "public"."plans"."is_free", "public"."plans"."local_prices"::text, "public"."plans"."created_at", "public"."plans"."updated_at"
+2026-12-06 09:11:24.135 UTC [1590] ERROR:  injected failure
+2026-12-06 09:11:24.135 UTC [1590] CONTEXT:  PL/pgSQL function tl_raise() line 2 at RAISE
+2026-12-06 09:11:24.135 UTC [1590] STATEMENT:  INSERT INTO "public"."webhook_deliveries" ("id","endpoint_id","application_id","event_id","event_type","payload","status","attempts","next_attempt_at","created_at","updated_at") VALUES ($1,$2,$3,$4,$5,$6,CAST($7::text AS "public"."WebhookDeliveryStatus"),$8,$9,$10,$11) RETURNING "public"."webhook_deliveries"."id"
+2026-12-06 09:11:27.050 UTC [1603] ERROR:  injected failure
+2026-12-06 09:11:27.050 UTC [1603] CONTEXT:  PL/pgSQL function tl_raise() line 2 at RAISE
+2026-12-06 09:11:27.050 UTC [1603] STATEMENT:  COMMIT
+2026-12-06 09:11:27.051 UTC [1603] WARNING:  there is no transaction in progress
+2026-12-06 09:11:27.326 UTC [1601] ERROR:  injected failure
+2026-12-06 09:11:27.326 UTC [1601] CONTEXT:  PL/pgSQL function tl_raise() line 2 at RAISE
+2026-12-06 09:11:27.326 UTC [1601] STATEMENT:  INSERT INTO "public"."webhook_deliveries" ("id","endpoint_id","application_id","event_id","event_type","payload","status","attempts","next_attempt_at","created_at","updated_at") VALUES ($1,$2,$3,$4,$5,$6,CAST($7::text AS "public"."WebhookDeliveryStatus"),$8,$9,$10,$11) RETURNING "public"."webhook_deliveries"."id"
+2026-12-06 09:11:44.919 UTC [365] LOG:  checkpoint starting: immediate force wait
+2026-12-06 09:11:45.475 UTC [365] LOG:  checkpoint complete: wrote 695 buffers (4.2%); 0 WAL file(s) added, 0 removed, 4 recycled; write=0.009 s, sync=0.002 s, total=0.556 s; sync files=0, longest=0.000 s, average=0.000 s; distance=49152 kB, estimate=49152 kB; lsn=0/A4000060, redo lsn=0/A4000028
+2026-12-06 09:11:48.653 UTC [288] LOG:  received fast shutdown request
+2026-12-06 09:11:48.653 UTC [288] LOG:  aborting any active transactions
+2026-12-06 09:11:48.655 UTC [288] LOG:  background worker "logical replication launcher" (PID 373) exited with exit code 1
+2026-12-06 09:11:48.661 UTC [365] LOG:  shutting down
+2026-12-06 09:11:48.661 UTC [365] LOG:  checkpoint starting: shutdown immediate
+2026-12-06 09:11:48.663 UTC [365] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=0, longest=0.000 s, average=0.000 s; distance=16384 kB, estimate=45875 kB; lsn=0/A5000068, redo lsn=0/A5000068
+2026-12-06 09:11:48.672 UTC [288] LOG:  database system is shut down
