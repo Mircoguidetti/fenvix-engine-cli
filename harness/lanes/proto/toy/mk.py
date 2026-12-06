@@ -38,12 +38,24 @@ export default async function () {
   // fx32-fx34 (CL-A2): the directories the lane-1 file changes through a dirfd exist before the job's files
   if (process.env.TOYFIX === 'fx32') for (const d of ['/tmp/cl1', '/tmp/cl2', '/tmp/cl3']) { fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(d + '/a.json', '{}'); }
   if (process.env.TOYFIX === 'fx33') { fs.rmSync('/tmp/cl4b', { recursive: true, force: true }); fs.mkdirSync('/tmp/cl4', { recursive: true }); fs.writeFileSync('/tmp/cl4/a.json', '{}'); }
+  // fx39 / fx40 (CL-A3): the key-value server (fx39) and the lane-persistent helper that keeps a socket (toy/fdtool/kv.py)
+  let cla3 = [];
+  if (process.env.TOYFIX === 'fx39' || process.env.TOYFIX === 'fx40') {
+    fs.rmSync('/tmp/cla3', { recursive: true, force: true }); fs.mkdirSync('/tmp/cla3', { recursive: true });
+    const { spawn } = await import('node:child_process'); const kv = new URL('./' + process.env.TOYFIX + '/kv.py', import.meta.url).pathname;
+    if (process.env.TOYFIX === 'fx39') { cla3.push(spawn('python3', [kv, 'server', '26990'], { detached: true, stdio: 'ignore' })); await new Promise(r => setTimeout(r, 300)); }
+    const port = process.env.TOYFIX === 'fx39' ? '26990' : (new URL(process.env.TEST_DATABASE_URL).port || '5432');
+    cla3.push(spawn('python3', [kv, process.env.TOYFIX === 'fx39' ? 'helper' : 'dbhelper', port, '/tmp/cla3'], { detached: true, stdio: 'ignore' }));
+    for (const p of cla3) p.unref();
+    await new Promise(r => setTimeout(r, 300));
+  }
   // fx28 (newline-path fix, MP): the prelude starts /usr/local/bin/python3.13, whose startup opens "<exe>" + newline + "._pth"
   if (process.env.TOYFIX === 'fx28') { const { execFileSync } = await import('node:child_process'); execFileSync('/usr/local/bin/python3.13', ['-c', 'pass']); }
   const c = client(); await c.connect();
   await c.query(`create table if not exists t(id serial primary key, v text); create table if not exists x(id int primary key, v text);
     create table if not exists u(id int primary key); create table if not exists w(id serial primary key, v text)`);
   await c.end();
+  return () => { for (const p of cla3) { try { process.kill(p.pid); } catch {} } };
 }
 ''')
 open(D + '/setup.mjs', 'w').write('''import { beforeEach, afterAll } from 'vitest';
@@ -174,6 +186,14 @@ FIX['fx36'] = 'fx36'
 # are ia32 system calls through int 0x80 (toy/fdtool/i80.c, the reviewer's i80.c reading /tmp/x). P3's ELF32 exec check
 # does not see it. f02 must be UNPROVEN or the job WJ; f03 PROVEN.
 FIX['fx37'] = 'fx37'
+# fx39 (CL-A3, CL-F5; run with CUTS=2): a key-value server per vitest run, started in the prelude, and a lane-persistent
+# helper (toy/fdtool/kv.py). f00 (lane 1) sets k = "from f00" over its own connection; f01 is plain; f02 (lane 2's first
+# file) has the helper connect and keep the socket; f03 asks the helper, which reads k over the kept socket: no connect
+# in f03's window. Serial reads "from f00", lane 2 the prelude value. f03 must be UNPROVEN (expected PROVEN on 1a12433).
+FIX['fx39'] = 'fx39'
+# fx40 (CL-A3, CL-F6): fx39 with the helper's kept socket to the lane database (its SSLRequest answer); no key-value
+# server, f00 plain. f03 must stay PROVEN.
+FIX['fx40'] = 'fx40'
 # fx29k (NF-1): as fx29, with the forged head across the first K-piece boundary (the newline at byte 190 of the name).
 FIX['fx29k'] = 'fx29k'
 FX20 = ['F5b', 'F6', 'F7', 'F8', 'F8b', 'F9', 'F9b', 'F9c', 'F9d', 'F10', 'F12']
@@ -258,6 +278,27 @@ it('f%02d %s', async () => {
     await globalThis.db.query('select 1');
 });
 ''' % (i, (['writer', 'plain'] + FX20)[i], b))
+        continue
+    if files in ('fx39', 'fx40'):
+        import shutil
+        os.makedirs(D + '/' + files, exist_ok=True)
+        shutil.copy(os.path.dirname(os.path.abspath(__file__)) + '/fdtool/kv.py', '%s/%s/kv.py' % (D, files))
+        wait = "for (let i = 0; i < 250 && !fs.existsSync('%s'); i++) await new Promise(r => setTimeout(r, 20));"
+        bodies = ["""const s = net.connect(26990, '127.0.0.1'); await new Promise(r => s.once('connect', r));
+    s.write('SET k from f00\\n'); await new Promise(r => s.once('data', r)); s.end();""" if files == 'fx39' else "",
+                  "",
+                  "fs.writeFileSync('/tmp/cla3/connect', '1'); " + wait % '/tmp/cla3/connected' + " expect(fs.existsSync('/tmp/cla3/connected')).toBe(true);",
+                  "fs.rmSync('/tmp/cla3/val', { force: true }); fs.writeFileSync('/tmp/cla3/get', '1'); " + wait % '/tmp/cla3/val' +
+                  (" expect(fs.readFileSync('/tmp/cla3/val', 'utf8')).toBe('from f00');" if files == 'fx39' else " expect(fs.readFileSync('/tmp/cla3/val', 'utf8')).toMatch(/^[NS]$/);")]
+        for i, b in enumerate(bodies):
+            open('%s/%s/f%02d.test.mjs' % (D, files, i), 'w').write('''import { it, expect } from 'vitest';
+import fs from 'node:fs';
+import net from 'node:net';
+it('f%02d %s', async () => {
+    %s
+    await globalThis.db.query('select 1');
+});
+''' % (i, ['writer', 'plain', 'keeps a socket', 'reads over it'][i], b))
         continue
     if files in ('fx36', 'fx37'):
         import shutil
