@@ -2703,9 +2703,61 @@ for the door's probe (`scan/e1/door/cost.txt`):
 
 The first E1 run found the verification lanes dumped nothing. That failed closed (serial path); ffab8da fixes it.
 
-**Not done yet:**
-- step 4 (b-rows with P2-B1);
-- the rekey 1/4 measure;
-- the "E1 unset = cmp-identical to the pin" check (the toy checks above ran with E1 unset).
+Step 4, the rekey 1/4 measure and the identity check: the next section.
 
-The next commits carry them.
+
+## e1 step 4, the rekey 1/4 measure, the E1-unset identity (b4ce94a, c96b91f, 798aea2)
+
+**Step 4 on the toy, MEASURED** (fx38; `$ APP=toy TOYV=4.1.12 TOYFIX=fx38 E1=1 bash scan_app.sh 1/1 OUT`; `scan/e1/brows/fx38`):
+- cut 2: e1 READS public.x, writer F0 found, replay lane f2b, pass 2 held;
+- cut 3: e1 CLEARED.
+- S stays 1, because the replay (0.7 s) is longer than the slice it opens (0.4 s). scan.json now says so (`replay_refused`).
+
+**rekey 1/4 with E1=1, MEASURED** (`$ APP=rekey E1=1 bash scan_app.sh 1/4 OUT`, tree 63ef9cb; `scan/e1/rekey/e1scan`). 110 cuts.
+
+| | provable cuts | S | longest |
+|---|---|---|---|
+| base (relation-level), this run | 0 | 1 | 783.3 s |
+| e1 alone | 2 (109, 110) | 1 | 783.3 s |
+| e1 with b-rows | 2 | 1 | 783.3 s |
+| scan-b RL4 (iii), b-rows | 25 | 3 | 286.0 s |
+| scan-b RL5 (iii) strict | 29 | 3 | 335.2 s |
+
+Why the cuts fail (pass 1):
+- 53 cuts: the reset block is `DO $truncate$`, and its line 27 is `TRUNCATE ... RESTART IDENTITY CASCADE`. Under R2-18 strict, a utility site that ran makes the block read everything. MP5 was built from the older `DO $delete$`, so the fixtures missed this.
+- 52 cuts: service bytes since the file start differ. e1 does not judge this.
+- 3 cuts: other reasons.
+
+b-rows:
+- 13 cuts were admitted and replayed; pass 2 held 0 of them (10 on the same DO block, 3 on bytes);
+- 41 were not admitted: `security_events` has fresh-only rows, and a replay only adds rows.
+
+**Question for the coordinator:** should a TRUNCATE utility site count as a WRITE to the tables it names (and their CASCADE closure), not as reading everything? With strict R2-18, e1 gives rekey nothing.
+
+**Every test, lane vs serial, MEASURED:**
+- The serial lane has 29 tests that differ from the configured serial: analytics-cache 6, webhook-endpoint-isolation 7, redis-stalled 5 skipped, ssrf-guard 1. The no-E1 run `findings/e1-rekey1` shows the same 29 across its lanes. They are not from E1.
+- The fresh lanes keep no per-test results.
+
+**Costs, MEASURED:**
+- e1 pass 1: 826 s;
+- candidates: 2 s (36+ min before c96b91f: dump reads were quadratic);
+- replay lanes: 4855 s;
+- e1 pass 2: 152 s;
+- dump per hold: median 277 ms, max 391 ms (213 dumps); serial lane 31.5 s over 109 holds;
+- log size: the serial lane's jsonlog is 653 MB; 16 lane logs total 5.9 GB (`bigfiles.txt`).
+
+Nested-logging time per hold, ESTIMATED: per-file time is 783.3 s here against 774.9 s in the no-E1 scan (`scan/rekey/scan-1.json`, another day). That is +8 s (+1%), inside run noise; no paired measure.
+
+**Not as planned (`scan/e1/rekey/INTERVENTION.txt`):**
+- The disk allowance ran out twice. The first run is kept as `e1scan-diskfull`.
+- In the run used, the analysis rec copy filled the disk, so `analyze_m.txt` and `decision.txt` are empty and rec stops at f85b. The e1 outputs are complete.
+- `run_m.sh` now keeps a lane log's size, not the log (798aea2).
+- The store was fstrimmed during the run.
+- The candidates step was rerun in place with the c96b91f fix.
+
+**E1 unset = the pin, rekey 1/4, MEASURED** (`$ APP=rekey bash proto_m.sh OUT 2`; idA = tree 63ef9cb, idB = pin 1a12433; `scan/e1/rekey/idA`, `idB`):
+- same job decision and causes: JOB -> WJ (prelude DNS door, teardown door 6379, the same runner exits);
+- same boundary verdict: slice 2 not held, lane 2 did not reach F32's hold.
+- Per-file verdicts are not cmp-identical: 57 vs 55 PROVEN of 112, with 10 lane-2 files flipping in both directions. Every flip is the same door (`connect job-start port 6379` plus a loopback port).
+- Pre-e1 runs of the same tree vary in the same way: 43, 41, 43, 46 PROVEN of 111 (`findings/e1-rekey1`, `e2-buf-*`).
+- On the toy, E1 unset was identical (fx6, fx1: earlier section).
