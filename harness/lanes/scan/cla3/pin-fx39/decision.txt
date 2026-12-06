@@ -1,0 +1,14 @@
+analyze7: 5 files, PROVEN 3, UNPROVEN 2; analyze7 JOB triggers kept: 1
+  analyze7 trigger: teardown of lane 1 (R10-2): F2 (lane 2) wrote /tmp/cla3/connect, looked up as /tmp/cla3/connect
+FP-1: processes of the job tree born in a file window (per-file): 57; lane-persistent forks: 82
+FP-1: lookups by lane-persistent processes after their pre hold: 155 distinct; network calls: 1
+table writers: 0 files; files with a door: 2
+  FP-1 a: F2 (lane 2) wrote /tmp/cla3/connect; a lane-persistent process looked it up as /tmp/cla3/connect
+  FP-1 b: a lane-persistent network call after the pre hold (connect inet 127.0.0.1:26990 (pid 7470, F2 window, lane 2); 1 in all)
+files red in their lane: 1
+overlap runs: OF1=PROVEN
+boundary 2: FAILED: verification lane door before the hold: bind inet 127.0.0.1:26990
+unproven files: 2 of 5; with a network or AF_UNIX door (B4): 2
+  reason x2: door: connect loopback 127.0.0.1:26990
+JOB -> WJ: teardown of lane 1 (R10-2): F2 (lane 2) wrote /tmp/cla3/connect, looked up as /tmp/cla3/connect | boundary of slice 2 failed: verification lane door before the hold: bind inet 127.0.0.1:26990 | FP-1 a: F2 (lane 2) wrote /tmp/cla3/connect; a lane-persistent process looked it up as /tmp/cla3/connect | FP-1 b: a lane-persistent network call after the pre hold (connect inet 127.0.0.1:26990 (pid 7470, F2 window, lane 2); 1 in all) | M6: 2 files unproven (F0: door: connect loopback 127.0.0.1:26990 (R9-1: no own-endpoint exemption))
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 1, "analyze_m": 1, "prelude_teardown_red": 1, "FP-1a": 1, "FP-1b": 1, "FP-1c": 0, "FP-2": 0, "B4": 1}
