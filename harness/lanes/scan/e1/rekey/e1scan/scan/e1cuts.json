@@ -1,0 +1,3200 @@
+{
+ "1": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "2": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 2,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "3": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 3,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 3,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "4": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 4,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 4,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 4,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 4,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "5": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "6": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "7": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "8": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 8,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 8,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 8,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 8,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "9": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 9,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 9,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 9,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 9,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "10": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 10,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 10,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 10,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 10,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "11": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "12": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "13": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "14": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 14,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 14,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 14,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 14,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 14,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "15": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 15,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 15,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 15,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 15,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 15,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "16": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "17": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "18": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 18,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 18,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 18,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 18,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 18,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "19": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "20": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 20,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 20,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 20,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 20,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 20,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "21": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 21,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 21,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 21,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 21,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 21,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "22": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "23": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "24": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 24,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 24,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 24,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 24,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 24,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "25": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 25,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 25,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 25,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 25,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 25,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "26": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 26,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 26,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 26,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 26,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 26,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "27": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "28": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 5 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "29": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 29,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 29,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 29,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 29,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 29,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "30": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "31": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "32": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "33": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 33,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 33,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 33,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 33,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 33,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "34": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 34,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 34,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 34,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 34,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 34,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "35": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "36": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "37": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 37,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 37,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 37,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 37,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 37,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "38": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "39": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "40": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "41": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "42": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "43": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 43,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 43,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 43,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 43,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 43,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "44": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 44,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 44,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 44,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 44,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 44,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "45": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "46": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 46,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 46,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 46,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 46,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 46,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "47": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "48": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 48,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 48,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 48,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 48,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 48,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "49": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 49,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 49,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 49,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 49,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 49,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "50": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 50,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 50,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 50,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 50,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 50,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "51": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 51,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 51,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 51,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 51,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 51,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "52": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 52,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 52,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 52,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 52,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 52,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "53": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "54": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "55": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "56": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (5 connections in the lane, 4 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "57": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "58": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 58,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 58,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 58,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 58,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 58,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "59": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 59,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 59,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 59,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 59,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 59,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "60": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (3 connections in the lane, 3 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "61": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 61,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 61,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 61,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 61,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 61,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "62": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 62,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 62,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 62,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 62,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 62,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "63": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "64": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (3 connections in the lane, 3 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "65": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "66": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 66,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 66,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 66,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 66,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 66,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "67": {
+  "pass1": {
+   "held": false,
+   "why": "a side did not reach the reset hold of F67",
+   "items": []
+  }
+ },
+ "68": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "69": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 69,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 69,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 69,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 69,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 69,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "70": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "71": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "72": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "73": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 73,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 73,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 73,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 73,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 73,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "74": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 74,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 74,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 74,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 74,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 74,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "75": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "76": {
+  "pass1": {
+   "held": false,
+   "why": "a side did not reach the reset hold of F76",
+   "items": []
+  }
+ },
+ "77": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "78": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 78,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 78,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 78,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 78,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 78,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "79": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "80": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 80,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 80,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 80,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 80,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 80,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "81": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 81,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 81,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 81,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 81,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 81,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "82": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 82,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 82,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 82,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 82,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 82,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "83": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 83,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 83,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 83,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 83,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 83,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "84": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 84,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 84,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 84,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 84,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 84,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "85": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 85,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 85,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 85,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 85,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 85,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "86": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 86,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 86,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 86,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 86,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 86,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "87": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "88": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "89": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 2 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "90": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.webauthn_challenges: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 90,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 90,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 90,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 90,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 90,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 90,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "91": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (4 connections in the lane, 4 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "92": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "93": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.webauthn_challenges: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 93,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 93,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 93,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 93,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 93,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 93,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "94": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "95": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "96": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.webauthn_challenges: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 96,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 96,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 96,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 96,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 96,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 96,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "97": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.webauthn_challenges: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 97,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 97,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 97,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 97,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 97,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 97,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "98": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.webauthn_challenges: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 98,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 98,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 98,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 98,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 98,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 98,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "99": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.webauthn_challenges: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 99,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 99,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 99,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 99,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 99,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 99,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "100": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.webauthn_challenges: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 100,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 100,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 100,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 100,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 100,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 100,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "101": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.webauthn_challenges: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 101,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 101,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 101,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 101,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 101,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 101,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "102": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.webauthn_challenges: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 102,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 102,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 102,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 102,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 102,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 102,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "103": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "104": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (1 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "105": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.webauthn_challenges: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 105,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 105,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 105,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 105,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 105,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 105,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "106": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.signing_keys: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_mcp_refresh_tokens: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_auth_codes: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.tenant_oauth_clients: DO block: utility site ran at line 27 (R2-13, R2-18 strict); public.webauthn_challenges: DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 106,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 106,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 106,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 106,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 106,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "DO block: utility site ran at line 27 (R2-13, R2-18 strict)",
+     "slice": 106,
+     "sql": "\nDO $truncate$\nDECLARE\n  reached regclass;\n  dirty boolean;\nBEGIN\n  dirty := EXISTS (\n    SELECT 1 FROM pg_stat_activity\n    WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle'\n  );\n  IF NOT dirty THEN\n    FOR reached IN \n      WITH RECURSIVE reach(oid) AS (\n        SE"
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "107": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; service bytes since the file start differ (2 connections in the lane, 1 in the verification)",
+   "items": [],
+   "residual": "empty"
+  }
+ },
+ "108": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.security_events: counters moved and no statement names it (P2-B3 backstop)",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "counters moved and no statement names it (P2-B3 backstop)",
+     "slice": 108,
+     "sql": "(counters)"
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    }
+   ],
+   "residual": "rows"
+  }
+ },
+ "109": {
+  "pass1": {
+   "held": true,
+   "why": "held by e1: public.security_events no statement names it; counters did not move; public.signing_keys no statement names it; counters did not move; public.tenant_mcp_refresh_tokens no statement names it; counters did not move; public.tenant_oauth_auth_codes no statement names it; counters did not move; public.tenant_oauth_clients no statement names it; counters did not move; public.webauthn_challenges no statement names it; counters did not move",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    }
+   ],
+   "residual": "empty"
+  }
+ },
+ "110": {
+  "pass1": {
+   "held": true,
+   "why": "held by e1: public.security_events no statement names it; counters did not move; public.signing_keys no statement names it; counters did not move; public.tenant_mcp_refresh_tokens no statement names it; counters did not move; public.tenant_oauth_auth_codes no statement names it; counters did not move; public.tenant_oauth_clients no statement names it; counters did not move; public.webauthn_challenges no statement names it; counters did not move",
+   "items": [
+    {
+     "item": "public.security_events",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.signing_keys",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.tenant_mcp_refresh_tokens",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.tenant_oauth_auth_codes",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.tenant_oauth_clients",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    },
+    {
+     "item": "public.webauthn_challenges",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    }
+   ],
+   "residual": "empty"
+  }
+ }
+}
