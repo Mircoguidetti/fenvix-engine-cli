@@ -2622,3 +2622,33 @@ d50ed20 restores a round-1 output folder that a cleanup deleted in 7eedd82. It t
 
 **Already on the branch, not part of this fix:** 6847bce (e1 steps 1-3 and RH-E5) went in before the round-2 order
 arrived. Its report follows the CR-M0-14 probe.
+
+## CR-M0-14: fx36 with i80 (the probe), MEASURED
+
+**Fixture fx37** is fx36 with `toy/fdtool/i80` in place of rd32. i80 is the reviewer's i80.c reading /tmp/x: a 64-bit
+image whose open and read are ia32 calls through int 0x80. Run: `APP=toy TOYV=4.1.12 TOYFIX=fx37 NOWJ=1 C1=1 CUTS=2
+ARM=perfile bash proto_m.sh OUT 2`. Outputs: `scan/crm0r2/fx37-{before,after}`.
+
+| tree | F2 (i80 reads lane 1's /tmp/x) | F3 (control) | job |
+|---|---|---|---|
+| 7eedd82 (the pin) | **PROVEN: a false green** | PROVEN | lanes |
+| with the door | UNPROVEN, "door: compat-syscall" | PROVEN | WJ, "ia32 system calls (CR-M0-P3, CR-M0-14 ...): compat-syscall F2" |
+
+**Why, MEASURED outside the lanes with i80:**
+- No `syscalls:*` record shows i80's int 0x80 calls: no record of /tmp/x.
+- `raw_syscalls:sys_enter` does fire for them, with `curtask->thread_info.status & 2` (TS_COMPAT) set: the open
+  (`id 5`, `a0 0x10000000`) showed status 2, and every native call showed 0.
+- kprobes and fentry cannot be used on this machine (no `kprobe_events`; "kfunc not available").
+
+**The door, as P3's:** `tracepoint:raw_syscalls:sys_enter` with TS_COMPAT set, in a lane namespace, prints `D ...
+compat-syscall` once per thread. analyze_m treats it like exec-elf32: the file is UNPROVEN and the job is WJ.
+
+**Cost:** the door is a probe on every system call of the machine; its predicate tests the TS_COMPAT bit first. The
+lane-time cost is UNKNOWN until the next toy, port and app runs, which carry it.
+
+**Commits:**
+- 77ebe32: the fixture and the door;
+- 64f9ddc: sensor2.bt regenerated, and the before run;
+- the after run and this report: this commit.
+
+Next, as ordered: e1 with RH-E5 (6847bce), now rebased in content on the pin, with its toy and port checks.
