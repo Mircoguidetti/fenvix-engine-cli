@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/srv/hd/harness/lanes/proto/analyze_m.py", line 224, in <module>
+    _recs, _bad, CUT = tracefile.read(D + '/trace.out', set(NS), compact=True)   # CUT: (t, tid, field) not whole (engine findings E1)
+                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/hd/harness/lanes/proto/tracefile.py", line 404, in read
+    out = _spill_sorted(((int(s.split(b' ', 2)[1]), s) for s in joined()), path)
+  File "/srv/hd/harness/lanes/proto/tracefile.py", line 332, in _spill_sorted
+    if size >= lim: flush(); size = 0
+                    ~~~~~^^
+  File "/srv/hd/harness/lanes/proto/tracefile.py", line 325, in flush
+    p = _spill_name(near); _spills.append(p)
+  File "/srv/hd/harness/lanes/proto/tracefile.py", line 302, in _spill_name
+    fd, p = tempfile.mkstemp(prefix='.trace-spill-', dir=d); os.close(fd)
+            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/tempfile.py", line 408, in mkstemp
+    return _mkstemp_inner(dir, prefix, suffix, flags, output_type)
+  File "/usr/local/lib/python3.13/tempfile.py", line 256, in _mkstemp_inner
+    fd = _os.open(file, flags, 0o600)
+OSError: [Errno 30] Read-only file system: '/lanes/.trace-spill-e4flo5uy'
