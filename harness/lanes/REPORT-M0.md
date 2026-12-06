@@ -2812,7 +2812,7 @@ identity runs", "CL-A3 corrected after M0's socket-table read"). All results MEA
 
 **Toy and port checks on f048d80 (`scan/cla3/checks`):**
 - 11/11 and 7/7 on Vitest 4.1.12, 5.0.5 and 5.1.2;
-- guard 26432: GUARD_PENDING.
+- guard 26432 (4.1.12): 11/11 and 7/7.
 
 **R2-22 fixture (MF29, in the tree since step 3; `scan/e1/r222`).**
 - MF29 has two variants: replica mode is set and then ended (RESET to origin, or a transaction-local `set_config`),
