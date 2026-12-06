@@ -629,3 +629,127 @@ Lane 1 is long for the same reason as at 5fc: Valkey 26379 cannot be reached fro
 - the measurements and their scripts: rss-peak.txt, sensor-stop.txt, lane-reds.txt, lanereds.py, probe.sh, rsspeak.sh.
 
 The run is at `/srv/tri/yourtal-probe-1e7-1`, and its traces are kept.
+
+## Re-probe on M0's pin f048d802f (scan-b, 2026-12-06)
+
+The coordinator's order (2026-12-06 12:32): rerun yourtal's re-probe on M0's pin f048d80, which carries CL-A2, CL-A3, CL-A4 and RH-E5. It is the same probe as on 1e76c8721; only the engine changes. Every number is MEASURED on this container (4 CPU, 16087 MiB), unless it says ESTIMATED.
+
+**Engine and app folder.**
+- **Engine:** `harness/lanes/proto` from f048d802f, extracted with `git archive` into `/srv/pf04`, and not changed.
+- **App folder:** claude/scan-b's `yourtal/`, the same as the 1e7 run.
+- **Probe:** `/srv/pf04/probe.sh`, the 1e7 script with the engine path and OUT changed (saved in `scan-out/yourtal-f04/`). Nothing else ran on the machine.
+
+**Attempts.**
+- **`yourtal-probe-f04-1` (12:35): void.** The container had restarted at about 12:32, so tracefs was not mounted. run.log: "sensor died before its first record: … couldn't set RLIMIT_MEMLOCK … tracepoint not found: syscalls:sys_enter_access". The run stopped after its index phase. Its records are in `scan-out/yourtal-f04/failed-f04-1/`.
+- **Fix:** I ran the engine's own `prereqs.sh` ("run as root after every container start"): "tracefs 722 events; io_uring_disabled 2; bpftrace v0.20.2; docker 29.9.3". I had started dockerd by hand before that.
+- **`yourtal-probe-f04-2` (12:5x): the measured run.**
+
+**Job steps** (ms). `files.txt` reads `269 269`.
+
+| Checkout | Install ffmpeg (F50/F62) | Set up pnpm | Set up Node.js | Install dependencies |
+|---|---|---|---|---|
+| 3034 | 4379 | 2151 | 32 | 12684 |
+
+**Walls** (ms):
+
+| | f048d802f | 1e76c8721 | 5fc18d821 |
+|---|---|---|---|
+| serial wall (WJ phase; WJ is the whole job serially) | **675981** | 557589 | 488705 |
+| serial, Vitest's own duration (WJ, 269 files) | 617.14 s | 507.32 s | 443.50 s |
+| lane wall (lanes phase) | **5327904** | 5310226 | 5267809 |
+| lane wall, Vitest lane 1 / lane 2 | 5253.03 s / 709.53 s | 5240.36 s / 736.43 s | 5212.36 s / 670.07 s |
+| job wall (proto wall, WJ included) | **6645713** | 6261300 | 6079248 |
+
+Phases (f048d802f):
+
+| prep | pgcopy | store | index | lanes | verify | analysis | wj | total |
+|---|---|---|---|---|---|---|---|---|
+| 22833 | 4594 | 452 | 3918 | 5327904 | 67132 | **518298** | 675981 | 6645713 |
+
+- The analysis phase grew from 246300 ms (1e7) to 518298 ms.
+- **Peak RSS:** analyze_m.py 835732 kB, decide_m.py 862620 kB.
+- **Sensor:**
+
+  | Trace | Records | Lost lines | Ends with "Z end" |
+  |---|---|---|---|
+  | trace.out | 5254535 | 0 | yes |
+  | trace-v2.out | 56430 | 0 | yes |
+  | trace-wj.out | 4417698 | 0 | yes |
+
+  Both exited with wait-status 0. Truncated paths: 0.
+
+**next.txt: `wj`.** merged.json comes from WJ: "merged: 269 files, 2528 tests, from {'wj': 269}".
+
+**Every JOB -> WJ reason** (decision.txt):
+1. boundary of slice 2 failed: service fingerprint (canon) differs
+2. FP-1 a: F0 (lane 1) wrote `/home/runner/yourtal/node_modules/.vitest-cache/003c881de44f41fbf85f22c45fca8889fc7aae77`; a lane-persistent process looked it up as `/home/runner/yourtal/node_modules/.vitest-cache`
+3. M6: 269 files unproven (F0: door: connect job-start port 26379 | door: connect job-start port 26592 | door: connect loopback 127.0.0.1:43623 (R9-1) | door: lane 1 tainted by a door attempt (CL-A4): connect job-start port 26379)
+
+analyze_m's own JOB line: "lane 1 runner main exit 1 (prelude or teardown red) | lane 2 runner main exit 1 (prelude or teardown red)".
+
+Trigger counts:
+
+```
+{"overlap_unproven": 0, "boundaries_failed": 1, "analyze_m": 0, "prelude_teardown_red": 1, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}
+```
+
+Against 1e7:
+- **Gone:** the record in the host's namespace; the two "reset hold over bound" reasons (RH-E5); the FP-1 a on `/tmp/yt-oidc-…`, now named on `.vitest-cache` instead.
+- **Kept:** the slice-2 fingerprint.
+
+**PROVEN and UNPROVEN per lane** (the full list is in `scan-out/yourtal-f04/verdicts.txt`):
+
+| | PROVEN | UNPROVEN | 1e76c8721 | 5fc18d821 |
+|---|---|---|---|---|
+| lane 1 (F0..F133) | **0** | **134** | 52 / 82 | 49 / 85 |
+| lane 2 (F134..F268) | **0** | **135** | 52 / 83 | 0 / 135 |
+| all 269 | 0 | 269 | 104 / 165 | 49 / 220 |
+| overlap OF133 | PROVEN | | PROVEN | PROVEN |
+
+**Lane 2: 135 UNPROVEN,** against 83 at 1e76c8721 and CL-A2's estimate of about 29 (ESTIMATED).
+
+**Every UNPROVEN reason, grouped** (files per reason, lane 1 / lane 2; a file can have several):
+
+| Reason | Files | Lane 1 | Lane 2 |
+|---|---|---|---|
+| **CL-A4: "lane N tainted by a door attempt": connect job-start port 26379** | 269 | 134 | 135 |
+| **F0 (lane 1) wrote `node_modules/.vitest-cache/<hash>`, looked up as the same path** | 135 | 0 | 135 |
+| **overlap OF133 wrote `node_modules/.vitest-cache/<hash>`** | 135 | 0 | 135 |
+| door: Valkey 26379 | 96 | 72 | 24 |
+| door: Cerbos 26592 | 24 | 16 | 8 |
+| door: loopback (R9-1), F0, F4, F6, F32 | 4 | 4 | 0 |
+| F0 wrote `/tmp/yt-oidc-tVgh0b` and its 3 files (looked up as any), F135 only | 1 | 0 | 1 |
+| CL-A2's bare names (`ftr-web.secret`, the two `.jwks.json`) | **0** | 0 | 0 |
+
+**Files whose reasons are only the new ones:**
+- **lane 1: 52 files have CL-A4 and nothing else.** At 1e7 those were the 52 PROVEN.
+- **lane 2: 106 files have CL-A4 and the `.vitest-cache` writes and nothing else.**
+
+  The other 29 lane-2 files have a Valkey or Cerbos door. That is the 29 of CL-A2's estimate.
+
+**CL-A2 worked:** the three dirfd-relative bare names are gone from every lane-2 file. Two new causes replace them. Both are reported here and not changed (no engine changes).
+
+1. **CL-A4 taints every file after a lane's first door attempt.**
+   - In each lane, the first file makes a Valkey 26379 attempt: F0 in lane 1, and in lane 2 the first lane-2 file.
+   - Valkey and Cerbos listen on the host's loopback, which the lane cannot reach. So every attempt is refused, and every file of the lane is tainted "from that attempt to the lane's end".
+   - On yourtal, that is all 269 files.
+2. **`node_modules/.vitest-cache/<hash>` is charged across lanes.**
+   - F0 (lane 1) and the overlap run OF133 write Vitest's transform cache, and every lane-2 file looks up the same paths.
+   - The trace shows both lanes' mount namespaces opening them: for `…/01c4ee8b…`, 325 records in 4026532600 and 362 in 4026532641.
+   - The lanes have private mount namespaces, the same situation as CL-A2's case.
+   - **The traffic is the same at 1e76c8721:** 698935 trace lines name `.vitest-cache` in each run. But 1e7's analysis charged none of it (0 lines in analyze_m.txt, against 136 at f048d80). So the change is in the engine's rule between the two pins (CL-A3 or CL-A4), not in the app.
+
+**Lane reds** (`scan-out/yourtal-f04/lane-reds.txt`):
+- 108 files are red in their lane (80 / 28), with 659 tests failed and 60 skipped, the same as 1e7 and 5fc.
+- WJ passed all 108, and 2528 of 2528 tests overall.
+- **Lane-red files that are PROVEN: 0.**
+
+**Disk:** 17.2 GB free before the run, 16.6 GB after.
+
+**Saved outputs** (`harness/lanes/scan-out/yourtal-f04/`):
+- the analysis and decision: analyze_m.txt.gz, decision.txt, decision.json.gz, verdicts.txt, boundary.txt, next.txt;
+- the run's records: phases.txt, assign.txt, merge.txt, proto.txt, steps.txt, files.txt, job-exit.txt, services.txt, machine.json;
+- the measurements and their scripts: rss-peak.txt, sensor-stop.txt, lane-reds.txt, lanereds.py, probe.sh, rsspeak.sh;
+- the void attempt's records: `failed-f04-1/`.
+
+The runs are `/srv/tri/yourtal-probe-f04-2` (measured) and `/srv/tri/yourtal-probe-f04-1` (void). Their traces are kept.

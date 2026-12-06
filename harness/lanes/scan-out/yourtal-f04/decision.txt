@@ -1,0 +1,23 @@
+analyze7: 270 files, PROVEN 0, UNPROVEN 270; analyze7 JOB triggers kept: 0
+FP-1: processes of the job tree born in a file window (per-file): 2585; lane-persistent forks: 77
+FP-1: lookups by lane-persistent processes after their pre hold: 11532 distinct; network calls: 0
+table writers: 0 files; files with a door: 269
+  FP-1 a: F0 (lane 1) wrote /home/runner/yourtal/node_modules/.vitest-cache/003c881de44f41fbf85f22c45fca8889fc7aae77; a lane-persistent process looked it up as /home/runner/yourtal/node_modules/.vitest-cache
+files red in their lane: 108
+overlap runs: OF133=PROVEN
+boundary 2: FAILED: service fingerprint (canon) differs
+unproven files: 269 of 270; with a network or AF_UNIX door (B4): 269
+  reason x135: F* wrote /home/runner/yourtal/node_modules/.vitest-cache/68565ed864e2ae483b86a53e8b52b9390d89db02
+  reason x135: F* wrote /home/runner/yourtal/node_modules/.vitest-cache/c0bac4416bf33cd56bf3690b4a3235cfe5a4fada
+  reason x135: door: lane 2 tainted by a door attempt
+  reason x134: door: lane 1 tainted by a door attempt
+  reason x96: door: connect job-start port 26379
+  reason x78: overlap OF* wrote /home/runner/yourtal/node_modules/.vitest-cache/68565ed864e2ae483b86a53e8b52b9390d89db02
+  reason x61: F* wrote /home/runner/yourtal/node_modules/.vitest-cache/6bf7eae48d2427b178dd7569ecca07b7ac5d5536
+  reason x58: F* wrote /home/runner/yourtal/node_modules/.vitest-cache/841c3310a0710b506e0954eef668d86f19770a84
+  reason x56: F* wrote /home/runner/yourtal/node_modules/.vitest-cache/247ebc42892860ee02d08637ff2804f0ad4fd8da
+  reason x54: F* wrote /home/runner/yourtal/node_modules/.vitest-cache/f16ab7d282d35ad603ea5e6cd73c631ef1294a8d
+  reason x52: F* wrote /home/runner/yourtal/node_modules/.vitest-cache/01c4ee8b98bc537d44b48288eaddede030107b18
+  reason x52: F* wrote /home/runner/yourtal/node_modules/.vitest-cache/e2ef221c6653c2f54fb861fdafa8c2cf3d0b5fad
+JOB -> WJ: boundary of slice 2 failed: service fingerprint (canon) differs | FP-1 a: F0 (lane 1) wrote /home/runner/yourtal/node_modules/.vitest-cache/003c881de44f41fbf85f22c45fca8889fc7aae77; a lane-persistent process looked it up as /home/runner/yourtal/node_modules/.vitest-cache | M6: 269 files unproven (F0: door: connect job-start port 26379 | door: connect job-start port 26592 | door: connect loopback 127.0.0.1:43623 (R9-1: no own-endpoint exemption) | door: lane 1 tainted by a door attempt (CL-A4): con)
+trigger counts: {"overlap_unproven": 0, "boundaries_failed": 1, "analyze_m": 0, "prelude_teardown_red": 1, "FP-1a": 1, "FP-1b": 0, "FP-1c": 0, "FP-2": 0, "B4": 1}
