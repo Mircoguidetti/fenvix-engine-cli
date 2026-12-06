@@ -62,6 +62,10 @@ FIX = {
  'fx6': [["insert into x values (1, 'slice 1')"], ["select 1"], ["select 1"], ["select 1"], ["select v from x"], ["select 1"]],
  'fx7': [["insert into t(v) values ('a'), ('b')"], ["insert into t(v) values ('c')"], ["select count(*) from t"], ["select 1"]],
 }
+# fx38 (e1 step 4, b-rows, run as a scan with E1=1): f0 leaves a row in x; f2 counts x globally. Cut 2 fails under e1
+# (f2 reads f0's row); the writer is f0; its replay lane (f0, f1, f2) makes cut 2's fingerprints equal (pass 2 holds).
+# Cut 3 is e1-clear (nothing after it reads x).
+FIX['fx38'] = [["insert into x values (1, 'f0')"], ["select 1"], ["select count(*) from x"], ["select 1"]]
 # fx8 (pg_hba, coordinator 2026-12-04): a connection with a wrong password must be refused, as the job's service refuses
 # it to the job's client (serial: through Docker's NAT, scram-sha-256). Red in a lane whose database trusts the proxy.
 FIX['fx8'] = None

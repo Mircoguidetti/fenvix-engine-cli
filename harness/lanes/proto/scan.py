@@ -134,4 +134,24 @@ if __name__ == '__main__':
            'times_s': times, 'unflushed': sorted(map(str, unfl)), 'cuts': {str(k): v for k, v in cuts.items()},
            'provable_cuts': sum(1 for v in cuts.values() if v['provable']), 'file_doors': {order[k]: sorted(v) for k, v in fdoors.items()},
            'file_names': {order[i]: os.path.basename(inv[order[i]]) for i in range(n)}, 'job_doors': jd, 'result': res}
+    e1c = ld(R + '/e1cuts.json')
+    if e1c is not None:   # E1 (work order step 3-4): S held by the proof path, e1 alone and with b-rows
+        def ok_(k):
+            if k in over: return False
+            prev = 'pre' if k == 0 else k - 1
+            return not any(h in unfl for h in [prev] + list(range(k, n)))
+        e1p = {k: cuts[k]['provable'] or (ok_(k) and bool(((e1c.get(str(k)) or {}).get('pass1') or {}).get('held'))) for k in range(1, n)}
+        br = dict(e1p); acc = sorted(k for k, v in e1p.items() if v)
+        for k in range(1, n):   # b-rows admitted when the replay fits the slice it opens (scan-b RL3/RL4: replay + slice <= 2 x slice)
+            r = e1c.get(str(k)) or {}
+            if br[k] or not ok_(k) or not (r.get('pass2') or {}).get('held'): continue
+            nxt = min([x for x in acc if x > k] + [n]); sl = sum(times[k:nxt])
+            if r.get('replay_s', 1e9) <= sl: br[k] = True
+        def S_(prov):
+            r_ = largest(times, {k: {'provable': v} for k, v in prov.items()}, {}, [])
+            return {'provable_cuts': sum(prov.values()), 'S': r_['S'], 'longest': round(r_['longest'], 1), 'cuts': r_['cuts']}
+        out['e1'] = {'e1_alone': S_(e1p), 'with_brows': S_(br),
+                     'replay_candidates': sorted(int(k) for k, r in e1c.items() if r.get('admitted')),
+                     'not_admitted': {k: r.get('why_not') for k, r in e1c.items() if r.get('why_not')},
+                     'pass2_held': sorted(int(k) for k, r in e1c.items() if (r.get('pass2') or {}).get('held'))}
     print(json.dumps(out, indent=1, default=list))

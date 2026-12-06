@@ -110,15 +110,15 @@ if [ -n "${E1:-}" ] && [ -n "${C1:-}" ]; then
   export E1_SCRATCH="{\"host\": \"127.0.0.1\", \"port\": 15434, \"user\": \"$DBUSER\", \"password\": \"$DBPASS\", \"template\": \"$DBNAME\", \"admin_db\": \"$DBMAINT\"}"
 fi
 READSET=${C1:+1} python3 $H/boundary.py /lanes $O > $O/boundary.txt 2>&1
-[ -n "${E1SP:-}" ] && { kill -INT $E1SP 2>/dev/null; wait $E1SP 2>/dev/null; }
 phase verify
 # --- the provability scan (SCAN=1, one lane): fresh-at-k for every k >= 1, three at a time: from the prelude copy,
 # file k-1 in full, then file k to its reset hold (fingerprint from a copy, bytes since k-1's hold), then the lane ends
 if [ -n "${SCAN:-}" ]; then
-  fresh(){ local k=$1 F=/lanes/f$1; mkdir -p $F
-    python3 -c "import json,sys; k=json.load(open('/lanes/keys.json')); inv={v:p for p,v in k.items()}; i=int(sys.argv[1]); open(sys.argv[2]+'/assign','w').write(inv['F%d'%(i-1)]+'\n'+inv['F%d'%i]+'\n')" $k $F
+  fresh(){ local k=$1 sfx=${2:-} F=/lanes/f$1${2:-}; mkdir -p $F
+    if [ -n "$sfx" ]; then cp $O/brows-assign/$k $F/assign   # E1 b-rows (R2-3): the writers, file k-1, file k
+    else python3 -c "import json,sys; k=json.load(open('/lanes/keys.json')); inv={v:p for p,v in k.items()}; i=int(sys.argv[1]); open(sys.argv[2]+'/assign','w').write(inv['F%d'%(i-1)]+'\n'+inv['F%d'%i]+'\n')" $k $F; fi
     echo F$k > $F/firsts
-    VFROM=$LFROM unshare -m -p -f -n --propagation private bash $H/run_lane_m.sh f$k fresh > /lanes/lf$k.log 2>&1 &
+    VFROM=$LFROM unshare -m -p -f -n --propagation private bash $H/run_lane_m.sh f$k$sfx fresh > /lanes/lf$k$sfx.log 2>&1 &
     local pp=$!; while [ ! -s $F/ns ] && kill -0 $pp 2>/dev/null; do sleep 0.1; done; touch $F/go; wait $pp
     for d in $F/root $F/pg/img; do umount -R $d 2>/dev/null; done; rm -rf $F/u $F/w $F/pg $F/root; }
   NF=$(python3 -c "import json; print(len(json.load(open('/lanes/keys.json'))))")
@@ -126,7 +126,16 @@ if [ -n "${SCAN:-}" ]; then
     fresh $k & while [ $(jobs -rp | wc -l) -ge ${SCANPAR:-3} ]; do sleep 0.5; done
   done; wait
   phase fresh
+  if [ -n "${E1:-}" ] && [ -n "${E1_SCRATCH:-}" ]; then   # E1: e1 on every cut, then b-rows' replay lanes and the cut again
+    python3 $H/scan_e1.py /lanes $O pass1 > $O/scan-e1.txt 2>&1; phase e1-pass1
+    python3 $H/scan_e1.py /lanes $O candidates >> $O/scan-e1.txt 2>&1
+    for f in $O/brows-assign/*; do [ -e "$f" ] || continue
+      fresh $(basename $f) b & while [ $(jobs -rp | wc -l) -ge ${SCANPAR:-3} ]; do sleep 0.5; done
+    done; wait; phase brows
+    python3 $H/scan_e1.py /lanes $O pass2 >> $O/scan-e1.txt 2>&1; phase e1-pass2
+  fi
 fi
+[ -n "${E1SP:-}" ] && { kill -INT $E1SP 2>/dev/null; wait $E1SP 2>/dev/null; }   # E1: the scratch server, after the boundaries and the scan
 # --- analysis and decision
 mkdir -p $O/rec; cp -a /lanes/io_uring.txt /lanes/serial2.txt /lanes/buffer.txt /lanes/sensor-stop.txt /lanes/strlen.txt /lanes/pieces.txt /lanes/framing.txt /lanes/rbpages.txt /lanes/ulimit-l.txt /lanes/sensor-killed /lanes/plan.json /lanes/slices.json /lanes/keys.json /lanes/jobstart-ports.txt /lanes/hl.txt /lanes/sl.txt /lanes/trace.err $O/rec/ 2>/dev/null
 for n in $LANESET $(cd /lanes && ls -d v[0-9]* p f[0-9]* 2>/dev/null); do mkdir -p $O/rec/$n; (cd /lanes/$n && cp -a $(ls | grep -vE '^(root|u|w|ctl|pg|mounts)$') $O/rec/$n/); cp /lanes/$n/mounts $O/rec/$n/; done
