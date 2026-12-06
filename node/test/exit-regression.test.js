@@ -63,9 +63,10 @@ test('AC1(c) through the re-exec path, a test that SIGTERMs its process ends the
   // the default pinning (TZ=UTC) needs the restart. `--pool=threads`: the test runs in a worker thread of the
   // re-executed detjs child, so its `process.kill(process.pid)` signals that child.
   //
-  // The observable marker of the re-exec: the test writes its process.pid and process.ppid. Without a re-exec the
-  // test's process is the detjs the test runner spawned (pid === r.pid); with it, the test's process is a child of
-  // that detjs (ppid === r.pid, pid !== r.pid).
+  // The observable marker of the re-exec: the test writes its process.pid, process.ppid and its parent's parent. The
+  // detjs the test runner spawned is the late-switch wrapper (src/late-rerun.js); its pass is a detjs of its own. Without
+  // a re-exec the test's process is that pass (ppid === r.pid); with it, the test's process is a child of the pass
+  // (pppid === r.pid).
   //
   // Vitest 5's logger traps SIGTERM in its main process (Logger.addCleanupListeners: `process.once('SIGTERM')`, then
   // `process.exit()` with 143), so on bfaf70b4 the plain fixture ends the child with status 143, not with the signal
@@ -79,7 +80,8 @@ test('AC1(c) through the re-exec path, a test that SIGTERMs its process ends the
     'tests/kill.test.mjs': [
       "import { test } from 'vitest'; import fs from 'node:fs'; import path from 'node:path';",
       "test('kills its own process', () => {",
-      "  fs.writeFileSync(path.join(process.cwd(), 'pids.json'), JSON.stringify({ pid: process.pid, ppid: process.ppid }));",
+      "  const pppid = Number(fs.readFileSync(`/proc/${process.ppid}/stat`, 'utf8').replace(/^.*\\) /s, '').split(' ')[1]);",
+      "  fs.writeFileSync(path.join(process.cwd(), 'pids.json'), JSON.stringify({ pid: process.pid, ppid: process.ppid, pppid }));",
       "  process.kill(process.pid, 'SIGTERM');",
       "});",
     ].join('\n'),
@@ -87,8 +89,11 @@ test('AC1(c) through the re-exec path, a test that SIGTERMs its process ends the
   // the restart happens only for a pinned zone/locale: opt-out of the keep default (spec 2026-11-23)
   const r = run(d, ['vitest', 'run', '--pool=threads', '--det', '--det-workers=1', '--det-tz=UTC', '--det-locale=C.UTF-8']);
   const pids = JSON.parse(fs.readFileSync(path.join(d, 'pids.json'), 'utf8'));
+  // DX-21 (src/late-rerun.js): the outer detjs is the late-switch wrapper; its pass is the detjs that re-executes, so the
+  // test's process is the pass's child: the outer detjs' grandchild
   assert.notEqual(pids.pid, r.pid, `the test ran in the outer detjs: no re-exec happened\n${r.show}`);
-  assert.equal(pids.ppid, r.pid, `the test's process is not a child of the outer detjs\n${r.show}`);
+  assert.notEqual(pids.ppid, r.pid, `the test's process is a child of the outer detjs: no re-exec in its pass\n${r.show}`);
+  assert.equal(pids.pppid, r.pid, `the test's process is not a grandchild of the outer detjs\n${r.show}`);
   assert.equal(r.signal, 'SIGTERM', r.show);
   assert.equal(r.status, null, r.show);
 });

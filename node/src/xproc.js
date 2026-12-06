@@ -55,6 +55,21 @@ function runnerPattern(name) {
 const RUNNER = runnerPattern(process.env.DETJS_RUNNER || '');
 
 const EDGES = new Map(); // importer -> Set of imported (absolute paths, or CP)
+// DX-18: the modules known to reach child_process through the recorded edges (grows only: edges are never removed),
+// and the reverse edges that carry a new member up to its importers
+const REACH = new Set();
+const RE = new Map(); // imported -> Set of importers
+
+// DX-15 / DX-21: the files a run already found to switch late (src/late-rerun.js: the previous pass, and the det
+// cache): each is real from its open, before any of its code runs. {abs: why}
+let PRE = null;
+function pre() {
+  if (PRE === null) {
+    PRE = {};
+    try { if (process.env.DETJS_XPROC_REAL) PRE = JSON.parse(process.env.DETJS_XPROC_REAL) || {}; } catch { PRE = {}; }
+  }
+  return PRE;
+}
 
 function norm(x) {
   if (x === undefined || x === null) return null;
@@ -75,6 +90,27 @@ function addEdge(from, to) {
   let s = EDGES.get(f);
   if (!s) EDGES.set(f, (s = new Set()));
   s.add(t);
+  let r = RE.get(t);
+  if (!r) RE.set(t, (r = new Set()));
+  r.add(f);
+  if ((t === CP || REACH.has(t)) && !isRunner(f) && !REACH.has(f)) {
+    // f and its importers (not through the runner's own modules, as pathToChild) now reach child_process
+    const stack = [f];
+    REACH.add(f);
+    while (stack.length) {
+      for (const up of RE.get(stack.pop()) || []) {
+        if (REACH.has(up) || isRunner(up)) continue;
+        REACH.add(up);
+        stack.push(up);
+      }
+    }
+  }
+  // DX-18: an edge to child_process recorded while the open file loads (decided neither from its graph nor from an
+  // earlier pass): the file turns real now; what its load read before is mixed, so the switch is late (DX-15)
+  if (!STATE.fileRealDecided && STATE.fileAbs && (t === CP || REACH.has(t)) && !isRunner(f)) {
+    STATE.fileRealDecided = true;
+    makeReal(`child_process reached while the file loads: ${short(f)} -> ${t === CP ? 'child_process' : short(t)}`);
+  }
 }
 
 function isRunner(p) {
@@ -111,16 +147,46 @@ function pathToChild(roots, more) {
   return null;
 }
 
-/** Turn the open file real (DX-1), naming why. Idempotent. */
-function makeReal(why) {
+/**
+ * Turn the open file real (DX-1), naming why. Idempotent. `early`: decided before any of the file's code ran (an
+ * earlier pass or the det cache found it); any other switch is late: code of the file may have read the virtual
+ * values already, so the job runs again with the file real from its open (DX-15, DX-21: src/late-rerun.js).
+ */
+function makeReal(why, early = false) {
   if (STATE.fileReal) return;
+  if (!early) recordLate(why);
   STATE.fileReal = true;
   STATE.fileRealWhy = why;
   for (const m of MARKS) STATE.notes.push(m);
   // DX-4: the run says which files run real, and why (one line per file)
+  if (early && !STATE.fileAbs) return; // a worker thread of a real file: its file's line says it
   STATE.quiet(() => {
     try { process.stderr.write(`detjs: child processes: ${STATE.fileAbs ? short(STATE.fileAbs) : STATE.fileId} runs on the real pid, clock and timers (${why})\n`); } catch { /* ignore */ }
   });
+}
+
+/** DX-15: a late switch of a test file goes to the late-switch wrapper's list (one JSON line per switch). */
+function recordLate(why) {
+  const out = process.env.DETJS_LATE_FILE;
+  // a pseudo-file (a worker thread's, `<mocha>`) is not a file a pass can open real: its starter's file is (DX-19)
+  if (!out || !STATE.fileAbs) return;
+  const line = `${JSON.stringify({ file: STATE.fileAbs, why })}\n`;
+  STATE.quiet(() => { try { require('node:fs').appendFileSync(out, line); } catch { /* the wrapper reads what it got */ } });
+}
+
+/** A file an earlier pass found late: real from its open (DX-15). Returns whether it was. */
+function preDecided(absFile) {
+  const why = absFile ? pre()[absFile] : undefined;
+  if (why === undefined) return false;
+  STATE.fileRealDecided = true;
+  makeReal(`late switch, re-run real: ${why}`, true);
+  return true;
+}
+
+/** Real from the start, before any code of the open unit runs (a worker thread of a real file, DX-19). */
+function startReal(why) {
+  STATE.fileRealDecided = true;
+  makeReal(why, true);
 }
 
 /** A new test file is open (src/controls.js openFile): not real, not decided. */
@@ -129,6 +195,7 @@ function fileOpened(absFile) {
   STATE.fileRealWhy = null;
   STATE.fileRealDecided = false;
   STATE.fileAbs = absFile;
+  preDecided(absFile);
 }
 
 function fileClosed() {
@@ -170,7 +237,22 @@ function testFile(abs) {
     STATE.fileReal = false;
     STATE.fileRealWhy = null;
     STATE.fileRealDecided = false;
+    preDecided(abs);
   }
+}
+
+/** mocha: no spec file's code runs now (the root suite's hooks): its state is kept, the controls are not real. */
+function leaveFile() {
+  if (STATE.fileAbs && STATE.fileRealDecided) BY_FILE.set(STATE.fileAbs, STATE.fileReal ? STATE.fileRealWhy : null);
+  STATE.fileAbs = null;
+  STATE.fileReal = false;
+  STATE.fileRealWhy = null;
+  STATE.fileRealDecided = true;
+}
+
+/** DX-17: decide the open file now, if it is not yet (before its hooks: Jest run_start, node:test hooks, mocha suite). */
+function decideOpen() {
+  if (!STATE.fileRealDecided && STATE.fileAbs) STATE.quiet(() => decide([STATE.fileAbs]));
 }
 
 /** C: a test started a child process. */
@@ -185,7 +267,7 @@ function install() {
   installed = true;
   STATE.onTestStart.push(() => {
     // the shells that do not decide once collected (Jest, mocha, node:test, ...): before the file's first test
-    if (!STATE.fileRealDecided && STATE.fileAbs) decide([STATE.fileAbs]);
+    decideOpen();
   });
   // the marks, when the test ends (so a source the engine names more precisely, as uncontrolled.child, comes first and
   // is the reason the verifier gives; the judge's clause 4): every test of a real file carries them, and a test that
@@ -193,6 +275,19 @@ function install() {
   STATE.onTestEnd.push(() => {
     if (STATE.fileReal) for (const m of MARKS) STATE.recordAt('other', 'uncontrolled.level0', '<detjs>', `${m}: ${STATE.fileRealWhy}`);
   });
+  // DX-19: `process.getBuiltinModule('node:child_process')` loads no module: the edge is the caller's file
+  const realGbm = process.getBuiltinModule;
+  if (typeof realGbm === 'function' && !realGbm.__detjsXproc) {
+    const g = function getBuiltinModule(id) {
+      try {
+        const s = String(id);
+        if (s === 'child_process' || s === 'node:child_process') { const f = callerFile(); if (f) addEdge(f, CP); }
+      } catch { /* never break a load */ }
+      return realGbm.call(this, id);
+    };
+    Object.defineProperty(g, '__detjsXproc', { value: true });
+    try { process.getBuiltinModule = g; } catch { /* read-only */ }
+  }
   const M = require('node:module');
   const realLoad = M._load;
   if (typeof realLoad === 'function' && !realLoad.__detjsXproc) {
@@ -253,12 +348,45 @@ function install() {
   }
 }
 
-/** Jest's module registry (its own require): the edges of `requireModuleOrMock(from, moduleName)`. */
+/** The first file on the stack that is not detjs' own (absolute path), or null. */
+function callerFile() {
+  const prep = Error.prepareStackTrace;
+  const lim = Error.stackTraceLimit;
+  let sites = [];
+  try {
+    Error.stackTraceLimit = 30;
+    Error.prepareStackTrace = (_e, cs) => cs;
+    const e = {};
+    Error.captureStackTrace(e, callerFile);
+    sites = e.stack || [];
+  } finally {
+    Error.prepareStackTrace = prep;
+    Error.stackTraceLimit = lim;
+  }
+  for (const cs of sites) {
+    let f = null;
+    try { f = cs.getFileName(); } catch { /* none */ }
+    if (!f || f.startsWith('node:')) continue;
+    const n = norm(f);
+    if (n && path.isAbsolute(n) && !DETJS_DIRS.some((d) => n.startsWith(d))) return n;
+  }
+  return null;
+}
+
+/**
+ * Jest's module registry (its own require): the edges of `requireModuleOrMock(from, moduleName)`, and of
+ * `requireActual(from, moduleName)` (`jest.requireActual`, DX-19).
+ */
 function hookJestRuntime(Runtime) {
   const P = Runtime && Runtime.prototype;
-  if (!P || typeof P.requireModuleOrMock !== 'function' || P.requireModuleOrMock.__detjsXproc) return;
-  const real = P.requireModuleOrMock;
-  const w = function requireModuleOrMock(from, moduleName) {
+  if (!P) return;
+  for (const name of ['requireModuleOrMock', 'requireActual']) hookJestRequire(P, name);
+}
+
+function hookJestRequire(P, name) {
+  if (typeof P[name] !== 'function' || P[name].__detjsXproc) return;
+  const real = P[name];
+  const w = function jestRequire(from, moduleName, ...rest) {
     try {
       const m = String(moduleName);
       if (m === 'child_process' || m === 'node:child_process') addEdge(from, CP);
@@ -271,10 +399,10 @@ function hookJestRuntime(Runtime) {
         } catch { /* a mock or a virtual module */ }
       }
     } catch { /* never break a require */ }
-    return real.call(this, from, moduleName);
+    return real.call(this, from, moduleName, ...rest);
   };
   Object.defineProperty(w, '__detjsXproc', { value: true });
-  P.requireModuleOrMock = w;
+  P[name] = w;
 }
 
-module.exports = { install, decide, fileOpened, fileClosed, testFile, childFromTest, hookJestRuntime, pathToChild, addEdge, MARKS, CP };
+module.exports = { install, decide, decideOpen, startReal, fileOpened, fileClosed, testFile, leaveFile, childFromTest, hookJestRuntime, pathToChild, addEdge, MARKS, CP };

@@ -55,6 +55,17 @@ if (role) {
     // single mode: module-level randomness of each file starts from that file's own seed
     mocha.suite.on('pre-require', (_ctx, file) => { try { require('../seeds').seedFile(fileIdOf(root, file)); } catch { /* ignore */ } });
   };
+  // DX-15/DX-16: one process loads every spec file: each file's module code runs under its own file-level switch
+  // (a file an earlier pass found late is real before its code runs; a file whose load reaches child_process turns real)
+  const switchOnRequire = (mocha) => {
+    if (!fp || role === 'file' || mocha.__detjsXproc) return;
+    mocha.__detjsXproc = true;
+    let loading = null;
+    mocha.suite.on('pre-require', (_ctx, file) => { try { if (file) require('../xproc').testFile((loading = path.resolve(root, file))); } catch { /* ignore */ } });
+    // a root-level hook (a file's top-level before/beforeEach) belongs to the root suite, which has no file: it is
+    // tagged with the file that declared it, and runs under that file's switch
+    for (const ev of ['beforeAll', 'afterAll', 'beforeEach', 'afterEach']) mocha.suite.on(ev, (hook) => { if (hook && loading) hook.__detjsFile = loading; });
+  };
   for (const name of ['loadFiles', 'loadFilesAsync']) {
     const real = Mocha.prototype[name];
     if (typeof real !== 'function') continue;
@@ -62,6 +73,7 @@ if (role) {
       this.files = planned();
       if (perFile && role === 'driver') return name === 'loadFilesAsync' ? Promise.resolve() : undefined; // the file processes load them
       seedOnRequire(this);
+      switchOnRequire(this);
       return real.apply(this, a);
     };
   }
@@ -132,6 +144,23 @@ if (role) {
         cur = null;
         fp.end(o);
       };
+      // DX-16 (D3): a spec file's suite switches the file-level controls (and decides them) before its hooks run, so
+      // a file's before() never runs under the previous file's; the root suite's hooks run under none
+      if (role !== 'file') {
+        this.on('start', () => { try { require('../xproc').leaveFile(); } catch { /* ignore */ } });
+        const enter = (abs) => {
+          const xproc = require('../xproc');
+          if (!abs) { xproc.leaveFile(); return; }
+          xproc.testFile(abs);
+          xproc.decideOpen();
+        };
+        const fileAbsOf = (r) => { for (let x = r; x; x = x.parent) if (x.file) return path.resolve(root, x.file); return null; };
+        this.on('suite', (s) => { if (s && s.file) enter(path.resolve(root, s.file)); });
+        // a hook runs under the switch of the file that declared it (a root-level one: its tag), then the running
+        // test's file is back
+        this.on('hook', (h) => { if (h) enter(h.__detjsFile || fileAbsOf(h.parent)); });
+        this.on('hook end', () => { if (cur) enter(fileAbsOf(cur.test)); });
+      }
       this.on('test', (t) => {
         const names = t.titlePath();
         const file = fileOf(t);

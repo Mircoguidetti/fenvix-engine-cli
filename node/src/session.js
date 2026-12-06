@@ -536,6 +536,8 @@ function finish(run, opts, files, meta) {
     // Deno's own environment APIs are not recorded. Without this the verifier counts every differing variable as
     // read by every test (exam F-01.hostname.pinned.node: USER/LOGNAME under sudo, read by no test)
     env_reads_recorded: !ENV_UNRECORDED_RUNNERS.has(String((meta && meta.runner) || '')),
+    // DX-21: this run is pass 2 of a late switch (src/late-rerun.js): the files, why, and pass 1's exit and trace
+    ...(process.env.DETJS_LATE_INFO ? { late_switch: (() => { try { return JSON.parse(process.env.DETJS_LATE_INFO); } catch { return { pass: 2 }; } })() } : {}),
     env_read_outside_tests: envReadOutside(run.dir),
     // review R-055 (docs/VERIFY-CONTRACT.md): files read and uncontrolled variables read while no test ran
     files_read_outside_tests: filesReadOutside(run.dir),

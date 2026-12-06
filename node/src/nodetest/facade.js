@@ -197,6 +197,21 @@ function makeFacade(real, st) {
   for (const kw of ['skip', 'todo', 'only']) {
     if (isFn(real[kw])) { facade[kw] = declare(real[kw], false); }
   }
+  // DX-17: a hook of the file decides its file-level child-process switch before it runs (the first test does too:
+  // src/xproc.js install); the hook's length is kept (node:test reads it for the done callback)
+  for (const h of ['before', 'after', 'beforeEach', 'afterEach']) {
+    if (!isFn(real[h])) continue;
+    const realHook = real[h];
+    facade[h] = function detjsHook(fn, ...rest) {
+      if (isFn(fn)) {
+        const user = fn;
+        fn = function (...a) { require('../xproc').decideOpen(); return user.apply(this, a); };
+        Object.defineProperty(fn, 'length', { value: user.length });
+        Object.defineProperty(fn, 'name', { value: user.name });
+      }
+      return realHook.call(this, fn, ...rest);
+    };
+  }
   if (st.collect) {
     // collection runs no hook (the bodies of skipped tests do not run; suite and file hooks would)
     for (const h of ['before', 'after', 'beforeEach', 'afterEach']) if (isFn(real[h])) facade[h] = function detjsNoHook() {};

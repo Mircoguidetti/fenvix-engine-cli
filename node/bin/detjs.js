@@ -173,8 +173,20 @@ if (PIN && !PIN_NEEDS_RESTART) process.env.DETJS_PINNED = process.env.DETJS_PINN
 // G-1402, G-1586 and the two `verify-inputs-attacks` data cases, which is how the mistake was found. From here the
 // instrumented part of the chain is byte-identical to an unwrapped run, and the wrapper is just an outer process
 // like the one the early re-exec already starts from.
+// DX-15 / DX-21: outside the hazard wrapper, for the same reason: a late switch of a file's controls (src/xproc.js)
+// runs the whole job again once, every late file real from its start, and that pass is the run (src/late-rerun.js).
+const LATE = require('../src/late-rerun');
 const RERUN = require('../src/parallel-rerun');
-if (RERUN.shouldWrap(process.argv[2], process.argv.slice(3))) {
+if (LATE.shouldWrap(process.argv[2], process.argv.slice(3))) {
+  LATE.main(process.argv[2], process.argv.slice(3)).then((r) => {
+    if (r.signal) { process.exitCode = 1; process.kill(process.pid, r.signal); return; }
+    process.exitCode = r.status;
+  }, (err) => {
+    const msg = err && err.message ? err.message : String(err);
+    console.error(/^detjs: /.test(msg) && process.env.DETJS_DEBUG !== '1' ? msg : (err && err.stack ? err.stack : err));
+    process.exitCode = require('../src/exit-status').runExit({ internalError: true });
+  });
+} else if (RERUN.shouldWrap(process.argv[2], process.argv.slice(3))) {
   RERUN.main(process.argv[2], process.argv.slice(3)).then((r) => {
     // red even if the signal does not end this process (one Node ignores): a killed child is never a green run
     if (r.signal) { process.exitCode = 1; process.kill(process.pid, r.signal); return; }

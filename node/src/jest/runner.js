@@ -271,6 +271,8 @@ async function detjsJestRunner(globalConfig, config, environment, runtime, testP
         if (c.controls.has('order')) state.randomize = false;
         break;
       case 'run_start': {
+        // DX-17: the file loaded, none of its hooks ran: the file-level child-process switch is decided now
+        require('../xproc').decideOpen();
         if (c.controls.has('order')) state.randomize = false;
         ids = testIds(state.rootDescribeBlock, fileId);
         if (c.controls.has('order') && c.shuffle) {

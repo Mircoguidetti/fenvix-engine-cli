@@ -11,7 +11,7 @@
 /** Keys of the run's configuration: every session got them from the same outer run, so they must be equal. */
 const EQUAL = new Set([
   'cassette_max_age_days', 'controls', 'detjs', 'entropy', 'env_reads_recorded', 'epoch', 'epoch_ns',
-  'files_outside_scope', 'inputs', 'isolate', 'locale', 'network', 'node', 'order_seed', 'pinned', 'platform',
+  'files_outside_scope', 'inputs', 'isolate', 'late_switch', 'locale', 'network', 'node', 'order_seed', 'pinned', 'platform',
   'pool', 'projects', 'runner', 'runner_version', 'runtime', 'runtime_version', 'seed', 'service_job', 'shuffle',
   'tick_adapt', 'tick_ns', 'timers', 'tz', 'urandom_controlled',
 ]);
