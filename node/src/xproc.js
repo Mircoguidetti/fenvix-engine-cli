@@ -66,7 +66,12 @@ let PRE = null;
 function pre() {
   if (PRE === null) {
     PRE = {};
-    try { if (process.env.DETJS_XPROC_REAL) PRE = JSON.parse(process.env.DETJS_XPROC_REAL) || {}; } catch { PRE = {}; }
+    // DX-23: by file (an environment string over 128 KiB starts no process: E2BIG)
+    try {
+      const f = process.env.DETJS_XPROC_REAL_FILE;
+      if (f) PRE = STATE.quiet(() => JSON.parse(require('node:fs').readFileSync(f, 'utf8'))) || {};
+    } catch { PRE = {}; }
+    if (typeof PRE !== 'object' || Array.isArray(PRE)) PRE = {};
   }
   return PRE;
 }
@@ -165,22 +170,130 @@ function makeReal(why, early = false) {
   });
 }
 
-/** DX-15: a late switch of a test file goes to the late-switch wrapper's list (one JSON line per switch). */
-function recordLate(why) {
+/**
+ * DX-15: a late switch of a test file goes to the late-switch wrapper's list (one JSON line per switch). `key`: the
+ * file, or ROOT for code that runs with no spec file open (mocha's root hooks, `<mocha>`; DX-25): pass 2 then runs
+ * every file real. A worker thread's pseudo-file is not recorded: the file that started it is (DX-19).
+ */
+const ROOT = '<root>';
+function recordLate(why, key = STATE.fileAbs) {
   const out = process.env.DETJS_LATE_FILE;
-  // a pseudo-file (a worker thread's, `<mocha>`) is not a file a pass can open real: its starter's file is (DX-19)
-  if (!out || !STATE.fileAbs) return;
-  const line = `${JSON.stringify({ file: STATE.fileAbs, why })}\n`;
+  if (!out || !key) return;
+  const line = `${JSON.stringify({ file: key, why })}\n`;
   STATE.quiet(() => { try { require('node:fs').appendFileSync(out, line); } catch { /* the wrapper reads what it got */ } });
 }
 
 /** A file an earlier pass found late: real from its open (DX-15). Returns whether it was. */
 function preDecided(absFile) {
-  const why = absFile ? pre()[absFile] : undefined;
-  if (why === undefined) return false;
-  STATE.fileRealDecided = true;
-  makeReal(`late switch, re-run real: ${why}`, true);
-  return true;
+  if (!absFile) return false;
+  const P = pre();
+  const why = P[absFile] !== undefined ? P[absFile] : P[ROOT];
+  if (why !== undefined) {
+    STATE.fileRealDecided = true;
+    makeReal(`late switch, re-run real: ${why}`, true);
+    return true;
+  }
+  // DX-24: a file whose static imports (read from disk, before any of its code runs) reach child_process is real
+  // from its open: such a switch is never late
+  const p = STATE.quiet(() => staticPath(absFile));
+  if (p) {
+    STATE.fileRealDecided = true;
+    makeReal(`child_process statically imported: ${p.map(short).join(' -> ')}`, true);
+    return true;
+  }
+  return false;
+}
+
+// ---- DX-24: the static import graph, read from disk --------------------------------------------------------------
+// Literal `import ... from 'x'`, `import 'x'`, `export ... from 'x'` and `require('x')`; relative files and package
+// entries are followed, the running shell's own packages and detjs are not (DX-13). A dynamic `import()` is not
+// read: it is the late switch's (DX-15). Per process: {file -> [deps] (CP for child_process)}.
+const SCAN = new Map();
+const SCAN_MAX = 2 * 1024 * 1024;
+const IMPORT_RE = /(?:^|[^.\w$])(?:import|export)\s*(?:[\w$*{}\s,]+?\s*from\s*)?['"]([^'"\n]+)['"]/g;
+const REQUIRE_RE = /(?:^|[^.\w$])require\s*\(\s*['"]([^'"\n]+)['"]\s*\)/g;
+const EXTS = ['', '.js', '.mjs', '.cjs', '.ts', '.mts', '.cts', '.jsx', '.tsx', '/index.js', '/index.mjs', '/index.cjs', '/index.ts', '/index.tsx'];
+const CODE = /\.(?:[cm]?[jt]sx?)$/;
+
+function isFile(p) { try { return require('node:fs').statSync(p).isFile(); } catch { return false; } }
+
+function resolveStatic(spec, fromFile) {
+  const M = require('node:module');
+  if (spec === 'child_process' || spec === 'node:child_process') return CP;
+  if (spec.startsWith('node:') || (M.isBuiltin && M.isBuiltin(spec))) return null;
+  if (spec.startsWith('.') || path.isAbsolute(spec)) {
+    const base = path.resolve(path.dirname(fromFile), spec);
+    // TypeScript sources import './x.js' for './x.ts'
+    const tries = [base, ...EXTS.slice(1).map((e) => base + e)];
+    if (/\.[cm]?js$/.test(base)) tries.push(base.replace(/\.([cm]?)js$/, '.$1ts'), base.replace(/\.js$/, '.tsx'));
+    for (const t of tries) if (isFile(t)) return t;
+    return null;
+  }
+  try { return M.createRequire(fromFile).resolve(spec); } catch { /* ESM-only exports, or not installed */ }
+  // a package whose `exports` has no require condition: its import/default entry
+  const m = /^((?:@[^/]+\/)?[^/]+)(\/.*)?$/.exec(spec);
+  if (!m) return null;
+  for (let d = path.dirname(fromFile); ; d = path.dirname(d)) {
+    const pj = path.join(d, 'node_modules', m[1], 'package.json');
+    if (isFile(pj)) {
+      try {
+        const j = JSON.parse(require('node:fs').readFileSync(pj, 'utf8'));
+        const sub = m[2] ? `.${m[2]}` : '.';
+        let e = j.exports && typeof j.exports === 'object' && !Array.isArray(j.exports) ? (sub in j.exports ? j.exports[sub] : (sub === '.' && !Object.keys(j.exports).some((k) => k.startsWith('.')) ? j.exports : undefined)) : (sub === '.' ? j.exports : undefined);
+        for (let i = 0; i < 4 && e && typeof e === 'object'; i++) e = e.import || e.node || e.default || e.require || Object.values(e)[0];
+        const entry = typeof e === 'string' ? e : (sub === '.' ? (j.module || j.main || 'index.js') : sub);
+        return resolveStatic(`./${entry.replace(/^\.\//, '')}`, pj);
+      } catch { return null; }
+    }
+    if (path.dirname(d) === d) return null;
+  }
+}
+
+function depsOf(file) {
+  let d = SCAN.get(file);
+  if (d) return d;
+  d = [];
+  SCAN.set(file, d);
+  if (!CODE.test(file)) return d;
+  let text = '';
+  try {
+    const fs = require('node:fs');
+    if (fs.statSync(file).size > SCAN_MAX) return d;
+    text = fs.readFileSync(file, 'utf8');
+  } catch { return d; }
+  const specs = new Set();
+  for (const re of [IMPORT_RE, REQUIRE_RE]) {
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(text)) !== null) specs.add(m[1]);
+  }
+  for (const sp of specs) {
+    const r = resolveStatic(sp, file);
+    if (r) d.push(r);
+  }
+  return d;
+}
+
+/** The static import path from `file` to child_process, or null. */
+function staticPath(file) {
+  if (process.env.DETJS_XPROC_SCAN === '0') return null;
+  const prev = new Map([[file, null]]);
+  const stack = [file];
+  while (stack.length) {
+    const n = stack.pop();
+    if (n === CP) {
+      const out = [];
+      for (let x = n; x !== null; x = prev.get(x)) out.push(x === CP ? 'child_process' : x);
+      return out.reverse();
+    }
+    if (isRunner(n)) continue;
+    for (const k of depsOf(n)) {
+      if (prev.has(k)) continue;
+      prev.set(k, n);
+      stack.push(k);
+    }
+  }
+  return null;
 }
 
 /** Real from the start, before any code of the open unit runs (a worker thread of a real file, DX-19). */
@@ -248,6 +361,9 @@ function leaveFile() {
   STATE.fileReal = false;
   STATE.fileRealWhy = null;
   STATE.fileRealDecided = true;
+  // DX-25: root hooks that switched late in pass 1 run real in pass 2
+  const why = pre()[ROOT];
+  if (why !== undefined) makeReal(`late switch, re-run real: ${why}`, true);
 }
 
 /** DX-17: decide the open file now, if it is not yet (before its hooks: Jest run_start, node:test hooks, mocha suite). */
@@ -258,6 +374,31 @@ function decideOpen() {
 /** C: a test started a child process. */
 function childFromTest() {
   if (!STATE.fileReal) makeReal('a test started a child process (second line C)');
+}
+
+/**
+ * DX-25: a child process or worker thread starts. In a test, or in a hook or module code of an open spec file: the
+ * file turns real (C; late). With no spec file open (mocha's root hooks, `<mocha>`): the root key, so pass 2 runs
+ * every file real. In a worker thread a test started: its starting file's late switch. From the runner's or
+ * detjs' own code outside a test: nothing.
+ */
+function childStarted(inTest) {
+  if (STATE.fileReal) return;
+  if (!inTest) {
+    const f = callerFile();
+    if (!f || isRunner(f)) return;
+  }
+  if (STATE.fileAbs) { makeReal(inTest ? 'a test started a child process (second line C)' : 'a hook or module code started a child process (second line C)'); return; }
+  if (!STATE.fileId) return;
+  // a worker thread a test started: the late switch is its starting file's (or the root key's), and the worker runs
+  // real from here; pass 2 opens that file real, and the worker with it (DETJS_WORKER_REAL)
+  const worker = String(STATE.fileId).startsWith('<worker>');
+  if (worker && !process.env.DETJS_WORKER_FILE) return;
+  const why = worker ? 'a worker thread the file started started a child process' : 'code outside any spec file (a root hook) started a child process';
+  recordLate(why, worker ? process.env.DETJS_WORKER_FILE : ROOT);
+  STATE.fileReal = true;
+  STATE.fileRealWhy = why;
+  for (const m of MARKS) STATE.notes.push(m);
 }
 
 let installed = false;
@@ -405,4 +546,4 @@ function hookJestRequire(P, name) {
   P[name] = w;
 }
 
-module.exports = { install, decide, decideOpen, startReal, fileOpened, fileClosed, testFile, leaveFile, childFromTest, hookJestRuntime, pathToChild, addEdge, MARKS, CP };
+module.exports = { install, decide, decideOpen, startReal, childStarted, staticPath, ROOT, fileOpened, fileClosed, testFile, leaveFile, childFromTest, hookJestRuntime, pathToChild, addEdge, MARKS, CP };

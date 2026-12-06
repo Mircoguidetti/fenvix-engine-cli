@@ -537,7 +537,7 @@ function finish(run, opts, files, meta) {
     // read by every test (exam F-01.hostname.pinned.node: USER/LOGNAME under sudo, read by no test)
     env_reads_recorded: !ENV_UNRECORDED_RUNNERS.has(String((meta && meta.runner) || '')),
     // DX-21: this run is pass 2 of a late switch (src/late-rerun.js): the files, why, and pass 1's exit and trace
-    ...(process.env.DETJS_LATE_INFO ? { late_switch: (() => { try { return JSON.parse(process.env.DETJS_LATE_INFO); } catch { return { pass: 2 }; } })() } : {}),
+    ...(process.env.DETJS_LATE_INFO_FILE ? { late_switch: (() => { try { return JSON.parse(fs.readFileSync(process.env.DETJS_LATE_INFO_FILE, 'utf8')); } catch { return { pass: 2 }; } })() } : {}),
     env_read_outside_tests: envReadOutside(run.dir),
     // review R-055 (docs/VERIFY-CONTRACT.md): files read and uncontrolled variables read while no test ran
     files_read_outside_tests: filesReadOutside(run.dir),

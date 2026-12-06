@@ -72,16 +72,18 @@ function installWorkers(patcher) {
     construct(target, args, nt) {
       noteChildStart();
       const at = STATE.testId !== null ? site() : null;
-      // DX-19: a worker thread a test starts may start children: the test's file runs real from here (C), and the
-      // worker with it (its own file is a pseudo-file no pass can open real)
-      if (at !== null) require('./xproc').childFromTest();
+      // DX-19/DX-25: a worker thread a test starts runs under Level 0 and reports its own children as a late switch of
+      // this file (DETJS_WORKER_FILE, src/xproc.js childStarted); one started outside a test runs without the controls
+      // and cannot: its start is the switch (a hook's worker)
+      if (at === null) require('./xproc').childStarted(false);
       if (at === null) return Reflect.construct(target, args, nt === W ? target : nt);
       const [file, opts0] = args;
       const opts = opts0 && typeof opts0 === 'object' ? opts0 : {};
       const key = `${STATE.testId}\u001fworker${workers++}`; // an environment value: no NUL byte (a NUL made every Worker constructor throw)
       const vpid = require('./facts').currentVpid(); // P1 C: the worker sees the test's pid (same process)
       const env = opts.env === wt.SHARE_ENV ? opts.env : { ...(opts.env || process.env), DETJS_WORKER_KEY: key, ...(vpid !== null ? { DETJS_WORKER_VPID: String(vpid) } : {}),
-        ...(STATE.fileReal ? { DETJS_WORKER_REAL: String(STATE.fileRealWhy || 'the starting file is real') } : {}) };
+        ...(STATE.fileReal ? { DETJS_WORKER_REAL: String(STATE.fileRealWhy || 'the starting file is real') } : {}),
+        DETJS_WORKER_FILE: STATE.fileAbs || (STATE.fileId && !String(STATE.fileId).startsWith('<worker>') ? '<root>' : (process.env.DETJS_WORKER_FILE || '')) };
       const withPreload = { ...opts, env, execArgv: [...(opts.execArgv !== undefined ? opts.execArgv : process.execArgv), '--require', WORKER_PRELOAD] };
       let w;
       try {
@@ -113,7 +115,7 @@ function installChildren(patcher) {
     const w = function (...a) {
       const at = STATE.testId !== null ? site() : null;
       // DX-2 second line (C): from the first child a test starts, its file runs on the real pid and clock
-      if (at !== null) require('./xproc').childFromTest();
+      require('./xproc').childStarted(at !== null); // DX-25: a hook's child too
       noteChildStart();
       // a virtual pid in the command, its arguments or environment is the real one for the child (P1 C)
       // a child test code starts: the undeclared-service guard samples its connections while it lives (src/svcguard.js)
@@ -144,7 +146,7 @@ function installChildren(patcher) {
     if (typeof real !== 'function') continue;
     const w = function (...a) {
       const at = STATE.testId !== null ? site() : null;
-      if (at !== null) require('./xproc').childFromTest(); // DX-2 second line (C)
+      require('./xproc').childStarted(at !== null); // DX-2 second line (C); DX-25: a hook's child too
       noteChildStart();
       a = toRealPidArgs(a); // P1 C: as for the asynchronous forms
       if (at === null) return real.apply(this, a);
