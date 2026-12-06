@@ -459,6 +459,11 @@ for t, h, p in ev:
         continue
     if kind == 'C': cwd[pid] = None; continue
     f = window(lane)
+    if kind == 'X':   # RH-E5: a syscall entered at t in this lane whose exit was seen in another task: its lookup is unknown
+        fail[f].append('stale syscall entry (RH-E5): %s of pid %d entered here; an exit of %s seen in pid %s of namespace %s: the lookup is unknown' % (h[5], pid, h[8] if len(h) > 8 else '?', h[7] if len(h) > 7 else '?', h[6] if len(h) > 6 else '?'))
+        look[f] |= {('any', '')}
+        if nextfile(lane, f): look[nextfile(lane, f)] |= {('any', '')}   # R10-1, as every lookup
+        continue
     if kind == 'E':
         name = tracefile.raw(h, p).split(' ', 4)[4]   # lanes-auth spec Amendment 4
         # newline-path fix (DECISIONS ced57c4): tracefile.py joins continuation lines, so a name holding '\n' or 0x1f is

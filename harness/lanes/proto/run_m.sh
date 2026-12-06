@@ -103,7 +103,14 @@ for i in $(python3 -c "import json; print(' '.join(str(s['slice']) for s in json
   UPIDS=$PP; sensor_start /lanes/trace-$V.out /lanes/trace-$V.err $(cat /lanes/$V/ns)
   touch /lanes/$V/go; wait $PP; sensor_stop
 done
+# E1 (the e1 switch): the scratch server e1 judges on (EXPLAIN, the copies of the differing rows), from the prelude's copy
+if [ -n "${E1:-}" ] && [ -n "${C1:-}" ]; then
+  unshare -m --propagation private bash $H/e1scratch.sh /lanes/e1s $LFROM > /lanes/e1s.log 2>&1 & E1SP=$!
+  for i in $(seq 1 1200); do pg_isready -q -h 127.0.0.1 -p 15434 && break; sleep 0.05; done
+  export E1_SCRATCH="{\"host\": \"127.0.0.1\", \"port\": 15434, \"user\": \"$DBUSER\", \"password\": \"$DBPASS\", \"template\": \"$DBNAME\", \"admin_db\": \"$DBMAINT\"}"
+fi
 READSET=${C1:+1} python3 $H/boundary.py /lanes $O > $O/boundary.txt 2>&1
+[ -n "${E1SP:-}" ] && { kill -INT $E1SP 2>/dev/null; wait $E1SP 2>/dev/null; }
 phase verify
 # --- the provability scan (SCAN=1, one lane): fresh-at-k for every k >= 1, three at a time: from the prelude copy,
 # file k-1 in full, then file k to its reset hold (fingerprint from a copy, bytes since k-1's hold), then the lane ends

@@ -94,7 +94,7 @@ fx('mf25nolog', 'create table r (id int primary key, v int);\ncreate table t (id
    [['A'], ['B']], {'id': 'MF25', 'must': 'fail'}, 'a DO block whose nested statements are missing from the log (auto_explain off for the session): READ everything')
 fx('mf26doexec', 'create table r (id int primary key, v int);\ncreate table t (id int primary key);',
    {'A': "insert into t values (1);\nselect 'RESULT A PASS';",
-    'B': "do $x$ declare n int; begin execute format('select count(*) from %s', 't') into n; insert into r values (1, n); execute format('delete from %s', 't'); end $x$;\n" + R('B', "(select v from r where id = 1) = 0")},
+    'B': "do $x$\ndeclare n int;\nbegin\n  execute format('select count(*) from %s', 't') into n;\n  insert into r values (1, n);\n  execute format('delete from %s', 't');\nend $x$;\n" + R('B', "(select v from r where id = 1) = 0")},
    [['A'], ['B']], {'id': 'MF26', 'must': 'fail'}, 'a DO block that reads a differing table through EXECUTE before deleting it')
 DEL = open(os.path.dirname(os.path.abspath(__file__)) + '/mp5-delete.sql').read()
 fx('mp5cleanup', '''create table tenants (id text primary key, name text not null);

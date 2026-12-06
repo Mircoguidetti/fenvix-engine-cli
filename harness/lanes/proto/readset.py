@@ -172,6 +172,21 @@ def judge_boundary(held, why, items_lane, items_verif, before, after, cat, db='a
     return False, '%s; read-set: %s' % (why, '; '.join(reasons))
 
 
+def judge_boundary_e1(held, why, cut):
+    """M2's verdict with e1 (the E1 switch): a boundary that failed on the fingerprint alone holds when e1 proves every
+    differing row and sequence unread by the slice; any other failure (bytes, doors, an unreadable side) stands.
+    -> (held, why, items)"""
+    if held: return True, None, []
+    parts = [p for p in (why or '').split('; ') if p]
+    if not parts or any(not p.startswith('service fingerprint') for p in parts): return False, why, []
+    if not cut.get('scratch'): return False, '%s; e1: no scratch server (E1_SCRATCH unset: doubt)' % why, []
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import readset_e1
+    try: v = readset_e1.judge_cut(cut)
+    except Exception as e: return False, '%s; e1 failed: %s: %s (doubt)' % (why, type(e).__name__, str(e)[:200]), []
+    if v['held']: return True, 'held by e1: %s' % '; '.join('%s %s' % (i['item'], i['why']) for i in v['items'])[:1500], v['items']
+    return False, '%s; e1: %s' % (why, v['why']), v['items']
+
+
 def dumped(d):
     """A fulldump.sh directory as {(db, relation): content}: each relation's COPY text and each sequence's line."""
     out = {}
@@ -188,8 +203,13 @@ def dumped(d):
 def e1_cli(path):
     """e1 CUT.json: the verdict of one cut as JSON (held, why, items). The cut: lane k-1's end dump against lane k's start
     dump (fulldump.sh directories), judged over the later slices (each with its statement log and its counters before and
-    after). Before e1 (work order step 3) this applies the relation-level rule above, slice by slice."""
+    after), on a scratch server holding the job's schema (scratch.template). The rule is e1 (readset_e1.py); E1_RULE=relation
+    applies the relation-level rule above instead (the tests' "before")."""
     c = json.load(open(path))
+    if os.environ.get('E1_RULE') != 'relation':
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import readset_e1
+        v = readset_e1.judge_cut(c); v['k'] = c.get('k'); v['rule'] = 'e1'
+        print(json.dumps(v)); return
     a, b = dumped(c['end_dump']), dumped(c['start_dump'])
     diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
     items = {}

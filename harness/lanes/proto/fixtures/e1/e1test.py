@@ -25,6 +25,7 @@ PROTO = os.path.abspath(sys.argv[1]); FXS = [os.path.abspath(x) for x in sys.arg
 B = '/usr/lib/postgresql/16/bin'; PGD = os.environ.get('E1PG', '/srv/e1pg'); PORT = os.environ.get('E1PORT', '25599')
 LOGD = PGD + '-log'; LOG = LOGD + '/pg.json'; WORK = os.environ.get('E1WORK', '/srv/e1work')
 HARNESS = 'fenvix-harness'
+os.environ['PGAPPNAME'] = HARNESS   # every harness connection is named, as the lane's E1 switch exports it (I3)
 # the lane's Postgres logging with the e1 switch on (scan-b RL4 + RL5, 8f5ac037f and 39eca7c0b), log outside PGDATA
 PGLOG = ['-c', 'log_statement=all', '-c', 'log_parameter_max_length=-1', '-c', 'log_destination=jsonlog', '-c', 'logging_collector=on',
          '-c', 'log_directory=' + LOGD, '-c', 'log_filename=pg', '-c', 'log_rotation_size=0', '-c', 'log_rotation_age=0',

@@ -123,6 +123,18 @@ def apply_i1(entries, lane_stats):
             add = lambda w: ((e.get('why') or '') + '; ' if e.get('why') else '') + w
             if st is None or st[0] is None or st[1] is None:
                 e['held'] = False; e['why'] = add('I1: lane counters missing for carried items %s (doubt)' % ', '.join(carried))
+            elif E1 and e.get('e1cut') is not None:   # plan "Minor": the carried items judged by e1 on this slice's log
+                hit = []
+                for k, cut in E1CUTS.items():
+                    if k >= e['slice']: continue
+                    c2 = dict(cut, slices=e['e1cut']['slices'], only=[x for x in carried])
+                    import readset_e1
+                    try: v = readset_e1.judge_cut(c2)
+                    except Exception as x: v = {'held': False, 'why': 'e1 failed: %s (doubt)' % x}
+                    if not v['held']: hit.append('%s (e1: %s)' % (k, v['why'][:300]))
+                if hit:
+                    e['held'] = False
+                    e['why'] = add('I1: slice %s reads items carried from the cut(s) %s' % (e['slice'], '; '.join(hit)))
             else:
                 hit = i1(carried, st[0], st[1], st[2] or {})
                 if hit:
@@ -130,6 +142,28 @@ def apply_i1(entries, lane_stats):
                     e['why'] = add('I1: slice %s touched %s, which differed at an earlier boundary held by the read-set rule' % (e['slice'], ', '.join(hit)))
         if e.get('held') and e.get('carried'): carried += [c for c in e['carried'] if c not in carried]
     return entries
+
+
+E1 = bool(os.environ.get('E1')); E1CUTS = {}
+
+
+def holdtime(lanedir, hid):
+    """the time (ns) the lane's runner reached hold `hid` (holdtimes: "arr <id> <ns>")"""
+    try:
+        for l in open(lanedir + '/holdtimes'):
+            p = l.split()
+            if len(p) == 3 and p[0] == 'arr' and p[1] == hid: return int(p[2])
+    except OSError: pass
+    return None
+
+
+def e1cut(i, F, base, a, b, before, after):
+    """e1's cut for slice i: the verification lane's dump at F (lane i-1's end, the side slice i must not observe) against
+    lane i's (fresh at i), judged over lane i's statement log from its base hold on"""
+    db = os.environ.get('READSET_DB', 'rekey_test')
+    sc = json.loads(os.environ['E1_SCRATCH']) if os.environ.get('E1_SCRATCH') else None
+    return {'k': i, 'dbs': [db], 'end_dump': '%s/fdump-%s' % (b, F), 'start_dump': '%s/fdump-%s' % (a, F), 'scratch': sc,
+            'slices': [{'slice': i, 'log': a + '/pg.json', 'dbnames': [db], 't0': holdtime(a, base), 'before': before, 'after': after}]}
 
 
 res = []
@@ -166,13 +200,21 @@ for s in (slices[1:] if __name__ == '__main__' else []):
             qs = [l for l in log.splitlines() if 'statement:' in l and _re.search(r'\b%s\b' % _re.escape(short), l)]
             e['readset'].append({'item': name, 'kind': kind, 'proven_unread': r is None, 'why': r, 'files': files,
                                  'statements': len(qs), 'first_statement': qs[0][:400] if qs else None})
-        e['held'], e['why'] = readset.judge_boundary(e['held'], e['why'], il, iv, before, after, cat, os.environ.get('READSET_DB', 'rekey_test'))
-        if e['held'] and e['why'] and e['why'].startswith('held by the read-set rule'):
-            e['carried'] = [r['item'] for r in e['readset']]
+        if E1:   # the e1 switch: the row-level read-set (readset_e1.py) instead of the relation-level rule
+            cut = e1cut(i, F, base, a, b, before, after)
+            e['e1cut'] = cut
+            e['held'], e['why'], e['e1'] = readset.judge_boundary_e1(e['held'], e['why'], cut)
+            if e['held'] and e['why'] and e['why'].startswith('held by e1'):
+                e['carried'] = [x['item'] for x in e['e1']]; E1CUTS[i] = cut
+        else:
+            e['held'], e['why'] = readset.judge_boundary(e['held'], e['why'], il, iv, before, after, cat, os.environ.get('READSET_DB', 'rekey_test'))
+            if e['held'] and e['why'] and e['why'].startswith('held by the read-set rule'):
+                e['carried'] = [r['item'] for r in e['readset']]
         LANESTATS[i] = (before, after, cat)
     res.append(e)
 if __name__ == '__main__':
     if READSET: apply_i1(res, LANESTATS)   # I1 before any verdict is written
+    for e_ in res: e_.pop('e1cut', None)   # the cut holds the counters: not written out
     json.dump(res, open(O + '/boundary.json', 'w'), indent=1)
     if READSET:   # C1's idempotence check: each lane's database at its pre hold against the prelude's at its pre hold
         pp = fp(D + '/p/prefp.txt', 'plain')
