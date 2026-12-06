@@ -42,6 +42,16 @@ def judge(k, F):
     return {'held': h2, 'why': w2, 'items': items, 'residual': 'empty' if not reads else ('sequences' if kinds == {'S'} else 'rows')}
 
 
+_dumps, _sets = {}, {}
+def dset(j, rel, dj):
+    if (j, rel) not in _sets: _sets[(j, rel)] = set(dj.get(rel) or [])
+    return _sets[(j, rel)]
+def dump(path):
+    """read_dump once per dump directory (candidates read every hold's dump for every READ row)"""
+    if path not in _dumps: _dumps[path] = readset_e1.read_dump(path, [DB])[0] if os.path.isdir(path) else None
+    return _dumps[path]
+
+
 def durations():
     """per-file seconds of the serial lane (its own report)"""
     out = {}
@@ -66,16 +76,17 @@ elif MODE == 'candidates':
         for it in v.get('items', []):
             if it['verdict'] != 'READS': continue
             if it['kind'] != 'R': why_not = 'READ item %s is not a dumped relation (R2-15: replay cost unknown)' % it['item']; break
-            end = readset_e1.read_dump('%s/fdump-F%d' % (A, k), [DB])[0]
-            start = readset_e1.read_dump('%s/f%d/fdump-F%d' % (D, k, k), [DB])[0]
+            end = dump('%s/fdump-F%d' % (A, k)) or {}
+            start = dump('%s/f%d/fdump-F%d' % (D, k, k)) or {}
             rel = next((x for x in end if x[1] == it['item'] or 'public.' + x[1] == it['item']), None)   # the dump names a public relation unqualified (regclass text)
-            lines = [l for l in (end.get(rel) or []) if l not in set(start.get(rel) or [])] if rel else []
+            sset = set(start.get(rel) or []) if rel else set()
+            lines = [l for l in (end.get(rel) or []) if l not in sset] if rel else []
             if not lines and not (start.get(rel) if rel else None): why_not = 'no lane-side row of %s to replay (doubt)' % it['item']; break
             for line in lines:
                 w = None
                 for j in range(0, k + 1):
-                    dj = readset_e1.read_dump('%s/fdump-F%d' % (A, j), [DB])[0] if os.path.isdir('%s/fdump-F%d' % (A, j)) else None
-                    if dj is not None and line in (dj.get(rel) or []): w = max(j - 1, 0); break
+                    dj = dump('%s/fdump-F%d' % (A, j))
+                    if dj is not None and line in dset(j, rel, dj): w = max(j - 1, 0); break
                 if w is None: why_not = 'a READ row of %s is in no earlier dump (R2-15: writer not found)' % it['item']; break
                 writers.add(w)
             if why_not: break
