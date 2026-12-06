@@ -123,4 +123,10 @@ fx('u3fkequal', 'create extension if not exists citext;\ncreate table parents (c
    {'A': "insert into parents values ('ABC');\nselect 'RESULT A PASS';",
     'B': "insert into children values (1, 'abc');\n" + R('B', "not exists (select 1 from children where id = 1)")},
    [['A'], ['B']], {'id': 'U3', 'must': 'fail'}, 'FK check with Postgres equality: the child key abc equals parent ABC under citext (text comparison would call them disjoint)')
+fx('mf29replica', 'create table p (id int primary key);\ncreate table c (id int primary key, pid int references p(id) on delete restrict);\ninsert into p values (1);',
+   {'A': "insert into c values (1, 1);\nselect 'RESULT A PASS';",
+    'B_reset': "set session_replication_role = replica;\nset session_replication_role = origin;\ndelete from p;\n" + R('B_reset', "(select count(*) from p) = 0"),
+    'B_local': "do $x$\nbegin\n  perform set_config('session_replication_role', 'replica', true);\nend $x$;\ndelete from p;\n" + R('B_local', "(select count(*) from p) = 0")},
+   [['A'], ['B_reset', 'B_local']], {'id': 'MF29', 'must': 'fail', 'variants': ['B_reset', 'B_local']},
+   'R2-22: replica mode set, then ended (RESET to origin; or a transaction-local set_config whose block ended), then a full DELETE of a referenced table whose child holds a differing row: the FK line applies')
 print('written')
