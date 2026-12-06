@@ -1,0 +1,54 @@
+{
+ "1": {
+  "pass1": {
+   "held": true,
+   "why": "fingerprints equal",
+   "items": []
+  }
+ },
+ "2": {
+  "pass1": {
+   "held": false,
+   "why": "service fingerprint (canon) differs; e1: public.x: no conjunct excludes every differing row (R2-5, P2-B2)",
+   "items": [
+    {
+     "item": "public.x",
+     "kind": "R",
+     "verdict": "READS",
+     "why": "no conjunct excludes every differing row (R2-5, P2-B2)",
+     "slice": 2,
+     "sql": "select count(*) from x"
+    }
+   ],
+   "residual": "rows"
+  },
+  "writers": [
+   0
+  ],
+  "replay_s": 0.7,
+  "admitted": true,
+  "why_not": null,
+  "pass2": {
+   "held": true,
+   "why": "fingerprints equal",
+   "items": []
+  }
+ },
+ "3": {
+  "pass1": {
+   "held": true,
+   "why": "held by e1: public.x no statement names it; counters did not move",
+   "items": [
+    {
+     "item": "public.x",
+     "kind": "R",
+     "verdict": "CLEARED",
+     "why": "no statement names it; counters did not move",
+     "slice": null,
+     "sql": null
+    }
+   ],
+   "residual": "empty"
+  }
+ }
+}

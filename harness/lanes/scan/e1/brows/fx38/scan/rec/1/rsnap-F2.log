@@ -1,0 +1,55 @@
+on-hold part: 605 ms from R; copy: ok; wal: ok 1 segments 0000000100000002000000F1..0000000100000002000000F1
+sizes: upper copy 55572 kB, lane upper 121112 kB, merged 121160 kB
+2026-12-06 04:45:41.537 UTC [2041] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-06 04:45:41.537 UTC [2041] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-06 04:45:41.539 UTC [2041] LOG:  listening on Unix socket "/tmp/.s.PGSQL.15433"
+2026-12-06 04:45:41.543 UTC [2053] LOG:  database system was interrupted; last known up at 2026-12-06 04:45:31 UTC
+2026-12-06 04:45:41.544 UTC [2053] LOG:  creating missing WAL directory "pg_wal/archive_status"
+2026-12-06 04:45:41.547 UTC [2054] FATAL:  the database system is starting up
+2026-12-06 04:45:41.632 UTC [2057] FATAL:  the database system is starting up
+2026-12-06 04:45:41.714 UTC [2060] FATAL:  the database system is starting up
+2026-12-06 04:45:41.812 UTC [2063] FATAL:  the database system is starting up
+2026-12-06 04:45:41.898 UTC [2066] FATAL:  the database system is starting up
+2026-12-06 04:45:41.995 UTC [2069] FATAL:  the database system is starting up
+2026-12-06 04:45:42.087 UTC [2072] FATAL:  the database system is starting up
+2026-12-06 04:45:42.176 UTC [2075] FATAL:  the database system is starting up
+2026-12-06 04:45:42.259 UTC [2078] FATAL:  the database system is starting up
+2026-12-06 04:45:42.348 UTC [2081] FATAL:  the database system is starting up
+2026-12-06 04:45:42.444 UTC [2084] FATAL:  the database system is starting up
+2026-12-06 04:45:42.540 UTC [2087] FATAL:  the database system is starting up
+2026-12-06 04:45:42.625 UTC [2090] FATAL:  the database system is starting up
+2026-12-06 04:45:42.725 UTC [2093] FATAL:  the database system is starting up
+2026-12-06 04:45:42.810 UTC [2096] FATAL:  the database system is starting up
+2026-12-06 04:45:42.898 UTC [2099] FATAL:  the database system is starting up
+2026-12-06 04:45:42.995 UTC [2102] FATAL:  the database system is starting up
+2026-12-06 04:45:43.079 UTC [2105] FATAL:  the database system is starting up
+2026-12-06 04:45:43.165 UTC [2108] FATAL:  the database system is starting up
+2026-12-06 04:45:43.248 UTC [2111] FATAL:  the database system is starting up
+2026-12-06 04:45:43.356 UTC [2114] FATAL:  the database system is starting up
+2026-12-06 04:45:43.455 UTC [2117] FATAL:  the database system is starting up
+2026-12-06 04:45:43.548 UTC [2120] FATAL:  the database system is starting up
+2026-12-06 04:45:43.641 UTC [2123] FATAL:  the database system is starting up
+2026-12-06 04:45:43.725 UTC [2126] FATAL:  the database system is starting up
+2026-12-06 04:45:43.804 UTC [2129] FATAL:  the database system is starting up
+2026-12-06 04:45:43.825 UTC [2053] LOG:  starting point-in-time recovery to WAL location (LSN) "2/F1000100"
+2026-12-06 04:45:43.826 UTC [2053] LOG:  starting backup recovery with redo LSN 2/F1000028, checkpoint LSN 2/F1000060, on timeline ID 1
+2026-12-06 04:45:43.833 UTC [2053] LOG:  redo starts at 2/F1000028
+2026-12-06 04:45:43.835 UTC [2053] LOG:  completed backup recovery with redo LSN 2/F1000028 and end LSN 2/F1000100
+2026-12-06 04:45:43.835 UTC [2053] LOG:  consistent recovery state reached at 2/F1000100
+2026-12-06 04:45:43.835 UTC [2053] LOG:  recovery stopping after WAL location (LSN) "2/F1000100"
+2026-12-06 04:45:43.835 UTC [2053] LOG:  redo done at 2/F1000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-06 04:45:43.848 UTC [2053] LOG:  selected new timeline ID: 2
+2026-12-06 04:45:43.888 UTC [2053] LOG:  archive recovery complete
+2026-12-06 04:45:43.889 UTC [2138] FATAL:  the database system is not accepting connections
+2026-12-06 04:45:43.889 UTC [2138] DETAIL:  Hot standby mode is disabled.
+2026-12-06 04:45:43.889 UTC [2051] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-06 04:45:43.897 UTC [2051] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.001 s, total=0.009 s; sync files=2, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=2/F2000028, redo lsn=2/F2000028
+2026-12-06 04:45:43.901 UTC [2041] LOG:  database system is ready to accept connections
+2026-12-06 04:45:46.126 UTC [2041] LOG:  received fast shutdown request
+2026-12-06 04:45:46.130 UTC [2041] LOG:  aborting any active transactions
+2026-12-06 04:45:46.133 UTC [2041] LOG:  background worker "logical replication launcher" (PID 2142) exited with exit code 1
+2026-12-06 04:45:46.135 UTC [2051] LOG:  shutting down
+2026-12-06 04:45:46.136 UTC [2051] LOG:  checkpoint starting: shutdown immediate
+2026-12-06 04:45:46.143 UTC [2051] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.003 s, total=0.009 s; sync files=4, longest=0.002 s, average=0.001 s; distance=0 kB, estimate=14745 kB; lsn=2/F20000A0, redo lsn=2/F20000A0
+2026-12-06 04:45:46.152 UTC [2041] LOG:  database system is shut down
+after-part (copy server, svcfp, CAPDUMP, teardown): 4831 ms
