@@ -172,7 +172,9 @@ while :; do
       if [ -z "${NODB:-}" ] && [ "$MODE" = lane ]; then snapfp_hold $rest $T0 $RB
       elif [ -z "${NODB:-}" ] && [ "$MODE" = fresh ]; then   # P-B3: the lane ends at this hold: both parts, in order, no bound
         snapfp_hold $rest $T0 0; [ "$RHS" = ok ] && ( echo $BASHPID >> $S/hookpids; snapfp_after $rest )   # RH-E2: a subshell, so its pid is its own
-      elif [ -z "${NODB:-}" ]; then FP_ITEMS=$S/rfp-$rest.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/rfp-$rest.txt 2>&1; fi
+      elif [ -z "${NODB:-}" ]; then FP_ITEMS=$S/rfp-$rest.items python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/rfp-$rest.txt 2>&1
+        [ -n "${E1:-}" ] && DBNAME=$DBNAME DBUSER=$DBUSER DBPASS=$DBPASS bash $H/fulldump.sh $rest $S/fdump-$rest 15432   # E1: verify mode reads its own server (the lane ends here)
+      fi
       mark $S/rbytes-$rest.json
       python3 $H/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-R$rest.txt;;
     esac
