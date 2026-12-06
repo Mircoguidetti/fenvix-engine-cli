@@ -212,6 +212,7 @@ def run_one(spec: dict, binp: str, out: str, tag: str, n: int, light: bool, *, t
         json.dump({k: v for k, v in rec.items() if k != "_env"}, open(os.path.join(rd, "record.json"), "w"), indent=1)
         return rec
     user = hand_over(spec, p, rd, env, log)
+    rec["test_user"] = user
     full, _ = exam.serial_cmd(spec, report)
     os.makedirs(os.path.dirname(report), exist_ok=True)
     if user:
@@ -232,6 +233,11 @@ def finish(rec, log, sub, rd, binp=None, jj=None, env=None, build=False) -> dict
     rec["wall"] = sum(rec["phases"].values())
     job.stop_services(sub)
     if build and rec["failed_at"] is None:
+        # the test step ran as the suite's test user, who now owns the checkout: the build (root, as the job's steps)
+        # resets it with git, which refuses a tree another user owns ("dubious ownership"; backenly light-1,
+        # 2026-12-05: no copy was built). The checkout is given back first (not timed).
+        if rec.get("test_user"):
+            subprocess.run(["chown", "-R", "root:root", os.path.dirname(rec["checkout"])], check=False)
         log.write("\n[light-exam] fenvix-light build (after the job; outside the job wall)\n")
         log.flush()
         t0 = time.monotonic()
