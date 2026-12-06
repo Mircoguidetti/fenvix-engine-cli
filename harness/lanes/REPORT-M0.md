@@ -2588,3 +2588,37 @@ the tid.
 
 **Waiting on** the coordinator's choice: (a) scan-c runs the grep above; (b) I build the stale-entry record; or both.
 Until then RH-E3 has no code change, and the next item (e1) proceeds.
+
+## Code review round 2: CR-M0-12 and CR-M0-13 (fix 7eedd82)
+
+**CR-M0-12, in `analyze_m.resolve()`.** Every change fails closed:
+- leading slashes collapse;
+- `/dev/fd/N` with a `..` in the remainder gives any, and so does a `..` that lands in `/dev/fd`;
+- `fd_touch` comes before `fd_get` in the `/dev/fd` branch, and `t`/`te` pass through the cwd recursion;
+- a dirfd join that names `/dev/fd|stdin|stdout|stderr` gives any.
+
+MEASURED with `python3 corpus/m0-review/test_variants.py <proto>` (the reviewer's test; only its import path changed):
+
+| variant | f4730b4 | 7eedd82 |
+|---|---|---|
+| R2-1 devfd_dotdot_symlink | FAIL (PROVEN) | pass |
+| R2-2 devfd_overlap | FAIL | pass |
+| R2-3 devfd_via_dev_dirfd | FAIL | pass |
+| R2-4 devfd_dslash | FAIL | pass |
+| 6 controls | pass | pass (unchanged) |
+
+**CR-M0-13.** The corpus no longer touches /srv:
+- `p4.sh` takes `e3prep.sh` from `scan/findings/e3/`;
+- work directories are arguments, or temporary.
+
+The reviewer's round-2 files are in `corpus/m0-review/round2/`, and the variants run on the corpus mklanes, which writes
+the format line by default.
+
+**The whole corpus on 7eedd82, MEASURED** (`round2/corpus-fix.txt`):
+- test_analyze 14/14, test_decide, test_variants 10/10;
+- t1, t5, p123 new, p4, p5, p6 (off/off), rhe2 and rhe5 test_x: all pass.
+
+d50ed20 restores a round-1 output folder that a cleanup deleted in 7eedd82. It touches no code.
+
+**Already on the branch, not part of this fix:** 6847bce (e1 steps 1-3 and RH-E5) went in before the round-2 order
+arrived. Its report follows the CR-M0-14 probe.
