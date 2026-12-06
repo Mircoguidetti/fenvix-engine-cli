@@ -297,6 +297,7 @@ for t, h, p in ev:   # symlinks made by symlink syscalls (the link name is the s
         if q2: JOBSL.add(pp.normpath(q2) if q2.startswith('/') else q2)
 WIN = ORDER + ['pre', 'gap', 'post']
 look = {f: set() for f in WIN}; wr = {f: set() for f in WIN}; door = {f: [] for f in WIN}; fail = {f: [] for f in WIN}
+ATTEMPT = []   # CL-A4: (time, lane, pid, door) of every connect that is a door, successful or not
 elf32 = []; symw = {f: [] for f in WIN}; pty = []; bound = {}; holdt = {}; pend = []
 prehold = {l: False for l in LANES}; gapdb = set(); tdlook = {l: set() for l in LANES}; tdnet = {l: [] for l in LANES}   # R10-1, R10-2
 served = set(); seen = set()
@@ -523,7 +524,7 @@ for t, h, p in ev:
             tdnet[lane].append((sc, fam, addr, port))
         if nx and f == 'gap' and port in DBPORTS: gapdb.add(nx)   # R10-5: a hook-port call in the gap before nx
         if nx and sc != 'bind': f = nx   # R10-1: a gap call is handled as if made in the next file's window
-        k = wkey(lane, f)
+        k = wkey(lane, f); _nd = len(door[f])   # CL-A4: a door this connect adds taints its lane
         if fam == 'inet' and not addr.startswith('127.'): door[f].append('%s %s:%d' % (sc, addr, port))
         elif fam == 'inet' and port in JOBPORTS and port not in DBPORTS and sc in ('connect', 'bind', 'sendto', 'sendmsg'): door[f].append('%s job-start port %d' % (sc, port))   # R8-5: not the hook's ports
         elif fam == 'inet':
@@ -547,6 +548,7 @@ for t, h, p in ev:
         else:
             door[f].append('%s %s %s' % (sc, fam, addr))
             if sc == 'bind' and fam == 'inet6' and bindret.get((t, pid)) == 0: okbinds[lane].append((t, f, port))   # R8-1
+        if sc == 'connect' and len(door[f]) > _nd: ATTEMPT.append((t, lane, pid, door[f][-1]))
         continue
     sc, dfd, flags, ret, ptr = h[5], int(h[6]), int(h[7]), int(h[8]), int(h[9], 16)
     unkfl = sc == 'openat2' and (flags < 0 or flags >= 1 << 63)   # CR-M0-P1: the sensor could not read how->flags
@@ -816,8 +818,25 @@ for t, lane, f, sc, addr, port in pend:   # R9-2: the hook's ports
         if not on or any(not x[2] or x[2] & JOBPIDS for x in on): why = 'port not held only by the lane server at hold %s' % hid
         elif not any(x[3] == 'LISTEN' and x[1] in (addr, '0.0.0.0', '*', '::') for x in on): why = 'address %s is not one the lane server listens on' % addr
         elif [b for b in okbinds[lane] if h0 < b[0] < t and (b[2] == port or (b[2] == 0 and ephemeral(lane, port)))]: why = 'a job bind to port %d since hold %s' % (port, hid)
-    if why: door[f].append('%s database port %s:%d, %s (R9-2)' % (sc, addr, port, why))
+    if why:
+        door[f].append('%s database port %s:%d, %s (R9-2)' % (sc, addr, port, why))
+        if sc == 'connect': ATTEMPT.append((t, lane, None, door[f][-1]))
     else: look[f].add(('p', 'pg:tables'))
+# CL-A4 (the amendment "CL-A3 corrected after M0's socket-table read", rule 10): a door attempt taints the process that
+# made it, and so its lane: from a lane job process's first connect to a door endpoint (successful or not: every
+# connect that added a door above, in any window of the lane, the prelude included) to the lane's end, every file of
+# that lane is charged with that door. A file is charged when its window has not ended at the attempt (its next file's
+# start marker, or the lane's end, comes after it). The sensor records no exit, so the taint runs to the lane's end; a
+# process born from a tainted one is in the same lane, so its taint changes nothing more.
+TAINT = {}
+for t, lane, pid_, d_ in sorted(ATTEMPT, key=lambda x: x[0]):
+    if pid_ is not None and pid_ not in JOBPIDS: continue
+    TAINT.setdefault(lane, (t, d_))
+for l, (t, d_) in TAINT.items():
+    fs = LANES[l]
+    for i, k in enumerate(fs):
+        nxt = CSNAP.get((l, fs[i + 1], 'start'), (None,))[0] if i + 1 < len(fs) else None
+        if nxt is None or nxt > t: door[k].append('lane %d tainted by a door attempt (CL-A4): %s' % (l, d_))
 for l, fs in LANES.items():   # the hook's verdicts (stand-in: DBSIM's rows at each hold, fp-<hold>.txt): a changed fingerprint
     prev = None                  # between a file's previous hold and its end hold makes it a table writer, pg:tables (D2, G4)
     for h in ['pre'] + fs:
