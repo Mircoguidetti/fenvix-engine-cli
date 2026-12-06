@@ -1,0 +1,222 @@
+      cut 2 public.items_id_seq          READS    slice 2: sequence public.items_id_seq differs and slice 2 read or wrote it (counters moved: [0, 0] -> [0, 3])
+      cut 3 public.items                 READS    slice 3: relation public.items differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 0, 0, 
+      cut 3 public.items_id_seq          READS    slice 3: sequence public.items_id_seq differs and slice 2 touched public.items, whose default calls it
+      A          serial PASS lane PASS used lane       
+      B          serial PASS lane PASS used serial path
+      C          serial FAIL lane PASS used serial path
+pass  fx1seq                       must fail: cut 2 not held, cut 3 not held
+      cut 2 public.accounts              CLEARED  None
+      cut 2 public.bookings              READS    slice 2: relation public.bookings differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 2, 2, 
+      cut 2 public.tokens                CLEARED  None
+      cut 2 public.users                 CLEARED  None
+      A          serial PASS lane PASS used lane       
+      C_excl     serial FAIL lane PASS used serial path
+pass  fx2keys:C_excl               must fail: cut 2 not held
+      cut 2 public.accounts              CLEARED  None
+      cut 2 public.bookings              CLEARED  None
+      cut 2 public.tokens                CLEARED  None
+      cut 2 public.users                 READS    slice 2: relation public.users differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 1, 1, 
+      A          serial PASS lane PASS used lane       
+      C_lower    serial FAIL lane PASS used serial path
+pass  fx2keys:C_lower              must fail: cut 2 not held
+      cut 2 public.accounts              READS    slice 2: relation public.accounts differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 0, 
+      cut 2 public.bookings              CLEARED  None
+      cut 2 public.tokens                CLEARED  None
+      cut 2 public.users                 CLEARED  None
+      A          serial PASS lane PASS used lane       
+      C_citext   serial FAIL lane PASS used serial path
+pass  fx2keys:C_citext             must fail: cut 2 not held
+      cut 2 public.accounts              CLEARED  None
+      cut 2 public.bookings              CLEARED  None
+      cut 2 public.tokens                READS    slice 2: relation public.tokens differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 0, 0,
+      cut 2 public.users                 CLEARED  None
+      A          serial PASS lane PASS used lane       
+      C_uuid     serial FAIL lane PASS used serial path
+pass  fx2keys:C_uuid               must fail: cut 2 not held
+      cut 2 public.events                CLEARED  None
+      cut 2 public.events_other          READS    slice 2: relation public.events_other differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0,
+      cut 2 public.members               CLEARED  None
+      cut 2 public.notes                 CLEARED  None
+      cut 2 s1.items                     CLEARED  None
+      A          serial PASS lane PASS used lane       
+      C_part     serial FAIL lane PASS used serial path
+pass  fx3hidden:C_part             must fail: cut 2 not held
+      cut 2 public.events                CLEARED  None
+      cut 2 public.events_other          CLEARED  None
+      cut 2 public.members               READS    slice 2: relation public.members differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 0, 0
+      cut 2 public.notes                 CLEARED  None
+      cut 2 s1.items                     CLEARED  None
+      A          serial PASS lane PASS used lane       
+      C_rls      serial FAIL lane PASS used serial path
+pass  fx3hidden:C_rls              must fail: cut 2 not held
+      cut 2 public.events                CLEARED  None
+      cut 2 public.events_other          CLEARED  None
+      cut 2 public.members               CLEARED  None
+      cut 2 public.notes                 CLEARED  None
+      cut 2 s1.items                     READS    slice 2: relation s1.items differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0, 0, 0
+      A          serial PASS lane PASS used lane       
+      C_sp       serial FAIL lane PASS used serial path
+pass  fx3hidden:C_sp               must fail: cut 2 not held
+      cut 2 public.events                CLEARED  None
+      cut 2 public.events_other          CLEARED  None
+      cut 2 public.members               CLEARED  None
+      cut 2 public.notes                 READS    slice 2: relation public.notes differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0, 
+      cut 2 s1.items                     CLEARED  None
+      A          serial PASS lane PASS used lane       
+      C_fk       serial FAIL lane PASS used serial path
+pass  fx3hidden:C_fk               must fail: cut 2 not held
+      cut 2 public.plans                 READS    slice 2: relation public.plans differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 1, 0, 0, 0, 
+      A          serial PASS lane PASS used lane       
+      C          serial FAIL lane PASS used serial path
+pass  fx4order                     must fail: cut 2 not held
+      cut 2 public.items_id_seq          READS    slice 2: sequence public.items_id_seq differs and slice 2 read or wrote it (counters moved: [0, 0] -> [0, 1])
+      cut 3 public.items_id_seq          READS    slice 3: sequence public.items_id_seq differs and slice 2 read or wrote it (counters moved: [0, 0] -> [0, 1])
+      A          serial PASS lane PASS used lane       
+      B          serial PASS lane PASS used serial path
+      C          serial PASS lane PASS used serial path
+pass  fx5cache                     must fail: cut 2 not held, cut 3 not held
+      cut 2 public.items_id_seq          READS    slice 2: sequence public.items_id_seq differs and slice 2 read or wrote it (counters moved: [0, 0] -> [0, 3])
+      cut 3 public.items_id_seq          READS    slice 3: sequence public.items_id_seq differs and slice 2 read or wrote it (counters moved: [0, 0] -> [0, 1])
+      A          serial PASS lane PASS used lane       
+      B          serial PASS lane PASS used serial path
+      C          serial PASS lane FAIL used serial path
+pass  fx6advance                   must fail: cut 2 not held, cut 3 not held
+      cut 2 public.kids                  READS    slice 2: relation public.kids differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 1, 0, 1, 0
+      A          serial PASS lane PASS used lane       
+      C          serial FAIL lane PASS used serial path
+pass  fx7utility-a                 must fail: cut 2 not held
+      cut 2 public.users2                READS    slice 2: relation public.users2 differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 1, 0, 2,
+      A          serial PASS lane PASS used lane       
+      C          serial FAIL lane PASS used serial path
+pass  fx7utility-b                 must fail: cut 2 not held
+      cut 2 public.limits                READS    slice 2: relation public.limits differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0,
+      A          serial PASS lane PASS used lane       
+      C          serial FAIL lane PASS used serial path
+pass  fx7utility-c                 must fail: cut 2 not held
+      cut 2 public.ledger                READS    slice 2: relation public.ledger differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 1, 0, 0, 1,
+      A          serial PASS lane PASS used lane       
+      C          serial PASS lane PASS used serial path
+FAIL  fx8lock                      cut [2] not held: slice 2: relation public.ledger differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0]); public.ledger not cleared
+      cut 2 public.members2              READS    slice 2: relation public.members2 differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 2, 2, 
+      A          serial PASS lane PASS used lane       
+      C_upd      serial FAIL lane PASS used serial path
+pass  fx9update:C_upd              must fail: cut 2 not held
+      cut 2 public.members2              READS    slice 2: relation public.members2 differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 3, 1, 
+      A          serial PASS lane PASS used lane       
+      C_onc      serial FAIL lane PASS used serial path
+pass  fx9update:C_onc              must fail: cut 2 not held
+      cut 2 public.security_events       READS    slice 2: relation public.security_events differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0,
+      A          serial PASS lane PASS used lane       
+      B          serial FAIL lane PASS used serial path
+pass  mf10newest                   must fail: cut 2 not held
+      cut 2 public.users                 READS    slice 2: relation public.users differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 1, 1, 
+      A          serial PASS lane PASS used lane       
+      B          serial FAIL lane PASS used serial path
+pass  mf1unique                    must fail: cut 2 not held
+      cut 2 public.t                     READS    slice 2: relation public.t differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0, 0, 0
+      A          serial PASS lane PASS used lane       
+      B          serial FAIL lane PASS used serial path
+pass  mf23deltrig                  must fail: cut 2 not held
+      cut 2 public.c                     READS    slice 2: relation public.c differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0, 0, 0
+      A          serial PASS lane PASS used lane       
+      B          serial FAIL lane PASS used serial path
+pass  mf24restrict                 must fail: cut 2 not held
+      cut 2 public.t                     READS    slice 2: relation public.t differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0, 0, 0
+      A          serial PASS lane PASS used lane       
+      B          serial FAIL lane PASS used serial path
+pass  mf25nolog                    must fail: cut 2 not held
+      cut 2 public.t                     READS    slice 2: relation public.t differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [2, 0, 0, 0, 0, 0, 0
+      A          serial PASS lane PASS used lane       
+      B          serial FAIL lane PASS used serial path
+pass  mf26doexec                   must fail: cut 2 not held
+      cut 2 public.docs                  READS    slice 2: relation public.docs differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 1, 1, 0
+      A          serial PASS lane PASS used lane       
+      B          serial PASS lane PASS used serial path
+pass  mf27jsonb                    must fail: cut 2 not held
+      cut 2 public.docs                  READS    slice 2: relation public.docs differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 1, 1, 0
+      A          serial PASS lane PASS used lane       
+      B          serial PASS lane PASS used serial path
+pass  mf28fields                   must fail: cut 2 not held
+      cut 2 public.docs                  READS    slice 2: relation public.docs differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0, 0
+      A          serial PASS lane PASS used lane       
+      B          serial FAIL lane PASS used serial path
+pass  mf2literal                   must fail: cut 2 not held
+      cut 2 public.events                READS    slice 2: relation public.events differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0,
+      A          serial PASS lane PASS used lane       
+      B_true     serial FAIL lane PASS used serial path
+pass  mf3global:B_true             must fail: cut 2 not held
+      cut 2 public.events                READS    slice 2: relation public.events differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0,
+      A          serial PASS lane PASS used lane       
+      B_nowhere  serial FAIL lane PASS used serial path
+pass  mf3global:B_nowhere          must fail: cut 2 not held
+      cut 2 public.events                READS    slice 2: relation public.events differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0,
+      A          serial PASS lane PASS used lane       
+      B_count    serial FAIL lane PASS used serial path
+pass  mf3global:B_count            must fail: cut 2 not held
+      cut 2 public.items                 READS    slice 2: relation public.items differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0, 
+      A          serial PASS lane PASS used lane       
+      B_or       serial FAIL lane PASS used serial path
+pass  mf4filters:B_or              must fail: cut 2 not held
+      cut 2 public.items                 READS    slice 2: relation public.items differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0, 
+      A          serial PASS lane PASS used lane       
+      B_not      serial FAIL lane PASS used serial path
+pass  mf4filters:B_not             must fail: cut 2 not held
+      cut 2 public.items                 READS    slice 2: relation public.items differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 0, 0, 
+      A          serial PASS lane PASS used lane       
+      B_range    serial FAIL lane PASS used serial path
+pass  mf4filters:B_range           must fail: cut 2 not held
+      cut 2 public.items                 READS    slice 2: relation public.items differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0, 
+      A          serial PASS lane PASS used lane       
+      B_like     serial FAIL lane PASS used serial path
+pass  mf4filters:B_like            must fail: cut 2 not held
+      cut 2 public.items                 READS    slice 2: relation public.items differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 1, 1, 
+      cut 2 public.items_id_seq          READS    slice 2: sequence public.items_id_seq differs and slice 2 read or wrote it (counters moved: [0, 0] -> [0, 1])
+      A          serial PASS lane PASS used lane       
+      B          serial FAIL lane PASS used serial path
+pass  mf5serial                    must fail: cut 2 not held
+      cut 2 public.audit                 READS    slice 2: relation public.audit differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0, 
+      A          serial PASS lane PASS used lane       
+      B_trig     serial FAIL lane PASS used serial path
+pass  mf6hidden:B_trig             must fail: cut 2 not held
+      cut 2 public.audit                 READS    slice 2: relation public.audit differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 0, 
+      A          serial PASS lane PASS used lane       
+      B_func     serial FAIL lane PASS used serial path
+pass  mf6hidden:B_func             must fail: cut 2 not held
+      cut 2 public.items                 READS    slice 2: relation public.items differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 0, 0, 
+      A          serial PASS lane PASS used lane       
+      B          serial FAIL lane PASS used serial path
+pass  mf7view                      must fail: cut 2 not held
+      cut 2 public.parents               READS    slice 2: relation public.parents differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 0, 0
+      A          serial PASS lane PASS used lane       
+      B          serial FAIL lane PASS used serial path
+pass  mf8fkchild                   must fail: cut 2 not held
+      cut 2 public.kv                    READS    slice 2: relation public.kv differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 2, 1, 1, 0, 
+      A          serial PASS lane PASS used lane       
+      B          serial FAIL lane PASS used serial path
+pass  mf9upsert                    must fail: cut 2 not held
+      cut 2 public.stats_src             READS    slice 2: relation public.stats_src differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 1, 0, 0,
+      A          serial PASS lane PASS used lane       
+      B          serial PASS lane PASS used serial path
+FAIL  mp1subquery                  cut [2] not held: slice 2: relation public.stats_src differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0]); public.stats_src not cleared
+      cut 2 public.users                 READS    slice 2: relation public.users differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 1, 1, 
+      A          serial PASS lane PASS used lane       
+      B          serial PASS lane PASS used serial path
+FAIL  mp2insert                    cut [2] not held: slice 2: relation public.users differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 7, 0, 0, 0, 0]); public.users not cleared
+      cut 2 public.items                 READS    slice 2: relation public.items differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 2, 2, 1, 
+      A          serial PASS lane PASS used lane       
+      B          serial PASS lane PASS used serial path
+FAIL  mp3update                    cut [2] not held: slice 2: relation public.items differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 2, 2, 1, 1, 0, 0, 4, 0, 5, 0, 0, 0, 0]); public.items not cleared
+      cut 2 public.applications          READS    slice 2: relation public.applications differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [2, 0, 0,
+      cut 2 public.tenants               READS    slice 2: relation public.tenants differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [2, 1, 0, 0, 1
+      A          serial PASS lane PASS used lane       
+      B          serial PASS lane PASS used serial path
+FAIL  mp5cleanup                   cut [2] not held: slice 2: relation public.applications differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0]); slice 2: relation public.tenants differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0,; public.tenants not cleared; public.applications not cleared
+      cut 2 public.items                 READS    slice 2: relation public.items differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [1, 1, 0, 0, 1, 
+      A          serial PASS lane PASS used lane       
+      B          serial FAIL lane PASS used serial path
+pass  u2i2default                  must fail: cut 2 not held
+      cut 2 public.parents               READS    slice 2: relation public.parents differs and slice 2 read or wrote it (counters moved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> [0, 0, 1, 0, 0
+      A          serial PASS lane PASS used lane       
+      B          serial FAIL lane PASS used serial path
+pass  u3fkequal                    must fail: cut 2 not held
+e1 tests: 41 of 46 pass
